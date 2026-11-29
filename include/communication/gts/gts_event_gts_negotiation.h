@@ -6,7 +6,7 @@
 #include "types.h"
 #include "struct_decls.h"
 
-GameEvent *EventGtsNego_Create(GameSystem *gsys, Field *field);
+GameEvent *EventGtsNegotiation_Create(GameSystem *gsys, Field *field);
 // Takes the field instead of a pointer to arguments
 GameEvent *EventGtsNego_CreateFromArgs(GameSystem *gsys, void *field);
 

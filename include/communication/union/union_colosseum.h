@@ -53,8 +53,8 @@ struct UnionColosseum {
     u8 exiting; // set when the player leaves: the colosseum is freed once the field closes
     // The parent cancelled the player's entry (command 0x1409)
     u8 entryCancelled;
-    u8 allReady; // the parent's COLOSSEUM_CMD_ALL_READY arrived
-    // Each player's vote for an entry spot (UnionEff_GetEntrySpot's index), which the parent holds, 0xff for none
+    u8 allReady; // the parent's COLOSSEUM_COMMAND_ALL_READY arrived
+    // Each player's vote for an entry spot (UnionEffect_GetEntrySpot's index), which the parent holds, 0xff for none
     u8 vote[4];
     // The parent's answers to each player's vote, 0xff once sent
     u8 voteReply[4];
@@ -78,7 +78,7 @@ struct UnionColosseum {
     u8 positionsReceived;
     // The confirm commands received, which the party-send sequence clears
     u8 confirmCount;
-    u8 leaving[4]; // the players who sent COLOSSEUM_CMD_LEAVE
+    u8 leaving[4]; // the players who sent COLOSSEUM_COMMAND_LEAVE
     u8 pad176[2];
     CommEntryMenu *entryMenu; // the menu that gathers the players for a multi battle
     u8 talkTarget;            // the player spoken to, by net ID

@@ -55,19 +55,19 @@ static void WifiMcr_ObjDrawInit(WIFI_MATCHROOM *wk, u32 heroView, u32 heapId);
 static void WifiMcr_ObjDrawExit(WIFI_MATCHROOM *wk);
 static void WifiMcr_ScreenDrawInit(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc, u32 mapNumber);
 static void WifiMcr_ScreenDrawExit(WIFI_MATCHROOM *wk);
-static void WifiMcr_CellActorInit(MCR_CELL_ACTOR *clact, u32 heapId, ArcTool *arc);
-static void WifiMcr_CellActorExit(MCR_CELL_ACTOR *clact);
-static void WifiMcr_CellActorResourceLoad(MCR_CELL_ACTOR *clact, u32 heapId, ArcTool *arc);
-static void WifiMcr_CellActorResourceFree(MCR_CELL_ACTOR *clact);
-static void WifiMcr_CellActorActorAdd(MCR_CELL_ACTOR *clact, u32 heapId);
-static void WifiMcr_CellActorActorDel(MCR_CELL_ACTOR *clact);
+static void WifiMcr_CellActorInit(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc);
+static void WifiMcr_CellActorExit(MCR_CELL_ACTOR *cellActor);
+static void WifiMcr_CellActorResourceLoad(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc);
+static void WifiMcr_CellActorResourceFree(MCR_CELL_ACTOR *cellActor);
+static void WifiMcr_CellActorActorAdd(MCR_CELL_ACTOR *cellActor, u32 heapId);
+static void WifiMcr_CellActorActorDel(MCR_CELL_ACTOR *cellActor);
 static void WifiMcr_BgInit(void *unused, u32 heapId);
 static void WifiMcr_BgExit(void *unused);
 static void WifiMcr_BgLoad(void *unused, u32 heapId, ArcTool *arc, u32 arcId);
-static void WifiMcr_CellActorResourceLoadCore(MCR_CELL_ACTOR *clact, u32 heapId, ArcTool *arc);
-static void WifiMcr_CellActorResourceFreeCore(MCR_CELL_ACTOR *clact);
-static void WifiMcr_CellActorActorAddCore(MCR_CELL_ACTOR *clact, u32 heapId);
-static void WifiMcr_CellActorActorDelCore(MCR_CELL_ACTOR *clact);
+static void WifiMcr_CellActorResourceLoadCore(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc);
+static void WifiMcr_CellActorResourceFreeCore(MCR_CELL_ACTOR *cellActor);
+static void WifiMcr_CellActorActorAddCore(MCR_CELL_ACTOR *cellActor, u32 heapId);
+static void WifiMcr_CellActorActorDelCore(MCR_CELL_ACTOR *cellActor);
 static void WifiMcr_ExitCursorOn(WIFI_MATCHROOM *wk);
 static void WifiMcr_ExitCursorOff(WIFI_MATCHROOM *wk);
 static void WifiMcr_CursorSet(WIFI_MATCHROOM *wk, WIFI_2D_MAP_POSITION pos, u32 priority);
@@ -128,10 +128,10 @@ void WIFI_MCR_Init(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc, u32 heroView, u
     }
 
     wk->heapId = heapId;
-    wk->clact.unit = unit;
-    wk->clact.renderer = renderer;
+    wk->cellActor.unit = unit;
+    wk->cellActor.renderer = renderer;
 
-    WifiMcr_CellActorInit(&wk->clact, heapId, arc);
+    WifiMcr_CellActorInit(&wk->cellActor, heapId, arc);
     WifiMcr_BgInit(wk->unk10, heapId);
 
     size = WIFI_MCR_MapSizeGet(mapNumber);
@@ -157,7 +157,7 @@ void WIFI_MCR_Dest(WIFI_MATCHROOM *wk) {
     WifiMcr_ObjDrawExit(wk);
     Wifi2DMap_OBJSystemExit(wk->objSys);
     Wifi2DMap_MAPSystemExit(wk->mapSystem);
-    WifiMcr_CellActorExit(&wk->clact);
+    WifiMcr_CellActorExit(&wk->cellActor);
     WifiMcr_BgExit(wk->unk10);
     MI_CpuFill8(wk, 0, sizeof(WIFI_MATCHROOM));
 }
@@ -488,7 +488,7 @@ static MCR_MOVEOBJ *WifiMcr_HitObjGet(WIFI_MATCHROOM *wk, const MCR_MOVEOBJ *obj
 }
 
 static void WifiMcr_ObjDrawInit(WIFI_MATCHROOM *wk, u32 heroView, u32 heapId) {
-    wk->objDrawSystem = Wifi2DMap_OBJDrawSystemInit(wk->clact.unit, NULL, WIFI_MCR_OBJ_MAX, heroView, 0, 0, heapId);
+    wk->objDrawSystem = Wifi2DMap_OBJDrawSystemInit(wk->cellActor.unit, NULL, WIFI_MCR_OBJ_MAX, heroView, 0, 0, heapId);
     Wifi2DMap_OBJDrawSystemUnionResourceSet(wk->objDrawSystem, 2, heapId);
 }
 
@@ -501,37 +501,37 @@ static void WifiMcr_ScreenDrawInit(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc,
     WIFI_2D_MAP_SCRDRAWINIT init = { 0, 0, 0, 28, 0, 0, 3, 0, ARCID_WIFIP2PMATCH, 26, FALSE };
 
     init.fileId += mapNumber;
-    wk->screenDraw = Wifi2DMap_ScreenDrawSystemInit(wk->clact.renderer, wk->unk10, &init, heapId);
+    wk->screenDraw = Wifi2DMap_ScreenDrawSystemInit(wk->cellActor.renderer, wk->unk10, &init, heapId);
 }
 
 static void WifiMcr_ScreenDrawExit(WIFI_MATCHROOM *wk) {
     Wifi2DMap_ScreenDrawSystemExit(wk->screenDraw);
 }
 
-static void WifiMcr_CellActorInit(MCR_CELL_ACTOR *clact, u32 heapId, ArcTool *arc) {
-    WifiMcr_CellActorResourceLoad(clact, heapId, arc);
-    WifiMcr_CellActorActorAdd(clact, heapId);
+static void WifiMcr_CellActorInit(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc) {
+    WifiMcr_CellActorResourceLoad(cellActor, heapId, arc);
+    WifiMcr_CellActorActorAdd(cellActor, heapId);
 }
 
-static void WifiMcr_CellActorExit(MCR_CELL_ACTOR *clact) {
-    WifiMcr_CellActorActorDel(clact);
-    WifiMcr_CellActorResourceFree(clact);
+static void WifiMcr_CellActorExit(MCR_CELL_ACTOR *cellActor) {
+    WifiMcr_CellActorActorDel(cellActor);
+    WifiMcr_CellActorResourceFree(cellActor);
 }
 
-static void WifiMcr_CellActorResourceLoad(MCR_CELL_ACTOR *clact, u32 heapId, ArcTool *arc) {
-    WifiMcr_CellActorResourceLoadCore(clact, heapId, arc);
+static void WifiMcr_CellActorResourceLoad(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc) {
+    WifiMcr_CellActorResourceLoadCore(cellActor, heapId, arc);
 }
 
-static void WifiMcr_CellActorResourceFree(MCR_CELL_ACTOR *clact) {
-    WifiMcr_CellActorResourceFreeCore(clact);
+static void WifiMcr_CellActorResourceFree(MCR_CELL_ACTOR *cellActor) {
+    WifiMcr_CellActorResourceFreeCore(cellActor);
 }
 
-static void WifiMcr_CellActorActorAdd(MCR_CELL_ACTOR *clact, u32 heapId) {
-    WifiMcr_CellActorActorAddCore(clact, heapId);
+static void WifiMcr_CellActorActorAdd(MCR_CELL_ACTOR *cellActor, u32 heapId) {
+    WifiMcr_CellActorActorAddCore(cellActor, heapId);
 }
 
-static void WifiMcr_CellActorActorDel(MCR_CELL_ACTOR *clact) {
-    WifiMcr_CellActorActorDelCore(clact);
+static void WifiMcr_CellActorActorDel(MCR_CELL_ACTOR *cellActor) {
+    WifiMcr_CellActorActorDelCore(cellActor);
 }
 
 static void WifiMcr_BgInit(void *unused, u32 heapId) {
@@ -546,19 +546,19 @@ static void WifiMcr_BgLoad(void *unused, u32 heapId, ArcTool *arc, u32 arcId) {
     GFL_BGSysLoadNCGRStatic(arcId, 16, 0, 0, 0, FALSE, heapId);
 }
 
-static void WifiMcr_CellActorResourceLoadCore(MCR_CELL_ACTOR *clact, u32 heapId, ArcTool *arc) {
-    clact->chars = ClActSys_LoadChars(arc, 17, FALSE, 0, heapId);
-    clact->palette = ClActSys_LoadPlttRange(arc, 8, 0, 11 * 32, 0, 2, heapId);
-    clact->cellAnims = ClActSys_LoadCellAnims(arc, 20, 32, heapId);
+static void WifiMcr_CellActorResourceLoadCore(MCR_CELL_ACTOR *cellActor, u32 heapId, ArcTool *arc) {
+    cellActor->chars = ClActSys_LoadChars(arc, 17, FALSE, 0, heapId);
+    cellActor->palette = ClActSys_LoadPlttRange(arc, 8, 0, 11 * 32, 0, 2, heapId);
+    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 20, 32, heapId);
 }
 
-static void WifiMcr_CellActorResourceFreeCore(MCR_CELL_ACTOR *clact) {
-    ClActSys_FreeChars(clact->chars);
-    ClActSys_FreePltt(clact->palette);
-    ClActSys_FreeCellAnims(clact->cellAnims);
+static void WifiMcr_CellActorResourceFreeCore(MCR_CELL_ACTOR *cellActor) {
+    ClActSys_FreeChars(cellActor->chars);
+    ClActSys_FreePltt(cellActor->palette);
+    ClActSys_FreeCellAnims(cellActor->cellAnims);
 }
 
-static void WifiMcr_CellActorActorAddCore(MCR_CELL_ACTOR *clact, u32 heapId) {
+static void WifiMcr_CellActorActorAddCore(MCR_CELL_ACTOR *cellActor, u32 heapId) {
     ClActorSetup setup;
 
     setup.x = 1;
@@ -566,22 +566,24 @@ static void WifiMcr_CellActorActorAddCore(MCR_CELL_ACTOR *clact, u32 heapId) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    clact->exitCursor = ClActor_Create(clact->unit, clact->chars, clact->palette, clact->cellAnims, &setup, 0, heapId);
+    cellActor->exitCursor =
+        ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims, &setup, 0, heapId);
 
     setup.sequence = 2;
     setup.priority = 254;
     setup.bgPriority = 3;
-    clact->cursor = ClActor_Create(clact->unit, clact->chars, clact->palette, clact->cellAnims, &setup, 0, heapId);
+    cellActor->cursor =
+        ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims, &setup, 0, heapId);
 
-    ClActor_SetVisible(clact->exitCursor, FALSE);
-    ClActor_SetVisible(clact->cursor, FALSE);
-    ClActor_SetAutoAnim(clact->exitCursor, TRUE);
-    ClActor_SetAutoAnim(clact->cursor, TRUE);
+    ClActor_SetVisible(cellActor->exitCursor, FALSE);
+    ClActor_SetVisible(cellActor->cursor, FALSE);
+    ClActor_SetAutoAnim(cellActor->exitCursor, TRUE);
+    ClActor_SetAutoAnim(cellActor->cursor, TRUE);
 }
 
-static void WifiMcr_CellActorActorDelCore(MCR_CELL_ACTOR *clact) {
-    ClActor_Delete(clact->exitCursor);
-    ClActor_Delete(clact->cursor);
+static void WifiMcr_CellActorActorDelCore(MCR_CELL_ACTOR *cellActor) {
+    ClActor_Delete(cellActor->exitCursor);
+    ClActor_Delete(cellActor->cursor);
 }
 
 static void WifiMcr_ExitCursorOn(WIFI_MATCHROOM *wk) {
@@ -594,12 +596,12 @@ static void WifiMcr_ExitCursorOn(WIFI_MATCHROOM *wk) {
 
     actorPos.x = pos.x;
     actorPos.y = pos.y;
-    ClActor_SetPos(wk->clact.exitCursor, &actorPos);
-    ClActor_SetVisible(wk->clact.exitCursor, TRUE);
+    ClActor_SetPos(wk->cellActor.exitCursor, &actorPos);
+    ClActor_SetVisible(wk->cellActor.exitCursor, TRUE);
 }
 
 static void WifiMcr_ExitCursorOff(WIFI_MATCHROOM *wk) {
-    ClActor_SetVisible(wk->clact.exitCursor, FALSE);
+    ClActor_SetVisible(wk->cellActor.exitCursor, FALSE);
 }
 
 static void WifiMcr_CursorSet(WIFI_MATCHROOM *wk, WIFI_2D_MAP_POSITION pos, u32 priority) {
@@ -607,13 +609,13 @@ static void WifiMcr_CursorSet(WIFI_MATCHROOM *wk, WIFI_2D_MAP_POSITION pos, u32 
 
     actorPos.x = pos.x + 8;
     actorPos.y = pos.y;
-    ClActor_SetPos(wk->clact.cursor, &actorPos);
-    ClActor_SetPriority(wk->clact.cursor, priority);
-    ClActor_SetVisible(wk->clact.cursor, TRUE);
+    ClActor_SetPos(wk->cellActor.cursor, &actorPos);
+    ClActor_SetPriority(wk->cellActor.cursor, priority);
+    ClActor_SetVisible(wk->cellActor.cursor, TRUE);
 }
 
 static void WifiMcr_CursorHide(WIFI_MATCHROOM *wk) {
-    ClActor_SetVisible(wk->clact.cursor, FALSE);
+    ClActor_SetVisible(wk->cellActor.cursor, FALSE);
 }
 
 static BOOL WifiMcr_PlayerOnExitCheck(const WIFI_MATCHROOM *wk) {

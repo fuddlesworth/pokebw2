@@ -59,20 +59,21 @@ struct CtvtGameShot {
 };
 
 // The balloon of the member with the net ID, which is also its models' scene. pos places the balloons of the others
-CtvtGameBalloon *CtvtGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL active, HeapID heapId);
-void CtvtGameBalloon_Delete(CtvtGameBalloon *balloon);
-void CtvtGameBalloon_Update(CtvtGameBalloon *balloon);
-void CtvtGameBalloon_Draw(CtvtGameBalloon *balloon);
+CtvtGameBalloon *XtransceiverCommGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL active, HeapID heapId);
+void XtransceiverCommGameBalloon_Delete(CtvtGameBalloon *balloon);
+void XtransceiverCommGameBalloon_Update(CtvtGameBalloon *balloon);
+void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon);
 // Pumps the balloon, and returns whether it popped
-BOOL CtvtGameBalloon_Pump(CtvtGameBalloon *balloon);
-BOOL CtvtGameBalloon_IsIdle(CtvtGameBalloon *balloon);
-void CtvtGameBalloon_Wobble(CtvtGameBalloon *balloon);
-BOOL CtvtGameBalloon_IsBusy(CtvtGameBalloon *balloon);
+BOOL XtransceiverCommGameBalloon_Pump(CtvtGameBalloon *balloon);
+BOOL XtransceiverCommGameBalloon_IsIdle(CtvtGameBalloon *balloon);
+void XtransceiverCommGameBalloon_Wobble(CtvtGameBalloon *balloon);
+BOOL XtransceiverCommGameBalloon_IsBusy(CtvtGameBalloon *balloon);
 
 // A puff of air from the column x that rises until topY. vanishOnHit drops it as soon as it gets there
-CtvtGameShot *CtvtGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnHit, fx32 topY, HeapID heapId);
-void CtvtGameShot_Delete(CtvtGameShot *shot);
-void CtvtGameShot_Update(CtvtGameShot *shot);
-void CtvtGameShot_Draw(CtvtGameShot *shot);
+CtvtGameShot *XtransceiverCommGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnHit, fx32 topY,
+                                              HeapID heapId);
+void XtransceiverCommGameShot_Delete(CtvtGameShot *shot);
+void XtransceiverCommGameShot_Update(CtvtGameShot *shot);
+void XtransceiverCommGameShot_Draw(CtvtGameShot *shot);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_BALLOON_H

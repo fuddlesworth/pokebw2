@@ -42,18 +42,18 @@
 // The commands the machines of a group send each other, from GFL net command 0x2700
 enum {
     // A player asks to join, with a CommEntryPacket
-    COMM_ENTRY_CMD_ENTRY = 0x2700,
+    COMM_ENTRY_COMMAND_ENTRY = 0x2700,
     // The leader accepts or refuses it, with its own PlayerInfo
-    COMM_ENTRY_CMD_ACCEPT,
-    COMM_ENTRY_CMD_REFUSE,
+    COMM_ENTRY_COMMAND_ACCEPT,
+    COMM_ENTRY_COMMAND_REFUSE,
     // The leader asks the members whether they are still there, and each answers
-    COMM_ENTRY_CMD_CHECK,
-    COMM_ENTRY_CMD_CHECK_REPLY,
+    COMM_ENTRY_COMMAND_CHECK,
+    COMM_ENTRY_COMMAND_CHECK_REPLY,
     // The leader starts the activity, or disbands the group
-    COMM_ENTRY_CMD_START,
-    COMM_ENTRY_CMD_CANCEL,
+    COMM_ENTRY_COMMAND_START,
+    COMM_ENTRY_COMMAND_CANCEL,
     // The leader's list of the members, a CommEntryMemberList
-    COMM_ENTRY_CMD_MEMBER_LIST,
+    COMM_ENTRY_COMMAND_MEMBER_LIST,
 };
 
 // What a player who asked to join is at
@@ -68,11 +68,11 @@ enum {
 };
 
 // What the questions to the leader return, CommEntryMenu_AskGroupOk and CommEntryMenu_AskCancel, and the answer that
-// CommEntryYesNo keeps: still asking, yes, or no
+// CommEntryYesNumber keeps: still asking, yes, or no
 enum {
     COMM_ENTRY_ASK_PENDING,
     COMM_ENTRY_ASK_YES,
-    COMM_ENTRY_ASK_NO,
+    COMM_ENTRY_ASK_NUMBER,
 };
 
 // The steps of the leader's menu: open the windows, start the server unless the Union Room's connection is up, wait
@@ -81,125 +81,125 @@ enum {
 // the activity or disband the group, print the error and wait, wait for the members to disconnect, print that there
 // are no members and wait, and end
 enum {
-    COMM_ENTRY_LEADER_SEQ_INIT,
-    COMM_ENTRY_LEADER_SEQ_START_SERVER,
-    COMM_ENTRY_LEADER_SEQ_WAIT_CONNECT,
-    COMM_ENTRY_LEADER_SEQ_WAIT_NEGOTIATE,
-    COMM_ENTRY_LEADER_SEQ_SEND_SELF,
-    COMM_ENTRY_LEADER_SEQ_GATHER,
-    COMM_ENTRY_LEADER_SEQ_ASK_GROUP_OK,
-    COMM_ENTRY_LEADER_SEQ_ASK_CANCEL,
-    COMM_ENTRY_LEADER_SEQ_WAIT_SYNC,
-    COMM_ENTRY_LEADER_SEQ_SEND_CHECK,
-    COMM_ENTRY_LEADER_SEQ_WAIT_CHECK,
-    COMM_ENTRY_LEADER_SEQ_SEND_CANCEL,
-    COMM_ENTRY_LEADER_SEQ_SEND_START,
-    COMM_ENTRY_LEADER_SEQ_SEND_DISBAND,
-    COMM_ENTRY_LEADER_SEQ_PRINT_ERROR,
-    COMM_ENTRY_LEADER_SEQ_WAIT_ERROR,
-    COMM_ENTRY_LEADER_SEQ_WAIT_DISCONNECT,
-    COMM_ENTRY_LEADER_SEQ_PRINT_NO_MEMBERS,
-    COMM_ENTRY_LEADER_SEQ_WAIT_NO_MEMBERS,
-    COMM_ENTRY_LEADER_SEQ_END,
+    COMM_ENTRY_LEADER_SEQUENCE_INIT,
+    COMM_ENTRY_LEADER_SEQUENCE_START_SERVER,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_CONNECT,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_NEGOTIATE,
+    COMM_ENTRY_LEADER_SEQUENCE_SEND_SELF,
+    COMM_ENTRY_LEADER_SEQUENCE_GATHER,
+    COMM_ENTRY_LEADER_SEQUENCE_ASK_GROUP_OK,
+    COMM_ENTRY_LEADER_SEQUENCE_ASK_CANCEL,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_SYNC,
+    COMM_ENTRY_LEADER_SEQUENCE_SEND_CHECK,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_CHECK,
+    COMM_ENTRY_LEADER_SEQUENCE_SEND_CANCEL,
+    COMM_ENTRY_LEADER_SEQUENCE_SEND_START,
+    COMM_ENTRY_LEADER_SEQUENCE_SEND_DISBAND,
+    COMM_ENTRY_LEADER_SEQUENCE_PRINT_ERROR,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_ERROR,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_DISCONNECT,
+    COMM_ENTRY_LEADER_SEQUENCE_PRINT_NO_MEMBERS,
+    COMM_ENTRY_LEADER_SEQUENCE_WAIT_NO_MEMBERS,
+    COMM_ENTRY_LEADER_SEQUENCE_END,
 };
 
 // The steps of the menu that picks a leader: print the prompt and wait, open the list of the leaders and scan, run the
 // list, print the leader's acceptance and wait, wait for the members, synchronize and wait, print the error and wait,
 // start the network again after a refusal, and cancel and end
 enum {
-    COMM_ENTRY_SELECT_SEQ_PRINT_CHOOSE,
-    COMM_ENTRY_SELECT_SEQ_WAIT_CHOOSE,
-    COMM_ENTRY_SELECT_SEQ_START_SCAN,
-    COMM_ENTRY_SELECT_SEQ_LIST,
-    COMM_ENTRY_SELECT_SEQ_WAIT_REPLIED,
-    COMM_ENTRY_SELECT_SEQ_WAIT_MEMBERS,
-    COMM_ENTRY_SELECT_SEQ_SYNC,
-    COMM_ENTRY_SELECT_SEQ_WAIT_SYNC,
-    COMM_ENTRY_SELECT_SEQ_PRINT_ERROR,
-    COMM_ENTRY_SELECT_SEQ_WAIT_ERROR,
-    COMM_ENTRY_SELECT_SEQ_REFUSED,
-    COMM_ENTRY_SELECT_SEQ_WAIT_NET_EXIT,
-    COMM_ENTRY_SELECT_SEQ_NET_INIT,
-    COMM_ENTRY_SELECT_SEQ_WAIT_NET_INIT,
-    COMM_ENTRY_SELECT_SEQ_CANCEL,
-    COMM_ENTRY_SELECT_SEQ_END,
+    COMM_ENTRY_SELECT_SEQUENCE_PRINT_CHOOSE,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_CHOOSE,
+    COMM_ENTRY_SELECT_SEQUENCE_START_SCAN,
+    COMM_ENTRY_SELECT_SEQUENCE_LIST,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_REPLIED,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_MEMBERS,
+    COMM_ENTRY_SELECT_SEQUENCE_SYNC,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_SYNC,
+    COMM_ENTRY_SELECT_SEQUENCE_PRINT_ERROR,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_ERROR,
+    COMM_ENTRY_SELECT_SEQUENCE_REFUSED,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_EXIT,
+    COMM_ENTRY_SELECT_SEQUENCE_NET_INIT,
+    COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_INIT,
+    COMM_ENTRY_SELECT_SEQUENCE_CANCEL,
+    COMM_ENTRY_SELECT_SEQUENCE_END,
 };
 
 // The steps of the menu of a player that the leader accepts without asking: print the prompt, ask to join, open the
 // windows, wait for the members, synchronize and wait, print the error and wait, print the refusal and wait (which
 // nothing sets), and cancel and end
 enum {
-    COMM_ENTRY_JOIN_SEQ_PRINT_WAIT,
-    COMM_ENTRY_JOIN_SEQ_SEND_ENTRY,
-    COMM_ENTRY_JOIN_SEQ_CREATE_WINDOWS,
-    COMM_ENTRY_JOIN_SEQ_WAIT_MEMBERS,
-    COMM_ENTRY_JOIN_SEQ_SYNC,
-    COMM_ENTRY_JOIN_SEQ_WAIT_SYNC,
-    COMM_ENTRY_JOIN_SEQ_PRINT_ERROR,
-    COMM_ENTRY_JOIN_SEQ_WAIT_ERROR,
-    COMM_ENTRY_JOIN_SEQ_REFUSED,
-    COMM_ENTRY_JOIN_SEQ_WAIT_REFUSED,
-    COMM_ENTRY_JOIN_SEQ_CANCEL,
-    COMM_ENTRY_JOIN_SEQ_END,
+    COMM_ENTRY_JOIN_SEQUENCE_PRINT_WAIT,
+    COMM_ENTRY_JOIN_SEQUENCE_SEND_ENTRY,
+    COMM_ENTRY_JOIN_SEQUENCE_CREATE_WINDOWS,
+    COMM_ENTRY_JOIN_SEQUENCE_WAIT_MEMBERS,
+    COMM_ENTRY_JOIN_SEQUENCE_SYNC,
+    COMM_ENTRY_JOIN_SEQUENCE_WAIT_SYNC,
+    COMM_ENTRY_JOIN_SEQUENCE_PRINT_ERROR,
+    COMM_ENTRY_JOIN_SEQUENCE_WAIT_ERROR,
+    COMM_ENTRY_JOIN_SEQUENCE_REFUSED,
+    COMM_ENTRY_JOIN_SEQUENCE_WAIT_REFUSED,
+    COMM_ENTRY_JOIN_SEQUENCE_CANCEL,
+    COMM_ENTRY_JOIN_SEQUENCE_END,
 };
 
 // The steps of the menu of a player who asks the leader: print the prompt, ask to join, wait for the leader's reply,
 // open the windows, wait for the members, synchronize and wait, print the error and wait, print the refusal and wait,
 // and cancel and end
 enum {
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_PRINT_WAIT,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_SEND_ENTRY,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_REPLY,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_CREATE_WINDOWS,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_MEMBERS,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_SYNC,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_SYNC,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_PRINT_ERROR,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_ERROR,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_REFUSED,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_REFUSED,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_CANCEL,
-    COMM_ENTRY_ASK_TO_JOIN_SEQ_END,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_PRINT_WAIT,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_SEND_ENTRY,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REPLY,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CREATE_WINDOWS,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_MEMBERS,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_SYNC,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_SYNC,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_PRINT_ERROR,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_ERROR,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_REFUSED,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REFUSED,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CANCEL,
+    COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END,
 };
 
 // The steps of CommEntryMenu_UpdateAsk and CommEntryMenu_AskGroupOk: print the question, open the yes/no menu, wait
 // for the answer, and finish
 enum {
-    COMM_ENTRY_ASK_SEQ_PRINT,
-    COMM_ENTRY_ASK_SEQ_OPEN,
-    COMM_ENTRY_ASK_SEQ_ANSWER,
-    COMM_ENTRY_ASK_SEQ_DONE,
+    COMM_ENTRY_ASK_SEQUENCE_PRINT,
+    COMM_ENTRY_ASK_SEQUENCE_OPEN,
+    COMM_ENTRY_ASK_SEQUENCE_ANSWER,
+    COMM_ENTRY_ASK_SEQUENCE_DONE,
 };
 
 // The steps of CommEntryMenu_AskCancel: print the question, open the yes/no menu and wait for the answer, ask again
 // when members have joined, and cancel; after the answer, the leader keeps the group, and the answer is returned
 enum {
-    COMM_ENTRY_CANCEL_SEQ_PRINT,
-    COMM_ENTRY_CANCEL_SEQ_OPEN,
-    COMM_ENTRY_CANCEL_SEQ_ANSWER,
-    COMM_ENTRY_CANCEL_SEQ_OPEN_AGAIN,
-    COMM_ENTRY_CANCEL_SEQ_ANSWER_AGAIN,
-    COMM_ENTRY_CANCEL_SEQ_CANCEL,
-    COMM_ENTRY_CANCEL_SEQ_KEEP = 100,
-    COMM_ENTRY_CANCEL_SEQ_END = 0xff,
+    COMM_ENTRY_CANCEL_SEQUENCE_PRINT,
+    COMM_ENTRY_CANCEL_SEQUENCE_OPEN,
+    COMM_ENTRY_CANCEL_SEQUENCE_ANSWER,
+    COMM_ENTRY_CANCEL_SEQUENCE_OPEN_AGAIN,
+    COMM_ENTRY_CANCEL_SEQUENCE_ANSWER_AGAIN,
+    COMM_ENTRY_CANCEL_SEQUENCE_CANCEL,
+    COMM_ENTRY_CANCEL_SEQUENCE_KEEP = 100,
+    COMM_ENTRY_CANCEL_SEQUENCE_END = 0xff,
 };
 
 // The steps of the list of the leaders: pick a leader, ask to join once connected, wait for the reply, return the
 // result, ask whether to leave and wait for the answer, and wait on the message of a leader that doesn't answer
 enum {
-    COMM_ENTRY_LIST_SEQ_PICK,
-    COMM_ENTRY_LIST_SEQ_SEND_ENTRY,
-    COMM_ENTRY_LIST_SEQ_WAIT_REPLY,
-    COMM_ENTRY_LIST_SEQ_END,
-    COMM_ENTRY_LIST_SEQ_ASK_LEAVE,
-    COMM_ENTRY_LIST_SEQ_ANSWER_LEAVE,
-    COMM_ENTRY_LIST_SEQ_WAIT_PROBLEM,
+    COMM_ENTRY_LIST_SEQUENCE_PICK,
+    COMM_ENTRY_LIST_SEQUENCE_SEND_ENTRY,
+    COMM_ENTRY_LIST_SEQUENCE_WAIT_REPLY,
+    COMM_ENTRY_LIST_SEQUENCE_END,
+    COMM_ENTRY_LIST_SEQUENCE_ASK_LEAVE,
+    COMM_ENTRY_LIST_SEQUENCE_ANSWER_LEAVE,
+    COMM_ENTRY_LIST_SEQUENCE_WAIT_PROBLEM,
 };
 
 // The steps of CommEntryMenu_AskLeave: wait for B, and wait for the answer
 enum {
-    COMM_ENTRY_LEAVE_SEQ_WAIT_B,
-    COMM_ENTRY_LEAVE_SEQ_ANSWER,
+    COMM_ENTRY_LEAVE_SEQUENCE_WAIT_B,
+    COMM_ENTRY_LEAVE_SEQUENCE_ANSWER,
 };
 
 // What CommEntryMenu_AskLeave returns: B wasn't pressed, the question is open, or the player leaves
@@ -263,7 +263,7 @@ typedef struct {
     ListMenuUI *window;
     u32 result;
     u8 seq;
-} CommEntryYesNo;
+} CommEntryYesNumber;
 
 // The list of the leaders heard, to pick one to ask
 typedef struct {
@@ -308,7 +308,7 @@ struct CommEntryMenu {
     WordSet *wordSet;
     MsgData *msgData;
     // The members' names and the title above them
-    MoneyWin *membersWin;
+    MoneyWin *membersWindow;
     MoneyWin *titleWin;
     FieldMsgWin *msgWin;
     StrBuf *msgBuf;
@@ -322,7 +322,7 @@ struct CommEntryMenu {
     // The player the leader is asked about
     BOOL asking;
     CommEntryMember asked;
-    CommEntryYesNo yesNo;
+    CommEntryYesNumber yesNo;
     CommEntryLeaderList list;
     // The network's setup, kept to start it again after a leader refuses
     GFLNetInitData netInit;
@@ -362,13 +362,13 @@ struct CommEntryMenu {
     u8 shownMacs[COMM_ENTRY_MEMBER_MAX][6];
     s8 shownCount;
     u8 readyCount;
-    u16 nextMsg;
+    u16 nextMessage;
     // Whether the leader checked on the members, and whether to answer it
     u8 checked;
     u8 sendCheckReply;
     u8 readyMask;
-    u8 showWaitMsg;
-    u16 lastMsg;
+    u8 showWaitMessage;
+    u16 lastMessage;
     u8 pad57C[4];
 };
 
@@ -468,7 +468,7 @@ static void CommEntryMenu_AddLeader(CommEntryMenu *menu, const u8 *mac, const Pl
 static void CommEntryMenu_RemoveLeader(CommEntryMenu *menu, int index);
 static void CommEntryMenu_BuildLeaderOptions(CommEntryMenu *menu);
 static u32 CommEntryMenu_AskLeave(CommEntryMenu *menu);
-static void CommEntryMenu_CloseYesNo(CommEntryMenu *menu);
+static void CommEntryMenu_CloseYesNumber(CommEntryMenu *menu);
 static void CommEntryMenu_SetReply(CommEntryMenu *menu, u32 reply, const PlayerInfo *info);
 static int CommEntryMenu_GetMemberListSize(void);
 static BOOL CommEntryMenu_AnyConnected(u32 mask);
@@ -503,15 +503,15 @@ static inline CommEntryBeacon *CommEntryMenu_GetBeacon(void) {
 }
 
 static const NetCommand sCommEntryNetCommands[] = {
-    [COMM_ENTRY_CMD_ENTRY - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvEntry, NULL },
-    [COMM_ENTRY_CMD_ACCEPT - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvAccept, NULL },
-    [COMM_ENTRY_CMD_REFUSE - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvRefuse, NULL },
-    [COMM_ENTRY_CMD_CHECK - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvCheck, NULL },
-    [COMM_ENTRY_CMD_CHECK_REPLY - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvCheckReply, NULL },
-    [COMM_ENTRY_CMD_START - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvStart, NULL },
-    [COMM_ENTRY_CMD_CANCEL - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvCancel, NULL },
-    [COMM_ENTRY_CMD_MEMBER_LIST - COMM_ENTRY_CMD_ENTRY] = { CommEntryMenu_RecvMemberList,
-                                                            CommEntryMenu_GetMemberListRecvBuffer },
+    [COMM_ENTRY_COMMAND_ENTRY - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvEntry, NULL },
+    [COMM_ENTRY_COMMAND_ACCEPT - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvAccept, NULL },
+    [COMM_ENTRY_COMMAND_REFUSE - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvRefuse, NULL },
+    [COMM_ENTRY_COMMAND_CHECK - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvCheck, NULL },
+    [COMM_ENTRY_COMMAND_CHECK_REPLY - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvCheckReply, NULL },
+    [COMM_ENTRY_COMMAND_START - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvStart, NULL },
+    [COMM_ENTRY_COMMAND_CANCEL - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvCancel, NULL },
+    [COMM_ENTRY_COMMAND_MEMBER_LIST - COMM_ENTRY_COMMAND_ENTRY] = { CommEntryMenu_RecvMemberList,
+                                                                    CommEntryMenu_GetMemberListRecvBuffer },
 };
 
 CommEntryMenu *CommEntryMenu_Create(const PlayerInfo *info, Field *field, u32 minCount, u32 maxCount, HeapID heapId,
@@ -538,7 +538,7 @@ CommEntryMenu *CommEntryMenu_Create(const PlayerInfo *info, Field *field, u32 mi
     menu->mode = mode;
     menu->heapId = heapId;
     menu->shownCount = -1;
-    menu->nextMsg = COMM_ENTRY_NO_MESSAGE;
+    menu->nextMessage = COMM_ENTRY_NO_MESSAGE;
     PlayerInfo_Copy(info, &menu->self);
     if (mac != NULL) {
         MI_CpuCopy8(mac, menu->mac, sizeof(menu->mac));
@@ -624,48 +624,48 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
     u8 mask;
     u8 i;
 
-    if (menu->seq != COMM_ENTRY_LEADER_SEQ_INIT) {
+    if (menu->seq != COMM_ENTRY_LEADER_SEQUENCE_INIT) {
         CommEntryMenu_CheckLeft(menu);
         CommEntryMenu_DrawMembers(menu);
         CommEntryMenu_SendAnswers(menu);
     }
     switch (menu->seq) {
-    case COMM_ENTRY_LEADER_SEQ_INIT:
+    case COMM_ENTRY_LEADER_SEQUENCE_INIT:
         CommEntryMenu_CreateWindows(menu);
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_AwaitingParticipatingMembersB);
         menu->seq++;
         break;
-    case COMM_ENTRY_LEADER_SEQ_START_SERVER:
+    case COMM_ENTRY_LEADER_SEQUENCE_START_SERVER:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_SELF;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_SELF;
         } else {
             GFL_NetStartServer();
             menu->seq++;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_CONNECT:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_CONNECT:
         if (NetSystem_CountConnected() > 1) {
             if (NetHandle_SendNegotiation() == TRUE) {
                 menu->seq++;
             }
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             // The cancel question's step is set and replaced at once: the menu ends without asking
-            menu->seq = COMM_ENTRY_LEADER_SEQ_ASK_CANCEL;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_ASK_CANCEL;
             menu->result = COMM_ENTRY_MENU_CANCELLED;
-            menu->seq = COMM_ENTRY_LEADER_SEQ_END;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_NEGOTIATE:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_NEGOTIATE:
         if (NetHandle_IsNegotiated(NetHandle_GetOwn()) == TRUE) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_SELF;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_SELF;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_SEND_SELF:
+    case COMM_ENTRY_LEADER_SEQUENCE_SEND_SELF:
         if (CommEntryMenu_SendEntry(&menu->self, TRUE, menu->sendToAll) == TRUE) {
             menu->seq++;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_GATHER: {
+    case COMM_ENTRY_LEADER_SEQUENCE_GATHER: {
         int count;
         u16 msg;
 
@@ -675,60 +675,60 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
             break;
         }
         count = CommEntryMenu_CountAccepted(menu);
-        msg = menu->nextMsg;
-        menu->nextMsg = COMM_ENTRY_NO_MESSAGE;
+        msg = menu->nextMessage;
+        menu->nextMessage = COMM_ENTRY_NO_MESSAGE;
         if (count >= menu->maxCount || (count >= menu->minCount && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A))) {
             CommEntryMenu_SaveStates(menu);
-            menu->seq = COMM_ENTRY_LEADER_SEQ_ASK_GROUP_OK;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_ASK_GROUP_OK;
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_ASK_CANCEL;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_ASK_CANCEL;
         } else if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && GFL_NetGetNegotiatedCount() <= 1) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_PRINT_NO_MEMBERS;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_PRINT_NO_MEMBERS;
         } else if (msg != COMM_ENTRY_NO_MESSAGE) {
             CommEntryMenu_PrintMessage(menu, msg);
         }
         break;
     }
-    case COMM_ENTRY_LEADER_SEQ_ASK_GROUP_OK: {
+    case COMM_ENTRY_LEADER_SEQUENCE_ASK_GROUP_OK: {
         u32 answer = CommEntryMenu_AskGroupOk(menu);
 
         if (answer == COMM_ENTRY_ASK_YES) {
             GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 0);
-            menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_CHECK;
-        } else if (answer == COMM_ENTRY_ASK_NO) {
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_CHECK;
+        } else if (answer == COMM_ENTRY_ASK_NUMBER) {
             if (CommEntryMenu_CountAccepted(menu) >= menu->maxCount) {
-                menu->seq = COMM_ENTRY_LEADER_SEQ_ASK_CANCEL;
+                menu->seq = COMM_ENTRY_LEADER_SEQUENCE_ASK_CANCEL;
             } else {
-                menu->seq = COMM_ENTRY_LEADER_SEQ_GATHER;
+                menu->seq = COMM_ENTRY_LEADER_SEQUENCE_GATHER;
                 if (CommEntryMenu_CountAccepted(menu) > 1 && menu->mode == COMM_ENTRY_MENU_MUSICAL) {
-                    menu->nextMsg = CommunicationEntryMenu_Text_WhenGroupReadyButton;
+                    menu->nextMessage = CommunicationEntryMenu_Text_WhenGroupReadyButton;
                 } else {
-                    menu->nextMsg = CommunicationEntryMenu_Text_AwaitingParticipatingMembersB;
+                    menu->nextMessage = CommunicationEntryMenu_Text_AwaitingParticipatingMembersB;
                 }
             }
         }
         break;
     }
-    case COMM_ENTRY_LEADER_SEQ_ASK_CANCEL: {
+    case COMM_ENTRY_LEADER_SEQUENCE_ASK_CANCEL: {
         u32 answer = CommEntryMenu_AskCancel(menu);
 
         if (answer == COMM_ENTRY_ASK_YES) {
             GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 0);
-            menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_DISBAND;
-        } else if (answer == COMM_ENTRY_ASK_NO) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_GATHER;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_DISBAND;
+        } else if (answer == COMM_ENTRY_ASK_NUMBER) {
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_GATHER;
         }
         break;
     }
-    case COMM_ENTRY_LEADER_SEQ_SEND_CHECK:
+    case COMM_ENTRY_LEADER_SEQUENCE_SEND_CHECK:
         if (CommEntryMenu_SendCheck(menu->sendToAll) == TRUE) {
             CommEntryMenu_SetReady(menu, GFL_NetGetHandleNetId(NetHandle_GetOwn()));
             menu->checkMask = menu->memberList.mask;
             GFL_NetSetDisconnectError(TRUE);
-            menu->seq = COMM_ENTRY_LEADER_SEQ_WAIT_CHECK;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_CHECK;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_CHECK:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_CHECK:
         mask = 1 << GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
         for (i = 0; i < COMM_ENTRY_MEMBER_MAX; i++) {
@@ -738,82 +738,82 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
                         mask |= 1 << i;
                     }
                 } else {
-                    menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_CANCEL;
+                    menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_CANCEL;
                     break;
                 }
             }
         }
         if (menu->checkMask == mask) {
             if (MATH_CountPopulation(menu->readyMask) < menu->minCount) {
-                menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_CANCEL;
+                menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_CANCEL;
             } else {
-                menu->seq = COMM_ENTRY_LEADER_SEQ_SEND_START;
+                menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_START;
             }
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_SEND_CANCEL:
+    case COMM_ENTRY_LEADER_SEQUENCE_SEND_CANCEL:
         if (CommEntryMenu_SendCancel(menu->sendToAll) == TRUE) {
             menu->checkMask = menu->memberList.mask;
             menu->result = COMM_ENTRY_MENU_CANCELLED;
-            menu->seq = COMM_ENTRY_LEADER_SEQ_PRINT_ERROR;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_PRINT_ERROR;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_SEND_START:
+    case COMM_ENTRY_LEADER_SEQUENCE_SEND_START:
         if (CommEntryMenu_SendStart(menu->sendToAll) == TRUE) {
             menu->result = COMM_ENTRY_MENU_DONE;
-            menu->seq = COMM_ENTRY_LEADER_SEQ_WAIT_SYNC;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_SYNC;
             menu->readyCount = MATH_CountPopulation(menu->readyMask);
             NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_SYNC:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_SYNC:
         if (menu->readyCount != NetSystem_CountConnected() || menu->minCount > NetSystem_CountConnected()) {
             if (CommEntryMenu_SendCancel(menu->sendToAll) == TRUE) {
                 menu->checkMask = menu->memberList.mask;
                 menu->result = COMM_ENTRY_MENU_CANCELLED;
-                menu->seq = COMM_ENTRY_LEADER_SEQ_PRINT_ERROR;
+                menu->seq = COMM_ENTRY_LEADER_SEQUENCE_PRINT_ERROR;
             }
         } else if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) ==
                    TRUE) {
             menu->result = COMM_ENTRY_MENU_DONE;
-            menu->seq = COMM_ENTRY_LEADER_SEQ_END;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_END;
             // Stop the players who look for a leader from finding this one
             CommEntryMenu_GetBeacon()->gameId = 0;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_SEND_DISBAND:
+    case COMM_ENTRY_LEADER_SEQUENCE_SEND_DISBAND:
         if (CommEntryMenu_SendCancel(menu->sendToAll) == TRUE) {
             menu->checkMask = menu->memberList.mask;
             menu->result = COMM_ENTRY_MENU_CANCELLED;
-            menu->seq = COMM_ENTRY_LEADER_SEQ_WAIT_DISCONNECT;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_DISCONNECT;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_PRINT_ERROR:
+    case COMM_ENTRY_LEADER_SEQUENCE_PRINT_ERROR:
         CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].error);
-        menu->seq = COMM_ENTRY_LEADER_SEQ_WAIT_ERROR;
+        menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_ERROR;
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_ERROR:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_ERROR:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_WAIT_DISCONNECT;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_DISCONNECT;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_DISCONNECT:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_DISCONNECT:
         // Wait for the members to disconnect
         if (CommEntryMenu_AnyConnected(menu->checkMask) == FALSE) {
-            menu->seq = COMM_ENTRY_LEADER_SEQ_END;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_PRINT_NO_MEMBERS:
+    case COMM_ENTRY_LEADER_SEQUENCE_PRINT_NO_MEMBERS:
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_ThereNoMembersMulti);
-        menu->seq = COMM_ENTRY_LEADER_SEQ_WAIT_NO_MEMBERS;
+        menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_NO_MEMBERS;
         break;
-    case COMM_ENTRY_LEADER_SEQ_WAIT_NO_MEMBERS:
+    case COMM_ENTRY_LEADER_SEQUENCE_WAIT_NO_MEMBERS:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             menu->result = COMM_ENTRY_MENU_CANCELLED;
-            menu->seq = COMM_ENTRY_LEADER_SEQ_END;
+            menu->seq = COMM_ENTRY_LEADER_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_LEADER_SEQ_END:
+    case COMM_ENTRY_LEADER_SEQUENCE_END:
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
@@ -827,16 +827,16 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
 // The menu that picks a leader from the beacons heard and asks to join it
 static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
     switch (menu->seq) {
-    case COMM_ENTRY_SELECT_SEQ_PRINT_CHOOSE:
+    case COMM_ENTRY_SELECT_SEQUENCE_PRINT_CHOOSE:
         CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].chooseLeader);
         menu->seq++;
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_CHOOSE:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_CHOOSE:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             menu->seq++;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_START_SCAN:
+    case COMM_ENTRY_SELECT_SEQUENCE_START_SCAN:
         CommEntryMenu_FreeLeaderList(menu);
         CommEntryMenu_FreeWindows(menu);
         menu->list.selected = NULL;
@@ -844,42 +844,42 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         GFL_NetStartScan();
         menu->seq++;
         break;
-    case COMM_ENTRY_SELECT_SEQ_LIST:
+    case COMM_ENTRY_SELECT_SEQUENCE_LIST:
         switch (CommEntryMenu_UpdateLeaderList(menu)) {
         case COMM_ENTRY_LEADER_LIST_JOINED:
             CommEntryMenu_FreeLeaderList(menu);
             if (menu->started == TRUE) {
-                menu->seq = COMM_ENTRY_SELECT_SEQ_SYNC;
+                menu->seq = COMM_ENTRY_SELECT_SEQUENCE_SYNC;
             } else if (menu->cancelled == TRUE) {
-                menu->seq = COMM_ENTRY_SELECT_SEQ_PRINT_ERROR;
+                menu->seq = COMM_ENTRY_SELECT_SEQUENCE_PRINT_ERROR;
             } else {
                 copyVarForText(menu->wordSet, 0, &menu->list.selected->info);
                 CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_RepliedOk);
-                menu->seq = COMM_ENTRY_SELECT_SEQ_WAIT_REPLIED;
+                menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_REPLIED;
             }
             break;
         case COMM_ENTRY_LEADER_LIST_REFUSED:
             CommEntryMenu_FreeLeaderList(menu);
-            menu->seq = COMM_ENTRY_SELECT_SEQ_REFUSED;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_REFUSED;
             break;
         case COMM_ENTRY_LEADER_LIST_LEFT:
             CommEntryMenu_FreeLeaderList(menu);
-            menu->seq = COMM_ENTRY_SELECT_SEQ_CANCEL;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_CANCEL;
             break;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_REPLIED:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_REPLIED:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_PleaseWaitBButton_2);
             CommEntryMenu_CreateWindows(menu);
             menu->seq++;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_MEMBERS:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_MEMBERS:
         if (CommEntryMenu_AskLeave(menu) == COMM_ENTRY_LEAVE_YES) {
             CommEntryMenu_FreeWindows(menu);
-            CommEntryMenu_CloseYesNo(menu);
-            menu->seq = COMM_ENTRY_SELECT_SEQ_CANCEL;
+            CommEntryMenu_CloseYesNumber(menu);
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_CANCEL;
         } else {
             if (menu->sendCheckReply == TRUE && CommEntryMenu_SendCheckReply(menu->sendToAll) == TRUE) {
                 menu->sendCheckReply = FALSE;
@@ -887,43 +887,43 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
             CommEntryMenu_DrawMemberList(menu);
             if (menu->started == TRUE) {
                 CommEntryMenu_FreeWindows(menu);
-                CommEntryMenu_CloseYesNo(menu);
-                menu->seq = COMM_ENTRY_SELECT_SEQ_SYNC;
+                CommEntryMenu_CloseYesNumber(menu);
+                menu->seq = COMM_ENTRY_SELECT_SEQUENCE_SYNC;
             } else if (menu->cancelled == TRUE) {
                 CommEntryMenu_FreeWindows(menu);
-                CommEntryMenu_CloseYesNo(menu);
-                menu->seq = COMM_ENTRY_SELECT_SEQ_PRINT_ERROR;
+                CommEntryMenu_CloseYesNumber(menu);
+                menu->seq = COMM_ENTRY_SELECT_SEQUENCE_PRINT_ERROR;
             }
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_SYNC:
+    case COMM_ENTRY_SELECT_SEQUENCE_SYNC:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE) {
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_MembersHaveGatheredPlease);
         }
-        menu->seq = COMM_ENTRY_SELECT_SEQ_WAIT_SYNC;
+        menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_SYNC;
         NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_SYNC:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_SYNC:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && MsgBGPrinter_SysWinMain(menu->msgWin) != TRUE) {
             break;
         }
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) == TRUE) {
             menu->result = COMM_ENTRY_MENU_DONE;
-            menu->seq = COMM_ENTRY_SELECT_SEQ_END;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_END;
         } else if (menu->cancelled == TRUE) {
-            menu->seq = COMM_ENTRY_SELECT_SEQ_PRINT_ERROR;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_PRINT_ERROR;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_PRINT_ERROR:
+    case COMM_ENTRY_SELECT_SEQUENCE_PRINT_ERROR:
         CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].error);
-        menu->seq = COMM_ENTRY_SELECT_SEQ_WAIT_ERROR;
+        menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_ERROR;
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_ERROR:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_ERROR:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
-            menu->seq = COMM_ENTRY_SELECT_SEQ_CANCEL;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_CANCEL;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_REFUSED:
+    case COMM_ENTRY_SELECT_SEQUENCE_REFUSED:
         // The leader refused: start the network again, to pick another
         menu->netWork = GFL_NetGetWork();
         MI_CpuCopy8(GFL_NetGetInitData(), &menu->netInit, sizeof(GFLNetInitData));
@@ -931,34 +931,34 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         GFL_NetExit(NULL);
         copyVarForText(menu->wordSet, 0, &menu->replyInfo);
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_Refused);
-        menu->seq = COMM_ENTRY_SELECT_SEQ_WAIT_NET_EXIT;
+        menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_EXIT;
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_NET_EXIT:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_EXIT:
         if (GFL_NetIsEnded() == TRUE && MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
-            menu->seq = COMM_ENTRY_SELECT_SEQ_NET_INIT;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_NET_INIT;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_NET_INIT:
+    case COMM_ENTRY_SELECT_SEQUENCE_NET_INIT:
         GFL_NetInit(&menu->netInit, NULL, menu->netWork);
-        menu->seq = COMM_ENTRY_SELECT_SEQ_WAIT_NET_INIT;
+        menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_INIT;
         break;
-    case COMM_ENTRY_SELECT_SEQ_WAIT_NET_INIT:
+    case COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_INIT:
         if (GFL_NetIsInitialized() == TRUE) {
             CommEntryMenu_AddCommands(menu);
-            menu->seq = COMM_ENTRY_SELECT_SEQ_PRINT_CHOOSE;
+            menu->seq = COMM_ENTRY_SELECT_SEQUENCE_PRINT_CHOOSE;
         }
         break;
-    case COMM_ENTRY_SELECT_SEQ_CANCEL:
+    case COMM_ENTRY_SELECT_SEQUENCE_CANCEL:
         menu->result = COMM_ENTRY_MENU_CANCELLED;
-        menu->seq = COMM_ENTRY_SELECT_SEQ_END;
+        menu->seq = COMM_ENTRY_SELECT_SEQUENCE_END;
         break;
-    case COMM_ENTRY_SELECT_SEQ_END:
+    case COMM_ENTRY_SELECT_SEQUENCE_END:
         CommEntryMenu_FreeLeaderList(menu);
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
     if (GFL_NetErrCheck()) {
-        CommEntryMenu_CloseYesNo(menu);
+        CommEntryMenu_CloseYesNumber(menu);
         CommEntryMenu_FreeLeaderList(menu);
         menu->result = COMM_ENTRY_MENU_ERROR;
         return TRUE;
@@ -969,24 +969,24 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
 // The menu of a player the leader accepts without asking
 static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
     switch (menu->seq) {
-    case COMM_ENTRY_JOIN_SEQ_PRINT_WAIT:
+    case COMM_ENTRY_JOIN_SEQUENCE_PRINT_WAIT:
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_PleaseWaitBButton);
         menu->seq++;
         break;
-    case COMM_ENTRY_JOIN_SEQ_SEND_ENTRY:
+    case COMM_ENTRY_JOIN_SEQUENCE_SEND_ENTRY:
         if (CommEntryMenu_SendEntry(&menu->self, TRUE, menu->sendToAll) == TRUE) {
             menu->seq++;
         }
         break;
-    case COMM_ENTRY_JOIN_SEQ_CREATE_WINDOWS:
+    case COMM_ENTRY_JOIN_SEQUENCE_CREATE_WINDOWS:
         CommEntryMenu_CreateWindows(menu);
         menu->seq++;
         break;
-    case COMM_ENTRY_JOIN_SEQ_WAIT_MEMBERS:
+    case COMM_ENTRY_JOIN_SEQUENCE_WAIT_MEMBERS:
         if (CommEntryMenu_AskLeave(menu) == COMM_ENTRY_LEAVE_YES) {
             CommEntryMenu_FreeWindows(menu);
-            CommEntryMenu_CloseYesNo(menu);
-            menu->seq = COMM_ENTRY_JOIN_SEQ_CANCEL;
+            CommEntryMenu_CloseYesNumber(menu);
+            menu->seq = COMM_ENTRY_JOIN_SEQUENCE_CANCEL;
         } else {
             if (menu->sendCheckReply == TRUE && CommEntryMenu_SendCheckReply(menu->sendToAll) == TRUE) {
                 menu->sendCheckReply = FALSE;
@@ -994,67 +994,67 @@ static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
             CommEntryMenu_DrawMemberList(menu);
             if (menu->started == TRUE) {
                 CommEntryMenu_FreeWindows(menu);
-                CommEntryMenu_CloseYesNo(menu);
-                menu->seq = COMM_ENTRY_JOIN_SEQ_SYNC;
+                CommEntryMenu_CloseYesNumber(menu);
+                menu->seq = COMM_ENTRY_JOIN_SEQUENCE_SYNC;
             } else if (menu->cancelled == TRUE) {
                 CommEntryMenu_FreeWindows(menu);
-                CommEntryMenu_CloseYesNo(menu);
-                menu->seq = COMM_ENTRY_JOIN_SEQ_PRINT_ERROR;
+                CommEntryMenu_CloseYesNumber(menu);
+                menu->seq = COMM_ENTRY_JOIN_SEQUENCE_PRINT_ERROR;
             }
         }
         break;
-    case COMM_ENTRY_JOIN_SEQ_SYNC:
+    case COMM_ENTRY_JOIN_SEQUENCE_SYNC:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE) {
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_MembersHaveGatheredPlease);
         }
-        menu->seq = COMM_ENTRY_JOIN_SEQ_WAIT_SYNC;
+        menu->seq = COMM_ENTRY_JOIN_SEQUENCE_WAIT_SYNC;
         NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         break;
-    case COMM_ENTRY_JOIN_SEQ_WAIT_SYNC:
+    case COMM_ENTRY_JOIN_SEQUENCE_WAIT_SYNC:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && MsgBGPrinter_SysWinMain(menu->msgWin) != TRUE) {
             break;
         }
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) == TRUE) {
             menu->result = COMM_ENTRY_MENU_DONE;
-            menu->seq = COMM_ENTRY_JOIN_SEQ_END;
+            menu->seq = COMM_ENTRY_JOIN_SEQUENCE_END;
         } else if (menu->cancelled == TRUE) {
-            menu->seq = COMM_ENTRY_JOIN_SEQ_PRINT_ERROR;
+            menu->seq = COMM_ENTRY_JOIN_SEQUENCE_PRINT_ERROR;
         }
         break;
-    case COMM_ENTRY_JOIN_SEQ_PRINT_ERROR:
+    case COMM_ENTRY_JOIN_SEQUENCE_PRINT_ERROR:
         CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].error);
-        menu->seq = COMM_ENTRY_JOIN_SEQ_WAIT_ERROR;
+        menu->seq = COMM_ENTRY_JOIN_SEQUENCE_WAIT_ERROR;
         break;
-    case COMM_ENTRY_JOIN_SEQ_WAIT_ERROR:
+    case COMM_ENTRY_JOIN_SEQUENCE_WAIT_ERROR:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             menu->result = COMM_ENTRY_MENU_CANCELLED;
-            menu->seq = COMM_ENTRY_JOIN_SEQ_END;
+            menu->seq = COMM_ENTRY_JOIN_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_JOIN_SEQ_REFUSED:
+    case COMM_ENTRY_JOIN_SEQUENCE_REFUSED:
         // Nothing sets steps 8 and 9, the leader's refusal as CommEntryMenu_UpdateAskToJoin has it. The leader
         // list's selected leader they print is NULL in this menu, which never creates the list
         GFL_NetExit(NULL);
         copyVarForText(menu->wordSet, 0, &menu->list.selected->info);
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_Refused);
-        menu->seq = COMM_ENTRY_JOIN_SEQ_WAIT_REFUSED;
+        menu->seq = COMM_ENTRY_JOIN_SEQUENCE_WAIT_REFUSED;
         break;
-    case COMM_ENTRY_JOIN_SEQ_WAIT_REFUSED:
+    case COMM_ENTRY_JOIN_SEQUENCE_WAIT_REFUSED:
         if (GFL_NetIsEnded() == TRUE && MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             menu->result = COMM_ENTRY_MENU_REFUSED;
-            menu->seq = COMM_ENTRY_JOIN_SEQ_END;
+            menu->seq = COMM_ENTRY_JOIN_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_JOIN_SEQ_CANCEL:
+    case COMM_ENTRY_JOIN_SEQUENCE_CANCEL:
         menu->result = COMM_ENTRY_MENU_CANCELLED;
-        menu->seq = COMM_ENTRY_JOIN_SEQ_END;
+        menu->seq = COMM_ENTRY_JOIN_SEQUENCE_END;
         break;
-    case COMM_ENTRY_JOIN_SEQ_END:
+    case COMM_ENTRY_JOIN_SEQUENCE_END:
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
     if (GFL_NetErrCheck()) {
-        CommEntryMenu_CloseYesNo(menu);
+        CommEntryMenu_CloseYesNumber(menu);
         menu->result = COMM_ENTRY_MENU_ERROR;
         return TRUE;
     }
@@ -1064,47 +1064,47 @@ static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
 // The menu of a player who asks the leader to join
 static BOOL CommEntryMenu_UpdateAskToJoin(CommEntryMenu *menu) {
     switch (menu->seq) {
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_PRINT_WAIT:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_PRINT_WAIT:
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_PleaseWaitBButton);
         menu->seq++;
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_SEND_ENTRY:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_SEND_ENTRY:
         menu->reply = COMM_ENTRY_REPLY_NONE;
         if (CommEntryMenu_SendEntry(&menu->self, FALSE, menu->sendToAll) == TRUE) {
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_REPLY;
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REPLY;
         }
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_REPLY:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REPLY:
         if (CommEntryMenu_AskLeave(menu) == COMM_ENTRY_LEAVE_YES) {
             CommEntryMenu_FreeWindows(menu);
             // The window is closed twice, and the second call does nothing
-            CommEntryMenu_CloseYesNo(menu);
-            CommEntryMenu_CloseYesNo(menu);
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_CANCEL;
+            CommEntryMenu_CloseYesNumber(menu);
+            CommEntryMenu_CloseYesNumber(menu);
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CANCEL;
         } else if (menu->reply == COMM_ENTRY_REPLY_ACCEPTED) {
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_CREATE_WINDOWS;
-            CommEntryMenu_CloseYesNo(menu);
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CREATE_WINDOWS;
+            CommEntryMenu_CloseYesNumber(menu);
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_AwaitingParticipatingMembersB);
         } else if (menu->reply == COMM_ENTRY_REPLY_REFUSED) {
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_REFUSED;
-            CommEntryMenu_CloseYesNo(menu);
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_REFUSED;
+            CommEntryMenu_CloseYesNumber(menu);
         } else if (menu->started == TRUE) {
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_SYNC;
-            CommEntryMenu_CloseYesNo(menu);
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_SYNC;
+            CommEntryMenu_CloseYesNumber(menu);
         } else if (menu->cancelled == TRUE) {
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_CANCEL;
-            CommEntryMenu_CloseYesNo(menu);
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CANCEL;
+            CommEntryMenu_CloseYesNumber(menu);
         }
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_CREATE_WINDOWS:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CREATE_WINDOWS:
         CommEntryMenu_CreateWindows(menu);
         menu->seq++;
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_MEMBERS:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_MEMBERS:
         if (CommEntryMenu_AskLeave(menu) == COMM_ENTRY_LEAVE_YES) {
             CommEntryMenu_FreeWindows(menu);
-            CommEntryMenu_CloseYesNo(menu);
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_CANCEL;
+            CommEntryMenu_CloseYesNumber(menu);
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CANCEL;
         } else {
             if (menu->sendCheckReply == TRUE && CommEntryMenu_SendCheckReply(menu->sendToAll) == TRUE) {
                 menu->sendCheckReply = FALSE;
@@ -1112,65 +1112,65 @@ static BOOL CommEntryMenu_UpdateAskToJoin(CommEntryMenu *menu) {
             CommEntryMenu_DrawMemberList(menu);
             if (menu->started == TRUE) {
                 CommEntryMenu_FreeWindows(menu);
-                CommEntryMenu_CloseYesNo(menu);
-                menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_SYNC;
+                CommEntryMenu_CloseYesNumber(menu);
+                menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_SYNC;
             } else if (menu->cancelled == TRUE) {
                 CommEntryMenu_FreeWindows(menu);
-                CommEntryMenu_CloseYesNo(menu);
-                menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_PRINT_ERROR;
+                CommEntryMenu_CloseYesNumber(menu);
+                menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_PRINT_ERROR;
             }
         }
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_SYNC:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_SYNC:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE) {
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_MembersHaveGatheredPlease);
         }
-        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_SYNC;
+        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_SYNC;
         NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_SYNC:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_SYNC:
         if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && MsgBGPrinter_SysWinMain(menu->msgWin) != TRUE) {
             break;
         }
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) == TRUE) {
             menu->result = COMM_ENTRY_MENU_DONE;
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_END;
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END;
         } else if (menu->cancelled == TRUE) {
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_PRINT_ERROR;
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_PRINT_ERROR;
         }
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_PRINT_ERROR:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_PRINT_ERROR:
         CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].error);
-        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_ERROR;
+        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_ERROR;
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_ERROR:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_ERROR:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             menu->result = COMM_ENTRY_MENU_CANCELLED;
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_END;
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_REFUSED:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_REFUSED:
         GFL_NetExit(NULL);
         copyVarForText(menu->wordSet, 0, &menu->replyInfo);
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_Refused);
-        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_REFUSED;
+        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REFUSED;
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_WAIT_REFUSED:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REFUSED:
         if (GFL_NetIsEnded() == TRUE && MsgBGPrinter_SysWinMain(menu->msgWin) == TRUE) {
             menu->result = COMM_ENTRY_MENU_REFUSED;
-            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_END;
+            menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END;
         }
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_CANCEL:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_CANCEL:
         menu->result = COMM_ENTRY_MENU_CANCELLED;
-        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQ_END;
+        menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END;
         break;
-    case COMM_ENTRY_ASK_TO_JOIN_SEQ_END:
+    case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END:
         CommEntryMenu_FreeWindows(menu);
         return TRUE;
     }
     if (GFL_NetErrCheck()) {
-        CommEntryMenu_CloseYesNo(menu);
+        CommEntryMenu_CloseYesNumber(menu);
         menu->result = COMM_ENTRY_MENU_ERROR;
         return TRUE;
     }
@@ -1255,14 +1255,14 @@ static void CommEntryMenu_DrawMembers(CommEntryMenu *menu) {
     if (menu->shownCount != count && CommEntryMenu_PrintCount(menu, count) == TRUE) {
         menu->shownCount = count;
         if (menu->mode == COMM_ENTRY_MENU_MUSICAL && count == 1) {
-            menu->showWaitMsg = TRUE;
+            menu->showWaitMessage = TRUE;
         }
     }
-    if (menu->showWaitMsg == TRUE && CommEntryMenu_IsIdle(menu) == TRUE && menu->yesNo.window == NULL) {
+    if (menu->showWaitMessage == TRUE && CommEntryMenu_IsIdle(menu) == TRUE && menu->yesNo.window == NULL) {
         if (count == 1) {
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_AwaitingParticipatingMembersB);
         }
-        menu->showWaitMsg = FALSE;
+        menu->showWaitMessage = FALSE;
     }
 }
 
@@ -1306,21 +1306,21 @@ static BOOL CommEntryMenu_QueueAsk(CommEntryMenu *menu, CommEntryMember *member)
 // Asks the leader whether to add the player who contacted it
 static void CommEntryMenu_UpdateAsk(CommEntryMenu *menu) {
     CommEntryMember *asked = &menu->asked;
-    CommEntryYesNo *yesNo = &menu->yesNo;
+    CommEntryYesNumber *yesNo = &menu->yesNo;
     u8 i;
 
     if (menu->asking != FALSE && MsgBGPrinter_SysWinMain(menu->msgWin) != FALSE) {
         switch (yesNo->seq) {
-        case COMM_ENTRY_ASK_SEQ_PRINT:
+        case COMM_ENTRY_ASK_SEQUENCE_PRINT:
             copyVarForText(menu->wordSet, 0, &asked->info);
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_HasContactedAddGroup);
             yesNo->seq++;
             return;
-        case COMM_ENTRY_ASK_SEQ_OPEN:
+        case COMM_ENTRY_ASK_SEQUENCE_OPEN:
             yesNo->window = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(menu->field), 0);
             yesNo->seq++;
             return;
-        case COMM_ENTRY_ASK_SEQ_ANSWER: {
+        case COMM_ENTRY_ASK_SEQUENCE_ANSWER: {
             u32 answer = MsgBGPrinter_YesNoMenuMain(yesNo->window);
 
             if (answer != MSGBG_YES_NO_WAITING) {
@@ -1347,16 +1347,16 @@ static void CommEntryMenu_UpdateAsk(CommEntryMenu *menu) {
             }
             break;
         }
-        case COMM_ENTRY_ASK_SEQ_DONE:
+        case COMM_ENTRY_ASK_SEQUENCE_DONE:
             menu->asking = FALSE;
-            yesNo->seq = COMM_ENTRY_ASK_SEQ_PRINT;
+            yesNo->seq = COMM_ENTRY_ASK_SEQUENCE_PRINT;
             CommEntryMenu_UpdateEntries(menu);
             if (menu->asking == FALSE) {
                 if (CommEntryMenu_CountAccepted(menu) > 1 && menu->mode == COMM_ENTRY_MENU_MUSICAL) {
-                    menu->nextMsg = CommunicationEntryMenu_Text_WhenGroupReadyButton;
+                    menu->nextMessage = CommunicationEntryMenu_Text_WhenGroupReadyButton;
                     return;
                 }
-                menu->nextMsg = CommunicationEntryMenu_Text_AwaitingParticipatingMembersB;
+                menu->nextMessage = CommunicationEntryMenu_Text_AwaitingParticipatingMembersB;
             }
             break;
         }
@@ -1365,22 +1365,22 @@ static void CommEntryMenu_UpdateAsk(CommEntryMenu *menu) {
 
 // Asks the leader whether the group is OK
 static u32 CommEntryMenu_AskGroupOk(CommEntryMenu *menu) {
-    CommEntryYesNo *yesNo = &menu->yesNo;
+    CommEntryYesNumber *yesNo = &menu->yesNo;
     u32 answer;
 
     if (MsgBGPrinter_SysWinMain(menu->msgWin) == FALSE) {
         return COMM_ENTRY_ASK_PENDING;
     }
     switch (yesNo->seq) {
-    case COMM_ENTRY_ASK_SEQ_PRINT:
+    case COMM_ENTRY_ASK_SEQUENCE_PRINT:
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_GroupOk);
         yesNo->seq++;
         break;
-    case COMM_ENTRY_ASK_SEQ_OPEN:
+    case COMM_ENTRY_ASK_SEQUENCE_OPEN:
         yesNo->window = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(menu->field), 0);
         yesNo->seq++;
         break;
-    case COMM_ENTRY_ASK_SEQ_ANSWER:
+    case COMM_ENTRY_ASK_SEQUENCE_ANSWER:
         // A member who joined or left while asking makes it a no
         if (CommEntryMenu_StatesUnchanged(menu) == FALSE) {
             answer = MSGBG_YES_NO_NO;
@@ -1392,33 +1392,33 @@ static u32 CommEntryMenu_AskGroupOk(CommEntryMenu *menu) {
         }
         MsgBGPrinter_DeleteMenuFunc(yesNo->window);
         yesNo->window = NULL;
-        yesNo->seq = COMM_ENTRY_ASK_SEQ_PRINT;
+        yesNo->seq = COMM_ENTRY_ASK_SEQUENCE_PRINT;
         if (answer == MSGBG_YES_NO_YES) {
             return COMM_ENTRY_ASK_YES;
         }
-        return COMM_ENTRY_ASK_NO;
+        return COMM_ENTRY_ASK_NUMBER;
     }
     return COMM_ENTRY_ASK_PENDING;
 }
 
 // Asks the leader whether to cancel
 static u32 CommEntryMenu_AskCancel(CommEntryMenu *menu) {
-    CommEntryYesNo *yesNo = &menu->yesNo;
+    CommEntryYesNumber *yesNo = &menu->yesNo;
     u32 answer;
 
     if (MsgBGPrinter_SysWinMain(menu->msgWin) == FALSE) {
         return COMM_ENTRY_ASK_PENDING;
     }
     switch (yesNo->seq) {
-    case COMM_ENTRY_CANCEL_SEQ_PRINT:
+    case COMM_ENTRY_CANCEL_SEQUENCE_PRINT:
         CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].cancelAsk);
         yesNo->seq++;
         break;
-    case COMM_ENTRY_CANCEL_SEQ_OPEN:
+    case COMM_ENTRY_CANCEL_SEQUENCE_OPEN:
         yesNo->window = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(menu->field), 0);
         yesNo->seq++;
         break;
-    case COMM_ENTRY_CANCEL_SEQ_ANSWER:
+    case COMM_ENTRY_CANCEL_SEQUENCE_ANSWER:
         answer = MsgBGPrinter_YesNoMenuMain(yesNo->window);
         if (answer == MSGBG_YES_NO_WAITING) {
             break;
@@ -1426,22 +1426,22 @@ static u32 CommEntryMenu_AskCancel(CommEntryMenu *menu) {
         MsgBGPrinter_DeleteMenuFunc(yesNo->window);
         yesNo->window = NULL;
         if (answer == MSGBG_YES_NO_NO) {
-            yesNo->result = COMM_ENTRY_ASK_NO;
-            yesNo->seq = COMM_ENTRY_CANCEL_SEQ_KEEP;
+            yesNo->result = COMM_ENTRY_ASK_NUMBER;
+            yesNo->seq = COMM_ENTRY_CANCEL_SEQUENCE_KEEP;
         } else if (CommEntryMenu_CountAccepted(menu) <= 1) {
             CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].cancelled);
-            yesNo->seq = COMM_ENTRY_CANCEL_SEQ_CANCEL;
+            yesNo->seq = COMM_ENTRY_CANCEL_SEQUENCE_CANCEL;
         } else {
             // Members have joined: ask again, since they will be disbanded
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_IfLeaderDropsOut);
             yesNo->seq++;
         }
         break;
-    case COMM_ENTRY_CANCEL_SEQ_OPEN_AGAIN:
+    case COMM_ENTRY_CANCEL_SEQUENCE_OPEN_AGAIN:
         yesNo->window = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(menu->field), 0);
         yesNo->seq++;
         break;
-    case COMM_ENTRY_CANCEL_SEQ_ANSWER_AGAIN:
+    case COMM_ENTRY_CANCEL_SEQUENCE_ANSWER_AGAIN:
         answer = MsgBGPrinter_YesNoMenuMain(yesNo->window);
         if (answer == MSGBG_YES_NO_WAITING) {
             break;
@@ -1452,28 +1452,28 @@ static u32 CommEntryMenu_AskCancel(CommEntryMenu *menu) {
             CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].cancelled);
             yesNo->seq++;
         } else {
-            yesNo->result = COMM_ENTRY_ASK_NO;
-            yesNo->seq = COMM_ENTRY_CANCEL_SEQ_KEEP;
+            yesNo->result = COMM_ENTRY_ASK_NUMBER;
+            yesNo->seq = COMM_ENTRY_CANCEL_SEQUENCE_KEEP;
         }
         break;
-    case COMM_ENTRY_CANCEL_SEQ_CANCEL:
-        yesNo->seq = COMM_ENTRY_CANCEL_SEQ_END;
+    case COMM_ENTRY_CANCEL_SEQUENCE_CANCEL:
+        yesNo->seq = COMM_ENTRY_CANCEL_SEQUENCE_END;
         yesNo->result = COMM_ENTRY_ASK_YES;
         break;
-    case COMM_ENTRY_CANCEL_SEQ_KEEP:
+    case COMM_ENTRY_CANCEL_SEQUENCE_KEEP:
         if (CommEntryMenu_CountAccepted(menu) > 1 && menu->mode == COMM_ENTRY_MENU_MUSICAL) {
-            menu->nextMsg = CommunicationEntryMenu_Text_WhenGroupReadyButton;
+            menu->nextMessage = CommunicationEntryMenu_Text_WhenGroupReadyButton;
         } else {
-            menu->nextMsg = CommunicationEntryMenu_Text_AwaitingParticipatingMembersB;
+            menu->nextMessage = CommunicationEntryMenu_Text_AwaitingParticipatingMembersB;
         }
-        yesNo->seq = COMM_ENTRY_CANCEL_SEQ_END;
+        yesNo->seq = COMM_ENTRY_CANCEL_SEQUENCE_END;
         break;
-    case COMM_ENTRY_CANCEL_SEQ_END:
+    case COMM_ENTRY_CANCEL_SEQUENCE_END:
         if (yesNo->window) {
             MsgBGPrinter_DeleteMenuFunc(yesNo->window);
             yesNo->window = NULL;
         }
-        yesNo->seq = COMM_ENTRY_CANCEL_SEQ_PRINT;
+        yesNo->seq = COMM_ENTRY_CANCEL_SEQUENCE_PRINT;
         return yesNo->result;
     }
     return COMM_ENTRY_ASK_PENDING;
@@ -1538,7 +1538,7 @@ static void CommEntryMenu_CreateWindows(CommEntryMenu *menu) {
     if (menu->kind != COMM_ENTRY_MENU_LEADER) {
         bottom = 14;
     }
-    menu->membersWin = FieldMsgBG_CreateMoneyWin(messageBGSystem, menu->msgData, 2, 6, 18, bottom - 6);
+    menu->membersWindow = FieldMsgBG_CreateMoneyWin(messageBGSystem, menu->msgData, 2, 6, 18, bottom - 6);
     menu->titleWin = FieldMsgBG_CreateMoneyWin(messageBGSystem, menu->msgData, 2, 1, 28, 2);
     MsgBGPrinter_MsgWinPrintMsg(menu->titleWin, 0, 0, sCommEntryMessages[menu->mode].title);
 }
@@ -1550,20 +1550,20 @@ static void CommEntryMenu_FreeWindows(CommEntryMenu *menu) {
         MsgBGPrinter_DeleteMsgWin(menu->titleWin);
         menu->titleWin = NULL;
     }
-    if (menu->membersWin != NULL) {
-        MsgBGPrinter_DeleteMsgWin(menu->membersWin);
-        menu->membersWin = NULL;
+    if (menu->membersWindow != NULL) {
+        MsgBGPrinter_DeleteMsgWin(menu->membersWindow);
+        menu->membersWindow = NULL;
     }
     MsgBGPrinter_ClearPrintQue(messageBGSystem);
 }
 
 // Prints how many more players can join or are needed
 static BOOL CommEntryMenu_PrintCount(CommEntryMenu *menu, int count) {
-    if (menu->membersWin != NULL && MsgBGPrinter_IsMsgWinTransDone(menu->membersWin) == TRUE) {
-        MsgBGPrinter_FillMsgWin(menu->membersWin, 0, 64, 144, 80);
+    if (menu->membersWindow != NULL && MsgBGPrinter_IsMsgWinTransDone(menu->membersWindow) == TRUE) {
+        MsgBGPrinter_FillMsgWin(menu->membersWindow, 0, 64, 144, 80);
         WordSetNumber(menu->wordSet, 0, menu->maxCount - count, 1, 0, TRUE);
         GFL_WordSetFormatStrbuf(menu->wordSet, menu->countBuf, menu->countFmt);
-        MsgBGPrinter_MsgWinPrintStr(menu->membersWin, 0, 64, menu->countBuf);
+        MsgBGPrinter_MsgWinPrintStr(menu->membersWindow, 0, 64, menu->countBuf);
         return TRUE;
     }
     return FALSE;
@@ -1587,17 +1587,17 @@ static void CommEntryMenu_ClearMember(CommEntryMenu *menu, CommEntryMember *memb
 }
 
 static void CommEntryMenu_PrintMember(CommEntryMenu *menu, PlayerInfo *info, u8 row) {
-    if (menu->membersWin != NULL) {
+    if (menu->membersWindow != NULL) {
         copyVarForText(menu->wordSet, 0, info);
         WordSetNumber(menu->wordSet, 1, getTrainerID(info), 5, 2, TRUE);
         GFL_WordSetFormatStrbuf(menu->wordSet, menu->memberBuf, menu->memberFmt);
-        MsgBGPrinter_MsgWinPrintStr(menu->membersWin, 0, row << 4, menu->memberBuf);
+        MsgBGPrinter_MsgWinPrintStr(menu->membersWindow, 0, row << 4, menu->memberBuf);
     }
 }
 
 static void CommEntryMenu_ClearRow(CommEntryMenu *menu, int row) {
-    if (menu->membersWin != NULL) {
-        MsgBGPrinter_FillMsgWin(menu->membersWin, 0, row << 4, 144, 16);
+    if (menu->membersWindow != NULL) {
+        MsgBGPrinter_FillMsgWin(menu->membersWindow, 0, row << 4, 144, 16);
     }
 }
 
@@ -1618,10 +1618,10 @@ static void CommEntryMenu_DrawMemberList(CommEntryMenu *menu) {
 
 static void CommEntryMenu_PrintMessage(CommEntryMenu *menu, int msgId) {
     if (msgId != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB ||
-        menu->lastMsg != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB) {
+        menu->lastMessage != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB) {
         StrBuf *str;
 
-        menu->lastMsg = msgId;
+        menu->lastMessage = msgId;
         str = GFL_MsgDataLoadStrbufNew(menu->msgData, msgId);
         GFL_WordSetFormatStrbuf(menu->wordSet, menu->msgBuf, str);
         GFL_StrBufFree(str);
@@ -1686,7 +1686,7 @@ static void CommEntryMenu_CreateLeaderList(CommEntryMenu *menu) {
     menu->list.options = InitListMenuOptionHeap(COMM_ENTRY_LEADER_MAX, menu->heapId);
     CommEntryMenu_BuildLeaderOptions(menu);
     menu->list.menu = MsgBGPrinter_CreateMenuFunc(messageBGSystem, &sLeaderListRequest, menu->list.options);
-    menu->list.seq = COMM_ENTRY_LIST_SEQ_PICK;
+    menu->list.seq = COMM_ENTRY_LIST_SEQUENCE_PICK;
 }
 
 static void CommEntryMenu_FreeLeaderList(CommEntryMenu *menu) {
@@ -1699,17 +1699,17 @@ static void CommEntryMenu_FreeLeaderList(CommEntryMenu *menu) {
 
 // Lets the player pick a leader and asks it
 static u32 CommEntryMenu_UpdateLeaderList(CommEntryMenu *menu) {
-    CommEntryYesNo *yesNo = &menu->yesNo;
+    CommEntryYesNumber *yesNo = &menu->yesNo;
     CommEntryLeaderList *list = &menu->list;
 
     switch (list->seq) {
-    case COMM_ENTRY_LIST_SEQ_PICK:
+    case COMM_ENTRY_LIST_SEQUENCE_PICK:
         if (list->selected == NULL) {
             CommEntryMenu_AgeLeaders(menu);
             CommEntryMenu_ScanBeacons(menu);
             if (CommEntryMenu_UpdateLeaderListInput(menu) == FALSE) {
                 list->result = COMM_ENTRY_LEADER_LIST_LEFT;
-                list->seq = COMM_ENTRY_LIST_SEQ_END;
+                list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
             } else if (menu->list.changed == TRUE) {
                 CommEntryMenu_BuildLeaderOptions(menu);
                 MsgBGPrinter_RewriteMenuFunc(menu->list.menu);
@@ -1722,57 +1722,57 @@ static u32 CommEntryMenu_UpdateLeaderList(CommEntryMenu *menu) {
         } else {
             if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
                 list->prevSeq = list->seq;
-                list->seq = COMM_ENTRY_LIST_SEQ_ASK_LEAVE;
+                list->seq = COMM_ENTRY_LIST_SEQUENCE_ASK_LEAVE;
             }
             list->timer++;
             if (list->timer < COMM_ENTRY_ANSWER_TIMEOUT) {
                 break;
             }
-            list->seq = COMM_ENTRY_LIST_SEQ_WAIT_PROBLEM;
+            list->seq = COMM_ENTRY_LIST_SEQUENCE_WAIT_PROBLEM;
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_ThereAppearsProblem);
         }
         break;
-    case COMM_ENTRY_LIST_SEQ_SEND_ENTRY:
+    case COMM_ENTRY_LIST_SEQUENCE_SEND_ENTRY:
         if (NetHandle_IsNegotiated(NetHandle_GetOwn()) == TRUE) {
             menu->reply = COMM_ENTRY_REPLY_NONE;
             if (CommEntryMenu_SendEntry(&menu->self, FALSE, menu->sendToAll) == TRUE) {
-                list->seq = COMM_ENTRY_LIST_SEQ_WAIT_REPLY;
+                list->seq = COMM_ENTRY_LIST_SEQUENCE_WAIT_REPLY;
             }
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             list->prevSeq = list->seq;
-            list->seq = COMM_ENTRY_LIST_SEQ_ASK_LEAVE;
+            list->seq = COMM_ENTRY_LIST_SEQUENCE_ASK_LEAVE;
         }
         if (menu->cancelled != TRUE) {
             break;
         }
         list->result = COMM_ENTRY_LEADER_LIST_JOINED;
-        list->seq = COMM_ENTRY_LIST_SEQ_END;
+        list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
         break;
-    case COMM_ENTRY_LIST_SEQ_WAIT_REPLY:
+    case COMM_ENTRY_LIST_SEQUENCE_WAIT_REPLY:
         if (menu->reply == COMM_ENTRY_REPLY_ACCEPTED) {
             list->result = COMM_ENTRY_LEADER_LIST_JOINED;
-            list->seq = COMM_ENTRY_LIST_SEQ_END;
+            list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
         } else if (menu->reply == COMM_ENTRY_REPLY_REFUSED) {
             list->result = COMM_ENTRY_LEADER_LIST_REFUSED;
-            list->seq = COMM_ENTRY_LIST_SEQ_END;
+            list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             list->prevSeq = list->seq;
-            list->seq = COMM_ENTRY_LIST_SEQ_ASK_LEAVE;
+            list->seq = COMM_ENTRY_LIST_SEQUENCE_ASK_LEAVE;
         }
         if (menu->cancelled != TRUE) {
             break;
         }
         list->result = COMM_ENTRY_LEADER_LIST_JOINED;
-        list->seq = COMM_ENTRY_LIST_SEQ_END;
+        list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
         break;
-    case COMM_ENTRY_LIST_SEQ_END:
+    case COMM_ENTRY_LIST_SEQUENCE_END:
         return list->result;
-    case COMM_ENTRY_LIST_SEQ_ASK_LEAVE:
+    case COMM_ENTRY_LIST_SEQUENCE_ASK_LEAVE:
         CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_WantLeaveGroup);
         yesNo->window = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(menu->field), 0);
-        list->seq = COMM_ENTRY_LIST_SEQ_ANSWER_LEAVE;
+        list->seq = COMM_ENTRY_LIST_SEQUENCE_ANSWER_LEAVE;
         break;
-    case COMM_ENTRY_LIST_SEQ_ANSWER_LEAVE: {
+    case COMM_ENTRY_LIST_SEQUENCE_ANSWER_LEAVE: {
         u32 answer = MsgBGPrinter_YesNoMenuMain(yesNo->window);
 
         // The leader checked on the members: stay
@@ -1786,7 +1786,7 @@ static u32 CommEntryMenu_UpdateLeaderList(CommEntryMenu *menu) {
             MsgBGPrinter_DeleteMenuFunc(yesNo->window);
             yesNo->window = NULL;
             list->result = COMM_ENTRY_LEADER_LIST_JOINED;
-            list->seq = COMM_ENTRY_LIST_SEQ_END;
+            list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
             break;
         }
         MsgBGPrinter_DeleteMenuFunc(yesNo->window);
@@ -1800,15 +1800,15 @@ static u32 CommEntryMenu_UpdateLeaderList(CommEntryMenu *menu) {
             break;
         }
         list->result = COMM_ENTRY_LEADER_LIST_LEFT;
-        list->seq = COMM_ENTRY_LIST_SEQ_END;
+        list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
         break;
     }
-    case COMM_ENTRY_LIST_SEQ_WAIT_PROBLEM:
+    case COMM_ENTRY_LIST_SEQUENCE_WAIT_PROBLEM:
         if (MsgBGPrinter_SysWinMain(menu->msgWin) != TRUE) {
             break;
         }
         list->result = COMM_ENTRY_LEADER_LIST_LEFT;
-        list->seq = COMM_ENTRY_LIST_SEQ_END;
+        list->seq = COMM_ENTRY_LIST_SEQUENCE_END;
         break;
     }
     return COMM_ENTRY_LEADER_LIST_RUNNING;
@@ -1931,17 +1931,17 @@ static void CommEntryMenu_BuildLeaderOptions(CommEntryMenu *menu) {
 
 // Asks whether to leave the group when the player presses B
 static u32 CommEntryMenu_AskLeave(CommEntryMenu *menu) {
-    CommEntryYesNo *yesNo = &menu->yesNo;
+    CommEntryYesNumber *yesNo = &menu->yesNo;
 
     switch (yesNo->seq) {
-    case COMM_ENTRY_LEAVE_SEQ_WAIT_B:
+    case COMM_ENTRY_LEAVE_SEQUENCE_WAIT_B:
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             yesNo->window = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(menu->field), 0);
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_WantLeaveGroup);
-            yesNo->seq = COMM_ENTRY_LEAVE_SEQ_ANSWER;
+            yesNo->seq = COMM_ENTRY_LEAVE_SEQUENCE_ANSWER;
         }
         break;
-    case COMM_ENTRY_LEAVE_SEQ_ANSWER: {
+    case COMM_ENTRY_LEAVE_SEQUENCE_ANSWER: {
         u32 answer = MsgBGPrinter_YesNoMenuMain(yesNo->window);
 
         if (MsgBGPrinter_IsPrintQueFinished(Field_GetMsgBGSys(menu->field)) == TRUE && menu->checked == TRUE) {
@@ -1951,7 +1951,7 @@ static u32 CommEntryMenu_AskLeave(CommEntryMenu *menu) {
             MsgBGPrinter_DeleteMenuFunc(yesNo->window);
             yesNo->window = NULL;
             if (answer == MSGBG_YES_NO_NO) {
-                yesNo->seq = COMM_ENTRY_LEAVE_SEQ_WAIT_B;
+                yesNo->seq = COMM_ENTRY_LEAVE_SEQUENCE_WAIT_B;
                 CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_PleaseWaitBButton_2);
             } else {
                 return COMM_ENTRY_LEAVE_YES;
@@ -1963,14 +1963,14 @@ static u32 CommEntryMenu_AskLeave(CommEntryMenu *menu) {
     return COMM_ENTRY_LEAVE_NONE;
 }
 
-static void CommEntryMenu_CloseYesNo(CommEntryMenu *menu) {
-    CommEntryYesNo *yesNo = &menu->yesNo;
+static void CommEntryMenu_CloseYesNumber(CommEntryMenu *menu) {
+    CommEntryYesNumber *yesNo = &menu->yesNo;
 
     if (yesNo->window != NULL) {
         MsgBGPrinter_DeleteMenuFunc(yesNo->window);
         yesNo->window = NULL;
     }
-    yesNo->seq = COMM_ENTRY_ASK_SEQ_PRINT;
+    yesNo->seq = COMM_ENTRY_ASK_SEQUENCE_PRINT;
 }
 
 static void CommEntryMenu_SetReply(CommEntryMenu *menu, u32 reply, const PlayerInfo *info) {
@@ -1995,11 +1995,11 @@ static BOOL CommEntryMenu_AnyConnected(u32 mask) {
 }
 
 static void CommEntryMenu_AddCommands(CommEntryMenu *menu) {
-    NetCommand_AddTable(COMM_ENTRY_CMD_ENTRY, sCommEntryNetCommands, NELEMS(sCommEntryNetCommands), menu);
+    NetCommand_AddTable(COMM_ENTRY_COMMAND_ENTRY, sCommEntryNetCommands, NELEMS(sCommEntryNetCommands), menu);
 }
 
 static void CommEntryMenu_RemoveCommands(void) {
-    NetCommand_RemoveTable(COMM_ENTRY_CMD_ENTRY);
+    NetCommand_RemoveTable(COMM_ENTRY_COMMAND_ENTRY);
 }
 
 static void *CommEntryMenu_GetMemberListRecvBuffer(int netId, void *work, int size) {
@@ -2020,11 +2020,11 @@ static BOOL CommEntryMenu_SendEntry(const PlayerInfo *info, u8 autoAccept, BOOL 
     OS_GetMacAddress(packet.mac);
     packet.autoAccept = autoAccept;
     if (toAll == TRUE) {
-        return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), GFL_NET_NETID_SERVER, COMM_ENTRY_CMD_ENTRY,
+        return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), GFL_NET_NETID_SERVER, COMM_ENTRY_COMMAND_ENTRY,
                                            sizeof(packet), &packet, 0, FALSE, FALSE);
     }
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, COMM_ENTRY_CMD_ENTRY, sizeof(packet), &packet, 0, FALSE,
-                                       FALSE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, COMM_ENTRY_COMMAND_ENTRY, sizeof(packet), &packet, 0,
+                                       FALSE, FALSE);
 }
 
 static void CommEntryMenu_RecvAccept(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2033,11 +2033,11 @@ static void CommEntryMenu_RecvAccept(int netId, int size, const void *data, void
 
 static BOOL CommEntryMenu_SendAccept(u8 netId, BOOL toAll, PlayerInfo *info) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommandToMachine(NetHandle_Get(GFL_NET_NETID_SERVER), netId, COMM_ENTRY_CMD_ACCEPT,
+        return GFL_NetSendCommandToMachine(NetHandle_Get(GFL_NET_NETID_SERVER), netId, COMM_ENTRY_COMMAND_ACCEPT,
                                            PlayerInfo_GetSize(), info, 0, FALSE, FALSE);
     }
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), netId, COMM_ENTRY_CMD_ACCEPT, PlayerInfo_GetSize(), info, 0,
-                                       FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), netId, COMM_ENTRY_COMMAND_ACCEPT, PlayerInfo_GetSize(), info,
+                                       0, FALSE, FALSE);
 }
 
 static void CommEntryMenu_RecvRefuse(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2046,11 +2046,11 @@ static void CommEntryMenu_RecvRefuse(int netId, int size, const void *data, void
 
 static BOOL CommEntryMenu_SendRefuse(u8 netId, BOOL toAll, PlayerInfo *info) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommandToMachine(NetHandle_Get(GFL_NET_NETID_SERVER), netId, COMM_ENTRY_CMD_REFUSE,
+        return GFL_NetSendCommandToMachine(NetHandle_Get(GFL_NET_NETID_SERVER), netId, COMM_ENTRY_COMMAND_REFUSE,
                                            PlayerInfo_GetSize(), info, 0, FALSE, FALSE);
     }
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), netId, COMM_ENTRY_CMD_REFUSE, PlayerInfo_GetSize(), info, 0,
-                                       FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), netId, COMM_ENTRY_COMMAND_REFUSE, PlayerInfo_GetSize(), info,
+                                       0, FALSE, FALSE);
 }
 
 static void CommEntryMenu_RecvCheck(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2059,9 +2059,9 @@ static void CommEntryMenu_RecvCheck(int netId, int size, const void *data, void 
 
 static BOOL CommEntryMenu_SendCheck(BOOL toAll) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), COMM_ENTRY_CMD_CHECK, 0, NULL);
+        return GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), COMM_ENTRY_COMMAND_CHECK, 0, NULL);
     }
-    return GFL_NetSendCommand(NetHandle_GetOwn(), COMM_ENTRY_CMD_CHECK, 0, NULL);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), COMM_ENTRY_COMMAND_CHECK, 0, NULL);
 }
 
 static void CommEntryMenu_RecvCheckReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2070,10 +2070,10 @@ static void CommEntryMenu_RecvCheckReply(int netId, int size, const void *data, 
 
 static BOOL CommEntryMenu_SendCheckReply(BOOL toAll) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), GFL_NET_NETID_SERVER, COMM_ENTRY_CMD_CHECK_REPLY, 0,
+        return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), GFL_NET_NETID_SERVER, COMM_ENTRY_COMMAND_CHECK_REPLY, 0,
                                            NULL, 0, FALSE, FALSE);
     }
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, COMM_ENTRY_CMD_CHECK_REPLY, 0, NULL, 0, FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, COMM_ENTRY_COMMAND_CHECK_REPLY, 0, NULL, 0, FALSE, FALSE);
 }
 
 static void CommEntryMenu_RecvStart(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2082,9 +2082,9 @@ static void CommEntryMenu_RecvStart(int netId, int size, const void *data, void 
 
 static BOOL CommEntryMenu_SendStart(BOOL toAll) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), COMM_ENTRY_CMD_START, 0, NULL);
+        return GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), COMM_ENTRY_COMMAND_START, 0, NULL);
     }
-    return GFL_NetSendCommand(NetHandle_GetOwn(), COMM_ENTRY_CMD_START, 0, NULL);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), COMM_ENTRY_COMMAND_START, 0, NULL);
 }
 
 static void CommEntryMenu_RecvCancel(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2093,9 +2093,9 @@ static void CommEntryMenu_RecvCancel(int netId, int size, const void *data, void
 
 static BOOL CommEntryMenu_SendCancel(BOOL toAll) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), COMM_ENTRY_CMD_CANCEL, 0, NULL);
+        return GFL_NetSendCommand(NetHandle_Get(GFL_NET_NETID_SERVER), COMM_ENTRY_COMMAND_CANCEL, 0, NULL);
     }
-    return GFL_NetSendCommand(NetHandle_GetOwn(), COMM_ENTRY_CMD_CANCEL, 0, NULL);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), COMM_ENTRY_COMMAND_CANCEL, 0, NULL);
 }
 
 static void CommEntryMenu_RecvMemberList(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -2109,9 +2109,9 @@ static void CommEntryMenu_RecvMemberList(int netId, int size, const void *data, 
 
 static BOOL CommEntryMenu_SendMemberList(CommEntryMemberList *list, u32 netIds, BOOL toAll) {
     if (toAll == TRUE) {
-        return GFL_NetSendCommandToBits(NetHandle_Get(GFL_NET_NETID_SERVER), netIds, COMM_ENTRY_CMD_MEMBER_LIST,
+        return GFL_NetSendCommandToBits(NetHandle_Get(GFL_NET_NETID_SERVER), netIds, COMM_ENTRY_COMMAND_MEMBER_LIST,
                                         CommEntryMenu_GetMemberListSize(), list, 0, FALSE, TRUE);
     }
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), netIds, COMM_ENTRY_CMD_MEMBER_LIST,
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), netIds, COMM_ENTRY_COMMAND_MEMBER_LIST,
                                     CommEntryMenu_GetMemberListSize(), list, 0, FALSE, TRUE);
 }

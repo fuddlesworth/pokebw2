@@ -29,7 +29,7 @@ typedef struct {
 
 struct PokedexDetailGraphic {
     PokedexDetailBG bg;
-    PokedexDetailClAct clact;
+    PokedexDetailClAct cellActor;
     PokedexDetailG3dSys g3d;
     TCB *vblankTask;
     BOOL g3dCreated;
@@ -40,11 +40,11 @@ static void PokedexDetailBG_Init(PokedexDetailBG *bg, HeapID heapId);
 static void PokedexDetailBG_Free(PokedexDetailBG *bg);
 static void PokedexDetailBG_Update(PokedexDetailBG *bg);
 static void PokedexDetailBG_VBlank(PokedexDetailBG *bg);
-static void PokedexDetailClAct_Init(PokedexDetailClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void PokedexDetailClAct_Free(PokedexDetailClAct *clact);
-static void PokedexDetailClAct_Update(PokedexDetailClAct *clact);
-static void PokedexDetailClAct_VBlank(PokedexDetailClAct *clact);
-static CellActorUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *clact);
+static void PokedexDetailClAct_Init(PokedexDetailClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void PokedexDetailClAct_Free(PokedexDetailClAct *cellActor);
+static void PokedexDetailClAct_Update(PokedexDetailClAct *cellActor);
+static void PokedexDetailClAct_VBlank(PokedexDetailClAct *cellActor);
+static CellActorUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *cellActor);
 static void PokedexDetailG3dSys_Init(PokedexDetailG3dSys *g3d, HeapID heapId);
 static void PokedexDetailG3dSys_Free(PokedexDetailG3dSys *g3d);
 static void PokedexDetailG3dSys_Begin(PokedexDetailG3dSys *g3d);
@@ -151,7 +151,7 @@ PokedexDetailGraphic *PokedexDetailGraphic_Create(u32 layout, HeapID heapId, BOO
     GFL_TextRndInitColorIndexLUT();
     graphic->g3dCreated = FALSE;
     PokedexDetailBG_Init(&graphic->bg, heapId);
-    PokedexDetailClAct_Init(&graphic->clact, &sVRAMConfig, heapId);
+    PokedexDetailClAct_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     if (with3D) {
         PokedexDetailGraphic_Create3D(graphic, heapId);
     }
@@ -162,7 +162,7 @@ PokedexDetailGraphic *PokedexDetailGraphic_Create(u32 layout, HeapID heapId, BOO
 void PokedexDetailGraphic_Free(PokedexDetailGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     PokedexDetailGraphic_Free3D(graphic);
-    PokedexDetailClAct_Free(&graphic->clact);
+    PokedexDetailClAct_Free(&graphic->cellActor);
     PokedexDetailBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -174,7 +174,7 @@ void PokedexDetailGraphic_Free(PokedexDetailGraphic *graphic) {
 }
 
 void PokedexDetailGraphic_Update(PokedexDetailGraphic *graphic) {
-    PokedexDetailClAct_Update(&graphic->clact);
+    PokedexDetailClAct_Update(&graphic->cellActor);
     PokedexDetailBG_Update(&graphic->bg);
 }
 
@@ -191,7 +191,7 @@ void PokedexDetailGraphic_End3D(PokedexDetailGraphic *graphic) {
 }
 
 CellActorUnit *PokedexDetailGraphic_GetClActUnit(PokedexDetailGraphic *graphic) {
-    return PokedexDetailClAct_GetUnit(&graphic->clact);
+    return PokedexDetailClAct_GetUnit(&graphic->cellActor);
 }
 
 void PokedexDetailGraphic_Create3D(PokedexDetailGraphic *graphic, HeapID heapId) {
@@ -212,7 +212,7 @@ static void PokedexDetailGraphic_VBlank(TCB *tcb, void *data) {
     PokedexDetailGraphic *graphic = data;
 
     PokedexDetailBG_VBlank(&graphic->bg);
-    PokedexDetailClAct_VBlank(&graphic->clact);
+    PokedexDetailClAct_VBlank(&graphic->cellActor);
 }
 
 static void PokedexDetailBG_Init(PokedexDetailBG *bg, HeapID heapId) {
@@ -247,31 +247,31 @@ static void PokedexDetailBG_VBlank(PokedexDetailBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PokedexDetailClAct_Init(PokedexDetailClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(PokedexDetailClAct));
+static void PokedexDetailClAct_Init(PokedexDetailClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(PokedexDetailClAct));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(96, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(96, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PokedexDetailClAct_Free(PokedexDetailClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void PokedexDetailClAct_Free(PokedexDetailClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(PokedexDetailClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(PokedexDetailClAct));
 }
 
-static void PokedexDetailClAct_Update(PokedexDetailClAct *clact) {
+static void PokedexDetailClAct_Update(PokedexDetailClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void PokedexDetailClAct_VBlank(PokedexDetailClAct *clact) {
+static void PokedexDetailClAct_VBlank(PokedexDetailClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *clact) {
-    return clact->unit;
+static CellActorUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void PokedexDetailG3dSys_Init(PokedexDetailG3dSys *g3d, HeapID heapId) {

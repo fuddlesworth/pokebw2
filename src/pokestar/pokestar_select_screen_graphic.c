@@ -28,7 +28,7 @@ typedef struct {
 
 struct PokestarSelectScreenGraphic {
     PokestarSelectScreenBG bg;
-    PokestarSelectScreenCellActor clact;
+    PokestarSelectScreenCellActor cellActor;
     // The 3D system of the template that this is copied from, which this does not use
     u32 unused8;
     TCB *vblankTask;
@@ -46,12 +46,12 @@ static void PokestarSelectScreenBG_Init(PokestarSelectScreenBG *bg, HeapID heapI
 static void PokestarSelectScreenBG_Free(PokestarSelectScreenBG *bg);
 static void PokestarSelectScreenBG_Update(PokestarSelectScreenBG *bg);
 static void PokestarSelectScreenBG_VBlank(PokestarSelectScreenBG *bg);
-static void PokestarSelectScreenCellActor_Init(PokestarSelectScreenCellActor *clact, const BGSysVRAMConfig *vramConfig,
-                                               HeapID heapId);
-static void PokestarSelectScreenCellActor_Free(PokestarSelectScreenCellActor *clact);
-static void PokestarSelectScreenCellActor_Update(PokestarSelectScreenCellActor *clact);
-static void PokestarSelectScreenCellActor_VBlank(PokestarSelectScreenCellActor *clact);
-static CellActorUnit *PokestarSelectScreenCellActor_GetUnit(PokestarSelectScreenCellActor *clact);
+static void PokestarSelectScreenCellActor_Init(PokestarSelectScreenCellActor *cellActor,
+                                               const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void PokestarSelectScreenCellActor_Free(PokestarSelectScreenCellActor *cellActor);
+static void PokestarSelectScreenCellActor_Update(PokestarSelectScreenCellActor *cellActor);
+static void PokestarSelectScreenCellActor_VBlank(PokestarSelectScreenCellActor *cellActor);
+static CellActorUnit *PokestarSelectScreenCellActor_GetUnit(PokestarSelectScreenCellActor *cellActor);
 
 static const BGSysLCDConfig sPokestarSelectScreenLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                                GX_BG0_AS_2D };
@@ -124,14 +124,14 @@ PokestarSelectScreenGraphic *PokestarSelectScreenGraphic_Create(u32 layout, Heap
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PokestarSelectScreenBG_Init(&graphic->bg, heapId);
-    PokestarSelectScreenCellActor_Init(&graphic->clact, &sPokestarSelectScreenVRAMConfig, heapId);
+    PokestarSelectScreenCellActor_Init(&graphic->cellActor, &sPokestarSelectScreenVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(PokestarSelectScreenGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void PokestarSelectScreenGraphic_Free(PokestarSelectScreenGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    PokestarSelectScreenCellActor_Free(&graphic->clact);
+    PokestarSelectScreenCellActor_Free(&graphic->cellActor);
     PokestarSelectScreenBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -143,19 +143,19 @@ void PokestarSelectScreenGraphic_Free(PokestarSelectScreenGraphic *graphic) {
 }
 
 void PokestarSelectScreenGraphic_Update(PokestarSelectScreenGraphic *graphic) {
-    PokestarSelectScreenCellActor_Update(&graphic->clact);
+    PokestarSelectScreenCellActor_Update(&graphic->cellActor);
     PokestarSelectScreenBG_Update(&graphic->bg);
 }
 
 CellActorUnit *PokestarSelectScreenGraphic_GetCellActorUnit(PokestarSelectScreenGraphic *graphic) {
-    return PokestarSelectScreenCellActor_GetUnit(&graphic->clact);
+    return PokestarSelectScreenCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void PokestarSelectScreenGraphic_VBlank(TCB *tcb, void *data) {
     PokestarSelectScreenGraphic *graphic = data;
 
     PokestarSelectScreenBG_VBlank(&graphic->bg);
-    PokestarSelectScreenCellActor_VBlank(&graphic->clact);
+    PokestarSelectScreenCellActor_VBlank(&graphic->cellActor);
 }
 
 static void PokestarSelectScreenBG_Init(PokestarSelectScreenBG *bg, HeapID heapId) {
@@ -191,30 +191,30 @@ static void PokestarSelectScreenBG_VBlank(PokestarSelectScreenBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PokestarSelectScreenCellActor_Init(PokestarSelectScreenCellActor *clact, const BGSysVRAMConfig *vramConfig,
-                                               HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(PokestarSelectScreenCellActor));
+static void PokestarSelectScreenCellActor_Init(PokestarSelectScreenCellActor *cellActor,
+                                               const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(PokestarSelectScreenCellActor));
     ClActSys_Create(&sPokestarSelectScreenCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PokestarSelectScreenCellActor_Free(PokestarSelectScreenCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void PokestarSelectScreenCellActor_Free(PokestarSelectScreenCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(PokestarSelectScreenCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(PokestarSelectScreenCellActor));
 }
 
-static void PokestarSelectScreenCellActor_Update(PokestarSelectScreenCellActor *clact) {
+static void PokestarSelectScreenCellActor_Update(PokestarSelectScreenCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void PokestarSelectScreenCellActor_VBlank(PokestarSelectScreenCellActor *clact) {
+static void PokestarSelectScreenCellActor_VBlank(PokestarSelectScreenCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PokestarSelectScreenCellActor_GetUnit(PokestarSelectScreenCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *PokestarSelectScreenCellActor_GetUnit(PokestarSelectScreenCellActor *cellActor) {
+    return cellActor->unit;
 }

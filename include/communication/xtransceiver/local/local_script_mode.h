@@ -8,9 +8,9 @@
 
 // local_tvt_scriptmode.c: plays a call's script
 
-LocalTvtScriptMode *LocalTvtScriptMode_Create(HeapID heapId, GameSystem *gsys, GameData *gameData, u16 scriptId,
-                                              LocalTvtChara *chara);
-void LocalTvtScriptMode_Free(LocalTvtScriptMode *mode);
-BOOL LocalTvtScriptMode_Main(LocalTvtScriptMode *mode);
+LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem *gsys, GameData *gameData,
+                                                       u16 scriptId, LocalTvtChara *chara);
+void LocalXtransceiverScriptMode_Free(LocalTvtScriptMode *mode);
+BOOL LocalXtransceiverScriptMode_Main(LocalTvtScriptMode *mode);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_SCRIPT_MODE_H

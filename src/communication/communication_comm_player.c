@@ -17,7 +17,7 @@
 #define GAMESYSTEM_CheckFieldMapWork GSYS_CheckField
 
 static void CommPlayer_Delete(CommPlayerSys *cps, int index);
-static void CommPlayer_CreateActSysIfReady(GameSystem *gsys, CommPlayerSys *cps);
+static void CommPlayer_CreateActorSystemIfReady(GameSystem *gsys, CommPlayerSys *cps);
 
 CommPlayerSys *CommPlayer_Init(u8 count, GameSystem *gsys, HeapID heapId, u8 allowRun) {
     CommPlayerSys *cps = GFL_HeapAllocate(heapId, sizeof(CommPlayerSys), TRUE, "comm_player.c", 97);
@@ -32,12 +32,12 @@ CommPlayerSys *CommPlayer_Init(u8 count, GameSystem *gsys, HeapID heapId, u8 all
 void CommPlayer_Exit(GameSystem *gsys, CommPlayerSys *cps) {
     int i;
 
-    if (cps->act_ctrl != NULL) {
+    if (cps->actor_control != NULL) {
         for (i = 0; i < COMM_PLAYER_MAX; i++) {
             CommPlayer_Delete(cps, i);
         }
         if (GSYS_CheckField(gsys) == TRUE) {
-            FldCommActSys_Free(cps->act_ctrl);
+            FldCommActSys_Free(cps->actor_control);
         } else {
             GFL_ASSERT(0);
         }
@@ -48,7 +48,7 @@ void CommPlayer_Exit(GameSystem *gsys, CommPlayerSys *cps) {
 void CommPlayer_Update(GameSystem *gsys, CommPlayerSys *cps) {
     int i;
 
-    CommPlayer_CreateActSysIfReady(gsys, cps);
+    CommPlayer_CreateActorSystemIfReady(gsys, cps);
     if (GSYS_CheckField(cps->gsys) == TRUE) {
         for (i = 0; i < COMM_PLAYER_MAX; i++) {
             if (cps->players[i].active == TRUE && cps->players[i].actor != NULL &&
@@ -60,7 +60,7 @@ void CommPlayer_Update(GameSystem *gsys, CommPlayerSys *cps) {
 }
 
 void CommPlayer_Add(CommPlayerSys *cps, int index, u16 modelId, const CommPlayerStatus *status) {
-    if (cps->act_ctrl == NULL || cps->players[index].active == TRUE) {
+    if (cps->actor_control == NULL || cps->players[index].active == TRUE) {
         return;
     }
     cps->players[index].pos = status->pos;
@@ -70,14 +70,14 @@ void CommPlayer_Add(CommPlayerSys *cps, int index, u16 modelId, const CommPlayer
     cps->players[index].hidden = FALSE;
     cps->players[index].active = TRUE;
     cps->players[index].actor = NULL;
-    FldCommActSys_CreateActor(cps->act_ctrl, index, modelId, &cps->players[index].dir, &cps->players[index].pos,
+    FldCommActSys_CreateActor(cps->actor_control, index, modelId, &cps->players[index].dir, &cps->players[index].pos,
                               &cps->players[index].busy);
 }
 
 static void CommPlayer_Delete(CommPlayerSys *cps, int index) {
-    if (cps->players[index].active && cps->act_ctrl != NULL) {
+    if (cps->players[index].active && cps->actor_control != NULL) {
         cps->players[index].actor = NULL;
-        FldCommActSys_DeleteActor(cps->act_ctrl, index);
+        FldCommActSys_DeleteActor(cps->actor_control, index);
         cps->players[index].active = FALSE;
     }
 }
@@ -86,15 +86,15 @@ void CommPlayer_HideActors(CommPlayerSys *cps) {
     int i;
 
     GFL_ASSERT(GAMESYSTEM_CheckFieldMapWork(cps->gsys) == TRUE);
-    if (cps->act_ctrl != NULL) {
+    if (cps->actor_control != NULL) {
         for (i = 0; i < COMM_PLAYER_MAX; i++) {
             if (cps->players[i].active == TRUE) {
                 CommPlayer_Delete(cps, i);
                 cps->players[i].hidden = TRUE;
             }
         }
-        FldCommActSys_Free(cps->act_ctrl);
-        cps->act_ctrl = NULL;
+        FldCommActSys_Free(cps->actor_control);
+        cps->actor_control = NULL;
     }
 }
 
@@ -103,8 +103,11 @@ void CommPlayer_RestoreActors(CommPlayerSys *cps) {
     int i;
 
     GFL_ASSERT(GAMESYSTEM_CheckFieldMapWork(cps->gsys) == TRUE);
-    GFL_ASSERT(cps->act_ctrl == NULL);
-    cps->act_ctrl =
+    // GFL_ASSERT written out: the game prints the names this code had before, for actor_control (act_ctrl)
+    if (!(cps->actor_control == NULL)) {
+        GFL_DebugAssertFail("", 0, "cps->act_ctrl == NULL");
+    }
+    cps->actor_control =
         FldCommActSys_Create(cps->count, Field_GetActorSystem(GSYS_GetField(cps->gsys)), cps->heapId, cps->allowRun);
     MI_CpuFill8(&status, 0, sizeof(CommPlayerStatus));
     for (i = 0; i < COMM_PLAYER_MAX; i++) {
@@ -179,19 +182,20 @@ BOOL CommPlayer_GetMyStatus(CommPlayerSys *cps, CommPlayerStatus *status) {
 }
 
 BOOL CommPlayer_FindActor(CommPlayerSys *cps, s16 x, s16 y, s16 z, u32 *netId, u32 *index) {
-    if (cps->act_ctrl == NULL) {
+    if (cps->actor_control == NULL) {
         return FALSE;
     }
-    return FldCommActSys_FindActor(cps->act_ctrl, x, y, z, netId, index);
+    return FldCommActSys_FindActor(cps->actor_control, x, y, z, netId, index);
 }
 
-static void CommPlayer_CreateActSysIfReady(GameSystem *gsys, CommPlayerSys *cps) {
+static void CommPlayer_CreateActorSystemIfReady(GameSystem *gsys, CommPlayerSys *cps) {
     Field *field;
 
-    if (cps->act_ctrl == NULL) {
+    if (cps->actor_control == NULL) {
         field = GSYS_GetField(gsys);
         if (field != NULL && Field_CheckMapLoadFinished(field)) {
-            cps->act_ctrl = FldCommActSys_Create(cps->count, Field_GetActorSystem(field), cps->heapId, cps->allowRun);
+            cps->actor_control =
+                FldCommActSys_Create(cps->count, Field_GetActorSystem(field), cps->heapId, cps->allowRun);
         }
     }
 }

@@ -19,7 +19,7 @@ BOOL PokemonTrade_IsMonValid(const u8 *data);
 u8 PokemonTrade_GetStoredBoxIndex(PokemonTradeWork *wk);
 // Whether the trade is with another machine
 BOOL PokemonTrade_IsNetwork(PokemonTradeWork *wk);
-BOOL PokemonTrade_IsNegoType(PokemonTradeWork *wk);
+BOOL PokemonTrade_IsNegotiationType(PokemonTradeWork *wk);
 BOOL PokemonTrade_IsWifiMode(PokemonTradeWork *wk);
 // The box, or the party after the last box, and the slot of a place of the strip
 int PokemonTrade_GetColumnBox(int column, PokemonTradeWork *wk);

@@ -161,7 +161,7 @@ typedef struct {
 // A Pokémon on the sub screen: its still picture (0), shown while it fades in, and the scaled one (1) that jumps
 typedef struct {
     PselPokeRes res[2];
-    CellActor *clact[2];
+    CellActor *cellActor[2];
     u16 palNormal[16];
     u16 palDark[16];
     u16 palNow[16];
@@ -790,10 +790,10 @@ static void PselPoke_Load(PselWork *wk) {
         setup.sequence = 0;
         setup.priority = 2;
         setup.bgPriority = 3;
-        wk->poke[i].clact[0] =
+        wk->poke[i].cellActor[0] =
             ClActor_Create(PselGraphic_GetClActUnit(wk->graphic), wk->poke[i].res[0].chars, wk->poke[i].res[0].pltt,
                            wk->poke[i].res[0].cellAnim, &setup, 1, wk->heapId);
-        ClActor_SetVisible(wk->poke[i].clact[0], FALSE);
+        ClActor_SetVisible(wk->poke[i].cellActor[0], FALSE);
     }
 
     arc = GFL_ArcSysCreateFileHandle(ARCID_PSEL, wk->heapId);
@@ -819,10 +819,10 @@ static void PselPoke_Load(PselWork *wk) {
         setup.scaleY = FX32_CONST(sPselPokeMoves[i].scale[0] / 16.0f);
         setup.rotation = 0;
         setup.affineMode = 1;
-        wk->poke[i].clact[1] =
+        wk->poke[i].cellActor[1] =
             ClActor_CreateEx(PselGraphic_GetClActUnit(wk->graphic), wk->poke[i].res[1].chars, wk->poke[i].res[0].pltt,
                              wk->poke[i].res[1].cellAnim, &setup, 1, wk->heapId);
-        ClActor_SetVisible(wk->poke[i].clact[1], FALSE);
+        ClActor_SetVisible(wk->poke[i].cellActor[1], FALSE);
     }
 
     for (i = 0; i < PSEL_POKE_COUNT; i++) {
@@ -841,7 +841,7 @@ static void PselPoke_Unload(PselWork *wk) {
 
     for (i = 0; i < PSEL_POKE_COUNT; i++) {
         for (j = 0; j < 2; j++) {
-            ClActor_Delete(wk->poke[i].clact[j]);
+            ClActor_Delete(wk->poke[i].cellActor[j]);
             ClActSys_FreeCellAnims(wk->poke[i].res[j].cellAnim);
             ClActSys_FreeChars(wk->poke[i].res[j].chars);
             // The scaled picture uses the still one's palette
@@ -900,8 +900,8 @@ static void PselPoke_Update(PselWork *wk) {
             switch (poke->state) {
             case PSEL_POKE_BACK:
                 if (dir > 0) {
-                    ClActor_SetVisible(poke->clact[0], FALSE);
-                    ClActor_SetVisible(poke->clact[1], TRUE);
+                    ClActor_SetVisible(poke->cellActor[0], FALSE);
+                    ClActor_SetVisible(poke->cellActor[1], TRUE);
                     poke->frame = 0;
                     poke->state = PSEL_POKE_JUMP_1;
                     poke->unmoved = FALSE;
@@ -920,8 +920,8 @@ static void PselPoke_Update(PselWork *wk) {
                     pos.x = move->pos[0][0];
                     pos.y = move->pos[0][1];
                     scale.x = scale.y = FX32_CONST(move->scale[0] / 16.0f);
-                    ClActor_SetSurfacePos(poke->clact[1], &pos, 1);
-                    ClActor_SetScale(poke->clact[1], &scale);
+                    ClActor_SetSurfacePos(poke->cellActor[1], &pos, 1);
+                    ClActor_SetScale(poke->cellActor[1], &scale);
                 } else {
                     ClActorPos pos;
                     ClActorScale scale;
@@ -930,12 +930,12 @@ static void PselPoke_Update(PselWork *wk) {
                                                  move->pos[1][1], move->scale[0], move->scale[1], move->duration[0],
                                                  move->height[0], poke->frame);
                     jumped[i] = TRUE;
-                    ClActor_SetSurfacePos(poke->clact[1], &pos, 1);
-                    ClActor_SetScale(poke->clact[1], &scale);
+                    ClActor_SetSurfacePos(poke->cellActor[1], &pos, 1);
+                    ClActor_SetScale(poke->cellActor[1], &scale);
                 }
                 if (poke->frame == 0 && dir < 0) {
-                    ClActor_SetVisible(poke->clact[0], TRUE);
-                    ClActor_SetVisible(poke->clact[1], FALSE);
+                    ClActor_SetVisible(poke->cellActor[0], TRUE);
+                    ClActor_SetVisible(poke->cellActor[1], FALSE);
                     poke->frame = 0;
                     poke->state = PSEL_POKE_BACK;
                     poke->unmoved = FALSE;
@@ -955,8 +955,8 @@ static void PselPoke_Update(PselWork *wk) {
                 pos.x = move->pos[1][0];
                 pos.y = move->pos[1][1];
                 scale.x = scale.y = FX32_CONST(move->scale[1] / 16.0f);
-                ClActor_SetSurfacePos(poke->clact[1], &pos, 1);
-                ClActor_SetScale(poke->clact[1], &scale);
+                ClActor_SetSurfacePos(poke->cellActor[1], &pos, 1);
+                ClActor_SetScale(poke->cellActor[1], &scale);
                 if (poke->frame == 0 && dir < 0) {
                     poke->frame = move->duration[0] - 1;
                     poke->state = PSEL_POKE_JUMP_1;
@@ -979,8 +979,8 @@ static void PselPoke_Update(PselWork *wk) {
                     pos.x = move->pos[1][0];
                     pos.y = move->pos[1][1];
                     scale.x = scale.y = FX32_CONST(move->scale[1] / 16.0f);
-                    ClActor_SetSurfacePos(poke->clact[1], &pos, 1);
-                    ClActor_SetScale(poke->clact[1], &scale);
+                    ClActor_SetSurfacePos(poke->cellActor[1], &pos, 1);
+                    ClActor_SetScale(poke->cellActor[1], &scale);
                 } else {
                     ClActorPos pos;
                     ClActorScale scale;
@@ -989,8 +989,8 @@ static void PselPoke_Update(PselWork *wk) {
                                                  move->pos[2][1], move->scale[1], move->scale[2], move->duration[1],
                                                  move->height[1], poke->frame);
                     jumped[i] = TRUE;
-                    ClActor_SetSurfacePos(poke->clact[1], &pos, 1);
-                    ClActor_SetScale(poke->clact[1], &scale);
+                    ClActor_SetSurfacePos(poke->cellActor[1], &pos, 1);
+                    ClActor_SetScale(poke->cellActor[1], &scale);
                 }
                 if (poke->frame == 0 && dir < 0) {
                     poke->frame = move->wait - 1;
@@ -1012,15 +1012,15 @@ static void PselPoke_Update(PselWork *wk) {
                 pos.x = move->pos[2][0];
                 pos.y = move->pos[2][1];
                 scale.x = scale.y = FX32_CONST(move->scale[2] / 16.0f);
-                ClActor_SetSurfacePos(poke->clact[1], &pos, 1);
-                ClActor_SetScale(poke->clact[1], &scale);
+                ClActor_SetSurfacePos(poke->cellActor[1], &pos, 1);
+                ClActor_SetScale(poke->cellActor[1], &scale);
                 if (dir < 0) {
-                    ClActor_SetBgPriority(poke->clact[1], 3);
+                    ClActor_SetBgPriority(poke->cellActor[1], 3);
                     poke->frame = move->duration[1] - 1;
                     poke->state = PSEL_POKE_JUMP_2;
                     poke->unmoved = FALSE;
                 } else if (poke->request == PSEL_POKE_REQ_FRONT) {
-                    ClActor_SetBgPriority(poke->clact[1], 2);
+                    ClActor_SetBgPriority(poke->cellActor[1], 2);
                     poke->request = PSEL_POKE_REQ_NONE;
                     if (!poke->unmoved) {
                         wk->pokeArrived = TRUE;
@@ -1042,7 +1042,7 @@ static void PselPoke_Update(PselWork *wk) {
             if (jumped[i]) {
                 y[i] = baseY[i];
             } else {
-                ClActor_GetSurfacePos(wk->poke[i].clact[1], &pos, 1);
+                ClActor_GetSurfacePos(wk->poke[i].cellActor[1], &pos, 1);
                 y[i] = pos.y;
             }
         }
@@ -1066,7 +1066,7 @@ static void PselPoke_Update(PselWork *wk) {
             } else {
                 priority = 2;
             }
-            ClActor_SetPriority(wk->poke[i].clact[1], priority);
+            ClActor_SetPriority(wk->poke[i].cellActor[1], priority);
         }
     }
 }
@@ -1095,7 +1095,7 @@ static void PselPoke_StartFadeIn(PselWork *wk) {
     u8 i;
 
     for (i = 0; i < PSEL_POKE_COUNT; i++) {
-        ClActor_SetObjMode(wk->poke[i].clact[0], GX_OAM_MODE_XLU);
+        ClActor_SetObjMode(wk->poke[i].cellActor[0], GX_OAM_MODE_XLU);
     }
     wk->fadeCount = 0;
     wk->fadeState = PSEL_POKE_FADE_SHOW;
@@ -1115,7 +1115,7 @@ static void PselPoke_UpdateFadeIn(PselWork *wk) {
     switch (wk->fadeState) {
     case PSEL_POKE_FADE_SHOW:
         for (i = 0; i < PSEL_POKE_COUNT; i++) {
-            ClActor_SetVisible(wk->poke[i].clact[0], TRUE);
+            ClActor_SetVisible(wk->poke[i].cellActor[0], TRUE);
         }
         wk->fadeState = PSEL_POKE_FADE_ALPHA;
         break;
@@ -1124,7 +1124,7 @@ static void PselPoke_UpdateFadeIn(PselWork *wk) {
             wk->fadeCount++;
             if (wk->fadeCount == 16) {
                 for (i = 0; i < PSEL_POKE_COUNT; i++) {
-                    ClActor_SetObjMode(wk->poke[i].clact[0], GX_OAM_MODE_NORMAL);
+                    ClActor_SetObjMode(wk->poke[i].cellActor[0], GX_OAM_MODE_NORMAL);
                 }
                 wk->fadeState = PSEL_POKE_FADE_FINISH;
             }

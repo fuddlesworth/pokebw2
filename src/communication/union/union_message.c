@@ -31,15 +31,15 @@ typedef struct {
     u8 count;
 } UnionMenuInfo;
 
-static void UnionMsg_SetupWordSet(UnionSystem *unisys);
-static void UnionMsg_SetLanguageFlag(GameData *gameData, u32 language);
-static void UnionMsg_CreateWordSet(UnionSystem *unisys);
-static void UnionMsg_FreeWordSet(UnionSystem *unisys);
-static void UnionMsg_FreeMsgSystem(UnionSystem *unisys);
-static void UnionMsg_CreateMenu(UnionSystem *unisys, Field *field, const ListMenuRow *rows, u32 count,
-                                ListMenuRequest *request);
-static void UnionMsg_FreeMenu(UnionSystem *unisys);
-static s32 UnionMsg_UpdateMenu(UnionSystem *unisys, Field *field);
+static void UnionMessage_SetupWordSet(UnionSystem *unisys);
+static void UnionMessage_SetLanguageFlag(GameData *gameData, u32 language);
+static void UnionMessage_CreateWordSet(UnionSystem *unisys);
+static void UnionMessage_FreeWordSet(UnionSystem *unisys);
+static void UnionMessage_FreeMessageSystem(UnionSystem *unisys);
+static void UnionMessage_CreateMenu(UnionSystem *unisys, Field *field, const ListMenuRow *rows, u32 count,
+                                    ListMenuRequest *request);
+static void UnionMessage_FreeMenu(UnionSystem *unisys);
+static s32 UnionMessage_UpdateMenu(UnionSystem *unisys, Field *field);
 
 // The rows of the summaries that end the menu: confirm the rules, or show them
 #define UNION_RULE_MENU_CONFIRM 0x64
@@ -57,117 +57,121 @@ static const ListMenuRow sMenuTwo[6];
 
 // The tables are declared in the order that gives the ROM's .rodata: MWCC heapsorts the objects of equal size by where
 // they are declared. The pairs are the messages of a gender, or of a language, by the lookups above
-static const u16 sMsgPair_0214[2] = { UnionRoomMessages_Text_ThanksWaitingLetsGet,
-                                      UnionRoomMessages_Text_SorryMadeWaitLets };
+static const u16 sMessagePair_0214[2] = { UnionRoomMessages_Text_ThanksWaitingLetsGet,
+                                          UnionRoomMessages_Text_SorryMadeWaitLets };
 
-static const u16 sMsgPair_0210[2] = { UnionRoomMessages_Text_ThereEggCannotTraded_3,
-                                      UnionRoomMessages_Text_ThereEggCannotTraded_4 };
+static const u16 sMessagePair_0210[2] = { UnionRoomMessages_Text_ThereEggCannotTraded_3,
+                                          UnionRoomMessages_Text_ThereEggCannotTraded_4 };
 
-static const u16 sMsgPair_0208[2] = { UnionRoomMessages_Text_CantTradeIfHave,
-                                      UnionRoomMessages_Text_CantTradeIfHave_2 };
+static const u16 sMessagePair_0208[2] = { UnionRoomMessages_Text_CantTradeIfHave,
+                                          UnionRoomMessages_Text_CantTradeIfHave_2 };
 
-static const u16 sMsgPair_01f0[2] = { UnionRoomMessages_Text_OhAllRightCome_3,
-                                      UnionRoomMessages_Text_OhPleaseComeBy_3 };
+static const u16 sMessagePair_01f0[2] = { UnionRoomMessages_Text_OhAllRightCome_3,
+                                          UnionRoomMessages_Text_OhPleaseComeBy_3 };
 
-static const u16 sMsgPair_0218[2] = { UnionRoomMessages_Text_IfWantSomethingJust,
-                                      UnionRoomMessages_Text_IfWantSomethingDont };
+static const u16 sMessagePair_0218[2] = { UnionRoomMessages_Text_IfWantSomethingJust,
+                                          UnionRoomMessages_Text_IfWantSomethingDont };
 
-static const u16 sMsgPair_0220[2] = { UnionRoomMessages_Text_ThereEggCannotTraded,
-                                      UnionRoomMessages_Text_ThereEggCannotTraded_2 };
+static const u16 sMessagePair_0220[2] = { UnionRoomMessages_Text_ThereEggCannotTraded,
+                                          UnionRoomMessages_Text_ThereEggCannotTraded_2 };
 
-static const u16 sMsgPair_021c[2] = { UnionRoomMessages_Text_OkJustGiveSecond_3,
-                                      UnionRoomMessages_Text_OkJustGiveSecond_4 };
+static const u16 sMessagePair_021c[2] = { UnionRoomMessages_Text_OkJustGiveSecond_3,
+                                          UnionRoomMessages_Text_OkJustGiveSecond_4 };
 
-static const u16 sMsgPair_0228[2] = { UnionRoomMessages_Text_WereDrawingRightNow,
-                                      UnionRoomMessages_Text_WereDrawingRightNow_2 };
+static const u16 sMessagePair_0228[2] = { UnionRoomMessages_Text_WereDrawingRightNow,
+                                          UnionRoomMessages_Text_WereDrawingRightNow_2 };
 
-static const u16 sMsgPair_01f4[2] = { UnionRoomMessages_Text_SorryMakeWaitOk,
-                                      UnionRoomMessages_Text_SorryKeepWaitingOk };
+static const u16 sMessagePair_01f4[2] = { UnionRoomMessages_Text_SorryMakeWaitOk,
+                                          UnionRoomMessages_Text_SorryKeepWaitingOk };
 
-static const u16 sMsgPair_01e0[2] = { UnionRoomMessages_Text_OkJustGiveSecond,
-                                      UnionRoomMessages_Text_OkJustGiveSecond_2 };
+static const u16 sMessagePair_01e0[2] = { UnionRoomMessages_Text_OkJustGiveSecond,
+                                          UnionRoomMessages_Text_OkJustGiveSecond_2 };
 
-static const u16 sMsgPair_0224[2] = { UnionRoomMessages_Text_TrainerAppearsBusy,
-                                      UnionRoomMessages_Text_TrainerAppearsBusy_2 };
+static const u16 sMessagePair_0224[2] = { UnionRoomMessages_Text_TrainerAppearsBusy,
+                                          UnionRoomMessages_Text_TrainerAppearsBusy_2 };
 
-static const u16 sMsgPair_0204[2] = { UnionRoomMessages_Text_DidNotReply, UnionRoomMessages_Text_DidNotReply_2 };
+static const u16 sMessagePair_0204[2] = { UnionRoomMessages_Text_DidNotReply, UnionRoomMessages_Text_DidNotReply_2 };
 
-static const u16 sMsgPair_01f8[2] = { UnionRoomMessages_Text_WereGoingSpinTrade,
-                                      UnionRoomMessages_Text_WeWereDoingSpin };
+static const u16 sMessagePair_01f8[2] = { UnionRoomMessages_Text_WereGoingSpinTrade,
+                                          UnionRoomMessages_Text_WeWereDoingSpin };
 
-static const u16 sMsgPair_0230[2] = { UnionRoomMessages_Text_WhoopsSorryButHave,
-                                      UnionRoomMessages_Text_WhoopsSorryButHave_2 };
+static const u16 sMessagePair_0230[2] = { UnionRoomMessages_Text_WhoopsSorryButHave,
+                                          UnionRoomMessages_Text_WhoopsSorryButHave_2 };
 
-static const u16 sMsgPair_020c[2] = { UnionRoomMessages_Text_ThereEggCannotTraded,
-                                      UnionRoomMessages_Text_ThereEggCannotTraded_2 };
+static const u16 sMessagePair_020c[2] = { UnionRoomMessages_Text_ThereEggCannotTraded,
+                                          UnionRoomMessages_Text_ThereEggCannotTraded_2 };
 
-static const u16 sMsgPair_01ec[2] = { UnionRoomMessages_Text_OhAllRightCome_2,
-                                      UnionRoomMessages_Text_OhPleaseComeBy_2 };
+static const u16 sMessagePair_01ec[2] = { UnionRoomMessages_Text_OhAllRightCome_2,
+                                          UnionRoomMessages_Text_OhPleaseComeBy_2 };
 
-static const u16 sMsgPair_0200[2] = { UnionRoomMessages_Text_NeedEggIfWant, UnionRoomMessages_Text_NeedEggIfWant_2 };
+static const u16 sMessagePair_0200[2] = { UnionRoomMessages_Text_NeedEggIfWant,
+                                          UnionRoomMessages_Text_NeedEggIfWant_2 };
 
-static const u16 sMsgPair_01e8[2] = { UnionRoomMessages_Text_WhatWouldLike, UnionRoomMessages_Text_WhatWouldLike_2 };
+static const u16 sMessagePair_01e8[2] = { UnionRoomMessages_Text_WhatWouldLike,
+                                          UnionRoomMessages_Text_WhatWouldLike_2 };
 
-static const u16 sMsgPair_022c[2] = { UnionRoomMessages_Text_OhAllRightCome, UnionRoomMessages_Text_OhPleaseComeBy };
+static const u16 sMessagePair_022c[2] = { UnionRoomMessages_Text_OhAllRightCome,
+                                          UnionRoomMessages_Text_OhPleaseComeBy };
 
-static const u16 sMsgPair_01fc[2] = { UnionRoomMessages_Text_WereAboutHaveMulti,
-                                      UnionRoomMessages_Text_WereAboutHaveMulti_2 };
+static const u16 sMessagePair_01fc[2] = { UnionRoomMessages_Text_WereAboutHaveMulti,
+                                          UnionRoomMessages_Text_WereAboutHaveMulti_2 };
 
-static const u16 sMsgPair_01e4[2] = { UnionRoomMessages_Text_OhImSorryHave_3,
-                                      UnionRoomMessages_Text_OhSorryLetsAnother };
+static const u16 sMessagePair_01e4[2] = { UnionRoomMessages_Text_OhImSorryHave_3,
+                                          UnionRoomMessages_Text_OhSorryLetsAnother };
 
-static const u16 sMsgPair_01d8[2] = { UnionRoomMessages_Text_OkLetsSomeDrawing,
-                                      UnionRoomMessages_Text_OkThanksWaitingLets };
+static const u16 sMessagePair_01d8[2] = { UnionRoomMessages_Text_OkLetsSomeDrawing,
+                                          UnionRoomMessages_Text_OkThanksWaitingLets };
 
-static const u16 sMsgPair_01dc[2] = { UnionRoomMessages_Text_OhImSorryHave, UnionRoomMessages_Text_OhImSorryHave_2 };
+static const u16 sMessagePair_01dc[2] = { UnionRoomMessages_Text_OhImSorryHave,
+                                          UnionRoomMessages_Text_OhImSorryHave_2 };
 
-static const u16 sMsgPair_0244[2] = { UnionRoomMessages_Text_OkJustGiveSecond_5,
-                                      UnionRoomMessages_Text_OkJustGiveSecond_6 };
+static const u16 sMessagePair_0244[2] = { UnionRoomMessages_Text_OkJustGiveSecond_5,
+                                          UnionRoomMessages_Text_OkJustGiveSecond_6 };
 
-static const u16 sMsgPair_0240[2] = { UnionRoomMessages_Text_OkLetsSpinTrade,
-                                      UnionRoomMessages_Text_OkLetsSpinTrade_2 };
+static const u16 sMessagePair_0240[2] = { UnionRoomMessages_Text_OkLetsSpinTrade,
+                                          UnionRoomMessages_Text_OkLetsSpinTrade_2 };
 
-static const u16 sMsgPair_023c[2] = { UnionRoomMessages_Text_OhImSorryHave_5,
-                                      UnionRoomMessages_Text_OhSorryLetsAnother_3 };
+static const u16 sMessagePair_023c[2] = { UnionRoomMessages_Text_OhImSorryHave_5,
+                                          UnionRoomMessages_Text_OhSorryLetsAnother_3 };
 
-static const u16 sMsgPair_0238[2] = { UnionRoomMessages_Text_WhatsLooksLikeDont,
-                                      UnionRoomMessages_Text_WhatsLooksLikeDont_2 };
+static const u16 sMessagePair_0238[2] = { UnionRoomMessages_Text_WhatsLooksLikeDont,
+                                          UnionRoomMessages_Text_WhatsLooksLikeDont_2 };
 
-static const u16 sMsgPair_0234[2] = { UnionRoomMessages_Text_ThereSomethingWanted,
-                                      UnionRoomMessages_Text_HelloItsWouldLike };
+static const u16 sMessagePair_0234[2] = { UnionRoomMessages_Text_ThereSomethingWanted,
+                                          UnionRoomMessages_Text_HelloItsWouldLike };
 
-static const u16 sMsgPairs_0248[2][2] = {
+static const u16 sMessagePairs_0248[2][2] = {
     { UnionRoomMessages_Text_OhYeahReallyWanted, UnionRoomMessages_Text_ImTradingPokemonRight },
     { UnionRoomMessages_Text_FinallyGotPokemonIve, UnionRoomMessages_Text_FinallyGotPokemonWanted },
 };
 
-static const u16 sMsgPairs_0250[2][2] = {
+static const u16 sMessagePairs_0250[2][2] = {
     { UnionRoomMessages_Text_ImJustShowingTrainer, UnionRoomMessages_Text_WereShowingEachOther },
     { UnionRoomMessages_Text_HopeGetKnowBetter, UnionRoomMessages_Text_GladMeetPleaseDont },
 };
 
-static const u16 sMsgPairs_0258[4][2] = {
+static const u16 sMessagePairs_0258[4][2] = {
     { UnionRoomMessages_Text_LastLetterWhatDraw, UnionRoomMessages_Text_WowYoureReallyGood },
     { UnionRoomMessages_Text_StopDrawingFunnyFaces, UnionRoomMessages_Text_AhahaWhat },
     { UnionRoomMessages_Text_WowYoureGoodIll, UnionRoomMessages_Text_LoveDrawingCanDraw },
     { UnionRoomMessages_Text_UhHuhWhatSupposed, UnionRoomMessages_Text_OopsCantStayInside },
 };
 
-static const u16 sMsgPairs_0268[4][2] = {
+static const u16 sMessagePairs_0268[4][2] = {
     { UnionRoomMessages_Text_WhoaCanTellYoure, UnionRoomMessages_Text_PokemonItsBeenRaised },
     { UnionRoomMessages_Text_UsedMoveThatsGood, UnionRoomMessages_Text_ThatsRightMoveNow },
     { UnionRoomMessages_Text_WayGoEyeOpener, UnionRoomMessages_Text_ThatsAwesomeIveNever },
     { UnionRoomMessages_Text_OhHowCouldUse, UnionRoomMessages_Text_HaveExquisiteTimingSwitching },
 };
 
-static const u16 sMsgPairs_0278[4][2] = {
+static const u16 sMessagePairs_0278[4][2] = {
     { UnionRoomMessages_Text_SpinTradesMuchFun, UnionRoomMessages_Text_WereDoingSpinTrades },
     { UnionRoomMessages_Text_ThereStopThere, UnionRoomMessages_Text_WahMovedAgain },
     { UnionRoomMessages_Text_EggsAwesome, UnionRoomMessages_Text_ThereGoesEggWanted },
     { UnionRoomMessages_Text_YesGotEggWanted, UnionRoomMessages_Text_IfStoppedThereWouldve },
 };
 
-static const u16 sMsgPairs_04cc[25][2] = {
+static const u16 sMessagePairs_04cc[25][2] = {
     { UnionRoomMessages_Text_SureThingLetShow, UnionRoomMessages_Text_HiLetIntroduceMyself },
     { UnionRoomMessages_Text_OhDidWantDraw, UnionRoomMessages_Text_WantDrawSureJust },
     { UnionRoomMessages_Text_BattleCourseButNeed, UnionRoomMessages_Text_BattleCourseButNeed_2 },
@@ -195,7 +199,7 @@ static const u16 sMsgPairs_04cc[25][2] = {
     { UnionRoomMessages_Text_SpinTradeSureOk, UnionRoomMessages_Text_SpinTradeCourseOk },
 };
 
-static const u16 sMsgPairs_0530[25][2] = {
+static const u16 sMessagePairs_0530[25][2] = {
     { UnionRoomMessages_Text_HuhTrainerCardWhered, UnionRoomMessages_Text_HuhTrainerCardWhered_2 },
     { UnionRoomMessages_Text_OhSorryCantNow, UnionRoomMessages_Text_OhImSorryLets },
     { UnionRoomMessages_Text_SorryPokemonDontSeem, UnionRoomMessages_Text_ImTerriblySorryBut },
@@ -331,155 +335,155 @@ static const struct {
     { 2 }, { 2 }, { 2 }, { 2 }, { 2 }, { 2 }, { 4 }, { 4 }, { 4 }, { 4 }, { 2 }, { 5 }, { 5 },
 };
 
-u16 UnionMsg_GetNoReplyMessage(UnionSystem *unisys) {
-    return sMsgPair_0204[getTrainerGender(unisys->param->playerInfo)];
+u16 UnionMessage_GetNoReplyMessage(UnionSystem *unisys) {
+    return sMessagePair_0204[getTrainerGender(unisys->param->playerInfo)];
 }
 
-u16 UnionMsg_GetContactGreetingMessage(u8 gender) {
-    return sMsgPair_0234[gender];
+u16 UnionMessage_GetContactGreetingMessage(u8 gender) {
+    return sMessagePair_0234[gender];
 }
 
-u16 UnionMsg_GetJustAskMessage(u8 gender) {
-    return sMsgPair_0218[gender];
+u16 UnionMessage_GetJustAskMessage(u8 gender) {
+    return sMessagePair_0218[gender];
 }
 
-u16 UnionMsg_GetBusyMessage(u8 gender) {
-    return sMsgPair_0230[gender];
+u16 UnionMessage_GetBusyMessage(u8 gender) {
+    return sMessagePair_0230[gender];
 }
 
-u16 UnionMsg_GetShowCardMessage(unsigned int row, u8 gender) {
-    return sMsgPairs_04cc[row - 2][gender];
+u16 UnionMessage_GetShowCardMessage(unsigned int row, u8 gender) {
+    return sMessagePairs_04cc[row - 2][gender];
 }
 
-u16 UnionMsg_GetCardMissingMessage(unsigned int row, u8 gender) {
-    return sMsgPairs_0530[row - 2][gender];
+u16 UnionMessage_GetCardMissingMessage(unsigned int row, u8 gender) {
+    return sMessagePairs_0530[row - 2][gender];
 }
 
-u16 UnionMsg_GetOfferMessage(unsigned int row) {
+u16 UnionMessage_GetOfferMessage(unsigned int row) {
     return sTable_0424[row - 2];
 }
 
-u16 UnionMsg_GetDeclinedMessage(unsigned int row) {
+u16 UnionMessage_GetDeclinedMessage(unsigned int row) {
     return sTable_0458[row - 2];
 }
 
-u16 UnionMsg_GetWhatToDoMessage(u8 gender) {
-    return sMsgPair_01e8[gender];
+u16 UnionMessage_GetWhatToDoMessage(u8 gender) {
+    return sMessagePair_01e8[gender];
 }
 
-u16 UnionMsg_GetBattleStartMessage(u8 gender) {
-    return sMsgPair_0214[gender];
+u16 UnionMessage_GetBattleStartMessage(u8 gender) {
+    return sMessagePair_0214[gender];
 }
 
-u16 UnionMsg_GetOnePokemonCannotTradeMessage(u8 gender) {
-    return sMsgPair_0208[gender];
+u16 UnionMessage_GetOnePokemonCannotTradeMessage(u8 gender) {
+    return sMessagePair_0208[gender];
 }
 
-u16 UnionMsg_GetNeedEggMessage(u8 gender) {
-    return sMsgPair_0200[gender];
+u16 UnionMessage_GetNeedEggMessage(u8 gender) {
+    return sMessagePair_0200[gender];
 }
 
-u16 UnionMsg_GetEggCannotTradeMessage(UnionSystem *unisys) {
-    return sMsgPair_0210[getTrainerGender(unisys->param->playerInfo)];
+u16 UnionMessage_GetEggCannotTradeMessage(UnionSystem *unisys) {
+    return sMessagePair_0210[getTrainerGender(unisys->param->playerInfo)];
 }
 
-u16 UnionMsg_GetEggCannotTradeResultMessage(UnionSystem *unisys) {
-    return sMsgPair_020c[getTrainerGender(unisys->param->playerInfo)];
+u16 UnionMessage_GetEggCannotTradeResultMessage(UnionSystem *unisys) {
+    return sMessagePair_020c[getTrainerGender(unisys->param->playerInfo)];
 }
 
-u16 UnionMsg_GetBattleChatMessage(u8 gender) {
-    return sMsgPairs_0268[GFL_RandomLC(4)][gender];
+u16 UnionMessage_GetBattleChatMessage(u8 gender) {
+    return sMessagePairs_0268[GFL_RandomLC(4)][gender];
 }
 
-u16 UnionMsg_GetBusyTrainerMessage(u8 gender) {
-    return sMsgPair_0224[gender];
+u16 UnionMessage_GetBusyTrainerMessage(u8 gender) {
+    return sMessagePair_0224[gender];
 }
 
-u16 UnionMsg_GetCardChatMessage(u8 gender) {
-    return sMsgPairs_0250[GFL_RandomLC(2)][gender];
+u16 UnionMessage_GetCardChatMessage(u8 gender) {
+    return sMessagePairs_0250[GFL_RandomLC(2)][gender];
 }
 
-u16 UnionMsg_GetDrawChatMessage(u8 gender) {
-    return sMsgPairs_0258[GFL_RandomLC(4)][gender];
+u16 UnionMessage_GetDrawChatMessage(u8 gender) {
+    return sMessagePairs_0258[GFL_RandomLC(4)][gender];
 }
 
-u16 UnionMsg_GetTradeChatMessage(u8 gender) {
-    return sMsgPairs_0248[GFL_RandomLC(2)][gender];
+u16 UnionMessage_GetTradeChatMessage(u8 gender) {
+    return sMessagePairs_0248[GFL_RandomLC(2)][gender];
 }
 
-u16 UnionMsg_GetSpinTradeChatMessage(u8 gender) {
-    return sMsgPairs_0278[GFL_RandomLC(4)][gender];
+u16 UnionMessage_GetSpinTradeChatMessage(u8 gender) {
+    return sMessagePairs_0278[GFL_RandomLC(4)][gender];
 }
 
-u16 UnionMsg_GetJoinMultiBattleMessage(u8 gender) {
-    return sMsgPair_01fc[gender];
+u16 UnionMessage_GetJoinMultiBattleMessage(u8 gender) {
+    return sMessagePair_01fc[gender];
 }
 
-u16 UnionMsg_GetJoinSpinTradeMessage(u8 gender) {
-    return sMsgPair_01f8[gender];
+u16 UnionMessage_GetJoinSpinTradeMessage(u8 gender) {
+    return sMessagePair_01f8[gender];
 }
 
-u16 UnionMsg_GetJoinDrawMessage(u8 gender) {
-    return sMsgPair_0228[gender];
+u16 UnionMessage_GetJoinDrawMessage(u8 gender) {
+    return sMessagePair_0228[gender];
 }
 
-u16 UnionMsg_GetBattleDeclineMessage(u8 gender) {
-    return sMsgPair_01ec[gender];
+u16 UnionMessage_GetBattleDeclineMessage(u8 gender) {
+    return sMessagePair_01ec[gender];
 }
 
-u16 UnionMsg_GetEggTradeDeclineMessage(u8 gender) {
-    return sMsgPair_01f0[gender];
+u16 UnionMessage_GetEggTradeDeclineMessage(u8 gender) {
+    return sMessagePair_01f0[gender];
 }
 
-u16 UnionMsg_GetDrawDeclineMessage(u8 gender) {
-    return sMsgPair_022c[gender];
+u16 UnionMessage_GetDrawDeclineMessage(u8 gender) {
+    return sMessagePair_022c[gender];
 }
 
-u16 UnionMsg_GetNoEggMessage(u8 gender) {
-    return sMsgPair_0238[gender];
+u16 UnionMessage_GetNoEggMessage(u8 gender) {
+    return sMessagePair_0238[gender];
 }
 
-u16 UnionMsg_GetTargetEggCannotTradeMessage(u8 gender) {
-    return sMsgPair_0220[gender];
+u16 UnionMessage_GetTargetEggCannotTradeMessage(u8 gender) {
+    return sMessagePair_0220[gender];
 }
 
-u16 UnionMsg_GetEggTradeAcceptMessage(u8 gender) {
-    return sMsgPair_0244[gender];
+u16 UnionMessage_GetEggTradeAcceptMessage(u8 gender) {
+    return sMessagePair_0244[gender];
 }
 
-u16 UnionMsg_GetSpinTradeStartMessage(u8 gender) {
-    return sMsgPair_0240[gender];
+u16 UnionMessage_GetSpinTradeStartMessage(u8 gender) {
+    return sMessagePair_0240[gender];
 }
 
-u16 UnionMsg_GetEggTradeBusyMessage(u8 gender) {
-    return sMsgPair_023c[gender];
+u16 UnionMessage_GetEggTradeBusyMessage(u8 gender) {
+    return sMessagePair_023c[gender];
 }
 
-u16 UnionMsg_GetDrawAcceptMessage(u8 gender) {
-    return sMsgPair_01e0[gender];
+u16 UnionMessage_GetDrawAcceptMessage(u8 gender) {
+    return sMessagePair_01e0[gender];
 }
 
-u16 UnionMsg_GetDrawStartMessage(u8 gender) {
-    return sMsgPair_01d8[gender];
+u16 UnionMessage_GetDrawStartMessage(u8 gender) {
+    return sMessagePair_01d8[gender];
 }
 
-u16 UnionMsg_GetDrawBusyMessage(u8 gender) {
-    return sMsgPair_01dc[gender];
+u16 UnionMessage_GetDrawBusyMessage(u8 gender) {
+    return sMessagePair_01dc[gender];
 }
 
-u16 UnionMsg_GetBattleAcceptMessage(u8 gender) {
-    return sMsgPair_021c[gender];
+u16 UnionMessage_GetBattleAcceptMessage(u8 gender) {
+    return sMessagePair_021c[gender];
 }
 
-u16 UnionMsg_GetMultiBattleStartMessage(u8 gender) {
-    return sMsgPair_01f4[gender];
+u16 UnionMessage_GetMultiBattleStartMessage(u8 gender) {
+    return sMessagePair_01f4[gender];
 }
 
-u16 UnionMsg_GetBattleBusyMessage(u8 gender) {
-    return sMsgPair_01e4[gender];
+u16 UnionMessage_GetBattleBusyMessage(u8 gender) {
+    return sMessagePair_01e4[gender];
 }
 
-u32 UnionMsg_GetOriginMessage(UnionSystem *unisys, u8 country, u8 province) {
+u32 UnionMessage_GetOriginMessage(UnionSystem *unisys, u8 country, u8 province) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(unisys->param->gameData);
     u8 myCountry = UnityTowerVisitor_GetCountry(playerInfo);
     u8 myProvince = UnityTowerVisitor_GetProvince(playerInfo);
@@ -500,7 +504,7 @@ u32 UnionMsg_GetOriginMessage(UnionSystem *unisys, u8 country, u8 province) {
 }
 
 // The words of the message system: the player or the one spoken to, their greeting by language and their origin
-static void UnionMsg_SetupWordSet(UnionSystem *unisys) {
+static void UnionMessage_SetupWordSet(UnionSystem *unisys) {
     UnionSelf *situ = &unisys->situ;
     PlayerInfo *playerInfo = unisys->param->playerInfo;
     const u16 *name;
@@ -567,11 +571,11 @@ static void UnionMsg_SetupWordSet(UnionSystem *unisys) {
                                     situ->mycomm.target->beacon.province);
         }
     }
-    UnionMsg_SetLanguageFlag(unisys->param->gameData, language);
+    UnionMessage_SetLanguageFlag(unisys->param->gameData, language);
 }
 
 // Marks the language as seen in the player's Pokemon Wonder word list
-static void UnionMsg_SetLanguageFlag(GameData *gameData, u32 language) {
+static void UnionMessage_SetLanguageFlag(GameData *gameData, u32 language) {
     PMSWordSave *save = getDexBlkAddress(GameData_GetSaveControl(gameData));
     u16 index = language - 1;
 
@@ -586,56 +590,56 @@ static void UnionMsg_SetLanguageFlag(GameData *gameData, u32 language) {
     }
 }
 
-static void UnionMsg_CreateWordSet(UnionSystem *unisys) {
+static void UnionMessage_CreateWordSet(UnionSystem *unisys) {
     if (unisys->wordset == NULL) {
         unisys->wordset = GFL_WordSetSystemCreate(5, 0x40, UNION_HEAPID);
-        UnionMsg_SetupWordSet(unisys);
+        UnionMessage_SetupWordSet(unisys);
     }
 }
 
-static void UnionMsg_FreeWordSet(UnionSystem *unisys) {
+static void UnionMessage_FreeWordSet(UnionSystem *unisys) {
     if (unisys->wordset != NULL) {
         GFL_WordSetSystemFree(unisys->wordset);
         unisys->wordset = NULL;
     }
 }
 
-s32 UnionMsg_GetActivityPlayerCount(s32 index) {
+s32 UnionMessage_GetActivityPlayerCount(s32 index) {
     if (index >= 27) {
         return 0;
     }
     return sActivityPlayerCounts[index].count;
 }
 
-void UnionMsg_FreeAll(UnionSystem *unisys) {
-    UnionMsg_FreeRulesWindow(unisys);
-    UnionMsg_FreeInfoWindow(unisys);
-    UnionMsg_FreeYesNo(unisys);
-    UnionMsg_FreeMenu(unisys);
-    UnionMsg_FreeMsgSystem(unisys);
+void UnionMessage_FreeAll(UnionSystem *unisys) {
+    UnionMessage_FreeRulesWindow(unisys);
+    UnionMessage_FreeInfoWindow(unisys);
+    UnionMessage_FreeYesNumber(unisys);
+    UnionMessage_FreeMenu(unisys);
+    UnionMessage_FreeMessageSystem(unisys);
 }
 
-void UnionMsg_CreateMsgSystem(UnionSystem *unisys, Field *field) {
+void UnionMessage_CreateMessageSystem(UnionSystem *unisys, Field *field) {
     void *fldmsg_bg;
 
-    if (unisys->fld_msgwin_stream == NULL) {
+    if (unisys->field_msgwin_stream == NULL) {
         GFL_ASSERT(unisys->msgdata == NULL);
         fldmsg_bg = Field_GetMsgBGSys(field);
         unisys->msgdata = MsgBGPrinter_CreateMsgData(fldmsg_bg, TEXT_BANK_UNION_ROOM_MESSAGES);
         unisys->msgbuf = GFL_StrBufCreate(0x100, UNION_HEAPID);
         unisys->fmtbuf = GFL_StrBufCreate(0x100, UNION_HEAPID);
-        UnionMsg_CreateWordSet(unisys);
-        unisys->fld_msgwin_stream = MsgBGPrinter_CreatePlainWin(fldmsg_bg, unisys->msgdata, 0, 1, 0x13, 0x1e, 4);
+        UnionMessage_CreateWordSet(unisys);
+        unisys->field_msgwin_stream = MsgBGPrinter_CreatePlainWin(fldmsg_bg, unisys->msgdata, 0, 1, 0x13, 0x1e, 4);
     } else {
-        MsgBGPrinter_ClearPlainWin(unisys->fld_msgwin_stream);
+        MsgBGPrinter_ClearPlainWin(unisys->field_msgwin_stream);
     }
 }
 
-static void UnionMsg_FreeMsgSystem(UnionSystem *unisys) {
-    if (unisys->fld_msgwin_stream != NULL) {
-        MsgBGPrinter_OpenPlainWin(unisys->fld_msgwin_stream);
-        MsgBGPrinter_DeletePlainWin(unisys->fld_msgwin_stream);
-        unisys->fld_msgwin_stream = NULL;
+static void UnionMessage_FreeMessageSystem(UnionSystem *unisys) {
+    if (unisys->field_msgwin_stream != NULL) {
+        MsgBGPrinter_OpenPlainWin(unisys->field_msgwin_stream);
+        MsgBGPrinter_DeletePlainWin(unisys->field_msgwin_stream);
+        unisys->field_msgwin_stream = NULL;
         unisys->msgPrinting = 0;
         GFL_StrBufFree(unisys->msgbuf);
         GFL_StrBufFree(unisys->fmtbuf);
@@ -643,51 +647,59 @@ static void UnionMsg_FreeMsgSystem(UnionSystem *unisys) {
         unisys->fmtbuf = NULL;
     }
     if (unisys->msgdata != NULL) {
-        UnionMsg_FreeWordSet(unisys);
+        UnionMessage_FreeWordSet(unisys);
         MsgBGPrinter_DeleteMsgData(unisys->msgdata);
         unisys->msgdata = NULL;
     }
 }
 
-void UnionMsg_PrintMessage(UnionSystem *unisys, u32 messageId) {
-    GFL_ASSERT(unisys->fld_msgwin_stream != NULL);
+void UnionMessage_PrintMessage(UnionSystem *unisys, u32 messageId) {
+    // GFL_ASSERT written out: the game prints the names this code had before, for field_msgwin_stream
+    // (fld_msgwin_stream)
+    if (!(unisys->field_msgwin_stream != NULL)) {
+        GFL_DebugAssertFail("", 0, "unisys->fld_msgwin_stream != NULL");
+    }
     GFL_MsgDataLoadStrbuf(unisys->msgdata, messageId, unisys->msgbuf);
     GFL_WordSetFormatStrbuf(unisys->wordset, unisys->fmtbuf, unisys->msgbuf);
-    MsgBGPrinter_PlainWinPrintStream(unisys->fld_msgwin_stream, 0, 0, unisys->fmtbuf);
+    MsgBGPrinter_PlainWinPrintStream(unisys->field_msgwin_stream, 0, 0, unisys->fmtbuf);
     unisys->msgPrinting = 1;
 }
 
-BOOL UnionMsg_IsPrintDone(UnionSystem *unisys) {
-    if (unisys->fld_msgwin_stream == NULL || unisys->msgPrinting == 0) {
+BOOL UnionMessage_IsPrintDone(UnionSystem *unisys) {
+    if (unisys->field_msgwin_stream == NULL || unisys->msgPrinting == 0) {
         return TRUE;
     }
-    return MsgBGPrinter_PlainWinMain(unisys->fld_msgwin_stream);
+    return MsgBGPrinter_PlainWinMain(unisys->field_msgwin_stream);
 }
 
-void UnionMsg_CreateAndPrint(UnionSystem *unisys, Field *field, u32 messageId) {
-    UnionMsg_CreateMsgSystem(unisys, field);
-    UnionMsg_SetupWordSet(unisys);
-    UnionMsg_PrintMessage(unisys, messageId);
+void UnionMessage_CreateAndPrint(UnionSystem *unisys, Field *field, u32 messageId) {
+    UnionMessage_CreateMessageSystem(unisys, field);
+    UnionMessage_SetupWordSet(unisys);
+    UnionMessage_PrintMessage(unisys, messageId);
 }
 
-void UnionMsg_CreateYesNo(UnionSystem *unisys, Field *field) {
-    if (unisys->fldmenu_yesno_func == NULL) {
-        unisys->fldmenu_yesno_func = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(field), 0);
+void UnionMessage_CreateYesNumber(UnionSystem *unisys, Field *field) {
+    if (unisys->fldmenu_yesno_function == NULL) {
+        unisys->fldmenu_yesno_function = MsgBGPrinter_CreateYesNoMenu(Field_GetMsgBGSys(field), 0);
     }
 }
 
-void UnionMsg_FreeYesNo(UnionSystem *unisys) {
-    if (unisys->fldmenu_yesno_func != NULL) {
-        MsgBGPrinter_DeleteMenuFunc(unisys->fldmenu_yesno_func);
-        unisys->fldmenu_yesno_func = NULL;
+void UnionMessage_FreeYesNumber(UnionSystem *unisys) {
+    if (unisys->fldmenu_yesno_function != NULL) {
+        MsgBGPrinter_DeleteMenuFunc(unisys->fldmenu_yesno_function);
+        unisys->fldmenu_yesno_function = NULL;
     }
 }
 
-BOOL UnionMsg_UpdateYesNo(UnionSystem *unisys, BOOL *yes) {
+BOOL UnionMessage_UpdateYesNumber(UnionSystem *unisys, BOOL *yes) {
     u32 answer;
 
-    GFL_ASSERT(unisys->fldmenu_yesno_func != NULL);
-    answer = MsgBGPrinter_YesNoMenuMain(unisys->fldmenu_yesno_func);
+    // GFL_ASSERT written out: the game prints the names this code had before, for fldmenu_yesno_function
+    // (fldmenu_yesno_func)
+    if (!(unisys->fldmenu_yesno_function != NULL)) {
+        GFL_DebugAssertFail("", 0, "unisys->fldmenu_yesno_func != NULL");
+    }
+    answer = MsgBGPrinter_YesNoMenuMain(unisys->fldmenu_yesno_function);
     if (answer == MSGBG_YES_NO_WAITING) {
         return FALSE;
     }
@@ -695,53 +707,56 @@ BOOL UnionMsg_UpdateYesNo(UnionSystem *unisys, BOOL *yes) {
     return TRUE;
 }
 
-static void UnionMsg_CreateMenu(UnionSystem *unisys, Field *field, const ListMenuRow *rows, u32 count,
-                                ListMenuRequest *request) {
+static void UnionMessage_CreateMenu(UnionSystem *unisys, Field *field, const ListMenuRow *rows, u32 count,
+                                    ListMenuRequest *request) {
     FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
 
-    if (unisys->fldmenu_func == NULL) {
+    if (unisys->fldmenu_function == NULL) {
         ListMenuOption *options = MsgBGPrinter_CreateMenuItemsFromTable(rows, count, unisys->msgdata, UNION_HEAPID);
 
-        unisys->fldmenu_func = ListMenuUI_Create(messageBGSystem, request, options, NULL, NULL, 0, 0, TRUE);
+        unisys->fldmenu_function = ListMenuUI_Create(messageBGSystem, request, options, NULL, NULL, 0, 0, TRUE);
     }
 }
 
-static void UnionMsg_FreeMenu(UnionSystem *unisys) {
-    if (unisys->fldmenu_func != NULL) {
-        MsgBGPrinter_DeleteMenuFunc(unisys->fldmenu_func);
-        unisys->fldmenu_func = NULL;
+static void UnionMessage_FreeMenu(UnionSystem *unisys) {
+    if (unisys->fldmenu_function != NULL) {
+        MsgBGPrinter_DeleteMenuFunc(unisys->fldmenu_function);
+        unisys->fldmenu_function = NULL;
     }
 }
 
-static s32 UnionMsg_UpdateMenu(UnionSystem *unisys, Field *field) {
+static s32 UnionMessage_UpdateMenu(UnionSystem *unisys, Field *field) {
     void *fldmsg_bg = Field_GetMsgBGSys(field);
 
     GFL_ASSERT(fldmsg_bg != NULL);
     if (fldmsg_bg != NULL && !MsgBGPrinter_IsPrintQueFinished(fldmsg_bg)) {
         return BMPMENULIST_NULL;
     }
-    GFL_ASSERT(unisys->fldmenu_func != NULL);
-    return ListMenuUI_Update(unisys->fldmenu_func);
+    // GFL_ASSERT written out: the game prints the names this code had before, for fldmenu_function (fldmenu_func)
+    if (!(unisys->fldmenu_function != NULL)) {
+        GFL_DebugAssertFail("", 0, "unisys->fldmenu_func != NULL");
+    }
+    return ListMenuUI_Update(unisys->fldmenu_function);
 }
 
-void UnionMsg_CreateMainMenu(UnionSystem *unisys, Field *field) {
-    UnionMsg_CreateMenu(unisys, field, sMenuMain, 6, (ListMenuRequest *)&sMenuMainRequest);
+void UnionMessage_CreateMainMenu(UnionSystem *unisys, Field *field) {
+    UnionMessage_CreateMenu(unisys, field, sMenuMain, 6, (ListMenuRequest *)&sMenuMainRequest);
 }
 
-void UnionMsg_FreeMainMenu(UnionSystem *unisys) {
-    UnionMsg_FreeMenu(unisys);
+void UnionMessage_FreeMainMenu(UnionSystem *unisys) {
+    UnionMessage_FreeMenu(unisys);
 }
 
-s32 UnionMsg_UpdateMainMenu(UnionSystem *unisys, Field *field) {
-    return UnionMsg_UpdateMenu(unisys, field);
+s32 UnionMessage_UpdateMainMenu(UnionSystem *unisys, Field *field) {
+    return UnionMessage_UpdateMenu(unisys, field);
 }
 
 // Opens the menu of the battle rules: the kind says which of sMenuInfo's, and which choices the rows show
-void UnionMsg_CreateRuleMenu(UnionSystem *unisys, Field *field, int kind, u8 *ruleSel) {
+void UnionMessage_CreateRuleMenu(UnionSystem *unisys, Field *field, int kind, u8 *ruleSelect) {
     ListMenuRow *rows;
     u8 count;
 
-    ruleSel[3] = kind;
+    ruleSelect[3] = kind;
     ListMenuRequest request = sMenuRulesRequest;
     count = sMenuInfo[kind].count;
     request.count = count;
@@ -757,29 +772,29 @@ void UnionMsg_CreateRuleMenu(UnionSystem *unisys, Field *field, int kind, u8 *ru
     if (kind == UNION_RULE_MENU_TWO) {
         rows = GFL_HeapAllocate(UNION_HEAPID, sizeof(ListMenuRow) * 6, TRUE, "union_msg.c", 0x647);
         MI_CpuCopy8(sMenuTwo, rows, sizeof(ListMenuRow) * 6);
-        rows[0].messageId = UnionRoomMessages_Text_BattleFormatSingleBattle + ruleSel[0];
-        rows[1].messageId = UnionRoomMessages_Text_BattleRulesNoRestrictions + ruleSel[1];
-        rows[2].messageId = UnionRoomMessages_Text_WonderLauncher_2 + ruleSel[2];
-        UnionMsg_CreateMenu(unisys, field, rows, count, &request);
+        rows[0].messageId = UnionRoomMessages_Text_BattleFormatSingleBattle + ruleSelect[0];
+        rows[1].messageId = UnionRoomMessages_Text_BattleRulesNoRestrictions + ruleSelect[1];
+        rows[2].messageId = UnionRoomMessages_Text_WonderLauncher_2 + ruleSelect[2];
+        UnionMessage_CreateMenu(unisys, field, rows, count, &request);
         GFL_HeapFree(rows);
     } else if (kind == UNION_RULE_MENU_FOUR) {
         rows = GFL_HeapAllocate(UNION_HEAPID, sizeof(ListMenuRow) * 5, TRUE, "union_msg.c", 0x657);
         MI_CpuCopy8(sMenuFour, rows, sizeof(ListMenuRow) * 5);
-        rows[0].messageId = UnionRoomMessages_Text_BattleRulesNoRestrictions + ruleSel[1];
-        rows[1].messageId = UnionRoomMessages_Text_WonderLauncher_2 + ruleSel[2];
-        UnionMsg_CreateMenu(unisys, field, rows, count, &request);
+        rows[0].messageId = UnionRoomMessages_Text_BattleRulesNoRestrictions + ruleSelect[1];
+        rows[1].messageId = UnionRoomMessages_Text_WonderLauncher_2 + ruleSelect[2];
+        UnionMessage_CreateMenu(unisys, field, rows, count, &request);
         GFL_HeapFree(rows);
     } else {
-        UnionMsg_CreateMenu(unisys, field, sMenuInfo[kind].rows, count, &request);
+        UnionMessage_CreateMenu(unisys, field, sMenuInfo[kind].rows, count, &request);
     }
 }
 
-void UnionMsg_FreeRuleMenu(UnionSystem *unisys) {
-    UnionMsg_FreeMenu(unisys);
+void UnionMessage_FreeRuleMenu(UnionSystem *unisys) {
+    UnionMessage_FreeMenu(unisys);
 }
 
 // Whether the number is one of sMenuInfo's menus
-static inline BOOL UnionMsg_IsMenuKind(u32 kind) {
+static inline BOOL UnionMessage_IsMenuKind(u32 kind) {
     if (kind < NELEMS(sMenuInfo)) {
         return TRUE;
     }
@@ -787,56 +802,56 @@ static inline BOOL UnionMsg_IsMenuKind(u32 kind) {
 }
 
 // The entry of sMenuInfo for a menu kind
-static inline const UnionMenuInfo *UnionMsg_GetMenuInfo(int kind) {
+static inline const UnionMenuInfo *UnionMessage_GetMenuInfo(int kind) {
     return &sMenuInfo[kind];
 }
 
 // Runs the menu of the battle rules and takes the choice: the value is a submenu or a rule. picked says the choice
 // changed the rules or opened a menu, isFinal that the rules are confirmed
-u32 UnionMsg_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSel, BOOL *isFinal, Field *field) {
+u32 UnionMessage_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSelect, BOOL *isFinal, Field *field) {
     u32 ret;
     u32 i;
 
     *picked = FALSE;
     *isFinal = FALSE;
-    ret = UnionMsg_UpdateMenu(unisys, field);
+    ret = UnionMessage_UpdateMenu(unisys, field);
 
     switch (ret) {
     case BMPMENULIST_NULL:
         return ret;
     case BMPMENULIST_CANCEL:
-        if (ruleSel[3] == UNION_RULE_MENU_PLAYERS) {
+        if (ruleSelect[3] == UNION_RULE_MENU_PLAYERS) {
             return ret;
         }
         // The last row goes back to the menu that opened this one
-        ret = sMenuInfo[ruleSel[3]].rows[UnionMsg_GetMenuInfo(ruleSel[3])->count - 1].value;
+        ret = sMenuInfo[ruleSelect[3]].rows[UnionMessage_GetMenuInfo(ruleSelect[3])->count - 1].value;
         break;
     case UNION_RULE_MENU_CONFIRM:
-        return sRuleResult[ruleSel[0]][ruleSel[1]][ruleSel[2]];
+        return sRuleResult[ruleSelect[0]][ruleSelect[1]][ruleSelect[2]];
     case UNION_RULE_MENU_SHOW_RULES:
         *isFinal = TRUE;
-        return sRuleResult[ruleSel[0]][ruleSel[1]][ruleSel[2]];
+        return sRuleResult[ruleSelect[0]][ruleSelect[1]][ruleSelect[2]];
     }
 
-    if (ruleSel[3] == UNION_RULE_MENU_PLAYERS) {
+    if (ruleSelect[3] == UNION_RULE_MENU_PLAYERS) {
         if (ret == (u32)sMenuTwo) {
-            if (ruleSel[0] == UNION_BATTLE_FORMAT_MULTI) {
-                ruleSel[0] = UNION_BATTLE_FORMAT_SINGLE;
+            if (ruleSelect[0] == UNION_BATTLE_FORMAT_MULTI) {
+                ruleSelect[0] = UNION_BATTLE_FORMAT_SINGLE;
             }
         } else if (ret == (u32)sMenuFour) {
-            ruleSel[0] = UNION_BATTLE_FORMAT_MULTI;
+            ruleSelect[0] = UNION_BATTLE_FORMAT_MULTI;
         }
     }
 
-    for (i = 0; UnionMsg_IsMenuKind(i); i++) {
-        if (UnionMsg_GetMenuInfo(i)->rows == (const ListMenuRow *)ret) {
+    for (i = 0; UnionMessage_IsMenuKind(i); i++) {
+        if (UnionMessage_GetMenuInfo(i)->rows == (const ListMenuRow *)ret) {
             *picked = TRUE;
             return i;
         }
-        switch (ruleSel[3]) {
+        switch (ruleSelect[3]) {
         case UNION_RULE_MENU_FORMAT:
             if (ret < UNION_BATTLE_FORMAT_MAX) {
-                ruleSel[0] = ret;
+                ruleSelect[0] = ret;
                 *picked = TRUE;
                 return UNION_RULE_MENU_TWO;
             }
@@ -844,9 +859,9 @@ u32 UnionMsg_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSel, BOOL
         case UNION_RULE_MENU_RULES:
         case UNION_RULE_MENU_FOUR_RULES:
             if (ret < 2) {
-                ruleSel[1] = ret;
+                ruleSelect[1] = ret;
                 *picked = TRUE;
-                if (ruleSel[3] == UNION_RULE_MENU_FOUR_RULES) {
+                if (ruleSelect[3] == UNION_RULE_MENU_FOUR_RULES) {
                     return UNION_RULE_MENU_FOUR;
                 }
                 return UNION_RULE_MENU_TWO;
@@ -855,9 +870,9 @@ u32 UnionMsg_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSel, BOOL
         case UNION_RULE_MENU_LAUNCHER:
         case UNION_RULE_MENU_FOUR_LAUNCHER:
             if (ret < 2) {
-                ruleSel[2] = ret;
+                ruleSelect[2] = ret;
                 *picked = TRUE;
-                if (ruleSel[3] == UNION_RULE_MENU_FOUR_LAUNCHER) {
+                if (ruleSelect[3] == UNION_RULE_MENU_FOUR_LAUNCHER) {
                     return UNION_RULE_MENU_FOUR;
                 }
                 return UNION_RULE_MENU_TWO;
@@ -869,7 +884,7 @@ u32 UnionMsg_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSel, BOOL
     return 0;
 }
 
-void UnionMsg_CreateInfoWindow(UnionSystem *unisys, Field *field) {
+void UnionMessage_CreateInfoWindow(UnionSystem *unisys, Field *field) {
     if (unisys->fldmsgwin == NULL) {
         FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
 
@@ -878,7 +893,7 @@ void UnionMsg_CreateInfoWindow(UnionSystem *unisys, Field *field) {
     }
 }
 
-void UnionMsg_FreeInfoWindow(UnionSystem *unisys) {
+void UnionMessage_FreeInfoWindow(UnionSystem *unisys) {
     if (unisys->fldmsgwin != NULL) {
         MsgBGPrinter_DeletePlainWin(unisys->fldmsgwin);
         unisys->fldmsgwin = NULL;
@@ -886,7 +901,7 @@ void UnionMsg_FreeInfoWindow(UnionSystem *unisys) {
 }
 
 // Opens the window that lists the regulation's rules, each in the color of whether the party meets it
-void UnionMsg_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u32 hasLauncher, u32 mode) {
+void UnionMessage_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u32 hasLauncher, u32 mode) {
     FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
     BOOL launcher;
     int i;
@@ -902,7 +917,7 @@ void UnionMsg_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u
     unisys->fldmsgwin = MsgBGPrinter_CreatePlainWin(messageBGSystem, unisys->msgdata, 0, 1, 1, 0x1a, 0x10);
     unisys->alloc.rpm =
         PokeRegulation_CreatePrintMsg(unisys->alloc.regulation, unisys->wordset, UNION_HEAPID, launcher);
-    UnionMsg_SetupWordSet(unisys);
+    UnionMessage_SetupWordSet(unisys);
 
     if (mode == 0) {
         StrBuf *title = makeStrbufLoadBattleTypeText(unisys->alloc.regulation, UNION_HEAPID);
@@ -931,7 +946,7 @@ void UnionMsg_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u
     }
 }
 
-BOOL UnionMsg_IsRulesPrinted(UnionSystem *unisys, Field *field) {
+BOOL UnionMessage_IsRulesPrinted(UnionSystem *unisys, Field *field) {
     void *queue = MsgBGPrinter_GetPrintQue(Field_GetMsgBGSys(field));
 
     if (unisys->alloc.rpm == NULL) {
@@ -940,7 +955,7 @@ BOOL UnionMsg_IsRulesPrinted(UnionSystem *unisys, Field *field) {
     return PrintQueue_IsEmpty(queue);
 }
 
-void UnionMsg_FreeRulesWindow(UnionSystem *unisys) {
+void UnionMessage_FreeRulesWindow(UnionSystem *unisys) {
     if (unisys->alloc.rpm != NULL) {
         MsgBGPrinter_DeletePlainWin(unisys->fldmsgwin);
         unisys->fldmsgwin = NULL;

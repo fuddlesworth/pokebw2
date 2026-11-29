@@ -14,185 +14,185 @@
 // (gtsnego_disp.c) and its messages (gtsnego_message.c). Our names
 
 // The process's heap, which shares its number
-#define HEAPID_GTSNEGO HEAPID_IRC_BATTLE_MENU
+#define HEAPID_GTS_NEGOTIATION HEAPID_IRC_BATTLE_MENU
 
 // Where the cursor of the lower screen is: the two buttons of the main menu, the three settings of the search and its
 // button, the three rows of the list of people to meet, or nowhere
 enum {
-    GTSNEGO_CURSOR_ANYONE,
-    GTSNEGO_CURSOR_RENDEZVOUS,
-    GTSNEGO_CURSOR_LEVEL,
-    GTSNEGO_CURSOR_MY_KIND,
-    GTSNEGO_CURSOR_WANT_KIND,
-    GTSNEGO_CURSOR_SEARCH,
-    GTSNEGO_CURSOR_FRIEND_1,
-    GTSNEGO_CURSOR_FRIEND_2,
-    GTSNEGO_CURSOR_FRIEND_3,
-    GTSNEGO_CURSOR_NONE,
+    GTS_NEGOTIATION_CURSOR_ANYONE,
+    GTS_NEGOTIATION_CURSOR_RENDEZVOUS,
+    GTS_NEGOTIATION_CURSOR_LEVEL,
+    GTS_NEGOTIATION_CURSOR_MY_KIND,
+    GTS_NEGOTIATION_CURSOR_WANT_KIND,
+    GTS_NEGOTIATION_CURSOR_SEARCH,
+    GTS_NEGOTIATION_CURSOR_FRIEND_1,
+    GTS_NEGOTIATION_CURSOR_FRIEND_2,
+    GTS_NEGOTIATION_CURSOR_FRIEND_3,
+    GTS_NEGOTIATION_CURSOR_NONE,
 };
 
 // What the lower screen's palettes are dimmed for, leaving these lit: nothing; the yes/no menu over the list of
 // people; the search's top screen; the yes/no menu over the main menu
 enum {
-    GTSNEGO_DIM_ALL,
-    GTSNEGO_DIM_LIST_MENU,
-    GTSNEGO_DIM_SEARCH,
-    GTSNEGO_DIM_MAIN_MENU,
+    GTS_NEGOTIATION_DIM_ALL,
+    GTS_NEGOTIATION_DIM_LIST_MENU,
+    GTS_NEGOTIATION_DIM_SEARCH,
+    GTS_NEGOTIATION_DIM_MAIN_MENU,
 };
 
 // What moving in the list of people did: nothing, moved the cursor, or scrolled the list
 enum {
-    GTSNEGO_SCROLL_NONE,
-    GTSNEGO_SCROLL_CURSOR,
-    GTSNEGO_SCROLL_LIST,
+    GTS_NEGOTIATION_SCROLL_NONE,
+    GTS_NEGOTIATION_SCROLL_CURSOR,
+    GTS_NEGOTIATION_SCROLL_LIST,
 };
 
 // The way the list of people scrolls
 enum {
-    GTSNEGO_LIST_STILL,
-    GTSNEGO_LIST_DOWN,
-    GTSNEGO_LIST_UP,
+    GTS_NEGOTIATION_LIST_STILL,
+    GTS_NEGOTIATION_LIST_DOWN,
+    GTS_NEGOTIATION_LIST_UP,
 };
 
 // The rows of the list of people on the screen, and the rows kept, with the hidden ones above and below
-#define GTSNEGO_LIST_SHOWN 3
-#define GTSNEGO_LIST_ROWS 6
+#define GTS_NEGOTIATION_LIST_SHOWN 3
+#define GTS_NEGOTIATION_LIST_ROWS 6
 
 // The list of people to meet: how many there are, the row of the cursor and the person in the first row
 typedef struct {
     int count;
     int cursor;
     int top;
-} GtsNegoScroll;
+} GtsNegotiationScroll;
 
-typedef struct GtsNegoDisp GtsNegoDisp;
-typedef struct GtsNegoMessage GtsNegoMessage;
+typedef struct GtsNegotiationDisplay GtsNegotiationDisplay;
+typedef struct GtsNegotiationMessage GtsNegotiationMessage;
 
 // gtsnego_proc.c
 // The person of the Pal Pad's list at index, or NULL past its ends
-PlayerInfo *GtsNego_GetFriend(GameData *gameData, int index);
+PlayerInfo *GtsNegotiation_GetFriend(GameData *gameData, int index);
 
 // gtsnego_disp.c
-GtsNegoDisp *GtsNegoDisp_Create(HeapID heapId, GameData *gameData);
-void GtsNegoDisp_Main(GtsNegoDisp *disp);
-void GtsNegoDisp_Free(GtsNegoDisp *disp);
-CellActorUnit *GtsNegoDisp_GetClActUnit(GtsNegoDisp *disp);
+GtsNegotiationDisplay *GtsNegotiationDisplay_Create(HeapID heapId, GameData *gameData);
+void GtsNegotiationDisplay_Main(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_Free(GtsNegotiationDisplay *disp);
+CellActorUnit *GtsNegotiationDisplay_GetCellActorUnit(GtsNegotiationDisplay *disp);
 // Dims the lower screen's palettes for a GTSNEGO_DIM_*, or brings them back
-void GtsNegoDisp_SetDim(GtsNegoDisp *disp, BOOL dim, u32 type);
-void GtsNegoDisp_Dummy(GtsNegoDisp *disp, BOOL list);
+void GtsNegotiationDisplay_SetDim(GtsNegotiationDisplay *disp, BOOL dim, u32 type);
+void GtsNegotiationDisplay_Dummy(GtsNegotiationDisplay *disp, BOOL list);
 // The search's settings on the lower screen, with their arrows
-void GtsNegoDisp_ShowSearchMenu(GtsNegoDisp *disp);
-void GtsNegoDisp_HideSearchMenu(GtsNegoDisp *disp);
-void GtsNegoDisp_CreateTouchBar(GtsNegoDisp *disp, u32 objPalette);
-TouchBar *GtsNegoDisp_GetTouchBar(GtsNegoDisp *disp);
-void GtsNegoDisp_FreeTouchBar(GtsNegoDisp *disp);
+void GtsNegotiationDisplay_ShowSearchMenu(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_HideSearchMenu(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_CreateTouchBar(GtsNegotiationDisplay *disp, u32 objPalette);
+TouchBar *GtsNegotiationDisplay_GetTouchBar(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_FreeTouchBar(GtsNegotiationDisplay *disp);
 // Puts the cursor at a GTSNEGO_CURSOR_*, the search button being lit instead of it
-void GtsNegoDisp_SetCursor(GtsNegoDisp *disp, AppTaskMenuWin *button, int cursor);
+void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWin *button, int cursor);
 // Plays the cursor's animation of a press, and whether it has ended
-BOOL GtsNegoDisp_PressCursor(GtsNegoDisp *disp, int cursor);
-BOOL GtsNegoDisp_IsCursorPressDone(GtsNegoDisp *disp);
-void GtsNegoDisp_FreeArrows(GtsNegoDisp *disp);
-void GtsNegoDisp_PressArrow(GtsNegoDisp *disp, int arrow);
+BOOL GtsNegotiationDisplay_PressCursor(GtsNegotiationDisplay *disp, int cursor);
+BOOL GtsNegotiationDisplay_IsCursorPressDone(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_FreeArrows(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_PressArrow(GtsNegotiationDisplay *disp, int arrow);
 // The list of people to meet, with a scroll bar when there are more than its rows
-void GtsNegoDisp_ShowFriendList(GtsNegoDisp *disp, BOOL scrollable);
-void GtsNegoDisp_FreeListScreen(GtsNegoDisp *disp);
-void GtsNegoDisp_DrawListRows(GtsNegoDisp *disp, GameData *gameData, int top);
-void GtsNegoDisp_LeaveFriendList(GtsNegoDisp *disp);
-void GtsNegoDisp_HideFriendList(GtsNegoDisp *disp);
+void GtsNegotiationDisplay_ShowFriendList(GtsNegotiationDisplay *disp, BOOL scrollable);
+void GtsNegotiationDisplay_FreeListScreen(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_DrawListRows(GtsNegotiationDisplay *disp, GameData *gameData, int top);
+void GtsNegotiationDisplay_LeaveFriendList(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_HideFriendList(GtsNegotiationDisplay *disp);
 // Move the cursor in the list, returning a GTSNEGO_SCROLL_*
-int GtsNegoDisp_ScrollDown(GtsNegoDisp *disp, GtsNegoScroll *scroll);
-int GtsNegoDisp_ScrollUp(GtsNegoDisp *disp, GtsNegoScroll *scroll);
-void GtsNegoDisp_SetScrollCursor(GtsNegoDisp *disp, GtsNegoScroll *scroll, u32 row);
-void GtsNegoDisp_FreeListFooter(GtsNegoDisp *disp);
-void GtsNegoDisp_FreeListActors(GtsNegoDisp *disp);
-void GtsNegoDisp_SetKnobAnimating(GtsNegoDisp *disp, BOOL animating);
+int GtsNegotiationDisplay_ScrollDown(GtsNegotiationDisplay *disp, GtsNegotiationScroll *scroll);
+int GtsNegotiationDisplay_ScrollUp(GtsNegotiationDisplay *disp, GtsNegotiationScroll *scroll);
+void GtsNegotiationDisplay_SetScrollCursor(GtsNegotiationDisplay *disp, GtsNegotiationScroll *scroll, u32 row);
+void GtsNegotiationDisplay_FreeListFooter(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_FreeListActors(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_SetKnobAnimating(GtsNegotiationDisplay *disp, BOOL animating);
 // Starts scrolling the list by a row (GTSNEGO_LIST_*), stops it, and scrolls it for a frame: the way it still
 // scrolls, and in done the way it has just ended
-void GtsNegoDisp_StartListScroll(GtsNegoDisp *disp, int dir);
-void GtsNegoDisp_StopListScroll(GtsNegoDisp *disp);
-int GtsNegoDisp_UpdateListScroll(GtsNegoDisp *disp, int *done);
-void GtsNegoDisp_MoveFriendIcons(GtsNegoDisp *disp, BOOL up);
-void GtsNegoDisp_ResetList(GtsNegoDisp *disp);
-void GtsNegoDisp_CreateFriendIcon(GtsNegoDisp *disp, int row, int avatar);
-void GtsNegoDisp_ShowFriendIcon(GtsNegoDisp *disp, int row, int x, int y);
-void GtsNegoDisp_SetFriendIcon(GtsNegoDisp *disp, PlayerInfo *friend, int row);
-void GtsNegoDisp_MoveFriendIcon(GtsNegoDisp *disp, int row, int y);
+void GtsNegotiationDisplay_StartListScroll(GtsNegotiationDisplay *disp, int dir);
+void GtsNegotiationDisplay_StopListScroll(GtsNegotiationDisplay *disp);
+int GtsNegotiationDisplay_UpdateListScroll(GtsNegotiationDisplay *disp, int *done);
+void GtsNegotiationDisplay_MoveFriendIcons(GtsNegotiationDisplay *disp, BOOL up);
+void GtsNegotiationDisplay_ResetList(GtsNegotiationDisplay *disp);
+void GtsNegotiationDisplay_CreateFriendIcon(GtsNegotiationDisplay *disp, int row, int avatar);
+void GtsNegotiationDisplay_ShowFriendIcon(GtsNegotiationDisplay *disp, int row, int x, int y);
+void GtsNegotiationDisplay_SetFriendIcon(GtsNegotiationDisplay *disp, PlayerInfo *friend, int row);
+void GtsNegotiationDisplay_MoveFriendIcon(GtsNegotiationDisplay *disp, int row, int y);
 // Move the icons a row up or down, the new person's taking the free row
-void GtsNegoDisp_ShiftFriendIconsUp(GtsNegoDisp *disp, PlayerInfo *friend);
-void GtsNegoDisp_ShiftFriendIconsDown(GtsNegoDisp *disp, PlayerInfo *friend);
-void GtsNegoDisp_SetFriendIcons(GtsNegoDisp *disp, GameData *gameData, int top);
+void GtsNegotiationDisplay_ShiftFriendIconsUp(GtsNegotiationDisplay *disp, PlayerInfo *friend);
+void GtsNegotiationDisplay_ShiftFriendIconsDown(GtsNegotiationDisplay *disp, PlayerInfo *friend);
+void GtsNegotiationDisplay_SetFriendIcons(GtsNegotiationDisplay *disp, GameData *gameData, int top);
 // The scroll bar's knob: puts it where a position of count is, and drags it to y, returning the position there
-void GtsNegoDisp_SetKnob(GtsNegoDisp *disp, int pos, int count);
-int GtsNegoDisp_DragKnob(GtsNegoDisp *disp, int y, int count);
+void GtsNegotiationDisplay_SetKnob(GtsNegotiationDisplay *disp, int pos, int count);
+int GtsNegotiationDisplay_DragKnob(GtsNegotiationDisplay *disp, int y, int count);
 // The top screen while it searches, and with the partner found
-void GtsNegoDisp_ShowPartner(GtsNegoDisp *disp, int avatar);
-void GtsNegoDisp_ShowSearching(GtsNegoDisp *disp);
+void GtsNegotiationDisplay_ShowPartner(GtsNegotiationDisplay *disp, int avatar);
+void GtsNegotiationDisplay_ShowSearching(GtsNegotiationDisplay *disp);
 // Back to the screens of the main menu
-void GtsNegoDisp_Reset(GtsNegoDisp *disp);
+void GtsNegotiationDisplay_Reset(GtsNegotiationDisplay *disp);
 
 // gtsnego_message.c
-GtsNegoMessage *GtsNegoMessage_Create(HeapID heapId, u32 bank);
-void GtsNegoMessage_Update(GtsNegoMessage *msg);
-void GtsNegoMessage_Free(GtsNegoMessage *msg);
+GtsNegotiationMessage *GtsNegotiationMessage_Create(HeapID heapId, u32 bank);
+void GtsNegotiationMessage_Update(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg);
 // Print a message in the top screen's window, four lines or two, and whether it is printed
-void GtsNegoMessage_Print(GtsNegoMessage *msg, u32 msgNo);
-void GtsNegoMessage_PrintShort(GtsNegoMessage *msg, u32 msgNo);
-BOOL GtsNegoMessage_IsDone(GtsNegoMessage *msg);
-void GtsNegoMessage_ClearWindow(GtsNegoMessage *msg);
+void GtsNegotiationMessage_Print(GtsNegotiationMessage *msg, u32 msgNo);
+void GtsNegotiationMessage_PrintShort(GtsNegotiationMessage *msg, u32 msgNo);
+BOOL GtsNegotiationMessage_IsDone(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_ClearWindow(GtsNegotiationMessage *msg);
 // The heights that the yes/no menu is at
 enum {
-    GTSNEGO_MENU_HIGH,
-    GTSNEGO_MENU_LOW,
+    GTS_NEGOTIATION_MENU_HIGH,
+    GTS_NEGOTIATION_MENU_LOW,
 };
 
 // The yes/no menu, at one of two heights
-AppTaskMenu *GtsNegoMessage_CreateYesNo(GtsNegoMessage *msg, u32 layout);
-void GtsNegoMessage_UpdateButtons(GtsNegoMessage *msg);
+AppTaskMenu *GtsNegotiationMessage_CreateYesNumber(GtsNegotiationMessage *msg, u32 layout);
+void GtsNegotiationMessage_UpdateButtons(GtsNegotiationMessage *msg);
 // The lower screen's labels
-void GtsNegoMessage_FreeLabels(GtsNegoMessage *msg);
-int GtsNegoMessage_AddLabel(GtsNegoMessage *msg, u32 msgNo, int x, int y, int width, int bg);
-int GtsNegoMessage_AddMenuLabel(GtsNegoMessage *msg, u32 msgNo, int x, int y);
-void GtsNegoMessage_SetLabel(GtsNegoMessage *msg, u32 msgNo, int label);
-void GtsNegoMessage_QueueLabelsLoad(GtsNegoMessage *msg);
-void GtsNegoMessage_ClearLabels(GtsNegoMessage *msg);
+void GtsNegotiationMessage_FreeLabels(GtsNegotiationMessage *msg);
+int GtsNegotiationMessage_AddLabel(GtsNegotiationMessage *msg, u32 msgNo, int x, int y, int width, int bg);
+int GtsNegotiationMessage_AddMenuLabel(GtsNegotiationMessage *msg, u32 msgNo, int x, int y);
+void GtsNegotiationMessage_SetLabel(GtsNegotiationMessage *msg, u32 msgNo, int label);
+void GtsNegotiationMessage_QueueLabelsLoad(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_ClearLabels(GtsNegotiationMessage *msg);
 // The labels and touch buttons of the main menu and of the search's settings
-void GtsNegoMessage_ShowMainMenu(GtsNegoMessage *msg, ButtonManCallback callback, void *work);
-void GtsNegoMessage_ShowSearchMenu(GtsNegoMessage *msg, ButtonManCallback callback, void *work, int level, int myKind,
-                                   int wantKind);
-void GtsNegoMessage_SetLevel(GtsNegoMessage *msg, int level);
-void GtsNegoMessage_SetMyKind(GtsNegoMessage *msg, int kind);
-void GtsNegoMessage_SetWantKind(GtsNegoMessage *msg, int kind);
-void GtsNegoMessage_HideMenu(GtsNegoMessage *msg);
+void GtsNegotiationMessage_ShowMainMenu(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work);
+void GtsNegotiationMessage_ShowSearchMenu(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work, int level,
+                                          int myKind, int wantKind);
+void GtsNegotiationMessage_SetLevel(GtsNegotiationMessage *msg, int level);
+void GtsNegotiationMessage_SetMyKind(GtsNegotiationMessage *msg, int kind);
+void GtsNegotiationMessage_SetWantKind(GtsNegotiationMessage *msg, int kind);
+void GtsNegotiationMessage_HideMenu(GtsNegotiationMessage *msg);
 // A button at the bottom of the lower screen
-AppTaskMenuWin *GtsNegoMessage_CreateButton(GtsNegoMessage *msg, u32 msgNo);
-void GtsNegoMessage_PrintHeading(GtsNegoMessage *msg, u32 msgNo);
-void GtsNegoMessage_PrintLocation(GtsNegoMessage *msg, PlayerInfo *partner);
-void GtsNegoMessage_ClearLocation(GtsNegoMessage *msg);
+AppTaskMenuWin *GtsNegotiationMessage_CreateButton(GtsNegotiationMessage *msg, u32 msgNo);
+void GtsNegotiationMessage_PrintHeading(GtsNegotiationMessage *msg, u32 msgNo);
+void GtsNegotiationMessage_PrintLocation(GtsNegotiationMessage *msg, PlayerInfo *partner);
+void GtsNegotiationMessage_ClearLocation(GtsNegotiationMessage *msg);
 // The names of the list of people to meet
-int GtsNegoMessage_PrintFriend(GtsNegoMessage *msg, PlayerInfo *friend, int row);
-void GtsNegoMessage_ShowFriendList(GtsNegoMessage *msg, GameData *gameData);
-void GtsNegoMessage_PrintLastFriend(GtsNegoMessage *msg, GameData *gameData, int index);
-void GtsNegoMessage_ShiftFriendsUp(GtsNegoMessage *msg);
-void GtsNegoMessage_PrintFriends(GtsNegoMessage *msg, GameData *gameData, int top);
-void GtsNegoMessage_PrintFirstFriend(GtsNegoMessage *msg, GameData *gameData, int index);
-void GtsNegoMessage_ShiftFriendsDown(GtsNegoMessage *msg);
+int GtsNegotiationMessage_PrintFriend(GtsNegotiationMessage *msg, PlayerInfo *friend, int row);
+void GtsNegotiationMessage_ShowFriendList(GtsNegotiationMessage *msg, GameData *gameData);
+void GtsNegotiationMessage_PrintLastFriend(GtsNegotiationMessage *msg, GameData *gameData, int index);
+void GtsNegotiationMessage_ShiftFriendsUp(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_PrintFriends(GtsNegotiationMessage *msg, GameData *gameData, int top);
+void GtsNegotiationMessage_PrintFirstFriend(GtsNegotiationMessage *msg, GameData *gameData, int index);
+void GtsNegotiationMessage_ShiftFriendsDown(GtsNegotiationMessage *msg);
 // The menu that confirms the person to meet
-AppTaskMenu *GtsNegoMessage_CreateConfirm(GtsNegoMessage *msg, u32 layout);
-void GtsNegoMessage_FreeMenu(AppTaskMenu *menu);
+AppTaskMenu *GtsNegotiationMessage_CreateConfirm(GtsNegotiationMessage *msg, u32 layout);
+void GtsNegotiationMessage_FreeMenu(AppTaskMenu *menu);
 // The partner's greeting
-void GtsNegoMessage_CreatePMSDraw(GtsNegoMessage *msg, GtsNegoDisp *disp);
-void GtsNegoMessage_FreePMSDraw(GtsNegoMessage *msg);
-void GtsNegoMessage_PrintPhrase(GtsNegoMessage *msg, PMSData *phrase);
-void GtsNegoMessage_PrintTitle(GtsNegoMessage *msg, u32 msgNo);
+void GtsNegotiationMessage_CreateEasyChatDraw(GtsNegotiationMessage *msg, GtsNegotiationDisplay *disp);
+void GtsNegotiationMessage_FreeEasyChatDraw(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_PrintPhrase(GtsNegotiationMessage *msg, PMSData *phrase);
+void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 msgNo);
 // The search's cancel button
-void GtsNegoMessage_CreateCancelButton(GtsNegoMessage *msg, ButtonManCallback callback, void *work);
-void GtsNegoMessage_PressCancelButton(GtsNegoMessage *msg);
-void GtsNegoMessage_FreeCancelButton(GtsNegoMessage *msg);
-BOOL GtsNegoMessage_IsCancelPressDone(GtsNegoMessage *msg);
-void GtsNegoMessage_PrintTradeCount(GtsNegoMessage *msg, u32 msgNo, int count);
-void GtsNegoMessage_PrintPartnerName(GtsNegoMessage *msg, PlayerInfo *partner);
+void GtsNegotiationMessage_CreateCancelButton(GtsNegotiationMessage *msg, ButtonManCallback callback, void *work);
+void GtsNegotiationMessage_PressCancelButton(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_FreeCancelButton(GtsNegotiationMessage *msg);
+BOOL GtsNegotiationMessage_IsCancelPressDone(GtsNegotiationMessage *msg);
+void GtsNegotiationMessage_PrintTradeCount(GtsNegotiationMessage *msg, u32 msgNo, int count);
+void GtsNegotiationMessage_PrintPartnerName(GtsNegotiationMessage *msg, PlayerInfo *partner);
 // The partner found, on the top screen: name, trades, place
-void GtsNegoMessage_ShowPartner(GtsNegoMessage *msg, PlayerInfo *partner, int count);
-void GtsNegoMessage_Reset(GtsNegoMessage *msg);
+void GtsNegotiationMessage_ShowPartner(GtsNegotiationMessage *msg, PlayerInfo *partner, int count);
+void GtsNegotiationMessage_Reset(GtsNegotiationMessage *msg);
 
 #endif // POKEBW2_COMMUNICATION_GTS_GTS_NEGOTIATION_LOCAL_H

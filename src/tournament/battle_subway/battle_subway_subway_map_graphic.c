@@ -29,7 +29,7 @@ typedef struct {
 
 struct SubwayMapGraphic {
     SubwayMapBG bg;
-    SubwayMapCellActor clact;
+    SubwayMapCellActor cellActor;
     SubwayMapG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -46,10 +46,10 @@ static void SubwayMapBG_Init(SubwayMapBG *bg, HeapID heapId);
 static void SubwayMapBG_Free(SubwayMapBG *bg);
 static void SubwayMapBG_Update(SubwayMapBG *bg);
 static void SubwayMapBG_VBlank(SubwayMapBG *bg);
-static void SubwayMapCellActor_Init(SubwayMapCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void SubwayMapCellActor_Free(SubwayMapCellActor *clact);
-static void SubwayMapCellActor_Update(SubwayMapCellActor *clact);
-static void SubwayMapCellActor_VBlank(SubwayMapCellActor *clact);
+static void SubwayMapCellActor_Init(SubwayMapCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void SubwayMapCellActor_Free(SubwayMapCellActor *cellActor);
+static void SubwayMapCellActor_Update(SubwayMapCellActor *cellActor);
+static void SubwayMapCellActor_VBlank(SubwayMapCellActor *cellActor);
 static void SubwayMapG3dSystem_Init(SubwayMapG3dSystem *g3d, HeapID heapId);
 static void SubwayMapG3dSystem_Free(SubwayMapG3dSystem *g3d);
 
@@ -122,7 +122,7 @@ SubwayMapGraphic *SubwayMapGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     SubwayMapBG_Init(&graphic->bg, heapId);
-    SubwayMapCellActor_Init(&graphic->clact, &sSubwayMapVRAMConfig, heapId);
+    SubwayMapCellActor_Init(&graphic->cellActor, &sSubwayMapVRAMConfig, heapId);
     SubwayMapG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(SubwayMapGraphic_VBlank, graphic, 0);
     return graphic;
@@ -131,7 +131,7 @@ SubwayMapGraphic *SubwayMapGraphic_Create(u32 layout, HeapID heapId) {
 void SubwayMapGraphic_Free(SubwayMapGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     SubwayMapG3dSystem_Free(&graphic->g3d);
-    SubwayMapCellActor_Free(&graphic->clact);
+    SubwayMapCellActor_Free(&graphic->cellActor);
     SubwayMapBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -143,7 +143,7 @@ void SubwayMapGraphic_Free(SubwayMapGraphic *graphic) {
 }
 
 void SubwayMapGraphic_Update(SubwayMapGraphic *graphic) {
-    SubwayMapCellActor_Update(&graphic->clact);
+    SubwayMapCellActor_Update(&graphic->cellActor);
     SubwayMapBG_Update(&graphic->bg);
 }
 
@@ -151,7 +151,7 @@ static void SubwayMapGraphic_VBlank(TCB *tcb, void *data) {
     SubwayMapGraphic *graphic = data;
 
     SubwayMapBG_VBlank(&graphic->bg);
-    SubwayMapCellActor_VBlank(&graphic->clact);
+    SubwayMapCellActor_VBlank(&graphic->cellActor);
 }
 
 static void SubwayMapBG_Init(SubwayMapBG *bg, HeapID heapId) {
@@ -186,26 +186,26 @@ static void SubwayMapBG_VBlank(SubwayMapBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void SubwayMapCellActor_Init(SubwayMapCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(SubwayMapCellActor));
+static void SubwayMapCellActor_Init(SubwayMapCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(SubwayMapCellActor));
     ClActSys_Create(&sSubwayMapCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void SubwayMapCellActor_Free(SubwayMapCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void SubwayMapCellActor_Free(SubwayMapCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(SubwayMapCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(SubwayMapCellActor));
 }
 
-static void SubwayMapCellActor_Update(SubwayMapCellActor *clact) {
+static void SubwayMapCellActor_Update(SubwayMapCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void SubwayMapCellActor_VBlank(SubwayMapCellActor *clact) {
+static void SubwayMapCellActor_VBlank(SubwayMapCellActor *cellActor) {
     ClActSys_VBlank();
 }
 

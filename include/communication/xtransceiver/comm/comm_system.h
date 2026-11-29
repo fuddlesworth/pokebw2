@@ -21,70 +21,70 @@ enum {
 
 // The modes of the Xtransceiver, each the work of one file
 enum {
-    COMM_TVT_MODE_NONE,
-    COMM_TVT_MODE_TALK,
-    COMM_TVT_MODE_CALL,
-    COMM_TVT_MODE_DRAW,
-    COMM_TVT_MODE_GAME,
-    COMM_TVT_MODE_EXIT,
-    COMM_TVT_MODE_EXIT_ERROR,
+    COMM_XTRANSCEIVER_MODE_NONE,
+    COMM_XTRANSCEIVER_MODE_TALK,
+    COMM_XTRANSCEIVER_MODE_CALL,
+    COMM_XTRANSCEIVER_MODE_DRAW,
+    COMM_XTRANSCEIVER_MODE_GAME,
+    COMM_XTRANSCEIVER_MODE_EXIT,
+    COMM_XTRANSCEIVER_MODE_EXIT_ERROR,
 };
 
-CtvtCamera *CommTvt_GetCamera(CommTvtWork *sys);
-CtvtComm *CommTvt_GetComm(CommTvtWork *sys);
-CtvtTalk *CommTvt_GetTalk(CommTvtWork *sys);
-CtvtMic *CommTvt_GetMic(CommTvtWork *sys);
-DrawSystem *CommTvt_GetDrawSystem(CommTvtWork *sys);
-CtvtGame *CommTvt_GetGame(CommTvtWork *sys);
-CtvtCall *CommTvt_GetCall(CommTvtWork *sys);
-CommTvtParam *CommTvt_GetParam(CommTvtWork *sys);
-HeapID CommTvt_GetHeapId(CommTvtWork *sys);
-ArcTool *CommTvt_GetArc(CommTvtWork *sys);
-u32 CommTvt_GetObjResource(CommTvtWork *sys, int index);
-CellActorUnit *CommTvt_GetClActUnit(CommTvtWork *sys);
-BOOL CommTvt_GetFadeInBoth(CommTvtWork *sys);
-void CommTvt_SetFadeInBoth(CommTvtWork *sys, BOOL value);
-Font *CommTvt_GetFont(CommTvtWork *sys);
-MsgData *CommTvt_GetMsgData(CommTvtWork *sys);
-PrintQueue *CommTvt_GetPrintQueue(CommTvtWork *sys);
-AppTaskMenuRes *CommTvt_GetTaskMenuRes(CommTvtWork *sys);
-u8 CommTvt_GetMode(CommTvtWork *sys);
-u8 CommTvt_GetNextMode(CommTvtWork *sys);
-void CommTvt_SetErrorShown(CommTvtWork *sys);
-BOOL CommTvt_IsErrorShown(CommTvtWork *sys);
-u8 CommTvt_GetMemberCount(CommTvtWork *sys);
-void CommTvt_SetMemberCount(CommTvtWork *sys, u8 count);
-int CommTvt_GetDisplayMode(CommTvtWork *sys);
-BOOL CommTvt_IsZoomed(CommTvtWork *sys);
-void CommTvt_SendZoom(CommTvtWork *sys, BOOL zoomed);
-void CommTvt_ToggleZoom(CommTvtWork *sys);
-void CommTvt_SetZoomed(CommTvtWork *sys, BOOL zoomed);
-u8 CommTvt_GetSelfIndex(CommTvtWork *sys);
-void CommTvt_SetSelfIndex(CommTvtWork *sys, u8 index);
-BOOL CommTvt_IsEnding(CommTvtWork *sys);
-void CommTvt_SetEnding(CommTvtWork *sys, BOOL value);
-BOOL CommTvt_GetViewSwapped(CommTvtWork *sys);
-void CommTvt_ToggleViewSwapped(CommTvtWork *sys);
-BOOL CommTvt_GetInputLocked(CommTvtWork *sys);
-void CommTvt_SetInputLocked(CommTvtWork *sys, BOOL value);
-BOOL CommTvt_GetEndRequested(CommTvtWork *sys);
-void CommTvt_SetEndRequested(CommTvtWork *sys, BOOL value);
-BOOL CommTvt_IsLaunchModeCall(CommTvtWork *sys);
-BOOL CommTvt_CanExchangePhotos(CommTvtWork *sys);
-void CommTvt_ClearCanExchangePhotos(CommTvtWork *sys);
-BOOL CommTvt_IsPictureLocked(CommTvtWork *sys);
-void CommTvt_SetPictureLocked(CommTvtWork *sys, BOOL value);
-BOOL CommTvt_IsCameraEnabled(void);
+CtvtCamera *CommXtransceiver_GetCamera(CommTvtWork *sys);
+CtvtComm *CommXtransceiver_GetComm(CommTvtWork *sys);
+CtvtTalk *CommXtransceiver_GetTalk(CommTvtWork *sys);
+CtvtMic *CommXtransceiver_GetMicrophone(CommTvtWork *sys);
+DrawSystem *CommXtransceiver_GetDrawSystem(CommTvtWork *sys);
+CtvtGame *CommXtransceiver_GetGame(CommTvtWork *sys);
+CtvtCall *CommXtransceiver_GetCall(CommTvtWork *sys);
+CommTvtParam *CommXtransceiver_GetParam(CommTvtWork *sys);
+HeapID CommXtransceiver_GetHeapId(CommTvtWork *sys);
+ArcTool *CommXtransceiver_GetArc(CommTvtWork *sys);
+u32 CommXtransceiver_GetObjResource(CommTvtWork *sys, int index);
+CellActorUnit *CommXtransceiver_GetCellActorUnit(CommTvtWork *sys);
+BOOL CommXtransceiver_GetFadeInBoth(CommTvtWork *sys);
+void CommXtransceiver_SetFadeInBoth(CommTvtWork *sys, BOOL value);
+Font *CommXtransceiver_GetFont(CommTvtWork *sys);
+MsgData *CommXtransceiver_GetMessageData(CommTvtWork *sys);
+PrintQueue *CommXtransceiver_GetPrintQueue(CommTvtWork *sys);
+AppTaskMenuRes *CommXtransceiver_GetTaskMenuResource(CommTvtWork *sys);
+u8 CommXtransceiver_GetMode(CommTvtWork *sys);
+u8 CommXtransceiver_GetNextMode(CommTvtWork *sys);
+void CommXtransceiver_SetErrorShown(CommTvtWork *sys);
+BOOL CommXtransceiver_IsErrorShown(CommTvtWork *sys);
+u8 CommXtransceiver_GetMemberCount(CommTvtWork *sys);
+void CommXtransceiver_SetMemberCount(CommTvtWork *sys, u8 count);
+int CommXtransceiver_GetDisplayMode(CommTvtWork *sys);
+BOOL CommXtransceiver_IsZoomed(CommTvtWork *sys);
+void CommXtransceiver_SendZoom(CommTvtWork *sys, BOOL zoomed);
+void CommXtransceiver_ToggleZoom(CommTvtWork *sys);
+void CommXtransceiver_SetZoomed(CommTvtWork *sys, BOOL zoomed);
+u8 CommXtransceiver_GetSelfIndex(CommTvtWork *sys);
+void CommXtransceiver_SetSelfIndex(CommTvtWork *sys, u8 index);
+BOOL CommXtransceiver_IsEnding(CommTvtWork *sys);
+void CommXtransceiver_SetEnding(CommTvtWork *sys, BOOL value);
+BOOL CommXtransceiver_GetViewSwapped(CommTvtWork *sys);
+void CommXtransceiver_ToggleViewSwapped(CommTvtWork *sys);
+BOOL CommXtransceiver_GetInputLocked(CommTvtWork *sys);
+void CommXtransceiver_SetInputLocked(CommTvtWork *sys, BOOL value);
+BOOL CommXtransceiver_GetEndRequested(CommTvtWork *sys);
+void CommXtransceiver_SetEndRequested(CommTvtWork *sys, BOOL value);
+BOOL CommXtransceiver_IsLaunchModeCall(CommTvtWork *sys);
+BOOL CommXtransceiver_CanExchangePhotos(CommTvtWork *sys);
+void CommXtransceiver_ClearCanExchangePhotos(CommTvtWork *sys);
+BOOL CommXtransceiver_IsPictureLocked(CommTvtWork *sys);
+void CommXtransceiver_SetPictureLocked(CommTvtWork *sys, BOOL value);
+BOOL CommXtransceiver_IsCameraEnabled(void);
 // The yes/no menus and the cancel button, at a corner in tiles
-AppTaskMenu *CommTvt_OpenConfirmMenu(CommTvtWork *sys);
-AppTaskMenu *CommTvt_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 bottom);
-AppTaskMenu *CommTvt_OpenCancelMenu(CommTvtWork *sys, u8 right, u8 bottom);
-void CommTvt_ClearNameWindows(CommTvtWork *sys);
-void CommTvt_ClearAndTransferNameWindows(CommTvtWork *sys);
-void CommTvt_PlaceSlotMarker(CommTvtWork *sys, u8 talker);
-void CommTvt_HideSlotMarker(CommTvtWork *sys);
-void CommTvt_SavePeerRecord(CommTvtWork *sys, const CtvtCommMemberInfo *info);
-void CommTvt_CreateTimeIcon(CommTvtWork *sys, BmpWin *window);
-void CommTvt_DeleteTimeIcon(CommTvtWork *sys);
+AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommTvtWork *sys);
+AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 bottom);
+AppTaskMenu *CommXtransceiver_OpenCancelMenu(CommTvtWork *sys, u8 right, u8 bottom);
+void CommXtransceiver_ClearNameWindows(CommTvtWork *sys);
+void CommXtransceiver_ClearAndTransferNameWindows(CommTvtWork *sys);
+void CommXtransceiver_PlaceSlotMarker(CommTvtWork *sys, u8 talker);
+void CommXtransceiver_HideSlotMarker(CommTvtWork *sys);
+void CommXtransceiver_SavePeerRecord(CommTvtWork *sys, const CtvtCommMemberInfo *info);
+void CommXtransceiver_CreateTimeIcon(CommTvtWork *sys, BmpWin *window);
+void CommXtransceiver_DeleteTimeIcon(CommTvtWork *sys);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_SYSTEM_H

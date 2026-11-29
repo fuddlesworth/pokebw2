@@ -162,7 +162,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
   order, and stores of 0 before a loop take the zero of the variable its initializer sets first, as in
   `for (i = 0, count = 0; ...)`. (matching.md: "Where a flag is first set")
 - A shared zero built in a fresh register right after a call, ahead of constants whose stores it follows in the
-  asm: write its stores before those constants'. (matching.md: "`CtvtGameTarget_Init` emits")
+  asm: write its stores before those constants'. (matching.md: "`XtransceiverCommGameTarget_Init` emits")
 - Registers swapped around a flag set `TRUE` and overridden in an `if`, with the instructions already right:
   write it as a ternary, `x = k != 0 ? TRUE : FALSE;`. (matching.md: "the ternary still allocates the")
 - Loop invariants a register off, around a local set by default and overridden in an `if`, with the instructions

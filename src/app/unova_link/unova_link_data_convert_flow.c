@@ -1519,15 +1519,15 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
     MI_CpuFill8(&setup, 0, sizeof(KeySystemScrollListSetup));
     setup.msgData = wk->msgData;
     setup.font = wk->font;
-    setup.arrowUp = KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_SCROLL_UP, heapId);
-    setup.arrowDown = KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_SCROLL_DOWN, heapId);
+    setup.arrowUp = KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP, heapId);
+    setup.arrowDown = KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN, heapId);
     for (i = 0; i < MEMORY_COUNT; i++) {
         if (DataConvert_IsMemoryOpen(wk, i)) {
             setup.msgIds[setup.count] = i + KeySystem_Text_TripleTeam;
             setup.values[setup.count] = i;
             if (DataConvert_IsMemorySeen(wk, i)) {
                 setup.icons[setup.count] =
-                    KeySystemClAct_Create(&wk->clact, i + KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM, heapId);
+                    KeySystemClAct_Create(&wk->cellActor, i + KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM, heapId);
             }
             setup.count++;
         }
@@ -1572,10 +1572,10 @@ static void DataConvert_MemoryListSceneExit(void *work) {
     KeySystemScrollList_Free(wk->scrollList);
     wk->scrollList = NULL;
     for (i = KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM; i < KEY_SYSTEM_ACTOR_MEMORY_TRIPLE_TEAM + MEMORY_COUNT; i++) {
-        KeySystemClAct_Delete(&wk->clact, i);
+        KeySystemClAct_Delete(&wk->cellActor, i);
     }
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_SCROLL_UP);
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_SCROLL_DOWN);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_UP);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN);
     GFL_BGSysClearScr(1);
     GFL_BGSysQueueScrLoad(1);
 }

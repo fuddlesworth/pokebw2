@@ -31,7 +31,7 @@ typedef struct {
 
 struct NationalPokedexAwardGraphic {
     NationalPokedexAwardBG bg;
-    NationalPokedexAwardClAct clact;
+    NationalPokedexAwardClAct cellActor;
     NationalPokedexAwardG3dSys g3d;
     TCB *vblankTask;
 };
@@ -48,12 +48,12 @@ static void NationalPokedexAwardBG_Init(NationalPokedexAwardBG *bg, HeapID heapI
 static void NationalPokedexAwardBG_Free(NationalPokedexAwardBG *bg);
 static void NationalPokedexAwardBG_Update(NationalPokedexAwardBG *bg);
 static void NationalPokedexAwardBG_VBlank(NationalPokedexAwardBG *bg);
-static void NationalPokedexAwardClAct_Init(NationalPokedexAwardClAct *clact, const BGSysVRAMConfig *vramConfig,
+static void NationalPokedexAwardClAct_Init(NationalPokedexAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig,
                                            HeapID heapId);
-static void NationalPokedexAwardClAct_Free(NationalPokedexAwardClAct *clact);
-static void NationalPokedexAwardClAct_Update(NationalPokedexAwardClAct *clact);
-static void NationalPokedexAwardClAct_VBlank(NationalPokedexAwardClAct *clact);
-static CellActorUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *clact);
+static void NationalPokedexAwardClAct_Free(NationalPokedexAwardClAct *cellActor);
+static void NationalPokedexAwardClAct_Update(NationalPokedexAwardClAct *cellActor);
+static void NationalPokedexAwardClAct_VBlank(NationalPokedexAwardClAct *cellActor);
+static CellActorUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *cellActor);
 static void NationalPokedexAwardG3dSys_Init(NationalPokedexAwardG3dSys *g3d, HeapID heapId);
 static void NationalPokedexAwardG3dSys_Free(NationalPokedexAwardG3dSys *g3d);
 
@@ -130,7 +130,7 @@ NationalPokedexAwardGraphic *NationalPokedexAwardGraphic_Create(u32 layout, Heap
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     NationalPokedexAwardBG_Init(&graphic->bg, heapId);
-    NationalPokedexAwardClAct_Init(&graphic->clact, &sNationalPokedexAwardVRAMConfig, heapId);
+    NationalPokedexAwardClAct_Init(&graphic->cellActor, &sNationalPokedexAwardVRAMConfig, heapId);
     NationalPokedexAwardG3dSys_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(NationalPokedexAwardGraphic_VBlank, graphic, 0);
     return graphic;
@@ -139,7 +139,7 @@ NationalPokedexAwardGraphic *NationalPokedexAwardGraphic_Create(u32 layout, Heap
 void NationalPokedexAwardGraphic_Free(NationalPokedexAwardGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     NationalPokedexAwardG3dSys_Free(&graphic->g3d);
-    NationalPokedexAwardClAct_Free(&graphic->clact);
+    NationalPokedexAwardClAct_Free(&graphic->cellActor);
     NationalPokedexAwardBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -151,19 +151,19 @@ void NationalPokedexAwardGraphic_Free(NationalPokedexAwardGraphic *graphic) {
 }
 
 void NationalPokedexAwardGraphic_Update(NationalPokedexAwardGraphic *graphic) {
-    NationalPokedexAwardClAct_Update(&graphic->clact);
+    NationalPokedexAwardClAct_Update(&graphic->cellActor);
     NationalPokedexAwardBG_Update(&graphic->bg);
 }
 
 CellActorUnit *NationalPokedexAwardGraphic_GetClActUnit(NationalPokedexAwardGraphic *graphic) {
-    return NationalPokedexAwardClAct_GetUnit(&graphic->clact);
+    return NationalPokedexAwardClAct_GetUnit(&graphic->cellActor);
 }
 
 static void NationalPokedexAwardGraphic_VBlank(TCB *tcb, void *data) {
     NationalPokedexAwardGraphic *graphic = data;
 
     NationalPokedexAwardBG_VBlank(&graphic->bg);
-    NationalPokedexAwardClAct_VBlank(&graphic->clact);
+    NationalPokedexAwardClAct_VBlank(&graphic->cellActor);
 }
 
 static void NationalPokedexAwardBG_Init(NationalPokedexAwardBG *bg, HeapID heapId) {
@@ -199,32 +199,32 @@ static void NationalPokedexAwardBG_VBlank(NationalPokedexAwardBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void NationalPokedexAwardClAct_Init(NationalPokedexAwardClAct *clact, const BGSysVRAMConfig *vramConfig,
+static void NationalPokedexAwardClAct_Init(NationalPokedexAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig,
                                            HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(NationalPokedexAwardClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(NationalPokedexAwardClAct));
     ClActSys_Create(&sNationalPokedexAwardClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void NationalPokedexAwardClAct_Free(NationalPokedexAwardClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void NationalPokedexAwardClAct_Free(NationalPokedexAwardClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(NationalPokedexAwardClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(NationalPokedexAwardClAct));
 }
 
-static void NationalPokedexAwardClAct_Update(NationalPokedexAwardClAct *clact) {
+static void NationalPokedexAwardClAct_Update(NationalPokedexAwardClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void NationalPokedexAwardClAct_VBlank(NationalPokedexAwardClAct *clact) {
+static void NationalPokedexAwardClAct_VBlank(NationalPokedexAwardClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *clact) {
-    return clact->unit;
+static CellActorUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void NationalPokedexAwardG3dSys_Init(NationalPokedexAwardG3dSys *g3d, HeapID heapId) {

@@ -4106,7 +4106,7 @@ CommEntryMenu_AddLeader kind:function(thumb,size=0x90) addr:0x021c5798
 CommEntryMenu_RemoveLeader kind:function(thumb,size=0x14) addr:0x021c5828
 CommEntryMenu_BuildLeaderOptions kind:function(thumb,size=0x14c) addr:0x021c583c
 CommEntryMenu_AskLeave kind:function(thumb,size=0x8c) addr:0x021c5988
-CommEntryMenu_CloseYesNo kind:function(thumb,size=0x1c) addr:0x021c5a14
+CommEntryMenu_CloseYesNumber kind:function(thumb,size=0x1c) addr:0x021c5a14
 CommEntryMenu_SetReply kind:function(thumb,size=0x18) addr:0x021c5a30
 CommEntryMenu_GetMemberListSize kind:function(thumb,size=0x4) addr:0x021c5a48
 CommEntryMenu_AnyConnected kind:function(thumb,size=0x38) addr:0x021c5a4c
@@ -5600,10 +5600,10 @@ TALKMSG_WINDOW_TEX kind:data(any) addr:0x021d4be4
 TALKMSG_WINDOW_PLT kind:data(any) addr:0x021d4c04
 data_ov036_021d4c24 kind:data(any) addr:0x021d4c24
 sIrcMenuBrightenAmounts kind:data(any) addr:0x021d4c34
-sWinRects2 kind:data(any) addr:0x021d4c54
+sWindowRects2 kind:data(any) addr:0x021d4c54
 sIrcMenuVRAMConfig kind:data(any) addr:0x021d4c74
-sWinRects3 kind:data(any) addr:0x021d4ca4
-sWinRectsA kind:data(any) addr:0x021d4ce4
+sWindowRects3 kind:data(any) addr:0x021d4ca4
+sWindowRectsA kind:data(any) addr:0x021d4ce4
 data_ov036_021d4d24 kind:data(any) addr:0x021d4d24
 sJumpHeightTables kind:data(any) addr:0x021d4d34
 data_ov036_021d4d40 kind:data(any) addr:0x021d4d40

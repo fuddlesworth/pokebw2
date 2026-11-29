@@ -25,7 +25,7 @@ enum {
 };
 
 // A step of an actor, for the player heard that it stands for
-typedef BOOL (*UnionActorFunc)(UnionSystem *unisys, UnionActorSlot *slot, Field *field, u8 *seq);
+typedef BOOL (*UnionActorFunction)(UnionSystem *unisys, UnionActorSlot *slot, Field *field, u8 *seq);
 
 void UnionOneself_ClearActors(UnionSystem *unisys);
 UnionActorKind UnionOneself_IsMemberId(u16 id);

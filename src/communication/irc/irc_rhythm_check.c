@@ -52,7 +52,7 @@
 
 #define HEAP_ID 0x38
 #define BG_COUNT 7
-#define CLACT_COUNT 35
+#define CELL_ACTOR_COUNT 35
 #define PARTICLE_COUNT 30
 #define COUNTDOWN_ACTOR 31
 
@@ -163,7 +163,7 @@ typedef struct {
 } IrcRhythmData;
 
 typedef struct {
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     int state;
     IrcRhythmData peer;
     IrcRhythmData own;
@@ -182,8 +182,8 @@ typedef struct {
     u32 countdownPalette;
     u32 countdownChars;
     u32 countdownCellAnims;
-    CellActor *actors[CLACT_COUNT];
-} IrcRhythmClAct;
+    CellActor *actors[CELL_ACTOR_COUNT];
+} IrcRhythmCellActor;
 
 typedef struct {
     // The characters of the window frame
@@ -192,7 +192,7 @@ typedef struct {
 
 typedef struct {
     IrcRhythmBG bg;
-    IrcRhythmClAct clact;
+    IrcRhythmCellActor cellActor;
     TCB *vblankTask;
 } IrcRhythmGraphic;
 
@@ -249,7 +249,7 @@ typedef struct {
 } IrcRhythmFlash;
 
 typedef struct IrcRhythmCheckWork IrcRhythmCheckWork;
-typedef void (*IrcRhythmStepFunc)(IrcRhythmCheckWork *wk, u16 *state);
+typedef void (*IrcRhythmStepFunction)(IrcRhythmCheckWork *wk, u16 *state);
 
 struct IrcRhythmCheckWork {
     IrcRhythmGraphic graphic;
@@ -264,7 +264,7 @@ struct IrcRhythmCheckWork {
     // The title
     IrcRhythmWindow titleWindow;
     IrcRhythmWindow hintWindow;
-    IrcRhythmStepFunc step;
+    IrcRhythmStepFunction step;
     u16 stepState;
     u16 timer;
     BOOL stepDone;
@@ -294,18 +294,18 @@ static void IrcRhythmGraphic_VBlank(TCB *tcb, void *data);
 static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId);
 static void IrcRhythmBG_Free(IrcRhythmBG *bg);
 static void IrcRhythmBG_VBlank(IrcRhythmBG *bg);
-static void IrcRhythmClAct_Init(IrcRhythmClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void IrcRhythmClAct_Free(IrcRhythmClAct *clact);
-static void IrcRhythmClAct_Update(IrcRhythmClAct *clact);
-static void IrcRhythmClAct_VBlank(IrcRhythmClAct *clact);
-static CellActor *IrcRhythmClAct_GetActor(IrcRhythmClAct *clact, int index);
-static CellActorUnit *IrcRhythmClAct_GetUnit(IrcRhythmClAct *clact);
+static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IrcRhythmCellActor_Free(IrcRhythmCellActor *cellActor);
+static void IrcRhythmCellActor_Update(IrcRhythmCellActor *cellActor);
+static void IrcRhythmCellActor_VBlank(IrcRhythmCellActor *cellActor);
+static CellActor *IrcRhythmCellActor_GetActor(IrcRhythmCellActor *cellActor, int index);
+static CellActorUnit *IrcRhythmCellActor_GetUnit(IrcRhythmCellActor *cellActor);
 static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId);
 static void IrcRhythmText_Free(IrcRhythmText *text);
 static BOOL IrcRhythmText_Update(IrcRhythmText *text);
 static Font *IrcRhythmText_GetFont(IrcRhythmText *text);
 static PrintQueue *IrcRhythmText_GetQueue(IrcRhythmText *text);
-static MsgData *IrcRhythmText_GetMsgData(IrcRhythmText *text);
+static MsgData *IrcRhythmText_GetMessageData(IrcRhythmText *text);
 static WordSet *IrcRhythmText_GetWordSet(IrcRhythmText *text);
 static void IrcRhythmWindow_Init(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                  HeapID heapId);
@@ -313,18 +313,18 @@ static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 
                                           u16 color, u8 fromEnd, HeapID heapId);
 static void IrcRhythmWindow_Free(IrcRhythmWindow *win);
 static BOOL IrcRhythmWindow_Flush(IrcRhythmWindow *win, IrcRhythmText *text);
-static void IrcRhythmWindow_PrintMsg(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, int x, s16 y);
-static void IrcRhythmWindow_PrintMsgCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId);
-static void IrcRhythmWindow_PrintMsgCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, u16 color);
-static void IrcRhythmWindow_PrintMsgPlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
-                                           CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
+static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, int x, s16 y);
+static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId);
+static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, u16 color);
+static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
+                                               CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
 static void IrcRhythmWindow_Clear(IrcRhythmWindow *win);
 static void IrcRhythmCountdown_Init(IrcRhythmCountdown *countdown, IrcRhythmGraphic *graphic, HeapID heapId);
 static void IrcRhythmCountdown_Free(IrcRhythmCountdown *countdown);
 static void IrcRhythmCountdown_Update(IrcRhythmCountdown *countdown);
 static void IrcRhythmCountdown_Start(IrcRhythmCountdown *countdown);
 static BOOL IrcRhythmCountdown_IsDone(IrcRhythmCountdown *countdown);
-static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *wk, IrcRhythmStepFunc step);
+static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *wk, IrcRhythmStepFunction step);
 static void IrcRhythmCheck_SetStepDone(IrcRhythmCheckWork *wk);
 static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *wk, u16 *state);
 static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *wk, u16 *state);
@@ -336,7 +336,7 @@ static void IrcRhythmData_Start(IrcRhythmData *data);
 static BOOL IrcRhythmData_IsFull(IrcRhythmData *data);
 static void IrcRhythmData_AddTap(IrcRhythmData *data);
 static int IrcRhythmData_GetTapGrade(IrcRhythmData *data);
-static void IrcRhythmNet_Init(IrcRhythmNet *net, CompatibleIrcSys *sys);
+static void IrcRhythmNet_Init(IrcRhythmNet *net, CompatibleIrcSystem *sys);
 static void IrcRhythmNet_Free(IrcRhythmNet *net);
 static BOOL IrcRhythmNet_Send(IrcRhythmNet *net, const IrcRhythmData *data);
 static void IrcRhythmNet_GetReceived(IrcRhythmNet *net, IrcRhythmData *dest);
@@ -424,14 +424,14 @@ static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *w
     BmpWin_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
     IrcRhythmFlash_Init(&wk->flash, HEAP_ID);
     if (wk->param->gsys != NULL) {
-        IrcRhythmWindow_PrintMsgPlayer(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10,
-                                       wk->param->profile, 0, 0, HEAP_ID);
+        IrcRhythmWindow_PrintMessagePlayer(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10,
+                                           wk->param->profile, 0, 0, HEAP_ID);
     } else {
-        IrcRhythmWindow_PrintMsg(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10, 0, 0);
+        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10, 0, 0);
     }
     IrcRhythmCountdown_Init(&wk->countdown, &wk->graphic, HEAP_ID);
     IrcRhythmWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
-    IrcRhythmWindow_PrintMsgCentered(&wk->titleWindow, &wk->text, IrRhythmCheck_Text_RhythmCheck);
+    IrcRhythmWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrRhythmCheck_Text_RhythmCheck);
     GFL_BGSysScaleBGReq(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSysScaleBGReq(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_X, 0x80);
@@ -444,7 +444,7 @@ static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *w
     font = IrcRhythmText_GetFont(&wk->text);
     queue = IrcRhythmText_GetQueue(&wk->text);
     wk->button = IrcAppBar_Create(2, unit, 0, 14, 13, 2, font, queue, HEAP_ID);
-    CompatibleIrcSys_SetCount(wk->param->sys, 1);
+    CompatibleIrcSystem_SetCount(wk->param->sys, 1);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x22, -8);
     wk->vblankTask = GFL_VBlankTCBAdd(IrcRhythmCheck_VBlank, wk, 0);
     IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepStart);
@@ -518,7 +518,7 @@ static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *w
     if (!wk->tapped) {
         IrcAppBar_Update(wk->button);
     }
-    CompatibleIrcSys_Update(wk->param->sys);
+    CompatibleIrcSystem_Update(wk->param->sys);
     return FALSE;
 }
 
@@ -529,7 +529,7 @@ static void IrcRhythmGraphic_Create(IrcRhythmGraphic *graphic, HeapID heapId) {
     GFL_BGSysSetDisplayLayout(0);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
-    IrcRhythmClAct_Init(&graphic->clact, &sIrcRhythmVRAMConfig, heapId);
+    IrcRhythmCellActor_Init(&graphic->cellActor, &sIrcRhythmVRAMConfig, heapId);
     IrcRhythmBG_Init(&graphic->bg, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(IrcRhythmGraphic_VBlank, graphic, 0);
 }
@@ -537,26 +537,26 @@ static void IrcRhythmGraphic_Create(IrcRhythmGraphic *graphic, HeapID heapId) {
 static void IrcRhythmGraphic_Free(IrcRhythmGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     IrcRhythmBG_Free(&graphic->bg);
-    IrcRhythmClAct_Free(&graphic->clact);
+    IrcRhythmCellActor_Free(&graphic->cellActor);
 }
 
 static void IrcRhythmGraphic_Update(IrcRhythmGraphic *graphic) {
-    IrcRhythmClAct_Update(&graphic->clact);
+    IrcRhythmCellActor_Update(&graphic->cellActor);
 }
 
 static CellActor *IrcRhythmGraphic_GetActor(IrcRhythmGraphic *graphic, int index) {
-    return IrcRhythmClAct_GetActor(&graphic->clact, index);
+    return IrcRhythmCellActor_GetActor(&graphic->cellActor, index);
 }
 
 static CellActorUnit *IrcRhythmGraphic_GetUnit(IrcRhythmGraphic *graphic) {
-    return IrcRhythmClAct_GetUnit(&graphic->clact);
+    return IrcRhythmCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void IrcRhythmGraphic_VBlank(TCB *tcb, void *data) {
     IrcRhythmGraphic *graphic = data;
 
     IrcRhythmBG_VBlank(&graphic->bg);
-    IrcRhythmClAct_VBlank(&graphic->clact);
+    IrcRhythmCellActor_VBlank(&graphic->cellActor);
 }
 
 static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId) {
@@ -604,84 +604,84 @@ static void IrcRhythmBG_VBlank(IrcRhythmBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void IrcRhythmClAct_Init(IrcRhythmClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void IrcRhythmCellActor_Init(IrcRhythmCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
     ArcTool *arc;
     ClActorSetup setup;
     int i;
 
-    MI_CpuFill8(clact, 0, sizeof(IrcRhythmClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(IrcRhythmCellActor));
     ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    clact->palette = ClActSys_LoadPltt(arc, 35, CLACT_VRAM_MAIN, 0, heapId);
-    clact->chars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_MAIN, heapId);
-    clact->cellAnims = ClActSys_LoadCellAnims(arc, 33, 32, heapId);
-    clact->countdownPalette = ClActSys_LoadPlttRange(arc, 12, CLACT_VRAM_MAIN, 0xe0, 12, 1, heapId);
-    clact->countdownChars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_MAIN, heapId);
-    clact->countdownCellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
-    clact->subPalette = ClActSys_LoadPltt(arc, 35, CLACT_VRAM_SUB, 0, heapId);
-    clact->subChars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_SUB, heapId);
-    clact->subCellAnims = ClActSys_LoadCellAnims(arc, 33, 32, heapId);
+    cellActor->palette = ClActSys_LoadPltt(arc, 35, CLACT_VRAM_MAIN, 0, heapId);
+    cellActor->chars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_MAIN, heapId);
+    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 33, 32, heapId);
+    cellActor->countdownPalette = ClActSys_LoadPlttRange(arc, 12, CLACT_VRAM_MAIN, 0xe0, 12, 1, heapId);
+    cellActor->countdownChars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_MAIN, heapId);
+    cellActor->countdownCellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
+    cellActor->subPalette = ClActSys_LoadPltt(arc, 35, CLACT_VRAM_SUB, 0, heapId);
+    cellActor->subChars = ClActSys_LoadChars(arc, 34, FALSE, CLACT_VRAM_SUB, heapId);
+    cellActor->subCellAnims = ClActSys_LoadCellAnims(arc, 33, 32, heapId);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
     for (i = 0; i < PARTICLE_COUNT; i++) {
-        clact->actors[i] = ClActor_Create(clact->unit, clact->chars, clact->palette, clact->cellAnims, &setup,
-                                          CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(clact->actors[i], FALSE);
-        ClActor_SetBgPriority(clact->actors[i], 3);
-        ClActor_SetAutoAnim(clact->actors[i], TRUE);
-        ClActor_SetSequence(clact->actors[i], 0);
+        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                              cellActor->cellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
+        ClActor_SetVisible(cellActor->actors[i], FALSE);
+        ClActor_SetBgPriority(cellActor->actors[i], 3);
+        ClActor_SetAutoAnim(cellActor->actors[i], TRUE);
+        ClActor_SetSequence(cellActor->actors[i], 0);
     }
     setup.x = 128;
     setup.y = 96;
     for (i = COUNTDOWN_ACTOR; i < COUNTDOWN_ACTOR + 3; i++) {
         setup.sequence = i - 30;
-        clact->actors[i] = ClActor_Create(clact->unit, clact->countdownChars, clact->countdownPalette,
-                                          clact->countdownCellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
-        ClActor_SetVisible(clact->actors[i], FALSE);
-        ClActor_SetPalette(clact->actors[i], 0, TRUE);
+        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->countdownChars, cellActor->countdownPalette,
+                                              cellActor->countdownCellAnims, &setup, CLACT_SURFACE_MAIN, heapId);
+        ClActor_SetVisible(cellActor->actors[i], FALSE);
+        ClActor_SetPalette(cellActor->actors[i], 0, TRUE);
     }
 }
 
-static void IrcRhythmClAct_Free(IrcRhythmClAct *clact) {
+static void IrcRhythmCellActor_Free(IrcRhythmCellActor *cellActor) {
     int i;
 
-    for (i = 0; i < CLACT_COUNT; i++) {
-        if (clact->actors[i] != NULL) {
-            ClActor_Delete(clact->actors[i]);
+    for (i = 0; i < CELL_ACTOR_COUNT; i++) {
+        if (cellActor->actors[i] != NULL) {
+            ClActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(clact->palette);
-    ClActSys_FreeChars(clact->chars);
-    ClActSys_FreeCellAnims(clact->cellAnims);
-    ClActSys_FreePltt(clact->subPalette);
-    ClActSys_FreeChars(clact->subChars);
-    ClActSys_FreeCellAnims(clact->subCellAnims);
-    ClActSys_FreePltt(clact->countdownPalette);
-    ClActSys_FreeChars(clact->countdownChars);
-    ClActSys_FreeCellAnims(clact->countdownCellAnims);
-    ClActUnit_Delete(clact->unit);
+    ClActSys_FreePltt(cellActor->palette);
+    ClActSys_FreeChars(cellActor->chars);
+    ClActSys_FreeCellAnims(cellActor->cellAnims);
+    ClActSys_FreePltt(cellActor->subPalette);
+    ClActSys_FreeChars(cellActor->subChars);
+    ClActSys_FreeCellAnims(cellActor->subCellAnims);
+    ClActSys_FreePltt(cellActor->countdownPalette);
+    ClActSys_FreeChars(cellActor->countdownChars);
+    ClActSys_FreeCellAnims(cellActor->countdownCellAnims);
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(IrcRhythmClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(IrcRhythmCellActor));
 }
 
-static void IrcRhythmClAct_Update(IrcRhythmClAct *clact) {
+static void IrcRhythmCellActor_Update(IrcRhythmCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void IrcRhythmClAct_VBlank(IrcRhythmClAct *clact) {
+static void IrcRhythmCellActor_VBlank(IrcRhythmCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActor *IrcRhythmClAct_GetActor(IrcRhythmClAct *clact, int index) {
-    return clact->actors[index];
+static CellActor *IrcRhythmCellActor_GetActor(IrcRhythmCellActor *cellActor, int index) {
+    return cellActor->actors[index];
 }
 
-static CellActorUnit *IrcRhythmClAct_GetUnit(IrcRhythmClAct *clact) {
-    return clact->unit;
+static CellActorUnit *IrcRhythmCellActor_GetUnit(IrcRhythmCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId) {
@@ -722,7 +722,7 @@ static PrintQueue *IrcRhythmText_GetQueue(IrcRhythmText *text) {
     return text->queue;
 }
 
-static MsgData *IrcRhythmText_GetMsgData(IrcRhythmText *text) {
+static MsgData *IrcRhythmText_GetMessageData(IrcRhythmText *text) {
     return text->msgData;
 }
 
@@ -763,8 +763,8 @@ static BOOL IrcRhythmWindow_Flush(IrcRhythmWindow *win, IrcRhythmText *text) {
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcRhythmWindow_PrintMsg(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, int x, s16 y) {
-    MsgData *msgData = IrcRhythmText_GetMsgData(text);
+static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, int x, s16 y) {
+    MsgData *msgData = IrcRhythmText_GetMessageData(text);
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
     Font *font = IrcRhythmText_GetFont(text);
 
@@ -773,12 +773,12 @@ static void IrcRhythmWindow_PrintMsg(IrcRhythmWindow *win, IrcRhythmText *text, 
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcRhythmWindow_PrintMsgCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId) {
-    IrcRhythmWindow_PrintMsgCenteredColor(win, text, msgId, PRINT_COLOR(15, 14, 4));
+static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId) {
+    IrcRhythmWindow_PrintMessageCenteredColor(win, text, msgId, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcRhythmWindow_PrintMsgCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, u16 color) {
-    MsgData *msgData = IrcRhythmText_GetMsgData(text);
+static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, u16 color) {
+    MsgData *msgData = IrcRhythmText_GetMessageData(text);
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
     Font *font = IrcRhythmText_GetFont(text);
     u16 x;
@@ -793,8 +793,8 @@ static void IrcRhythmWindow_PrintMsgCenteredColor(IrcRhythmWindow *win, IrcRhyth
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, color);
 }
 
-static void IrcRhythmWindow_PrintMsgPlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
-                                           CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
+static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
+                                               CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
@@ -803,7 +803,7 @@ static void IrcRhythmWindow_PrintMsgPlayer(IrcRhythmWindow *win, IrcRhythmText *
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     wordSet = IrcRhythmText_GetWordSet(text);
-    msgData = IrcRhythmText_GetMsgData(text);
+    msgData = IrcRhythmText_GetMessageData(text);
     copyVarForText(wordSet, 0, &other->trainer);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
     GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
@@ -861,7 +861,7 @@ static BOOL IrcRhythmCountdown_IsDone(IrcRhythmCountdown *countdown) {
     return countdown->done;
 }
 
-static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *wk, IrcRhythmStepFunc step) {
+static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *wk, IrcRhythmStepFunction step) {
     wk->step = step;
     wk->stepState = 0;
 }
@@ -890,7 +890,7 @@ static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *wk, u16 *state) {
         wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
         IrcRhythmCheck_SetStepDone(wk);
     }
-    if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
         IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
     }
 }
@@ -907,7 +907,7 @@ static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *wk, u16 *state) {
         wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
         IrcRhythmCheck_SetStepDone(wk);
     }
-    if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
         IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
     }
 }
@@ -931,8 +931,8 @@ static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *wk, u16 *state) {
     }
     if (IrcRhythmData_IsFull(data)) {
         if (!wk->scoring) {
-            IrcRhythmWindow_PrintMsg(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckCompleteCreateInfrared, 0,
-                                     0);
+            IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckCompleteCreateInfrared,
+                                         0, 0);
             GFL_SndSEPlay(SEQ_SE_SYS_21);
             wk->scoring = TRUE;
         }
@@ -945,7 +945,7 @@ static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *wk, u16 *state) {
             wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
             IrcRhythmCheck_SetStepDone(wk);
         }
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
             IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
         }
     }
@@ -958,7 +958,7 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
 
     if (*state < RESULT_WAIT_CONNECTED) {
         if (IrcAppBar_GetResult(wk->button) == 1) {
-            CompatibleIrcSys_ResetState(wk->param->sys);
+            CompatibleIrcSystem_ResetState(wk->param->sys);
             wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
             IrcRhythmCheck_SetStepDone(wk);
             return;
@@ -966,13 +966,13 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
     }
     switch (*state) {
     case RESULT_EXCHANGE_IDS_FIRST:
-        if (CompatibleIrcSys_ExchangeIds(wk->param->sys, 2)) {
+        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 2)) {
             *state = RESULT_PRINT_CHECKING;
         }
         break;
     case RESULT_PRINT_CHECKING:
-        IrcRhythmWindow_PrintMsg(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckingPleaseMaintainInfrared, 0,
-                                 0);
+        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckingPleaseMaintainInfrared,
+                                     0, 0);
         *state = RESULT_SEND_TAPS;
         break;
     case RESULT_SEND_TAPS:
@@ -981,13 +981,13 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
         }
         break;
     case RESULT_SEND_COUNT:
-        CompatibleIrcSys_SetCount(wk->param->sys, 2);
-        if (CompatibleIrcSys_SendCount(wk->param->sys)) {
+        CompatibleIrcSystem_SetCount(wk->param->sys, 2);
+        if (CompatibleIrcSystem_SendCount(wk->param->sys)) {
             *state = RESULT_EXCHANGE_IDS_LAST;
         }
         break;
     case RESULT_EXCHANGE_IDS_LAST:
-        if (CompatibleIrcSys_ExchangeIds(wk->param->sys, 3)) {
+        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 3)) {
             IrcAppBar_SetActive(wk->button, FALSE);
             *state = RESULT_WAIT_CONNECTED;
         }
@@ -997,8 +997,8 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
             break;
         }
         GFL_SndSEPlay(SEQ_SE_SYS_12);
-        IrcRhythmWindow_PrintMsg(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_YouveCreatedInfraredConnection, 0,
-                                 0);
+        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_YouveCreatedInfraredConnection,
+                                     0, 0);
         *state = RESULT_WAIT_SCORE;
         break;
     case RESULT_WAIT_SCORE:
@@ -1023,7 +1023,7 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
         wk->timer++;
     }
     if (*state < RESULT_SEND_COUNT) {
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
             IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
         }
     }
@@ -1033,13 +1033,13 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
 static void IrcRhythmCheck_StepInterrupted(IrcRhythmCheckWork *wk, u16 *state) {
     switch (*state) {
     case INTERRUPTED_CHECK:
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) > 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) > 0) {
             wk->param->score = 0;
             wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
             IrcRhythmCheck_SetStepDone(wk);
             return;
         }
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) < 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) < 0) {
             *state = INTERRUPTED_SET_RESULT;
             return;
         }
@@ -1050,12 +1050,12 @@ static void IrcRhythmCheck_StepInterrupted(IrcRhythmCheckWork *wk, u16 *state) {
         *state = INTERRUPTED_PRINT;
         break;
     case INTERRUPTED_PRINT:
-        IrcRhythmWindow_PrintMsg(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_ConnectionInterruptedPleaseRealign,
-                                 0, 0);
+        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text,
+                                     IrRhythmCheck_Text_ConnectionInterruptedPleaseRealign, 0, 0);
         *state = INTERRUPTED_EXCHANGE_IDS;
         break;
     case INTERRUPTED_EXCHANGE_IDS:
-        if (CompatibleIrcSys_ExchangeIds(wk->param->sys, 6)) {
+        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 6)) {
             *state = INTERRUPTED_FINISH;
         }
         break;
@@ -1139,14 +1139,14 @@ static int IrcRhythmData_GetTapGrade(IrcRhythmData *data) {
     return grade;
 }
 
-static void IrcRhythmNet_Init(IrcRhythmNet *net, CompatibleIrcSys *sys) {
+static void IrcRhythmNet_Init(IrcRhythmNet *net, CompatibleIrcSystem *sys) {
     MI_CpuFill8(net, 0, sizeof(IrcRhythmNet));
     net->sys = sys;
-    CompatibleIrcSys_AddCommands(sys, NET_COMMAND_BASE, sIrcRhythmCommands, 1, net);
+    CompatibleIrcSystem_AddCommands(sys, NET_COMMAND_BASE, sIrcRhythmCommands, 1, net);
 }
 
 static void IrcRhythmNet_Free(IrcRhythmNet *net) {
-    CompatibleIrcSys_RemoveCommands(net->sys, NET_COMMAND_BASE);
+    CompatibleIrcSystem_RemoveCommands(net->sys, NET_COMMAND_BASE);
     MI_CpuFill8(net, 0, sizeof(IrcRhythmNet));
 }
 
@@ -1158,8 +1158,8 @@ static BOOL IrcRhythmNet_Send(IrcRhythmNet *net, const IrcRhythmData *data) {
         net->state = NET_SEND_SEND;
         break;
     case NET_SEND_SEND:
-        if (CompatibleIrcSys_SendEx(net->sys, NET_COMMAND_BASE, sizeof(IrcRhythmData), &net->send,
-                                    !GFL_NetGetHandleNetId(NetHandle_GetOwn()), 0, FALSE, TRUE)) {
+        if (CompatibleIrcSystem_SendEx(net->sys, NET_COMMAND_BASE, sizeof(IrcRhythmData), &net->send,
+                                       !GFL_NetGetHandleNetId(NetHandle_GetOwn()), 0, FALSE, TRUE)) {
             net->state = NET_SEND_WAIT_RECEIVE;
         }
         break;

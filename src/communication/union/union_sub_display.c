@@ -84,9 +84,9 @@ enum {
 typedef struct {
     u16 timer;
     u8 line;
-} UnionSubdispFlash;
+} UnionSubDisplayFlash;
 
-struct UnionSubdisp {
+struct UnionSubDisplay {
     GameSystem *gsys;
     u32 frameChars;
     u32 iconChars;
@@ -98,7 +98,7 @@ struct UnionSubdisp {
     u8 selected;
     u8 holdingKnob;
     u16 unk32; // 0x32 never accessed
-    UnionSubdispFlash flash[LINE_COUNT];
+    UnionSubDisplayFlash flash[LINE_COUNT];
     PrintQueue *queue;
     Font *font;
     MsgData *msgData;
@@ -108,39 +108,39 @@ struct UnionSubdisp {
     PMSDraw *pmsDraw;
 };
 
-static void UnionSubdisp_InitUnit(UnionSubdisp *work);
-static void UnionSubdisp_FreeUnit(UnionSubdisp *work);
-static void UnionSubdisp_InitBG(UnionSubdisp *work, ArcTool *arc);
-static void UnionSubdisp_ExitBG(UnionSubdisp *work);
-static void UnionSubdisp_InitFrame(UnionSubdisp *work);
-static void UnionSubdisp_FreeFrame(UnionSubdisp *work);
-static void UnionSubdisp_InitWindows(UnionSubdisp *work);
-static void UnionSubdisp_FreeWindows(UnionSubdisp *work);
-static void UnionSubdisp_InitIconResources(UnionSubdisp *work, ArcTool *arc);
-static void UnionSubdisp_FreeIconResources(UnionSubdisp *work);
-static void UnionSubdisp_InitIcons(UnionSubdisp *work, ArcTool *arc);
-static void UnionSubdisp_FreeIcons(UnionSubdisp *work);
-static BOOL UnionSubdisp_UpdateIcons(UnionSubdisp *work, UnionSystem *sys);
-static void UnionSubdisp_SelectIcon(UnionSubdisp *work, u32 icon);
-static void UnionSubdisp_UpdateChat(UnionSubdisp *work, UnionVisitorList *list);
-static void UnionSubdisp_DrawLine(UnionSubdisp *work, UnionVisitor *chat, u8 line);
-static void UnionSubdisp_DrawAllLines(UnionSubdisp *work, UnionVisitorList *list);
-static void UnionSubdisp_MoveLine(UnionSubdisp *work, u8 from, u8 to, UnionVisitorList *list, int index);
-static void UnionSubdisp_ScrollLines(UnionSubdisp *work, UnionVisitorList *list, int offset);
-static BOOL UnionSubdisp_UpdateKnobTouch(UnionSubdisp *work);
-static void UnionSubdisp_UpdateKnob(UnionSystem *sys, UnionSubdisp *work);
-static void UnionSubdisp_DragKnob(UnionSubdisp *work, UnionVisitorList *list);
-static void UnionSubdisp_PlaceKnob(UnionSubdisp *work, UnionVisitorList *list);
-static int UnionSubdisp_GetScrollRange(UnionVisitorList *list);
-static u32 UnionSubdisp_GetScrollStep(UnionVisitorList *list, u32 range);
-static BOOL UnionSubdisp_UpdateTrackTouch(UnionSubdisp *work);
-static BOOL UnionSubdisp_UpdateLineTouch(UnionSystem *sys, UnionSubdisp *work, UnionVisitorList *list);
-static UnionSubdispFlash *UnionSubdisp_FindFlash(UnionSubdisp *work, UnionVisitorList *list, int line);
-static BOOL UnionSubdisp_StartFlash(UnionSubdisp *work, UnionVisitorList *list, int line);
-static void UnionSubdisp_UpdateFlash(UnionSubdisp *work, UnionVisitorList *list);
-static void UnionSubdisp_CancelOtherFlashes(UnionSubdisp *work, UnionVisitorList *list, int line);
-static BOOL UnionSubdisp_SetLinePalette(UnionSubdisp *work, int line, BOOL touched);
-static void UnionSubdisp_UpdateKeyScroll(UnionSubdisp *work, UnionSystem *sys);
+static void UnionSubDisplay_InitUnit(UnionSubDisplay *work);
+static void UnionSubDisplay_FreeUnit(UnionSubDisplay *work);
+static void UnionSubDisplay_InitBG(UnionSubDisplay *work, ArcTool *arc);
+static void UnionSubDisplay_ExitBG(UnionSubDisplay *work);
+static void UnionSubDisplay_InitFrame(UnionSubDisplay *work);
+static void UnionSubDisplay_FreeFrame(UnionSubDisplay *work);
+static void UnionSubDisplay_InitWindows(UnionSubDisplay *work);
+static void UnionSubDisplay_FreeWindows(UnionSubDisplay *work);
+static void UnionSubDisplay_InitIconResources(UnionSubDisplay *work, ArcTool *arc);
+static void UnionSubDisplay_FreeIconResources(UnionSubDisplay *work);
+static void UnionSubDisplay_InitIcons(UnionSubDisplay *work, ArcTool *arc);
+static void UnionSubDisplay_FreeIcons(UnionSubDisplay *work);
+static BOOL UnionSubDisplay_UpdateIcons(UnionSubDisplay *work, UnionSystem *sys);
+static void UnionSubDisplay_SelectIcon(UnionSubDisplay *work, u32 icon);
+static void UnionSubDisplay_UpdateChat(UnionSubDisplay *work, UnionVisitorList *list);
+static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, u8 line);
+static void UnionSubDisplay_DrawAllLines(UnionSubDisplay *work, UnionVisitorList *list);
+static void UnionSubDisplay_MoveLine(UnionSubDisplay *work, u8 from, u8 to, UnionVisitorList *list, int index);
+static void UnionSubDisplay_ScrollLines(UnionSubDisplay *work, UnionVisitorList *list, int offset);
+static BOOL UnionSubDisplay_UpdateKnobTouch(UnionSubDisplay *work);
+static void UnionSubDisplay_UpdateKnob(UnionSystem *sys, UnionSubDisplay *work);
+static void UnionSubDisplay_DragKnob(UnionSubDisplay *work, UnionVisitorList *list);
+static void UnionSubDisplay_PlaceKnob(UnionSubDisplay *work, UnionVisitorList *list);
+static int UnionSubDisplay_GetScrollRange(UnionVisitorList *list);
+static u32 UnionSubDisplay_GetScrollStep(UnionVisitorList *list, u32 range);
+static BOOL UnionSubDisplay_UpdateTrackTouch(UnionSubDisplay *work);
+static BOOL UnionSubDisplay_UpdateLineTouch(UnionSystem *sys, UnionSubDisplay *work, UnionVisitorList *list);
+static UnionSubDisplayFlash *UnionSubDisplay_FindFlash(UnionSubDisplay *work, UnionVisitorList *list, int line);
+static BOOL UnionSubDisplay_StartFlash(UnionSubDisplay *work, UnionVisitorList *list, int line);
+static void UnionSubDisplay_UpdateFlash(UnionSubDisplay *work, UnionVisitorList *list);
+static void UnionSubDisplay_CancelOtherFlashes(UnionSubDisplay *work, UnionVisitorList *list, int line);
+static BOOL UnionSubDisplay_SetLinePalette(UnionSubDisplay *work, int line, BOOL touched);
+static void UnionSubDisplay_UpdateKeyScroll(UnionSubDisplay *work, UnionSystem *sys);
 
 // What each icon picks. The first picks nothing: it asks for the greeting instead
 static const u8 sIconStates[ICON_COUNT] = { UNION_WANT_NONE, UNION_WANT_BATTLE, UNION_WANT_TRADE, UNION_WANT_DRAW,
@@ -157,9 +157,9 @@ static const BGSetup sBGSetups[] = {
       GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE },
 };
 
-// Shows the selected icon as selected. The loop's test is a 0/1 value, as in UnionSubdisp_SelectIcon: the original
+// Shows the selected icon as selected. The loop's test is a 0/1 value, as in UnionSubDisplay_SelectIcon: the original
 // enters both loops with a jump to their test, which a plain comparison doesn't give
-static inline void UnionSubdisp_ShowSelected(const UnionSubdisp *work) {
+static inline void UnionSubDisplay_ShowSelected(const UnionSubDisplay *work) {
     u32 i;
 
     if (work->selected == UNION_WANT_NONE) {
@@ -173,28 +173,28 @@ static inline void UnionSubdisp_ShowSelected(const UnionSubdisp *work) {
     }
 }
 
-UnionSubdisp *UnionSubdisp_Create(GameSystem *gsys) {
+UnionSubDisplay *UnionSubdisp_Create(GameSystem *gsys) {
     GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
     UnionSystem *sys;
     ArcTool *arc;
-    UnionSubdisp *work = GFL_HeapAllocate(HEAPID_FIELDMAP, sizeof(UnionSubdisp), TRUE, "union_subdisp.c", 271);
+    UnionSubDisplay *work = GFL_HeapAllocate(HEAPID_FIELDMAP, sizeof(UnionSubDisplay), TRUE, "union_subdisp.c", 271);
 
     work->gsys = gsys;
     arc = GFL_ArcSysCreateFileHandle(ARCID_UNION_SUBDISP, HEAPID_FIELDMAP);
-    UnionSubdisp_InitUnit(work);
-    UnionSubdisp_InitBG(work, arc);
-    UnionSubdisp_InitWindows(work);
-    UnionSubdisp_InitIconResources(work, arc);
-    UnionSubdisp_InitIcons(work, arc);
-    UnionSubdisp_InitFrame(work);
+    UnionSubDisplay_InitUnit(work);
+    UnionSubDisplay_InitBG(work, arc);
+    UnionSubDisplay_InitWindows(work);
+    UnionSubDisplay_InitIconResources(work, arc);
+    UnionSubDisplay_InitIcons(work, arc);
+    UnionSubDisplay_InitFrame(work);
     GFL_ArcToolFree(arc);
     work->pmsDraw = PMSDraw_Create(work->unit, CLACT_VRAM_SUB, work->queue, work->font, 9, LINE_COUNT, HEAPID_FIELDMAP);
     PMSDraw_SetBackColor(work->pmsDraw, 0);
     sys = GameCommSys_GetWork(comm);
     if (sys != NULL) {
         work->selected = UnionMain_GetWantedKind(sys);
-        UnionSubdisp_DrawAllLines(work, &sys->visitorList);
-        UnionSubdisp_ShowSelected(work);
+        UnionSubDisplay_DrawAllLines(work, &sys->visitorList);
+        UnionSubDisplay_ShowSelected(work);
     }
     GFL_NetSetIconScreen(FALSE, HEAPID_FIELDMAP);
     WmIcon_Show();
@@ -208,19 +208,19 @@ UnionSubdisp *UnionSubdisp_Create(GameSystem *gsys) {
     return work;
 }
 
-void UnionSubdisp_Free(UnionSubdisp *work) {
+void UnionSubdisp_Free(UnionSubDisplay *work) {
     UnionSystem *sys = GameCommSys_GetWork(GSYS_GetGameCommSystem(work->gsys));
 
     if (sys != NULL) {
         sys->greetingRequested = FALSE;
     }
     PMSDraw_Delete(work->pmsDraw);
-    UnionSubdisp_FreeFrame(work);
-    UnionSubdisp_FreeIcons(work);
-    UnionSubdisp_FreeIconResources(work);
-    UnionSubdisp_FreeWindows(work);
-    UnionSubdisp_ExitBG(work);
-    UnionSubdisp_FreeUnit(work);
+    UnionSubDisplay_FreeFrame(work);
+    UnionSubDisplay_FreeIcons(work);
+    UnionSubDisplay_FreeIconResources(work);
+    UnionSubDisplay_FreeWindows(work);
+    UnionSubDisplay_ExitBG(work);
+    UnionSubDisplay_FreeUnit(work);
     GFL_HeapFree(work);
     G2S_BlendNone();
     WmIcon_Hide();
@@ -229,7 +229,7 @@ void UnionSubdisp_Free(UnionSubdisp *work) {
 
 // PrintWindow_Flush that tells whether the window has nothing left to send. The result is a u32 and not a BOOL: as
 // a BOOL the compiler folds it into the caller's test, and the original keeps it as a value
-static inline u32 UnionSubdisp_FlushPrint(PrintWindow *print, PrintQueue *queue) {
+static inline u32 UnionSubDisplay_FlushPrint(PrintWindow *print, PrintQueue *queue) {
     if (print->flushPending != 0) {
         if (PrintQueue_IsBitmapPending(queue, BmpWin_GetBitmap(print->window)) == 0) {
             BmpWin_FlushChar(print->window);
@@ -242,7 +242,7 @@ static inline u32 UnionSubdisp_FlushPrint(PrintWindow *print, PrintQueue *queue)
     return FALSE;
 }
 
-void UnionSubdisp_Update(UnionSubdisp *work, BOOL active) {
+void UnionSubdisp_Update(UnionSubDisplay *work, BOOL active) {
     int i;
 
     GameCommSys_GetWork(GSYS_GetGameCommSystem(work->gsys));
@@ -256,12 +256,12 @@ void UnionSubdisp_Update(UnionSubdisp *work, BOOL active) {
     PMSDraw_Main(work->pmsDraw);
     for (i = 0; i < LINE_COUNT; i++) {
         if (work->content[i] == CONTENT_MESSAGE) {
-            UnionSubdisp_FlushPrint(&work->print[i], work->queue);
+            UnionSubDisplay_FlushPrint(&work->print[i], work->queue);
         }
     }
 }
 
-void UnionSubdisp_UpdateAltFrame(UnionSubdisp *work, BOOL active) {
+void UnionSubdisp_UpdateAltFrame(UnionSubDisplay *work, BOOL active) {
     GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
     UnionSystem *sys = GameCommSys_GetWork(comm);
 
@@ -272,13 +272,13 @@ void UnionSubdisp_UpdateAltFrame(UnionSubdisp *work, BOOL active) {
             UnionChat_AppendLine(sys, NULL, self->look, self->state);
             self->changed = 0;
         }
-        UnionSubdisp_UpdateChat(work, &sys->visitorList);
+        UnionSubDisplay_UpdateChat(work, &sys->visitorList);
         if (sys->visitorList.count >= 3) {
             ClActor_SetVisible(work->actors[ACTOR_KNOB], TRUE);
         }
     }
     if (active == 1) {
-        BOOL touched = UnionSubdisp_UpdateIcons(work, sys);
+        BOOL touched = UnionSubDisplay_UpdateIcons(work, sys);
 
         if (sys != NULL && touched == 1) {
             switch (work->selected) {
@@ -296,34 +296,34 @@ void UnionSubdisp_UpdateAltFrame(UnionSubdisp *work, BOOL active) {
                 break;
             }
         }
-        work->holdingKnob = UnionSubdisp_UpdateKnobTouch(work);
+        work->holdingKnob = UnionSubDisplay_UpdateKnobTouch(work);
         if (work->holdingKnob == 0) {
-            work->holdingKnob = UnionSubdisp_UpdateTrackTouch(work);
+            work->holdingKnob = UnionSubDisplay_UpdateTrackTouch(work);
         }
         if (work->holdingKnob == 0 && sys != NULL) {
-            UnionSubdisp_UpdateKeyScroll(work, sys);
+            UnionSubDisplay_UpdateKeyScroll(work, sys);
         }
     }
     if (sys != NULL) {
-        UnionSubdisp_UpdateKnob(sys, work);
+        UnionSubDisplay_UpdateKnob(sys, work);
         if (active == 1) {
-            UnionSubdisp_UpdateLineTouch(sys, work, &sys->visitorList);
+            UnionSubDisplay_UpdateLineTouch(sys, work, &sys->visitorList);
         }
-        UnionSubdisp_UpdateFlash(work, &sys->visitorList);
+        UnionSubDisplay_UpdateFlash(work, &sys->visitorList);
     }
     if (GameCommSys_BootCheck(comm) == GAME_COMM_NO_UNION && sys != NULL) {
         UnionMain_SetWantedKind(sys, work->selected);
     }
 }
 
-static void UnionSubdisp_InitUnit(UnionSubdisp *work) {
+static void UnionSubDisplay_InitUnit(UnionSubDisplay *work) {
     work->unit = ClActUnit_Create(12, 5, HEAPID_FIELDMAP);
     work->queue = PrintQueue_CreateDefault(HEAPID_FIELDMAP);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_FIELDMAP);
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNION_ROOM_SUB_SCREEN, HEAPID_FIELDMAP);
 }
 
-static void UnionSubdisp_FreeUnit(UnionSubdisp *work) {
+static void UnionSubDisplay_FreeUnit(UnionSubDisplay *work) {
     GFL_MsgDataFree(work->msgData);
     GFL_FontFree(work->font);
     PrintQueue_Clear(work->queue);
@@ -331,7 +331,7 @@ static void UnionSubdisp_FreeUnit(UnionSubdisp *work) {
     ClActUnit_Delete(work->unit);
 }
 
-static void UnionSubdisp_InitBG(UnionSubdisp *work, ArcTool *arc) {
+static void UnionSubDisplay_InitBG(UnionSubDisplay *work, ArcTool *arc) {
     NNSG2dScreenData *screen;
     void *screenBuffer;
     void *lines;
@@ -357,7 +357,7 @@ static void UnionSubdisp_InitBG(UnionSubdisp *work, ArcTool *arc) {
     GFL_BGSysSetBGEnabled(BG_FRAME, TRUE);
 }
 
-static void UnionSubdisp_ExitBG(UnionSubdisp *work) {
+static void UnionSubDisplay_ExitBG(UnionSubDisplay *work) {
     GFL_BGSysSetBGEnabled(BG_FRAME, FALSE);
     GFL_BGSysSetBGEnabled(BG_LINES, FALSE);
     GFL_BGSysSetBGEnabled(BG_TEXT, FALSE);
@@ -367,7 +367,7 @@ static void UnionSubdisp_ExitBG(UnionSubdisp *work) {
 }
 
 // Loads the frame around the chat to BG 5
-static void UnionSubdisp_InitFrame(UnionSubdisp *work) {
+static void UnionSubDisplay_InitFrame(UnionSubDisplay *work) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_FIELDMAP);
     NNSG2dScreenData *screen;
     u16 *screenBuffer;
@@ -389,11 +389,11 @@ static void UnionSubdisp_InitFrame(UnionSubdisp *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void UnionSubdisp_FreeFrame(UnionSubdisp *work) {
+static void UnionSubDisplay_FreeFrame(UnionSubDisplay *work) {
     GFL_BGSysFreeCharMemory(BG_FRAME, work->frameChars, 0x80);
 }
 
-static void UnionSubdisp_InitWindows(UnionSubdisp *work) {
+static void UnionSubDisplay_InitWindows(UnionSubDisplay *work) {
     int i;
 
     for (i = 0; i < LINE_COUNT; i++) {
@@ -402,7 +402,7 @@ static void UnionSubdisp_InitWindows(UnionSubdisp *work) {
     }
 }
 
-static void UnionSubdisp_FreeWindows(UnionSubdisp *work) {
+static void UnionSubDisplay_FreeWindows(UnionSubDisplay *work) {
     int i;
 
     for (i = 0; i < LINE_COUNT; i++) {
@@ -410,19 +410,19 @@ static void UnionSubdisp_FreeWindows(UnionSubdisp *work) {
     }
 }
 
-static void UnionSubdisp_InitIconResources(UnionSubdisp *work, ArcTool *arc) {
+static void UnionSubDisplay_InitIconResources(UnionSubDisplay *work, ArcTool *arc) {
     work->iconPalette = ClActSys_LoadPlttRange(arc, 0x13, 1, 0, 0, 3, HEAPID_FIELDMAP);
     work->iconChars = ClActSys_LoadChars(arc, 0xe, FALSE, TRUE, HEAPID_FIELDMAP);
     work->iconCellAnims = ClActSys_LoadCellAnims(arc, 0xc, 0xd, HEAPID_FIELDMAP);
 }
 
-static void UnionSubdisp_FreeIconResources(UnionSubdisp *work) {
+static void UnionSubDisplay_FreeIconResources(UnionSubDisplay *work) {
     ClActSys_FreePltt(work->iconPalette);
     ClActSys_FreeChars(work->iconChars);
     ClActSys_FreeCellAnims(work->iconCellAnims);
 }
 
-static void UnionSubdisp_InitIcons(UnionSubdisp *work, ArcTool *arc) {
+static void UnionSubDisplay_InitIcons(UnionSubDisplay *work, ArcTool *arc) {
     ClActorSetup setup = { 0, 180, 0, 10, 0 };
     int i;
 
@@ -440,7 +440,7 @@ static void UnionSubdisp_InitIcons(UnionSubdisp *work, ArcTool *arc) {
     ClActor_SetVisible(work->actors[ACTOR_KNOB], FALSE);
 }
 
-static void UnionSubdisp_FreeIcons(UnionSubdisp *work) {
+static void UnionSubDisplay_FreeIcons(UnionSubDisplay *work) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -449,7 +449,7 @@ static void UnionSubdisp_FreeIcons(UnionSubdisp *work) {
 }
 
 // Whether an icon that picks what to do was touched. The first one asks overlay 34 for the greeting instead
-static BOOL UnionSubdisp_UpdateIcons(UnionSubdisp *work, UnionSystem *sys) {
+static BOOL UnionSubDisplay_UpdateIcons(UnionSubDisplay *work, UnionSystem *sys) {
     u32 x;
     u32 y;
     int i;
@@ -474,7 +474,7 @@ static BOOL UnionSubdisp_UpdateIcons(UnionSubdisp *work, UnionSystem *sys) {
                 sys->greetingRequested = TRUE;
                 return FALSE;
             }
-            UnionSubdisp_SelectIcon(work, i);
+            UnionSubDisplay_SelectIcon(work, i);
             GFL_SndSEPlay(SEQ_SE_SELECT4);
             return TRUE;
         }
@@ -482,7 +482,7 @@ static BOOL UnionSubdisp_UpdateIcons(UnionSubdisp *work, UnionSystem *sys) {
     return FALSE;
 }
 
-static void UnionSubdisp_SelectIcon(UnionSubdisp *work, u32 icon) {
+static void UnionSubDisplay_SelectIcon(UnionSubDisplay *work, u32 icon) {
     u8 state = sIconStates[icon];
     int i;
 
@@ -500,7 +500,7 @@ static void UnionSubdisp_SelectIcon(UnionSubdisp *work, u32 icon) {
     }
 }
 
-static void UnionSubdisp_UpdateChat(UnionSubdisp *work, UnionVisitorList *list) {
+static void UnionSubDisplay_UpdateChat(UnionSubDisplay *work, UnionVisitorList *list) {
     BOOL redrawn = FALSE;
     int i;
 
@@ -512,7 +512,7 @@ static void UnionSubdisp_UpdateChat(UnionSubdisp *work, UnionVisitorList *list) 
     }
     for (i = 0; i < LINE_COUNT; i++) {
         if (work->content[i] == CONTENT_MESSAGE) {
-            if (!UnionSubdisp_FlushPrint(&work->print[i], work->queue)) {
+            if (!UnionSubDisplay_FlushPrint(&work->print[i], work->queue)) {
                 return;
             }
         }
@@ -525,7 +525,7 @@ static void UnionSubdisp_UpdateChat(UnionSubdisp *work, UnionVisitorList *list) 
                 UnionVisitor *chat = UnionChat_GetLine(list, index);
 
                 GFL_ASSERT(chat != NULL);
-                UnionSubdisp_DrawLine(work, chat, index);
+                UnionSubDisplay_DrawLine(work, chat, index);
             }
         }
     } else {
@@ -533,9 +533,9 @@ static void UnionSubdisp_UpdateChat(UnionSubdisp *work, UnionVisitorList *list) 
         int size = delta < 0 ? -delta : delta;
 
         if (size >= 3 || list->drawnEnd < 2) {
-            UnionSubdisp_DrawAllLines(work, list);
+            UnionSubDisplay_DrawAllLines(work, list);
         } else {
-            UnionSubdisp_ScrollLines(work, list, delta);
+            UnionSubDisplay_ScrollLines(work, list, delta);
         }
         redrawn = TRUE;
     }
@@ -545,7 +545,7 @@ static void UnionSubdisp_UpdateChat(UnionSubdisp *work, UnionVisitorList *list) 
     list->drawnEnd = list->viewEnd;
 }
 
-static void UnionSubdisp_DrawLine(UnionSubdisp *work, UnionVisitor *chat, u8 line) {
+static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, u8 line) {
     u16 *screen = GFL_BGSysIsScrHeapExists(BG_LINES);
     u16 *row = screen + SCREEN_ROW_WORDS * line;
     int palette = chat->gender == GENDER_MALE ? LINE_PALETTE_MALE : LINE_PALETTE_FEMALE;
@@ -623,8 +623,8 @@ static void UnionSubdisp_DrawLine(UnionSubdisp *work, UnionVisitor *chat, u8 lin
 }
 
 // Draws the three newest lines, the newest at the bottom
-static void UnionSubdisp_DrawAllLines(UnionSubdisp *work, UnionVisitorList *list) {
-    int view_no;
+static void UnionSubDisplay_DrawAllLines(UnionSubDisplay *work, UnionVisitorList *list) {
+    int view_number;
     int write_pos;
     int oldest;
     UnionVisitor *chat;
@@ -634,17 +634,17 @@ static void UnionSubdisp_DrawAllLines(UnionSubdisp *work, UnionVisitorList *list
         oldest = -1;
     }
     write_pos = list->viewEnd - oldest - 1;
-    for (view_no = list->viewEnd; view_no > oldest; view_no--) {
-        chat = UnionChat_GetLine(list, view_no);
+    for (view_number = list->viewEnd; view_number > oldest; view_number--) {
+        chat = UnionChat_GetLine(list, view_number);
         GFL_ASSERT(chat != NULL);
         GFL_ASSERT(write_pos > -1);
-        UnionSubdisp_DrawLine(work, chat, write_pos);
+        UnionSubDisplay_DrawLine(work, chat, write_pos);
         write_pos--;
     }
 }
 
 // Moves a line to another place of the screen, with what it shows
-static void UnionSubdisp_MoveLine(UnionSubdisp *work, u8 from, u8 to, UnionVisitorList *list, int index) {
+static void UnionSubDisplay_MoveLine(UnionSubDisplay *work, u8 from, u8 to, UnionVisitorList *list, int index) {
     u16 *src = GFL_BGSysIsScrHeapExists(BG_LINES);
     u16 *dst = src;
 
@@ -661,11 +661,11 @@ static void UnionSubdisp_MoveLine(UnionSubdisp *work, u8 from, u8 to, UnionVisit
         BmpWin_FlushChar(work->windows[to]);
         return;
     }
-    UnionSubdisp_DrawLine(work, UnionChat_GetLine(list, index - 2 + from), to);
+    UnionSubDisplay_DrawLine(work, UnionChat_GetLine(list, index - 2 + from), to);
 }
 
 // Scrolls the lines by delta lines, drawing the ones that come in
-static void UnionSubdisp_ScrollLines(UnionSubdisp *work, UnionVisitorList *list, int offset) {
+static void UnionSubDisplay_ScrollLines(UnionSubDisplay *work, UnionVisitorList *list, int offset) {
     s32 from;
     int write_pos;
     UnionVisitor *chat;
@@ -674,30 +674,30 @@ static void UnionSubdisp_ScrollLines(UnionSubdisp *work, UnionVisitorList *list,
         from = offset;
         write_pos = 0;
         for (; from < LINE_COUNT; from++) {
-            UnionSubdisp_MoveLine(work, from, write_pos, list, list->viewEnd - offset);
+            UnionSubDisplay_MoveLine(work, from, write_pos, list, list->viewEnd - offset);
             write_pos++;
         }
         for (write_pos = LINE_COUNT - offset; write_pos < LINE_COUNT; write_pos++) {
             chat = UnionChat_GetLine(list, list->viewEnd - 2 + write_pos);
             GFL_ASSERT(chat != NULL);
-            UnionSubdisp_DrawLine(work, chat, write_pos);
+            UnionSubDisplay_DrawLine(work, chat, write_pos);
         }
     } else {
         write_pos = 2;
         for (from = offset + 2; from > -1; from--) {
-            UnionSubdisp_MoveLine(work, from, write_pos, list, list->viewEnd - offset);
+            UnionSubDisplay_MoveLine(work, from, write_pos, list, list->viewEnd - offset);
             write_pos--;
         }
         for (write_pos = -1 - offset; write_pos > -1; write_pos--) {
             chat = UnionChat_GetLine(list, list->viewEnd - 2 + write_pos);
             GFL_ASSERT_MSG(chat != NULL, "view_no=%d, write_pos=%d, offset=%d\n", list->viewEnd, write_pos, offset);
-            UnionSubdisp_DrawLine(work, chat, write_pos);
+            UnionSubDisplay_DrawLine(work, chat, write_pos);
         }
     }
 }
 
 // Whether the knob is being held: when it is touched, and while the touch lasts
-static BOOL UnionSubdisp_UpdateKnobTouch(UnionSubdisp *work) {
+static BOOL UnionSubDisplay_UpdateKnobTouch(UnionSubDisplay *work) {
     ClActorPos pos;
     u32 x;
     u32 y;
@@ -727,16 +727,16 @@ static BOOL UnionSubdisp_UpdateKnobTouch(UnionSubdisp *work) {
     return FALSE;
 }
 
-static void UnionSubdisp_UpdateKnob(UnionSystem *sys, UnionSubdisp *work) {
+static void UnionSubDisplay_UpdateKnob(UnionSystem *sys, UnionSubDisplay *work) {
     if (work->holdingKnob == 1) {
-        UnionSubdisp_DragKnob(work, &sys->visitorList);
+        UnionSubDisplay_DragKnob(work, &sys->visitorList);
     } else {
-        UnionSubdisp_PlaceKnob(work, &sys->visitorList);
+        UnionSubDisplay_PlaceKnob(work, &sys->visitorList);
     }
 }
 
 // Scrolls the lines to where the knob is
-static void UnionSubdisp_DragKnob(UnionSubdisp *work, UnionVisitorList *list) {
+static void UnionSubDisplay_DragKnob(UnionSubDisplay *work, UnionVisitorList *list) {
     ClActorPos pos;
     int range;
     int offset;
@@ -746,8 +746,8 @@ static void UnionSubdisp_DragKnob(UnionSubdisp *work, UnionVisitorList *list) {
 
     ClActor_GetSurfacePos(work->actors[ACTOR_KNOB], &pos, 1);
     offset = (pos.y - TRACK_TOP) << 8;
-    range = UnionSubdisp_GetScrollRange(list);
-    step = UnionSubdisp_GetScrollStep(list, range);
+    range = UnionSubDisplay_GetScrollRange(list);
+    step = UnionSubDisplay_GetScrollStep(list, range);
     line = 0;
     offset += step >> 1;
     for (i = 0; i < range; i++) {
@@ -773,10 +773,10 @@ static void UnionSubdisp_DragKnob(UnionSubdisp *work, UnionVisitorList *list) {
 }
 
 // Puts the knob where the lines are
-static void UnionSubdisp_PlaceKnob(UnionSubdisp *work, UnionVisitorList *list) {
+static void UnionSubDisplay_PlaceKnob(UnionSubDisplay *work, UnionVisitorList *list) {
     ClActorPos pos;
-    int range = UnionSubdisp_GetScrollRange(list);
-    u32 step = UnionSubdisp_GetScrollStep(list, range);
+    int range = UnionSubDisplay_GetScrollRange(list);
+    u32 step = UnionSubDisplay_GetScrollStep(list, range);
 
     if (list->count - list->viewEnd > CHAT_VISIBLE_MAX - 2) {
         list->viewEnd = list->count - (CHAT_VISIBLE_MAX - 2);
@@ -787,7 +787,7 @@ static void UnionSubdisp_PlaceKnob(UnionSubdisp *work, UnionVisitorList *list) {
 }
 
 // How many lines the knob moves over
-static int UnionSubdisp_GetScrollRange(UnionVisitorList *list) {
+static int UnionSubDisplay_GetScrollRange(UnionVisitorList *list) {
     int count = list->count;
 
     if (count >= 0x1e) {
@@ -800,12 +800,12 @@ static int UnionSubdisp_GetScrollRange(UnionVisitorList *list) {
     return count;
 }
 
-static u32 UnionSubdisp_GetScrollStep(UnionVisitorList *list, u32 range) {
+static u32 UnionSubDisplay_GetScrollStep(UnionVisitorList *list, u32 range) {
     return 0x8000 / range;
 }
 
 // Whether the track of the knob was touched, which puts the knob there
-static BOOL UnionSubdisp_UpdateTrackTouch(UnionSubdisp *work) {
+static BOOL UnionSubDisplay_UpdateTrackTouch(UnionSubDisplay *work) {
     ClActorPos pos;
     u32 x;
     u32 y;
@@ -823,7 +823,7 @@ static BOOL UnionSubdisp_UpdateTrackTouch(UnionSubdisp *work) {
 }
 
 // Whether a line was touched, which lights it and takes the player of it as the one to show the focus on
-static BOOL UnionSubdisp_UpdateLineTouch(UnionSystem *sys, UnionSubdisp *work, UnionVisitorList *list) {
+static BOOL UnionSubDisplay_UpdateLineTouch(UnionSystem *sys, UnionSubDisplay *work, UnionVisitorList *list) {
     u32 x;
     u32 y;
     int line;
@@ -843,24 +843,24 @@ static BOOL UnionSubdisp_UpdateLineTouch(UnionSystem *sys, UnionSubdisp *work, U
     if (line >= LINE_COUNT || line > list->count) {
         return FALSE;
     }
-    if (UnionSubdisp_SetLinePalette(work, line, TRUE) == 1) {
+    if (UnionSubDisplay_SetLinePalette(work, line, TRUE) == 1) {
         index = line;
         if (list->viewEnd >= 3) {
             index = list->viewEnd - 2 + line;
         }
-        UnionSubdisp_StartFlash(work, list, index);
+        UnionSubDisplay_StartFlash(work, list, index);
         visitor = UnionChat_GetLine(list, index);
         if (visitor != NULL) {
             MI_CpuCopy8(visitor->mac, sys->situ.mac78, 6);
         }
-        UnionSubdisp_CancelOtherFlashes(work, list, index);
+        UnionSubDisplay_CancelOtherFlashes(work, list, index);
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         return TRUE;
     }
     return FALSE;
 }
 
-static UnionSubdispFlash *UnionSubdisp_FindFlash(UnionSubdisp *work, UnionVisitorList *list, int line) {
+static UnionSubDisplayFlash *UnionSubDisplay_FindFlash(UnionSubDisplay *work, UnionVisitorList *list, int line) {
     int i;
 
     for (i = 0; i < LINE_COUNT; i++) {
@@ -882,8 +882,8 @@ static UnionSubdispFlash *UnionSubdisp_FindFlash(UnionSubdisp *work, UnionVisito
     return NULL;
 }
 
-static BOOL UnionSubdisp_StartFlash(UnionSubdisp *work, UnionVisitorList *list, int line) {
-    UnionSubdispFlash *flash = UnionSubdisp_FindFlash(work, list, line);
+static BOOL UnionSubDisplay_StartFlash(UnionSubDisplay *work, UnionVisitorList *list, int line) {
+    UnionSubDisplayFlash *flash = UnionSubDisplay_FindFlash(work, list, line);
 
     if (flash == NULL) {
         return FALSE;
@@ -893,7 +893,7 @@ static BOOL UnionSubdisp_StartFlash(UnionSubdisp *work, UnionVisitorList *list, 
     return TRUE;
 }
 
-static void UnionSubdisp_UpdateFlash(UnionSubdisp *work, UnionVisitorList *list) {
+static void UnionSubDisplay_UpdateFlash(UnionSubDisplay *work, UnionVisitorList *list) {
     int i;
 
     for (i = 0; i < LINE_COUNT; i++) {
@@ -908,14 +908,14 @@ static void UnionSubdisp_UpdateFlash(UnionSubdisp *work, UnionVisitorList *list)
                     line = work->flash[i].line + 2 - list->viewEnd;
                 }
                 if (line >= 0 && line < LINE_COUNT) {
-                    UnionSubdisp_SetLinePalette(work, line, FALSE);
+                    UnionSubDisplay_SetLinePalette(work, line, FALSE);
                 }
             }
         }
     }
 }
 
-static void UnionSubdisp_CancelOtherFlashes(UnionSubdisp *work, UnionVisitorList *list, int line) {
+static void UnionSubDisplay_CancelOtherFlashes(UnionSubDisplay *work, UnionVisitorList *list, int line) {
     int i;
 
     for (i = 0; i < LINE_COUNT; i++) {
@@ -926,7 +926,7 @@ static void UnionSubdisp_CancelOtherFlashes(UnionSubdisp *work, UnionVisitorList
 }
 
 // Lights a line, or puts it back
-static BOOL UnionSubdisp_SetLinePalette(UnionSubdisp *work, int line, BOOL touched) {
+static BOOL UnionSubDisplay_SetLinePalette(UnionSubDisplay *work, int line, BOOL touched) {
     u16 *screen = GFL_BGSysIsScrHeapExists(BG_LINES);
     u16 palette = screen[line * SCREEN_ROW_WORDS] >> 12;
 
@@ -956,7 +956,7 @@ static BOOL UnionSubdisp_SetLinePalette(UnionSubdisp *work, int line, BOOL touch
 }
 
 // Scrolls the lines by three with the L and R buttons
-static void UnionSubdisp_UpdateKeyScroll(UnionSubdisp *work, UnionSystem *sys) {
+static void UnionSubDisplay_UpdateKeyScroll(UnionSubDisplay *work, UnionSystem *sys) {
     if (sys != NULL && sys->visitorList.count >= 3) {
         int viewEnd = sys->visitorList.viewEnd;
         s32 count = sys->visitorList.count;

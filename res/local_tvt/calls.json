@@ -2,7 +2,7 @@
     "$schema": "local_tvt.schema.json",
     "calls": [
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 0,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -14,7 +14,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 1,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -26,7 +26,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 2,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -38,7 +38,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 3,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -50,7 +50,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 4,
             "background": "zone",
             "zone": "ZONE_LENTIMAS_TOWN",
@@ -62,7 +62,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 5,
             "background": "zone",
             "zone": "ZONE_LACUNOSA_TOWN",
@@ -74,7 +74,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 6,
             "background": "zone",
             "zone": "ZONE_ROUTE_13",
@@ -86,7 +86,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 7,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -98,7 +98,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 8,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -110,7 +110,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 9,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -122,7 +122,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_DOCTOR",
+            "person": "LOCAL_XTRANSCEIVER_CALL_DOCTOR",
             "call_count": 10,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -134,7 +134,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 0,
             "background": "zone",
             "zone": "ZONE_CASTELIA_CITY",
@@ -146,7 +146,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 1,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -158,7 +158,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 2,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -170,7 +170,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 3,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -182,7 +182,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 4,
             "background": "zone",
             "zone": "ZONE_CASTELIA_CITY",
@@ -194,7 +194,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 5,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY",
@@ -206,7 +206,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 6,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY",
@@ -218,7 +218,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 7,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY",
@@ -230,7 +230,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 8,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY",
@@ -242,7 +242,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 9,
             "background": "zone",
             "zone": "ZONE_DRIFTVEIL_CITY",
@@ -254,7 +254,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 10,
             "background": "zone",
             "zone": "ZONE_DRIFTVEIL_CITY",
@@ -266,7 +266,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 11,
             "background": "zone",
             "zone": "ZONE_DRIFTVEIL_CITY",
@@ -278,7 +278,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 12,
             "background": "zone",
             "zone": "ZONE_PWT",
@@ -290,7 +290,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 13,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -302,7 +302,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 14,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -314,7 +314,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 15,
             "background": "zone",
             "zone": "ZONE_PLASMA_FRIGATE",
@@ -326,7 +326,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 16,
             "background": "zone",
             "zone": "ZONE_PLASMA_FRIGATE",
@@ -338,7 +338,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 17,
             "background": "zone",
             "zone": "ZONE_ROUTE_6",
@@ -350,7 +350,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 18,
             "background": "zone",
             "zone": "ZONE_ROUTE_6",
@@ -362,7 +362,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 19,
             "background": "zone",
             "zone": "ZONE_ROUTE_6",
@@ -374,7 +374,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 20,
             "background": "zone",
             "zone": "ZONE_UNDELLA_TOWN",
@@ -386,7 +386,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 21,
             "background": "zone",
             "zone": "ZONE_LACUNOSA_TOWN",
@@ -398,7 +398,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 22,
             "background": "zone",
             "zone": "ZONE_LACUNOSA_TOWN",
@@ -410,7 +410,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 23,
             "background": "zone",
             "zone": "ZONE_OPELUCID_CITY",
@@ -422,7 +422,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 24,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -434,7 +434,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 25,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -446,7 +446,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 26,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -458,7 +458,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 27,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -470,7 +470,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 28,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -482,7 +482,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 29,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -494,7 +494,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 30,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -506,7 +506,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 31,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -518,7 +518,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 32,
             "background": "zone",
             "zone": "ZONE_ROUTE_22",
@@ -530,7 +530,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 33,
             "background": "zone",
             "zone": "ZONE_GIANT_CHASM_4",
@@ -542,7 +542,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 34,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -554,7 +554,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 35,
             "background": "zone",
             "zone": "ZONE_GIANT_CHASM",
@@ -566,7 +566,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 36,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -578,7 +578,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 37,
             "background": "zone",
             "zone": "ZONE_VICTORY_ROAD",
@@ -590,7 +590,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 38,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -602,7 +602,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 39,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -614,7 +614,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 40,
             "background": "zone",
             "zone": "ZONE_ASPERTIA_CITY",
@@ -626,7 +626,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 41,
             "background": "zone",
             "zone": "ZONE_UNDELLA_TOWN",
@@ -638,7 +638,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 42,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -650,7 +650,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 43,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -662,7 +662,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_RIVAL",
+            "person": "LOCAL_XTRANSCEIVER_CALL_RIVAL",
             "call_count": 44,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY_2",
@@ -674,7 +674,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 0,
             "background": "zone",
             "zone": "ZONE_ASPERTIA_CITY_GYM",
@@ -686,7 +686,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 1,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -698,7 +698,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 2,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -710,7 +710,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 3,
             "background": "zone",
             "zone": "ZONE_PLASMA_FRIGATE",
@@ -722,7 +722,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 4,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -734,7 +734,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 5,
             "background": "zone",
             "zone": "ZONE_ROUTE_6",
@@ -746,7 +746,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 6,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -758,7 +758,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 7,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -770,7 +770,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 8,
             "background": "zone",
             "zone": "ZONE_HUMILAU_CITY",
@@ -782,7 +782,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 9,
             "background": "zone",
             "zone": "ZONE_ROUTE_21",
@@ -794,7 +794,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 10,
             "background": "zone",
             "zone": "ZONE_ROUTE_21",
@@ -806,7 +806,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 11,
             "background": "zone",
             "zone": "ZONE_ASPERTIA_CITY_GYM",
@@ -818,7 +818,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 12,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -830,7 +830,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 13,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY_2",
@@ -842,7 +842,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 14,
             "background": "zone",
             "zone": "ZONE_PINWHEEL_FOREST_2",
@@ -854,7 +854,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_CHELEN",
+            "person": "LOCAL_XTRANSCEIVER_CALL_CHEREN",
             "call_count": 15,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -866,7 +866,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 0,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -878,7 +878,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 1,
             "background": "zone",
             "zone": "ZONE_ASPERTIA_CITY",
@@ -890,7 +890,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 2,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -902,7 +902,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 3,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -914,7 +914,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 4,
             "background": "background_1",
             "zone": "ZONE_BLACK_CITY",
@@ -926,7 +926,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 5,
             "background": "zone",
             "zone": "ZONE_REVERSAL_MOUNTAIN",
@@ -938,7 +938,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 6,
             "background": "zone",
             "zone": "ZONE_LACUNOSA_TOWN",
@@ -950,7 +950,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 7,
             "background": "zone",
             "zone": "ZONE_ROUTE_13",
@@ -962,7 +962,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 8,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -974,7 +974,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 9,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -986,7 +986,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 10,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -998,7 +998,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SUPPORT",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
             "call_count": 11,
             "background": "zone",
             "zone": "ZONE_NIMBASA_CITY_2",
@@ -1010,7 +1010,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_MOTHER",
+            "person": "LOCAL_XTRANSCEIVER_CALL_MOTHER",
             "call_count": 0,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1022,7 +1022,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_MOTHER",
+            "person": "LOCAL_XTRANSCEIVER_CALL_MOTHER",
             "call_count": 1,
             "background": "zone",
             "zone": "ZONE_ASPERTIA_CITY",
@@ -1034,7 +1034,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_MOTHER",
+            "person": "LOCAL_XTRANSCEIVER_CALL_MOTHER",
             "call_count": 2,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1046,7 +1046,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_MOTHER",
+            "person": "LOCAL_XTRANSCEIVER_CALL_MOTHER",
             "call_count": 3,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1058,7 +1058,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_MOTHER",
+            "person": "LOCAL_XTRANSCEIVER_CALL_MOTHER",
             "call_count": 4,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1070,7 +1070,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_MOTHER",
+            "person": "LOCAL_XTRANSCEIVER_CALL_MOTHER",
             "call_count": 5,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1082,7 +1082,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 0,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1094,7 +1094,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 1,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1106,7 +1106,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 2,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1118,7 +1118,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 3,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1130,7 +1130,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 4,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1142,7 +1142,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 5,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1154,7 +1154,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 6,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1166,7 +1166,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 7,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1178,7 +1178,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 8,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1190,7 +1190,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 9,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1202,7 +1202,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 10,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1214,7 +1214,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 11,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1226,7 +1226,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 12,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1238,7 +1238,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 13,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1250,7 +1250,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 14,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1262,7 +1262,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 15,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1274,7 +1274,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 16,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1286,7 +1286,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 17,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1298,7 +1298,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 18,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1310,7 +1310,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 19,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1322,7 +1322,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 20,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1334,7 +1334,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 21,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1346,7 +1346,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 22,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1358,7 +1358,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 23,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1370,7 +1370,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 24,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1382,7 +1382,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 25,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1394,7 +1394,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 26,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1406,7 +1406,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 27,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1418,7 +1418,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 28,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1430,7 +1430,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 29,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1442,7 +1442,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 30,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1454,7 +1454,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 31,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1466,7 +1466,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 32,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1478,7 +1478,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 33,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1490,7 +1490,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 34,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1502,7 +1502,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 35,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1514,7 +1514,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 36,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1526,7 +1526,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 37,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1538,7 +1538,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 38,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1550,7 +1550,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 39,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1562,7 +1562,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 40,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1574,7 +1574,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 41,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1586,7 +1586,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 42,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1598,7 +1598,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 43,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1610,7 +1610,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 44,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1622,7 +1622,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 45,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1634,7 +1634,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 46,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1646,7 +1646,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 47,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1658,7 +1658,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 48,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1670,7 +1670,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 49,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1682,7 +1682,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 50,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",
@@ -1694,7 +1694,7 @@
             "unk12": 0
         },
         {
-            "person": "LOCAL_TVT_CALL_SECRET",
+            "person": "LOCAL_XTRANSCEIVER_CALL_SECRET",
             "call_count": 51,
             "background": "background_0",
             "zone": "ZONE_BLACK_CITY",

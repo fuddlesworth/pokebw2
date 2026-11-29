@@ -10,23 +10,23 @@
 // comm_tvt_field.c, overlay 198: the Xtransceiver's screen in the field, where the player starts or answers a call.
 // The ROM has no string for the file, so the name is a guess. The names here are ours
 
-#define OVERLAY_COMM_TVT_FIELD_APP OVERLAY_ID(198)
+#define OVERLAY_COMM_XTRANSCEIVER_FIELD_APP OVERLAY_ID(198)
 
 // What event_comm_tvt.c (overlay 17) passes: the game, the parameter of the video chat that the screen fills in, and
 // what is left to the event
-typedef struct CommTvtFieldParam CommTvtFieldParam;
+typedef struct CommXtransceiverFieldParam CommXtransceiverFieldParam;
 
-// How the screen was left, in CommTvtFieldParam.mode
+// How the screen was left, in CommXtransceiverFieldParam.mode
 enum {
     // The event ends in the return warp from the Entralink
-    COMM_TVT_FIELD_MODE_ENTRALINK_RETURN,
+    COMM_XTRANSCEIVER_FIELD_MODE_ENTRALINK_RETURN,
     // The event starts the video chat
-    COMM_TVT_FIELD_MODE_VIDEO_CHAT,
+    COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT,
     // The event just ends
-    COMM_TVT_FIELD_MODE_CLOSE,
+    COMM_XTRANSCEIVER_FIELD_MODE_CLOSE,
 };
 
-struct CommTvtFieldParam {
+struct CommXtransceiverFieldParam {
     GameSystem *gsys;
     GameData *gameData;
     SaveControl *save;
@@ -41,9 +41,9 @@ struct CommTvtFieldParam {
     u32 unused30;
 };
 
-// The symbol is still COMM_TVT_FIELD_PROC_FUNCTIONS until it is renamed to COMM_TVT_FIELD_PROC_FUNCTIONS, the name in
-// the C file
-extern const GameProcFunctions COMM_TVT_FIELD_PROC_FUNCTIONS;
+// The symbol is still COMM_XTRANSCEIVER_FIELD_PROC_FUNCTIONS until it is renamed to
+// COMM_XTRANSCEIVER_FIELD_PROC_FUNCTIONS, the name in the C file
+extern const GameProcFunctions COMM_XTRANSCEIVER_FIELD_PROC_FUNCTIONS;
 
 // The index of the friend who calls, or -1
 int WihDwc_FindFriendInvite(WifiList *wifiList);

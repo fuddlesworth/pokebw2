@@ -8,16 +8,16 @@
         "$schema": { "type": "string", "description": "This schema, for editors" },
         "calls": {
             "type": "array", "minItems": 142, "maxItems": 142,
-            "description": "CALL_DATA_COUNT LocalTvtCallEntry: LocalTvtCallData_GetEntry takes the first whose person and call count are the person's and the count of calls the save data has made with them",
+            "description": "CALL_DATA_COUNT LocalTvtCallEntry: LocalXtransceiverCallData_GetEntry takes the first whose person and call count are the person's and the count of calls the save data has made with them",
             "items": {
                 "type": "object", "additionalProperties": false,
                 "required": [ "person", "call_count", "background", "zone", "listed", "greeting_message", "chat_message", "bye_message", "extra_message", "unk12" ],
                 "properties": {
-                    "person": { "enum": [ "LOCAL_TVT_CALL_DOCTOR", "LOCAL_TVT_CALL_RIVAL", "LOCAL_TVT_CALL_CHELEN", "LOCAL_TVT_CALL_SUPPORT", "LOCAL_TVT_CALL_MOTHER", "LOCAL_TVT_CALL_SECRET" ], "description": "Who is called, of local_tvt_common.h" },
+                    "person": { "enum": [ "LOCAL_XTRANSCEIVER_CALL_DOCTOR", "LOCAL_XTRANSCEIVER_CALL_RIVAL", "LOCAL_XTRANSCEIVER_CALL_CHEREN", "LOCAL_XTRANSCEIVER_CALL_SUPPORT", "LOCAL_XTRANSCEIVER_CALL_MOTHER", "LOCAL_XTRANSCEIVER_CALL_SECRET" ], "description": "Who is called, of local_tvt_common.h" },
                     "call_count": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "The count of calls made with them before" },
-                    "background": { "enum": [ "zone", "background_0", "background_1" ], "description": "Behind their face: their zone's, by its battle background (LocalTvtCallData_GetZoneBackground), or a fixed one (CALL_BACKGROUND_*)" },
-                    "zone": { "type": "string", "x-constant": "ZONE_", "description": "Where they are, whose weather picks the object of their face (LocalTvtCallData_GetZoneObject)" },
-                    "listed": { "type": "boolean", "description": "LocalTvtCallData_IsListed" },
+                    "background": { "enum": [ "zone", "background_0", "background_1" ], "description": "Behind their face: their zone's, by its battle background (LocalXtransceiverCallData_GetZoneBackground), or a fixed one (CALL_BACKGROUND_*)" },
+                    "zone": { "type": "string", "x-constant": "ZONE_", "description": "Where they are, whose weather picks the object of their face (LocalXtransceiverCallData_GetZoneObject)" },
+                    "listed": { "type": "boolean", "description": "LocalXtransceiverCallData_IsListed" },
                     "greeting_message": { "type": "string", "description": "What they say first, a message of res/text/system/xtransceiver_call_talk.txt by ID" },
                     "chat_message": { "type": "string", "description": "Then, of the same file" },
                     "bye_message": { "type": "string", "description": "At the end, of the same file" },
@@ -34,7 +34,7 @@
                 "properties": {
                     "persons": {
                         "type": "array", "minItems": 4, "maxItems": 4,
-                        "description": "The person of each of LOCAL_TVT_FACES faces, null for none (LOCAL_TVT_PERSON_NONE); with the last two none the call has two faces. 6 and 9 are the player's face by gender, and 8 takes its name from the secret calls",
+                        "description": "The person of each of LOCAL_XTRANSCEIVER_FACES faces, null for none (LOCAL_XTRANSCEIVER_PERSON_NONE); with the last two none the call has two faces. 6 and 9 are the player's face by gender, and 8 takes its name from the secret calls",
                         "items": { "type": [ "integer", "null" ], "minimum": 0, "maximum": 254 }
                     },
                     "zones": {
@@ -44,7 +44,7 @@
                     },
                     "commands": {
                         "type": "array",
-                        "description": "The commands in order (sLocalTvtScriptCommands); the packer adds the SCRIPT_COMMAND_END after them",
+                        "description": "The commands in order (sLocalXtransceiverScriptCommands); the packer adds the SCRIPT_COMMAND_END after them",
                         "items": {
                             "type": "object", "additionalProperties": false, "required": [ "command", "face" ],
                             "properties": {

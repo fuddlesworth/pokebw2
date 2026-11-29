@@ -10,12 +10,12 @@
 // scroll. Overlay 36's field subscreen table calls these
 #define OVERLAY_UNION_SUBDISP OVERLAY_ID(82)
 
-typedef struct UnionSubdisp UnionSubdisp;
+typedef struct UnionSubDisplay UnionSubDisplay;
 
-UnionSubdisp *UnionSubdisp_Create(GameSystem *gsys);
-void UnionSubdisp_Free(UnionSubdisp *work);
+UnionSubDisplay *UnionSubdisp_Create(GameSystem *gsys);
+void UnionSubdisp_Free(UnionSubDisplay *work);
 // Both take whether the field lets the screen act, which is not while the Union Room system is busy
-void UnionSubdisp_Update(UnionSubdisp *work, BOOL active);
-void UnionSubdisp_UpdateAltFrame(UnionSubdisp *work, BOOL active);
+void UnionSubdisp_Update(UnionSubDisplay *work, BOOL active);
+void UnionSubdisp_UpdateAltFrame(UnionSubDisplay *work, BOOL active);
 
 #endif // POKEBW2_COMMUNICATION_UNION_UNION_SUB_DISPLAY_H

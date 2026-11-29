@@ -43,44 +43,45 @@
 // The trade's own declarations, shared by the files of overlay 194 and the trade demo overlays 192 and 193. The work
 // is one struct that every file uses
 
-// The network commands, from TRADE_NET_CMD_BASE. The library takes a command as a u16, which GFL_NetSendCommand's
+// The network commands, from TRADE_NET_COMMAND_BASE. The library takes a command as a u16, which GFL_NetSendCommand's
 // prototype doesn't say, so a computed command is cast. Commands 2, 4 and 5 are never sent
-#define TRADE_NET_CMD_BASE 0xc00
-#define TRADE_NET_CMD_SELECT (TRADE_NET_CMD_BASE + 0)
-// The Pokémon offered, which the other machine acknowledges with TRADE_NET_CMD_MON_ACK
-#define TRADE_NET_CMD_MON (TRADE_NET_CMD_BASE + 1)
+#define TRADE_NET_COMMAND_BASE 0xc00
+#define TRADE_NET_COMMAND_SELECT (TRADE_NET_COMMAND_BASE + 0)
+// The Pokémon offered, which the other machine acknowledges with TRADE_NET_COMMAND_MON_ACK
+#define TRADE_NET_COMMAND_MON (TRADE_NET_COMMAND_BASE + 1)
 // The side the cursor chose, before the trade's animation
-#define TRADE_NET_CMD_CURSOR (TRADE_NET_CMD_BASE + 3)
+#define TRADE_NET_COMMAND_CURSOR (TRADE_NET_COMMAND_BASE + 3)
 // The Pokémon offered is taken back
-#define TRADE_NET_CMD_CLEAR_MON (TRADE_NET_CMD_BASE + 6)
-// The three Pokémon offered in a negotiation, from TRADE_NET_CMD_OFFER
-#define TRADE_NET_CMD_OFFER (TRADE_NET_CMD_BASE + 7)
-#define TRADE_NET_CMD_READY (TRADE_NET_CMD_BASE + 0xa)
-#define TRADE_NET_CMD_WITHDRAW (TRADE_NET_CMD_BASE + 0xb)
+#define TRADE_NET_COMMAND_CLEAR_MON (TRADE_NET_COMMAND_BASE + 6)
+// The three Pokémon offered in a negotiation, from TRADE_NET_COMMAND_OFFER
+#define TRADE_NET_COMMAND_OFFER (TRADE_NET_COMMAND_BASE + 7)
+#define TRADE_NET_COMMAND_READY (TRADE_NET_COMMAND_BASE + 0xa)
+#define TRADE_NET_COMMAND_WITHDRAW (TRADE_NET_COMMAND_BASE + 0xb)
 // Where the strip is scrolled to
-#define TRADE_NET_CMD_SCROLL (TRADE_NET_CMD_BASE + 0xc)
+#define TRADE_NET_COMMAND_SCROLL (TRADE_NET_COMMAND_BASE + 0xc)
 // The stamp a negotiation's player touched
-#define TRADE_NET_CMD_STAMP (TRADE_NET_CMD_BASE + 0xd)
-#define TRADE_NET_CMD_BOX_COLORS (TRADE_NET_CMD_BASE + 0xe)
+#define TRADE_NET_COMMAND_STAMP (TRADE_NET_COMMAND_BASE + 0xd)
+#define TRADE_NET_COMMAND_BOX_COLORS (TRADE_NET_COMMAND_BASE + 0xe)
 // The label over a side's Pokémon, a TRADE_STATUS_*
-#define TRADE_NET_CMD_STATUS (TRADE_NET_CMD_BASE + 0xf)
+#define TRADE_NET_COMMAND_STATUS (TRADE_NET_COMMAND_BASE + 0xf)
 // The number of boxes and whether the mailbox is full
-#define TRADE_NET_CMD_BOX_INFO (TRADE_NET_CMD_BASE + 0x10)
-#define TRADE_NET_CMD_CHECK_RESULT (TRADE_NET_CMD_BASE + 0x11)
+#define TRADE_NET_COMMAND_BOX_INFO (TRADE_NET_COMMAND_BASE + 0x10)
+#define TRADE_NET_COMMAND_CHECK_RESULT (TRADE_NET_COMMAND_BASE + 0x11)
 // The player's profile, for the Unity Tower's survey
-#define TRADE_NET_CMD_PROFILE (TRADE_NET_CMD_BASE + 0x12)
-// Whether each of the three Pokémon offered in a negotiation is from the party, from TRADE_NET_CMD_NEGO_IN_PARTY
-#define TRADE_NET_CMD_NEGO_IN_PARTY (TRADE_NET_CMD_BASE + 0x13)
+#define TRADE_NET_COMMAND_PROFILE (TRADE_NET_COMMAND_BASE + 0x12)
+// Whether each of the three Pokémon offered in a negotiation is from the party, from
+// TRADE_NET_COMMAND_NEGOTIATION_IN_PARTY
+#define TRADE_NET_COMMAND_NEGOTIATION_IN_PARTY (TRADE_NET_COMMAND_BASE + 0x13)
 // Whether the Pokémon offered is from the party
-#define TRADE_NET_CMD_IN_PARTY (TRADE_NET_CMD_BASE + 0x16)
-#define TRADE_NET_CMD_MON_ACK (TRADE_NET_CMD_BASE + 0x17)
+#define TRADE_NET_COMMAND_IN_PARTY (TRADE_NET_COMMAND_BASE + 0x16)
+#define TRADE_NET_COMMAND_MON_ACK (TRADE_NET_COMMAND_BASE + 0x17)
 
 // The kinds of trade, by the proc that starts it. No proc starts types 5 and 9
 enum {
     TRADE_TYPE_IRC,
     TRADE_TYPE_UNION,
     TRADE_TYPE_WIFICLUB,
-    TRADE_TYPE_GTSNEGO,
+    TRADE_TYPE_GTS_NEGOTIATION,
     // The infrared trade's animation alone, which the in-game trades show
     TRADE_TYPE_IRCDEMO,
     // The Global Trade Station's animations: a Pokémon deposited, taken out and traded
@@ -89,8 +90,8 @@ enum {
     TRADE_TYPE_GTS_TRADE,
 };
 
-// What a machine sends with TRADE_NET_CMD_SELECT, which each machine keeps in command: a choice of the menus, or why
-// the trade can't go on
+// What a machine sends with TRADE_NET_COMMAND_SELECT, which each machine keeps in command: a choice of the menus, or
+// why the trade can't go on
 enum {
     TRADE_SELECT_NONE,
     TRADE_SELECT_OFFER,
@@ -108,11 +109,11 @@ enum {
     TRADE_SELECT_HM_MOVE,
     // A negotiation: both players agree on the Pokémon offered, one chose one of the other's, or wants to offer
     // others, and the answer to the trade of the two chosen
-    TRADE_SELECT_NEGO_AGREE,
-    TRADE_SELECT_NEGO_CHOOSE,
-    TRADE_SELECT_NEGO_RESELECT,
-    TRADE_SELECT_NEGO_TRADE,
-    TRADE_SELECT_NEGO_CANCEL,
+    TRADE_SELECT_NEGOTIATION_AGREE,
+    TRADE_SELECT_NEGOTIATION_CHOOSE,
+    TRADE_SELECT_NEGOTIATION_RESELECT,
+    TRADE_SELECT_NEGOTIATION_TRADE,
+    TRADE_SELECT_NEGOTIATION_CANCEL,
 };
 
 // What the server's check of the other player's Pokémon found, or the HTTP error that kept it from answering
@@ -193,7 +194,7 @@ enum {
     TRADE_OBJRES_PLTT_MAIN,
     TRADE_OBJRES_PLTT_COMMON,
     TRADE_OBJRES_PLTT_DEMO,
-    TRADE_OBJRES_PLTT_NEGO,
+    TRADE_OBJRES_PLTT_NEGOTIATION,
     TRADE_OBJRES_CHAR_SUB,
     TRADE_OBJRES_CHAR_MAIN,
     TRADE_OBJRES_CHAR_ICON0,
@@ -205,7 +206,7 @@ enum {
     TRADE_OBJRES_CELL_MAIN,
     TRADE_OBJRES_CELL_COMMON,
     TRADE_OBJRES_CELL_DEMO,
-    TRADE_OBJRES_CELL_NEGO,
+    TRADE_OBJRES_CELL_NEGOTIATION,
     TRADE_OBJRES_COUNT,
 };
 
@@ -267,10 +268,10 @@ struct PokemonTradeWork {
     Font *font;
     PrintStream *printStream;
     // The text of the panels, and its message before the words go in
-    StrBuf *drawStr;
+    StrBuf *drawString;
     StrBuf *drawTemplate;
     StrBuf *stringBuffer;
-    StrBuf *strbufTemplate;
+    StrBuf *stringBufferTemplate;
     PrintQueue *printQueue;
     TCBExManager *tcbEx;
     u8 padding748[0x4];
@@ -286,7 +287,7 @@ struct PokemonTradeWork {
     TradeFade *fade;
     u8 padding81C[0x4];
     // The 3D scene in front of the sprites, and its index in the manager
-    G3DManager *sceneMgr;
+    G3DManager *sceneManager;
     u16 scene;
     u8 padding826[0x2];
     BoxSaveAccessor *boxes;
@@ -302,7 +303,7 @@ struct PokemonTradeWork {
     u32 demoAnimDone;
     u32 unk858;
     // The moves of the demo's sprites
-    TradeMcssMove *mcssMoves[4];
+    TradeMcssMove *multiCellSpriteMoves[4];
     // The BG characters of frames 2, 5 and 7, as GFL_BGSysLoadArcNCGRDynamic returns them
     u32 bg2Chars;
     u32 bg5Chars;
@@ -356,7 +357,7 @@ struct PokemonTradeWork {
     s16 heldOffsetX;
     s16 heldOffsetY;
     // Where the held icon was the frame before, which gives the motion it is let go with
-    ClActorPos heldPrevPos;
+    ClActorPos heldPreviousPosition;
     // Whether the held icon is still only tapped, not dragged away
     u32 heldTap;
     // The cursor of the keys in the strip
@@ -375,23 +376,23 @@ struct PokemonTradeWork {
     // The side the other machine's cursor chose
     int partnerCursor;
     // The Pokémon each player offers in a negotiation: their slots, boxes and copies
-    int negoSlot[2][3];
-    int negoBox[2][3];
+    int negotiationSlot[2][3];
+    int negotiationBox[2][3];
     // The cursor over the panels of a negotiation
-    CellActor *negoCursor;
-    PartyPkm *negoPkm[2][3];
+    CellActor *negotiationCursor;
+    PartyPkm *negotiationPkm[2][3];
     // Whether each Pokémon a player offers in a negotiation is from the party
-    u32 negoInParty[2][3];
+    u32 negotiationInParty[2][3];
     // The icons of the Pokémon each player offers in a negotiation, and their characters
-    CellActor *negoIcons[2][3];
-    u32 negoIconChars[2][3];
+    CellActor *negotiationIcons[2][3];
+    u32 negotiationIconChars[2][3];
     // Never created, only freed with the panels of a negotiation
     BmpWin *offerListWindows[4];
     // In a GTS Negotiation, the kind of Pokémon each player wants and the level of the first's, or -1
     u32 wantedKind[2];
     u32 wantedLevel[2];
     u8 padding1058[0x8];
-    // Whether the other machine sent TRADE_NET_CMD_READY
+    // Whether the other machine sent TRADE_NET_COMMAND_READY
     u32 partnerReady;
     // Where each machine's Pokémon arrives
     PartyPkm *recvPkm[3];
@@ -426,11 +427,11 @@ struct PokemonTradeWork {
     CellActor *stampButtons[4];
     // The panels of a negotiation, for each side the player's name and then the three Pokémon: their sprites,
     // resources and bitmaps
-    CellActor *negoPanels[8];
-    u32 negoPanelPltt;
-    u32 negoPanelCells;
-    GFLBitmap *negoBitmaps[8];
-    u32 negoPanelChars[8];
+    CellActor *negotiationPanels[8];
+    u32 negotiationPanelPltt;
+    u32 negotiationPanelCells;
+    GFLBitmap *negotiationBitmaps[8];
+    u32 negotiationPanelChars[8];
     // The palette of the box slots' colours, and the same a step darker
     GXRgb boxPalette[16];
     GXRgb boxPaletteDim[16];
@@ -482,7 +483,7 @@ struct PokemonTradeWork {
     u8 tradeUnsaved;
     u8 bgmCount;
     // Whether the upper screen's windows wait for the V-blank
-    u8 wndSetupPending;
+    u8 windowSetupPending;
     // How many times the server checked the Pokémon
     u8 checkCount;
     // Whether a Pokémon was sent and not yet acknowledged, and whether one arrived and is to be acknowledged
@@ -499,7 +500,7 @@ static inline int PokemonTrade_GetMyNetId(void) {
 
 // Sends a command of one byte to the other machine
 static inline BOOL PokemonTrade_SendSelect(u8 command) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_CMD_SELECT, 1, &command);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_SELECT, 1, &command);
 }
 
 // Whether the screen was touched, switching the controls to the touch screen if so

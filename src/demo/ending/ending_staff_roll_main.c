@@ -251,7 +251,7 @@ typedef struct {
     u32 state;
     u32 nextSeq;
     StaffRollPicture picture;
-    StaffRollCellActor clact;
+    StaffRollCellActor cellActor;
 } StaffRollWork;
 
 typedef u32 (*StaffRollSequenceFunction)(StaffRollWork *work);
@@ -274,8 +274,8 @@ static void StaffRoll_InitBG(void);
 static inline void StaffRoll_InitBottomWindowBG(void);
 static void StaffRoll_FreeBG(void);
 static void StaffRoll_LoadGraphics(ArcTool *arc);
-static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *clact);
-static void StaffRoll_FreeCellActor(StaffRollCellActor *clact);
+static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *cellActor);
+static void StaffRoll_FreeCellActor(StaffRollCellActor *cellActor);
 static void StaffRollPicture_Init(StaffRollPicture *picture);
 static void StaffRollPicture_Free(StaffRollPicture *picture);
 static void StaffRoll_VBlank(TCB *tcb, void *data);
@@ -390,7 +390,7 @@ static u32 StaffRollSequence_Init(StaffRollWork *work) {
     work->arc = GFL_ArcSysCreateFileHandle(ARCID_THE_END, HEAPID_STAFF_ROLL);
     StaffRoll_InitVRAM();
     StaffRoll_InitBG();
-    StaffRoll_InitCellActor(work->arc, &work->clact);
+    StaffRoll_InitCellActor(work->arc, &work->cellActor);
     StaffRollPicture_Init(&work->picture);
     StaffRoll_LoadGraphics(work->arc);
     StaffRoll_InitMessage(work);
@@ -419,7 +419,7 @@ static u32 StaffRollSequence_Exit(StaffRollWork *work) {
     StaffRoll_FreeWindows(work);
     StaffRoll_FreeMessage(work);
     StaffRollPicture_Free(&work->picture);
-    StaffRoll_FreeCellActor(&work->clact);
+    StaffRoll_FreeCellActor(&work->cellActor);
     StaffRoll_FreeBG();
     GX_SetMasterBrightness(FADE_BRIGHTNESS(16));
     GXS_SetMasterBrightness(FADE_BRIGHTNESS(16));
@@ -718,32 +718,33 @@ static void StaffRoll_LoadGraphics(ArcTool *arc) {
 }
 
 // Creates the actor shown with the last picture
-static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *clact) {
+static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *cellActor) {
     ClActorSetup setup;
 
     ClActSys_Create(&gClActSysSetupSplitScreens, &sStaffRollVRAMConfig, HEAPID_STAFF_ROLL);
-    clact->unit = ClActUnit_Create(1, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    ClActUnit_UseSystemRenderer(clact->unit);
-    clact->chars = ClActSys_LoadChars(arc, ACTOR_CHAR_FILE, FALSE, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    clact->palette = ClActSys_LoadPltt(arc, ACTOR_PALETTE_FILE, 0, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    clact->cellAnims = ClActSys_LoadCellAnims(arc, ACTOR_CELL_FILE, ACTOR_ANIM_FILE, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    cellActor->unit = ClActUnit_Create(1, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    ClActUnit_UseSystemRenderer(cellActor->unit);
+    cellActor->chars = ClActSys_LoadChars(arc, ACTOR_CHAR_FILE, FALSE, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    cellActor->palette = ClActSys_LoadPltt(arc, ACTOR_PALETTE_FILE, 0, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    cellActor->cellAnims =
+        ClActSys_LoadCellAnims(arc, ACTOR_CELL_FILE, ACTOR_ANIM_FILE, HEAPID_TAIL(HEAPID_STAFF_ROLL));
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 0;
     setup.bgPriority = 1;
     setup.priority = 0;
-    clact->actor = ClActor_Create(clact->unit, clact->chars, clact->palette, clact->cellAnims, &setup, 0,
-                                  HEAPID_TAIL(HEAPID_STAFF_ROLL));
-    ClActor_SetAutoAnim(clact->actor, TRUE);
-    ClActor_SetVisible(clact->actor, FALSE);
+    cellActor->actor = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette, cellActor->cellAnims,
+                                      &setup, 0, HEAPID_TAIL(HEAPID_STAFF_ROLL));
+    ClActor_SetAutoAnim(cellActor->actor, TRUE);
+    ClActor_SetVisible(cellActor->actor, FALSE);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void StaffRoll_FreeCellActor(StaffRollCellActor *clact) {
-    ClActSys_FreeChars(clact->chars);
-    ClActSys_FreePltt(clact->palette);
-    ClActSys_FreeCellAnims(clact->cellAnims);
-    ClActUnit_Delete(clact->unit);
+static void StaffRoll_FreeCellActor(StaffRollCellActor *cellActor) {
+    ClActSys_FreeChars(cellActor->chars);
+    ClActSys_FreePltt(cellActor->palette);
+    ClActSys_FreeCellAnims(cellActor->cellAnims);
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
 }
 
@@ -1222,8 +1223,8 @@ static void StaffRollPicture_Update(StaffRollWork *work, StaffRollPicture *pictu
         return;
     case PICTURE_LAST_START:
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ, FADE_BRIGHTNESS(16));
-        ClActor_SetVisible(work->clact.actor, TRUE);
-        ClActor_RestartAnim(work->clact.actor);
+        ClActor_SetVisible(work->cellActor.actor, TRUE);
+        ClActor_RestartAnim(work->cellActor.actor);
         picture->state = PICTURE_LOAD_CHAR;
         return;
     case PICTURE_LOAD_CHAR:
@@ -1281,9 +1282,9 @@ static void StaffRollPicture_Update(StaffRollWork *work, StaffRollPicture *pictu
         if (StaffRollPicture_Fade(picture, TRUE, work->fastForward) == TRUE) {
             picture->state = PICTURE_END;
             if (picture->isLast == TRUE) {
-                ClActor_SetAutoAnim(work->clact.actor, FALSE);
-                ClActor_StopAnim(work->clact.actor);
-                ClActor_SetVisible(work->clact.actor, FALSE);
+                ClActor_SetAutoAnim(work->cellActor.actor, FALSE);
+                ClActor_StopAnim(work->cellActor.actor);
+                ClActor_SetVisible(work->cellActor.actor, FALSE);
             }
         }
         break;

@@ -39,7 +39,7 @@ typedef struct {
 
 struct Demo3DGraphic {
     Demo3DBG bg;
-    Demo3DCellActor clact;
+    Demo3DCellActor cellActor;
     Demo3DG3dSystem g3d;
     TCB *vblankTask;
     BOOL dual3D;
@@ -58,11 +58,11 @@ static void Demo3DBG_Init(Demo3DBG *bg, HeapID heapId);
 static void Demo3DBG_Free(Demo3DBG *bg);
 static void Demo3DBG_Update(Demo3DBG *bg);
 static void Demo3DBG_VBlank(Demo3DBG *bg);
-static void Demo3DCellActor_Init(Demo3DCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void Demo3DCellActor_Free(Demo3DCellActor *clact);
-static void Demo3DCellActor_Update(Demo3DCellActor *clact);
-static void Demo3DCellActor_VBlank(Demo3DCellActor *clact);
-static CellActorUnit *Demo3DCellActor_GetUnit(Demo3DCellActor *clact);
+static void Demo3DCellActor_Init(Demo3DCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void Demo3DCellActor_Free(Demo3DCellActor *cellActor);
+static void Demo3DCellActor_Update(Demo3DCellActor *cellActor);
+static void Demo3DCellActor_VBlank(Demo3DCellActor *cellActor);
+static CellActorUnit *Demo3DCellActor_GetUnit(Demo3DCellActor *cellActor);
 static void Demo3DG3dSystem_Init(Demo3DG3dSystem *g3d, HeapID heapId);
 static void Demo3DG3dSystem_Free(Demo3DG3dSystem *g3d);
 static void Demo3DG3dSystem_Begin(Demo3DG3dSystem *g3d);
@@ -166,7 +166,7 @@ Demo3DGraphic *Demo3DGraphic_Create(u32 layout, u32 demoId, HeapID heapId) {
     GFL_TextRndInitColorIndexLUT();
     if (!graphic->dual3D) {
         Demo3DBG_Init(&graphic->bg, heapId);
-        Demo3DCellActor_Init(&graphic->clact, &sDemo3DVRAMConfigs[0], heapId);
+        Demo3DCellActor_Init(&graphic->cellActor, &sDemo3DVRAMConfigs[0], heapId);
         graphic->vblankTask = GFL_VBlankTCBAdd(Demo3DGraphic_VBlank, graphic, 0);
     }
     Demo3DG3dSystem_Init(&graphic->g3d, heapId);
@@ -179,7 +179,7 @@ void Demo3DGraphic_Free(Demo3DGraphic *graphic) {
     }
     Demo3DG3dSystem_Free(&graphic->g3d);
     if (!graphic->dual3D) {
-        Demo3DCellActor_Free(&graphic->clact);
+        Demo3DCellActor_Free(&graphic->cellActor);
         Demo3DBG_Free(&graphic->bg);
     }
     GFL_TextRndResetColorIndexLUT();
@@ -193,7 +193,7 @@ void Demo3DGraphic_Free(Demo3DGraphic *graphic) {
 
 void Demo3DGraphic_Update(Demo3DGraphic *graphic) {
     if (!graphic->dual3D) {
-        Demo3DCellActor_Update(&graphic->clact);
+        Demo3DCellActor_Update(&graphic->cellActor);
         Demo3DBG_Update(&graphic->bg);
     }
 }
@@ -207,7 +207,7 @@ void Demo3DGraphic_End3D(Demo3DGraphic *graphic) {
 }
 
 CellActorUnit *Demo3DGraphic_GetCellActorUnit(Demo3DGraphic *graphic) {
-    return Demo3DCellActor_GetUnit(&graphic->clact);
+    return Demo3DCellActor_GetUnit(&graphic->cellActor);
 }
 
 void Demo3DGraphic_SetLightColors(Demo3DGraphic *graphic, const GXRgb *colors, u32 unused) {
@@ -236,7 +236,7 @@ static void Demo3DGraphic_VBlank(TCB *tcb, void *data) {
 
     if (!graphic->dual3D) {
         Demo3DBG_VBlank(&graphic->bg);
-        Demo3DCellActor_VBlank(&graphic->clact);
+        Demo3DCellActor_VBlank(&graphic->cellActor);
     }
 }
 
@@ -275,31 +275,31 @@ static void Demo3DBG_VBlank(Demo3DBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void Demo3DCellActor_Init(Demo3DCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(Demo3DCellActor));
+static void Demo3DCellActor_Init(Demo3DCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(Demo3DCellActor));
     ClActSys_Create(&sDemo3DCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(32, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(32, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void Demo3DCellActor_Free(Demo3DCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void Demo3DCellActor_Free(Demo3DCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(Demo3DCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(Demo3DCellActor));
 }
 
-static void Demo3DCellActor_Update(Demo3DCellActor *clact) {
+static void Demo3DCellActor_Update(Demo3DCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void Demo3DCellActor_VBlank(Demo3DCellActor *clact) {
+static void Demo3DCellActor_VBlank(Demo3DCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *Demo3DCellActor_GetUnit(Demo3DCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *Demo3DCellActor_GetUnit(Demo3DCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void Demo3DG3dSystem_Init(Demo3DG3dSystem *g3d, HeapID heapId) {

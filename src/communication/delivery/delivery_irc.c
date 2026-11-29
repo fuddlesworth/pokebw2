@@ -22,7 +22,7 @@ typedef struct {
     u32 mask;
 } DeliveryIrcWanted;
 
-typedef void (*DeliveryIrcSeq)(void *work);
+typedef void (*DeliveryIrcSequence)(void *work);
 
 struct DeliveryIrcWork {
     DeliveryIrcInit aInit;
@@ -38,31 +38,31 @@ struct DeliveryIrcWork {
     u8 isSender;
     u8 found;
     u8 index;
-    DeliveryIrcSeq seq;
+    DeliveryIrcSequence seq;
     DeliveryIrcWanted wanted;
 };
 
 static void DeliveryIrc_OnNegotiation(void *work, int netId);
-static void DeliveryIrc_SetSeq(DeliveryIrcWork *pWork, DeliveryIrcSeq seq);
-static void DeliveryIrc_SetSeqWithLine(DeliveryIrcWork *pWork, DeliveryIrcSeq seq, u32 line);
+static void DeliveryIrc_SetSequence(DeliveryIrcWork *pWork, DeliveryIrcSequence seq);
+static void DeliveryIrc_SetSequenceWithLine(DeliveryIrcWork *pWork, DeliveryIrcSequence seq, u32 line);
 static void DeliveryIrc_RecvData(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void DeliveryIrc_RecvHeader(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void DeliveryIrc_RecvWanted(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void DeliveryIrc_RecvNoData(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *DeliveryIrc_GetRecvBuffer(int netId, void *work, int size);
-static void DeliveryIrc_SeqIdle(void *work);
-static void DeliveryIrc_SeqCheckResult(void *work);
-static void DeliveryIrc_SeqExitParent(void *work);
-static void DeliveryIrc_SeqExitChild(void *work);
-static void DeliveryIrc_SeqWaitDoneTiming(void *work);
-static void DeliveryIrc_SeqSendDoneTiming(void *work);
-static void DeliveryIrc_SeqSendData(void *work);
-static void DeliveryIrc_SeqSendHeader(void *work);
-static void DeliveryIrc_SeqFindData(void *work);
-static void DeliveryIrc_SeqSendWanted(void *work);
-static void DeliveryIrc_SeqWaitConnect(void *work);
-static void DeliveryIrc_SeqConnect(void *work);
-static void DeliveryIrc_SeqWaitNetInit(void *work);
+static void DeliveryIrc_SequenceIdle(void *work);
+static void DeliveryIrc_SequenceCheckResult(void *work);
+static void DeliveryIrc_SequenceExitParent(void *work);
+static void DeliveryIrc_SequenceExitChild(void *work);
+static void DeliveryIrc_SequenceWaitDoneTiming(void *work);
+static void DeliveryIrc_SequenceSendDoneTiming(void *work);
+static void DeliveryIrc_SequenceSendData(void *work);
+static void DeliveryIrc_SequenceSendHeader(void *work);
+static void DeliveryIrc_SequenceFindData(void *work);
+static void DeliveryIrc_SequenceSendWanted(void *work);
+static void DeliveryIrc_SequenceWaitConnect(void *work);
+static void DeliveryIrc_SequenceConnect(void *work);
+static void DeliveryIrc_SequenceWaitNetInit(void *work);
 static BOOL DeliveryIrc_InitNet(DeliveryIrcWork *pWork);
 
 // clang-format off
@@ -122,12 +122,12 @@ static void DeliveryIrc_OnNegotiation(void *work, int netId) {
     pWork->negotiated = TRUE;
 }
 
-static void DeliveryIrc_SetSeq(DeliveryIrcWork *pWork, DeliveryIrcSeq seq) {
+static void DeliveryIrc_SetSequence(DeliveryIrcWork *pWork, DeliveryIrcSequence seq) {
     pWork->seq = seq;
 }
 
-static void DeliveryIrc_SetSeqWithLine(DeliveryIrcWork *pWork, DeliveryIrcSeq seq, u32 line) {
-    DeliveryIrc_SetSeq(pWork, seq);
+static void DeliveryIrc_SetSequenceWithLine(DeliveryIrcWork *pWork, DeliveryIrcSequence seq, u32 line) {
+    DeliveryIrc_SetSequence(pWork, seq);
 }
 
 static void DeliveryIrc_RecvData(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -161,11 +161,11 @@ static void *DeliveryIrc_GetRecvBuffer(int netId, void *work, int size) {
     return pWork->buffer;
 }
 
-static void DeliveryIrc_SeqIdle(void *work) {
+static void DeliveryIrc_SequenceIdle(void *work) {
 }
 
 // The receiver checks the data that came
-static void DeliveryIrc_SeqCheckResult(void *work) {
+static void DeliveryIrc_SequenceCheckResult(void *work) {
     DeliveryIrcWork *pWork = work;
 
     if (GFL_NetIsInitialized()) {
@@ -187,43 +187,43 @@ static void DeliveryIrc_SeqCheckResult(void *work) {
     } else {
         pWork->result = 3;
     }
-    DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqIdle, 248);
+    DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceIdle, 248);
 }
 
-static void DeliveryIrc_SeqExitParent(void *work) {
+static void DeliveryIrc_SequenceExitParent(void *work) {
     if (NetDevIrc_IsConnected()) {
         GFL_NetExit(NULL);
     }
-    DeliveryIrc_SetSeqWithLine(work, DeliveryIrc_SeqCheckResult, 258);
+    DeliveryIrc_SetSequenceWithLine(work, DeliveryIrc_SequenceCheckResult, 258);
 }
 
-static void DeliveryIrc_SeqExitChild(void *work) {
+static void DeliveryIrc_SequenceExitChild(void *work) {
     GFL_NetExit(NULL);
-    DeliveryIrc_SetSeqWithLine(work, DeliveryIrc_SeqCheckResult, 266);
+    DeliveryIrc_SetSequenceWithLine(work, DeliveryIrc_SequenceCheckResult, 266);
 }
 
-static void DeliveryIrc_SeqWaitDoneTiming(void *work) {
+static void DeliveryIrc_SequenceWaitDoneTiming(void *work) {
     DeliveryIrcWork *pWork = work;
 
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 35, (u8)pWork->aInit.code)) {
         if (GFL_NetIsParent()) {
             NetDevIrc_SetTimeout(300);
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqExitParent, 275);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceExitParent, 275);
         } else {
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqExitChild, 278);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceExitChild, 278);
         }
     }
 }
 
-static void DeliveryIrc_SeqSendDoneTiming(void *work) {
+static void DeliveryIrc_SequenceSendDoneTiming(void *work) {
     DeliveryIrcWork *pWork = work;
 
     NetHandle_SendTimingPair(NetHandle_GetOwn(), 35, (u8)pWork->aInit.code);
-    DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqWaitDoneTiming, 287);
+    DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceWaitDoneTiming, 287);
 }
 
 // The sender sends the data
-static void DeliveryIrc_SeqSendData(void *work) {
+static void DeliveryIrc_SequenceSendData(void *work) {
     DeliveryIrcWork *pWork = work;
     DeliveryData *data;
 
@@ -233,19 +233,19 @@ static void DeliveryIrc_SeqSendData(void *work) {
                 data = &pWork->aInit.data[pWork->index];
                 if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, pWork->aInit.code << 8, data->datasize,
                                                 data->pData, 0, FALSE, TRUE)) {
-                    DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendDoneTiming, 302);
+                    DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendDoneTiming, 302);
                 }
             } else {
-                DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendDoneTiming, 307);
+                DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendDoneTiming, 307);
             }
         } else {
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendDoneTiming, 311);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendDoneTiming, 311);
         }
     }
 }
 
 // The sender sends the header, or that it has no data
-static void DeliveryIrc_SeqSendHeader(void *work) {
+static void DeliveryIrc_SequenceSendHeader(void *work) {
     DeliveryIrcWork *pWork = work;
     DeliveryIrcHeader header;
 
@@ -256,7 +256,7 @@ static void DeliveryIrc_SeqSendHeader(void *work) {
                                &header)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 24, (u8)pWork->aInit.code);
             pWork->negotiated = FALSE;
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendData, 338);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendData, 338);
         }
     } else {
         pWork->noData = TRUE;
@@ -264,13 +264,13 @@ static void DeliveryIrc_SeqSendHeader(void *work) {
                                &pWork->noData)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 24, (u8)pWork->aInit.code);
             pWork->negotiated = FALSE;
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendData, 354);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendData, 354);
         }
     }
 }
 
 // The sender looks for data the receiver wants
-static void DeliveryIrc_SeqFindData(void *work) {
+static void DeliveryIrc_SequenceFindData(void *work) {
     DeliveryIrcWork *pWork = work;
     DeliveryData *data;
     u32 i;
@@ -287,7 +287,7 @@ static void DeliveryIrc_SeqFindData(void *work) {
                     break;
                 }
             }
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendHeader, 392);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendHeader, 392);
             if (pWork->found == TRUE) {
                 pWork->seed = GFL_RandomLC(0);
                 decryptData(data->pData, data->datasize, pWork->seed);
@@ -295,13 +295,13 @@ static void DeliveryIrc_SeqFindData(void *work) {
             }
         } else {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 24, (u8)pWork->aInit.code);
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendData, 403);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendData, 403);
         }
     }
 }
 
 // The receiver says what it wants
-static void DeliveryIrc_SeqSendWanted(void *work) {
+static void DeliveryIrc_SequenceSendWanted(void *work) {
     DeliveryIrcWork *pWork = work;
 
     if (pWork->isSender == FALSE) {
@@ -309,30 +309,30 @@ static void DeliveryIrc_SeqSendWanted(void *work) {
         pWork->wanted.mask = pWork->aInit.data[0].mask;
         if (GFL_NetSendCommand(NetHandle_GetOwn(), (u16)((pWork->aInit.code << 8) + 2), sizeof(DeliveryIrcWanted),
                                &pWork->wanted)) {
-            DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqFindData, 418);
+            DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceFindData, 418);
         }
     } else {
-        DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqFindData, 422);
+        DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceFindData, 422);
     }
 }
 
-static void DeliveryIrc_SeqWaitConnect(void *work) {
+static void DeliveryIrc_SequenceWaitConnect(void *work) {
     DeliveryIrcWork *pWork = work;
 
     if (GFL_NetGetNegotiatedCount() > 1) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 23, (u8)pWork->aInit.code);
-        DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqSendWanted, 431);
+        DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceSendWanted, 431);
     }
 }
 
-static void DeliveryIrc_SeqConnect(void *work) {
+static void DeliveryIrc_SequenceConnect(void *work) {
     GFL_NetChangeoverConnect(NULL);
-    DeliveryIrc_SetSeqWithLine(work, DeliveryIrc_SeqWaitConnect, 439);
+    DeliveryIrc_SetSequenceWithLine(work, DeliveryIrc_SequenceWaitConnect, 439);
 }
 
-static void DeliveryIrc_SeqWaitNetInit(void *work) {
+static void DeliveryIrc_SequenceWaitNetInit(void *work) {
     if (GFL_NetIsInitialized() == TRUE) {
-        DeliveryIrc_SetSeqWithLine(work, DeliveryIrc_SeqConnect, 446);
+        DeliveryIrc_SetSequenceWithLine(work, DeliveryIrc_SequenceConnect, 446);
     }
 }
 
@@ -359,7 +359,7 @@ BOOL DeliveryIrc_RecvStart(DeliveryIrcWork *pWork) {
     pWork->found = FALSE;
     pWork->index = 0;
     pWork->noData = 0;
-    DeliveryIrc_SetSeqWithLine(pWork, DeliveryIrc_SeqWaitNetInit, 561);
+    DeliveryIrc_SetSequenceWithLine(pWork, DeliveryIrc_SequenceWaitNetInit, 561);
     return started;
 }
 

@@ -146,7 +146,7 @@ typedef struct {
     u8 state;
     u8 unk10[4];
     UnionGroup mycomm; // the ROM's name
-    u8 ruleSel[4];     // the battle format, two options and the menu kind
+    u8 ruleSelect[4];  // the battle format, two options and the menu kind
     s32 partyCheck;    // the regulation's checks of the party and of the Battle Box
     s32 boxCheck;
     s16 wait; // frames
@@ -165,8 +165,8 @@ enum {
     UNION_PHASE_END,
 };
 
-// What the player wants to do, picked with an icon of the touch screen. UnionEff_GetKindStep gives a beacon's activity
-// in the same values
+// What the player wants to do, picked with an icon of the touch screen. UnionEffect_GetKindStep gives a beacon's
+// activity in the same values
 enum {
     UNION_WANT_NONE,
     UNION_WANT_BATTLE,
@@ -177,7 +177,7 @@ enum {
 };
 
 // A step of the system, run by overlay 34
-typedef BOOL (*UnionSituFunc)(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq);
+typedef BOOL (*UnionSituFunction)(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq);
 
 // A line of the Union Room's chat: what a player said, as the touch screen shows it, in a ring of lines
 typedef struct {
@@ -279,9 +279,9 @@ struct UnionSystem {
     // The names of these six are the ROM's, from overlay 34's asserts
     WordSet *wordset;
     MsgData *msgdata;
-    InfoMsgWin *fld_msgwin_stream;
-    ListMenuUI *fldmenu_func;
-    ListMenuUI *fldmenu_yesno_func;
+    InfoMsgWin *field_msgwin_stream;
+    ListMenuUI *fldmenu_function;
+    ListMenuUI *fldmenu_yesno_function;
     InfoMsgWin *fldmsgwin;
     u32 unk281C;
     StrBuf *msgbuf; // the message, and with its words set
@@ -314,8 +314,8 @@ struct UnionSystem {
     } alloc;
     JoinAvenuePerson joinPerson;
     UnionSubproc subproc;
-    void *cmdArg; // what overlay 34 allocates for the command it starts
-    UnionColosseum *colosseum_sys;
+    void *commandArg; // what overlay 34 allocates for the command it starts
+    UnionColosseum *colosseum_system;
     u8 commState;
     u8 linkState; // 0 when idle, then the steps of UnionComm_UpdateLink's restart of the communication
     u8 linkMode;

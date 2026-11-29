@@ -136,7 +136,7 @@ struct WIFI_MATCHROOM {
     BOOL playerPause;
     // Never set
     void *unk10;
-    MCR_CELL_ACTOR clact;
+    MCR_CELL_ACTOR cellActor;
     MCR_MOVEOBJ objs[WIFI_MCR_OBJ_MAX];
     MCR_MOVEOBJ *player;
     MCR_PCANM pcAnim;

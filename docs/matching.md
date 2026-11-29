@@ -145,7 +145,7 @@ tools that show the differences.
   `wipe_sub.c`'s `WipeRectWork_Init` matches only with `work->isOut = param->isOut;` last, after `work->wnd`, right
   before the call that reads `work->isOut` again. In the struct's order the zero and `isOut` share `r0` and the
   window's load can't lead. A `try_variants.py` sweep of all 5040 orders of its seven statements took about 8 minutes
-  on 8 copies. `communication/xtransceiver/comm/comm_game_target.c`'s `CtvtGameTarget_Init` emits its translation's zero stores after `depth`,
+  on 8 copies. `communication/xtransceiver/comm/comm_game_target.c`'s `XtransceiverCommGameTarget_Init` emits its translation's zero stores after `depth`,
   `alpha` and `fadeFrames`, as the original does, but matches only with them written before `depth = 2`, right
   after `MTX_Identity33_` sets the rotation: the shared 0 is then live across the 2 and the 31 and gets `r2`, built
   right after the call, where written after `alpha = 31` it reuses the 31's `r1`. When one stored value is a call's
@@ -376,15 +376,15 @@ Same instructions, registers swapped.
   (`musical/musical_event.c`'s `MusicalEvent_TakeShot`) only matches with `shot->pokes[pos].field` written at each use.
   The base register tells the two apart: `&call->rows[i]` is `call + 0x40 + i * 0x1c`, used with the field's own
   offset (`[r5, #0x14]`), while `call->rows[i].window` written out is `call + i * 0x1c` with the array's offset
-  folded in (`[r5, #0x54]`), as in `communication/xtransceiver/comm/comm_call.c`'s `CtvtCall_Leave` and `CtvtCall_Main`.
+  folded in (`[r5, #0x54]`), as in `communication/xtransceiver/comm/comm_call.c`'s `XtransceiverCommCall_Leave` and `XtransceiverCommCall_Main`.
 - An expression of a parameter written at each use around a call is computed again after it (`sub r0, r5, #0xc`
   after the `bl`), with the parameter kept in a saved register; held in a local, the local takes that register and
   nothing is computed again, but the local can cost a register elsewhere. libVCT's `vct_handle_audio`
   (`vct_audio.c`) writes `size - 0xc` at its three uses around `MI_CpuCopy8`; with an `int dataSize` local in their
   place, its `u64 now` parameter goes to an 8-byte stack frame and the function is 48 bytes larger.
 - An element address computed before an inline helper's argument calls, and kept in a register while the loop counter
-  spills, is the address passed to the helper: `CtvtCall_CreateActor(sys, &call->rows[i].frame, ...)` stores through
-  a `CellActor **`, where `call->rows[i].frame = CtvtCall_CreateActor(...)` computes the address after the call.
+  spills, is the address passed to the helper: `XtransceiverCommCall_CreateActor(sys, &call->rows[i].frame, ...)` stores through
+  a `CellActor **`, where `call->rows[i].frame = XtransceiverCommCall_CreateActor(...)` computes the address after the call.
 - A spilled counter in the lowest named slot, below the loop-invariant temporaries, can be a counter whose other
   pieces live in registers: `atermset.c`'s `CheckAccessPoint` counts its first and last loops with `i`, which
   stays on the stack for the `*index = i` after them, and puts `i` at `sp+0xc` only when the loop between them, kept
@@ -442,7 +442,7 @@ Same instructions, registers swapped.
   `r5` and `r6` and `i * 4` is reloaded from its slot, as in the original. Indexing at each use swaps `r4` and `r6`,
   and assigning `slot` at the top of the loop body leaves 16 bytes off. Its sibling `BattleViewUpperScreen_StepPlayerSendOutTriple`, the same
   loop without the `NULL` test, matches with plain indexing.
-- `communication/xtransceiver/comm/comm_game_camera.c`'s `CtvtGameCamExchange_Update` matches when each received picture is accessed as
+- `communication/xtransceiver/comm/comm_game_camera.c`'s `XtransceiverCommGameCameraExchange_Update` matches when each received picture is accessed as
   `exchange->received[slot]`, keeping `exchange` in `r6` and forming its member offset after adding `slot`. An element
   pointer grows the frame from 0x10 to 0x1c and computes a separate address. Declaring `finished` before `slot`, then
   assigning its zero after `slot` is initialized, copies the saved zero into the loop counter instead of reloading the
@@ -502,11 +502,11 @@ Same instructions, registers swapped.
   `vramType = 1` in the branch copies after the join and swaps `r6` and `r7`.
 - Two computations of the same shape, one for x and one for y, that alternate registers (`r6` then `r7`) reuse one
   pair of locals; a pair each keeps the same registers both times (`communication/irc/irc_compatibility_menu.c`'s
-  `IrcCompatMenuHeart_Update`, one `diff` and `sign` for both).
+  `IrcCompatibilityMenuHeart_Update`, one `diff` and `sign` for both).
 - An array element read as `buttons->defs[buttons->touched].x` several times copies the index, multiplies it in
   place and loads the base last (`adds r1, r2, #0; muls; ldr; adds r0, r0, r1`); through a
   `const Def *def = &buttons->defs[i];` local the base is loaded first and the product goes to the constant's
-  register. `IrcCompatMenuButtons_Update` is the first form and its sibling `IrcCompatMenuButtons_Reset` the second.
+  register. `IrcCompatibilityMenuButtons_Update` is the first form and its sibling `IrcCompatibilityMenuButtons_Reset` the second.
 - An integer `+` of a local and a temporary puts the local first whatever the source order, and a pointer `+` puts
   the pointer first. `adds r1, r7, r1` with the size in `r7` and the running address in `r1` is therefore integer
   arithmetic on the address: `musical/musical_system.c`'s `MusicalSystem_LoadProgramData` sets its second and third sound
@@ -516,12 +516,12 @@ Same instructions, registers swapped.
   `WM_ReadMPData` (`wm_sync.c`) steps through its buffer with `(WMMpRecvData *)((u32)datap[i - 1] +
   header->length)`, where the byte-pointer sum swapped the two registers. The pointer goes first whatever the
   source order (`y * 256 + (x + buf)`) and whatever it points to (`u8 *`, `void *`), while an integer sum of a call's
-  result keeps its terms in the order written, each scaled on its own: `communication/xtransceiver/comm/comm_draw.c`'s `CtvtDraw_UpdateStroke` reads
+  result keeps its terms in the order written, each scaled on its own: `communication/xtransceiver/comm/comm_draw.c`'s `XtransceiverCommDraw_UpdateStroke` reads
   the color picker's pixels at `(u16 *)((u32)G2_GetBG2ScrPtr() + x * 2 + y * 512)`, `adds r7, r1, r0` with `x * 2` on
   the left and then `ldrh r3, [r6, r7]` with `y * 512` in `r6`, as `communication/xtransceiver/comm/comm_camera.c` writes its BG3 offsets. With
   `y * 512` first, or `(x + y * 256) * 2`, it doesn't match. A constant term goes on the right whatever the order:
-  `0x800 + (u32)p` gives the same `adds` as `(u32)p + 0x800` in `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_UpdateRecord` and
-  `CtvtTalk_Main`.
+  `0x800 + (u32)p` gives the same `adds` as `(u32)p + 0x800` in `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_UpdateRecord` and
+  `XtransceiverCommTalk_Main`.
   A constant counts as a local only when it is held in a pointer local and cast at its use. `battle/view/view_input.c`'s
   `BattleViewInput_CreateStruggleActor` adds the hoisted OBJ VRAM base first (`adds r2, r7, r2`) with
   `void *vram = G2S_GetOBJCharPtr();` and `(void *)((u32)vram + (0xde + i * 8) * 0x20 + proxy...baseAddrOfVram[...])`,
@@ -534,7 +534,7 @@ Same instructions, registers swapped.
   real load (a struct field, a stack parameter, an address-taken or `volatile` local), when the base stays in a saved
   register, or when the constant is shared in the block or built inside a loop and so rebuilt after the reload, as in
   DWC's `NHTTPi_SendProcPostDataBinary` (`ldr r3, [sp, #N]; ...; lsls r2, r2, #8; adds r2, r3, r2`). Reduced copies of
-  `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_Main` give each case, but the function itself has none of them.
+  `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_Main` give each case, but the function itself has none of them.
 - A callee whose callers disagree on narrowing only shows once all callers are in view: `wifi/battle_match/battle_match_p2p_match.c`'s
   `WifiP2PMatch_IconWrite` and its sibling take `u8 x, u8 y`, which one caller needed and the others hid. Compare
   every caller's narrowing with the definition before trusting a prototype written from one of them.
@@ -596,7 +596,7 @@ Same instructions, registers swapped.
   copy, or a copy of another width, works only when both uses go through it. The prototype in the header can stay
   without the `const`, which isn't part of the function's type.
   Two uses that widen it the same way share one conversion instead, which MWCC keeps in a saved register:
-  `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_DrawWave` widens its `u16 size` to `int` in `123 * pos / size` and in its loop's sample
+  `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_DrawWave` widens its `u16 size` to `int` in `123 * pos / size` and in its loop's sample
   index, and with `int pos` holds `size` in `r5`, pushes `r3` and moves `color` to a new slot. With `long pos`, the
   SDK's `s32`, the division widens `size` to a `long`, the conversions differ, and `size` is read from its slot at
   each use (`add r0, sp, #0x2c; ldrh`), as the original does; `CalcWarpTransferAddend` ("Switching `u32`/`s32`"
@@ -659,7 +659,7 @@ Same instructions, registers swapped.
   `int i` first but zeroes it in a plain `for` after the `MI_CpuFill8`: the stack slot follows the declaration, the
   store the statement.
 - A result variable that shares a saved register with another local across a call must not be assigned before that
-  call: the compatibility check's `IrcCompatResult_GiveReward` sets `result` in an `if`/`else` on
+  call: the compatibility check's `IrcCompatibilityResult_GiveReward` sets `result` in an `if`/`else` on
   `BagSave_AddItem`'s return, so `bag` and `result` both live in `r6` (76 bytes off with `result` set first). A
   `mov r7, #1` that comes after the tested call there is `getTrainerGender(info) != 0 ? 0 : 1` in the flag's
   declaration.
@@ -760,17 +760,17 @@ Same instructions, registers swapped.
   by turning two variable arguments into constants), then try each respelling on top of that: a change too small to
   show from the starting source flips the immediates there.
   A function with calls and joins after the constant's first use doesn't follow a node count. `communication/xtransceiver/comm/comm_talk.c`'s
-  `CtvtTalk_Enter` sets its `1` in `r7` after the zoom button's `if`/`else`, and the original copies it from the
+  `XtransceiverCommTalk_Enter` sets its `1` in `r7` after the zoom button's `if`/`else`, and the original copies it from the
   talk button's `ClActor_SetVisible` on. There padding before that join never moved the edge, 40 field stores after it
   (about 200 nodes) never produced a copy, and added calls moved the first copy in jumps: a seventh actor creation
   put it one use late, 19 to 23 calls put it at later uses, and 24 to 39 removed every copy. The badge gate's edge,
   in a function without such joins, moves by one padding call as described. Matched code switches in the middle of
-  one block too: `communication/xtransceiver/comm/comm_game_camera.c`'s `CtvtGameCam_LoadBG` passes its first `MI_CpuFill8`'s 0 as `movs r1, #0` and the
+  one block too: `communication/xtransceiver/comm/comm_game_camera.c`'s `XtransceiverCommGameCamera_LoadBG` passes its first `MI_CpuFill8`'s 0 as `movs r1, #0` and the
   second's as `adds r1, r7, #0`. In a copy of it, inline wrappers around the calls and locals for their results never
   moved the switch, four added calls or one added `GFL_BGSysFillChar` moved it one use earlier, and any `if` before
   the fills removed the copies.
 - A reload of a spilled parameter that trades places with a constant, at the same size, can be a free width
-  conversion to a wider callee parameter: the GTS Negotiations screen's `GtsNegoDisp_DimPalettes` passed a `u16 vram`
+  conversion to a wider callee parameter: the GTS Negotiations screen's `GtsNegotiationDisplay_DimPalettes` passed a `u16 vram`
   to `PaletteFade_BlendBuffer`'s `u32 buffer`, which emits nothing but moves the reload. The palette fade's five
   buffer functions that took `u16` take `u32`. A twin function that matches either way does not vouch for the
   prototype, since it kept the value in a register. To test a prototype without editing a shared header, compile
@@ -812,14 +812,14 @@ Same instructions, registers swapped.
   block ends with a call whose value is discarded. Value numbering shares a constant across an unmerged cut, but the
   peephole that turns a copy of a register holding a small constant back into `movs rd, #imm` works within one block, so
   uses behind the cut stay `adds rd, rm, #0`, and padding before a run of calls moves where such copies start.
-  `CtvtTalk_Enter` (overlay 257) passes its 1 as copies of r7 from the talk button on because the original has a cut
+  `XtransceiverCommTalk_Enter` (overlay 257) passes its 1 as copies of r7 from the talk button on because the original has a cut
   after the voice icon's `ClActor_SetVisible`, which an out-parameter actor helper (`*actor = ClActor_Create(...)`, as
   in `communication/xtransceiver/comm/comm_call.c`) gives where a helper returning the actor does not: one PCode instruction less per actor.
 - Which constant keeps a saved register can turn on the order of field stores between calls. Simplify (mwccarm 1.1p1
   file offset 0x526630) spills the node with the lowest cost over degree, a tie going to the higher-numbered node, and
   the spill cost (0x5b0420) counts copies against a constant and one reload per stretch of uses that a call, or a store
   through a large-offset address temporary (`adds rT, r4, #0xac; str rV, [rT]`), ends. With the out-parameter helper,
-  `CtvtTalk_Enter` still spilled the 1 and built it at each use (14 bytes longer) until the work's first stores were
+  `XtransceiverCommTalk_Enter` still spilled the 1 and built it at each use (14 bytes longer) until the work's first stores were
   written in struct order: `voiceIconState` (at 0xac) stored after `state` and `waitSound` ends a stretch that already
   holds them, the shared 0 costs one reload less and ties with the 1, and the 0 is spilled and rebuilt as `movs` in each
   group, as in the original.
@@ -952,7 +952,7 @@ Same code, other `sp` offsets or frame size.
   of the frame in declaration order, and the function matches with every local at function scope and `trainerId`
   declared after `count`. Give each local the type the loop uses it at, and run `tools/decomp/locals.py` again after
   each type change to see which pair is still swapped. The wider type can be the callee's prototype:
-  `communication/xtransceiver/comm/comm_game_camera.c`'s `CtvtGameCamExchange_Start` passes its `u8 netId` counter to `GFL_NetIsNegotiated` on every pass and
+  `communication/xtransceiver/comm/comm_game_camera.c`'s `XtransceiverCommGameCameraExchange_Start` passes its `u8 netId` counter to `GFL_NetIsNegotiated` on every pass and
   keeps it in `r4`, ahead of `slot`, only with that function taking `u8 netId`; with the old `int netId` the counter
   was the converted copy in `r5`, after `slot`. A `u16` or `u32` parameter matched too, but the function's other
   callers pass their `int` counters as `(u8)i`, which a `u8` parameter explains.
@@ -1130,7 +1130,7 @@ Same code, other `sp` offsets or frame size.
   times. It matches as a `BOOL` local returned as `BOOL`, and its caller `BattleServer_ProcStart` then matches only
   with `BattleServer_SendRecordStartChunk`, which it passes the result to, taking a `BOOL` too, since a `u8` parameter there
   narrows the argument. The local whose width matters need not be the one whose store moves: `communication/xtransceiver/comm/comm_call.c`'s
-  `CtvtCall_Scan` stores its spilled `found = TRUE` after the `stale = FALSE` field store, where the original does,
+  `XtransceiverCommCall_Scan` stores its spilled `found = TRUE` after the `stale = FALSE` field store, where the original does,
   only with `u8 service = NetWhpipe_GetBeaconService(i);`, the callee's return type and that of the `gameServiceId` field it
   is compared with. As a `u32`, the flag's store follows its `movs r0, #1` at once, and no width of `found` itself
   moves it. When a flag's store is misplaced, sweep the block's other spilled locals against their callees' returns.
@@ -1328,7 +1328,7 @@ Same code, other `sp` offsets or frame size.
 - `#pragma scheduling off` and `#pragma peephole off` leave 1.1p1's Thumb code as it is, and its ARM code:
   `app/pokemon_status/pokemon_status_sub.c`, `communication/xtransceiver/comm/comm_talk.c` and libVCT's ARM `vct_dsp.c` compile to the same bytes under either, so neither tells an
   order the scheduler chose from one the code generator did. `#pragma optimization_level 1` does change the order: there
-  `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_UpdateRecord` stores its call's stack arguments first, then sets `r0` to `r3`, each constant
+  `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_UpdateRecord` stores its call's stack arguments first, then sets `r0` to `r3`, each constant
   built at its use, while level 2 already gives the order of `-O4`. The `-O4` scheduler reorders that sequence and keeps
   it where it rates two instructions equal: there the store of `pos` (`str r0, [sp]`) ties with the `0x800`'s
   `movs r2, #2`, because the `0xc000` built next reuses `r0`, so ours stores first, and the original, which builds the
@@ -1383,7 +1383,7 @@ Same code, other `sp` offsets or frame size.
   its order when the field is added in a statement of its own: `MakeWaveData`'s `fileOffset += dataOffset` was 4
   bytes shorter than the one expression.
 - A statement between a call and an SDK inline that uses its result is scheduled inside the inline's code only when
-  the result has its own variable: `communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_InitResults` keeps the texture key in a local, so
+  the result has its own variable: `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_InitResults` keeps the texture key in a local, so
   `picture = 0` lands between the inline's shifts, as in the original.
 - `x = a; x -= b;` loads `a` first, where `x = a - b` loads `b` first: `arc_tool.c`'s `GFL_ArcSystemInitArcHandle` reads
   the file's end before its start as `size = end; size -= start;`.
@@ -1427,7 +1427,7 @@ Same code, other `sp` offsets or frame size.
 - A counter zeroed at its declaration before a local array with an initializer is zeroed before the array's address
   is set up; `for (i = 0; ...)` after the array zeroes it after: `field/event/event_irc_battle.c`'s `EventIRC_SetBattlePlayers`.
 - A constant stored to a field that the original builds one store earlier is stored first in the source: MWCC
-  keeps the stores in their order but builds the constant sooner. `communication/xtransceiver/comm/comm_draw.c`'s `CtvtDraw_Main` writes
+  keeps the stores in their order but builds the constant sooner. `communication/xtransceiver/comm/comm_draw.c`'s `XtransceiverCommDraw_Main` writes
   `draw->exit = TRUE; draw->state = DRAW_STATE_FADE_OUT;`.
 - Stores to the fields of one global, made directly or through a pointer local of its own type set to its address
   (`F *f = &G`, which MWCC turns back into direct accesses), stay chained in their written order, so a constant they
@@ -1489,7 +1489,7 @@ Same code, other `sp` offsets or frame size.
   and reloads the copy after its index clamp. Written as a per-sample `static inline` that steps two scalar statics
   (`sCounterIn`, `sCounterOut`), it does the same, where the field of a struct read at both uses is loaded again.
 - A constant assigned to a spilled local is stored where MWCC likes, but the register that builds it follows where
-  the source assigns it: `communication/xtransceiver/comm/comm_game.c`'s `CtvtGamePlayer_Create` builds `isSelf`'s `TRUE` in `r2`, as the original
+  the source assigns it: `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGamePlayer_Create` builds `isSelf`'s `TRUE` in `r2`, as the original
   does, only assigned right after the allocation, not at its declaration.
 Same instructions, scheduled in another order.
 
@@ -1511,7 +1511,7 @@ Same instructions, scheduled in another order.
   assignments interleave each load with its store: G3D's `NNSi_G3dFuncSbc_BBY` (`sbc.c`) loads and
   negates `y->x` before it loads `y->y` only as `VEC_Set(xAxis, yAxis->y, -yAxis->x, 0)`. Since the values go to
   temporaries first, the registers can change where the stores' order doesn't: `communication/xtransceiver/comm/comm_game.c`'s
-  `CtvtGame_LaunchTarget` stores z, x and y in that order either way, and builds the `FX32_CONST(128)` of x in `r3`,
+  `XtransceiverCommGame_LaunchTarget` stores z, x and y in that order either way, and builds the `FX32_CONST(128)` of x in `r3`,
   as the original does, only as `VEC_Set(&target->srt.translation, x * FX32_ONE - FX32_CONST(128), ...)`; three
   field assignments build it in `r1`.
 - A loop that walks a parameter pointer reuses the `while` test's load of `*p` in the body. An original that loads `*p`
@@ -1746,8 +1746,8 @@ Same instructions, scheduled in another order.
   to left, while the plain calls among the arguments are made left to right. With `IA()` an inline that returns
   `A(11)`, `Use4(A(11), B(22), IA(), 1)` makes the inline's call to `A` first, and `Use4(IA(), IB(), C(33), 1)` calls
   `B`, then `A`, then `C`. So a call made before the calls of earlier arguments was inside an inline helper. In
-  `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_UpdateRecord`, an inline returning the recorded buffer plus 0x800 builds the constant
-  before the `CtvtMic_GetRecordedSize` call of a later argument, in `r7`, where the plain sum builds it after. Inlines
+  `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_UpdateRecord`, an inline returning the recorded buffer plus 0x800 builds the constant
+  before the `XtransceiverCommMicrophone_GetRecordedSize` call of a later argument, in `r7`, where the plain sum builds it after. Inlines
   that make no call can be too, depending on the code around the call: overlay 168's `BattleViewInput_DrawMoveTiles` computes
   `GFL_TextRndUpdateColorIndexLUT`'s three color fields from the last to the first, each narrowed to `u8`, as three `u8`
   getters (`BattleViewInput_ColorLetter(color)` and the like) give, where the shifts and masks written in the arguments are
@@ -1776,8 +1776,8 @@ Same instructions, scheduled in another order.
   `GFL_BGSysFillScrArea` does.
   This isn't the whole rule: `battle/facility/facility_tool.c`'s `SetupTrialHouseBattle` loads its count at entry, as the
   original does, only as an `int`, the type its callees take, and at its uses as a `u32`. Whether the parameter's
-  type matches its uses' counts too: `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_DrawWaveLine` passes its `color` stack parameter on to
-  `CtvtTalk_PutWavePixel` in its loop, and loads it at entry when both take the same type, in the loop's preheader
+  type matches its uses' counts too: `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_DrawWaveLine` passes its `color` stack parameter on to
+  `XtransceiverCommTalk_PutWavePixel` in its loop, and loads it at entry when both take the same type, in the loop's preheader
   when they differ (`int` against `u32` or `long`). Only a narrow type in both, `u8` there, gives the original's
   entry, with the register parameters stored before `color` is loaded and stored back; an `int color` is loaded
   first. A pointer goes to a callee-saved register at entry only when its uses weigh about 4, where a use as the base
@@ -1893,8 +1893,8 @@ Same instructions, scheduled in another order.
   after `adds r1, r1, r2; ldrb r1, [r1, #4]`, are a plain read and a read through an inline taking an `int` index.
   Written plainly, the second field's offset folds into the table's literal (`sMenuInfo+4`); through an element
   pointer, or a getter whose index has the plain read's type, the element address is shared and computed first,
-  into a new register. The union room's `UnionMsg_UpdateRuleMenu` reads
-  `sMenuInfo[ruleSel[3]].rows[UnionMsg_GetMenuInfo(ruleSel[3])->count - 1]`, with `UnionMsg_GetMenuInfo(int kind)`
+  into a new register. The union room's `UnionMessage_UpdateRuleMenu` reads
+  `sMenuInfo[ruleSelect[3]].rows[UnionMessage_GetMenuInfo(ruleSelect[3])->count - 1]`, with `UnionMessage_GetMenuInfo(int kind)`
   returning `&sMenuInfo[kind]`; the getter with a `u8` index is 14 bytes off and with `s8` folds again.
   DWC's `Gdb_Cancel` (`gdb.c`) is the same with a global index: its ghttp case reads `u.delete.table` at offset 4 of
   the current request, which folds into `sGdbRequests+4` written plainly, and matches only through
@@ -2127,7 +2127,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   local and the loop-invariant pass hoists. The fold is a tree rewrite before code generation, and it carries a
   single-use halved value through a store, a call, a label, an enum-typed temporary or a reused parameter, but the
   hoisting moves the two statements out one by one and nothing folds them again. `communication/xtransceiver/local/local_util.c`'s
-  `LocalTvtUtil_BlendPalette` matches, with the original's registers (the rate in `r2`), only with `fx16 cosine =
+  `LocalXtransceiverUtil_BlendPalette` matches, with the original's registers (the rate in `r2`), only with `fx16 cosine =
   FX_CosIdx(angle); fx16 rate = (cosine + FX16_ONE) / 2;` at the top of its 16-color loop. An `fx32` or `u16` cosine,
   the cosine local before the loop, or `FX_CosIdx` read inside the rate's expression all fold again.
 - After `a = b;`, a test of `b` reuses the register just stored and a test of `a` loads `a` again. The phrase
@@ -2275,7 +2275,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `BattleConditionID`. When the values are `#define`s that asm includes share, as `CONDITION_*` are, a count-only enum
   in a C header gives the type. A constant kept so for calls and then reduced at run time before a field store
   (`subs r6, #0x20; str r6, [r5, #8]`) has another spelling, the field assigned and then updated in place: `communication/xtransceiver/xtransceiver_microphone_test.c`'s
-  `MicTestMic_Init` writes `mic->param.size = bufferSize; mic->param.size -= 0x20;`, and MWCC passes the stored `0x120`
+  `MicrophoneTestMicrophone_Init` writes `mic->param.size = bufferSize; mic->param.size -= 0x20;`, and MWCC passes the stored `0x120`
   on to the update without folding the subtraction, so it keeps the constant in `r6` like a variable.
   `= bufferSize - 0x20` folds to `0x100`, and an enum local reduced at run time gave the same instructions with the
   constant in `r4`, ahead of the parameters.
@@ -2286,9 +2286,9 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   print; set in the color's block, the 17 is built before `x`'s arithmetic (9 bytes), and an `int` or a field
   folds the narrowing away.
   A constant offset added to a pointer in a call's argument is an enum local in the same way, assigned where the
-  original builds it: `communication/xtransceiver/comm/comm_talk.c`'s `CtvtTalk_UpdateRecord` builds the wave's skipped 0x800 (`movs r2, #2;
+  original builds it: `communication/xtransceiver/comm/comm_talk.c`'s `XtransceiverCommTalk_UpdateRecord` builds the wave's skipped 0x800 (`movs r2, #2;
   lsls r2, #0xa`) after the recorded size's call and before the stack argument's store only with
-  `CtvtTalkVoiceSize skipped = VOICE_CHUNK_SIZE;` after the size, and `CtvtTalk_Main` gives `packet + skipped` the
+  `XtransceiverCommTalkVoiceSize skipped = VOICE_CHUNK_SIZE;` after the size, and `XtransceiverCommTalk_Main` gives `packet + skipped` the
   original's registers (the offset in r2, the pointer in r3) with the same local, where a literal or any integer
   local is folded into the sum.
   An enum-typed index local stays a variable of its own too, which decides which register the copy for a multiply
@@ -2429,10 +2429,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   and matches only with both tests written `!p` and `p && ...`; either one left against `NULL` keeps the zero.
 - A value moved into an argument register just before a call, and used for nothing else, is an argument the prototype
   is missing. `GFL_SEPlayKeepVol` takes the sound's player as well as the sound. The value can be narrowed for it:
-  `CtvtComm_RecvPacket` narrows `packet->value` into r1 (`lsls`/`lsrs #24`) but compares the unnarrowed value with
-  0xff, because `CommTvt_PlaceSlotMarker(sys, u8 talker)` takes it; with `u32 talker = packet->value` and the talker
+  `XtransceiverCommComm_RecvPacket` narrows `packet->value` into r1 (`lsls`/`lsrs #24`) but compares the unnarrowed value with
+  0xff, because `CommXtransceiver_PlaceSlotMarker(sys, u8 talker)` takes it; with `u32 talker = packet->value` and the talker
   passed, it matches, where a `u8` local or no argument cannot. A missing parameter can also swap the registers of
-  the caller's loop variables, as it did in `CtvtComm_UpdateTalk` (`CtvtComm_IsMemberTalking` takes the net ID).
+  the caller's loop variables, as it did in `XtransceiverCommComm_UpdateTalk` (`XtransceiverCommComm_IsMemberTalking` takes the net ID).
 - A value built once and passed both in `r3` and in the first stack slot (`mvn r3, r3; mov r0, r3; str r0, [sp]`)
   is a `u64` argument, its low word in `r3` and its high word on the stack. Two `u32` arguments get a constant each:
   the summary screen's debug box matches only with `PML_CreateTempPkm(pkm, species, level, PKM_ID_RANDOM)` taking a
@@ -2441,10 +2441,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   argument: `EvolutionDemoPieces_IsFadeDone` takes the heap ID like the functions around it.
 
 - `if (!f()) { ... } else { return x; }` puts the `else` out of line, after the function's other code, where
-  `if (f()) { return x; }` keeps it in place (`communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_Main` and `CtvtGame_UpdatePlay`).
+  `if (f()) { return x; }` keeps it in place (`communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_Main` and `XtransceiverCommGame_UpdatePlay`).
 - A `u16` local that holds a call's result changes the operand order of a later add with it, and
   `index = first; index += kind;` truncates a `u32` field before the add, where `first + kind` does not
-  (`communication/xtransceiver/comm/comm_game.c`'s `CtvtGameTarget_UpdateHit` and `CtvtGameTarget_Draw`).
+  (`communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGameTarget_UpdateHit` and `XtransceiverCommGameTarget_Draw`).
 - `*(data + pos + 1)` adds `pos` once and then loads at `#1`, where `data[pos + 1]` adds `pos + 1` first; and a value
   built in a `u16` local with `|=` and then returned has no final narrowing pair, where a returned `int` expression does
   (`ssp_exifdec.c`'s byte readers). The battle server's command queue reads its halfwords and words the same way,
@@ -2455,7 +2455,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - Advancing a pointer-like offset with `x += 0xc` lets MWCC fold the 0xc into every later offset from it; writing
   `pos = x + 0xc` and reading through `pos` keeps the `add` (`ssp_exifdec.c`'s IFD loop).
 - A ternary argument `f(c ? 1 : 0)` compiles to the select form (`movs r0, #1; cmp; beq; movs r0, #0`). A branchy
-  original (`bne`; `movs #1`; `b`; `movs #0`) is an `if`/`else` with a call in each branch, as `CtvtTalk_UpdateMain`
+  original (`bne`; `movs #1`; `b`; `movs #0`) is an `if`/`else` with a call in each branch, as `XtransceiverCommTalk_UpdateMain`
   calls `GCTX_HIDSetUsingTouch(TRUE)` or `GCTX_HIDSetUsingTouch(FALSE)`.
 - MWCC doesn't push a constant multiply into the arms of a select: `&frames[c ? 0 : 2]` with 0x460-byte elements gives
   `movne r2, #0; moveq r2, #2; mov r0, #0x460; mla`. A select of 0 and an element's size added to a base (`movne r0, #0;
@@ -2747,9 +2747,9 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   original's direct branches, laid out in source order, so a plain path that comes after the shared block needs its
   own `goto read` and label. In the `*Interp_` readers a `plain:` block falling through into `blend:` gives the
   original's one block of default ratio, multiplier and shift that the interpolating cases skip.
-- `communication/xtransceiver/comm/comm_game_camera.c`'s `CtvtGameCam_SeqStart` tests `cameraEnabled` first, then calls
-  `CommTvt_IsCameraEnabled` in its true arm. Both the inner and outer false arms call
-  `CtvtGameCamSeq_Set(seq, CtvtGameCam_SeqRouletteIntro)`. MWCC shares that call's tail but keeps the outer false
+- `communication/xtransceiver/comm/comm_game_camera.c`'s `XtransceiverCommGameCamera_SequenceStart` tests `cameraEnabled` first, then calls
+  `CommXtransceiver_IsCameraEnabled` in its true arm. Both the inner and outer false arms call
+  `XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceRouletteIntro)`. MWCC shares that call's tail but keeps the outer false
   branch's copy of `seq`, as in the ROM; one combined `&&` test moves the copy. Declaring `netId` before `selfNetId`
   also puts the loop counter in `r4` rather than `r5`.
 - `BOOL x = a && b && c && ...` used as a value compiles to one flag per `&&` level, all zeroed up front, outermost
@@ -2970,14 +2970,14 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   matches with `GFL_SndSEPlay(SEQ_SE_DECIDE1);` at the end of both branches of its `move == MOVE_NONE` test. The same
   call written once after a chain of arms reloads a spilled argument from its slot at the join (`ldr r0, [sp, #0x18]`)
   where the original passes it straight from `r0`, since each merged copy is in the block that computed it.
-  `communication/xtransceiver/comm/comm_camera.c`'s `CtvtCamera_Draw` flushes the picture it picked with `DC_FlushRange` at the end of all five arms
+  `communication/xtransceiver/comm/comm_camera.c`'s `XtransceiverCommCamera_Draw` flushes the picture it picked with `DC_FlushRange` at the end of all five arms
   of its source chain, the four no-camera arms with their constant sizes. With fewer copies, one in the camera arm and
   one after the no-camera arms or one after each of their zoom halves, it stays 130 bytes off or grows by 8.
 - A call whose one argument differs by branch, such as the BG map's file ID, is written out in full in each branch:
   `if (c) { LoadMap(..., FileId(0x16a), ...); } else { LoadMap(..., FileId(0x169), ...); }`. MWCC merges the identical
   tails, but a `file` local or a ternary argument allocates the registers differently, by 25 lines in
   `battle/view/view_input.c`'s standby-to-moves task. A ternary whose arm is a constant the function already passes elsewhere
-  takes that constant's register: `communication/xtransceiver/comm/comm_system.c`'s `CommTvt_LoadResources` reads its gendered palette with
+  takes that constant's register: `communication/xtransceiver/comm/comm_system.c`'s `CommXtransceiver_LoadResources` reads its gendered palette with
   `GFL_G2DIOReadNCLRArc(sys->arc, 7, ...)` and `(sys->arc, 6, ...)` in the arms of an `if`/`else`, as its first
   palette load is written. As `male ? 7 : 6` the 7 joined the four earlier 7s (the first palette's file and BG 7's
   three loads), which MWCC then built and spilled at their first use (`movs r2, #7; str r2, [sp, #0xc]`) for the
@@ -3034,7 +3034,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - Within one block MWCC builds a constant above the store of a call's result. A call's result stored before the
   constant (`bl FX_Inv; str r0, [sp, #0x44]; movs r5, #0`), which `#pragma scheduling off` doesn't change, marks a block
   boundary there: the calls were written in each arm of the `if`/`else` before it, and cross-jumping merged the arms
-  into a tail that ends with the store. `CtvtCamera_Draw` sets its BG3 scale with `mtx._00 = FX_Inv(FX32_ONE * 2);
+  into a tail that ends with the store. `XtransceiverCommCamera_Draw` sets its BG3 scale with `mtx._00 = FX_Inv(FX32_ONE * 2);
   mtx._11 = FX_Inv(FX32_ONE * 2);` and the same with `FX32_ONE` in the arms of `if (work->zoomed == TRUE)`, and the
   zeros after the join; a `scale` local set in the arms puts the calls in the join's block, above which the zero moves.
   A literal-pool load goes above a plain store the same way when `volatile` stores follow both: ARM's list scheduler
@@ -3220,7 +3220,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `opt_treetransformation` each fold a chain of constant multiplies (with only `opt_arithtransformation` on,
   `x * 3 * 1000` stays two `_ull_mul` calls). The front end folds none of it: at -O0, `x * 64 * 1000` stays two `_ull_mul` calls, and from -O1 up it is one, whichever `-opt` sub-options are
   off. As a diagnostic, these three with `opt_loop_invariants` and `opt_strength_reduction` off around `communication/irc/irc_infrared_check.c`'s
-  `IrCheck_ReadId` (`#pragma push`, the five, `#pragma pop`) give its code from one `start` local; with any of the
+  `InfraredCheck_ReadId` (`#pragma push`, the five, `#pragma pop`) give its code from one `start` local; with any of the
   five left on, it differs again (the waits fold, or with `opt_arithtransformation` on the 64 becomes shifts). An
   `asm { nop }` statement in the function leaves the multiplies apart too, and an empty `asm {}` does not. Neither is
   source; an aligned object the function reads gives the same result from source (below).
@@ -3284,7 +3284,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   preheader store; an `if` or a ternary in between keeps it where it is written. An explicit `if (steps > 0)` around a
   `do`/`while` with the copies inside also matches (`Flake_Add`), but there `steps` is never below 1.
   A narrow stack parameter read in the loop's `long` sum is copied the same way: `communication/xtransceiver/comm/comm_talk.c`'s
-  `CtvtTalk_DrawWaveLine` computes `y0 + (offsetY >> FX32_SHIFT)` for its `u8 y0`, and with `long` steps, offsets
+  `XtransceiverCommTalk_DrawWaveLine` computes `y0 + (offsetY >> FX32_SHIFT)` for its `u8 y0`, and with `long` steps, offsets
   and counter MWCC copies `y0` to its slot in the preheader, while `dy` and `stepY` share one load of it in `r5`. With
   `int` ones the copy is stored at entry, 2 bytes short. There an `int` counter matches too.
 
@@ -3330,16 +3330,16 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `LearnsetEntry_GetMove(learnset[i])` compared inside each loop.
 - A loop entered with a `b` to its test and reloading its bound on each pass, where every plain comparison is
   rotated, has a test whose value is 0/1: `i <= ICON_COUNT - 1 ? TRUE : FALSE`, or an inline predicate. The Union
-  Room's lower screen has it in `UnionSubdisp_SelectIcon` and in the `UnionSubdisp_ShowSelected` inline of `Create`.
+  Room's lower screen has it in `UnionSubDisplay_SelectIcon` and in the `UnionSubDisplay_ShowSelected` inline of `Create`.
   The same file's three BG setups are one `static const BGSetup sBGSetups[3]` (as three statics their section order
-  was wrong), and its locals named after the assert strings (`chat`, `write_pos`, `view_no`, `offset`) also made
+  was wrong), and its locals named after the assert strings (`chat`, `write_pos`, `view_number`, `offset`) also made
   `.data` match: the strings give the original's variable names. `country_region.c`'s `Country_IsValidPlace` loops
   while `i < gSelectableCountryCount ? TRUE : FALSE`, a loop that `#pragma optimization_level 1` or `2` also shapes.
   Before writing one, ask whether the function reads an object with an explicit alignment, which keeps the `b` with a
   plain test (below): overlay 214's `WorldTrade_NationSortListMake` got the loop entry from `i < num ? TRUE : FALSE`
   and stayed 18 bytes off, and matches with `i < num` and the table it reads aligned.
 - A loop with a constant bound keeps its `b` to the test when the test is an inline predicate that returns through
-  `TRUE`/`FALSE`: `for (i = 0; UnionMsg_IsMenuKind(i); i++)` in the Union Room's `UnionMsg_UpdateRuleMenu`. A plain
+  `TRUE`/`FALSE`: `for (i = 0; UnionMessage_IsMenuKind(i); i++)` in the Union Room's `UnionMessage_UpdateRuleMenu`. A plain
   `i < 8`, and an inline with `return kind < N;`, are both rotated.
 - What keeps the `b` is control flow in the condition that only the optimizer removes: a `?:`, an inline returning
   `TRUE`/`FALSE`, or `&&` with an operand the front end can't fold, such as `i < 4 && !found` with a local flag. `&& 1`,
@@ -3377,7 +3377,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   of `list->dragDelta` in the arms of an `||` from being merged (4 bytes more), and leaves its index-first table read
   as it is (Instruction order: "that MWCC shares between two accesses").
   Overlay 214's `WorldTrade_NationSortListMake` fits the same way without address evidence: it reads only
-  `sCountryListTbl`, a `static const u16` table at `0x021e1ff4`, and with an alignment attribute on it a plain
+  `sCountryListTable`, a `static const u16` table at `0x021e1ff4`, and with an alignment attribute on it a plain
   `for (i = 0; i < num; i++)` matches, loop entry, registers and the `first + i` its call's arguments share, where a
   0/1 test left 18 bytes. `ATTRIBUTE_ALIGN(1)`, `(2)` and `(4)` give the same code and `.rodata`, so the attribute
   does it, not its value (8 and more move the table 4 bytes), and the table before it ends on that boundary, so the
@@ -3395,15 +3395,15 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   a `.bss` section of its own, while the `u32` array with the same attribute stays in the file's one section.
 - The same alignment keeps a chain of 64-bit constant multiplies apart: `OS_TicksToMicroSeconds(OS_GetTick() - start)`
   multiplies by 64 and then by 1000 with two `_ull_mul` calls, the 64 and the zero high word set in registers before
-  the loop, where it is otherwise one multiply by 64000. `communication/irc/irc_infrared_check.c`'s `IrCheck_ReadId` (overlay 338) shows the
-  effect: it reads the file's statics by name and keeps both calls in its two waits, while `IrCheck_SendByte` and
-  `IrCheck_RecvByte`, which reach the transfer through a pointer, fold theirs. Its layout doesn't show which static is
+  the loop, where it is otherwise one multiply by 64000. `communication/irc/irc_infrared_check.c`'s `InfraredCheck_ReadId` (overlay 338) shows the
+  effect: it reads the file's statics by name and keeps both calls in its two waits, while `InfraredCheck_SendByte` and
+  `InfraredCheck_RecvByte`, which reach the transfer through a pointer, fold theirs. Its layout doesn't show which static is
   aligned, or to what: the overlay's sections start 32-aligned anyway, and 4 to 32 on `sTransfer` all match. The other
   copy of this driver, `lib/irc/src/irc_spi.c` (overlay 031), agrees: `IRCi_Read` and `IRCi_Write`, the two
   functions that read `IrcSpi` by name, keep the original's unrotated loops only with an alignment on an object they
   read, and `IrcSpi` sits at `0x02176970`, right after the previous file's last object and on a 16-byte boundary but
-  not a 32-byte one, so 4 to 16 fit it, and both files use 4. Under the attribute `IrCheck_ReadId` also needs each
-  wait's start tick in a variable of its own, the local of an inline `IrCheck_Wait60us` (the infrared library's
+  not a 32-byte one, so 4 to 16 fit it, and both files use 4. Under the attribute `InfraredCheck_ReadId` also needs each
+  wait's start tick in a variable of its own, the local of an inline `InfraredCheck_Wait60us` (the infrared library's
   `IRCi_WaitCommand`): one `start` set before both waits swaps two registers (`r4`/`r6`), which it doesn't with the
   five passes above off.
   Two `_ull_mul` calls where ours multiplies once, in one function of a file, ask whether it reads an aligned object.
@@ -3648,10 +3648,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `u8`, where the same difference of two `u32` locals called `_u32_div_f`. An integer converted to float calls
   `_fflt` when it is signed and `_ffltu` when it is unsigned, and a `u8` or `u16` converted
   to `f32`, by a cast or as a float operand, calls `_ffltu`, although it promotes to signed `int` in integer
-  arithmetic: `communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_FindTouchedTarget` scales by `(f32)width / height` with the hit size in `int`
+  arithmetic: `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_FindTouchedTarget` scales by `(f32)width / height` with the hit size in `int`
   locals. Two header inlines that differ only in the function they call hide the same way: `gfl/graphics/graphics_bmp_window.h`'s
   `BmpWin_Transfer` and `BmpWin_TransferNow` compile alike except for `GFL_BGSysQueueScrLoad` against
-  `GFL_BGSysLoadScr`, and `communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_DrawTimeBar` ends with `BmpWin_TransferNow`. Compare the built
+  `GFL_BGSysLoadScr`, and `communication/xtransceiver/comm/comm_game.c`'s `XtransceiverCommGame_DrawTimeBar` ends with `BmpWin_TransferNow`. Compare the built
   overlay in
   `build/<version>/build` with the original to find it.
 - A 64-bit division calls `_ll_udiv` when either operand is unsigned, and `_ll_sdiv`
@@ -3779,7 +3779,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   definition doesn't end a batch. The tell is an object at the head of a file's shared `.rodata`, out of size order and
   packed against the next with no 4-byte gap: overlay 257's `communication/xtransceiver/comm/comm_draw.c` starts with the 10 unread bytes of
   `sUnusedColors`, then 2-byte tables, which no `-ipa file` layout gives, and matches whole with `-ipa function` and its
-  tables defined just above `CtvtDraw_UpdateDraw`, their first user (`config/compiler_flags.toml` records the flag).
+  tables defined just above `XtransceiverCommDraw_UpdateDraw`, their first user (`config/compiler_flags.toml` records the flag).
   With every table above the first function the colors sort after the 2-byte tables again. `arc_util.c` likewise
   starts with an unused 16-byte image-loader table ahead of its 8-byte OBJ and 32-byte palette dispatch tables when
   those two tables are defined just above their first users; all 39 functions stay unchanged. `.data` is written out
@@ -3801,7 +3801,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   the struct from the asm's offsets matched 18 of the file's 20 functions at once.
 - Lines at the end of a same-size diff that `--align` shows as odd instructions (`add sp, #0`, `.byte 0xff`) are the
   literal pool: decode the words before counting the difference as registers. `communication/xtransceiver/comm/comm_game.c`'s
-  `CtvtGame_LaunchTarget` was documented as 6 bytes of a register swap, but 4 of them were its start position's
+  `XtransceiverCommGame_LaunchTarget` was documented as 6 bytes of a register swap, but 4 of them were its start position's
   `FX32_CONST(-15)` and `FX32_CONST(-5)` (0xffff1000, 0xffffb000) where the ROM has 0xfff10000 and 0xfffb0000,
   `FX32_CONST(-240)` and `FX32_CONST(-80)`.
 - A constant that the ROM loads from the literal pool, with no relocation in `relocs.txt`, where MWCC would fold it or
@@ -4423,11 +4423,11 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   order. A function-local `static const` scalar stays in the packed section although its reads fold, a file-scope one is
   dropped; a used `.bss` static joins the sort, an unused one does not. The values a function already uses as immediates
   tell whose they are: the 8 bytes `{ 32, 64, 128, 128 }` at the head of overlay 257's `communication/xtransceiver/comm/comm_game_camera.c`, taken for an
-  unreferenced `u16` global, are `CtvtGameCamCamera_TakePicture`'s crop as four `static const u16` (`x`, `y`, `width`,
+  unreferenced `u16` global, are `XtransceiverCommGameCameraCamera_TakePicture`'s crop as four `static const u16` (`x`, `y`, `width`,
   `height`), and as four objects at the end of the list they put the file's three equal 16-byte local initializers in
   the ROM's order, which no placement of the global, the prompt table or the DSP flag did.
 - A function-local `static` joins the size sort at the end of the file, after every local initializer and after the
-  tentative `.bss` statics (`communication/xtransceiver/comm/comm_game.c`'s model checks only with `sCtvtGameRand` listed before its function-local
+  tentative `.bss` statics (`communication/xtransceiver/comm/comm_game.c`'s model checks only with `sXtransceiverCommGameRand` listed before its function-local
   statics), grouped by function: the functions come in reverse order, each with its statics in declaration order. One in
   a `static inline` is listed where the inline is defined instead, as `communication/xtransceiver/comm/comm_game_camera.c`'s DSP busy flag was when moved
   into `DSP_Scaling`. Unused ones are still emitted and sorted, and a `00` in the packed section can be such a static of

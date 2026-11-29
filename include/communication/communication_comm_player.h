@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_COMMUNICATION_COMM_PLAYER_H
 
 // Overlay 12's comm_player.c: the other players of a field communication, whose actors overlay 36 shows, and the
-// player's own state that is sent to them. cps, act_ctrl and COMM_PLAYER_MAX are named after the file's asserts
+// player's own state that is sent to them. cps, actor_control and COMM_PLAYER_MAX are named after the file's asserts
 
 #include "types.h"
 #include "gfl/heap/heap.h"
@@ -42,7 +42,7 @@ typedef struct {
 
 struct CommPlayerSys {
     GameSystem *gsys;
-    FldCommActSys *act_ctrl;
+    FldCommActSys *actor_control;
     CommPlayer players[COMM_PLAYER_MAX];
     CommPlayerSent last;
     u32 pad88;

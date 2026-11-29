@@ -32,7 +32,7 @@ typedef struct {
 
 struct EggDemoGraphic {
     EggDemoBG bg;
-    EggDemoCellActor clact;
+    EggDemoCellActor cellActor;
     EggDemoG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -49,11 +49,11 @@ static void EggDemoBG_Init(EggDemoBG *bg, HeapID heapId);
 static void EggDemoBG_Free(EggDemoBG *bg);
 static void EggDemoBG_Update(EggDemoBG *bg);
 static void EggDemoBG_VBlank(EggDemoBG *bg);
-static void EggDemoCellActor_Init(EggDemoCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void EggDemoCellActor_Free(EggDemoCellActor *clact);
-static void EggDemoCellActor_Update(EggDemoCellActor *clact);
-static void EggDemoCellActor_VBlank(EggDemoCellActor *clact);
-static CellActorUnit *EggDemoCellActor_GetUnit(EggDemoCellActor *clact);
+static void EggDemoCellActor_Init(EggDemoCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void EggDemoCellActor_Free(EggDemoCellActor *cellActor);
+static void EggDemoCellActor_Update(EggDemoCellActor *cellActor);
+static void EggDemoCellActor_VBlank(EggDemoCellActor *cellActor);
+static CellActorUnit *EggDemoCellActor_GetUnit(EggDemoCellActor *cellActor);
 static void EggDemoG3dSystem_Init(EggDemoG3dSystem *g3d, HeapID heapId);
 static void EggDemoG3dSystem_Free(EggDemoG3dSystem *g3d);
 static void EggDemoG3dSystem_Begin(EggDemoG3dSystem *g3d);
@@ -145,7 +145,7 @@ EggDemoGraphic *EggDemoGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     EggDemoBG_Init(&graphic->bg, heapId);
-    EggDemoCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+    EggDemoCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     EggDemoG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(EggDemoGraphic_VBlank, graphic, 0);
     return graphic;
@@ -154,7 +154,7 @@ EggDemoGraphic *EggDemoGraphic_Create(u32 layout, HeapID heapId) {
 void EggDemoGraphic_Free(EggDemoGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     EggDemoG3dSystem_Free(&graphic->g3d);
-    EggDemoCellActor_Free(&graphic->clact);
+    EggDemoCellActor_Free(&graphic->cellActor);
     EggDemoBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -166,7 +166,7 @@ void EggDemoGraphic_Free(EggDemoGraphic *graphic) {
 }
 
 void EggDemoGraphic_Update(EggDemoGraphic *graphic) {
-    EggDemoCellActor_Update(&graphic->clact);
+    EggDemoCellActor_Update(&graphic->cellActor);
     EggDemoBG_Update(&graphic->bg);
 }
 
@@ -179,14 +179,14 @@ void EggDemoGraphic_End3D(EggDemoGraphic *graphic) {
 }
 
 CellActorUnit *EggDemoGraphic_GetCellActorUnit(EggDemoGraphic *graphic) {
-    return EggDemoCellActor_GetUnit(&graphic->clact);
+    return EggDemoCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void EggDemoGraphic_VBlank(TCB *tcb, void *data) {
     EggDemoGraphic *graphic = data;
 
     EggDemoBG_VBlank(&graphic->bg);
-    EggDemoCellActor_VBlank(&graphic->clact);
+    EggDemoCellActor_VBlank(&graphic->cellActor);
 }
 
 static void EggDemoBG_Init(EggDemoBG *bg, HeapID heapId) {
@@ -221,31 +221,31 @@ static void EggDemoBG_VBlank(EggDemoBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void EggDemoCellActor_Init(EggDemoCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(EggDemoCellActor));
+static void EggDemoCellActor_Init(EggDemoCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(EggDemoCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void EggDemoCellActor_Free(EggDemoCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void EggDemoCellActor_Free(EggDemoCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(EggDemoCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(EggDemoCellActor));
 }
 
-static void EggDemoCellActor_Update(EggDemoCellActor *clact) {
+static void EggDemoCellActor_Update(EggDemoCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void EggDemoCellActor_VBlank(EggDemoCellActor *clact) {
+static void EggDemoCellActor_VBlank(EggDemoCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *EggDemoCellActor_GetUnit(EggDemoCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *EggDemoCellActor_GetUnit(EggDemoCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void EggDemoG3dSystem_Init(EggDemoG3dSystem *g3d, HeapID heapId) {

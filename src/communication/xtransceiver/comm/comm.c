@@ -26,57 +26,57 @@
 // The Xtransceiver's communication over the wireless connection: the connection itself, the members of the call,
 // their pictures, sent as JPEG, the voice of whoever talks, the strokes of the drawing mode and the minigames' data
 
-#define CTVT_COMM_MEMBERS 4
-#define CTVT_COMM_PICTURE_BUFFERS 3
-#define CTVT_COMM_PICTURE_SIZE 0xc000
-#define CTVT_COMM_VOICE_BUFFER_SIZE 0xc800
-#define CTVT_COMM_VOICE_CHUNK_SIZE 0x800
-#define CTVT_COMM_DRAW_QUEUE_SIZE 64
+#define XTRANSCEIVER_COMM_COMM_MEMBERS 4
+#define XTRANSCEIVER_COMM_COMM_PICTURE_BUFFERS 3
+#define XTRANSCEIVER_COMM_COMM_PICTURE_SIZE 0xc000
+#define XTRANSCEIVER_COMM_COMM_VOICE_BUFFER_SIZE 0xc800
+#define XTRANSCEIVER_COMM_COMM_VOICE_CHUNK_SIZE 0x800
+#define XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE 64
 // The most strokes in one command
-#define CTVT_COMM_DRAW_SEND_MAX 8
+#define XTRANSCEIVER_COMM_COMM_DRAW_SEND_MAX 8
 // How long an invitation stands, in frames
-#define CTVT_COMM_INVITE_FRAMES 1200
-#define CTVT_COMM_JPEG_QUALITY 70
+#define XTRANSCEIVER_COMM_COMM_INVITE_FRAMES 1200
+#define XTRANSCEIVER_COMM_COMM_JPEG_QUALITY 70
 
-// The game's commands, from CTVT_COMM_CMD_BASE
-#define CTVT_COMM_CMD_BASE 0x2000
+// The game's commands, from XTRANSCEIVER_COMM_COMM_COMMAND_BASE
+#define XTRANSCEIVER_COMM_COMM_COMMAND_BASE 0x2000
 enum {
-    CTVT_COMM_CMD_PACKET = CTVT_COMM_CMD_BASE,
-    CTVT_COMM_CMD_VOICE,
-    CTVT_COMM_CMD_DRAW,
-    CTVT_COMM_CMD_INFO,
-    CTVT_COMM_CMD_GAME_COMMAND,
-    CTVT_COMM_CMD_GAME_PACKET,
-    CTVT_COMM_CMD_GAME_DATA,
-    CTVT_COMM_CMD_END,
+    XTRANSCEIVER_COMM_COMM_COMMAND_PACKET = XTRANSCEIVER_COMM_COMM_COMMAND_BASE,
+    XTRANSCEIVER_COMM_COMM_COMMAND_VOICE,
+    XTRANSCEIVER_COMM_COMM_COMMAND_DRAW,
+    XTRANSCEIVER_COMM_COMM_COMMAND_INFO,
+    XTRANSCEIVER_COMM_COMM_COMMAND_GAME_COMMAND,
+    XTRANSCEIVER_COMM_COMM_COMMAND_GAME_PACKET,
+    XTRANSCEIVER_COMM_COMM_COMMAND_GAME_DATA,
+    XTRANSCEIVER_COMM_COMM_COMMAND_END,
 };
 
-#define CTVT_COMM_SEND_ALL 0xff
+#define XTRANSCEIVER_COMM_COMM_SEND_ALL 0xff
 
 // The steps of the connection
 enum {
-    CTVT_NET_IDLE,
-    CTVT_NET_INIT,
-    CTVT_NET_WAIT_INIT,
-    CTVT_NET_WAIT_CONNECT,
-    CTVT_NET_WAIT_NEGOTIATION,
-    CTVT_NET_ADD_COMMANDS,
-    CTVT_NET_WAIT_SYNC,
-    CTVT_NET_CONNECTED,
-    CTVT_NET_EXIT,
-    CTVT_NET_SEND_END_SYNC,
-    CTVT_NET_WAIT_END_SYNC,
-    CTVT_NET_WAIT_EXIT,
-    CTVT_NET_DONE,
+    XTRANSCEIVER_COMM_NET_IDLE,
+    XTRANSCEIVER_COMM_NET_INIT,
+    XTRANSCEIVER_COMM_NET_WAIT_INIT,
+    XTRANSCEIVER_COMM_NET_WAIT_CONNECT,
+    XTRANSCEIVER_COMM_NET_WAIT_NEGOTIATION,
+    XTRANSCEIVER_COMM_NET_ADD_COMMANDS,
+    XTRANSCEIVER_COMM_NET_WAIT_SYNC,
+    XTRANSCEIVER_COMM_NET_CONNECTED,
+    XTRANSCEIVER_COMM_NET_EXIT,
+    XTRANSCEIVER_COMM_NET_SEND_END_SYNC,
+    XTRANSCEIVER_COMM_NET_WAIT_END_SYNC,
+    XTRANSCEIVER_COMM_NET_WAIT_EXIT,
+    XTRANSCEIVER_COMM_NET_DONE,
 };
 
 // The steps of receiving a member's picture
 enum {
-    CTVT_PICTURE_NONE,
-    CTVT_PICTURE_SEND_READY,
-    CTVT_PICTURE_WAIT_START,
-    CTVT_PICTURE_WAIT_END,
-    CTVT_PICTURE_DONE,
+    XTRANSCEIVER_COMM_PICTURE_NONE,
+    XTRANSCEIVER_COMM_PICTURE_SEND_READY,
+    XTRANSCEIVER_COMM_PICTURE_WAIT_START,
+    XTRANSCEIVER_COMM_PICTURE_WAIT_END,
+    XTRANSCEIVER_COMM_PICTURE_DONE,
 };
 
 typedef struct {
@@ -88,18 +88,18 @@ typedef struct {
     u8 pictureBuffer;
     int pictureState;
     CtvtCommMemberInfo info;
-} CtvtCommMember;
+} XtransceiverCommCommMember;
 
 typedef struct {
     u32 value;
     u8 type;
-} CtvtCommPacket;
+} XtransceiverCommCommPacket;
 
 // What a scan finds: the rest is not used
 typedef struct {
     u8 unk0[10];
     u8 mac[6];
-} CtvtCommScanInfo;
+} XtransceiverCommCommScanInfo;
 
 struct CtvtComm {
     u32 state;
@@ -107,8 +107,8 @@ struct CtvtComm {
     int netState;
     CtvtCommBeacon beacon;
     CtvtCommMemberInfo selfInfo;
-    CtvtCommMember members[CTVT_COMM_MEMBERS];
-    void *pictureBuffers[CTVT_COMM_PICTURE_BUFFERS];
+    XtransceiverCommCommMember members[XTRANSCEIVER_COMM_COMM_MEMBERS];
+    void *pictureBuffers[XTRANSCEIVER_COMM_COMM_PICTURE_BUFFERS];
     u8 pictureBufferMask;
     int connectType;
     int nextConnectType;
@@ -124,27 +124,28 @@ struct CtvtComm {
     BOOL voiceReady;
     u16 voiceSize;
     u32 voiceSpeed;
-    CtvtVoicePacket *voicePacket;
+    XtransceiverCommVoicePacket *voicePacket;
     s16 *voiceBuffer;
     u8 drawWriteIndex;
     u8 drawReadIndex;
-    DrawCommand drawQueue[CTVT_COMM_DRAW_QUEUE_SIZE];
+    DrawCommand drawQueue[XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE];
     u8 talker;
     u16 gameCommand;
-    CtvtGamePacket gamePacket;
-    CtvtGameData gameData;
+    XtransceiverCommGamePacket gamePacket;
+    XtransceiverCommGameData gameData;
     BOOL sendGameCommand;
     BOOL sendGamePacket;
     BOOL sendGameData;
     // The character of each member in the minigames, which the host shuffles and sends with
-    // CTVT_PACKET_GAME_STARTING
+    // XTRANSCEIVER_COMM_PACKET_GAME_STARTING
     u8 gameCharacters[4];
     BOOL talkRequestsChanged;
     BOOL sendInfo;
     BOOL sendZoom;
     BOOL zoom;
-    // Whether the strokes and the voice may be sent, which the others allow with CTVT_PACKET_ALLOW_DRAW and
-    // CTVT_PACKET_ALLOW_VOICE. Both start TRUE, nothing clears them and nothing asks for the packets to be sent
+    // Whether the strokes and the voice may be sent, which the others allow with XTRANSCEIVER_COMM_PACKET_ALLOW_DRAW
+    // and XTRANSCEIVER_COMM_PACKET_ALLOW_VOICE. Both start TRUE, nothing clears them and nothing asks for the packets
+    // to be sent
     BOOL canSendDraw;
     BOOL sendAllowDraw;
     BOOL canSendVoice;
@@ -155,52 +156,57 @@ struct CtvtComm {
     CommTvtWork *sys;
 };
 
-static void CtvtComm_InitNet(CommTvtWork *sys, CtvtComm *comm);
-static void *CtvtComm_GetBeaconData(void *work);
-static int CtvtComm_GetBeaconSize(void *work);
-static BOOL CtvtComm_CheckBeacon(u32 gameId, u32 value);
-static BOOL CtvtComm_FilterInvited(const void *data, void *work);
-static BOOL CtvtComm_FilterCall(const void *data, void *work);
-static BOOL CtvtComm_FilterNone(const void *data, void *work);
-static void CtvtComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_SetScanTime(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_UpdateMembers(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_ClearMember(CommTvtWork *sys, CtvtComm *comm, CtvtCommMember *member);
-static void CtvtComm_UpdateMember(CommTvtWork *sys, CtvtComm *comm, CtvtCommMember *member, u8 netId);
-static BOOL CtvtComm_IsMemberTalking(CommTvtWork *sys, CtvtComm *comm, CtvtCommMember *member, u8 netId);
-static void CtvtComm_RecvPacket(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void *CtvtComm_GetVoiceBuffer(int netId, void *work, int size);
-static void CtvtComm_RecvVoice(int netId, int size, const void *data, void *work, NetHandle *handle);
-static BOOL CtvtComm_SendDraw(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_RecvDraw(int netId, int size, const void *data, void *work, NetHandle *handle);
-static BOOL CtvtComm_SendInfo(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_RecvInfo(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void *CtvtComm_GetInfoBuffer(int netId, void *work, int size);
-static void CtvtComm_UpdateGame(CommTvtWork *sys, CtvtComm *comm);
-static BOOL CtvtComm_SendGameCommand(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_RecvGameCommand(int netId, int size, const void *data, void *work, NetHandle *handle);
-static BOOL CtvtComm_SendGamePacket(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_RecvGamePacket(int netId, int size, const void *data, void *work, NetHandle *handle);
-static BOOL CtvtComm_SendGameData(CommTvtWork *sys, CtvtComm *comm);
-static void CtvtComm_RecvGameData(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void XtransceiverCommComm_InitNet(CommTvtWork *sys, CtvtComm *comm);
+static void *XtransceiverCommComm_GetBeaconData(void *work);
+static int XtransceiverCommComm_GetBeaconSize(void *work);
+static BOOL XtransceiverCommComm_CheckBeacon(u32 gameId, u32 value);
+static BOOL XtransceiverCommComm_FilterInvited(const void *data, void *work);
+static BOOL XtransceiverCommComm_FilterCall(const void *data, void *work);
+static BOOL XtransceiverCommComm_FilterNone(const void *data, void *work);
+static void XtransceiverCommComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_SetScanTime(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_UpdateMembers(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_ClearMember(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommCommMember *member);
+static void XtransceiverCommComm_UpdateMember(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommCommMember *member,
+                                              u8 netId);
+static BOOL XtransceiverCommComm_IsMemberTalking(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommCommMember *member,
+                                                 u8 netId);
+static void XtransceiverCommComm_RecvPacket(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void *XtransceiverCommComm_GetVoiceBuffer(int netId, void *work, int size);
+static void XtransceiverCommComm_RecvVoice(int netId, int size, const void *data, void *work, NetHandle *handle);
+static BOOL XtransceiverCommComm_SendDraw(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_RecvDraw(int netId, int size, const void *data, void *work, NetHandle *handle);
+static BOOL XtransceiverCommComm_SendInfo(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_RecvInfo(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void *XtransceiverCommComm_GetInfoBuffer(int netId, void *work, int size);
+static void XtransceiverCommComm_UpdateGame(CommTvtWork *sys, CtvtComm *comm);
+static BOOL XtransceiverCommComm_SendGameCommand(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_RecvGameCommand(int netId, int size, const void *data, void *work, NetHandle *handle);
+static BOOL XtransceiverCommComm_SendGamePacket(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_RecvGamePacket(int netId, int size, const void *data, void *work, NetHandle *handle);
+static BOOL XtransceiverCommComm_SendGameData(CommTvtWork *sys, CtvtComm *comm);
+static void XtransceiverCommComm_RecvGameData(int netId, int size, const void *data, void *work, NetHandle *handle);
 
-static const NetCommand sCtvtCommCommands[] = {
-    { CtvtComm_RecvPacket, NULL },      { CtvtComm_RecvVoice, CtvtComm_GetVoiceBuffer },
-    { CtvtComm_RecvDraw, NULL },        { CtvtComm_RecvInfo, CtvtComm_GetInfoBuffer },
-    { CtvtComm_RecvGameCommand, NULL }, { CtvtComm_RecvGamePacket, NULL },
-    { CtvtComm_RecvGameData, NULL },
+static const NetCommand sXtransceiverCommCommCommands[] = {
+    { XtransceiverCommComm_RecvPacket, NULL },
+    { XtransceiverCommComm_RecvVoice, XtransceiverCommComm_GetVoiceBuffer },
+    { XtransceiverCommComm_RecvDraw, NULL },
+    { XtransceiverCommComm_RecvInfo, XtransceiverCommComm_GetInfoBuffer },
+    { XtransceiverCommComm_RecvGameCommand, NULL },
+    { XtransceiverCommComm_RecvGamePacket, NULL },
+    { XtransceiverCommComm_RecvGameData, NULL },
 };
 
-static const GFLNetInitData sCtvtCommNetInitData = {
-    sCtvtCommCommands,
-    NELEMS(sCtvtCommCommands),
+static const GFLNetInitData sXtransceiverCommCommNetInitData = {
+    sXtransceiverCommCommCommands,
+    NELEMS(sXtransceiverCommCommCommands),
     NULL,
     NULL,
     NULL,
     NULL,
-    CtvtComm_GetBeaconData,
-    CtvtComm_GetBeaconSize,
-    CtvtComm_CheckBeacon,
+    XtransceiverCommComm_GetBeaconData,
+    XtransceiverCommComm_GetBeaconSize,
+    XtransceiverCommComm_CheckBeacon,
     NULL,
     NULL,
     NULL,
@@ -216,52 +222,53 @@ static const GFLNetInitData sCtvtCommNetInitData = {
     0xd,
     0xf0,
     0,
-    CTVT_COMM_MEMBERS,
+    XTRANSCEIVER_COMM_COMM_MEMBERS,
     0x6e,
     0x10,
     1,
     0,
     GFL_NET_TYPE_WIRELESS,
     1,
-    CTVT_COMM_CMD_BASE >> 8,
+    XTRANSCEIVER_COMM_COMM_COMMAND_BASE >> 8,
     { 0x2c, 1, 0, 0 },
     0,
     0,
 };
 
-CtvtComm *CtvtComm_Create(CommTvtWork *sys, HeapID heapId) {
+CtvtComm *XtransceiverCommComm_Create(CommTvtWork *sys, HeapID heapId) {
     u8 i, j;
     CtvtComm *comm = GFL_HeapAllocate(heapId, sizeof(CtvtComm), TRUE, "ctvt_comm.c", 307);
 
     comm->sys = sys;
-    comm->netState = CTVT_NET_IDLE;
+    comm->netState = XTRANSCEIVER_COMM_NET_IDLE;
     comm->memberCount = 1;
     comm->photoReadyMask = 0;
     comm->connectType = 0;
     comm->nextConnectType = 0;
     comm->inviteTimer = 0;
-    for (i = 0; i < CTVT_COMM_MEMBERS; i++) {
-        CtvtComm_ClearMember(sys, comm, &comm->members[i]);
+    for (i = 0; i < XTRANSCEIVER_COMM_COMM_MEMBERS; i++) {
+        XtransceiverCommComm_ClearMember(sys, comm, &comm->members[i]);
     }
-    for (i = 0; i < CTVT_COMM_PICTURE_BUFFERS; i++) {
-        if (!CommTvt_IsLaunchModeCall(sys) || i == 0) {
-            comm->pictureBuffers[i] = allocConfigDSSoftwareFeature(heapId, CTVT_COMM_PICTURE_SIZE, "ctvt_comm.c", 326);
+    for (i = 0; i < XTRANSCEIVER_COMM_COMM_PICTURE_BUFFERS; i++) {
+        if (!CommXtransceiver_IsLaunchModeCall(sys) || i == 0) {
+            comm->pictureBuffers[i] =
+                allocConfigDSSoftwareFeature(heapId, XTRANSCEIVER_COMM_COMM_PICTURE_SIZE, "ctvt_comm.c", 326);
         }
     }
     comm->jpegWork = allocConfigDSSoftwareFeature(
         heapId, SSP_GetJpegEncoderBufferSize(128, 192, SSP_JPEG_OUTPUT_YUV444, SSP_JPEG_RGB555), "ctvt_comm.c", 331);
-    comm->photoRaw = allocConfigDSSoftwareFeature(heapId, CTVT_COMM_PICTURE_SIZE, "ctvt_comm.c", 333);
-    comm->photoJpeg = allocConfigDSSoftwareFeature(heapId, CTVT_COMM_PICTURE_SIZE, "ctvt_comm.c", 334);
+    comm->photoRaw = allocConfigDSSoftwareFeature(heapId, XTRANSCEIVER_COMM_COMM_PICTURE_SIZE, "ctvt_comm.c", 333);
+    comm->photoJpeg = allocConfigDSSoftwareFeature(heapId, XTRANSCEIVER_COMM_COMM_PICTURE_SIZE, "ctvt_comm.c", 334);
     comm->pictureBufferMask = 0;
     comm->photoTargetMask = 0;
     comm->photoSending = FALSE;
     comm->voiceBusy = FALSE;
     comm->voiceReady = FALSE;
-    comm->voicePacket = GFL_HeapAllocate(heapId, sizeof(CtvtVoicePacket), TRUE, "ctvt_comm.c", 341);
-    comm->voiceBuffer = GFL_HeapAllocate(heapId, CTVT_COMM_VOICE_BUFFER_SIZE, TRUE, "ctvt_comm.c", 342);
+    comm->voicePacket = GFL_HeapAllocate(heapId, sizeof(XtransceiverCommVoicePacket), TRUE, "ctvt_comm.c", 341);
+    comm->voiceBuffer = GFL_HeapAllocate(heapId, XTRANSCEIVER_COMM_COMM_VOICE_BUFFER_SIZE, TRUE, "ctvt_comm.c", 342);
     comm->drawWriteIndex = 0;
     comm->drawReadIndex = 0;
-    comm->talker = CTVT_COMM_NONE;
+    comm->talker = XTRANSCEIVER_COMM_COMM_NONE;
     comm->talkRequestsChanged = FALSE;
     comm->sendInfo = FALSE;
     comm->sendZoom = FALSE;
@@ -271,29 +278,30 @@ CtvtComm *CtvtComm_Create(CommTvtWork *sys, HeapID heapId) {
     comm->sendAllowDraw = FALSE;
     comm->canSendVoice = TRUE;
     comm->sendAllowVoice = FALSE;
-    comm->nextTalker = CTVT_COMM_NONE;
+    comm->nextTalker = XTRANSCEIVER_COMM_COMM_NONE;
     comm->sendGameCommand = FALSE;
     comm->sendGamePacket = FALSE;
     comm->sendGameData = FALSE;
 
-    PlayerInfo_Copy(GetGameDataPlayerInfo(CommTvt_GetParam(sys)->gameData), &comm->beacon.player);
+    PlayerInfo_Copy(GetGameDataPlayerInfo(CommXtransceiver_GetParam(sys)->gameData), &comm->beacon.player);
     comm->beacon.memberCount = 1;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 6; j++) {
             comm->beacon.inviteMacs[i][j] = 0xff;
         }
     }
-    comm->beacon.cameraEnabled = CommTvt_IsCameraEnabled();
+    comm->beacon.cameraEnabled = CommXtransceiver_IsCameraEnabled();
     comm->beacon.inviteOnly = FALSE;
-    PlayerInfo_Copy(GetGameDataPlayerInfo(CommTvt_GetParam(sys)->gameData), (PlayerInfo *)comm->selfInfo.playerInfo);
-    comm->selfInfo.cameraEnabled = CommTvt_IsCameraEnabled();
+    PlayerInfo_Copy(GetGameDataPlayerInfo(CommXtransceiver_GetParam(sys)->gameData),
+                    (PlayerInfo *)comm->selfInfo.playerInfo);
+    comm->selfInfo.cameraEnabled = CommXtransceiver_IsCameraEnabled();
     comm->selfInfo.canExchangePhotos = canPlayerExchangePhotos();
     comm->state = 1;
     NetLdata_Init(heapId, FALSE);
     return comm;
 }
 
-void CtvtComm_Delete(CommTvtWork *sys, CtvtComm *comm) {
+void XtransceiverCommComm_Delete(CommTvtWork *sys, CtvtComm *comm) {
     u8 i;
 
     GFL_HeapFree(comm->voiceBuffer);
@@ -301,124 +309,125 @@ void CtvtComm_Delete(CommTvtWork *sys, CtvtComm *comm) {
     GFL_NetFreeAligned32(comm->photoRaw);
     GFL_NetFreeAligned32(comm->photoJpeg);
     GFL_NetFreeAligned32(comm->jpegWork);
-    for (i = 0; i < CTVT_COMM_PICTURE_BUFFERS; i++) {
-        if (!CommTvt_IsLaunchModeCall(sys) || i == 0) {
+    for (i = 0; i < XTRANSCEIVER_COMM_COMM_PICTURE_BUFFERS; i++) {
+        if (!CommXtransceiver_IsLaunchModeCall(sys) || i == 0) {
             GFL_NetFreeAligned32(comm->pictureBuffers[i]);
         }
     }
     GFL_HeapFree(comm);
 }
 
-void CtvtComm_Update(CommTvtWork *sys, CtvtComm *comm) {
+void XtransceiverCommComm_Update(CommTvtWork *sys, CtvtComm *comm) {
     u8 i, j;
 
-    CommTvt_GetHeapId(sys);
+    CommXtransceiver_GetHeapId(sys);
     switch (comm->netState) {
-    case CTVT_NET_IDLE:
+    case XTRANSCEIVER_COMM_NET_IDLE:
         if (comm->nextConnectType != 0) {
-            if (comm->nextConnectType == CTVT_CONNECT_EXISTING) {
+            if (comm->nextConnectType == XTRANSCEIVER_COMM_CONNECT_EXISTING) {
                 GFL_NetSetMPSendEnabled(FALSE);
-                comm->netState = CTVT_NET_ADD_COMMANDS;
+                comm->netState = XTRANSCEIVER_COMM_NET_ADD_COMMANDS;
                 comm->connectType = comm->nextConnectType;
             } else {
-                comm->netState = CTVT_NET_INIT;
+                comm->netState = XTRANSCEIVER_COMM_NET_INIT;
             }
         }
         break;
-    case CTVT_NET_INIT:
-        CtvtComm_InitNet(sys, comm);
-        comm->netState = CTVT_NET_WAIT_INIT;
+    case XTRANSCEIVER_COMM_NET_INIT:
+        XtransceiverCommComm_InitNet(sys, comm);
+        comm->netState = XTRANSCEIVER_COMM_NET_WAIT_INIT;
         break;
-    case CTVT_NET_WAIT_INIT:
+    case XTRANSCEIVER_COMM_NET_WAIT_INIT:
         if (GFL_NetIsInitialized() == TRUE) {
             switch (comm->nextConnectType) {
-            case CTVT_CONNECT_PARENT:
+            case XTRANSCEIVER_COMM_CONNECT_PARENT:
                 GFL_NetStartScan();
-                comm->netState = CTVT_NET_CONNECTED;
+                comm->netState = XTRANSCEIVER_COMM_NET_CONNECTED;
                 break;
-            case CTVT_CONNECT_SCAN:
+            case XTRANSCEIVER_COMM_CONNECT_SCAN:
                 GFL_NetStartServer();
-                WH_SetScanFilter(CtvtComm_FilterInvited);
-                comm->netState = CTVT_NET_WAIT_CONNECT;
+                WH_SetScanFilter(XtransceiverCommComm_FilterInvited);
+                comm->netState = XTRANSCEIVER_COMM_NET_WAIT_CONNECT;
                 break;
-            case CTVT_CONNECT_MAC:
-                if (comm->connectType == CTVT_CONNECT_PARENT) {
-                    CtvtComm_ClearMember(sys, comm, &comm->members[0]);
+            case XTRANSCEIVER_COMM_CONNECT_MAC:
+                if (comm->connectType == XTRANSCEIVER_COMM_CONNECT_PARENT) {
+                    XtransceiverCommComm_ClearMember(sys, comm, &comm->members[0]);
                 }
                 GFL_NetStartAsParent(comm->parentMac);
-                comm->netState = CTVT_NET_WAIT_CONNECT;
+                comm->netState = XTRANSCEIVER_COMM_NET_WAIT_CONNECT;
                 break;
             }
             comm->connectType = comm->nextConnectType;
         }
         break;
-    case CTVT_NET_WAIT_CONNECT:
+    case XTRANSCEIVER_COMM_NET_WAIT_CONNECT:
         if (NetHandle_SendNegotiation() == TRUE) {
-            comm->netState = CTVT_NET_WAIT_NEGOTIATION;
+            comm->netState = XTRANSCEIVER_COMM_NET_WAIT_NEGOTIATION;
         }
         if (comm->connectType != comm->nextConnectType) {
-            comm->netState = CTVT_NET_EXIT;
+            comm->netState = XTRANSCEIVER_COMM_NET_EXIT;
         }
         break;
-    case CTVT_NET_WAIT_NEGOTIATION:
+    case XTRANSCEIVER_COMM_NET_WAIT_NEGOTIATION:
         if (NetHandle_IsNegotiated(NetHandle_GetOwn()) == TRUE) {
-            comm->netState = CTVT_NET_CONNECTED;
+            comm->netState = XTRANSCEIVER_COMM_NET_CONNECTED;
         }
         if (comm->connectType != comm->nextConnectType) {
-            comm->netState = CTVT_NET_EXIT;
+            comm->netState = XTRANSCEIVER_COMM_NET_EXIT;
         }
         break;
-    case CTVT_NET_ADD_COMMANDS: {
+    case XTRANSCEIVER_COMM_NET_ADD_COMMANDS: {
         NetHandle *handle = NetHandle_GetOwn();
 
-        NetCommand_AddTable(CTVT_COMM_CMD_BASE, sCtvtCommCommands, NELEMS(sCtvtCommCommands), comm);
+        NetCommand_AddTable(XTRANSCEIVER_COMM_COMM_COMMAND_BASE, sXtransceiverCommCommCommands,
+                            NELEMS(sXtransceiverCommCommCommands), comm);
         NetHandle_SendTimingPair(handle, 8, 32);
-        comm->netState = CTVT_NET_WAIT_SYNC;
+        comm->netState = XTRANSCEIVER_COMM_NET_WAIT_SYNC;
         break;
     }
-    case CTVT_NET_WAIT_SYNC:
+    case XTRANSCEIVER_COMM_NET_WAIT_SYNC:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 8, 32) == TRUE) {
-            comm->netState = CTVT_NET_CONNECTED;
+            comm->netState = XTRANSCEIVER_COMM_NET_CONNECTED;
         }
         break;
-    case CTVT_NET_CONNECTED:
-        if (CommTvt_GetMode(sys) == COMM_TVT_MODE_GAME) {
-            CtvtComm_UpdateGame(sys, comm);
+    case XTRANSCEIVER_COMM_NET_CONNECTED:
+        if (CommXtransceiver_GetMode(sys) == COMM_XTRANSCEIVER_MODE_GAME) {
+            XtransceiverCommComm_UpdateGame(sys, comm);
         } else {
-            CtvtComm_UpdateTalk(sys, comm);
+            XtransceiverCommComm_UpdateTalk(sys, comm);
         }
         if (comm->connectType != comm->nextConnectType) {
-            comm->netState = CTVT_NET_EXIT;
+            comm->netState = XTRANSCEIVER_COMM_NET_EXIT;
         }
-        if (comm->connectType == CTVT_CONNECT_PARENT) {
-            CtvtComm_SetScanTime(sys, comm);
+        if (comm->connectType == XTRANSCEIVER_COMM_CONNECT_PARENT) {
+            XtransceiverCommComm_SetScanTime(sys, comm);
         }
         break;
-    case CTVT_NET_EXIT:
+    case XTRANSCEIVER_COMM_NET_EXIT:
         GFL_NetExit(NULL);
-        comm->netState = CTVT_NET_WAIT_EXIT;
+        comm->netState = XTRANSCEIVER_COMM_NET_WAIT_EXIT;
         break;
-    case CTVT_NET_WAIT_EXIT:
+    case XTRANSCEIVER_COMM_NET_WAIT_EXIT:
         if (GFL_NetIsEnded() == TRUE) {
-            if (comm->nextConnectType == CTVT_CONNECT_DISCONNECT) {
-                comm->netState = CTVT_NET_DONE;
+            if (comm->nextConnectType == XTRANSCEIVER_COMM_CONNECT_DISCONNECT) {
+                comm->netState = XTRANSCEIVER_COMM_NET_DONE;
             } else {
-                comm->netState = CTVT_NET_INIT;
+                comm->netState = XTRANSCEIVER_COMM_NET_INIT;
             }
         }
         break;
-    case CTVT_NET_SEND_END_SYNC:
+    case XTRANSCEIVER_COMM_NET_SEND_END_SYNC:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 9, 32);
-        comm->netState = CTVT_NET_WAIT_END_SYNC;
+        comm->netState = XTRANSCEIVER_COMM_NET_WAIT_END_SYNC;
         break;
-    case CTVT_NET_WAIT_END_SYNC:
+    case XTRANSCEIVER_COMM_NET_WAIT_END_SYNC:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 9, 32) == TRUE) {
-            NetCommand_RemoveTable(CTVT_COMM_CMD_BASE);
-            comm->netState = CTVT_NET_DONE;
+            NetCommand_RemoveTable(XTRANSCEIVER_COMM_COMM_COMMAND_BASE);
+            comm->netState = XTRANSCEIVER_COMM_NET_DONE;
         }
         if (GFL_NetErrCheck()) {
-            NetCommand_RemoveTable(CTVT_COMM_CMD_BASE);
-            comm->netState = CTVT_NET_DONE;
+            NetCommand_RemoveTable(XTRANSCEIVER_COMM_COMM_COMMAND_BASE);
+            comm->netState = XTRANSCEIVER_COMM_NET_DONE;
         }
         break;
     }
@@ -436,47 +445,47 @@ void CtvtComm_Update(CommTvtWork *sys, CtvtComm *comm) {
     }
 }
 
-static void CtvtComm_InitNet(CommTvtWork *sys, CtvtComm *comm) {
-    GFLNetInitData init = sCtvtCommNetInitData;
+static void XtransceiverCommComm_InitNet(CommTvtWork *sys, CtvtComm *comm) {
+    GFLNetInitData init = sXtransceiverCommCommNetInitData;
 
-    CommTvt_GetHeapId(sys);
+    CommXtransceiver_GetHeapId(sys);
     GFL_NetInit(&init, NULL, comm);
     GFL_NetSetDisconnectError(FALSE);
 }
 
-void CtvtComm_Disconnect(CommTvtWork *sys, CtvtComm *comm) {
+void XtransceiverCommComm_Disconnect(CommTvtWork *sys, CtvtComm *comm) {
     if (comm->memberCount <= 1) {
-        if (comm->connectType == CTVT_CONNECT_EXISTING) {
-            comm->netState = CTVT_NET_DONE;
-            NetCommand_RemoveTable(CTVT_COMM_CMD_BASE);
+        if (comm->connectType == XTRANSCEIVER_COMM_CONNECT_EXISTING) {
+            comm->netState = XTRANSCEIVER_COMM_NET_DONE;
+            NetCommand_RemoveTable(XTRANSCEIVER_COMM_COMM_COMMAND_BASE);
         } else {
             GFL_NetExit(NULL);
-            comm->netState = CTVT_NET_WAIT_EXIT;
+            comm->netState = XTRANSCEIVER_COMM_NET_WAIT_EXIT;
         }
-    } else if (comm->connectType == CTVT_CONNECT_EXISTING) {
-        comm->netState = CTVT_NET_SEND_END_SYNC;
+    } else if (comm->connectType == XTRANSCEIVER_COMM_CONNECT_EXISTING) {
+        comm->netState = XTRANSCEIVER_COMM_NET_SEND_END_SYNC;
     } else {
-        comm->netState = CTVT_NET_EXIT;
+        comm->netState = XTRANSCEIVER_COMM_NET_EXIT;
     }
-    comm->nextConnectType = CTVT_CONNECT_DISCONNECT;
+    comm->nextConnectType = XTRANSCEIVER_COMM_CONNECT_DISCONNECT;
 }
 
-BOOL CtvtComm_IsDone(CommTvtWork *sys, CtvtComm *comm) {
-    if (comm->netState == CTVT_NET_DONE) {
+BOOL XtransceiverCommComm_IsDone(CommTvtWork *sys, CtvtComm *comm) {
+    if (comm->netState == XTRANSCEIVER_COMM_NET_DONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-void CtvtComm_SetNextConnectType(CommTvtWork *sys, CtvtComm *comm, int type) {
+void XtransceiverCommComm_SetNextConnectType(CommTvtWork *sys, CtvtComm *comm, int type) {
     comm->nextConnectType = type;
 }
 
-int CtvtComm_GetConnectType(CommTvtWork *sys, CtvtComm *comm) {
+int XtransceiverCommComm_GetConnectType(CommTvtWork *sys, CtvtComm *comm) {
     return comm->connectType;
 }
 
-void CtvtComm_SetParentMac(CommTvtWork *sys, CtvtComm *comm, const u8 *mac) {
+void XtransceiverCommComm_SetParentMac(CommTvtWork *sys, CtvtComm *comm, const u8 *mac) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
@@ -484,91 +493,91 @@ void CtvtComm_SetParentMac(CommTvtWork *sys, CtvtComm *comm, const u8 *mac) {
     }
 }
 
-BOOL CtvtComm_IsConnected(CommTvtWork *sys, CtvtComm *comm) {
-    if (comm->netState == CTVT_NET_CONNECTED) {
+BOOL XtransceiverCommComm_IsConnected(CommTvtWork *sys, CtvtComm *comm) {
+    if (comm->netState == XTRANSCEIVER_COMM_NET_CONNECTED) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void *CtvtComm_GetBeaconData(void *work) {
+static void *XtransceiverCommComm_GetBeaconData(void *work) {
     CtvtComm *comm = work;
 
     return &comm->beacon;
 }
 
-static int CtvtComm_GetBeaconSize(void *work) {
+static int XtransceiverCommComm_GetBeaconSize(void *work) {
     return sizeof(CtvtCommBeacon);
 }
 
-static BOOL CtvtComm_CheckBeacon(u32 gameId, u32 value) {
+static BOOL XtransceiverCommComm_CheckBeacon(u32 gameId, u32 value) {
     if (value == 0x20 || value == 3) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL CtvtComm_FilterInvited(const void *data, void *work) {
-    const CtvtCommScanInfo *info = data;
+static BOOL XtransceiverCommComm_FilterInvited(const void *data, void *work) {
+    const XtransceiverCommCommScanInfo *info = data;
     CtvtComm *comm = work;
 
     if (comm->beacon.inviteOnly == FALSE) {
         return TRUE;
     }
-    return CtvtComm_IsInvited(&comm->beacon, info->mac);
+    return XtransceiverCommComm_IsInvited(&comm->beacon, info->mac);
 }
 
-static BOOL CtvtComm_FilterCall(const void *data, void *work) {
-    const CtvtCommScanInfo *info = data;
+static BOOL XtransceiverCommComm_FilterCall(const void *data, void *work) {
+    const XtransceiverCommCommScanInfo *info = data;
     CtvtComm *comm = work;
     BOOL invited;
 
-    if (CtvtCall_IsBlackWhite(comm->sys, CommTvt_GetCall(comm->sys), info->mac)) {
+    if (XtransceiverCommCall_IsBlackWhite(comm->sys, CommXtransceiver_GetCall(comm->sys), info->mac)) {
         return FALSE;
     }
-    invited = CtvtComm_IsInvited(&comm->beacon, info->mac);
+    invited = XtransceiverCommComm_IsInvited(&comm->beacon, info->mac);
     if (invited == TRUE) {
-        CtvtTalk_AddNewMember(CommTvt_GetTalk(comm->sys));
+        XtransceiverCommTalk_AddNewMember(CommXtransceiver_GetTalk(comm->sys));
     }
     return invited;
 }
 
-static BOOL CtvtComm_FilterNone(const void *data, void *work) {
+static BOOL XtransceiverCommComm_FilterNone(const void *data, void *work) {
     return FALSE;
 }
 
-static void CtvtComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm) {
+static void XtransceiverCommComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 i;
     CtvtTalk *talk;
     BOOL alone;
     BOOL wasNotAlone;
 
-    if (comm->connectType == CTVT_CONNECT_PARENT) {
+    if (comm->connectType == XTRANSCEIVER_COMM_CONNECT_PARENT) {
         if (comm->members[0].active == FALSE) {
-            CtvtCamera *camera = CommTvt_GetCamera(sys);
+            CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
 
             comm->members[0].active = TRUE;
             comm->members[0].infoReceived = TRUE;
             comm->members[0].infoApplied = TRUE;
             comm->members[0].isSelf = TRUE;
             comm->members[0].wantsToTalk = FALSE;
-            comm->members[0].pictureBuffer = CTVT_COMM_NONE;
-            comm->members[0].pictureState = CTVT_PICTURE_NONE;
+            comm->members[0].pictureBuffer = XTRANSCEIVER_COMM_COMM_NONE;
+            comm->members[0].pictureState = XTRANSCEIVER_COMM_PICTURE_NONE;
             comm->members[0].info = comm->selfInfo;
             comm->beacon.memberCount = 1;
             comm->memberCount = 1;
-            CtvtCamera_Redraw(sys, camera, FALSE, FALSE);
+            XtransceiverCommCamera_Redraw(sys, camera, FALSE, FALSE);
         }
     } else {
         u8 count = GFL_NetGetNegotiatedCount();
 
         if (comm->memberCount != count) {
-            CtvtComm_UpdateMembers(sys, comm);
-            CommTvt_ClearNameWindows(sys);
+            XtransceiverCommComm_UpdateMembers(sys, comm);
+            CommXtransceiver_ClearNameWindows(sys);
             if (comm->memberCount < count && selfNetId == 0) {
                 comm->sendZoom = TRUE;
-                comm->zoom = CommTvt_IsZoomed(sys);
+                comm->zoom = CommXtransceiver_IsZoomed(sys);
             }
             comm->sendInfo = TRUE;
             comm->memberCount = count;
@@ -576,26 +585,26 @@ static void CtvtComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm) {
         }
     }
 
-    for (i = 0; i < CTVT_COMM_MEMBERS; i++) {
-        CtvtComm_UpdateMember(sys, comm, &comm->members[i], i);
+    for (i = 0; i < XTRANSCEIVER_COMM_COMM_MEMBERS; i++) {
+        XtransceiverCommComm_UpdateMember(sys, comm, &comm->members[i], i);
     }
 
-    talk = CommTvt_GetTalk(sys);
+    talk = CommXtransceiver_GetTalk(sys);
     alone = TRUE;
-    wasNotAlone = CtvtTalk_IsNotAlone(talk);
-    for (i = 0; i < CTVT_COMM_MEMBERS; i++) {
-        if (CtvtComm_IsMemberTalking(sys, comm, &comm->members[i], i)) {
+    wasNotAlone = XtransceiverCommTalk_IsNotAlone(talk);
+    for (i = 0; i < XTRANSCEIVER_COMM_COMM_MEMBERS; i++) {
+        if (XtransceiverCommComm_IsMemberTalking(sys, comm, &comm->members[i], i)) {
             alone = FALSE;
         }
     }
     if (alone == FALSE) {
-        CtvtTalk_SetNotAlone(talk, TRUE);
+        XtransceiverCommTalk_SetNotAlone(talk, TRUE);
     } else {
-        CtvtTalk_SetNotAlone(talk, FALSE);
+        XtransceiverCommTalk_SetNotAlone(talk, FALSE);
     }
     // alone is the opposite of notAlone, so equal values mean the state changed
     if (alone == wasNotAlone && selfNetId == 0) {
-        CtvtTalk_SetNotAloneChanged(CommTvt_GetTalk(sys), TRUE);
+        XtransceiverCommTalk_SetNotAloneChanged(CommXtransceiver_GetTalk(sys), TRUE);
     }
 
     if (comm->memberCount > 1) {
@@ -604,54 +613,58 @@ static void CtvtComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm) {
                 comm->photoSending = FALSE;
             }
         } else if (comm->photoTargetMask == (comm->photoTargetMask & comm->photoReadyMask) &&
-                   comm->photoTargetMask != 0 && CommTvt_IsPictureLocked(sys) == FALSE) {
-            CommTvt_SetPictureLocked(sys, TRUE);
-            if (CommTvt_IsEnding(sys) == FALSE) {
-                CtvtCamera *camera = CommTvt_GetCamera(sys);
-                void *picture = CtvtCamera_GetOwnPicture(sys, camera);
-                u32 size = CtvtCamera_GetPictureSize(sys, camera);
+                   comm->photoTargetMask != 0 && CommXtransceiver_IsPictureLocked(sys) == FALSE) {
+            CommXtransceiver_SetPictureLocked(sys, TRUE);
+            if (CommXtransceiver_IsEnding(sys) == FALSE) {
+                CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
+                void *picture = XtransceiverCommCamera_GetOwnPicture(sys, camera);
+                u32 size = XtransceiverCommCamera_GetPictureSize(sys, camera);
                 u32 jpegSize;
                 u16 width;
 
                 MIi_CpuCopy32(picture, comm->photoRaw, size);
-                width = CtvtCamera_GetWidth(sys, camera);
-                jpegSize = SSP_StartJpegEncoder(comm->photoRaw, comm->photoJpeg, size, comm->jpegWork, width,
-                                                CtvtCamera_GetHeight(sys, camera), CTVT_COMM_JPEG_QUALITY,
-                                                SSP_JPEG_OUTPUT_YUV444, SSP_JPEG_RGB555);
+                width = XtransceiverCommCamera_GetWidth(sys, camera);
+                jpegSize =
+                    SSP_StartJpegEncoder(comm->photoRaw, comm->photoJpeg, size, comm->jpegWork, width,
+                                         XtransceiverCommCamera_GetHeight(sys, camera),
+                                         XTRANSCEIVER_COMM_COMM_JPEG_QUALITY, SSP_JPEG_OUTPUT_YUV444, SSP_JPEG_RGB555);
                 if (jpegSize != 0) {
                     NetLdata_StartSend(comm->photoJpeg, jpegSize, comm->photoTargetMask, FALSE);
                     comm->photoReadyMask = 0;
                     comm->photoSending = TRUE;
                 }
             }
-            CommTvt_SetPictureLocked(sys, FALSE);
+            CommXtransceiver_SetPictureLocked(sys, FALSE);
         }
 
         if (comm->drawWriteIndex != comm->drawReadIndex && comm->canSendDraw == TRUE) {
-            CtvtComm_SendDraw(sys, comm);
+            XtransceiverCommComm_SendDraw(sys, comm);
         }
-        if (comm->sendAllowDraw == TRUE && CtvtComm_SendPacket(sys, comm, CTVT_PACKET_ALLOW_DRAW, 0) == TRUE) {
+        if (comm->sendAllowDraw == TRUE &&
+            XtransceiverCommComm_SendPacket(sys, comm, XTRANSCEIVER_COMM_PACKET_ALLOW_DRAW, 0) == TRUE) {
             comm->sendAllowDraw = FALSE;
         }
-        if (comm->sendAllowVoice == TRUE && CtvtComm_SendPacket(sys, comm, CTVT_PACKET_ALLOW_VOICE, 0) == TRUE) {
+        if (comm->sendAllowVoice == TRUE &&
+            XtransceiverCommComm_SendPacket(sys, comm, XTRANSCEIVER_COMM_PACKET_ALLOW_VOICE, 0) == TRUE) {
             comm->sendAllowVoice = FALSE;
         }
-        if (comm->sendInfo == TRUE && CtvtComm_SendInfo(sys, comm) == TRUE) {
+        if (comm->sendInfo == TRUE && XtransceiverCommComm_SendInfo(sys, comm) == TRUE) {
             comm->sendInfo = FALSE;
         }
     }
 
     if (selfNetId == 0) {
-        if (comm->sendZoom == TRUE && CtvtComm_SendPacket(sys, comm, CTVT_PACKET_ZOOM, comm->zoom) == TRUE) {
+        if (comm->sendZoom == TRUE &&
+            XtransceiverCommComm_SendPacket(sys, comm, XTRANSCEIVER_COMM_PACKET_ZOOM, comm->zoom) == TRUE) {
             comm->sendZoom = FALSE;
         }
         if (comm->talkRequestsChanged == TRUE) {
             BOOL found = FALSE;
             u8 netId;
 
-            for (netId = 0; netId < CTVT_COMM_MEMBERS; netId++) {
+            for (netId = 0; netId < XTRANSCEIVER_COMM_COMM_MEMBERS; netId++) {
                 if (comm->members[netId].wantsToTalk == TRUE) {
-                    if (comm->nextTalker == CTVT_COMM_NONE) {
+                    if (comm->nextTalker == XTRANSCEIVER_COMM_COMM_NONE) {
                         comm->nextTalker = netId;
                     }
                     found = TRUE;
@@ -659,60 +672,62 @@ static void CtvtComm_UpdateTalk(CommTvtWork *sys, CtvtComm *comm) {
                 }
             }
             if (!found) {
-                comm->nextTalker = CTVT_COMM_NONE;
+                comm->nextTalker = XTRANSCEIVER_COMM_COMM_NONE;
             }
             if (comm->nextTalker != comm->talker) {
                 comm->sendTalker = TRUE;
             }
             comm->talkRequestsChanged = FALSE;
         }
-        if (comm->nextTalker != CTVT_COMM_NONE && comm->members[comm->nextTalker].active == FALSE) {
-            comm->nextTalker = CTVT_COMM_NONE;
+        if (comm->nextTalker != XTRANSCEIVER_COMM_COMM_NONE && comm->members[comm->nextTalker].active == FALSE) {
+            comm->nextTalker = XTRANSCEIVER_COMM_COMM_NONE;
             comm->sendTalker = TRUE;
             comm->talkRequestsChanged = FALSE;
         }
-        if (comm->sendTalker == TRUE && CtvtComm_SendPacket(sys, comm, CTVT_PACKET_TALKER, comm->nextTalker) == TRUE) {
+        if (comm->sendTalker == TRUE &&
+            XtransceiverCommComm_SendPacket(sys, comm, XTRANSCEIVER_COMM_PACKET_TALKER, comm->nextTalker) == TRUE) {
             comm->sendTalker = FALSE;
         }
     }
 }
 
-static void CtvtComm_SetScanTime(CommTvtWork *sys, CtvtComm *comm) {
+static void XtransceiverCommComm_SetScanTime(CommTvtWork *sys, CtvtComm *comm) {
     WH_SetScanTime(5);
 }
 
-static void CtvtComm_UpdateMembers(CommTvtWork *sys, CtvtComm *comm) {
+static void XtransceiverCommComm_UpdateMembers(CommTvtWork *sys, CtvtComm *comm) {
     u8 count = 0;
     BOOL changed = FALSE;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
-    HeapID heapId = CommTvt_GetHeapId(sys);
+    HeapID heapId = CommXtransceiver_GetHeapId(sys);
     u8 netId;
     u8 i;
 
-    for (netId = 0; netId < CTVT_COMM_MEMBERS; netId++) {
+    for (netId = 0; netId < XTRANSCEIVER_COMM_COMM_MEMBERS; netId++) {
         if (GFL_NetIsNegotiated(netId) == TRUE) {
             if (comm->members[netId].active == FALSE) {
-                CtvtCamera *camera = CommTvt_GetCamera(sys);
+                CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
 
                 comm->members[netId].active = TRUE;
                 if (netId == selfNetId) {
                     comm->members[netId].isSelf = TRUE;
                 } else {
-                    for (i = 0; i < CTVT_COMM_PICTURE_BUFFERS; i++) {
+                    for (i = 0; i < XTRANSCEIVER_COMM_COMM_PICTURE_BUFFERS; i++) {
                         u32 bit = 1 << i;
 
                         if (!(comm->pictureBufferMask & bit)) {
-                            NetLdata_SetRecvBuffer(CTVT_COMM_PICTURE_SIZE, netId, heapId, comm->pictureBuffers[i]);
+                            NetLdata_SetRecvBuffer(XTRANSCEIVER_COMM_COMM_PICTURE_SIZE, netId, heapId,
+                                                   comm->pictureBuffers[i]);
                             comm->pictureBufferMask |= bit;
                             comm->members[netId].pictureBuffer = i;
                             break;
                         }
                     }
                     comm->photoTargetMask |= 1 << netId;
-                    comm->members[netId].pictureState = CTVT_PICTURE_SEND_READY;
-                    CtvtTalk_ClearNewMembers(CommTvt_GetTalk(sys));
+                    comm->members[netId].pictureState = XTRANSCEIVER_COMM_PICTURE_SEND_READY;
+                    XtransceiverCommTalk_ClearNewMembers(CommXtransceiver_GetTalk(sys));
                 }
-                CtvtCamera_MarkWindow(sys, camera, netId);
+                XtransceiverCommCamera_MarkWindow(sys, camera, netId);
                 changed = TRUE;
             }
             count++;
@@ -727,17 +742,17 @@ static void CtvtComm_UpdateMembers(CommTvtWork *sys, CtvtComm *comm) {
             }
             changed = TRUE;
             comm->photoTargetMask -= changed << netId;
-            CtvtComm_ClearMember(sys, comm, &comm->members[netId]);
+            XtransceiverCommComm_ClearMember(sys, comm, &comm->members[netId]);
         }
     }
     if (changed == TRUE) {
-        CommTvt_SetMemberCount(sys, count);
-        CommTvt_SetSelfIndex(sys, selfNetId);
+        CommXtransceiver_SetMemberCount(sys, count);
+        CommXtransceiver_SetSelfIndex(sys, selfNetId);
     }
-    CtvtCamera_Redraw(sys, CommTvt_GetCamera(sys), FALSE, TRUE);
+    XtransceiverCommCamera_Redraw(sys, CommXtransceiver_GetCamera(sys), FALSE, TRUE);
 }
 
-BOOL CtvtComm_IsInvited(const CtvtCommBeacon *beacon, const u8 *mac) {
+BOOL XtransceiverCommComm_IsInvited(const CtvtCommBeacon *beacon, const u8 *mac) {
     u8 i, j;
 
     for (i = 0; i < 3; i++) {
@@ -756,66 +771,68 @@ BOOL CtvtComm_IsInvited(const CtvtCommBeacon *beacon, const u8 *mac) {
     return FALSE;
 }
 
-static void CtvtComm_ClearMember(CommTvtWork *sys, CtvtComm *comm, CtvtCommMember *member) {
+static void XtransceiverCommComm_ClearMember(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommCommMember *member) {
     member->isSelf = FALSE;
     member->active = FALSE;
     member->infoReceived = FALSE;
     member->infoApplied = FALSE;
     member->wantsToTalk = FALSE;
-    member->pictureBuffer = CTVT_COMM_NONE;
-    member->pictureState = CTVT_PICTURE_NONE;
+    member->pictureBuffer = XTRANSCEIVER_COMM_COMM_NONE;
+    member->pictureState = XTRANSCEIVER_COMM_PICTURE_NONE;
     MI_CpuFill8(&member->info, 0, sizeof(CtvtCommMemberInfo));
 }
 
-static void CtvtComm_UpdateMember(CommTvtWork *sys, CtvtComm *comm, CtvtCommMember *member, u8 netId) {
-    CtvtCamera *camera = CommTvt_GetCamera(sys);
+static void XtransceiverCommComm_UpdateMember(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommCommMember *member,
+                                              u8 netId) {
+    CtvtCamera *camera = CommXtransceiver_GetCamera(sys);
 
     if (member->active == FALSE || member->isSelf == TRUE) {
         return;
     }
     if (member->infoApplied == FALSE && member->infoReceived == TRUE) {
-        if (!CommTvt_IsLaunchModeCall(sys)) {
-            CommTvt_SavePeerRecord(sys, &member->info);
+        if (!CommXtransceiver_IsLaunchModeCall(sys)) {
+            CommXtransceiver_SavePeerRecord(sys, &member->info);
         }
         member->infoApplied = TRUE;
     }
     switch (member->pictureState) {
-    case CTVT_PICTURE_NONE:
+    case XTRANSCEIVER_COMM_PICTURE_NONE:
         break;
-    case CTVT_PICTURE_SEND_READY:
-        if (CtvtComm_SendPacket(sys, comm, CTVT_PACKET_READY, 0) == TRUE) {
-            member->pictureState = CTVT_PICTURE_WAIT_START;
+    case XTRANSCEIVER_COMM_PICTURE_SEND_READY:
+        if (XtransceiverCommComm_SendPacket(sys, comm, XTRANSCEIVER_COMM_PACKET_READY, 0) == TRUE) {
+            member->pictureState = XTRANSCEIVER_COMM_PICTURE_WAIT_START;
         }
         break;
-    case CTVT_PICTURE_WAIT_START:
+    case XTRANSCEIVER_COMM_PICTURE_WAIT_START:
         if (NetLdata_IsRecvDone(netId) == FALSE) {
-            CtvtCamera_ClearDirty(sys, camera, netId);
-            member->pictureState = CTVT_PICTURE_WAIT_END;
+            XtransceiverCommCamera_ClearDirty(sys, camera, netId);
+            member->pictureState = XTRANSCEIVER_COMM_PICTURE_WAIT_END;
         }
         break;
-    case CTVT_PICTURE_WAIT_END:
+    case XTRANSCEIVER_COMM_PICTURE_WAIT_END:
         if (NetLdata_IsRecvDone(netId) == TRUE) {
-            void *picture = CtvtCamera_GetPicture(sys, camera, netId);
+            void *picture = XtransceiverCommCamera_GetPicture(sys, camera, netId);
             s16 size[2];
 
-            size[1] = CtvtCamera_GetWidth(sys, camera);
-            size[0] = CtvtCamera_GetHeight(sys, camera);
+            size[1] = XtransceiverCommCamera_GetWidth(sys, camera);
+            size[0] = XtransceiverCommCamera_GetHeight(sys, camera);
             SSP_StartJpegDecoder(NetLdata_GetRecvBuffer(netId), NetLdata_GetRecvSize(netId), picture, &size[1],
                                  &size[0], 0);
-            CtvtCamera_SetDirty(sys, camera, netId);
-            member->pictureState = CTVT_PICTURE_SEND_READY;
+            XtransceiverCommCamera_SetDirty(sys, camera, netId);
+            member->pictureState = XTRANSCEIVER_COMM_PICTURE_SEND_READY;
         }
         break;
-    case CTVT_PICTURE_DONE:
+    case XTRANSCEIVER_COMM_PICTURE_DONE:
         break;
     }
 }
 
 // The caller passes the member's net ID too, which this does not use
-static BOOL CtvtComm_IsMemberTalking(CommTvtWork *sys, CtvtComm *comm, CtvtCommMember *member, u8 netId) {
+static BOOL XtransceiverCommComm_IsMemberTalking(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommCommMember *member,
+                                                 u8 netId) {
     u8 version;
 
-    CommTvt_GetCamera(sys);
+    CommXtransceiver_GetCamera(sys);
     if (member->active == FALSE) {
         return FALSE;
     }
@@ -832,172 +849,173 @@ static BOOL CtvtComm_IsMemberTalking(CommTvtWork *sys, CtvtComm *comm, CtvtCommM
     return TRUE;
 }
 
-void CtvtComm_SendZoom(CommTvtWork *sys, CtvtComm *comm, BOOL zoomed) {
-    if (CtvtComm_SendPacket(sys, comm, CTVT_PACKET_ZOOM, zoomed) == FALSE) {
+void XtransceiverCommComm_SendZoom(CommTvtWork *sys, CtvtComm *comm, BOOL zoomed) {
+    if (XtransceiverCommComm_SendPacket(sys, comm, XTRANSCEIVER_COMM_PACKET_ZOOM, zoomed) == FALSE) {
         comm->sendZoom = TRUE;
         comm->zoom = zoomed;
     }
 }
 
-BOOL CtvtComm_SendPacket(CommTvtWork *sys, CtvtComm *comm, u8 type, u32 value) {
+BOOL XtransceiverCommComm_SendPacket(CommTvtWork *sys, CtvtComm *comm, u8 type, u32 value) {
     NetHandle *handle = NetHandle_GetOwn();
-    CtvtCommPacket packet;
+    XtransceiverCommCommPacket packet;
 
     packet.type = type;
     packet.value = value;
-    return GFL_NetSendCommandToMachine(handle, CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_PACKET, sizeof(CtvtCommPacket),
-                                       &packet, TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(handle, XTRANSCEIVER_COMM_COMM_SEND_ALL, XTRANSCEIVER_COMM_COMM_COMMAND_PACKET,
+                                       sizeof(XtransceiverCommCommPacket), &packet, TRUE, FALSE, FALSE);
 }
 
-BOOL CtvtComm_SendPacketAll(CommTvtWork *sys, CtvtComm *comm, u8 type, u32 value) {
+BOOL XtransceiverCommComm_SendPacketAll(CommTvtWork *sys, CtvtComm *comm, u8 type, u32 value) {
     NetHandle *handle = NetHandle_GetOwn();
-    CtvtCommPacket packet;
+    XtransceiverCommCommPacket packet;
 
     packet.type = type;
     packet.value = value;
-    return GFL_NetSendCommandToMachine(handle, CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_PACKET, sizeof(CtvtCommPacket),
-                                       &packet, TRUE, TRUE, FALSE);
+    return GFL_NetSendCommandToMachine(handle, XTRANSCEIVER_COMM_COMM_SEND_ALL, XTRANSCEIVER_COMM_COMM_COMMAND_PACKET,
+                                       sizeof(XtransceiverCommCommPacket), &packet, TRUE, TRUE, FALSE);
 }
 
-BOOL CtvtComm_SendPacketData(CommTvtWork *sys, CtvtComm *comm, u8 type, const void *value) {
+BOOL XtransceiverCommComm_SendPacketData(CommTvtWork *sys, CtvtComm *comm, u8 type, const void *value) {
     NetHandle *handle = NetHandle_GetOwn();
-    CtvtCommPacket packet;
+    XtransceiverCommCommPacket packet;
 
     packet.type = type;
     MI_CpuCopy8(value, &packet.value, sizeof(packet.value));
-    return GFL_NetSendCommandToMachine(handle, CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_PACKET, sizeof(CtvtCommPacket),
-                                       &packet, TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(handle, XTRANSCEIVER_COMM_COMM_SEND_ALL, XTRANSCEIVER_COMM_COMM_COMMAND_PACKET,
+                                       sizeof(XtransceiverCommCommPacket), &packet, TRUE, FALSE, FALSE);
 }
 
-static void CtvtComm_RecvPacket(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvPacket(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
-    const CtvtCommPacket *packet = data;
+    const XtransceiverCommCommPacket *packet = data;
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     switch (packet->type) {
-    case CTVT_PACKET_READY:
+    case XTRANSCEIVER_COMM_PACKET_READY:
         if (netId != selfNetId) {
             comm->photoReadyMask |= 1 << netId;
         }
         break;
-    case CTVT_PACKET_TALKER: {
+    case XTRANSCEIVER_COMM_PACKET_TALKER: {
         u32 talker = packet->value;
 
         comm->talker = talker;
-        if (talker != CTVT_COMM_NONE) {
-            CommTvt_PlaceSlotMarker(comm->sys, talker);
+        if (talker != XTRANSCEIVER_COMM_COMM_NONE) {
+            CommXtransceiver_PlaceSlotMarker(comm->sys, talker);
         } else {
-            CtvtMic *mic = CommTvt_GetMic(comm->sys);
+            CtvtMic *mic = CommXtransceiver_GetMicrophone(comm->sys);
 
-            CommTvt_HideSlotMarker(comm->sys);
-            CtvtMic_StopPlaying(mic);
+            CommXtransceiver_HideSlotMarker(comm->sys);
+            XtransceiverCommMicrophone_StopPlaying(mic);
         }
         break;
     }
-    case CTVT_PACKET_DRAW_INDEX:
-        DrawSystem_SetWriteIndex(CommTvt_GetDrawSystem(comm->sys), packet->value);
-        CommTvt_SetInputLocked(comm->sys, FALSE);
+    case XTRANSCEIVER_COMM_PACKET_DRAW_INDEX:
+        DrawSystem_SetWriteIndex(CommXtransceiver_GetDrawSystem(comm->sys), packet->value);
+        CommXtransceiver_SetInputLocked(comm->sys, FALSE);
         break;
-    case CTVT_PACKET_ZOOM: {
-        CtvtCamera *camera = CommTvt_GetCamera(comm->sys);
+    case XTRANSCEIVER_COMM_PACKET_ZOOM: {
+        CtvtCamera *camera = CommXtransceiver_GetCamera(comm->sys);
         BOOL zoomed = packet->value;
 
-        if (zoomed != CommTvt_IsZoomed(comm->sys)) {
-            CommTvt_SetZoomed(comm->sys, zoomed);
-            CtvtCamera_Redraw(comm->sys, camera, TRUE, FALSE);
+        if (zoomed != CommXtransceiver_IsZoomed(comm->sys)) {
+            CommXtransceiver_SetZoomed(comm->sys, zoomed);
+            XtransceiverCommCamera_Redraw(comm->sys, camera, TRUE, FALSE);
         }
         break;
     }
-    case CTVT_PACKET_ALLOW_DRAW:
+    case XTRANSCEIVER_COMM_PACKET_ALLOW_DRAW:
         if (netId != selfNetId) {
             comm->canSendDraw = TRUE;
         }
         break;
-    case CTVT_PACKET_ALLOW_VOICE:
+    case XTRANSCEIVER_COMM_PACKET_ALLOW_VOICE:
         if (netId != selfNetId) {
             comm->canSendVoice = TRUE;
         }
         break;
-    case CTVT_PACKET_REQUEST_TALK:
+    case XTRANSCEIVER_COMM_PACKET_REQUEST_TALK:
         if (selfNetId == 0) {
             comm->members[netId].wantsToTalk = TRUE;
             comm->talkRequestsChanged = TRUE;
         }
         break;
-    case CTVT_PACKET_PLAY_VOICE: {
-        CtvtMic *mic = CommTvt_GetMic(comm->sys);
+    case XTRANSCEIVER_COMM_PACKET_PLAY_VOICE: {
+        CtvtMic *mic = CommXtransceiver_GetMicrophone(comm->sys);
 
         // The voice was decoded into voiceBuffer, but the packet buffer is what is played
         if (netId == selfNetId) {
-            CtvtMic_Play(mic, comm->voicePacket, comm->voiceSize, 0, comm->voiceSpeed);
+            XtransceiverCommMicrophone_Play(mic, comm->voicePacket, comm->voiceSize, 0, comm->voiceSpeed);
         } else {
-            CtvtMic_Play(mic, comm->voicePacket, comm->voiceSize, 127, comm->voiceSpeed);
+            XtransceiverCommMicrophone_Play(mic, comm->voicePacket, comm->voiceSize, 127, comm->voiceSpeed);
         }
         break;
     }
-    case CTVT_PACKET_CANCEL_TALK:
+    case XTRANSCEIVER_COMM_PACKET_CANCEL_TALK:
         if (selfNetId == 0) {
             comm->members[netId].wantsToTalk = FALSE;
             comm->talkRequestsChanged = TRUE;
         }
-        CommTvt_HideSlotMarker(comm->sys);
+        CommXtransceiver_HideSlotMarker(comm->sys);
         break;
-    case CTVT_PACKET_TALK_DONE:
+    case XTRANSCEIVER_COMM_PACKET_TALK_DONE:
         if (netId == comm->talker) {
             comm->talkRequestsChanged = TRUE;
         }
-        CommTvt_HideSlotMarker(comm->sys);
+        CommXtransceiver_HideSlotMarker(comm->sys);
         break;
-    case CTVT_PACKET_GAME_INVITE:
+    case XTRANSCEIVER_COMM_PACKET_GAME_INVITE:
         if (selfNetId != 0) {
-            CtvtTalk *talk = CommTvt_GetTalk(comm->sys);
+            CtvtTalk *talk = CommXtransceiver_GetTalk(comm->sys);
 
-            CtvtGame_SetType(CommTvt_GetGame(comm->sys), packet->value);
-            CtvtTalk_SetGameInvited(talk, TRUE);
+            XtransceiverCommGame_SetType(CommXtransceiver_GetGame(comm->sys), packet->value);
+            XtransceiverCommTalk_SetGameInvited(talk, TRUE);
         }
         break;
-    case CTVT_PACKET_GAME_JOIN:
+    case XTRANSCEIVER_COMM_PACKET_GAME_JOIN:
         if (selfNetId == 0) {
-            CtvtTalk_SetJoined(CommTvt_GetTalk(comm->sys), netId);
+            XtransceiverCommTalk_SetJoined(CommXtransceiver_GetTalk(comm->sys), netId);
         }
         break;
-    case CTVT_PACKET_GAME_CANCEL_REQUEST:
+    case XTRANSCEIVER_COMM_PACKET_GAME_CANCEL_REQUEST:
         if (selfNetId == 0) {
-            CtvtTalk_SetGameCancelRequested(CommTvt_GetTalk(comm->sys), TRUE);
+            XtransceiverCommTalk_SetGameCancelRequested(CommXtransceiver_GetTalk(comm->sys), TRUE);
         }
         break;
-    case CTVT_PACKET_GAME_STARTING:
+    case XTRANSCEIVER_COMM_PACKET_GAME_STARTING:
         if (selfNetId != 0) {
-            CtvtTalk_SetGameStarting(CommTvt_GetTalk(comm->sys), TRUE);
+            XtransceiverCommTalk_SetGameStarting(CommXtransceiver_GetTalk(comm->sys), TRUE);
         }
         if (netId == 0) {
             MI_CpuCopy8(packet, comm->gameCharacters, sizeof(comm->gameCharacters));
         }
         break;
-    case CTVT_PACKET_GAME_CANCEL:
+    case XTRANSCEIVER_COMM_PACKET_GAME_CANCEL:
         if (selfNetId != 0) {
-            CtvtTalk_SetGameCancelled(CommTvt_GetTalk(comm->sys), TRUE);
+            XtransceiverCommTalk_SetGameCancelled(CommXtransceiver_GetTalk(comm->sys), TRUE);
         }
         break;
-    case CTVT_PACKET_GAME_READY:
+    case XTRANSCEIVER_COMM_PACKET_GAME_READY:
         if (selfNetId == 0) {
-            CtvtTalk_SetReady(CommTvt_GetTalk(comm->sys), netId);
+            XtransceiverCommTalk_SetReady(CommXtransceiver_GetTalk(comm->sys), netId);
         }
         break;
-    case CTVT_PACKET_GAME_START:
+    case XTRANSCEIVER_COMM_PACKET_GAME_START:
         if (selfNetId != 0) {
-            CtvtTalk_SetGameStart(CommTvt_GetTalk(comm->sys), TRUE);
+            XtransceiverCommTalk_SetGameStart(CommXtransceiver_GetTalk(comm->sys), TRUE);
         }
         break;
-    case CTVT_PACKET_EXIT:
-        CommTvt_SetEndRequested(comm->sys, TRUE);
+    case XTRANSCEIVER_COMM_PACKET_EXIT:
+        CommXtransceiver_SetEndRequested(comm->sys, TRUE);
         break;
     }
 }
 
-BOOL CtvtComm_SendVoice(CommTvtWork *sys, CtvtComm *comm, CtvtVoicePacket *packet) {
-    BOOL sent = GFL_NetSendCommandToMachine(NetHandle_GetOwn(), CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_VOICE,
-                                            packet->size + 8, packet, TRUE, FALSE, TRUE);
+BOOL XtransceiverCommComm_SendVoice(CommTvtWork *sys, CtvtComm *comm, XtransceiverCommVoicePacket *packet) {
+    BOOL sent =
+        GFL_NetSendCommandToMachine(NetHandle_GetOwn(), XTRANSCEIVER_COMM_COMM_SEND_ALL,
+                                    XTRANSCEIVER_COMM_COMM_COMMAND_VOICE, packet->size + 8, packet, TRUE, FALSE, TRUE);
 
     if (sent) {
         comm->voiceBusy = TRUE;
@@ -1005,27 +1023,28 @@ BOOL CtvtComm_SendVoice(CommTvtWork *sys, CtvtComm *comm, CtvtVoicePacket *packe
     return sent;
 }
 
-static void *CtvtComm_GetVoiceBuffer(int netId, void *work, int size) {
+static void *XtransceiverCommComm_GetVoiceBuffer(int netId, void *work, int size) {
     CtvtComm *comm = work;
 
     comm->voiceBusy = TRUE;
-    MIi_CpuClear32(0, comm->voicePacket, sizeof(CtvtVoicePacket));
+    MIi_CpuClear32(0, comm->voicePacket, sizeof(XtransceiverCommVoicePacket));
     return comm->voicePacket;
 }
 
-static void CtvtComm_RecvVoice(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvVoice(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
-    CtvtMic *mic = CommTvt_GetMic(comm->sys);
-    CtvtVoicePacket *packet = comm->voicePacket;
+    CtvtMic *mic = CommXtransceiver_GetMicrophone(comm->sys);
+    XtransceiverCommVoicePacket *packet = comm->voicePacket;
     s8 *voice = packet->data;
 
     GFL_NetGetHandleNetId(NetHandle_GetOwn());
     if (packet->chunk == 0) {
         Adpcm_ResetDecoder();
-        MIi_CpuClear32(0, comm->voiceBuffer, CTVT_COMM_VOICE_BUFFER_SIZE);
+        MIi_CpuClear32(0, comm->voiceBuffer, XTRANSCEIVER_COMM_COMM_VOICE_BUFFER_SIZE);
     }
-    CtvtMic_Decode(mic, voice, (s16 *)((u8 *)comm->voiceBuffer + packet->chunk * CTVT_COMM_VOICE_CHUNK_SIZE),
-                   packet->size);
+    XtransceiverCommMicrophone_Decode(
+        mic, voice, (s16 *)((u8 *)comm->voiceBuffer + packet->chunk * XTRANSCEIVER_COMM_COMM_VOICE_CHUNK_SIZE),
+        packet->size);
     if (packet->isLast == TRUE) {
         // The playback speeds, 1.0 at 0x8000
         u16 speeds[] = { 0x4000, 0x5000, 0x6000, 0x7000, 0x8000, 0x9000, 0xa000, 0xb000, 0xc000 };
@@ -1037,26 +1056,27 @@ static void CtvtComm_RecvVoice(int netId, int size, const void *data, void *work
     comm->voiceBusy = FALSE;
 }
 
-static BOOL CtvtComm_SendDraw(CommTvtWork *sys, CtvtComm *comm) {
+static BOOL XtransceiverCommComm_SendDraw(CommTvtWork *sys, CtvtComm *comm) {
     NetHandle *handle = NetHandle_GetOwn();
     u8 count;
     BOOL sent;
 
     if (comm->drawReadIndex > comm->drawWriteIndex) {
-        count = CTVT_COMM_DRAW_QUEUE_SIZE - comm->drawReadIndex;
+        count = XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE - comm->drawReadIndex;
     } else {
         count = comm->drawWriteIndex - comm->drawReadIndex;
     }
-    if (count > CTVT_COMM_DRAW_SEND_MAX) {
-        count = CTVT_COMM_DRAW_SEND_MAX;
+    if (count > XTRANSCEIVER_COMM_COMM_DRAW_SEND_MAX) {
+        count = XTRANSCEIVER_COMM_COMM_DRAW_SEND_MAX;
     }
     if (count != 0) {
-        sent = GFL_NetSendCommandToMachine(handle, CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_DRAW, count * sizeof(DrawCommand),
-                                           &comm->drawQueue[comm->drawReadIndex], TRUE, TRUE, FALSE);
+        sent = GFL_NetSendCommandToMachine(handle, XTRANSCEIVER_COMM_COMM_SEND_ALL, XTRANSCEIVER_COMM_COMM_COMMAND_DRAW,
+                                           count * sizeof(DrawCommand), &comm->drawQueue[comm->drawReadIndex], TRUE,
+                                           TRUE, FALSE);
         if (sent) {
             comm->drawReadIndex += count;
-            if (comm->drawReadIndex >= CTVT_COMM_DRAW_QUEUE_SIZE) {
-                comm->drawReadIndex -= CTVT_COMM_DRAW_QUEUE_SIZE;
+            if (comm->drawReadIndex >= XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE) {
+                comm->drawReadIndex -= XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE;
             }
         }
         return sent;
@@ -1064,9 +1084,9 @@ static BOOL CtvtComm_SendDraw(CommTvtWork *sys, CtvtComm *comm) {
     return TRUE;
 }
 
-static void CtvtComm_RecvDraw(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvDraw(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
-    DrawSystem *drawSystem = CommTvt_GetDrawSystem(comm->sys);
+    DrawSystem *drawSystem = CommXtransceiver_GetDrawSystem(comm->sys);
     u8 count = size / sizeof(DrawCommand);
     u8 i;
 
@@ -1076,118 +1096,120 @@ static void CtvtComm_RecvDraw(int netId, int size, const void *data, void *work,
     }
 }
 
-static BOOL CtvtComm_SendInfo(CommTvtWork *sys, CtvtComm *comm) {
-    CtvtCommMemberInfo *info = CtvtComm_GetSelfInfo(sys, comm);
+static BOOL XtransceiverCommComm_SendInfo(CommTvtWork *sys, CtvtComm *comm) {
+    CtvtCommMemberInfo *info = XtransceiverCommComm_GetSelfInfo(sys, comm);
 
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_INFO,
-                                       sizeof(CtvtCommMemberInfo), info, TRUE, TRUE, TRUE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), XTRANSCEIVER_COMM_COMM_SEND_ALL,
+                                       XTRANSCEIVER_COMM_COMM_COMMAND_INFO, sizeof(CtvtCommMemberInfo), info, TRUE,
+                                       TRUE, TRUE);
 }
 
-static void CtvtComm_RecvInfo(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvInfo(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
 
     if (comm->members[netId].infoReceived == FALSE) {
         comm->members[netId].infoReceived = TRUE;
-        CommTvt_ClearNameWindows(comm->sys);
+        CommXtransceiver_ClearNameWindows(comm->sys);
     }
 }
 
-static void *CtvtComm_GetInfoBuffer(int netId, void *work, int size) {
+static void *XtransceiverCommComm_GetInfoBuffer(int netId, void *work, int size) {
     CtvtComm *comm = work;
 
-    return CtvtComm_GetMemberInfo(comm->sys, comm, netId);
+    return XtransceiverCommComm_GetMemberInfo(comm->sys, comm, netId);
 }
 
-static void CtvtComm_UpdateGame(CommTvtWork *sys, CtvtComm *comm) {
-    CtvtGame *game = CommTvt_GetGame(sys);
+static void XtransceiverCommComm_UpdateGame(CommTvtWork *sys, CtvtComm *comm) {
+    CtvtGame *game = CommXtransceiver_GetGame(sys);
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     BOOL packetSent = FALSE;
 
     u8 count = GFL_NetGetNegotiatedCount();
 
     if (comm->memberCount != count) {
-        CommTvt_SetErrorShown(sys);
+        CommXtransceiver_SetErrorShown(sys);
         return;
     }
-    if (selfNetId == 0 && CtvtGame_IsPlaying(game) == TRUE) {
-        comm->gamePacket.frame = CtvtGame_GetHostFrame(game);
+    if (selfNetId == 0 && XtransceiverCommGame_IsPlaying(game) == TRUE) {
+        comm->gamePacket.frame = XtransceiverCommGame_GetHostFrame(game);
     }
     if (comm->memberCount > 1) {
-        if (comm->sendGameCommand == TRUE && CtvtComm_SendGameCommand(sys, comm) == TRUE) {
+        if (comm->sendGameCommand == TRUE && XtransceiverCommComm_SendGameCommand(sys, comm) == TRUE) {
             comm->sendGameCommand = FALSE;
         }
-        if (comm->sendGamePacket == TRUE && CtvtComm_SendGamePacket(sys, comm) == TRUE) {
+        if (comm->sendGamePacket == TRUE && XtransceiverCommComm_SendGamePacket(sys, comm) == TRUE) {
             comm->sendGamePacket = FALSE;
             packetSent = TRUE;
         }
-        if (comm->sendGameData == TRUE && CtvtComm_SendGameData(sys, comm) == TRUE) {
+        if (comm->sendGameData == TRUE && XtransceiverCommComm_SendGameData(sys, comm) == TRUE) {
             comm->sendGameData = FALSE;
         }
     }
-    if (selfNetId == 0 && CtvtGame_IsPlaying(game) == TRUE && packetSent == FALSE) {
+    if (selfNetId == 0 && XtransceiverCommGame_IsPlaying(game) == TRUE && packetSent == FALSE) {
         comm->gamePacket.type = 2;
-        CtvtComm_SendGamePacket(sys, comm);
+        XtransceiverCommComm_SendGamePacket(sys, comm);
     }
 }
 
-void CtvtComm_QueueGameCommand(CommTvtWork *sys, CtvtComm *comm, u16 command) {
+void XtransceiverCommComm_QueueGameCommand(CommTvtWork *sys, CtvtComm *comm, u16 command) {
     comm->sendGameCommand = TRUE;
     comm->gameCommand = command;
 }
 
-static BOOL CtvtComm_SendGameCommand(CommTvtWork *sys, CtvtComm *comm) {
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_GAME_COMMAND,
-                                       sizeof(comm->gameCommand), &comm->gameCommand, TRUE, FALSE, FALSE);
+static BOOL XtransceiverCommComm_SendGameCommand(CommTvtWork *sys, CtvtComm *comm) {
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), XTRANSCEIVER_COMM_COMM_SEND_ALL,
+                                       XTRANSCEIVER_COMM_COMM_COMMAND_GAME_COMMAND, sizeof(comm->gameCommand),
+                                       &comm->gameCommand, TRUE, FALSE, FALSE);
 }
 
-static void CtvtComm_RecvGameCommand(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvGameCommand(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
     const u16 *command = data;
-    CtvtGame *game = CommTvt_GetGame(comm->sys);
+    CtvtGame *game = CommXtransceiver_GetGame(comm->sys);
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     switch (*command) {
-    case CTVT_GAME_COMMAND_JOIN:
+    case XTRANSCEIVER_COMM_GAME_COMMAND_JOIN:
         if (selfNetId == 0) {
-            CtvtGame_SetJoined(game, netId);
+            XtransceiverCommGame_SetJoined(game, netId);
         }
         break;
-    case CTVT_GAME_COMMAND_CHILD_QUIT:
+    case XTRANSCEIVER_COMM_GAME_COMMAND_CHILD_QUIT:
         if (selfNetId == 0) {
-            CtvtGame_SetChildQuit(game, TRUE);
+            XtransceiverCommGame_SetChildQuit(game, TRUE);
         }
         break;
-    case CTVT_GAME_COMMAND_ALL_JOINED:
+    case XTRANSCEIVER_COMM_GAME_COMMAND_ALL_JOINED:
         if (selfNetId != 0) {
-            CtvtGame_SetAllJoined(game, TRUE);
+            XtransceiverCommGame_SetAllJoined(game, TRUE);
         }
         break;
-    case CTVT_GAME_COMMAND_HOST_QUIT:
+    case XTRANSCEIVER_COMM_GAME_COMMAND_HOST_QUIT:
         if (selfNetId != 0) {
-            CtvtGame_SetHostQuit(game, TRUE);
+            XtransceiverCommGame_SetHostQuit(game, TRUE);
         }
         break;
-    case CTVT_GAME_COMMAND_READY:
+    case XTRANSCEIVER_COMM_GAME_COMMAND_READY:
         if (selfNetId == 0) {
-            CtvtGame_SetReady(game, netId);
+            XtransceiverCommGame_SetReady(game, netId);
         }
         break;
-    case CTVT_GAME_COMMAND_REPLAY:
+    case XTRANSCEIVER_COMM_GAME_COMMAND_REPLAY:
         if (selfNetId != 0) {
-            CtvtGame_SetReplayStarted(game, TRUE);
+            XtransceiverCommGame_SetReplayStarted(game, TRUE);
         }
         break;
     }
 }
 
-void CtvtComm_QueueGamePacket(CtvtComm *comm, CtvtGamePacket packet, u8 type) {
+void XtransceiverCommComm_QueueGamePacket(CtvtComm *comm, XtransceiverCommGamePacket packet, u8 type) {
     u8 i;
 
     comm->sendGamePacket = TRUE;
-    if (type == CTVT_GAME_PACKET_GROW_BALLOONS && packet.frame == comm->gamePacket.frame) {
+    if (type == XTRANSCEIVER_COMM_GAME_PACKET_GROW_BALLOONS && packet.frame == comm->gamePacket.frame) {
         packet.mask |= comm->gamePacket.mask;
     }
-    if (type == CTVT_GAME_PACKET_HITS && packet.frame == comm->gamePacket.frame) {
+    if (type == XTRANSCEIVER_COMM_GAME_PACKET_HITS && packet.frame == comm->gamePacket.frame) {
         for (i = 0; i < 4; i++) {
             if (!(packet.mask & (1 << i))) {
                 packet.values[i] = comm->gamePacket.values[i];
@@ -1199,85 +1221,86 @@ void CtvtComm_QueueGamePacket(CtvtComm *comm, CtvtGamePacket packet, u8 type) {
     comm->gamePacket.type = type;
 }
 
-static BOOL CtvtComm_SendGamePacket(CommTvtWork *sys, CtvtComm *comm) {
-    BOOL sent = GFL_NetSendCommandToMachine(NetHandle_GetOwn(), CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_GAME_PACKET,
-                                            sizeof(CtvtGamePacket), &comm->gamePacket, TRUE, TRUE, FALSE);
+static BOOL XtransceiverCommComm_SendGamePacket(CommTvtWork *sys, CtvtComm *comm) {
+    BOOL sent = GFL_NetSendCommandToMachine(NetHandle_GetOwn(), XTRANSCEIVER_COMM_COMM_SEND_ALL,
+                                            XTRANSCEIVER_COMM_COMM_COMMAND_GAME_PACKET,
+                                            sizeof(XtransceiverCommGamePacket), &comm->gamePacket, TRUE, TRUE, FALSE);
 
     if (sent) {
-        MI_CpuFill8(&comm->gamePacket, 0, sizeof(CtvtGamePacket));
+        MI_CpuFill8(&comm->gamePacket, 0, sizeof(XtransceiverCommGamePacket));
     }
     return sent;
 }
 
-static void CtvtComm_RecvGamePacket(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvGamePacket(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
-    const CtvtGamePacket *packet = data;
-    CtvtGame *game = CommTvt_GetGame(comm->sys);
+    const XtransceiverCommGamePacket *packet = data;
+    CtvtGame *game = CommXtransceiver_GetGame(comm->sys);
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
-    if (CommTvt_IsErrorShown(comm->sys) == TRUE) {
+    if (CommXtransceiver_IsErrorShown(comm->sys) == TRUE) {
         return;
     }
-    if (netId == 0 && CtvtGame_IsPlaying(game) == TRUE) {
-        CtvtGame_SetFrame(game, packet->frame);
+    if (netId == 0 && XtransceiverCommGame_IsPlaying(game) == TRUE) {
+        XtransceiverCommGame_SetFrame(game, packet->frame);
     }
     switch (packet->type) {
-    case CTVT_GAME_PACKET_SPAWN_TARGET:
-        CtvtGame_SpawnTarget(game, packet->target);
+    case XTRANSCEIVER_COMM_GAME_PACKET_SPAWN_TARGET:
+        XtransceiverCommGame_SpawnTarget(game, packet->target);
         break;
-    case CTVT_GAME_PACKET_SEED:
+    case XTRANSCEIVER_COMM_GAME_PACKET_SEED:
         if (netId == 0) {
-            CtvtGame_SetSeed(game, packet->value);
+            XtransceiverCommGame_SetSeed(game, packet->value);
         }
         break;
-    case CTVT_GAME_PACKET_TOUCH:
-        if (selfNetId == 0 && CtvtGame_IsPlaying(game) == TRUE) {
-            CtvtGame_CheckTouch(comm, game, packet, netId);
+    case XTRANSCEIVER_COMM_GAME_PACKET_TOUCH:
+        if (selfNetId == 0 && XtransceiverCommGame_IsPlaying(game) == TRUE) {
+            XtransceiverCommGame_CheckTouch(comm, game, packet, netId);
         }
         break;
-    case CTVT_GAME_PACKET_HITS:
-        CtvtGame_ApplyHits(game, packet, packet->mask);
+    case XTRANSCEIVER_COMM_GAME_PACKET_HITS:
+        XtransceiverCommGame_ApplyHits(game, packet, packet->mask);
         break;
-    case CTVT_GAME_PACKET_PUMP:
+    case XTRANSCEIVER_COMM_GAME_PACKET_PUMP:
         if (selfNetId == 0) {
-            CtvtGame_CountPump(comm, game, FALSE, netId);
+            XtransceiverCommGame_CountPump(comm, game, FALSE, netId);
         }
         break;
-    case CTVT_GAME_PACKET_PUMP_BIG:
+    case XTRANSCEIVER_COMM_GAME_PACKET_PUMP_BIG:
         if (selfNetId == 0) {
-            CtvtGame_CountPump(comm, game, TRUE, netId);
+            XtransceiverCommGame_CountPump(comm, game, TRUE, netId);
         }
         break;
-    case CTVT_GAME_PACKET_GROW_BALLOONS:
-        if (netId == 0 && CtvtGame_IsPlaying(game) == TRUE) {
-            CtvtGame_PumpBalloons(game, packet->mask);
+    case XTRANSCEIVER_COMM_GAME_PACKET_GROW_BALLOONS:
+        if (netId == 0 && XtransceiverCommGame_IsPlaying(game) == TRUE) {
+            XtransceiverCommGame_PumpBalloons(game, packet->mask);
         }
         break;
     }
 }
 
-void CtvtComm_QueueGameData(CtvtComm *comm, CtvtGameData data) {
+void XtransceiverCommComm_QueueGameData(CtvtComm *comm, XtransceiverCommGameData data) {
     comm->sendGameData = TRUE;
     comm->gameData = data;
 }
 
-void CtvtComm_ScanInvited(CommTvtWork *sys, CtvtComm *comm) {
-    WH_SetScanFilter(CtvtComm_FilterCall);
+void XtransceiverCommComm_ScanInvited(CommTvtWork *sys, CtvtComm *comm) {
+    WH_SetScanFilter(XtransceiverCommComm_FilterCall);
 }
 
-void CtvtComm_ScanAll(CommTvtWork *sys, CtvtComm *comm) {
-    WH_SetScanFilter(CtvtComm_FilterInvited);
+void XtransceiverCommComm_ScanAll(CommTvtWork *sys, CtvtComm *comm) {
+    WH_SetScanFilter(XtransceiverCommComm_FilterInvited);
 }
 
-void CtvtComm_ScanNone(CommTvtWork *sys, CtvtComm *comm) {
-    WH_SetScanFilter(CtvtComm_FilterNone);
+void XtransceiverCommComm_ScanNone(CommTvtWork *sys, CtvtComm *comm) {
+    WH_SetScanFilter(XtransceiverCommComm_FilterNone);
 }
 
-void CtvtComm_ResetSession(CommTvtWork *sys, CtvtComm *comm) {
+void XtransceiverCommComm_ResetSession(CommTvtWork *sys, CtvtComm *comm) {
     u8 i;
 
-    for (i = 0; i < CTVT_COMM_MEMBERS; i++) {
-        CtvtComm_ClearMember(sys, comm, &comm->members[i]);
+    for (i = 0; i < XTRANSCEIVER_COMM_COMM_MEMBERS; i++) {
+        XtransceiverCommComm_ClearMember(sys, comm, &comm->members[i]);
     }
     comm->memberCount = 1;
     comm->pictureBufferMask = 0;
@@ -1295,87 +1318,88 @@ void CtvtComm_ResetSession(CommTvtWork *sys, CtvtComm *comm) {
     comm->sendAllowDraw = FALSE;
     comm->canSendVoice = TRUE;
     comm->sendAllowVoice = FALSE;
-    comm->nextTalker = CTVT_COMM_NONE;
-    WH_SetScanFilter(CtvtComm_FilterInvited);
-    CtvtComm_UpdateMembers(sys, comm);
+    comm->nextTalker = XTRANSCEIVER_COMM_COMM_NONE;
+    WH_SetScanFilter(XtransceiverCommComm_FilterInvited);
+    XtransceiverCommComm_UpdateMembers(sys, comm);
 }
 
-static BOOL CtvtComm_SendGameData(CommTvtWork *sys, CtvtComm *comm) {
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), CTVT_COMM_SEND_ALL, CTVT_COMM_CMD_GAME_DATA,
-                                       sizeof(CtvtGameData), &comm->gameData, TRUE, TRUE, FALSE);
+static BOOL XtransceiverCommComm_SendGameData(CommTvtWork *sys, CtvtComm *comm) {
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), XTRANSCEIVER_COMM_COMM_SEND_ALL,
+                                       XTRANSCEIVER_COMM_COMM_COMMAND_GAME_DATA, sizeof(XtransceiverCommGameData),
+                                       &comm->gameData, TRUE, TRUE, FALSE);
 }
 
-static void CtvtComm_RecvGameData(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void XtransceiverCommComm_RecvGameData(int netId, int size, const void *data, void *work, NetHandle *handle) {
     CtvtComm *comm = work;
-    CtvtGame *game = CommTvt_GetGame(comm->sys);
+    CtvtGame *game = CommXtransceiver_GetGame(comm->sys);
 
     GFL_NetGetHandleNetId(NetHandle_GetOwn());
     if (netId == 0) {
-        CtvtGame_SetScores(game, data);
+        XtransceiverCommGame_SetScores(game, data);
     }
 }
 
-void CtvtComm_StartSync(CommTvtWork *sys, CtvtComm *comm, int no) {
+void XtransceiverCommComm_StartSync(CommTvtWork *sys, CtvtComm *comm, int no) {
     NetHandle_SendTimingPair(NetHandle_GetOwn(), no, 32);
 }
 
-BOOL CtvtComm_IsSynced(CommTvtWork *sys, CtvtComm *comm, int no) {
+BOOL XtransceiverCommComm_IsSynced(CommTvtWork *sys, CtvtComm *comm, int no) {
     return NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), no, 32);
 }
 
-u8 CtvtComm_GetSelfNetId(CommTvtWork *sys, CtvtComm *comm) {
+u8 XtransceiverCommComm_GetSelfNetId(CommTvtWork *sys, CtvtComm *comm) {
     return GFL_NetGetHandleNetId(NetHandle_GetOwn());
 }
 
-u8 CtvtComm_GetTalker(CommTvtWork *sys, CtvtComm *comm) {
+u8 XtransceiverCommComm_GetTalker(CommTvtWork *sys, CtvtComm *comm) {
     return comm->talker;
 }
 
-u8 CtvtComm_GetGameCharacter(CommTvtWork *sys, CtvtComm *comm, u8 index) {
+u8 XtransceiverCommComm_GetGameCharacter(CommTvtWork *sys, CtvtComm *comm, u8 index) {
     return comm->gameCharacters[index];
 }
 
-BOOL CtvtComm_IsVoiceBusy(CommTvtWork *sys, CtvtComm *comm) {
+BOOL XtransceiverCommComm_IsVoiceBusy(CommTvtWork *sys, CtvtComm *comm) {
     return comm->voiceBusy;
 }
 
-CtvtCommBeacon *CtvtComm_GetBeacon(CommTvtWork *sys, CtvtComm *comm) {
+CtvtCommBeacon *XtransceiverCommComm_GetBeacon(CommTvtWork *sys, CtvtComm *comm) {
     return &comm->beacon;
 }
 
-CtvtVoicePacket *CtvtComm_GetVoicePacket(CommTvtWork *sys, CtvtComm *comm) {
+XtransceiverCommVoicePacket *XtransceiverCommComm_GetVoicePacket(CommTvtWork *sys, CtvtComm *comm) {
     return comm->voicePacket;
 }
 
-BOOL CtvtComm_IsMemberInfoReceived(CommTvtWork *sys, CtvtComm *comm, u8 member) {
+BOOL XtransceiverCommComm_IsMemberInfoReceived(CommTvtWork *sys, CtvtComm *comm, u8 member) {
     return comm->members[member].infoReceived;
 }
 
-CtvtCommMemberInfo *CtvtComm_GetMemberInfo(CommTvtWork *sys, CtvtComm *comm, u8 member) {
+CtvtCommMemberInfo *XtransceiverCommComm_GetMemberInfo(CommTvtWork *sys, CtvtComm *comm, u8 member) {
     return &comm->members[member].info;
 }
 
-CtvtCommMemberInfo *CtvtComm_GetSelfInfo(CommTvtWork *sys, CtvtComm *comm) {
+CtvtCommMemberInfo *XtransceiverCommComm_GetSelfInfo(CommTvtWork *sys, CtvtComm *comm) {
     return &comm->selfInfo;
 }
 
-BOOL CtvtComm_IsMemberActive(CommTvtWork *sys, CtvtComm *comm, u8 member) {
+BOOL XtransceiverCommComm_IsMemberActive(CommTvtWork *sys, CtvtComm *comm, u8 member) {
     return comm->members[member].active;
 }
 
-BOOL CtvtComm_HasMemberCamera(CommTvtWork *sys, CtvtComm *comm, u8 member) {
+BOOL XtransceiverCommComm_HasMemberCamera(CommTvtWork *sys, CtvtComm *comm, u8 member) {
     return comm->members[member].info.cameraEnabled;
 }
 
-BOOL CtvtComm_CanMemberExchangePhotos(CommTvtWork *sys, CtvtComm *comm, u8 member) {
+BOOL XtransceiverCommComm_CanMemberExchangePhotos(CommTvtWork *sys, CtvtComm *comm, u8 member) {
     return comm->members[member].info.canExchangePhotos;
 }
 
-DrawCommand *CtvtComm_GetDrawSlot(CommTvtWork *sys, CtvtComm *comm, BOOL *full) {
+DrawCommand *XtransceiverCommComm_GetDrawSlot(CommTvtWork *sys, CtvtComm *comm, BOOL *full) {
     u8 next = comm->drawWriteIndex + 1;
 
-    if (next >= CTVT_COMM_DRAW_QUEUE_SIZE) {
-        next -= CTVT_COMM_DRAW_QUEUE_SIZE;
+    if (next >= XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE) {
+        next -= XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE;
     }
     if (next == comm->drawReadIndex) {
         *full = TRUE;
@@ -1385,24 +1409,24 @@ DrawCommand *CtvtComm_GetDrawSlot(CommTvtWork *sys, CtvtComm *comm, BOOL *full) 
     return &comm->drawQueue[comm->drawWriteIndex];
 }
 
-void CtvtComm_CommitDrawSlot(CommTvtWork *sys, CtvtComm *comm) {
+void XtransceiverCommComm_CommitDrawSlot(CommTvtWork *sys, CtvtComm *comm) {
     comm->drawWriteIndex++;
-    if (comm->drawWriteIndex >= CTVT_COMM_DRAW_QUEUE_SIZE) {
-        comm->drawWriteIndex -= CTVT_COMM_DRAW_QUEUE_SIZE;
+    if (comm->drawWriteIndex >= XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE) {
+        comm->drawWriteIndex -= XTRANSCEIVER_COMM_COMM_DRAW_QUEUE_SIZE;
     }
 }
 
-void CtvtComm_StartInviteTimer(CommTvtWork *sys, CtvtComm *comm) {
-    comm->inviteTimer = CTVT_COMM_INVITE_FRAMES;
+void XtransceiverCommComm_StartInviteTimer(CommTvtWork *sys, CtvtComm *comm) {
+    comm->inviteTimer = XTRANSCEIVER_COMM_COMM_INVITE_FRAMES;
 }
 
-BOOL CtvtComm_IsInviteTimerDone(CommTvtWork *sys, CtvtComm *comm) {
+BOOL XtransceiverCommComm_IsInviteTimerDone(CommTvtWork *sys, CtvtComm *comm) {
     if (comm->inviteTimer == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL CtvtComm_CanSendVoice(CommTvtWork *sys, CtvtComm *comm) {
+BOOL XtransceiverCommComm_CanSendVoice(CommTvtWork *sys, CtvtComm *comm) {
     return comm->canSendVoice;
 }

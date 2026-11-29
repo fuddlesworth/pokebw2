@@ -65,7 +65,7 @@ void UnionChat_AppendLine(UnionSystem *unisys, UnionBeaconEntry *bpc, const u16 
             gameData = GSYS_GetGameData(unisys->param->gsys);
             wifiList = GameData_GetWifiList(gameData);
             rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
-            if (UnionEff_IsFriendBeacon(wifiList, &bpc->beacon) == TRUE) {
+            if (UnionEffect_IsFriendBeacon(wifiList, &bpc->beacon) == TRUE) {
                 visitor->subKind = UNION_CHAT_RELATION_FRIEND;
             } else if (Misc_IsMetTrainer(rival, bpc->beacon.trainerId) == TRUE) {
                 visitor->subKind = UNION_CHAT_RELATION_MET;

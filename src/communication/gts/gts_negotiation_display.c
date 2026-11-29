@@ -30,44 +30,44 @@
 #include "system/ui/ui_bmp_window_frame.h"
 #include "system/ui/ui_palette_anim.h"
 
-#define GTSNEGO_AVATAR_COUNT 16
-#define GTSNEGO_ARROW_COUNT 12
+#define GTS_NEGOTIATION_AVATAR_COUNT 16
+#define GTS_NEGOTIATION_ARROW_COUNT 12
 
 // The tiles of a row of the list of people, and what the list scrolls by a frame
-#define GTSNEGO_LIST_ROW_HEIGHT 6
-#define GTSNEGO_LIST_SCROLL_SPEED 8
+#define GTS_NEGOTIATION_LIST_ROW_HEIGHT 6
+#define GTS_NEGOTIATION_LIST_SCROLL_SPEED 8
 
 // The scroll bar: where its knob starts, and how far it moves
-#define GTSNEGO_KNOB_TOP 26
-#define GTSNEGO_KNOB_RANGE 132
+#define GTS_NEGOTIATION_KNOB_TOP 26
+#define GTS_NEGOTIATION_KNOB_RANGE 132
 
 // The actors' resources
 enum {
-    GTSNEGO_RES_PLTT_SUB,
-    GTSNEGO_RES_PLTT_MAIN,
-    GTSNEGO_RES_PLTT_AVATAR,
-    GTSNEGO_RES_PLTT_FOOTER,
-    GTSNEGO_RES_CHAR_SUB,
-    GTSNEGO_RES_CHAR_MAIN,
-    GTSNEGO_RES_CHAR_AVATAR,
-    GTSNEGO_RES_CHAR_FOOTER = GTSNEGO_RES_CHAR_AVATAR + GTSNEGO_AVATAR_COUNT,
-    GTSNEGO_RES_ANIM_SUB,
-    GTSNEGO_RES_ANIM_MAIN,
-    GTSNEGO_RES_ANIM_AVATAR,
-    GTSNEGO_RES_ANIM_FOOTER = GTSNEGO_RES_ANIM_AVATAR + GTSNEGO_AVATAR_COUNT,
-    GTSNEGO_RES_UNUSED,
-    GTSNEGO_RES_COUNT,
+    GTS_NEGOTIATION_RESOURCE_PLTT_SUB,
+    GTS_NEGOTIATION_RESOURCE_PLTT_MAIN,
+    GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR,
+    GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER,
+    GTS_NEGOTIATION_RESOURCE_CHAR_SUB,
+    GTS_NEGOTIATION_RESOURCE_CHAR_MAIN,
+    GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR,
+    GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER = GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + GTS_NEGOTIATION_AVATAR_COUNT,
+    GTS_NEGOTIATION_RESOURCE_ANIM_SUB,
+    GTS_NEGOTIATION_RESOURCE_ANIM_MAIN,
+    GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR,
+    GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER = GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + GTS_NEGOTIATION_AVATAR_COUNT,
+    GTS_NEGOTIATION_RESOURCE_UNUSED,
+    GTS_NEGOTIATION_RESOURCE_COUNT,
 };
 
 // The actors of the list of people: the scroll bar's knob and the two that are always there
 enum {
-    GTSNEGO_LIST_ACTOR_KNOB,
-    GTSNEGO_LIST_ACTOR_BAR,
-    GTSNEGO_LIST_ACTOR_HEADER,
-    GTSNEGO_LIST_ACTOR_COUNT,
+    GTS_NEGOTIATION_LIST_ACTOR_KNOB,
+    GTS_NEGOTIATION_LIST_ACTOR_BAR,
+    GTS_NEGOTIATION_LIST_ACTOR_HEADER,
+    GTS_NEGOTIATION_LIST_ACTOR_COUNT,
 };
 
-struct GtsNegoDisp {
+struct GtsNegotiationDisplay {
     // The characters of BG 4, BG 0 and BG 7
     u32 subChars;
     u32 mainChars;
@@ -75,15 +75,15 @@ struct GtsNegoDisp {
     TouchBar *touchBar;
     CellActorUnit *clUnit;
     TCB *vblankTask;
-    u32 res[GTSNEGO_RES_COUNT];
-    CellActor *arrows[GTSNEGO_ARROW_COUNT];
+    u32 res[GTS_NEGOTIATION_RESOURCE_COUNT];
+    CellActor *arrows[GTS_NEGOTIATION_ARROW_COUNT];
     HeapID heapId;
     BlinkPalAnm *blinkMain;
     BlinkPalAnm *blinkSub;
     // The list of people is scrolled in the V-blank: where it is, the way it goes and where it stops
     BOOL scrollPending;
     int listScroll;
-    int listScrollDir;
+    int listScrollDirection;
     int listScrollTarget;
     // The top screen's BG 2 scrolls while it searches
     int topScroll;
@@ -99,8 +99,8 @@ struct GtsNegoDisp {
     CellActor *cursor;
     CellActor *listFooter;
     u32 padding13C; // Never read or written
-    CellActor *listActors[GTSNEGO_LIST_ACTOR_COUNT];
-    CellActor *friendIcons[GTSNEGO_LIST_ROWS];
+    CellActor *listActors[GTS_NEGOTIATION_LIST_ACTOR_COUNT];
+    CellActor *friendIcons[GTS_NEGOTIATION_LIST_ROWS];
 };
 
 // Where the cursor goes for a GTSNEGO_CURSOR_*, with its animation there and that of a press
@@ -109,39 +109,43 @@ typedef struct {
     u8 x;
     u8 y;
     u8 pressAnim;
-} GtsNegoCursorPos;
+} GtsNegotiationCursorPosition;
 
-static void GtsNegoDisp_CreateBGs(GtsNegoDisp *disp);
-static void GtsNegoDisp_DimPalettes(GtsNegoDisp *disp, u32 vram, int *starts, int *counts, int count);
-static void GtsNegoDisp_DimPalettesVBlank(GtsNegoDisp *disp, u32 vram, int *starts, int *counts, int count);
-static void GtsNegoDisp_VBlank(TCB *tcb, void *work);
-static void GtsNegoDisp_LoadGraphics(GtsNegoDisp *disp);
-static void GtsNegoDisp_CreateCursor(GtsNegoDisp *disp);
-static void GtsNegoDisp_AddArrow(GtsNegoDisp *disp, int x, int y, BOOL right);
-static void GtsNegoDisp_DrawListRow(GtsNegoDisp *disp, int row);
-static void GtsNegoDisp_ClearListRow(GtsNegoDisp *disp, int row);
-static void GtsNegoDisp_CreateListFooter(GtsNegoDisp *disp);
-static void GtsNegoDisp_CreateListActors(GtsNegoDisp *disp, BOOL scrollable);
-static int GtsNegoDisp_GetKnobY(GtsNegoDisp *disp, int pos, int count);
-static int GtsNegoDisp_GetKnobPos(GtsNegoDisp *disp, int y, int count);
-static void GtsNegoDisp_OnSearchAnimEnd(u32 param, fx32 frame);
-static void GtsNegoDisp_CreateSearchActors(GtsNegoDisp *disp);
-static void GtsNegoDisp_FreeSearchActors(GtsNegoDisp *disp);
-static void GtsNegoDisp_UpdateTopScroll(GtsNegoDisp *disp);
+static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp);
+static void GtsNegotiationDisplay_DimPalettes(GtsNegotiationDisplay *disp, u32 vram, int *starts, int *counts,
+                                              int count);
+static void GtsNegotiationDisplay_DimPalettesVBlank(GtsNegotiationDisplay *disp, u32 vram, int *starts, int *counts,
+                                                    int count);
+static void GtsNegotiationDisplay_VBlank(TCB *tcb, void *work);
+static void GtsNegotiationDisplay_LoadGraphics(GtsNegotiationDisplay *disp);
+static void GtsNegotiationDisplay_CreateCursor(GtsNegotiationDisplay *disp);
+static void GtsNegotiationDisplay_AddArrow(GtsNegotiationDisplay *disp, int x, int y, BOOL right);
+static void GtsNegotiationDisplay_DrawListRow(GtsNegotiationDisplay *disp, int row);
+static void GtsNegotiationDisplay_ClearListRow(GtsNegotiationDisplay *disp, int row);
+static void GtsNegotiationDisplay_CreateListFooter(GtsNegotiationDisplay *disp);
+static void GtsNegotiationDisplay_CreateListActors(GtsNegotiationDisplay *disp, BOOL scrollable);
+static int GtsNegotiationDisplay_GetKnobY(GtsNegotiationDisplay *disp, int pos, int count);
+static int GtsNegotiationDisplay_GetKnobPosition(GtsNegotiationDisplay *disp, int y, int count);
+static void GtsNegotiationDisplay_OnSearchAnimEnd(u32 param, fx32 frame);
+static void GtsNegotiationDisplay_CreateSearchActors(GtsNegotiationDisplay *disp);
+static void GtsNegotiationDisplay_FreeSearchActors(GtsNegotiationDisplay *disp);
+static void GtsNegotiationDisplay_UpdateTopScroll(GtsNegotiationDisplay *disp);
 
-static const ClActSysSetup sGtsNegoDispClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 100, 100, 100, 100, 16, 16 };
+static const ClActSysSetup sGtsNegotiationDisplayCellActorSetup = { 0, 0,   0,   512, 4,   124, 4, 124,
+                                                                    0, 100, 100, 100, 100, 16,  16 };
 
 // The sub screen's OBJ extended palettes are in bank I (the SDK's GX_VRAM_SUB_OBJEXTPLTT_0_I)
-static BGSysVRAMConfig sGtsNegoDispVRAMConfig = {
+static BGSysVRAMConfig sGtsNegotiationDisplayVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_I,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static BGSysLCDConfig sGtsNegoDispLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static BGSysLCDConfig sGtsNegotiationDisplayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                          GX_BG0_AS_2D };
 
-GtsNegoDisp *GtsNegoDisp_Create(HeapID heapId, GameData *gameData) {
-    GtsNegoDisp *disp = GFL_HeapAllocate(heapId, sizeof(GtsNegoDisp), TRUE, "gtsnego_disp.c", 258);
+GtsNegotiationDisplay *GtsNegotiationDisplay_Create(HeapID heapId, GameData *gameData) {
+    GtsNegotiationDisplay *disp = GFL_HeapAllocate(heapId, sizeof(GtsNegotiationDisplay), TRUE, "gtsnego_disp.c", 258);
 
     disp->heapId = heapId;
     disp->gameData = gameData;
@@ -152,23 +156,23 @@ GtsNegoDisp *GtsNegoDisp_Create(HeapID heapId, GameData *gameData) {
     GXS_DispOn();
     GX_DispOn();
     GFL_BGSysCreate(disp->heapId);
-    ClActSys_Create(&sGtsNegoDispClActSetup, &sGtsNegoDispVRAMConfig, disp->heapId);
+    ClActSys_Create(&sGtsNegotiationDisplayCellActorSetup, &sGtsNegotiationDisplayVRAMConfig, disp->heapId);
     disp->clUnit = ClActUnit_Create(64, 0, disp->heapId);
-    GFL_BGSysSetVRAMBanks(&sGtsNegoDispVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sGtsNegoDispLCDConfig);
-    GtsNegoDisp_CreateBGs(disp);
-    GtsNegoDisp_LoadGraphics(disp);
-    disp->vblankTask = GFL_VBlankTCBAdd(GtsNegoDisp_VBlank, disp, 0);
+    GFL_BGSysSetVRAMBanks(&sGtsNegotiationDisplayVRAMConfig);
+    GFL_BGSysSetLCDConfig(&sGtsNegotiationDisplayLCDConfig);
+    GtsNegotiationDisplay_CreateBGs(disp);
+    GtsNegotiationDisplay_LoadGraphics(disp);
+    disp->vblankTask = GFL_VBlankTCBAdd(GtsNegotiationDisplay_VBlank, disp, 0);
     disp->objPalette = GFL_HeapAllocate(disp->heapId, 0x200, FALSE, "gtsnego_disp.c", 280);
     disp->bgPalette = GFL_HeapAllocate(disp->heapId, 0x200, FALSE, "gtsnego_disp.c", 281);
-    GtsNegoDisp_CreateCursor(disp);
-    GtsNegoDisp_CreateTouchBar(disp, 0);
+    GtsNegotiationDisplay_CreateCursor(disp);
+    GtsNegotiationDisplay_CreateTouchBar(disp, 0);
     GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
     GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_ALL);
     return disp;
 }
 
-void GtsNegoDisp_Main(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_Main(GtsNegotiationDisplay *disp) {
     ClActSys_Draw();
     if (disp->blinkMain != NULL) {
         BlinkPalAnm_Main(disp->blinkMain);
@@ -176,32 +180,32 @@ void GtsNegoDisp_Main(GtsNegoDisp *disp) {
     if (disp->blinkSub != NULL) {
         BlinkPalAnm_Main(disp->blinkSub);
     }
-    GtsNegoDisp_UpdateTopScroll(disp);
+    GtsNegotiationDisplay_UpdateTopScroll(disp);
 }
 
-void GtsNegoDisp_Free(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_Free(GtsNegotiationDisplay *disp) {
     int i;
 
     ClActor_Delete(disp->cursor);
-    GtsNegoDisp_FreeTouchBar(disp);
-    GtsNegoDisp_FreeListFooter(disp);
-    GtsNegoDisp_FreeListScreen(disp);
+    GtsNegotiationDisplay_FreeTouchBar(disp);
+    GtsNegotiationDisplay_FreeListFooter(disp);
+    GtsNegotiationDisplay_FreeListScreen(disp);
     GFL_HeapFree(disp->objPalette);
     GFL_HeapFree(disp->bgPalette);
-    GtsNegoDisp_FreeArrows(disp);
-    ClActSys_FreePltt(disp->res[GTSNEGO_RES_PLTT_SUB]);
-    ClActSys_FreePltt(disp->res[GTSNEGO_RES_PLTT_MAIN]);
-    ClActSys_FreeChars(disp->res[GTSNEGO_RES_CHAR_SUB]);
-    ClActSys_FreeChars(disp->res[GTSNEGO_RES_CHAR_MAIN]);
-    ClActSys_FreeCellAnims(disp->res[GTSNEGO_RES_ANIM_SUB]);
-    ClActSys_FreeCellAnims(disp->res[GTSNEGO_RES_ANIM_MAIN]);
-    ClActSys_FreePltt(disp->res[GTSNEGO_RES_PLTT_FOOTER]);
-    ClActSys_FreeChars(disp->res[GTSNEGO_RES_CHAR_FOOTER]);
-    ClActSys_FreeCellAnims(disp->res[GTSNEGO_RES_ANIM_FOOTER]);
-    ClActSys_FreePltt(disp->res[GTSNEGO_RES_PLTT_AVATAR]);
-    for (i = 0; i < GTSNEGO_AVATAR_COUNT; i++) {
-        ClActSys_FreeChars(disp->res[GTSNEGO_RES_CHAR_AVATAR + i]);
-        ClActSys_FreeCellAnims(disp->res[GTSNEGO_RES_ANIM_AVATAR + i]);
+    GtsNegotiationDisplay_FreeArrows(disp);
+    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB]);
+    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN]);
+    ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB]);
+    ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN]);
+    ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB]);
+    ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN]);
+    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER]);
+    ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER]);
+    ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER]);
+    ClActSys_FreePltt(disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR]);
+    for (i = 0; i < GTS_NEGOTIATION_AVATAR_COUNT; i++) {
+        ClActSys_FreeChars(disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + i]);
+        ClActSys_FreeCellAnims(disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + i]);
     }
     GFL_TCBRemove(disp->vblankTask);
     ClActUnit_Delete(disp->clUnit);
@@ -223,11 +227,11 @@ void GtsNegoDisp_Free(GtsNegoDisp *disp) {
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
 
-CellActorUnit *GtsNegoDisp_GetClActUnit(GtsNegoDisp *disp) {
+CellActorUnit *GtsNegotiationDisplay_GetCellActorUnit(GtsNegotiationDisplay *disp) {
     return disp->clUnit;
 }
 
-static void GtsNegoDisp_CreateBGs(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_CreateBGs(GtsNegotiationDisplay *disp) {
     {
         BGSetup setup = {
             0,
@@ -401,7 +405,8 @@ static void GtsNegoDisp_CreateBGs(GtsNegoDisp *disp) {
 
 // Dims count runs of palettes of the lower screen's OBJ or BG palettes (PALFADE_VRAM_*), each from a palette of
 // starts for as many as in counts
-static void GtsNegoDisp_DimPalettes(GtsNegoDisp *disp, u32 vram, int *starts, int *counts, int count) {
+static void GtsNegotiationDisplay_DimPalettes(GtsNegotiationDisplay *disp, u32 vram, int *starts, int *counts,
+                                              int count) {
     int i;
     PaletteFade *fade = PaletteFade_Create(disp->heapId);
     u8 *colors;
@@ -427,7 +432,8 @@ static void GtsNegoDisp_DimPalettes(GtsNegoDisp *disp, u32 vram, int *starts, in
 }
 
 // The same, with the palettes copied in the V-blank
-static void GtsNegoDisp_DimPalettesVBlank(GtsNegoDisp *disp, u32 vram, int *starts, int *counts, int count) {
+static void GtsNegotiationDisplay_DimPalettesVBlank(GtsNegotiationDisplay *disp, u32 vram, int *starts, int *counts,
+                                                    int count) {
     PaletteFade *fade = PaletteFade_Create(disp->heapId);
     u8 *colors;
     int i;
@@ -452,61 +458,61 @@ static void GtsNegoDisp_DimPalettesVBlank(GtsNegoDisp *disp, u32 vram, int *star
     PaletteFade_Free(fade);
 }
 
-void GtsNegoDisp_SetDim(GtsNegoDisp *disp, BOOL dim, u32 type) {
+void GtsNegotiationDisplay_SetDim(GtsNegotiationDisplay *disp, BOOL dim, u32 type) {
     if (dim) {
         MI_CpuCopy8((void *)HW_DB_OBJ_PLTT, disp->objPalette, 0x200);
         MI_CpuCopy8((void *)HW_DB_BG_PLTT, disp->bgPalette, 0x200);
         switch (type) {
-        case GTSNEGO_DIM_SEARCH: {
+        case GTS_NEGOTIATION_DIM_SEARCH: {
             int starts[] = { 0 };
             int counts[] = { 16 };
 
-            GtsNegoDisp_DimPalettes(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettes(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
             break;
         }
-        case GTSNEGO_DIM_ALL: {
+        case GTS_NEGOTIATION_DIM_ALL: {
             int starts[] = { 1 };
             int counts[] = { 15 };
 
-            GtsNegoDisp_DimPalettes(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettes(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
             break;
         }
-        case GTSNEGO_DIM_LIST_MENU: {
+        case GTS_NEGOTIATION_DIM_LIST_MENU: {
             int starts[] = { 0, 11 };
             int counts[] = { 10, 5 };
 
-            GtsNegoDisp_DimPalettes(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettes(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
             break;
         }
-        case GTSNEGO_DIM_MAIN_MENU: {
+        case GTS_NEGOTIATION_DIM_MAIN_MENU: {
             int starts[] = { 1 };
             int counts[] = { 15 };
 
-            GtsNegoDisp_DimPalettesVBlank(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettesVBlank(disp, PALFADE_VRAM_SUB_OBJ, starts, counts, NELEMS(starts));
             break;
         }
         }
         switch (type) {
-        case GTSNEGO_DIM_ALL:
-        case GTSNEGO_DIM_SEARCH: {
+        case GTS_NEGOTIATION_DIM_ALL:
+        case GTS_NEGOTIATION_DIM_SEARCH: {
             int starts[] = { 0, 11 };
             int counts[] = { 9, 4 };
 
-            GtsNegoDisp_DimPalettes(disp, PALFADE_VRAM_SUB_BG, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettes(disp, PALFADE_VRAM_SUB_BG, starts, counts, NELEMS(starts));
             break;
         }
-        case GTSNEGO_DIM_LIST_MENU: {
+        case GTS_NEGOTIATION_DIM_LIST_MENU: {
             int starts[] = { 0, 11 };
             int counts[] = { 9, 5 };
 
-            GtsNegoDisp_DimPalettes(disp, PALFADE_VRAM_SUB_BG, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettes(disp, PALFADE_VRAM_SUB_BG, starts, counts, NELEMS(starts));
             break;
         }
-        case GTSNEGO_DIM_MAIN_MENU: {
+        case GTS_NEGOTIATION_DIM_MAIN_MENU: {
             int starts[] = { 0, 11 };
             int counts[] = { 9, 4 };
 
-            GtsNegoDisp_DimPalettesVBlank(disp, PALFADE_VRAM_SUB_BG, starts, counts, NELEMS(starts));
+            GtsNegotiationDisplay_DimPalettesVBlank(disp, PALFADE_VRAM_SUB_BG, starts, counts, NELEMS(starts));
             break;
         }
         }
@@ -518,8 +524,8 @@ void GtsNegoDisp_SetDim(GtsNegoDisp *disp, BOOL dim, u32 type) {
     }
 }
 
-static void GtsNegoDisp_VBlank(TCB *tcb, void *work) {
-    GtsNegoDisp *disp = work;
+static void GtsNegotiationDisplay_VBlank(TCB *tcb, void *work) {
+    GtsNegotiationDisplay *disp = work;
 
     ClActSys_VBlank();
     if (disp->scrollPending) {
@@ -529,7 +535,7 @@ static void GtsNegoDisp_VBlank(TCB *tcb, void *work) {
     }
 }
 
-static void GtsNegoDisp_LoadGraphics(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_LoadGraphics(GtsNegotiationDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     int i = 0;
 
@@ -542,54 +548,60 @@ static void GtsNegoDisp_LoadGraphics(GtsNegoDisp *disp) {
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, disp->heapId);
     disp->mainChars = GFL_BGSysLoadArcNCGRDynamic(arc, 6, 0, 0, FALSE, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 12, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
-    disp->res[GTSNEGO_RES_CHAR_FOOTER] = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_SUB, disp->heapId);
-    disp->res[GTSNEGO_RES_PLTT_FOOTER] = ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0x140, 0, 1, disp->heapId);
-    disp->res[GTSNEGO_RES_ANIM_FOOTER] = ClActSys_LoadCellAnims(arc, 10, 22, disp->heapId);
-    disp->res[GTSNEGO_RES_CHAR_SUB] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_SUB, disp->heapId);
-    disp->res[GTSNEGO_RES_PLTT_SUB] = ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_SUB, 0x100, 0, 8, disp->heapId);
-    disp->res[GTSNEGO_RES_ANIM_SUB] = ClActSys_LoadCellAnims(arc, 11, 23, disp->heapId);
-    disp->res[GTSNEGO_RES_CHAR_MAIN] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_MAIN, disp->heapId);
-    disp->res[GTSNEGO_RES_PLTT_MAIN] = ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_MAIN, 0, 0, 8, disp->heapId);
-    disp->res[GTSNEGO_RES_ANIM_MAIN] = ClActSys_LoadCellAnims(arc, 11, 23, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER] = ClActSys_LoadChars(arc, 5, FALSE, CLACT_VRAM_SUB, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER] =
+        ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0x140, 0, 1, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER] = ClActSys_LoadCellAnims(arc, 10, 22, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_SUB, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB] =
+        ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_SUB, 0x100, 0, 8, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB] = ClActSys_LoadCellAnims(arc, 11, 23, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN] = ClActSys_LoadChars(arc, 7, FALSE, CLACT_VRAM_MAIN, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN] =
+        ClActSys_LoadPlttRange(arc, 2, CLACT_VRAM_MAIN, 0, 0, 8, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN] = ClActSys_LoadCellAnims(arc, 11, 23, disp->heapId);
     disp->blinkMain = BlinkPalAnm_Create(0, 16, 0, disp->heapId);
     BlinkPalAnm_SetPalBufferArcTool(disp->blinkMain, arc, 1, 0, 16);
     disp->blinkSub = BlinkPalAnm_Create(0, 16, 7, disp->heapId);
     BlinkPalAnm_SetPalBufferArcTool(disp->blinkSub, arc, 1, 0, 16);
     GFL_ArcToolFree(arc);
     arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, disp->heapId);
-    for (; i < GTSNEGO_AVATAR_COUNT; i++) {
-        disp->res[GTSNEGO_RES_CHAR_AVATAR + i] = ClActSys_LoadChars(arc, 1 + i, FALSE, CLACT_VRAM_SUB, disp->heapId);
-        disp->res[GTSNEGO_RES_ANIM_AVATAR + i] = ClActSys_LoadCellAnims(arc, 17 + i * 2, 18 + i * 2, disp->heapId);
+    for (; i < GTS_NEGOTIATION_AVATAR_COUNT; i++) {
+        disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + i] =
+            ClActSys_LoadChars(arc, 1 + i, FALSE, CLACT_VRAM_SUB, disp->heapId);
+        disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + i] =
+            ClActSys_LoadCellAnims(arc, 17 + i * 2, 18 + i * 2, disp->heapId);
     }
-    disp->res[GTSNEGO_RES_PLTT_AVATAR] = ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0, 0, 8, disp->heapId);
+    disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR] =
+        ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0, 0, 8, disp->heapId);
     GFL_ArcToolFree(arc);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2,
                        GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ, 15, 9);
 }
 
-void GtsNegoDisp_Dummy(GtsNegoDisp *disp, BOOL list) {
+void GtsNegotiationDisplay_Dummy(GtsNegotiationDisplay *disp, BOOL list) {
 }
 
-void GtsNegoDisp_ShowSearchMenu(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_ShowSearchMenu(GtsNegotiationDisplay *disp) {
     ArcTool *arc;
 
-    GtsNegoDisp_Dummy(disp, FALSE);
+    GtsNegotiationDisplay_Dummy(disp, FALSE);
     arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 19, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 20, 4, 0, CHAR_POS(disp->subChars), 0xc0, FALSE, disp->heapId);
     GFL_ArcToolFree(arc);
-    GtsNegoDisp_AddArrow(disp, 96, 56, FALSE);
-    GtsNegoDisp_AddArrow(disp, 240, 56, TRUE);
-    GtsNegoDisp_AddArrow(disp, 120, 96, FALSE);
-    GtsNegoDisp_AddArrow(disp, 240, 96, TRUE);
-    GtsNegoDisp_AddArrow(disp, 120, 136, FALSE);
-    GtsNegoDisp_AddArrow(disp, 240, 136, TRUE);
+    GtsNegotiationDisplay_AddArrow(disp, 96, 56, FALSE);
+    GtsNegotiationDisplay_AddArrow(disp, 240, 56, TRUE);
+    GtsNegotiationDisplay_AddArrow(disp, 120, 96, FALSE);
+    GtsNegotiationDisplay_AddArrow(disp, 240, 96, TRUE);
+    GtsNegotiationDisplay_AddArrow(disp, 120, 136, FALSE);
+    GtsNegotiationDisplay_AddArrow(disp, 240, 136, TRUE);
 }
 
-void GtsNegoDisp_HideSearchMenu(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_HideSearchMenu(GtsNegotiationDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
-    GtsNegoDisp_FreeArrows(disp);
+    GtsNegotiationDisplay_FreeArrows(disp);
     GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, 17);
     GFL_BGSysQueueScrLoad(6);
     GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
@@ -598,7 +610,7 @@ void GtsNegoDisp_HideSearchMenu(GtsNegoDisp *disp) {
 }
 
 // The touch bar with its return button, its icons in an OBJ palette
-void GtsNegoDisp_CreateTouchBar(GtsNegoDisp *disp, u32 objPalette) {
+void GtsNegotiationDisplay_CreateTouchBar(GtsNegotiationDisplay *disp, u32 objPalette) {
     TouchBarItem items[] = {
         { TOUCHBAR_ICON_RETURN, { 232, 168 } },
     };
@@ -616,18 +628,18 @@ void GtsNegoDisp_CreateTouchBar(GtsNegoDisp *disp, u32 objPalette) {
     disp->touchBar = TouchBar_Create(&setup, disp->heapId);
 }
 
-TouchBar *GtsNegoDisp_GetTouchBar(GtsNegoDisp *disp) {
+TouchBar *GtsNegotiationDisplay_GetTouchBar(GtsNegotiationDisplay *disp) {
     return disp->touchBar;
 }
 
-void GtsNegoDisp_FreeTouchBar(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_FreeTouchBar(GtsNegotiationDisplay *disp) {
     if (disp->touchBar != NULL) {
         TouchBar_Free(disp->touchBar);
         disp->touchBar = NULL;
     }
 }
 
-static void GtsNegoDisp_CreateCursor(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_CreateCursor(GtsNegotiationDisplay *disp) {
     ClActorSetup setup;
 
     setup.x = 0;
@@ -635,66 +647,67 @@ static void GtsNegoDisp_CreateCursor(GtsNegoDisp *disp) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    disp->cursor = ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_SUB], disp->res[GTSNEGO_RES_PLTT_SUB],
-                                  disp->res[GTSNEGO_RES_ANIM_SUB], &setup, 1, disp->heapId);
+    disp->cursor = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
+                                  disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
+                                  disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
     ClActor_SetAutoAnim(disp->cursor, TRUE);
     ClActor_SetVisible(disp->cursor, FALSE);
     ClActor_SetObjMode(disp->cursor, GX_OAM_MODE_XLU);
 }
 
-static GtsNegoCursorPos sGtsNegoDispCursors[] = {
-    { 5, 128, 64, 29 },  // GTSNEGO_CURSOR_ANYONE
-    { 5, 128, 112, 29 }, // GTSNEGO_CURSOR_RENDEZVOUS
-    { 6, 168, 56, 30 },  // GTSNEGO_CURSOR_LEVEL
-    { 7, 168, 96, 31 },  // GTSNEGO_CURSOR_MY_KIND
-    { 7, 168, 136, 31 }, // GTSNEGO_CURSOR_WANT_KIND
-    { 0, 0, 0, 0 },      // GTSNEGO_CURSOR_SEARCH
-    { 8, 128, 48, 32 },  // GTSNEGO_CURSOR_FRIEND_1
-    { 8, 128, 96, 32 },  // GTSNEGO_CURSOR_FRIEND_2
-    { 8, 128, 144, 32 }, // GTSNEGO_CURSOR_FRIEND_3
-    { 0, 0, 0, 0 },      // GTSNEGO_CURSOR_NONE
+static GtsNegotiationCursorPosition sGtsNegotiationDisplayCursors[] = {
+    { 5, 128, 64, 29 },  // GTS_NEGOTIATION_CURSOR_ANYONE
+    { 5, 128, 112, 29 }, // GTS_NEGOTIATION_CURSOR_RENDEZVOUS
+    { 6, 168, 56, 30 },  // GTS_NEGOTIATION_CURSOR_LEVEL
+    { 7, 168, 96, 31 },  // GTS_NEGOTIATION_CURSOR_MY_KIND
+    { 7, 168, 136, 31 }, // GTS_NEGOTIATION_CURSOR_WANT_KIND
+    { 0, 0, 0, 0 },      // GTS_NEGOTIATION_CURSOR_SEARCH
+    { 8, 128, 48, 32 },  // GTS_NEGOTIATION_CURSOR_FRIEND_1
+    { 8, 128, 96, 32 },  // GTS_NEGOTIATION_CURSOR_FRIEND_2
+    { 8, 128, 144, 32 }, // GTS_NEGOTIATION_CURSOR_FRIEND_3
+    { 0, 0, 0, 0 },      // GTS_NEGOTIATION_CURSOR_NONE
 };
 
-void GtsNegoDisp_SetCursor(GtsNegoDisp *disp, AppTaskMenuWin *button, int cursor) {
+void GtsNegotiationDisplay_SetCursor(GtsNegotiationDisplay *disp, AppTaskMenuWin *button, int cursor) {
     ClActorPos pos;
 
     switch (cursor) {
-    case GTSNEGO_CURSOR_NONE:
+    case GTS_NEGOTIATION_CURSOR_NONE:
         ClActor_SetVisible(disp->cursor, FALSE);
         return;
-    case GTSNEGO_CURSOR_SEARCH:
+    case GTS_NEGOTIATION_CURSOR_SEARCH:
         ClActor_SetVisible(disp->cursor, FALSE);
         if (button != NULL) {
             AppTaskMenuWin_SetActive(button, TRUE);
         }
         return;
-    case GTSNEGO_CURSOR_LEVEL:
-    case GTSNEGO_CURSOR_MY_KIND:
-    case GTSNEGO_CURSOR_WANT_KIND:
-    case GTSNEGO_CURSOR_FRIEND_1:
-    case GTSNEGO_CURSOR_FRIEND_2:
-    case GTSNEGO_CURSOR_FRIEND_3:
+    case GTS_NEGOTIATION_CURSOR_LEVEL:
+    case GTS_NEGOTIATION_CURSOR_MY_KIND:
+    case GTS_NEGOTIATION_CURSOR_WANT_KIND:
+    case GTS_NEGOTIATION_CURSOR_FRIEND_1:
+    case GTS_NEGOTIATION_CURSOR_FRIEND_2:
+    case GTS_NEGOTIATION_CURSOR_FRIEND_3:
         if (button != NULL) {
             AppTaskMenuWin_SetActive(button, FALSE);
         }
         break;
     }
-    pos.x = sGtsNegoDispCursors[cursor].x;
-    pos.y = sGtsNegoDispCursors[cursor].y;
+    pos.x = sGtsNegotiationDisplayCursors[cursor].x;
+    pos.y = sGtsNegotiationDisplayCursors[cursor].y;
     ClActor_SetSurfacePos(disp->cursor, &pos, 1);
-    ClActor_SetSequence(disp->cursor, sGtsNegoDispCursors[cursor].anim);
+    ClActor_SetSequence(disp->cursor, sGtsNegotiationDisplayCursors[cursor].anim);
     ClActor_SetVisible(disp->cursor, TRUE);
 }
 
-BOOL GtsNegoDisp_PressCursor(GtsNegoDisp *disp, int cursor) {
+BOOL GtsNegotiationDisplay_PressCursor(GtsNegotiationDisplay *disp, int cursor) {
     if (disp->cursor == NULL) {
         return FALSE;
     }
-    ClActor_SetSequence(disp->cursor, sGtsNegoDispCursors[cursor].pressAnim);
+    ClActor_SetSequence(disp->cursor, sGtsNegotiationDisplayCursors[cursor].pressAnim);
     return TRUE;
 }
 
-BOOL GtsNegoDisp_IsCursorPressDone(GtsNegoDisp *disp) {
+BOOL GtsNegotiationDisplay_IsCursorPressDone(GtsNegotiationDisplay *disp) {
     if (disp->cursor == NULL) {
         return FALSE;
     }
@@ -708,10 +721,10 @@ BOOL GtsNegoDisp_IsCursorPressDone(GtsNegoDisp *disp) {
 }
 
 // Adds an arrow of the search's settings, pointing left or right
-static void GtsNegoDisp_AddArrow(GtsNegoDisp *disp, int x, int y, BOOL right) {
+static void GtsNegotiationDisplay_AddArrow(GtsNegotiationDisplay *disp, int x, int y, BOOL right) {
     int i;
 
-    for (i = 0; i < GTSNEGO_ARROW_COUNT; i++) {
+    for (i = 0; i < GTS_NEGOTIATION_ARROW_COUNT; i++) {
         if (disp->arrows[i] == NULL) {
             ClActorSetup setup;
 
@@ -720,9 +733,9 @@ static void GtsNegoDisp_AddArrow(GtsNegoDisp *disp, int x, int y, BOOL right) {
             setup.sequence = right ? 2 : 0;
             setup.priority = 0;
             setup.bgPriority = 1;
-            disp->arrows[i] =
-                ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_SUB], disp->res[GTSNEGO_RES_PLTT_SUB],
-                               disp->res[GTSNEGO_RES_ANIM_SUB], &setup, 1, disp->heapId);
+            disp->arrows[i] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
             ClActor_SetAutoAnim(disp->arrows[i], TRUE);
             ClActor_SetVisible(disp->arrows[i], TRUE);
             return;
@@ -730,10 +743,10 @@ static void GtsNegoDisp_AddArrow(GtsNegoDisp *disp, int x, int y, BOOL right) {
     }
 }
 
-void GtsNegoDisp_FreeArrows(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_FreeArrows(GtsNegotiationDisplay *disp) {
     int i;
 
-    for (i = 0; i < GTSNEGO_ARROW_COUNT; i++) {
+    for (i = 0; i < GTS_NEGOTIATION_ARROW_COUNT; i++) {
         if (disp->arrows[i] != NULL) {
             ClActor_Delete(disp->arrows[i]);
             disp->arrows[i] = NULL;
@@ -742,7 +755,7 @@ void GtsNegoDisp_FreeArrows(GtsNegoDisp *disp) {
 }
 
 // Plays an arrow's animation of a press: the one after its own
-void GtsNegoDisp_PressArrow(GtsNegoDisp *disp, int arrow) {
+void GtsNegotiationDisplay_PressArrow(GtsNegotiationDisplay *disp, int arrow) {
     int sequence = ClActor_GetSequence(disp->arrows[arrow]);
     int pressed = 1;
 
@@ -753,12 +766,12 @@ void GtsNegoDisp_PressArrow(GtsNegoDisp *disp, int arrow) {
     ClActor_SetAutoAnim(disp->arrows[arrow], TRUE);
 }
 
-void GtsNegoDisp_ShowFriendList(GtsNegoDisp *disp, BOOL scrollable) {
+void GtsNegotiationDisplay_ShowFriendList(GtsNegotiationDisplay *disp, BOOL scrollable) {
     ArcTool *arc;
 
-    GtsNegoDisp_FreeTouchBar(disp);
-    GtsNegoDisp_CreateTouchBar(disp, 8);
-    GtsNegoDisp_Dummy(disp, TRUE);
+    GtsNegotiationDisplay_FreeTouchBar(disp);
+    GtsNegotiationDisplay_CreateTouchBar(disp, 8);
+    GtsNegotiationDisplay_Dummy(disp, TRUE);
     arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     disp->listScreenFile = GFL_G2DIOReadNSCRArc(arc, 21, FALSE, &disp->listScreen, disp->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 0, PALTYPE_SUB_OBJ, 0, 0x140, 0x20, disp->heapId);
@@ -766,12 +779,12 @@ void GtsNegoDisp_ShowFriendList(GtsNegoDisp *disp, BOOL scrollable) {
     arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, disp->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 0, PALTYPE_SUB_OBJ, 0, 0, 0x100, disp->heapId);
     GFL_ArcToolFree(arc);
-    GtsNegoDisp_CreateListFooter(disp);
-    GtsNegoDisp_CreateListActors(disp, scrollable);
+    GtsNegotiationDisplay_CreateListFooter(disp);
+    GtsNegotiationDisplay_CreateListActors(disp, scrollable);
     disp->scrollPending = TRUE;
 }
 
-void GtsNegoDisp_FreeListScreen(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_FreeListScreen(GtsNegotiationDisplay *disp) {
     if (disp->listScreenFile != NULL) {
         GFL_HeapFree(disp->listScreenFile);
         disp->listScreenFile = NULL;
@@ -779,70 +792,70 @@ void GtsNegoDisp_FreeListScreen(GtsNegoDisp *disp) {
 }
 
 // Draws a row of the list of people on BG 4
-static void GtsNegoDisp_DrawListRow(GtsNegoDisp *disp, int row) {
+static void GtsNegotiationDisplay_DrawListRow(GtsNegotiationDisplay *disp, int row) {
     u16 *tiles = (u16 *)disp->listScreen->rawData;
     u16 base = CHAR_POS(disp->subChars);
     int i = 0;
     int x;
     int y;
 
-    for (y = 0; y < GTSNEGO_LIST_ROW_HEIGHT; y++) {
+    for (y = 0; y < GTS_NEGOTIATION_LIST_ROW_HEIGHT; y++) {
         for (x = 0; x < 32; x++) {
-            GFL_BGSysSetScrTile(4, x, y + row * GTSNEGO_LIST_ROW_HEIGHT, base + tiles[i]);
+            GFL_BGSysSetScrTile(4, x, y + row * GTS_NEGOTIATION_LIST_ROW_HEIGHT, base + tiles[i]);
             i++;
         }
     }
 }
 
 // Clears a row of the list, with the tile at the row's top right corner
-static void GtsNegoDisp_ClearListRow(GtsNegoDisp *disp, int row) {
+static void GtsNegotiationDisplay_ClearListRow(GtsNegotiationDisplay *disp, int row) {
     u16 *tiles = (u16 *)disp->listScreen->rawData;
     u16 base = CHAR_POS(disp->subChars);
     int x;
     int y;
 
-    for (y = 0; y < GTSNEGO_LIST_ROW_HEIGHT; y++) {
+    for (y = 0; y < GTS_NEGOTIATION_LIST_ROW_HEIGHT; y++) {
         for (x = 0; x < 32; x++) {
-            GFL_BGSysSetScrTile(4, x, y + row * GTSNEGO_LIST_ROW_HEIGHT, tiles[31] + base);
+            GFL_BGSysSetScrTile(4, x, y + row * GTS_NEGOTIATION_LIST_ROW_HEIGHT, tiles[31] + base);
         }
     }
 }
 
 // Draws the rows of the list that have a person, from the person at top
-void GtsNegoDisp_DrawListRows(GtsNegoDisp *disp, GameData *gameData, int top) {
+void GtsNegotiationDisplay_DrawListRows(GtsNegotiationDisplay *disp, GameData *gameData, int top) {
     int i;
 
-    for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
-        if (GtsNego_GetFriend(gameData, top + i) != NULL) {
-            GtsNegoDisp_DrawListRow(disp, i);
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
+        if (GtsNegotiation_GetFriend(gameData, top + i) != NULL) {
+            GtsNegotiationDisplay_DrawListRow(disp, i);
         } else {
-            GtsNegoDisp_ClearListRow(disp, i);
+            GtsNegotiationDisplay_ClearListRow(disp, i);
         }
     }
     GFL_BGSysQueueScrLoad(4);
 }
 
-void GtsNegoDisp_LeaveFriendList(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_LeaveFriendList(GtsNegotiationDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     int i;
 
-    for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (disp->friendIcons[i] != NULL) {
             ClActor_Delete(disp->friendIcons[i]);
             disp->friendIcons[i] = NULL;
         }
     }
-    GtsNegoDisp_FreeTouchBar(disp);
-    GtsNegoDisp_CreateTouchBar(disp, 0);
-    GtsNegoDisp_FreeListFooter(disp);
+    GtsNegotiationDisplay_FreeTouchBar(disp);
+    GtsNegotiationDisplay_CreateTouchBar(disp, 0);
+    GtsNegotiationDisplay_FreeListFooter(disp);
     GFL_ArcToolFree(arc);
 }
 
-void GtsNegoDisp_HideFriendList(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_HideFriendList(GtsNegotiationDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
-    GtsNegoDisp_FreeListScreen(disp);
-    GtsNegoDisp_FreeListActors(disp);
+    GtsNegotiationDisplay_FreeListScreen(disp);
+    GtsNegotiationDisplay_FreeListActors(disp);
     GFL_BGSysFillScrArea(6, 0, 0, 0, 32, 32, 17);
     GFL_BGSysQueueScrLoad(6);
     GFL_G2DIOLoadArcNCLR(arc, 2, PALTYPE_SUB_OBJ, 0, 0x100, 0x100, disp->heapId);
@@ -851,45 +864,45 @@ void GtsNegoDisp_HideFriendList(GtsNegoDisp *disp) {
     GFL_ArcToolFree(arc);
 }
 
-int GtsNegoDisp_ScrollDown(GtsNegoDisp *disp, GtsNegoScroll *scroll) {
-    int result = GTSNEGO_SCROLL_NONE;
+int GtsNegotiationDisplay_ScrollDown(GtsNegotiationDisplay *disp, GtsNegotiationScroll *scroll) {
+    int result = GTS_NEGOTIATION_SCROLL_NONE;
 
-    if (scroll->cursor < GTSNEGO_LIST_SHOWN - 1 && scroll->cursor < scroll->count - 1) {
+    if (scroll->cursor < GTS_NEGOTIATION_LIST_SHOWN - 1 && scroll->cursor < scroll->count - 1) {
         scroll->cursor++;
-        return GTSNEGO_SCROLL_CURSOR;
+        return GTS_NEGOTIATION_SCROLL_CURSOR;
     }
-    if (scroll->cursor == GTSNEGO_LIST_SHOWN - 1 && scroll->top + GTSNEGO_LIST_SHOWN < scroll->count) {
+    if (scroll->cursor == GTS_NEGOTIATION_LIST_SHOWN - 1 && scroll->top + GTS_NEGOTIATION_LIST_SHOWN < scroll->count) {
         scroll->top++;
-        result = GTSNEGO_SCROLL_LIST;
+        result = GTS_NEGOTIATION_SCROLL_LIST;
     }
     return result;
 }
 
-int GtsNegoDisp_ScrollUp(GtsNegoDisp *disp, GtsNegoScroll *scroll) {
-    int result = GTSNEGO_SCROLL_NONE;
+int GtsNegotiationDisplay_ScrollUp(GtsNegotiationDisplay *disp, GtsNegotiationScroll *scroll) {
+    int result = GTS_NEGOTIATION_SCROLL_NONE;
 
     if (scroll->cursor > 0) {
         scroll->cursor--;
-        return GTSNEGO_SCROLL_CURSOR;
+        return GTS_NEGOTIATION_SCROLL_CURSOR;
     }
     if (scroll->cursor == 0 && scroll->top != 0) {
         scroll->top--;
-        result = GTSNEGO_SCROLL_LIST;
+        result = GTS_NEGOTIATION_SCROLL_LIST;
     }
     return result;
 }
 
 // Puts the cursor on a row of the list that has a person
-void GtsNegoDisp_SetScrollCursor(GtsNegoDisp *disp, GtsNegoScroll *scroll, u32 row) {
+void GtsNegotiationDisplay_SetScrollCursor(GtsNegotiationDisplay *disp, GtsNegotiationScroll *scroll, u32 row) {
     if (row < scroll->count) {
         scroll->cursor = row;
     }
-    if (scroll->cursor > GTSNEGO_LIST_SHOWN - 1) {
-        scroll->cursor = GTSNEGO_LIST_SHOWN - 1;
+    if (scroll->cursor > GTS_NEGOTIATION_LIST_SHOWN - 1) {
+        scroll->cursor = GTS_NEGOTIATION_LIST_SHOWN - 1;
     }
 }
 
-static void GtsNegoDisp_CreateListFooter(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_CreateListFooter(GtsNegotiationDisplay *disp) {
     ClActorSetup setup;
 
     setup.x = 128;
@@ -897,14 +910,14 @@ static void GtsNegoDisp_CreateListFooter(GtsNegoDisp *disp) {
     setup.sequence = 0;
     setup.priority = 1;
     setup.bgPriority = 1;
-    disp->listFooter =
-        ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_FOOTER], disp->res[GTSNEGO_RES_PLTT_FOOTER],
-                       disp->res[GTSNEGO_RES_ANIM_FOOTER], &setup, 1, disp->heapId);
+    disp->listFooter = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_FOOTER],
+                                      disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_FOOTER],
+                                      disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_FOOTER], &setup, 1, disp->heapId);
     ClActor_SetAutoAnim(disp->listFooter, TRUE);
     ClActor_SetVisible(disp->listFooter, TRUE);
 }
 
-void GtsNegoDisp_FreeListFooter(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_FreeListFooter(GtsNegotiationDisplay *disp) {
     if (disp->listFooter != NULL) {
         ClActor_Delete(disp->listFooter);
     }
@@ -912,7 +925,7 @@ void GtsNegoDisp_FreeListFooter(GtsNegoDisp *disp) {
 }
 
 // The list's actors, without the knob when the list does not scroll
-static void GtsNegoDisp_CreateListActors(GtsNegoDisp *disp, BOOL scrollable) {
+static void GtsNegotiationDisplay_CreateListActors(GtsNegotiationDisplay *disp, BOOL scrollable) {
     ClActorSetup setup;
     u16 xs[] = { 250, 250, 128 };
     u16 ys[] = { 96, 96, 16 };
@@ -920,8 +933,8 @@ static void GtsNegoDisp_CreateListActors(GtsNegoDisp *disp, BOOL scrollable) {
     u16 bgPriorities[] = { 1, 1, 1 };
     int i;
 
-    for (i = 0; i < GTSNEGO_LIST_ACTOR_COUNT; i++) {
-        if (!scrollable && i == GTSNEGO_LIST_ACTOR_KNOB) {
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ACTOR_COUNT; i++) {
+        if (!scrollable && i == GTS_NEGOTIATION_LIST_ACTOR_KNOB) {
             continue;
         }
         setup.x = xs[i];
@@ -929,18 +942,18 @@ static void GtsNegoDisp_CreateListActors(GtsNegoDisp *disp, BOOL scrollable) {
         setup.sequence = sequences[i];
         setup.priority = i;
         setup.bgPriority = bgPriorities[i];
-        disp->listActors[i] =
-            ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_SUB], disp->res[GTSNEGO_RES_PLTT_SUB],
-                           disp->res[GTSNEGO_RES_ANIM_SUB], &setup, 1, disp->heapId);
+        disp->listActors[i] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_SUB],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_SUB],
+                                             disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_SUB], &setup, 1, disp->heapId);
         ClActor_SetAutoAnim(disp->listActors[i], TRUE);
         ClActor_SetVisible(disp->listActors[i], TRUE);
     }
 }
 
-void GtsNegoDisp_FreeListActors(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_FreeListActors(GtsNegotiationDisplay *disp) {
     int i;
 
-    for (i = 0; i < GTSNEGO_LIST_ACTOR_COUNT; i++) {
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ACTOR_COUNT; i++) {
         if (disp->listActors[i] != NULL) {
             ClActor_Delete(disp->listActors[i]);
             disp->listActors[i] = NULL;
@@ -948,71 +961,71 @@ void GtsNegoDisp_FreeListActors(GtsNegoDisp *disp) {
     }
 }
 
-void GtsNegoDisp_SetKnobAnimating(GtsNegoDisp *disp, BOOL animating) {
-    if (disp->listActors[GTSNEGO_LIST_ACTOR_KNOB] != NULL) {
-        ClActor_RestartAnim(disp->listActors[GTSNEGO_LIST_ACTOR_KNOB]);
-        ClActor_SetAutoAnim(disp->listActors[GTSNEGO_LIST_ACTOR_KNOB], animating);
+void GtsNegotiationDisplay_SetKnobAnimating(GtsNegotiationDisplay *disp, BOOL animating) {
+    if (disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB] != NULL) {
+        ClActor_RestartAnim(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB]);
+        ClActor_SetAutoAnim(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], animating);
     }
 }
 
-void GtsNegoDisp_StartListScroll(GtsNegoDisp *disp, int dir) {
-    disp->listScrollDir = dir;
-    if (dir == GTSNEGO_LIST_UP) {
-        disp->listScrollTarget = disp->listScroll + GTSNEGO_LIST_ROW_HEIGHT * 8;
-    } else if (dir == GTSNEGO_LIST_DOWN) {
-        disp->listScrollTarget = disp->listScroll - GTSNEGO_LIST_ROW_HEIGHT * 8;
+void GtsNegotiationDisplay_StartListScroll(GtsNegotiationDisplay *disp, int dir) {
+    disp->listScrollDirection = dir;
+    if (dir == GTS_NEGOTIATION_LIST_UP) {
+        disp->listScrollTarget = disp->listScroll + GTS_NEGOTIATION_LIST_ROW_HEIGHT * 8;
+    } else if (dir == GTS_NEGOTIATION_LIST_DOWN) {
+        disp->listScrollTarget = disp->listScroll - GTS_NEGOTIATION_LIST_ROW_HEIGHT * 8;
     }
 }
 
-void GtsNegoDisp_StopListScroll(GtsNegoDisp *disp) {
-    disp->listScrollDir = GTSNEGO_LIST_STILL;
+void GtsNegotiationDisplay_StopListScroll(GtsNegotiationDisplay *disp) {
+    disp->listScrollDirection = GTS_NEGOTIATION_LIST_STILL;
 }
 
 // Once the list has scrolled a row, the scroll goes back, for the caller to move the rows instead
-int GtsNegoDisp_UpdateListScroll(GtsNegoDisp *disp, int *done) {
+int GtsNegotiationDisplay_UpdateListScroll(GtsNegotiationDisplay *disp, int *done) {
     int i;
 
-    if (disp->listScrollDir == GTSNEGO_LIST_UP) {
-        disp->listScroll += GTSNEGO_LIST_SCROLL_SPEED;
+    if (disp->listScrollDirection == GTS_NEGOTIATION_LIST_UP) {
+        disp->listScroll += GTS_NEGOTIATION_LIST_SCROLL_SPEED;
         if (disp->listScrollTarget == disp->listScroll) {
-            *done = disp->listScrollDir;
-            disp->listScrollDir = GTSNEGO_LIST_STILL;
-            disp->listScroll -= GTSNEGO_LIST_ROW_HEIGHT * 8;
+            *done = disp->listScrollDirection;
+            disp->listScrollDirection = GTS_NEGOTIATION_LIST_STILL;
+            disp->listScroll -= GTS_NEGOTIATION_LIST_ROW_HEIGHT * 8;
         }
-        for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
-            GtsNegoDisp_MoveFriendIcon(disp, i, -GTSNEGO_LIST_SCROLL_SPEED);
+        for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
+            GtsNegotiationDisplay_MoveFriendIcon(disp, i, -GTS_NEGOTIATION_LIST_SCROLL_SPEED);
         }
         disp->scrollPending = TRUE;
     }
-    if (disp->listScrollDir == GTSNEGO_LIST_DOWN) {
-        disp->listScroll -= GTSNEGO_LIST_SCROLL_SPEED;
+    if (disp->listScrollDirection == GTS_NEGOTIATION_LIST_DOWN) {
+        disp->listScroll -= GTS_NEGOTIATION_LIST_SCROLL_SPEED;
         if (disp->listScrollTarget == disp->listScroll) {
-            *done = disp->listScrollDir;
-            disp->listScrollDir = GTSNEGO_LIST_STILL;
-            disp->listScroll += GTSNEGO_LIST_ROW_HEIGHT * 8;
+            *done = disp->listScrollDirection;
+            disp->listScrollDirection = GTS_NEGOTIATION_LIST_STILL;
+            disp->listScroll += GTS_NEGOTIATION_LIST_ROW_HEIGHT * 8;
         }
-        for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
-            GtsNegoDisp_MoveFriendIcon(disp, i, GTSNEGO_LIST_SCROLL_SPEED);
+        for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
+            GtsNegotiationDisplay_MoveFriendIcon(disp, i, GTS_NEGOTIATION_LIST_SCROLL_SPEED);
         }
         disp->scrollPending = TRUE;
     }
-    return disp->listScrollDir;
+    return disp->listScrollDirection;
 }
 
 // Moves the people's icons a row up or down
-void GtsNegoDisp_MoveFriendIcons(GtsNegoDisp *disp, BOOL up) {
+void GtsNegotiationDisplay_MoveFriendIcons(GtsNegotiationDisplay *disp, BOOL up) {
     int dir = 1;
     int i;
 
     if (up) {
         dir = -1;
     }
-    for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
-        GtsNegoDisp_MoveFriendIcon(disp, i, dir * (GTSNEGO_LIST_ROW_HEIGHT * 8));
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
+        GtsNegotiationDisplay_MoveFriendIcon(disp, i, dir * (GTS_NEGOTIATION_LIST_ROW_HEIGHT * 8));
     }
 }
 
-void GtsNegoDisp_ResetList(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_ResetList(GtsNegotiationDisplay *disp) {
     GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, 0);
     GFL_BGSysMoveBG(6, BG_MOVE_SET_Y, 0);
     GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, 17);
@@ -1020,7 +1033,7 @@ void GtsNegoDisp_ResetList(GtsNegoDisp *disp) {
 }
 
 // Creates the icon of a row of the list, hidden, with a trainer's look
-void GtsNegoDisp_CreateFriendIcon(GtsNegoDisp *disp, int row, int avatar) {
+void GtsNegotiationDisplay_CreateFriendIcon(GtsNegotiationDisplay *disp, int row, int avatar) {
     ClActorSetup setup;
 
     if (disp->friendIcons[row] != NULL) {
@@ -1032,14 +1045,15 @@ void GtsNegoDisp_CreateFriendIcon(GtsNegoDisp *disp, int row, int avatar) {
     setup.priority = 10;
     setup.bgPriority = 2;
     disp->friendIcons[row] =
-        ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_AVATAR + avatar], disp->res[GTSNEGO_RES_PLTT_AVATAR],
-                       disp->res[GTSNEGO_RES_ANIM_AVATAR + avatar], &setup, 1, disp->heapId);
+        ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_AVATAR + avatar],
+                       disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_AVATAR],
+                       disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_AVATAR + avatar], &setup, 1, disp->heapId);
     ClActor_SetAutoAnim(disp->friendIcons[row], TRUE);
     ClActor_SetVisible(disp->friendIcons[row], FALSE);
 }
 
-void GtsNegoDisp_ShowFriendIcon(GtsNegoDisp *disp, int row, int x, int y) {
-    if (row < GTSNEGO_LIST_ROWS) {
+void GtsNegotiationDisplay_ShowFriendIcon(GtsNegotiationDisplay *disp, int row, int x, int y) {
+    if (row < GTS_NEGOTIATION_LIST_ROWS) {
         ClActorPos pos;
 
         pos.x = x;
@@ -1050,14 +1064,14 @@ void GtsNegoDisp_ShowFriendIcon(GtsNegoDisp *disp, int row, int x, int y) {
 }
 
 // The icon of a person in a row of the list, the second row being the first on the screen
-void GtsNegoDisp_SetFriendIcon(GtsNegoDisp *disp, PlayerInfo *friend, int row) {
+void GtsNegotiationDisplay_SetFriendIcon(GtsNegotiationDisplay *disp, PlayerInfo *friend, int row) {
     if (friend != NULL) {
-        GtsNegoDisp_CreateFriendIcon(disp, row, PlayerInfo_GetUnionView(friend));
-        GtsNegoDisp_ShowFriendIcon(disp, row, 16, -(GTSNEGO_LIST_ROW_HEIGHT * 8) * (1 - row));
+        GtsNegotiationDisplay_CreateFriendIcon(disp, row, PlayerInfo_GetUnionView(friend));
+        GtsNegotiationDisplay_ShowFriendIcon(disp, row, 16, -(GTS_NEGOTIATION_LIST_ROW_HEIGHT * 8) * (1 - row));
     }
 }
 
-void GtsNegoDisp_MoveFriendIcon(GtsNegoDisp *disp, int row, int y) {
+void GtsNegotiationDisplay_MoveFriendIcon(GtsNegotiationDisplay *disp, int row, int y) {
     if (disp->friendIcons[row] != NULL) {
         ClActorPos pos;
 
@@ -1067,67 +1081,67 @@ void GtsNegoDisp_MoveFriendIcon(GtsNegoDisp *disp, int row, int y) {
     }
 }
 
-void GtsNegoDisp_ShiftFriendIconsUp(GtsNegoDisp *disp, PlayerInfo *friend) {
+void GtsNegotiationDisplay_ShiftFriendIconsUp(GtsNegotiationDisplay *disp, PlayerInfo *friend) {
     if (friend != NULL) {
         int i;
 
         if (disp->friendIcons[0] != NULL) {
             ClActor_Delete(disp->friendIcons[0]);
         }
-        for (i = 0; i < GTSNEGO_LIST_ROWS - 1; i++) {
+        for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS - 1; i++) {
             disp->friendIcons[i] = disp->friendIcons[i + 1];
         }
-        disp->friendIcons[GTSNEGO_LIST_ROWS - 1] = NULL;
-        GtsNegoDisp_SetFriendIcon(disp, friend, GTSNEGO_LIST_ROWS - 1);
+        disp->friendIcons[GTS_NEGOTIATION_LIST_ROWS - 1] = NULL;
+        GtsNegotiationDisplay_SetFriendIcon(disp, friend, GTS_NEGOTIATION_LIST_ROWS - 1);
     }
 }
 
-void GtsNegoDisp_ShiftFriendIconsDown(GtsNegoDisp *disp, PlayerInfo *friend) {
+void GtsNegotiationDisplay_ShiftFriendIconsDown(GtsNegotiationDisplay *disp, PlayerInfo *friend) {
     if (friend != NULL) {
         int i;
 
-        if (disp->friendIcons[GTSNEGO_LIST_ROWS - 1] != NULL) {
-            ClActor_Delete(disp->friendIcons[GTSNEGO_LIST_ROWS - 1]);
+        if (disp->friendIcons[GTS_NEGOTIATION_LIST_ROWS - 1] != NULL) {
+            ClActor_Delete(disp->friendIcons[GTS_NEGOTIATION_LIST_ROWS - 1]);
         }
-        for (i = GTSNEGO_LIST_ROWS - 1; i > 0; i--) {
+        for (i = GTS_NEGOTIATION_LIST_ROWS - 1; i > 0; i--) {
             disp->friendIcons[i] = disp->friendIcons[i - 1];
         }
         disp->friendIcons[0] = NULL;
-        GtsNegoDisp_SetFriendIcon(disp, friend, 0);
+        GtsNegotiationDisplay_SetFriendIcon(disp, friend, 0);
     }
 }
 
-void GtsNegoDisp_SetFriendIcons(GtsNegoDisp *disp, GameData *gameData, int top) {
+void GtsNegotiationDisplay_SetFriendIcons(GtsNegotiationDisplay *disp, GameData *gameData, int top) {
     int i;
 
-    for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (i + top >= 0) {
-            PlayerInfo *friend = GtsNego_GetFriend(gameData, i + top);
+            PlayerInfo *friend = GtsNegotiation_GetFriend(gameData, i + top);
 
             if (friend != NULL) {
-                GtsNegoDisp_SetFriendIcon(disp, friend, i);
+                GtsNegotiationDisplay_SetFriendIcon(disp, friend, i);
             }
         }
     }
 }
 
 // How far down the scroll bar the knob is for a position of count
-static int GtsNegoDisp_GetKnobY(GtsNegoDisp *disp, int pos, int count) {
+static int GtsNegotiationDisplay_GetKnobY(GtsNegotiationDisplay *disp, int pos, int count) {
     if (pos == 0) {
         return 0;
     }
     if (pos == count - 1) {
-        return GTSNEGO_KNOB_RANGE;
+        return GTS_NEGOTIATION_KNOB_RANGE;
     }
-    return pos * GTSNEGO_KNOB_RANGE / (count - 1);
+    return pos * GTS_NEGOTIATION_KNOB_RANGE / (count - 1);
 }
 
 // The first row of the list for the knob at y
-static int GtsNegoDisp_GetKnobPos(GtsNegoDisp *disp, int y, int count) {
-    float pos = y - GTSNEGO_KNOB_TOP;
-    float range = GTSNEGO_KNOB_RANGE;
+static int GtsNegotiationDisplay_GetKnobPosition(GtsNegotiationDisplay *disp, int y, int count) {
+    float pos = y - GTS_NEGOTIATION_KNOB_TOP;
+    float range = GTS_NEGOTIATION_KNOB_RANGE;
 
-    if (count <= GTSNEGO_LIST_SHOWN) {
+    if (count <= GTS_NEGOTIATION_LIST_SHOWN) {
         return 0;
     }
     pos = pos / (range / (count - 2));
@@ -1137,33 +1151,33 @@ static int GtsNegoDisp_GetKnobPos(GtsNegoDisp *disp, int y, int count) {
     return pos;
 }
 
-void GtsNegoDisp_SetKnob(GtsNegoDisp *disp, int pos, int count) {
-    if (disp->listActors[GTSNEGO_LIST_ACTOR_KNOB] != NULL) {
+void GtsNegotiationDisplay_SetKnob(GtsNegotiationDisplay *disp, int pos, int count) {
+    if (disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB] != NULL) {
         ClActorPos knob;
 
-        ClActor_GetSurfacePos(disp->listActors[GTSNEGO_LIST_ACTOR_KNOB], &knob, 1);
-        knob.y = GtsNegoDisp_GetKnobY(disp, pos, count) + GTSNEGO_KNOB_TOP;
-        ClActor_SetSurfacePos(disp->listActors[GTSNEGO_LIST_ACTOR_KNOB], &knob, 1);
+        ClActor_GetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
+        knob.y = GtsNegotiationDisplay_GetKnobY(disp, pos, count) + GTS_NEGOTIATION_KNOB_TOP;
+        ClActor_SetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
     }
 }
 
-int GtsNegoDisp_DragKnob(GtsNegoDisp *disp, int y, int count) {
+int GtsNegotiationDisplay_DragKnob(GtsNegotiationDisplay *disp, int y, int count) {
     int pos = 0;
 
-    if (disp->listActors[GTSNEGO_LIST_ACTOR_KNOB] != NULL) {
+    if (disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB] != NULL) {
         ClActorPos knob;
 
-        ClActor_GetSurfacePos(disp->listActors[GTSNEGO_LIST_ACTOR_KNOB], &knob, 1);
+        ClActor_GetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
         knob.y = y;
-        ClActor_SetSurfacePos(disp->listActors[GTSNEGO_LIST_ACTOR_KNOB], &knob, 1);
-        pos = GtsNegoDisp_GetKnobPos(disp, y, count);
+        ClActor_SetSurfacePos(disp->listActors[GTS_NEGOTIATION_LIST_ACTOR_KNOB], &knob, 1);
+        pos = GtsNegotiationDisplay_GetKnobPosition(disp, y, count);
     }
     return pos;
 }
 
 // The search's trainer cycles through the looks, a sequence each
-static void GtsNegoDisp_OnSearchAnimEnd(u32 param, fx32 frame) {
-    GtsNegoDisp *disp = (GtsNegoDisp *)param;
+static void GtsNegotiationDisplay_OnSearchAnimEnd(u32 param, fx32 frame) {
+    GtsNegotiationDisplay *disp = (GtsNegotiationDisplay *)param;
     u16 sequence = ClActor_GetSequence(disp->searchActors[1]) + 1;
 
     if (sequence > 26) {
@@ -1172,7 +1186,7 @@ static void GtsNegoDisp_OnSearchAnimEnd(u32 param, fx32 frame) {
     ClActor_SetSequence(disp->searchActors[1], sequence);
 }
 
-static void GtsNegoDisp_CreateSearchActors(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_CreateSearchActors(GtsNegotiationDisplay *disp) {
     ClActorSetup setup;
     ClActorCallback callback;
 
@@ -1181,26 +1195,26 @@ static void GtsNegoDisp_CreateSearchActors(GtsNegoDisp *disp) {
     setup.sequence = 27;
     setup.priority = 2;
     setup.bgPriority = 1;
-    disp->searchActors[0] =
-        ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_MAIN], disp->res[GTSNEGO_RES_PLTT_MAIN],
-                       disp->res[GTSNEGO_RES_ANIM_MAIN], &setup, 0, disp->heapId);
+    disp->searchActors[0] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN],
+                                           disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN],
+                                           disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN], &setup, 0, disp->heapId);
     ClActor_SetAutoAnim(disp->searchActors[0], TRUE);
     ClActor_SetVisible(disp->searchActors[0], TRUE);
     setup.sequence = 11;
     setup.priority = 1;
-    disp->searchActors[1] =
-        ClActor_Create(disp->clUnit, disp->res[GTSNEGO_RES_CHAR_MAIN], disp->res[GTSNEGO_RES_PLTT_MAIN],
-                       disp->res[GTSNEGO_RES_ANIM_MAIN], &setup, 0, disp->heapId);
+    disp->searchActors[1] = ClActor_Create(disp->clUnit, disp->res[GTS_NEGOTIATION_RESOURCE_CHAR_MAIN],
+                                           disp->res[GTS_NEGOTIATION_RESOURCE_PLTT_MAIN],
+                                           disp->res[GTS_NEGOTIATION_RESOURCE_ANIM_MAIN], &setup, 0, disp->heapId);
     ClActor_SetAutoAnim(disp->searchActors[1], TRUE);
     ClActor_SetVisible(disp->searchActors[1], TRUE);
     callback.type = CLACT_CALLBACK_LAST_FRAME;
     callback.param = (u32)disp;
-    callback.func = GtsNegoDisp_OnSearchAnimEnd;
+    callback.func = GtsNegotiationDisplay_OnSearchAnimEnd;
     ClActor_SetAnimCallback(disp->searchActors[1], &callback);
     GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_ALL);
 }
 
-static void GtsNegoDisp_FreeSearchActors(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_FreeSearchActors(GtsNegotiationDisplay *disp) {
     ClActor_SetVisible(disp->searchActors[0], FALSE);
     ClActor_Delete(disp->searchActors[0]);
     ClActor_SetVisible(disp->searchActors[1], FALSE);
@@ -1208,8 +1222,8 @@ static void GtsNegoDisp_FreeSearchActors(GtsNegoDisp *disp) {
 }
 
 // Stops the search's trainer on the partner's look
-void GtsNegoDisp_ShowPartner(GtsNegoDisp *disp, int avatar) {
-    int sequences[GTSNEGO_AVATAR_COUNT] = { 0, 6, 8, 12, 14, 3, 4, 10, 11, 1, 13, 5, 7, 9, 15, 2 };
+void GtsNegotiationDisplay_ShowPartner(GtsNegotiationDisplay *disp, int avatar) {
+    int sequences[GTS_NEGOTIATION_AVATAR_COUNT] = { 0, 6, 8, 12, 14, 3, 4, 10, 11, 1, 13, 5, 7, 9, 15, 2 };
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
     GFL_G2DIOLoadNSCRSync(arc, 15, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
@@ -1223,14 +1237,14 @@ void GtsNegoDisp_ShowPartner(GtsNegoDisp *disp, int avatar) {
     disp->topScrolling = FALSE;
 }
 
-void GtsNegoDisp_ShowSearching(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_ShowSearching(GtsNegotiationDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
 
     GFL_G2DIOLoadNSCRSync(arc, 14, 2, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 13, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 16, 3, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
     GFL_ArcToolFree(arc);
-    GtsNegoDisp_CreateSearchActors(disp);
+    GtsNegotiationDisplay_CreateSearchActors(disp);
     GFL_BGSysQueueScrLoad(2);
     GFL_BGSysQueueScrLoad(0);
     GFL_BGSysQueueScrLoad(3);
@@ -1238,36 +1252,36 @@ void GtsNegoDisp_ShowSearching(GtsNegoDisp *disp) {
     disp->topScrolling = TRUE;
 }
 
-static void GtsNegoDisp_UpdateTopScroll(GtsNegoDisp *disp) {
+static void GtsNegotiationDisplay_UpdateTopScroll(GtsNegotiationDisplay *disp) {
     if (disp->topScrolling) {
         GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, disp->topScroll);
         disp->topScroll++;
     }
 }
 
-void GtsNegoDisp_Reset(GtsNegoDisp *disp) {
+void GtsNegotiationDisplay_Reset(GtsNegotiationDisplay *disp) {
     ArcTool *arc;
     int i;
 
-    for (i = 0; i < GTSNEGO_LIST_ROWS; i++) {
+    for (i = 0; i < GTS_NEGOTIATION_LIST_ROWS; i++) {
         if (disp->friendIcons[i] != NULL) {
             ClActor_SetVisible(disp->friendIcons[i], FALSE);
             ClActor_Delete(disp->friendIcons[i]);
             disp->friendIcons[i] = NULL;
         }
     }
-    GtsNegoDisp_FreeListFooter(disp);
-    GtsNegoDisp_FreeListScreen(disp);
-    GtsNegoDisp_FreeSearchActors(disp);
-    GtsNegoDisp_FreeListActors(disp);
-    GtsNegoDisp_FreeArrows(disp);
+    GtsNegotiationDisplay_FreeListFooter(disp);
+    GtsNegotiationDisplay_FreeListScreen(disp);
+    GtsNegotiationDisplay_FreeSearchActors(disp);
+    GtsNegotiationDisplay_FreeListActors(disp);
+    GtsNegotiationDisplay_FreeArrows(disp);
     arc = GFL_ArcSysCreateFileHandle(ARCID_GTSNEGO_DISP, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 12, 0, 0, CHAR_POS(disp->mainChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadNSCRSync(arc, 18, 4, 0, CHAR_POS(disp->subChars), 0, FALSE, disp->heapId);
     GFL_G2DIOLoadArcNCLR(arc, 2, PALTYPE_SUB_OBJ, 0, 0x100, 0x100, disp->heapId);
     GFL_ArcToolFree(arc);
-    GtsNegoDisp_FreeTouchBar(disp);
-    GtsNegoDisp_CreateTouchBar(disp, 0);
+    GtsNegotiationDisplay_FreeTouchBar(disp);
+    GtsNegotiationDisplay_CreateTouchBar(disp, 0);
     GFL_BGSysSetBGEnabled(2, FALSE);
     GFL_BGSysQueueScrLoad(0);
     GFL_BGSysSetBGEnabled(3, FALSE);

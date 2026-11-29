@@ -23,7 +23,7 @@ typedef struct {
 
 struct PMSSelectGraphic {
     PMSSelectBG bg;
-    PMSSelectClAct clact;
+    PMSSelectClAct cellActor;
     u32 unused;
     TCB *vblankTask;
 };
@@ -40,11 +40,11 @@ static void PMSSelectGraphic_BGInit(PMSSelectBG *bg, HeapID heapId);
 static void PMSSelectGraphic_BGExit(PMSSelectBG *bg);
 static void PMSSelectGraphic_BGMain(PMSSelectBG *bg);
 static void PMSSelectGraphic_BGVBlank(PMSSelectBG *bg);
-static void PMSSelectGraphic_ClActInit(PMSSelectClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void PMSSelectGraphic_ClActExit(PMSSelectClAct *clact);
-static void PMSSelectGraphic_ClActMain(PMSSelectClAct *clact);
-static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *clact);
-static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *clact);
+static void PMSSelectGraphic_ClActInit(PMSSelectClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void PMSSelectGraphic_ClActExit(PMSSelectClAct *cellActor);
+static void PMSSelectGraphic_ClActMain(PMSSelectClAct *cellActor);
+static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *cellActor);
+static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *cellActor);
 
 static const BGSysLCDConfig sPMSSelectLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -105,14 +105,14 @@ PMSSelectGraphic *PMSSelectGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PMSSelectGraphic_BGInit(&graphic->bg, heapId);
-    PMSSelectGraphic_ClActInit(&graphic->clact, &sPMSSelectVRAMConfig, heapId);
+    PMSSelectGraphic_ClActInit(&graphic->cellActor, &sPMSSelectVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(PMSSelectGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void PMSSelectGraphic_Delete(PMSSelectGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    PMSSelectGraphic_ClActExit(&graphic->clact);
+    PMSSelectGraphic_ClActExit(&graphic->cellActor);
     PMSSelectGraphic_BGExit(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -124,19 +124,19 @@ void PMSSelectGraphic_Delete(PMSSelectGraphic *graphic) {
 }
 
 void PMSSelectGraphic_Main(PMSSelectGraphic *graphic) {
-    PMSSelectGraphic_ClActMain(&graphic->clact);
+    PMSSelectGraphic_ClActMain(&graphic->cellActor);
     PMSSelectGraphic_BGMain(&graphic->bg);
 }
 
 CellActorUnit *PMSSelectGraphic_GetClActUnit(PMSSelectGraphic *graphic) {
-    return PMSSelectGraphic_ClActGetUnit(&graphic->clact);
+    return PMSSelectGraphic_ClActGetUnit(&graphic->cellActor);
 }
 
 static void PMSSelectGraphic_VBlank(TCB *tcb, void *data) {
     PMSSelectGraphic *graphic = data;
 
     PMSSelectGraphic_BGVBlank(&graphic->bg);
-    PMSSelectGraphic_ClActVBlank(&graphic->clact);
+    PMSSelectGraphic_ClActVBlank(&graphic->cellActor);
 }
 
 static void PMSSelectGraphic_BGInit(PMSSelectBG *bg, HeapID heapId) {
@@ -171,29 +171,29 @@ static void PMSSelectGraphic_BGVBlank(PMSSelectBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PMSSelectGraphic_ClActInit(PMSSelectClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(PMSSelectClAct));
+static void PMSSelectGraphic_ClActInit(PMSSelectClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(PMSSelectClAct));
     ClActSys_Create(&sPMSSelectClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PMSSelectGraphic_ClActExit(PMSSelectClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void PMSSelectGraphic_ClActExit(PMSSelectClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(PMSSelectClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(PMSSelectClAct));
 }
 
-static void PMSSelectGraphic_ClActMain(PMSSelectClAct *clact) {
+static void PMSSelectGraphic_ClActMain(PMSSelectClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *clact) {
+static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *clact) {
-    return clact->unit;
+static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *cellActor) {
+    return cellActor->unit;
 }

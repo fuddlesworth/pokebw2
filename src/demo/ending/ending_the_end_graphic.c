@@ -29,7 +29,7 @@ typedef struct {
 
 struct TheEndGraphic {
     TheEndBG bg;
-    TheEndCellActor clact;
+    TheEndCellActor cellActor;
     TheEndG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -46,10 +46,10 @@ static void TheEndBG_Init(TheEndBG *bg, HeapID heapId);
 static void TheEndBG_Free(TheEndBG *bg);
 static void TheEndBG_Update(TheEndBG *bg);
 static void TheEndBG_VBlank(TheEndBG *bg);
-static void TheEndCellActor_Init(TheEndCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void TheEndCellActor_Free(TheEndCellActor *clact);
-static void TheEndCellActor_Update(TheEndCellActor *clact);
-static void TheEndCellActor_VBlank(TheEndCellActor *clact);
+static void TheEndCellActor_Init(TheEndCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void TheEndCellActor_Free(TheEndCellActor *cellActor);
+static void TheEndCellActor_Update(TheEndCellActor *cellActor);
+static void TheEndCellActor_VBlank(TheEndCellActor *cellActor);
 static void TheEndG3dSystem_Init(TheEndG3dSystem *g3d, HeapID heapId);
 static void TheEndG3dSystem_Free(TheEndG3dSystem *g3d);
 
@@ -122,7 +122,7 @@ TheEndGraphic *TheEndGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     TheEndBG_Init(&graphic->bg, heapId);
-    TheEndCellActor_Init(&graphic->clact, &sTheEndVRAMConfig, heapId);
+    TheEndCellActor_Init(&graphic->cellActor, &sTheEndVRAMConfig, heapId);
     TheEndG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(TheEndGraphic_VBlank, graphic, 0);
     return graphic;
@@ -131,7 +131,7 @@ TheEndGraphic *TheEndGraphic_Create(u32 layout, HeapID heapId) {
 void TheEndGraphic_Free(TheEndGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     TheEndG3dSystem_Free(&graphic->g3d);
-    TheEndCellActor_Free(&graphic->clact);
+    TheEndCellActor_Free(&graphic->cellActor);
     TheEndBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -143,7 +143,7 @@ void TheEndGraphic_Free(TheEndGraphic *graphic) {
 }
 
 void TheEndGraphic_Update(TheEndGraphic *graphic) {
-    TheEndCellActor_Update(&graphic->clact);
+    TheEndCellActor_Update(&graphic->cellActor);
     TheEndBG_Update(&graphic->bg);
 }
 
@@ -151,7 +151,7 @@ static void TheEndGraphic_VBlank(TCB *tcb, void *data) {
     TheEndGraphic *graphic = data;
 
     TheEndBG_VBlank(&graphic->bg);
-    TheEndCellActor_VBlank(&graphic->clact);
+    TheEndCellActor_VBlank(&graphic->cellActor);
 }
 
 static void TheEndBG_Init(TheEndBG *bg, HeapID heapId) {
@@ -186,26 +186,26 @@ static void TheEndBG_VBlank(TheEndBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void TheEndCellActor_Init(TheEndCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(TheEndCellActor));
+static void TheEndCellActor_Init(TheEndCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(TheEndCellActor));
     ClActSys_Create(&sTheEndCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void TheEndCellActor_Free(TheEndCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void TheEndCellActor_Free(TheEndCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(TheEndCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(TheEndCellActor));
 }
 
-static void TheEndCellActor_Update(TheEndCellActor *clact) {
+static void TheEndCellActor_Update(TheEndCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void TheEndCellActor_VBlank(TheEndCellActor *clact) {
+static void TheEndCellActor_VBlank(TheEndCellActor *cellActor) {
     ClActSys_VBlank();
 }
 

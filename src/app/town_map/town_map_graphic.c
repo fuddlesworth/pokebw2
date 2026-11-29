@@ -34,7 +34,7 @@ typedef struct {
 
 struct TownMapGraphic {
     TownMapBG bg;
-    TownMapClAct clact;
+    TownMapClAct cellActor;
     TCB *vblankTask;
 };
 
@@ -49,13 +49,13 @@ static void TownMapGraphic_VBlank(TCB *tcb, void *data);
 static void TownMapBG_Init(TownMapBG *bg, HeapID heapId);
 static void TownMapBG_Free(TownMapBG *bg);
 static void TownMapBG_VBlank(TownMapBG *bg);
-static void TownMapClAct_Init(TownMapClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void TownMapClAct_Free(TownMapClAct *clact);
-static void TownMapClAct_Update(TownMapClAct *clact);
-static void TownMapClAct_VBlank(TownMapClAct *clact);
-static CellActor *TownMapClAct_GetActor(TownMapClAct *clact, u32 index);
-static CellActorUnit *TownMapClAct_GetUnit(TownMapClAct *clact, u32 index);
-static u32 TownMapClAct_GetRes(TownMapClAct *clact, u32 index);
+static void TownMapClAct_Init(TownMapClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void TownMapClAct_Free(TownMapClAct *cellActor);
+static void TownMapClAct_Update(TownMapClAct *cellActor);
+static void TownMapClAct_VBlank(TownMapClAct *cellActor);
+static CellActor *TownMapClAct_GetActor(TownMapClAct *cellActor, u32 index);
+static CellActorUnit *TownMapClAct_GetUnit(TownMapClAct *cellActor, u32 index);
+static u32 TownMapClAct_GetRes(TownMapClAct *cellActor, u32 index);
 
 static const BGSysLCDConfig sTownMapLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -106,20 +106,20 @@ TownMapGraphic *TownMapGraphic_Create(HeapID heapId) {
     MI_CpuFill8(graphic, 0, sizeof(TownMapGraphic));
     TownMapGraphic_InitDisplay();
     TownMapBG_Init(&graphic->bg, heapId);
-    TownMapClAct_Init(&graphic->clact, &sTownMapVRAMConfig, heapId);
+    TownMapClAct_Init(&graphic->cellActor, &sTownMapVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(TownMapGraphic_VBlank, graphic, 1);
     return graphic;
 }
 
 void TownMapGraphic_Free(TownMapGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    TownMapClAct_Free(&graphic->clact);
+    TownMapClAct_Free(&graphic->cellActor);
     TownMapBG_Free(&graphic->bg);
     GFL_HeapFree(graphic);
 }
 
 void TownMapGraphic_Update(TownMapGraphic *graphic) {
-    TownMapClAct_Update(&graphic->clact);
+    TownMapClAct_Update(&graphic->cellActor);
 }
 
 u8 TownMapGraphic_GetBG(TownMapGraphic *graphic, u32 index) {
@@ -127,17 +127,17 @@ u8 TownMapGraphic_GetBG(TownMapGraphic *graphic, u32 index) {
 }
 
 CellActorUnit *TownMapGraphic_GetUnit(TownMapGraphic *graphic, u32 index) {
-    return TownMapClAct_GetUnit(&graphic->clact, index);
+    return TownMapClAct_GetUnit(&graphic->cellActor, index);
 }
 
 CellActor *TownMapGraphic_GetActor(TownMapGraphic *graphic, u32 index) {
-    return TownMapClAct_GetActor(&graphic->clact, index);
+    return TownMapClAct_GetActor(&graphic->cellActor, index);
 }
 
 void TownMapGraphic_GetRes(TownMapGraphic *graphic, u32 *chars, u32 *cellAnims, u32 *pltt) {
-    *chars = TownMapClAct_GetRes(&graphic->clact, TOWNMAP_RES_CHARS);
-    *cellAnims = TownMapClAct_GetRes(&graphic->clact, TOWNMAP_RES_CELL_ANIMS);
-    *pltt = TownMapClAct_GetRes(&graphic->clact, TOWNMAP_RES_PLTT);
+    *chars = TownMapClAct_GetRes(&graphic->cellActor, TOWNMAP_RES_CHARS);
+    *cellAnims = TownMapClAct_GetRes(&graphic->cellActor, TOWNMAP_RES_CELL_ANIMS);
+    *pltt = TownMapClAct_GetRes(&graphic->cellActor, TOWNMAP_RES_PLTT);
 }
 
 static void TownMapGraphic_InitDisplay(void) {
@@ -156,7 +156,7 @@ static void TownMapGraphic_InitDisplay(void) {
 static void TownMapGraphic_VBlank(TCB *tcb, void *data) {
     TownMapGraphic *graphic = data;
 
-    TownMapClAct_VBlank(&graphic->clact);
+    TownMapClAct_VBlank(&graphic->cellActor);
     TownMapBG_VBlank(&graphic->bg);
 }
 
@@ -208,78 +208,78 @@ static void TownMapBG_VBlank(TownMapBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void TownMapClAct_Init(TownMapClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void TownMapClAct_Init(TownMapClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
     int i;
     ArcTool *arc;
 
-    MI_CpuFill8(clact, 0, sizeof(TownMapClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(TownMapClAct));
     {
         ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
         ClActSys_Create(&setup, vramConfig, heapId);
     }
-    clact->units[TOWNMAP_UNIT_MAIN] = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->units[TOWNMAP_UNIT_MAIN]);
+    cellActor->units[TOWNMAP_UNIT_MAIN] = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->units[TOWNMAP_UNIT_MAIN]);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     arc = GFL_ArcSysCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
-    clact->res[TOWNMAP_RES_PLTT] = ClActSys_LoadPltt(arc, 2, CLACT_VRAM_MAIN, 0, heapId);
-    clact->res[TOWNMAP_RES_CHARS] = ClActSys_LoadChars(arc, 8, FALSE, CLACT_VRAM_MAIN, heapId);
-    clact->res[TOWNMAP_RES_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 12, 19, heapId);
+    cellActor->res[TOWNMAP_RES_PLTT] = ClActSys_LoadPltt(arc, 2, CLACT_VRAM_MAIN, 0, heapId);
+    cellActor->res[TOWNMAP_RES_CHARS] = ClActSys_LoadChars(arc, 8, FALSE, CLACT_VRAM_MAIN, heapId);
+    cellActor->res[TOWNMAP_RES_CELL_ANIMS] = ClActSys_LoadCellAnims(arc, 12, 19, heapId);
     GFL_ArcToolFree(arc);
     {
         ClActorSetup setup;
 
         MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
         for (i = 0; i < TOWNMAP_ACTOR_COUNT; i++) {
-            clact->actors[i] =
-                ClActor_Create(clact->units[TOWNMAP_UNIT_MAIN], clact->res[TOWNMAP_RES_CHARS],
-                               clact->res[TOWNMAP_RES_PLTT], clact->res[TOWNMAP_RES_CELL_ANIMS], &setup, 1, heapId);
+            cellActor->actors[i] = ClActor_Create(cellActor->units[TOWNMAP_UNIT_MAIN],
+                                                  cellActor->res[TOWNMAP_RES_CHARS], cellActor->res[TOWNMAP_RES_PLTT],
+                                                  cellActor->res[TOWNMAP_RES_CELL_ANIMS], &setup, 1, heapId);
         }
     }
-    ClActor_SetSequence(clact->actors[TOWNMAP_ACTOR_NAME_PLATE], 0);
-    ClActor_SetSequence(clact->actors[TOWNMAP_ACTOR_CURSOR], 4);
-    ClActor_SetSequence(clact->actors[TOWNMAP_ACTOR_RING], 5);
-    ClActor_SetSequence(clact->actors[TOWNMAP_ACTOR_PLAYER], 6);
+    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_NAME_PLATE], 0);
+    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_CURSOR], 4);
+    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_RING], 5);
+    ClActor_SetSequence(cellActor->actors[TOWNMAP_ACTOR_PLAYER], 6);
     for (i = 0; i < TOWNMAP_ACTOR_COUNT; i++) {
-        ClActor_SetVisible(clact->actors[i], FALSE);
+        ClActor_SetVisible(cellActor->actors[i], FALSE);
     }
 }
 
-static void TownMapClAct_Free(TownMapClAct *clact) {
+static void TownMapClAct_Free(TownMapClAct *cellActor) {
     int i;
 
     for (i = 0; i < TOWNMAP_ACTOR_COUNT; i++) {
-        if (clact->actors[i] != NULL) {
-            ClActor_Delete(clact->actors[i]);
+        if (cellActor->actors[i] != NULL) {
+            ClActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreeCellAnims(clact->res[TOWNMAP_RES_CELL_ANIMS]);
-    ClActSys_FreeChars(clact->res[TOWNMAP_RES_CHARS]);
-    ClActSys_FreePltt(clact->res[TOWNMAP_RES_PLTT]);
-    if (clact->units[TOWNMAP_UNIT_MAIN] != NULL) {
-        ClActUnit_Delete(clact->units[TOWNMAP_UNIT_MAIN]);
+    ClActSys_FreeCellAnims(cellActor->res[TOWNMAP_RES_CELL_ANIMS]);
+    ClActSys_FreeChars(cellActor->res[TOWNMAP_RES_CHARS]);
+    ClActSys_FreePltt(cellActor->res[TOWNMAP_RES_PLTT]);
+    if (cellActor->units[TOWNMAP_UNIT_MAIN] != NULL) {
+        ClActUnit_Delete(cellActor->units[TOWNMAP_UNIT_MAIN]);
     }
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(TownMapClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(TownMapClAct));
 }
 
-static void TownMapClAct_Update(TownMapClAct *clact) {
+static void TownMapClAct_Update(TownMapClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void TownMapClAct_VBlank(TownMapClAct *clact) {
+static void TownMapClAct_VBlank(TownMapClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActor *TownMapClAct_GetActor(TownMapClAct *clact, u32 index) {
-    return clact->actors[index];
+static CellActor *TownMapClAct_GetActor(TownMapClAct *cellActor, u32 index) {
+    return cellActor->actors[index];
 }
 
-static CellActorUnit *TownMapClAct_GetUnit(TownMapClAct *clact, u32 index) {
-    return clact->units[index];
+static CellActorUnit *TownMapClAct_GetUnit(TownMapClAct *cellActor, u32 index) {
+    return cellActor->units[index];
 }
 
-static u32 TownMapClAct_GetRes(TownMapClAct *clact, u32 index) {
-    return clact->res[index];
+static u32 TownMapClAct_GetRes(TownMapClAct *cellActor, u32 index) {
+    return cellActor->res[index];
 }

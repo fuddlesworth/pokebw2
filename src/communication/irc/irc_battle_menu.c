@@ -58,8 +58,8 @@ typedef enum {
 } IrcMenuTouchResult;
 
 typedef struct IrcMenuWork IrcMenuWork;
-typedef void (*IrcMenuStateFunc)(IrcMenuWork *wk);
-typedef BOOL (*IrcMenuTouchFunc)(u32 button, IrcMenuWork *wk);
+typedef void (*IrcMenuStateFunction)(IrcMenuWork *wk);
+typedef BOOL (*IrcMenuTouchFunction)(u32 button, IrcMenuWork *wk);
 
 // A window's rectangle, in tiles
 typedef struct {
@@ -67,12 +67,12 @@ typedef struct {
     u32 y;
     u32 width;
     u32 height;
-} IrcMenuWinRect;
+} IrcMenuWindowRect;
 
 struct IrcMenuWork {
-    IrcMenuStateFunc state;
+    IrcMenuStateFunction state;
     // What a touched button does
-    IrcMenuTouchFunc touchFunc;
+    IrcMenuTouchFunction touchFunc;
     int mode;
     u32 choice;
     u16 heapId;
@@ -123,9 +123,9 @@ struct IrcMenuWork {
     u8 unk307;
 };
 
-static void IrcMenu_SetState(IrcMenuWork *wk, IrcMenuStateFunc state);
+static void IrcMenu_SetState(IrcMenuWork *wk, IrcMenuStateFunction state);
 // Sets the state, from a line that the debug build reported
-static void IrcMenu_SetStateAtLine(IrcMenuWork *wk, IrcMenuStateFunc state, int line);
+static void IrcMenu_SetStateAtLine(IrcMenuWork *wk, IrcMenuStateFunction state, int line);
 static void IrcMenu_CreateBGs(IrcMenuWork *wk);
 static void IrcMenu_ShowMainMenu(IrcMenuWork *wk);
 static void IrcMenu_ShowPlayerCountMenu(IrcMenuWork *wk);
@@ -149,7 +149,7 @@ static BOOL IrcMenu_UpdateMessage(IrcMenuWork *wk);
 static void IrcMenu_PrintMessage(IrcMenuWork *wk, BOOL instant);
 
 // The first menu's button windows, where its messages are centered in them, and its touch rectangles
-static IrcMenuWinRect sWinRectsA[] = {
+static IrcMenuWindowRect sWindowRectsA[] = {
     { 6, 6, 10, 4 },
     { 18, 6, 10, 4 },
     { 12, 11, 10, 4 },
@@ -199,7 +199,7 @@ static const TouchRect sTouchRectsA[] = {
 };
 
 // The two-button menus' windows, and the first two-button menu's touch rectangles
-static IrcMenuWinRect sWinRects2[] = {
+static IrcMenuWindowRect sWindowRects2[] = {
     { 8, 8, 24, 4 },
     { 8, 14, 24, 4 },
 };
@@ -212,7 +212,7 @@ static const TouchRect sTouchRects2[] = {
 };
 
 // The four-button menu's windows and touch rectangles
-static IrcMenuWinRect sWinRects3[] = {
+static IrcMenuWindowRect sWindowRects3[] = {
     { 8, 2, 24, 4 },
     { 8, 7, 24, 4 },
     { 8, 12, 24, 4 },
@@ -232,11 +232,11 @@ static const TouchRect sBattleBoxTouchRects[] = {
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static void IrcMenu_SetState(IrcMenuWork *wk, IrcMenuStateFunc state) {
+static void IrcMenu_SetState(IrcMenuWork *wk, IrcMenuStateFunction state) {
     wk->state = state;
 }
 
-static void IrcMenu_SetStateAtLine(IrcMenuWork *wk, IrcMenuStateFunc state, int line) {
+static void IrcMenu_SetStateAtLine(IrcMenuWork *wk, IrcMenuStateFunction state, int line) {
     IrcMenu_SetState(wk, state);
 }
 
@@ -428,7 +428,7 @@ static void IrcMenu_FreeMessageWindow(IrcMenuWork *wk) {
 }
 
 // Creates the buttons' windows, with their messages centered on centerX and centerY where they are given
-static void IrcMenu_CreateButtonWindows(int count, const u32 *msgIds, IrcMenuWork *wk, IrcMenuWinRect *rects,
+static void IrcMenu_CreateButtonWindows(int count, const u32 *msgIds, IrcMenuWork *wk, IrcMenuWindowRect *rects,
                                         const s32 *centerX, const s32 *centerY) {
     int i;
 
@@ -585,7 +585,7 @@ static void IrcMenu_ShowMainMenu(IrcMenuWork *wk) {
 
     IrcMenu_LoadSubscreenLayout(wk, 11);
     IrcMenu_CreateMainButtons(wk);
-    IrcMenu_CreateButtonWindows(4, msgIds, wk, sWinRectsA, sCenterX, sCenterY);
+    IrcMenu_CreateButtonWindows(4, msgIds, wk, sWindowRectsA, sCenterX, sCenterY);
     wk->buttonMan = GFL_BMN_Create(sTouchRectsA, IrcMenu_ButtonCallback, wk, wk->heapId);
     wk->touchFunc = IrcMenu_MainTouch;
     IrcMenu_SetStateAtLine(wk, IrcMenu_MainUpdate, 833);
@@ -737,7 +737,7 @@ static void IrcMenu_ShowPlayerCountMenu(IrcMenuWork *wk) {
 
     IrcMenu_CreatePlayerCountButtons(wk);
     IrcMenu_LoadSubscreenLayout(wk, 12);
-    IrcMenu_CreateButtonWindows(2, msgIds, wk, sWinRects2, NULL, NULL);
+    IrcMenu_CreateButtonWindows(2, msgIds, wk, sWindowRects2, NULL, NULL);
     wk->buttonMan = GFL_BMN_Create(sTouchRects2, IrcMenu_ButtonCallback, wk, wk->heapId);
     wk->touchFunc = IrcMenu_PlayerCountTouch;
     IrcMenu_SetStateAtLine(wk, IrcMenu_SubmenuUpdate, 1083);
@@ -826,7 +826,7 @@ static void IrcMenu_ShowBattleTypeMenu(IrcMenuWork *wk) {
 
     IrcMenu_CreateBattleTypeButtons(wk);
     IrcMenu_LoadSubscreenLayout(wk, 13);
-    IrcMenu_CreateButtonWindows(4, msgIds, wk, sWinRects3, NULL, NULL);
+    IrcMenu_CreateButtonWindows(4, msgIds, wk, sWindowRects3, NULL, NULL);
     wk->buttonMan = GFL_BMN_Create(sTouchRects3, IrcMenu_ButtonCallback, wk, wk->heapId);
     wk->touchFunc = IrcMenu_BattleTypeTouch;
     IrcMenu_SetStateAtLine(wk, IrcMenu_SubmenuUpdate, 1237);
@@ -899,7 +899,7 @@ static void IrcMenu_ShowBattleBoxMenu(IrcMenuWork *wk) {
 
     IrcMenu_CreateBattleBoxButtons(wk);
     IrcMenu_LoadSubscreenLayout(wk, 13);
-    IrcMenu_CreateButtonWindows(2, msgIds, wk, sWinRects2, NULL, NULL);
+    IrcMenu_CreateButtonWindows(2, msgIds, wk, sWindowRects2, NULL, NULL);
     wk->buttonMan = GFL_BMN_Create(sBattleBoxTouchRects, IrcMenu_ButtonCallback, wk, wk->heapId);
     wk->touchFunc = IrcMenu_BattleBoxTouch;
     IrcMenu_SetStateAtLine(wk, IrcMenu_BattleBoxUpdate, 1366);
@@ -1333,7 +1333,7 @@ static BOOL IrcMenu_Init(GameProc *proc, u32 *state, void *param, void *work) {
 
 static BOOL IrcMenu_Main(GameProc *proc, u32 *state, void *param, void *work) {
     IrcMenuWork *wk = work;
-    IrcMenuStateFunc func = wk->state;
+    IrcMenuStateFunction func = wk->state;
     BOOL done = TRUE;
 
     WihDwc_GetStatus(GameData_GetWifiList(wk->gameData));

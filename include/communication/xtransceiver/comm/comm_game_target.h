@@ -10,10 +10,10 @@
 // What a hit on a target scored: by the target's own member or by another, before or after the hurry. Each is an
 // actor of scene 4, the effects of the hits, in this order
 enum {
-    CTVT_TARGET_HIT_OWN,
-    CTVT_TARGET_HIT_OWN_HURRY,
-    CTVT_TARGET_HIT_OTHER,
-    CTVT_TARGET_HIT_OTHER_HURRY,
+    XTRANSCEIVER_COMM_TARGET_HIT_OWN,
+    XTRANSCEIVER_COMM_TARGET_HIT_OWN_HURRY,
+    XTRANSCEIVER_COMM_TARGET_HIT_OTHER,
+    XTRANSCEIVER_COMM_TARGET_HIT_OTHER_HURRY,
 };
 
 // A face that floats up in the target game. Its scene is its member's, whose actors are the face as it is, as its
@@ -42,10 +42,10 @@ struct CtvtGameTarget {
     u8 hitPending;
 };
 
-void CtvtGameTarget_Init(CtvtGameTarget *target);
-void CtvtGameTarget_Delete(CtvtGameTarget *target);
+void XtransceiverCommGameTarget_Init(CtvtGameTarget *target);
+void XtransceiverCommGameTarget_Delete(CtvtGameTarget *target);
 // Moves the target for each of the host's frames since the last update, and deletes it once it has left the screen
-void CtvtGameTarget_Update(CtvtGameTarget *target);
-void CtvtGameTarget_Draw(CtvtGameTarget *target);
+void XtransceiverCommGameTarget_Update(CtvtGameTarget *target);
+void XtransceiverCommGameTarget_Draw(CtvtGameTarget *target);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_TARGET_H

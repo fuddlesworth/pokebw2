@@ -87,7 +87,7 @@ typedef struct IrcCompatibleWork IrcCompatibleWork;
 typedef void (*IrcCompatibleStep)(IrcCompatibleWork *wk, u16 *state);
 
 struct IrcCompatibleWork {
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     IrcCompatibleSubProc subProc;
     IrcCompatibleParam *param;
     IrcCompatibleStep step;
@@ -137,9 +137,9 @@ static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *wk);
 static void IrcCompatible_FreeParam3(void *param, IrcCompatibleWork *wk);
 static void *IrcCompatible_CreateParam4(HeapID heapId, IrcCompatibleWork *wk);
 static void IrcCompatible_FreeParam4(void *param, IrcCompatibleWork *wk);
-static int IrcCompatible_CalcCompatibility(u32 rhythmScore, u32 syncScore, u32 tapDiff, u32 syncRetries,
-                                           CompatibleIrcProfile *mine, CompatibleIrcProfile *other, BOOL isNew,
-                                           u32 date, HeapID heapId);
+static int IrcCompatible_CalculationCompatibility(u32 rhythmScore, u32 syncScore, u32 tapDiff, u32 syncRetries,
+                                                  CompatibleIrcProfile *mine, CompatibleIrcProfile *other, BOOL isNew,
+                                                  u32 date, HeapID heapId);
 static u32 IrcCompatible_NameMatch(const u16 *name0, const u16 *name1);
 static u32 IrcCompatible_HighestBit(u32 value, u32 count);
 static u8 IrcCompatible_BirthdayScore(const CompatibleIrcProfile *profile, u32 date);
@@ -151,10 +151,10 @@ const GameProcFunctions IRC_COMPATIBLE_PROC_FUNCTIONS = {
 };
 
 static const IrcCompatibleSubProcDef sIrcCompatibleSubProcs[SUB_PROC_COUNT] = {
-    { OVERLAY_ID(176), &IRC_COMPAT_MENU_PROC_FUNCTIONS, IrcCompatible_CreateParam0, IrcCompatible_FreeParam0 },
+    { OVERLAY_ID(176), &IRC_COMPATIBILITY_MENU_PROC_FUNCTIONS, IrcCompatible_CreateParam0, IrcCompatible_FreeParam0 },
     { OVERLAY_ID(177), &IRC_SYNC_CHECK_PROC_FUNCTIONS, IrcCompatible_CreateParam1, IrcCompatible_FreeParam1 },
     { OVERLAY_ID(178), &IRC_RHYTHM_CHECK_PROC_FUNCTIONS, IrcCompatible_CreateParam2, IrcCompatible_FreeParam2 },
-    { OVERLAY_ID(179), &IRC_COMPAT_RESULT_PROC_FUNCTIONS, IrcCompatible_CreateParam3, IrcCompatible_FreeParam3 },
+    { OVERLAY_ID(179), &IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS, IrcCompatible_CreateParam3, IrcCompatible_FreeParam3 },
     { OVERLAY_ID(180), &IRC_RANKING_PROC_FUNCTIONS, IrcCompatible_CreateParam4, IrcCompatible_FreeParam4 },
 };
 
@@ -173,7 +173,7 @@ static BOOL IrcCompatible_Init(GameProc *proc, u32 *state, void *param, void *wo
     if (wk->param->gsys != NULL) {
         gameData = GSYS_GetGameData(wk->param->gsys);
     }
-    wk->sys = CompatibleIrcSys_Create(-1, gameData, HEAP_ID, FALSE);
+    wk->sys = CompatibleIrcSystem_Create(-1, gameData, HEAP_ID, FALSE);
     wk->firstVisit = TRUE;
     IrcCompatible_SetStep(wk, IrcCompatible_StepStart);
     GFL_SndBGMSetPaused(TRUE);
@@ -186,7 +186,7 @@ static BOOL IrcCompatible_Exit(GameProc *proc, u32 *state, void *param, void *wo
 
     GFL_SndBGMPop();
     GFL_SndBGMSetPaused(FALSE);
-    CompatibleIrcSys_Free(wk->sys);
+    CompatibleIrcSystem_Free(wk->sys);
     IrcCompatible_FreeSubProc(&wk->subProc);
     GFL_HeapFree(wk->profile);
     GFL_ProcReleaseSubsystem(proc);
@@ -250,13 +250,13 @@ static void IrcCompatible_StepMenu(IrcCompatibleWork *wk, u16 *state) {
         break;
     case MENU_NEXT:
         switch (wk->mode) {
-        case IRC_COMPAT_MENU_RESULT_CHECK:
+        case IRC_COMPATIBILITY_MENU_RESULT_CHECK:
             IrcCompatible_SetStep(wk, IrcCompatible_StepFlowA);
             break;
-        case IRC_COMPAT_MENU_RESULT_RANKING:
+        case IRC_COMPATIBILITY_MENU_RESULT_RANKING:
             IrcCompatible_SetStep(wk, IrcCompatible_StepFlowB);
             break;
-        case IRC_COMPAT_MENU_RESULT_QUIT:
+        case IRC_COMPATIBILITY_MENU_RESULT_QUIT:
             IrcCompatible_SetStep(wk, IrcCompatible_StepEnd);
             break;
         }
@@ -381,14 +381,14 @@ static void *IrcCompatible_CreateParam0(HeapID heapId, IrcCompatibleWork *wk) {
     param->sys = wk->sys;
     param->profile = wk->profile;
     if (wk->firstVisit == TRUE) {
-        param->visit = IRC_COMPAT_VISIT_FIRST;
+        param->visit = IRC_COMPATIBILITY_VISIT_FIRST;
         wk->firstVisit = FALSE;
     } else {
         if (wk->rankingVisited) {
             wk->rankingVisited = FALSE;
-            param->visit = IRC_COMPAT_VISIT_AFTER_RESULT;
+            param->visit = IRC_COMPATIBILITY_VISIT_AFTER_RESULT;
         } else {
-            param->visit = IRC_COMPAT_VISIT_AGAIN;
+            param->visit = IRC_COMPATIBILITY_VISIT_AGAIN;
         }
     }
     return param;
@@ -464,15 +464,15 @@ static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *wk) {
         if (wk->partnerIsNew != 0 && isNew) {
             isNewTrainer = TRUE;
         }
-        CompatibleIrcSys_BuildProfile(wk->param->gsys, &mine);
+        CompatibleIrcSystem_BuildProfile(wk->param->gsys, &mine);
         if (GFL_NetIsParent()) {
             date = mine.date;
         } else {
             date = wk->profile->date;
         }
         param->result =
-            IrcCompatible_CalcCompatibility(wk->rhythmScore, wk->syncScore, wk->rhythmTapDiff, wk->syncRetries, &mine,
-                                            wk->profile, isNewTrainer, date, HEAP_ID);
+            IrcCompatible_CalculationCompatibility(wk->rhythmScore, wk->syncScore, wk->rhythmTapDiff, wk->syncRetries,
+                                                   &mine, wk->profile, isNewTrainer, date, HEAP_ID);
     }
     return param;
 }
@@ -494,9 +494,9 @@ static void IrcCompatible_FreeParam4(void *param, IrcCompatibleWork *wk) {
     wk->rankingVisited = TRUE;
 }
 
-static int IrcCompatible_CalcCompatibility(u32 rhythmScore, u32 syncScore, u32 tapDiff, u32 syncRetries,
-                                           CompatibleIrcProfile *mine, CompatibleIrcProfile *other, BOOL isNew,
-                                           u32 date, HeapID heapId) {
+static int IrcCompatible_CalculationCompatibility(u32 rhythmScore, u32 syncScore, u32 tapDiff, u32 syncRetries,
+                                                  CompatibleIrcProfile *mine, CompatibleIrcProfile *other, BOOL isNew,
+                                                  u32 date, HeapID heapId) {
     u32 birthday0 = IrcCompatible_BirthdayScore(mine, date);
     u32 birthday1 = IrcCompatible_BirthdayScore(other, date);
     int score = (birthday0 + birthday1) / 2 * 10 / 100;

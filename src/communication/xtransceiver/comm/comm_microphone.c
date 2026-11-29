@@ -15,13 +15,13 @@
 // side's voice played back on a wave channel
 
 // The recording buffer, a little over three seconds at 8180 Hz
-#define CTVT_MIC_BUFFER_SIZE 0xc800
+#define XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE 0xc800
 // The start of a recording that is left out, the click of the microphone starting
-#define CTVT_MIC_SKIPPED_SIZE 0x800
-#define CTVT_MIC_RATE 8180
-#define CTVT_MIC_WAVE_CHANNEL 7
+#define XTRANSCEIVER_COMM_MICROPHONE_SKIPPED_SIZE 0x800
+#define XTRANSCEIVER_COMM_MICROPHONE_RATE 8180
+#define XTRANSCEIVER_COMM_MICROPHONE_WAVE_CHANNEL 7
 // The microphone is only used once this many frames have passed
-#define CTVT_MIC_WARMUP_FRAMES 180
+#define XTRANSCEIVER_COMM_MICROPHONE_WARMUP_FRAMES 180
 
 struct CtvtMic {
     u32 recordedSize;
@@ -35,17 +35,17 @@ struct CtvtMic {
     NNSSndWaveOutHandle channel;
 };
 
-static void CtvtMic_VBlank(void *data);
-static void CtvtMic_OnBufferFull(MICResult result, void *arg);
-static void CtvtMic_AllocChannel(CtvtMic *work, HeapID heapId);
-static void CtvtMic_FreeChannel(CtvtMic *work);
+static void XtransceiverCommMicrophone_VBlank(void *data);
+static void XtransceiverCommMicrophone_OnBufferFull(MICResult result, void *arg);
+static void XtransceiverCommMicrophone_AllocChannel(CtvtMic *work, HeapID heapId);
+static void XtransceiverCommMicrophone_FreeChannel(CtvtMic *work);
 
 // The microphone filter's coefficients, an SNDEXIirFilterParam, and a sixth halfword that is not sent
 static u16 sFilter[6] = { 0x7e46, 0x81ba, 0x7e46, 0x7e43, 0x836e, 0 };
 
-static CtvtMic *sCtvtMic;
+static CtvtMic *sXtransceiverCommMicrophone;
 
-CtvtMic *CtvtMic_Create(HeapID heapId) {
+CtvtMic *XtransceiverCommMicrophone_Create(HeapID heapId) {
     CtvtMic *work = GFL_HeapAllocate(heapId, sizeof(CtvtMic), TRUE, "ctvt_mic.c", 87);
 
     MIC_Init();
@@ -53,27 +53,27 @@ CtvtMic *CtvtMic_Create(HeapID heapId) {
     PM_SetAmp(PM_AMP_ON);
     PM_SetAmpGainLevel(80);
     SNDEX_SetIirFilter(SNDEX_IIR_FILTER_ADC_1, (const SNDEXIirFilterParam *)sFilter);
-    CtvtMic_AllocChannel(work, heapId);
-    work->buffer = allocConfigDSSoftwareFeature(heapId, CTVT_MIC_BUFFER_SIZE, "ctvt_mic.c", 134);
+    XtransceiverCommMicrophone_AllocChannel(work, heapId);
+    work->buffer = allocConfigDSSoftwareFeature(heapId, XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE, "ctvt_mic.c", 134);
     work->recordedSize = 0;
     work->recording = FALSE;
     work->frames = 0;
-    sCtvtMic = work;
-    GFL_VBlankSetCallback(CtvtMic_VBlank, NULL);
+    sXtransceiverCommMicrophone = work;
+    GFL_VBlankSetCallback(XtransceiverCommMicrophone_VBlank, NULL);
     return work;
 }
 
-void CtvtMic_Delete(CtvtMic *work) {
+void XtransceiverCommMicrophone_Delete(CtvtMic *work) {
     GFL_VBlankResetCallback();
-    sCtvtMic = NULL;
-    CtvtMic_StopRecording(work);
-    CtvtMic_FreeChannel(work);
+    sXtransceiverCommMicrophone = NULL;
+    XtransceiverCommMicrophone_StopRecording(work);
+    XtransceiverCommMicrophone_FreeChannel(work);
     PM_SetAmp(PM_AMP_OFF);
     GFL_NetFreeAligned32(work->buffer);
     GFL_HeapFree(work);
 }
 
-void CtvtMic_Update(CtvtMic *work) {
+void XtransceiverCommMicrophone_Update(CtvtMic *work) {
     if (work->recording == TRUE) {
         void *last = MIC_GetLastSamplingAddress();
 
@@ -81,40 +81,40 @@ void CtvtMic_Update(CtvtMic *work) {
             work->recordedSize = 0;
         } else {
             work->recordedSize = (u8 *)last - (u8 *)work->buffer + 4;
-            if (work->recordedSize > CTVT_MIC_BUFFER_SIZE) {
-                work->recordedSize = CTVT_MIC_BUFFER_SIZE;
+            if (work->recordedSize > XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE) {
+                work->recordedSize = XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE;
             }
         }
     }
     if (work->playing == TRUE && !NNS_SndWaveOutIsPlaying(work->channel)) {
         work->playing = FALSE;
     }
-    CtvtMic_Debug(work);
+    XtransceiverCommMicrophone_Debug(work);
 }
 
-void CtvtMic_Draw(CtvtMic *work) {
+void XtransceiverCommMicrophone_Draw(CtvtMic *work) {
 }
 
-static void CtvtMic_VBlank(void *data) {
-    if (sCtvtMic->playing == TRUE) {
-        sCtvtMic->playFrames++;
+static void XtransceiverCommMicrophone_VBlank(void *data) {
+    if (sXtransceiverCommMicrophone->playing == TRUE) {
+        sXtransceiverCommMicrophone->playFrames++;
     }
-    if (sCtvtMic->frames < CTVT_MIC_WARMUP_FRAMES) {
-        sCtvtMic->frames++;
+    if (sXtransceiverCommMicrophone->frames < XTRANSCEIVER_COMM_MICROPHONE_WARMUP_FRAMES) {
+        sXtransceiverCommMicrophone->frames++;
     }
 }
 
-BOOL CtvtMic_StartRecording(CtvtMic *work) {
+BOOL XtransceiverCommMicrophone_StartRecording(CtvtMic *work) {
     MICAutoParam param;
 
     param.type = MIC_SAMPLING_TYPE_SIGNED_12BIT;
-    param.size = CTVT_MIC_BUFFER_SIZE;
+    param.size = XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE;
     param.buffer = work->buffer;
     MIi_CpuClear32(0, param.buffer, param.size);
     if (param.size & 0x1f) {
         param.size &= ~0x1f;
     }
-    param.full_callback = CtvtMic_OnBufferFull;
+    param.full_callback = XtransceiverCommMicrophone_OnBufferFull;
     param.loop_enable = FALSE;
     param.rate = MIC_SAMPLING_RATE_8180;
     param.full_arg = work;
@@ -126,21 +126,21 @@ BOOL CtvtMic_StartRecording(CtvtMic *work) {
     return FALSE;
 }
 
-static void CtvtMic_OnBufferFull(MICResult result, void *arg) {
+static void XtransceiverCommMicrophone_OnBufferFull(MICResult result, void *arg) {
     CtvtMic *work = arg;
 
     work->recording = FALSE;
-    work->recordedSize = CTVT_MIC_BUFFER_SIZE;
+    work->recordedSize = XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE;
 }
 
-BOOL CtvtMic_StopRecording(CtvtMic *work) {
+BOOL XtransceiverCommMicrophone_StopRecording(CtvtMic *work) {
     if (work->recording == FALSE) {
         return TRUE;
     }
     if (MIC_StopLimitedSampling() == MIC_RESULT_SUCCESS) {
         work->recordedSize = (u8 *)MIC_GetLastSamplingAddress() - (u8 *)work->buffer + 4;
-        if (work->recordedSize > CTVT_MIC_BUFFER_SIZE) {
-            work->recordedSize = CTVT_MIC_BUFFER_SIZE;
+        if (work->recordedSize > XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE) {
+            work->recordedSize = XTRANSCEIVER_COMM_MICROPHONE_BUFFER_SIZE;
         }
         work->recording = FALSE;
         return TRUE;
@@ -148,33 +148,33 @@ BOOL CtvtMic_StopRecording(CtvtMic *work) {
     return FALSE;
 }
 
-BOOL CtvtMic_IsRecording(CtvtMic *work) {
+BOOL XtransceiverCommMicrophone_IsRecording(CtvtMic *work) {
     return work->recording;
 }
 
-u32 CtvtMic_GetRecordedSize(CtvtMic *work) {
-    if (work->recordedSize > CTVT_MIC_SKIPPED_SIZE) {
-        return work->recordedSize - CTVT_MIC_SKIPPED_SIZE;
+u32 XtransceiverCommMicrophone_GetRecordedSize(CtvtMic *work) {
+    if (work->recordedSize > XTRANSCEIVER_COMM_MICROPHONE_SKIPPED_SIZE) {
+        return work->recordedSize - XTRANSCEIVER_COMM_MICROPHONE_SKIPPED_SIZE;
     }
     return 0;
 }
 
-void *CtvtMic_GetBuffer(CtvtMic *work) {
+void *XtransceiverCommMicrophone_GetBuffer(CtvtMic *work) {
     return work->buffer;
 }
 
-u32 CtvtMic_Encode(CtvtMic *work, const s16 *src, u8 *dst, u32 size) {
+u32 XtransceiverCommMicrophone_Encode(CtvtMic *work, const s16 *src, u8 *dst, u32 size) {
     MI_CpuFill8(dst, 0, size);
     return Adpcm_Encode(src, size, dst);
 }
 
-u32 CtvtMic_Decode(CtvtMic *work, const s8 *src, s16 *dst, u32 size) {
+u32 XtransceiverCommMicrophone_Decode(CtvtMic *work, const s8 *src, s16 *dst, u32 size) {
     MIi_CpuClear32(0, dst, size * 4);
     return Adpcm_Decode(src, size, dst);
 }
 
-static void CtvtMic_AllocChannel(CtvtMic *work, HeapID heapId) {
-    work->channel = NNS_SndWaveOutAllocChannel(CTVT_MIC_WAVE_CHANNEL);
+static void XtransceiverCommMicrophone_AllocChannel(CtvtMic *work, HeapID heapId) {
+    work->channel = NNS_SndWaveOutAllocChannel(XTRANSCEIVER_COMM_MICROPHONE_WAVE_CHANNEL);
     // "Failed to get a wave handle!!"
     GFL_ASSERT_MSG(
         work->channel != NULL,
@@ -182,17 +182,17 @@ static void CtvtMic_AllocChannel(CtvtMic *work, HeapID heapId) {
     work->playing = FALSE;
 }
 
-static void CtvtMic_FreeChannel(CtvtMic *work) {
+static void XtransceiverCommMicrophone_FreeChannel(CtvtMic *work) {
     NNS_SndWaveOutFreeChannel(work->channel);
 }
 
-void CtvtMic_Debug(CtvtMic *work) {
+void XtransceiverCommMicrophone_Debug(CtvtMic *work) {
 }
 
-BOOL CtvtMic_Play(CtvtMic *work, const void *data, u32 size, int volume, int speed) {
+BOOL XtransceiverCommMicrophone_Play(CtvtMic *work, const void *data, u32 size, int volume, int speed) {
     if (size > 32) {
         work->playing = NNS_SndWaveOutStart(work->channel, NNS_SND_WAVE_FORMAT_PCM16, (const u8 *)data + 0x800, FALSE,
-                                            0, size / 2, CTVT_MIC_RATE, volume, speed, 64);
+                                            0, size / 2, XTRANSCEIVER_COMM_MICROPHONE_RATE, volume, speed, 64);
         work->playFrames = 0;
         work->playSize = size;
         work->playSpeed = speed;
@@ -201,30 +201,30 @@ BOOL CtvtMic_Play(CtvtMic *work, const void *data, u32 size, int volume, int spe
     return FALSE;
 }
 
-void CtvtMic_StopPlaying(CtvtMic *work) {
+void XtransceiverCommMicrophone_StopPlaying(CtvtMic *work) {
     work->playing = FALSE;
     NNS_SndWaveOutStop(work->channel);
 }
 
-BOOL CtvtMic_IsPlaying(CtvtMic *work) {
+BOOL XtransceiverCommMicrophone_IsPlaying(CtvtMic *work) {
     return work->playing;
 }
 
-u32 CtvtMic_GetPlaySize(CtvtMic *work) {
+u32 XtransceiverCommMicrophone_GetPlaySize(CtvtMic *work) {
     return work->playSize;
 }
 
-u16 CtvtMic_GetPlayFrames(CtvtMic *work) {
+u16 XtransceiverCommMicrophone_GetPlayFrames(CtvtMic *work) {
     return work->playFrames;
 }
 
 // The length of the playback in frames: the samples at 8180 Hz, at the playback's speed
-u16 CtvtMic_GetPlayLength(CtvtMic *work) {
+u16 XtransceiverCommMicrophone_GetPlayLength(CtvtMic *work) {
     return (work->playSize << 15) / (270 * work->playSpeed);
 }
 
-BOOL CtvtMic_IsReady(CtvtMic *work) {
-    if (work->frames >= CTVT_MIC_WARMUP_FRAMES) {
+BOOL XtransceiverCommMicrophone_IsReady(CtvtMic *work) {
+    if (work->frames >= XTRANSCEIVER_COMM_MICROPHONE_WARMUP_FRAMES) {
         return TRUE;
     }
     return FALSE;

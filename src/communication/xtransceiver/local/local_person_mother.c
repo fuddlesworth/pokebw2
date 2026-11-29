@@ -17,9 +17,9 @@
 
 // A message starts, waits for its face, then finishes
 enum {
-    LOCAL_TVT_MOTHER_TALK_START,
-    LOCAL_TVT_MOTHER_TALK_WAIT,
-    LOCAL_TVT_MOTHER_TALK_FINISH,
+    LOCAL_XTRANSCEIVER_MOTHER_TALK_START,
+    LOCAL_XTRANSCEIVER_MOTHER_TALK_WAIT,
+    LOCAL_XTRANSCEIVER_MOTHER_TALK_FINISH,
 };
 
 // What the player's mother says in a call on the Xtransceiver, named after the ROM's "local_tvt_person_mother.c":
@@ -30,141 +30,147 @@ struct LocalTvtMother {
     u32 timer;
     GameData *gameData;
     // The bank of what she says about each place, by the message of the place's name
-    MsgData *placeMsgData;
+    MsgData *placeMessageData;
     u16 heapId;
 };
 
-static LocalTvtMother *LocalTvtMother_Create(GameData *gameData, HeapID heapId);
-static void LocalTvtMother_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalTvtMother_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalTvtMother_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalTvtMother_Place(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
-static BOOL LocalTvtMother_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static LocalTvtMother *LocalXtransceiverMother_Create(GameData *gameData, HeapID heapId);
+static void LocalXtransceiverMother_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static BOOL LocalXtransceiverMother_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static BOOL LocalXtransceiverMother_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static BOOL LocalXtransceiverMother_Place(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
+static BOOL LocalXtransceiverMother_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
 
-void LocalTvtMother_Setup(LocalTvtPersonFuncs *funcs, LocalTvtMessage *message, MsgData *msgData, GameData *gameData,
-                          HeapID heapId) {
+void LocalXtransceiverMother_Setup(LocalTvtPersonFuncs *funcs, LocalTvtMessage *message, MsgData *msgData,
+                                   GameData *gameData, HeapID heapId) {
     MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
-    funcs->work = LocalTvtMother_Create(gameData, heapId);
-    funcs->free = LocalTvtMother_Free;
-    funcs->greet = LocalTvtMother_Greet;
+    funcs->work = LocalXtransceiverMother_Create(gameData, heapId);
+    funcs->free = LocalXtransceiverMother_Free;
+    funcs->greet = LocalXtransceiverMother_Greet;
     funcs->msgData = msgData;
-    funcs->topics[0] = LocalTvtMother_Chat;
+    funcs->topics[0] = LocalXtransceiverMother_Chat;
     funcs->topicNames[0] = 52;
-    funcs->topics[1] = LocalTvtMother_Place;
+    funcs->topics[1] = LocalXtransceiverMother_Place;
     funcs->topicNames[1] = 53;
-    funcs->topics[2] = LocalTvtMother_Bye;
+    funcs->topics[2] = LocalXtransceiverMother_Bye;
     funcs->topicNames[2] = 54;
     funcs->topicCount = 3;
-    funcs->menuMsg = 55;
-    LocalTvtMessage_SetPlaceName(message, gameData, 0);
+    funcs->menuMessage = 55;
+    LocalXtransceiverMessage_SetPlaceName(message, gameData, 0);
 }
 
-static LocalTvtMother *LocalTvtMother_Create(GameData *gameData, HeapID heapId) {
+static LocalTvtMother *LocalXtransceiverMother_Create(GameData *gameData, HeapID heapId) {
     LocalTvtMother *mother = GFL_HeapAllocate(heapId, sizeof(LocalTvtMother), TRUE, "local_tvt_person_mother.c", 122);
 
     mother->heapId = heapId;
     mother->gameData = gameData;
-    mother->placeMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_MOTHER, heapId);
+    mother->placeMessageData =
+        GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_MOTHER, heapId);
     return mother;
 }
 
-static void LocalTvtMother_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
+static void LocalXtransceiverMother_Free(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtMother *mother = work;
 
-    GFL_MsgDataFree(mother->placeMsgData);
+    GFL_MsgDataFree(mother->placeMessageData);
     GFL_HeapFree(mother);
 }
 
-static BOOL LocalTvtMother_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
+static BOOL LocalXtransceiverMother_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtMother *mother = work;
     MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalTvtChara_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
 
     switch (mother->step) {
-    case LOCAL_TVT_MOTHER_TALK_START:
-        msgData = LocalTvtMessage_GetTalkMsgData(setup->message);
-        LocalTvtFace_Talk(face, msgData, LocalTvtCallData_GetGreetingMsg(setup->callData, LOCAL_TVT_CALL_MOTHER));
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_START:
+        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        LocalXtransceiverFace_Talk(
+            face, msgData,
+            LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_MOTHER));
         mother->step++;
         break;
-    case LOCAL_TVT_MOTHER_TALK_WAIT:
-        if (LocalTvtFace_UpdateTalk(face, setup->chara)) {
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_WAIT:
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
             mother->step++;
         }
         break;
-    case LOCAL_TVT_MOTHER_TALK_FINISH:
-        mother->step = LOCAL_TVT_MOTHER_TALK_START;
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_FINISH:
+        mother->step = LOCAL_XTRANSCEIVER_MOTHER_TALK_START;
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL LocalTvtMother_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
+static BOOL LocalXtransceiverMother_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtMother *mother = work;
     MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalTvtChara_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
 
     switch (mother->step) {
-    case LOCAL_TVT_MOTHER_TALK_START:
-        msgData = LocalTvtMessage_GetTalkMsgData(setup->message);
-        LocalTvtFace_Talk(face, msgData, LocalTvtCallData_GetChatMsg(setup->callData, LOCAL_TVT_CALL_MOTHER));
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_START:
+        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        LocalXtransceiverFace_Talk(
+            face, msgData, LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_MOTHER));
         mother->step++;
         break;
-    case LOCAL_TVT_MOTHER_TALK_WAIT:
-        if (LocalTvtFace_UpdateTalk(face, setup->chara)) {
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_WAIT:
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
             mother->step++;
         }
         break;
-    case LOCAL_TVT_MOTHER_TALK_FINISH:
-        mother->step = LOCAL_TVT_MOTHER_TALK_START;
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_FINISH:
+        mother->step = LOCAL_XTRANSCEIVER_MOTHER_TALK_START;
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL LocalTvtMother_Place(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
+static BOOL LocalXtransceiverMother_Place(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtMother *mother = work;
     MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalTvtChara_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
 
     switch (mother->step) {
-    case LOCAL_TVT_MOTHER_TALK_START:
-        msgData = LocalTvtMessage_GetTalkMsgData(setup->message);
-        LocalTvtFace_Talk(face, mother->placeMsgData,
-                          ZoneData_GetPlaceNameID(PlayerState_GetZoneID(GameData_GetPlayerState(mother->gameData))));
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_START:
+        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        LocalXtransceiverFace_Talk(
+            face, mother->placeMessageData,
+            ZoneData_GetPlaceNameID(PlayerState_GetZoneID(GameData_GetPlayerState(mother->gameData))));
         mother->step++;
         break;
-    case LOCAL_TVT_MOTHER_TALK_WAIT:
-        if (LocalTvtFace_UpdateTalk(face, setup->chara)) {
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_WAIT:
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
             mother->step++;
         }
         break;
-    case LOCAL_TVT_MOTHER_TALK_FINISH:
-        mother->step = LOCAL_TVT_MOTHER_TALK_START;
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_FINISH:
+        mother->step = LOCAL_XTRANSCEIVER_MOTHER_TALK_START;
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL LocalTvtMother_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
+static BOOL LocalXtransceiverMother_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtMother *mother = work;
-    LocalTvtFace *face = LocalTvtChara_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
 
     switch (mother->step) {
-    case LOCAL_TVT_MOTHER_TALK_START: {
-        MsgData *msgData = LocalTvtMessage_GetTalkMsgData(setup->message);
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_START: {
+        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
-        LocalTvtFace_Talk(face, msgData, LocalTvtCallData_GetByeMsg(setup->callData, LOCAL_TVT_CALL_MOTHER));
+        LocalXtransceiverFace_Talk(
+            face, msgData, LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_MOTHER));
         mother->step++;
         break;
     }
-    case LOCAL_TVT_MOTHER_TALK_WAIT:
-        if (LocalTvtFace_UpdateTalk(face, setup->chara)) {
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_WAIT:
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
             mother->step++;
         }
         break;
-    case LOCAL_TVT_MOTHER_TALK_FINISH:
-        mother->step = LOCAL_TVT_MOTHER_TALK_START;
-        LocalTvtPerson_End(person);
+    case LOCAL_XTRANSCEIVER_MOTHER_TALK_FINISH:
+        mother->step = LOCAL_XTRANSCEIVER_MOTHER_TALK_START;
+        LocalXtransceiverPerson_End(person);
         return TRUE;
     }
     return FALSE;

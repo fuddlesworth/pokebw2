@@ -159,7 +159,8 @@ static const u16 DIRECTION_TO_3D_ANGLE[] = {
     0xc000, // DIR_RIGHT
 };
 
-// The zones that the secret Xtransceiver calls can be made from (as sLocalTvtSecretZones in local_tvt_calldata.c)
+// The zones that the secret Xtransceiver calls can be made from (as sLocalXtransceiverSecretZones in
+// local_tvt_calldata.c)
 static const u32 sPickValues[] = {
     ZONE_NIMBASA_CITY,  ZONE_DRIFTVEIL_CITY, ZONE_MISTRALTON_CITY, ZONE_LACUNOSA_TOWN, ZONE_UNDELLA_TOWN,
     ZONE_LENTIMAS_TOWN, ZONE_ROUTE_5,        ZONE_ROUTE_6,         ZONE_ROUTE_7,       ZONE_ROUTE_9,

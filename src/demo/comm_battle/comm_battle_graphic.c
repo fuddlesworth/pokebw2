@@ -34,7 +34,7 @@ typedef struct {
 
 struct CommBattleDemoGraphic {
     CommBattleDemoBG bg;
-    CommBattleDemoCellActor clact;
+    CommBattleDemoCellActor cellActor;
     CommBattleDemoG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -51,12 +51,12 @@ static void CommBattleDemoBG_Init(CommBattleDemoBG *bg, HeapID heapId);
 static void CommBattleDemoBG_Free(CommBattleDemoBG *bg);
 static void CommBattleDemoBG_Update(CommBattleDemoBG *bg);
 static void CommBattleDemoBG_VBlank(CommBattleDemoBG *bg);
-static void CommBattleDemoCellActor_Init(CommBattleDemoCellActor *clact, const BGSysVRAMConfig *vramConfig,
+static void CommBattleDemoCellActor_Init(CommBattleDemoCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
                                          HeapID heapId);
-static void CommBattleDemoCellActor_Free(CommBattleDemoCellActor *clact);
-static void CommBattleDemoCellActor_Update(CommBattleDemoCellActor *clact);
-static void CommBattleDemoCellActor_VBlank(CommBattleDemoCellActor *clact);
-static CellActorUnit *CommBattleDemoCellActor_GetUnit(CommBattleDemoCellActor *clact);
+static void CommBattleDemoCellActor_Free(CommBattleDemoCellActor *cellActor);
+static void CommBattleDemoCellActor_Update(CommBattleDemoCellActor *cellActor);
+static void CommBattleDemoCellActor_VBlank(CommBattleDemoCellActor *cellActor);
+static CellActorUnit *CommBattleDemoCellActor_GetUnit(CommBattleDemoCellActor *cellActor);
 static void CommBattleDemoG3dSystem_Init(CommBattleDemoG3dSystem *g3d, HeapID heapId);
 static void CommBattleDemoG3dSystem_Free(CommBattleDemoG3dSystem *g3d);
 static void CommBattleDemoG3dSystem_Begin(CommBattleDemoG3dSystem *g3d);
@@ -155,7 +155,7 @@ CommBattleDemoGraphic *CommBattleDemoGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     CommBattleDemoBG_Init(&graphic->bg, heapId);
-    CommBattleDemoCellActor_Init(&graphic->clact, &sCommBattleDemoVRAMConfig, heapId);
+    CommBattleDemoCellActor_Init(&graphic->cellActor, &sCommBattleDemoVRAMConfig, heapId);
     CommBattleDemoG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(CommBattleDemoGraphic_VBlank, graphic, 0);
     return graphic;
@@ -164,7 +164,7 @@ CommBattleDemoGraphic *CommBattleDemoGraphic_Create(u32 layout, HeapID heapId) {
 void CommBattleDemoGraphic_Free(CommBattleDemoGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     CommBattleDemoG3dSystem_Free(&graphic->g3d);
-    CommBattleDemoCellActor_Free(&graphic->clact);
+    CommBattleDemoCellActor_Free(&graphic->cellActor);
     CommBattleDemoBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -176,7 +176,7 @@ void CommBattleDemoGraphic_Free(CommBattleDemoGraphic *graphic) {
 }
 
 void CommBattleDemoGraphic_Update(CommBattleDemoGraphic *graphic) {
-    CommBattleDemoCellActor_Update(&graphic->clact);
+    CommBattleDemoCellActor_Update(&graphic->cellActor);
     CommBattleDemoBG_Update(&graphic->bg);
 }
 
@@ -189,14 +189,14 @@ void CommBattleDemoGraphic_End3D(CommBattleDemoGraphic *graphic) {
 }
 
 CellActorUnit *CommBattleDemoGraphic_GetCellActorUnit(CommBattleDemoGraphic *graphic) {
-    return CommBattleDemoCellActor_GetUnit(&graphic->clact);
+    return CommBattleDemoCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void CommBattleDemoGraphic_VBlank(TCB *tcb, void *data) {
     CommBattleDemoGraphic *graphic = data;
 
     CommBattleDemoBG_VBlank(&graphic->bg);
-    CommBattleDemoCellActor_VBlank(&graphic->clact);
+    CommBattleDemoCellActor_VBlank(&graphic->cellActor);
 }
 
 static void CommBattleDemoBG_Init(CommBattleDemoBG *bg, HeapID heapId) {
@@ -232,32 +232,32 @@ static void CommBattleDemoBG_VBlank(CommBattleDemoBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void CommBattleDemoCellActor_Init(CommBattleDemoCellActor *clact, const BGSysVRAMConfig *vramConfig,
+static void CommBattleDemoCellActor_Init(CommBattleDemoCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
                                          HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(CommBattleDemoCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(CommBattleDemoCellActor));
     ClActSys_Create(&sCommBattleDemoCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void CommBattleDemoCellActor_Free(CommBattleDemoCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void CommBattleDemoCellActor_Free(CommBattleDemoCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(CommBattleDemoCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(CommBattleDemoCellActor));
 }
 
-static void CommBattleDemoCellActor_Update(CommBattleDemoCellActor *clact) {
+static void CommBattleDemoCellActor_Update(CommBattleDemoCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void CommBattleDemoCellActor_VBlank(CommBattleDemoCellActor *clact) {
+static void CommBattleDemoCellActor_VBlank(CommBattleDemoCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *CommBattleDemoCellActor_GetUnit(CommBattleDemoCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *CommBattleDemoCellActor_GetUnit(CommBattleDemoCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void CommBattleDemoG3dSystem_Init(CommBattleDemoG3dSystem *g3d, HeapID heapId) {

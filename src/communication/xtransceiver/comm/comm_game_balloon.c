@@ -13,14 +13,14 @@
 // The balloon game's 3D objects: each member's balloon, which grows in three stages with the pumps and pops at the
 // fourth, then bounces back in another color, and the puffs of air that rise from the bottom of the screen
 
-#define CTVT_GAME_BALLOON_STAGES 3
-#define CTVT_GAME_BALLOON_COLORS 4
+#define XTRANSCEIVER_COMM_GAME_BALLOON_STAGES 3
+#define XTRANSCEIVER_COMM_GAME_BALLOON_COLORS 4
 // The scene of the pop's model
-#define CTVT_GAME_BALLOON_POP_SCENE 4
+#define XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE 4
 // The models' alpha, from 0 to 31
-#define CTVT_GAME_ALPHA_MAX 31
+#define XTRANSCEIVER_COMM_GAME_ALPHA_MAX 31
 // How long a new balloon bounces in, in frames
-#define CTVT_GAME_BALLOON_BOUNCE_FRAMES 60
+#define XTRANSCEIVER_COMM_GAME_BALLOON_BOUNCE_FRAMES 60
 
 // The swings of a wobble: one way, the other way past the middle, then back to the middle
 enum {
@@ -36,7 +36,7 @@ static const VecFx32 sBalloonPositions[] = {
     { FX32_CONST(93), FX32_CONST(-5), FX32_CONST(-60) },
 };
 
-CtvtGameBalloon *CtvtGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL active, HeapID heapId) {
+CtvtGameBalloon *XtransceiverCommGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL active, HeapID heapId) {
     u8 selfNetId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     u8 memberCount = GFL_NetGetNegotiatedCount();
     CtvtGameBalloon *balloon = GFL_HeapAllocate(heapId, sizeof(CtvtGameBalloon), TRUE, "ctvt_game_balloon.c", 482);
@@ -44,18 +44,18 @@ CtvtGameBalloon *CtvtGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL 
     balloon->active = active;
     balloon->tcb = NULL;
     balloon->game = game;
-    balloon->g3d = CtvtGame_GetG3DManager(game);
+    balloon->g3d = XtransceiverCommGame_GetG3DManager(game);
     balloon->netId = netId;
     balloon->grow = 0;
     balloon->growing = FALSE;
     balloon->stage = 0;
     balloon->pumpCount = 0;
     balloon->color = 0;
-    balloon->bounce = CTVT_GAME_BALLOON_BOUNCE_FRAMES;
+    balloon->bounce = XTRANSCEIVER_COMM_GAME_BALLOON_BOUNCE_FRAMES;
     balloon->popShown = FALSE;
     balloon->popAnimating = FALSE;
     balloon->popFrame = 0;
-    balloon->alpha = CTVT_GAME_ALPHA_MAX;
+    balloon->alpha = XTRANSCEIVER_COMM_GAME_ALPHA_MAX;
     balloon->popping = FALSE;
     balloon->wobbleAngle = 0;
     balloon->wobblePhase = WOBBLE_FORWARD;
@@ -87,7 +87,7 @@ CtvtGameBalloon *CtvtGameBalloon_Create(CtvtGame *game, u16 netId, u8 pos, BOOL 
     return balloon;
 }
 
-void CtvtGameBalloon_Delete(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Delete(CtvtGameBalloon *balloon) {
     if (balloon->tcb != NULL) {
         GFL_TCBRemove(balloon->tcb);
         balloon->tcb = NULL;
@@ -98,14 +98,14 @@ void CtvtGameBalloon_Delete(CtvtGameBalloon *balloon) {
 }
 
 // Turns the balloon by its wobble, reading the sine and cosine from the table as FX_SinIdx and FX_CosIdx do
-static inline void CtvtGameBalloon_SetRotation(CtvtGameBalloon *balloon) {
+static inline void XtransceiverCommGameBalloon_SetRotation(CtvtGameBalloon *balloon) {
     int index = ((u16)balloon->wobbleAngle >> 4) * 2;
 
     MTX_Identity33_(&balloon->srt.rotation);
     MTX_RotZ33_(&balloon->srt.rotation, FX_SinCosTable_[index], FX_SinCosTable_[index + 1]);
 }
 
-void CtvtGameBalloon_Update(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Update(CtvtGameBalloon *balloon) {
     if (balloon->active == TRUE) {
         if (balloon->growing == TRUE) {
             if (balloon->grow < balloon->growMax) {
@@ -143,7 +143,7 @@ void CtvtGameBalloon_Update(CtvtGameBalloon *balloon) {
                     }
                     break;
                 }
-                CtvtGameBalloon_SetRotation(balloon);
+                XtransceiverCommGameBalloon_SetRotation(balloon);
             }
             if (balloon->grow == balloon->growMax && balloon->wobbling == FALSE) {
                 balloon->grow = 0;
@@ -174,16 +174,16 @@ void CtvtGameBalloon_Update(CtvtGameBalloon *balloon) {
             VEC_Add(&balloon->srt.scale, &step, &balloon->srt.scale);
             balloon->alpha -= 2;
             if (balloon->alpha <= 0) {
-                balloon->bounce = CTVT_GAME_BALLOON_BOUNCE_FRAMES;
+                balloon->bounce = XTRANSCEIVER_COMM_GAME_BALLOON_BOUNCE_FRAMES;
                 balloon->popping = FALSE;
-                balloon->alpha = CTVT_GAME_ALPHA_MAX;
+                balloon->alpha = XTRANSCEIVER_COMM_GAME_ALPHA_MAX;
                 balloon->stage = 0;
                 balloon->color++;
-                balloon->color %= CTVT_GAME_BALLOON_COLORS;
+                balloon->color %= XTRANSCEIVER_COMM_GAME_BALLOON_COLORS;
                 balloon->srt.scale.x = 0;
                 balloon->srt.scale.y = 0;
                 balloon->srt.scale.z = 0;
-                CtvtGame_LoadBalloonPictures(balloon->game, balloon->netId, balloon->color);
+                XtransceiverCommGame_LoadBalloonPictures(balloon->game, balloon->netId, balloon->color);
             }
         } else if (balloon->wobbling == TRUE) {
             switch (balloon->wobblePhase) {
@@ -208,7 +208,7 @@ void CtvtGameBalloon_Update(CtvtGameBalloon *balloon) {
                 }
                 break;
             }
-            CtvtGameBalloon_SetRotation(balloon);
+            XtransceiverCommGameBalloon_SetRotation(balloon);
         }
     }
 
@@ -240,7 +240,7 @@ void CtvtGameBalloon_Update(CtvtGameBalloon *balloon) {
     }
 }
 
-void CtvtGameBalloon_Draw(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Draw(CtvtGameBalloon *balloon) {
     G3DActor *actor;
     u16 first;
 
@@ -252,8 +252,8 @@ void CtvtGameBalloon_Draw(CtvtGameBalloon *balloon) {
         SRTMatrix srt;
         fx32 scale;
 
-        actor = GFL_G3DMgrGetActor(balloon->g3d,
-                                   GFL_G3DMgrGetSceneFirstActorIdx(balloon->g3d, CTVT_GAME_BALLOON_POP_SCENE));
+        actor = GFL_G3DMgrGetActor(
+            balloon->g3d, GFL_G3DMgrGetSceneFirstActorIdx(balloon->g3d, XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE));
         if (balloon->popAnimating == TRUE) {
             GFL_G3DActorSetAnmFrame(actor, 0, &balloon->popFrame);
             GFL_G3DActorSetAnmFrame(actor, 1, &balloon->popFrame);
@@ -284,7 +284,7 @@ void CtvtGameBalloon_Draw(CtvtGameBalloon *balloon) {
     GFL_G3DSysDrawObj(actor, &balloon->srt);
 }
 
-BOOL CtvtGameBalloon_Pump(CtvtGameBalloon *balloon) {
+BOOL XtransceiverCommGameBalloon_Pump(CtvtGameBalloon *balloon) {
     BOOL popped;
 
     switch (balloon->pumpCount) {
@@ -296,7 +296,7 @@ BOOL CtvtGameBalloon_Pump(CtvtGameBalloon *balloon) {
         balloon->pumpCount++;
         popped = FALSE;
         break;
-    case CTVT_GAME_BALLOON_STAGES:
+    case XTRANSCEIVER_COMM_GAME_BALLOON_STAGES:
         balloon->popping = TRUE;
         balloon->popShown = TRUE;
         balloon->popFrame = 0;
@@ -308,37 +308,38 @@ BOOL CtvtGameBalloon_Pump(CtvtGameBalloon *balloon) {
     return popped;
 }
 
-BOOL CtvtGameBalloon_IsIdle(CtvtGameBalloon *balloon) {
+BOOL XtransceiverCommGameBalloon_IsIdle(CtvtGameBalloon *balloon) {
     if (balloon->bounce != 0 || balloon->popShown == TRUE || balloon->popping == TRUE) {
         return FALSE;
     }
     return TRUE;
 }
 
-void CtvtGameBalloon_Wobble(CtvtGameBalloon *balloon) {
+void XtransceiverCommGameBalloon_Wobble(CtvtGameBalloon *balloon) {
     if (balloon->wobbling == FALSE && balloon->growing == FALSE && balloon->popping == FALSE &&
-        balloon->pumpCount < CTVT_GAME_BALLOON_STAGES && balloon->bounce == 0) {
+        balloon->pumpCount < XTRANSCEIVER_COMM_GAME_BALLOON_STAGES && balloon->bounce == 0) {
         balloon->wobbling = TRUE;
     }
 }
 
-BOOL CtvtGameBalloon_IsBusy(CtvtGameBalloon *balloon) {
+BOOL XtransceiverCommGameBalloon_IsBusy(CtvtGameBalloon *balloon) {
     if (balloon->growing == TRUE || balloon->popping == TRUE || balloon->popAnimating == TRUE || balloon->bounce != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-CtvtGameShot *CtvtGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnHit, fx32 topY, HeapID heapId) {
+CtvtGameShot *XtransceiverCommGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnHit, fx32 topY,
+                                              HeapID heapId) {
     CtvtGameShot *shot = GFL_HeapAllocate(heapId, sizeof(CtvtGameShot), TRUE, "ctvt_game_balloon.c", 989);
 
     shot->active = TRUE;
     shot->hit = FALSE;
     shot->tcb = NULL;
     shot->game = game;
-    shot->g3d = CtvtGame_GetG3DManager(game);
+    shot->g3d = XtransceiverCommGame_GetG3DManager(game);
     shot->scene = scene;
-    shot->alpha = CTVT_GAME_ALPHA_MAX;
+    shot->alpha = XTRANSCEIVER_COMM_GAME_ALPHA_MAX;
     shot->hitFrame = 0;
     shot->hitAnimating = FALSE;
     shot->grow = 0;
@@ -357,7 +358,7 @@ CtvtGameShot *CtvtGameShot_Create(CtvtGame *game, u16 scene, int x, u8 vanishOnH
     return shot;
 }
 
-void CtvtGameShot_Delete(CtvtGameShot *shot) {
+void XtransceiverCommGameShot_Delete(CtvtGameShot *shot) {
     if (shot->tcb != NULL) {
         GFL_TCBRemove(shot->tcb);
         shot->tcb = NULL;
@@ -367,7 +368,7 @@ void CtvtGameShot_Delete(CtvtGameShot *shot) {
     }
 }
 
-void CtvtGameShot_Update(CtvtGameShot *shot) {
+void XtransceiverCommGameShot_Update(CtvtGameShot *shot) {
     if (shot->active != TRUE) {
         return;
     }
@@ -404,7 +405,7 @@ void CtvtGameShot_Update(CtvtGameShot *shot) {
     }
 }
 
-void CtvtGameShot_Draw(CtvtGameShot *shot) {
+void XtransceiverCommGameShot_Draw(CtvtGameShot *shot) {
     G3DActor *actor;
     u16 index;
 
@@ -415,7 +416,8 @@ void CtvtGameShot_Draw(CtvtGameShot *shot) {
         fx32 frameCount;
         SRTMatrix srt;
 
-        actor = GFL_G3DMgrGetActor(shot->g3d, GFL_G3DMgrGetSceneFirstActorIdx(shot->g3d, CTVT_GAME_BALLOON_POP_SCENE));
+        actor = GFL_G3DMgrGetActor(
+            shot->g3d, GFL_G3DMgrGetSceneFirstActorIdx(shot->g3d, XTRANSCEIVER_COMM_GAME_BALLOON_POP_SCENE));
         GFL_G3DActorSetAnmFrame(actor, 0, &shot->hitFrame);
         shot->hitFrame += FX32_ONE;
         GFL_G3DActorGetAnmFrameCount(actor, 0, &frameCount);

@@ -75,7 +75,7 @@ struct BtlvEffect {
     BtlvStage *stage;                                                        // 0x194
     BtlvField *field;                                                        // 0x198
     BtlvCamera *camera;                                                      // 0x19c
-    BtlvClact *clact;                                                        // 0x1a0
+    BtlvClact *cellActor;                                                    // 0x1a0
     BtlvGauge *gauge;                                                        // 0x1a4
     BtlvBGauge *ballGauges[2];                                               // 0x1a8  by side
     BtlvTimer *timer;                                                        // 0x1b0
@@ -340,13 +340,14 @@ void BtlvEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
     GFL_HeapFree(bgData);
 
     sBattleViewEffect->camera = BtlvCamera_Create(sBattleViewEffect->tcbManager, heapId);
-    sBattleViewEffect->clact = BtlvClact_Create(sBattleViewEffect->tcbManager, heapId,
-                                                BattleViewEffect_GetStudioMode(sBattleViewEffect->setup.mainModule));
+    sBattleViewEffect->cellActor = BtlvClact_Create(
+        sBattleViewEffect->tcbManager, heapId, BattleViewEffect_GetStudioMode(sBattleViewEffect->setup.mainModule));
     sBattleViewEffect->gauge = BtlvGauge_Create(font, setup->studioMode, heapId);
     sBattleViewEffect->timer = BtlvTimer_Create(heapId);
     sBattleViewEffect->bg = BtlvBg_Create(sBattleViewEffect->tcbManager, heapId);
     if (BattleViewEffect_GetStudioMode(sBattleViewEffect->setup.mainModule) == BTL_STUDIO_MODE_FILM) {
-        BtlvClact_SetGauge(sBattleViewEffect->clact, GetStudioRules(sBattleViewEffect->setup.mainModule)->turnLimit, 0);
+        BtlvClact_SetGauge(sBattleViewEffect->cellActor, GetStudioRules(sBattleViewEffect->setup.mainModule)->turnLimit,
+                           0);
     }
     BtlvMcss_SetFlatAll(sBattleViewEffect->mcss);
     Particle_Init(heapId);
@@ -377,7 +378,7 @@ void BtlvEffect_Exit(void) {
         BtlvStage_Delete(sBattleViewEffect->stage);
         BtlvField_Delete(sBattleViewEffect->field);
         BtlvCamera_Delete(sBattleViewEffect->camera);
-        BtlvClact_Delete(sBattleViewEffect->clact);
+        BtlvClact_Delete(sBattleViewEffect->cellActor);
         BtlvGauge_Delete(sBattleViewEffect->gauge);
         BtlvTimer_Delete(sBattleViewEffect->timer);
         BtlvBg_Delete(sBattleViewEffect->bg);
@@ -401,7 +402,7 @@ void BtlvEffect_Main(void) {
         BtlvField_Main(sBattleViewEffect->field);
         BtlvCamera_Main(sBattleViewEffect->camera);
         BtlvGauge_Update(sBattleViewEffect->gauge);
-        BtlvClact_Draw(sBattleViewEffect->clact);
+        BtlvClact_Draw(sBattleViewEffect->cellActor);
         GFL_G3DSysReset();
         GFL_G3DSysMtxViewFlush();
         BtlvStage_Draw(sBattleViewEffect->stage);
@@ -968,7 +969,7 @@ PaletteFade *BtlvEffect_GetPaletteFade(void) {
 }
 
 BtlvClact *BtlvEffect_GetClact(void) {
-    return sBattleViewEffect->clact;
+    return sBattleViewEffect->cellActor;
 }
 
 BtlvBg *BattleViewEffect_GetBg(void) {

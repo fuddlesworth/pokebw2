@@ -34,10 +34,10 @@ struct LocalTvtCallEntry {
     u16 background;
     u16 zoneId;
     u16 listed;
-    u16 greetingMsg;
-    u16 chatMsg;
-    u16 byeMsg;
-    u16 extraMsg;
+    u16 greetingMessage;
+    u16 chatMessage;
+    u16 byeMessage;
+    u16 extraMessage;
     u16 unk12;
 };
 
@@ -48,11 +48,11 @@ struct LocalTvtCallData {
     HollowRivalSave *save;
 };
 
-static LocalTvtCallEntry *LocalTvtCallData_GetEntry(LocalTvtCallData *data, u16 person);
+static LocalTvtCallEntry *LocalXtransceiverCallData_GetEntry(LocalTvtCallData *data, u16 person);
 
-// Where LOCAL_TVT_CALL_SECRET can be called from once the calls with it have reached the last stage
+// Where LOCAL_XTRANSCEIVER_CALL_SECRET can be called from once the calls with it have reached the last stage
 // clang-format off
-static const u32 sLocalTvtSecretZones[] = {
+static const u32 sLocalXtransceiverSecretZones[] = {
     ZONE_NIMBASA_CITY, ZONE_DRIFTVEIL_CITY, ZONE_MISTRALTON_CITY, ZONE_LACUNOSA_TOWN, ZONE_UNDELLA_TOWN,
     ZONE_LENTIMAS_TOWN, ZONE_ROUTE_5,       ZONE_ROUTE_6,         ZONE_ROUTE_7,       ZONE_ROUTE_9,
     ZONE_ROUTE_11,      ZONE_ROUTE_12,      ZONE_ROUTE_13,        ZONE_ROUTE_14,      ZONE_ROUTE_16,
@@ -60,7 +60,7 @@ static const u32 sLocalTvtSecretZones[] = {
 
 // clang-format on
 
-LocalTvtCallData *LocalTvtCallData_Create(GameSystem *gsys, GameData *gameData, HeapID heapId) {
+LocalTvtCallData *LocalXtransceiverCallData_Create(GameSystem *gsys, GameData *gameData, HeapID heapId) {
     LocalTvtCallData *data = GFL_HeapAllocate(heapId, sizeof(LocalTvtCallData), TRUE, "local_tvt_calldata.c", 103);
 
     data->gameData = gameData;
@@ -70,13 +70,13 @@ LocalTvtCallData *LocalTvtCallData_Create(GameSystem *gsys, GameData *gameData, 
     return data;
 }
 
-void LocalTvtCallData_Free(LocalTvtCallData *data) {
+void LocalXtransceiverCallData_Free(LocalTvtCallData *data) {
     GFL_HeapFree(data->entries);
     GFL_HeapFree(data);
 }
 
-u32 LocalTvtCallData_GetBackground(LocalTvtCallData *data, u16 person) {
-    LocalTvtCallEntry *entry = LocalTvtCallData_GetEntry(data, person);
+u32 LocalXtransceiverCallData_GetBackground(LocalTvtCallData *data, u16 person) {
+    LocalTvtCallEntry *entry = LocalXtransceiverCallData_GetEntry(data, person);
 
     switch (entry->background) {
     case CALL_BACKGROUND_0:
@@ -84,56 +84,56 @@ u32 LocalTvtCallData_GetBackground(LocalTvtCallData *data, u16 person) {
     case CALL_BACKGROUND_1:
         return 1;
     case CALL_BACKGROUND_ZONE:
-        return LocalTvtCallData_GetZoneBackground(data, entry->zoneId);
+        return LocalXtransceiverCallData_GetZoneBackground(data, entry->zoneId);
     }
     return 0;
 }
 
-u32 LocalTvtCallData_GetObject(LocalTvtCallData *data, u16 person) {
-    LocalTvtCallEntry *entry = LocalTvtCallData_GetEntry(data, person);
+u32 LocalXtransceiverCallData_GetObject(LocalTvtCallData *data, u16 person) {
+    LocalTvtCallEntry *entry = LocalXtransceiverCallData_GetEntry(data, person);
 
-    return LocalTvtCallData_GetZoneObject(data, GetVersionedMapChangeZoneNum2(entry->zoneId));
+    return LocalXtransceiverCallData_GetZoneObject(data, GetVersionedMapChangeZoneNum2(entry->zoneId));
 }
 
-u32 LocalTvtCallData_GetBadgeCount(LocalTvtCallData *data) {
+u32 LocalXtransceiverCallData_GetBadgeCount(LocalTvtCallData *data) {
     return getBadgeCount(getTrainerGameInfoAddress(GameData_GetSaveControl(data->gameData)));
 }
 
-GameData *LocalTvtCallData_GetGameData(LocalTvtCallData *data) {
+GameData *LocalXtransceiverCallData_GetGameData(LocalTvtCallData *data) {
     return data->gameData;
 }
 
-u16 LocalTvtCallData_GetGreetingMsg(LocalTvtCallData *data, u16 person) {
-    return LocalTvtCallData_GetEntry(data, person)->greetingMsg;
+u16 LocalXtransceiverCallData_GetGreetingMessage(LocalTvtCallData *data, u16 person) {
+    return LocalXtransceiverCallData_GetEntry(data, person)->greetingMessage;
 }
 
-u16 LocalTvtCallData_GetChatMsg(LocalTvtCallData *data, u16 person) {
-    return LocalTvtCallData_GetEntry(data, person)->chatMsg;
+u16 LocalXtransceiverCallData_GetChatMessage(LocalTvtCallData *data, u16 person) {
+    return LocalXtransceiverCallData_GetEntry(data, person)->chatMessage;
 }
 
-u16 LocalTvtCallData_GetByeMsg(LocalTvtCallData *data, u16 person) {
-    return LocalTvtCallData_GetEntry(data, person)->byeMsg;
+u16 LocalXtransceiverCallData_GetByeMessage(LocalTvtCallData *data, u16 person) {
+    return LocalXtransceiverCallData_GetEntry(data, person)->byeMessage;
 }
 
-u16 LocalTvtCallData_GetExtraMsg(LocalTvtCallData *data, u16 person) {
-    return LocalTvtCallData_GetEntry(data, person)->extraMsg;
+u16 LocalXtransceiverCallData_GetExtraMessage(LocalTvtCallData *data, u16 person) {
+    return LocalXtransceiverCallData_GetEntry(data, person)->extraMessage;
 }
 
-BOOL LocalTvtCallData_CanCall(LocalTvtCallData *data, u16 person) {
-    if (person == LOCAL_TVT_CALL_SECRET) {
+BOOL LocalXtransceiverCallData_CanCall(LocalTvtCallData *data, u16 person) {
+    if (person == LOCAL_XTRANSCEIVER_CALL_SECRET) {
         BOOL noMeeting = HollowRivalSave_GetMeeting(data->save) == 0;
-        BOOL flag = HollowRivalSave_GetFlag(data->save, LOCAL_TVT_CALL_SECRET);
-        u32 callCount = LocalTvtCallData_GetCallCount(data, LOCAL_TVT_CALL_SECRET);
-        u32 stage = LocalTvtSecret_GetStage(callCount);
-        u32 canCallStage = LocalTvtSecret_CanCallStage(stage);
+        BOOL flag = HollowRivalSave_GetFlag(data->save, LOCAL_XTRANSCEIVER_CALL_SECRET);
+        u32 callCount = LocalXtransceiverCallData_GetCallCount(data, LOCAL_XTRANSCEIVER_CALL_SECRET);
+        u32 stage = LocalXtransceiverSecret_GetStage(callCount);
+        u32 canCallStage = LocalXtransceiverSecret_CanCallStage(stage);
         u32 zoneId = PlayerState_GetZoneID(GameData_GetPlayerState(data->gameData));
         BOOL inZone = GameData_IsSecretCallZone(data->gameData, zoneId);
 
-        if (callCount == LocalTvtSecret_GetStageCount(stage)) {
+        if (callCount == LocalXtransceiverSecret_GetStageCount(stage)) {
             u32 i;
 
-            for (i = 0; i < NELEMS(sLocalTvtSecretZones); i++) {
-                if (zoneId == sLocalTvtSecretZones[i]) {
+            for (i = 0; i < NELEMS(sLocalXtransceiverSecretZones); i++) {
+                if (zoneId == sLocalXtransceiverSecretZones[i]) {
                     inZone = TRUE;
                     break;
                 }
@@ -147,14 +147,14 @@ BOOL LocalTvtCallData_CanCall(LocalTvtCallData *data, u16 person) {
     return HollowRivalSave_GetFlag(data->save, person);
 }
 
-BOOL LocalTvtCallData_IsListed(LocalTvtCallData *data, u16 person) {
-    if (LocalTvtCallData_GetEntry(data, person)->listed != 0) {
+BOOL LocalXtransceiverCallData_IsListed(LocalTvtCallData *data, u16 person) {
+    if (LocalXtransceiverCallData_GetEntry(data, person)->listed != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-u32 LocalTvtCallData_GetZoneBackground(LocalTvtCallData *data, u16 zoneId) {
+u32 LocalXtransceiverCallData_GetZoneBackground(LocalTvtCallData *data, u16 zoneId) {
     switch (GetZoneBattleBGID(zoneId)) {
     case 0:
     case 1:
@@ -185,7 +185,7 @@ u32 LocalTvtCallData_GetZoneBackground(LocalTvtCallData *data, u16 zoneId) {
     return 3;
 }
 
-u32 LocalTvtCallData_GetZoneObject(LocalTvtCallData *data, u16 zoneId) {
+u32 LocalXtransceiverCallData_GetZoneObject(LocalTvtCallData *data, u16 zoneId) {
     switch (GetWeatherAll(data->gsys, zoneId)) {
     case WEATHER_SUNNY:
     case WEATHER_TINT_9:
@@ -193,7 +193,7 @@ u32 LocalTvtCallData_GetZoneObject(LocalTvtCallData *data, u16 zoneId) {
     case WEATHER_TINT_11:
     case WEATHER_TINT_13:
     case WEATHER_TINT_14:
-        return LOCAL_TVT_OBJECT_NONE;
+        return LOCAL_XTRANSCEIVER_OBJECT_NONE;
     case WEATHER_FLAKE:
     case WEATHER_BLIZZARD:
     case WEATHER_FLUTTER:
@@ -207,21 +207,21 @@ u32 LocalTvtCallData_GetZoneObject(LocalTvtCallData *data, u16 zoneId) {
     case WEATHER_SANDSTORM_2:
         return 1;
     }
-    return LOCAL_TVT_OBJECT_NONE;
+    return LOCAL_XTRANSCEIVER_OBJECT_NONE;
 }
 
-u16 LocalTvtCallData_GetCallCount(LocalTvtCallData *data, u16 person) {
+u16 LocalXtransceiverCallData_GetCallCount(LocalTvtCallData *data, u16 person) {
     return HollowRivalSave_GetValue(data->save, person);
 }
 
-BOOL LocalTvtCallData_IsPlayerMale(LocalTvtCallData *data) {
+BOOL LocalXtransceiverCallData_IsPlayerMale(LocalTvtCallData *data) {
     if (getTrainerGender(GetGameDataPlayerInfo(data->gameData)) == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void LocalTvtCallData_AddCall(LocalTvtCallData *data, u16 person, u32 max) {
+void LocalXtransceiverCallData_AddCall(LocalTvtCallData *data, u16 person, u32 max) {
     u32 callCount = HollowRivalSave_GetValue(data->save, person);
 
     if (callCount < max) {
@@ -229,11 +229,11 @@ void LocalTvtCallData_AddCall(LocalTvtCallData *data, u16 person, u32 max) {
     }
 }
 
-void LocalTvtCallData_SetMeeting(LocalTvtCallData *data, u32 value) {
+void LocalXtransceiverCallData_SetMeeting(LocalTvtCallData *data, u32 value) {
     HollowRivalSave_SetMeeting(data->save, value);
 }
 
-static LocalTvtCallEntry *LocalTvtCallData_GetEntry(LocalTvtCallData *data, u16 person) {
+static LocalTvtCallEntry *LocalXtransceiverCallData_GetEntry(LocalTvtCallData *data, u16 person) {
     u16 callCount = HollowRivalSave_GetValue(data->save, person);
     int i;
 
@@ -247,15 +247,15 @@ static LocalTvtCallEntry *LocalTvtCallData_GetEntry(LocalTvtCallData *data, u16 
     return NULL;
 }
 
-void LocalTvtCallData_SetMeetingToday(LocalTvtCallData *data) {
+void LocalXtransceiverCallData_SetMeetingToday(LocalTvtCallData *data) {
     HollowRivalSave_SetMeetingToday(data->save, 1);
 }
 
-BOOL LocalTvtCallData_IsMeetingToday(LocalTvtCallData *data) {
+BOOL LocalXtransceiverCallData_IsMeetingToday(LocalTvtCallData *data) {
     return HollowRivalSave_IsMeetingToday(data->save);
 }
 
-void LocalTvtCallData_ClearMeetingIfMet(LocalTvtCallData *data) {
+void LocalXtransceiverCallData_ClearMeetingIfMet(LocalTvtCallData *data) {
     if (HollowRivalSave_IsMet(data->save)) {
         HollowRivalSave_SetMeeting(data->save, 0);
         HollowRivalSave_SetHasSpecies(data->save, 0);
@@ -263,8 +263,8 @@ void LocalTvtCallData_ClearMeetingIfMet(LocalTvtCallData *data) {
     }
 }
 
-BOOL LocalTvtCallData_IsSecretUnknown(LocalTvtCallData *data) {
-    if (HollowRivalSave_GetFlag(data->save, LOCAL_TVT_CALL_SECRET) == 0) {
+BOOL LocalXtransceiverCallData_IsSecretUnknown(LocalTvtCallData *data) {
+    if (HollowRivalSave_GetFlag(data->save, LOCAL_XTRANSCEIVER_CALL_SECRET) == 0) {
         return TRUE;
     }
     return FALSE;

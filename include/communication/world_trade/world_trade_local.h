@@ -24,7 +24,7 @@
 enum {
     WT_YESNO_WAIT = 0,
     WT_YESNO_YES = 1,
-    WT_YESNO_NO = 2,
+    WT_YESNO_NUMBER = 2,
 };
 
 // Gender choices returned by the input window, before conversion to the search wire value.
@@ -53,7 +53,7 @@ enum {
     WT_WINDOW_TRANSFER_QUEUED = 1,
 };
 
-// Alignment accepted by WorldTrade_SysPrint and WorldTrade_TouchPrint.
+// Alignment accepted by WorldTrade_SystemPrint and WorldTrade_TouchPrint.
 enum {
     WT_TEXT_ALIGN_LEFT = 0,
     WT_TEXT_ALIGN_CENTER = 1,
@@ -67,25 +67,25 @@ enum {
 #define WT_LISTPOS_NONE 0xffff
 
 // The Global Trade Station's work and the functions its files share. The header's name is a guess, as are the
-// names of the sequences, screens, fields and functions, except task_res and task_work, which the overlay's asserts
-// print. The ROM names eight of the files; worldtrade_title.c, worldtrade_mypoke.c, worldtrade_partner.c and
+// names of the sequences, screens, fields and functions, except task_resource and task_work, which the overlay's
+// asserts print. The ROM names eight of the files; worldtrade_title.c, worldtrade_mypoke.c, worldtrade_partner.c and
 // worldtrade_upload.c are guessed names for the screens of the same names
 
 // What the proc's main function does
 enum {
-    WT_SEQ_INIT,
-    WT_SEQ_FADEIN,
-    WT_SEQ_MAIN,
-    WT_SEQ_FADEOUT,
-    WT_SEQ_OUT,
-    WT_SEQ_END,
+    WT_SEQUENCE_INIT,
+    WT_SEQUENCE_FADEIN,
+    WT_SEQUENCE_MAIN,
+    WT_SEQUENCE_FADEOUT,
+    WT_SEQUENCE_OUT,
+    WT_SEQUENCE_END,
 };
 
 // The screens, each with an init, main and end function
 enum {
     WORLDTRADE_ENTER,
     WORLDTRADE_TITLE,
-    WORLDTRADE_MYPOKE,
+    WORLDTRADE_MY_POKEMON,
     WORLDTRADE_PARTNER,
     WORLDTRADE_SEARCH,
     WORLDTRADE_MYBOX,
@@ -122,18 +122,18 @@ enum {
 
 // The cell actor resources: the main screen's, the lower screen's, the player's and the main screen's second set
 enum {
-    WT_CLACT_RES_MAIN,
-    WT_CLACT_RES_SUB,
-    WT_CLACT_RES_HERO,
-    WT_CLACT_RES_MAIN2,
-    WT_CLACT_RES_SETS,
+    WT_CELL_ACTOR_RESOURCE_MAIN,
+    WT_CELL_ACTOR_RESOURCE_SUB,
+    WT_CELL_ACTOR_RESOURCE_HERO,
+    WT_CELL_ACTOR_RESOURCE_MAIN2,
+    WT_CELL_ACTOR_RESOURCE_SETS,
 };
 
 enum {
-    WT_CLACT_RES_CHAR,
-    WT_CLACT_RES_PLTT,
-    WT_CLACT_RES_CELL,
-    WT_CLACT_RES_KINDS,
+    WT_CELL_ACTOR_RESOURCE_CHAR,
+    WT_CELL_ACTOR_RESOURCE_PLTT,
+    WT_CELL_ACTOR_RESOURCE_CELL,
+    WT_CELL_ACTOR_RESOURCE_KINDS,
 };
 
 // A window whose text worldtrade_adapter.c prints through the print queue
@@ -149,7 +149,7 @@ typedef struct {
     TrainerDataSave *config;
     PrintQueue *printQueue;
     PrintStream *stream;
-    BmpWin *streamWin;
+    BmpWin *streamWindow;
     WorldTradePrintEntry entries[24];
     KeyCursor *keyCursor;
 } WorldTradePrint;
@@ -160,27 +160,27 @@ typedef struct {
     u32 palette;
     CellActor *icon;
     u8 chars[0x200];
-} WorldTradePokeBuf;
+} WorldTradePokemonBuf;
 
 // The boxes and the party have 30 slots a page
-#define BOX_POKE_NUM 30
+#define BOX_POKEMON_NUMBER 30
 // How many Pokémon a search returns
-#define SEARCH_POKE_MAX 7
+#define SEARCH_POKEMON_MAX 7
 
 // A search's gender that takes either
 #define SEARCH_GENDER_ANY 3
 
 // How many levels a search can ask for
-#define SEARCH_LEVEL_SELECT_NUM 11
+#define SEARCH_LEVEL_SELECT_NUMBER 11
 
 // Which table of levels a wanted level is from
-#define LEVEL_PRINT_TBL_DEPOSIT 0
-#define LEVEL_PRINT_TBL_SEARCH 1
+#define LEVEL_PRINT_TABLE_DEPOSIT 0
+#define LEVEL_PRINT_TABLE_SEARCH 1
 
 typedef struct {
-    int boxNo;
+    int boxNumber;
     int pos;
-} WorldTradeEvoPokeInfo;
+} WorldTradeEvoPokemonInfo;
 
 // The check of the trainer's name for bad words, which replaces a bad name
 typedef struct {
@@ -194,31 +194,31 @@ typedef struct {
 // The deposit and search screens' work
 typedef struct {
     ListMenuOption *pokename;
-    u16 headwordPos;
-    u16 headwordListPos;
-    u16 namePos;
-    u16 nameListPos;
-    int sexPos;
-    int levelPos;
+    u16 headwordPosition;
+    u16 headwordListPosition;
+    u16 namePosition;
+    u16 nameListPosition;
+    int sexPosition;
+    int levelPosition;
     // Whether each species is of the regional Pokédex
     u8 *sinnohTable;
     // The species in the order of their names
     u16 *nameSortTable;
-    int nameSortNum;
+    int nameSortNumber;
     // The gender ratio of the Pokémon chosen
     int sexSelection;
     int cursorSide;
-    int leftCursorPos;
-    int rightCursorPos;
+    int leftCursorPosition;
+    int rightCursorPosition;
 } WorldTradeDepositWork;
 
 // The cursor of each list of the name input, kept between the deposit and search screens
 typedef struct {
     u16 headList;
-    u16 headPos;
+    u16 headPosition;
     u16 nameList[10];
-    u16 namePos[10];
-} WorldTradeSelectListPos;
+    u16 namePosition[10];
+} WorldTradeSelectListPosition;
 
 typedef struct WorldTradeInputWork WorldTradeInputWork;
 
@@ -241,17 +241,17 @@ enum {
 };
 
 // worldtrade_adapter.c's numbers, printed with a font of digits
-typedef struct WorldTradeNumFont WorldTradeNumFont;
+typedef struct WorldTradeNumberFont WorldTradeNumberFont;
 
 // What worldtrade_input.c's input draws with
 typedef struct {
     BmpWin **menuWin;
-    BmpWin **backWin;
+    BmpWin **backWindow;
     CellActor *cursorAct;
-    CellActor *arrowAct[2];
+    CellActor *arrowActor[2];
     // Only for the search screen
-    CellActor *searchCursorAct;
-    MsgData *msgManager;
+    CellActor *searchCursorActor;
+    MsgData *messageManager;
     MsgData *monsNameManager;
     MsgData *countryNameManager;
     PokeDexSave *dex;
@@ -261,7 +261,7 @@ typedef struct {
 
 typedef struct WorldTradeWork WorldTradeWork;
 
-typedef void (*WorldTradeVBlankFunc)(WorldTradeWork *wk);
+typedef void (*WorldTradeVBlankFunction)(WorldTradeWork *wk);
 
 struct WorldTradeWork {
     WorldTradeParam *param;
@@ -273,9 +273,9 @@ struct WorldTradeWork {
     int oldSubProcess;
     int subProcessMode;
     // The message that the save after a server check ends with
-    int errorMesNo;
-    int subprocessSeq;
-    int subprocessNextSeq;
+    int errorMesNumber;
+    int subprocessSequence;
+    int subprocessNextSequence;
     // Set once the player has seen the title's opening walk
     u16 openingFlag;
     // Set while the player has a Pokémon deposited on the server
@@ -284,17 +284,17 @@ struct WorldTradeWork {
     // Counts down the frames before the server may be checked again
     u16 serverWaitTime;
     // The server's or the library's error, which the error screens show
-    int connectErrorNo;
+    int connectErrorNumber;
     u8 padding3C[0x7c];
     // Set while the status screen or the trade demo runs, which takes the cell actors
     int subprocFlag;
     // The cursor of the list being shown, to play a sound when it moves
     u16 listpos;
     u16 paddingBE;
-    u16 titleCursorPos;
+    u16 titleCursorPosition;
     u16 paddingC2;
-    u16 boxTrayNo;
-    u16 boxCursorPos;
+    u16 boxTrayNumber;
+    u16 boxCursorPosition;
     // How many boxes the player has
     u32 boxCount;
     // The Pokémon chosen to deposit or offer
@@ -302,13 +302,13 @@ struct WorldTradeWork {
     // How many Pokémon a search found
     int searchResult;
     // Which of them was chosen
-    int touchTrainerPos;
+    int touchTrainerPosition;
     // The trade partner, made up for the trade demo
     PlayerInfo *partnerStatus;
     // Where the traded Pokémon goes, for its evolution: a box and slot, or 0xff and a party slot
-    WorldTradeEvoPokeInfo evoPokeInfo;
+    WorldTradeEvoPokemonInfo evoPokemonInfo;
     Dpw_Tr_Data uploadPokemonData;
-    Dpw_Tr_Data downloadPokemonData[SEARCH_POKE_MAX];
+    Dpw_Tr_Data downloadPokemonData[SEARCH_POKEMON_MAX];
     Dpw_Tr_Data exchangePokemonData;
     Dpw_Tr_PokemonDataSimple post;
     Dpw_Tr_PokemonSearchData want;
@@ -318,10 +318,10 @@ struct WorldTradeWork {
     u8 paddingB62[0x2];
     int searchBackupCountryCode;
     WordSet *wordSet;
-    MsgData *msgManager;
+    MsgData *messageManager;
     MsgData *monsNameManager;
-    MsgData *lobbyMsgManager;
-    MsgData *systemMsgManager;
+    MsgData *lobbyMessageManager;
+    MsgData *systemMessageManager;
     MsgData *countryNameManager;
     StrBuf *boxTrayNameString;
     // "Quit"
@@ -331,23 +331,23 @@ struct WorldTradeWork {
     StrBuf *infoString[10];
     u8 paddingBB8[0x8];
     CellActorUnit *clactUnit;
-    u32 clactRes[WT_CLACT_RES_SETS][WT_CLACT_RES_KINDS];
+    u32 clactRes[WT_CELL_ACTOR_RESOURCE_SETS][WT_CELL_ACTOR_RESOURCE_KINDS];
     CellActor *cursorAct;
-    CellActor *subCursorAct;
+    CellActor *subCursorActor;
     // The finger that points at the Quit button
-    CellActor *fingerAct;
-    CellActor *pokeIconAct[BOX_POKE_NUM];
-    CellActor *itemIconAct[BOX_POKE_NUM];
-    CellActor *cballAct[6];
+    CellActor *fingerActor;
+    CellActor *pokemonIconActor[BOX_POKEMON_NUMBER];
+    CellActor *itemIconActor[BOX_POKEMON_NUMBER];
+    CellActor *cballActor[6];
     // The Pokémon's picture on the main screen
-    CellActor *pokemonAct;
-    CellActor *subAct[8];
+    CellActor *pokemonActor;
+    CellActor *subActor[8];
     // The arrows by the box name
-    CellActor *boxArrowAct[2];
+    CellActor *boxArrowActor[2];
     // The cursor on the trade partner of the lower screen
-    CellActor *partnerCursorAct;
+    CellActor *partnerCursorActor;
     // The icon that says to look at the lower screen
-    CellActor *promptDsAct;
+    CellActor *promptDsActor;
     // How far the screens slide, between the search and partner screens
     int drawOffset;
     BmpWin *msgWin;
@@ -359,11 +359,11 @@ struct WorldTradeWork {
     BmpWin *infoWin[16];
     BmpWin *talkWin;
     // "Back"
-    BmpWin *backWin;
+    BmpWin *backWindow;
     // The search's country, its label and its value
-    BmpWin *countryWin[2];
+    BmpWin *countryWindow[2];
     // Explains the screen on the lower screen
-    BmpWin *explainWin;
+    BmpWin *explainWindow;
     // worldtrade_input.c's input of a search or of the wanted Pokémon
     WorldTradeInputWork *inputWork;
     ListMenuOption *menuList;
@@ -373,45 +373,45 @@ struct WorldTradeWork {
     int wait;
     // The deposit and search screens' work
     WorldTradeDepositWork *dw;
-    void *task_res;
+    void *task_resource;
     void *task_work;
     // worldtrade_upload.c's steps after the two halves of a save, and after the name check
-    u16 saveNextSeq1st;
-    u16 saveNextSeq2nd;
-    int nameCheckNextSeq;
+    u16 saveNextSequence1st;
+    u16 saveNextSequence2nd;
+    int nameCheckNextSequence;
     // The task that walks the player in or out of the lower screen's trade room
     TCB *demoTask;
     // Set once the player's walk ends
     u16 demoEnd;
     u16 subLcdTouchOK;
     // The characters and palettes of the people a search found, one per trainer type
-    void *fieldObjCharaBuf[16];
-    NNSG2dCharacterData *fieldObjCharaData[16];
-    void *fieldObjPalBuf;
-    NNSG2dPaletteData *fieldObjPalData;
+    void *fieldObjCharacterBuf[16];
+    NNSG2dCharacterData *fieldObjCharacterData[16];
+    void *fieldObjPaletteBuf;
+    NNSG2dPaletteData *fieldObjPaletteData;
     // A copy of the Pokémon the player trades away, which an evolution by trade checks
     PartyPkm *sentPokemon;
     // The Pokémon of the trade demo
     PartyPkm *demoPokemon;
     // The box page's Pokémon, as the server describes them
     Dpw_Tr_PokemonDataSimple *boxWork;
-    u16 boxPokeNum;
+    u16 boxPokemonNumber;
     u16 boxSearchFlag;
     u32 subOutFlag;
-    WorldTradePokeBuf *boxIcon;
+    WorldTradePokemonBuf *boxIcon;
     // Called once at the next VBlank
-    WorldTradeVBlankFunc vfunc;
+    WorldTradeVBlankFunction vfunc;
     // Called at every VBlank
-    WorldTradeVBlankFunc vfunc2;
+    WorldTradeVBlankFunction vfunc2;
     // The first y of each person on the lower screen
-    s16 subActY[10][2];
-    WorldTradeSelectListPos selectListPos;
+    s16 subActorY[10][2];
+    WorldTradeSelectListPosition selectListPosition;
     // The player's profile on the server, and the server's answer
     Dpw_Common_Profile dcProfile;
     Dpw_Common_ProfileResult dcProfileResult;
     int countryCode;
     // The steps and frames of a server error's message
-    s16 localSeq;
+    s16 localSequence;
     s16 localWait;
     // Frames spent waiting for the server
     s32 timeoutCount;
@@ -436,7 +436,7 @@ struct WorldTradeWork {
     int subLcdBgKeep;
     int searchResultDelay;
     // The step of the login, which the Wi-Fi login proc calls back for
-    int loginSeq;
+    int loginSequence;
     GameProcManager *procManager;
     BOOL procResult;
     // Set when the traded Pokémon may evolve
@@ -449,22 +449,22 @@ struct WorldTradeWork {
 };
 
 // worldtrade.c
-void WorldTrade_TouchWinYesNoMake(WorldTradeWork *wk, int y, int cgx, int palette, u8 passive);
-void WorldTrade_TouchWinYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int palette, int frame, u8 passive);
-void WorldTrade_TouchWinYesNoDel(WorldTradeWork *wk);
+void WorldTrade_TouchWindowYesNoMake(WorldTradeWork *wk, int y, int cgx, int palette, u8 passive);
+void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int palette, int frame, u8 passive);
+void WorldTrade_TouchWindowYesNoDel(WorldTradeWork *wk);
 u32 WorldTrade_TouchSwMain(WorldTradeWork *wk);
-void WorldTrade_SelBoxInit(WorldTradeWork *wk, u8 frame, int count, int y);
-int WorldTrade_SelBoxMain(WorldTradeWork *wk);
-void WorldTrade_SelBoxEnd(WorldTradeWork *wk);
-void WorldTrade_SetNextSeq(WorldTradeWork *wk, int toSeq, int nextSeq);
-void WorldTrade_ActPos(CellActor *act, int x, int y);
+void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y);
+int WorldTrade_SelectBoxMain(WorldTradeWork *wk);
+void WorldTrade_SelectBoxEnd(WorldTradeWork *wk);
+void WorldTrade_SetNextSequence(WorldTradeWork *wk, int toSequence, int nextSeq);
+void WorldTrade_ActorPosition(CellActor *act, int x, int y);
 void WorldTrade_SubProcessChange(WorldTradeWork *wk, int subProcess, int mode);
 void WorldTrade_SubProcessUpdate(WorldTradeWork *wk);
 int WorldTrade_GetTalkSpeed(WorldTradeWork *wk);
-void WorldTrade_BoxPokeNumGetStart(WorldTradeWork *wk);
+void WorldTrade_BoxPokemonNumberGetStart(WorldTradeWork *wk);
 void WorldTrade_TimeIconAdd(WorldTradeWork *wk);
 void WorldTrade_TimeIconDel(WorldTradeWork *wk);
-void WorldTrade_CLACT_PosChange(CellActor *act, int x, int y);
+void WorldTrade_CellActor_PositionChange(CellActor *act, int x, int y);
 void WorldTrade_SetPassiveKeepBG2(BOOL main);
 void WorldTrade_ClearPassive(void);
 void WorldTrade_InitGraphics(WorldTradeWork *wk);
@@ -476,8 +476,8 @@ int WorldTrade_Box_Init(WorldTradeWork *wk, int seq);
 int WorldTrade_Box_Main(WorldTradeWork *wk, int seq);
 int WorldTrade_Box_End(WorldTradeWork *wk, int seq);
 BOOL WorldTrade_GetPPorPPP(int tray);
-BoxPkm *WorldTrade_GetPokePtr(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
-int WorldTrade_GetBoxPokeNum(PokeParty *party, BoxSaveAccessor *box, int tray);
+BoxPkm *WorldTrade_GetPokemonPtr(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
+int WorldTrade_GetBoxPokemonNumber(PokeParty *party, BoxSaveAccessor *box, int tray);
 BOOL WorldTrade_PokemonMailCheck(PartyPkm *pkm);
 
 // worldtrade_demo.c
@@ -491,55 +491,55 @@ int WorldTrade_Deposit_Init(WorldTradeWork *wk, int seq);
 int WorldTrade_Deposit_Main(WorldTradeWork *wk, int seq);
 int WorldTrade_Deposit_End(WorldTradeWork *wk, int seq);
 BOOL WorldTrade_SexSelectionCheck(Dpw_Tr_PokemonSearchData *dtps, int sexSelection);
-void WorldTrade_PokeNamePrint(BmpWin *win, MsgData *nameManager, int monsno, int flag, int y, u16 color,
-                              WorldTradePrint *print);
-void WorldTrade_PokeNamePrintNoPut(BmpWin *win, MsgData *nameManager, int monsno, int y, u16 color,
-                                   WorldTradePrint *print);
-void WorldTrade_CountryPrint(BmpWin *win, MsgData *nameManager, MsgData *msgManager, int countryCode, int flag, int y,
-                             u16 color, WorldTradePrint *print);
-void WorldTrade_SexPrint(BmpWin *win, MsgData *msgManager, int sex, int flag, int y, int printFlag, u16 color,
+void WorldTrade_PokemonNamePrint(BmpWin *win, MsgData *nameManager, int monsno, int flag, int y, u16 color,
+                                 WorldTradePrint *print);
+void WorldTrade_PokemonNamePrintNoPut(BmpWin *win, MsgData *nameManager, int monsno, int y, u16 color,
+                                      WorldTradePrint *print);
+void WorldTrade_CountryPrint(BmpWin *win, MsgData *nameManager, MsgData *messageManager, int countryCode, int flag,
+                             int y, u16 color, WorldTradePrint *print);
+void WorldTrade_SexPrint(BmpWin *win, MsgData *messageManager, int sex, int flag, int y, int printFlag, u16 color,
                          WorldTradePrint *print);
-void WorldTrade_SexPrintNoPut(BmpWin *win, MsgData *msgManager, int sex, int flag, int x, int y, u16 color,
+void WorldTrade_SexPrintNoPut(BmpWin *win, MsgData *messageManager, int sex, int flag, int x, int y, u16 color,
                               WorldTradePrint *print);
-void WorldTrade_WantLevelPrint(BmpWin *win, MsgData *msgManager, int level, int flag, int y, u16 color, int tblSelect,
-                               WorldTradePrint *print);
-void WorldTrade_WantLevelPrint_XY(BmpWin *win, MsgData *msgManager, int level, int flag, int x, int y, u16 color,
-                                  int tblSelect, WorldTradePrint *print);
-void WorldTrade_PokeWantPrint(MsgData *msgManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win, int monsno,
-                              int sex, int level, WorldTradePrint *print);
-void WorldTrade_MyPokeWantPrint(MsgData *msgManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
-                                int monsno, int sex, int level, WorldTradePrint *print);
-void WorldTrade_PokeInfoPrint(MsgData *msgManager, WordSet *wordSet, BmpWin **win, BoxPkm *pkm,
-                              Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print);
+void WorldTrade_WantLevelPrint(BmpWin *win, MsgData *messageManager, int level, int flag, int y, u16 color,
+                               int tableSelect, WorldTradePrint *print);
+void WorldTrade_WantLevelPrint_XY(BmpWin *win, MsgData *messageManager, int level, int flag, int x, int y, u16 color,
+                                  int tableSelect, WorldTradePrint *print);
+void WorldTrade_PokemonWantPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
+                                 int monsno, int sex, int level, WorldTradePrint *print);
+void WorldTrade_MyPokemonWantPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
+                                   int monsno, int sex, int level, WorldTradePrint *print);
+void WorldTrade_PokemonInfoPrint(MsgData *messageManager, WordSet *wordSet, BmpWin **win, BoxPkm *pkm,
+                                 Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print);
 u16 *WorldTrade_PokedexSortDataGet(int heapId, int idx, int *num);
 void WorldTrade_HeadwordRangeGet(int select, int *start, int *end);
 u8 *WorldTrade_SinnohPokedexDataGet(int heapId);
 void WorldTrade_PostPokemonBaseDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *wk);
-BmpMenuList *WorldTrade_PokeNameListMake(WorldTradeWork *wk, ListMenuOption **menulist, BmpWin *win,
-                                         MsgData *msgManager, MsgData *monsNameManager, WorldTradeDepositWork *dw,
-                                         PokeDexSave *dex);
-int WorldTrade_LevelListAdd(ListMenuOption **menulist, MsgData *msgManager, int tblSelect);
-void WorldTrade_LevelMinMaxSet(Dpw_Tr_PokemonSearchData *dtps, int index, int tblSelect);
-int WorldTrade_LevelTermGet(int min, int max, int tblSelect);
+BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *wk, ListMenuOption **menulist, BmpWin *win,
+                                            MsgData *messageManager, MsgData *monsNameManager,
+                                            WorldTradeDepositWork *dw, PokeDexSave *dex);
+int WorldTrade_LevelListAdd(ListMenuOption **menulist, MsgData *messageManager, int tableSelect);
+void WorldTrade_LevelMinMaxSet(Dpw_Tr_PokemonSearchData *dtps, int index, int tableSelect);
+int WorldTrade_LevelTermGet(int min, int max, int tableSelect);
 void WorldTrade_CountryCodeSet(WorldTradeWork *wk, int countryCode);
-int WorldTrade_NationSortListNumGet(int start, int *number);
+int WorldTrade_NationSortListNumberGet(int start, int *number);
 int WorldTrade_NationSortListMake(ListMenuOption **menulist, MsgData *countryNameManager, int start);
-void WorldTrade_SelectListPosInit(WorldTradeSelectListPos *slp);
-void WorldTrade_SelectNameListBackup(WorldTradeSelectListPos *slp, int head, int list, int pos);
+void WorldTrade_SelectListPositionInit(WorldTradeSelectListPosition *slp);
+void WorldTrade_SelectNameListBackup(WorldTradeSelectListPosition *slp, int head, int list, int pos);
 // The number of countries in the list
-extern const u32 WorldTrade_CountryListNum;
+extern const u32 WorldTrade_CountryListNumber;
 extern const u32 WorldTrade_SexStringTable[];
 
 // worldtrade_enter.c
 int WorldTrade_Enter_Init(WorldTradeWork *wk, int seq);
 int WorldTrade_Enter_Main(WorldTradeWork *wk, int seq);
 int WorldTrade_Enter_End(WorldTradeWork *wk, int seq);
-void Enter_MessagePrint(WorldTradeWork *wk, MsgData *msgManager, int msgNo, int wait, u16 dat);
-void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *msgManager, int msgNo, int wait, u16 dat);
+void Enter_MessagePrint(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat);
+void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *messageManager, int msgNo, int wait, u16 dat);
 // Print a string at x, or centered for flag 1 or right-aligned for flag 2
-void WorldTrade_SysPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
+void WorldTrade_SystemPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
 void WorldTrade_TouchPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
-void WorldTrade_ExplainPrint(BmpWin *win, MsgData *msgManager, int no, WorldTradePrint *print);
+void WorldTrade_ExplainPrint(BmpWin *win, MsgData *messageManager, int no, WorldTradePrint *print);
 void WorldTrade_WifiIconAdd(WorldTradeWork *wk);
 
 // worldtrade_input.c
@@ -550,17 +550,17 @@ void WorldTrade_Input_Exit(WorldTradeInputWork *wk);
 u32 WorldTrade_Input_Main(WorldTradeInputWork *wk);
 
 // worldtrade_mypoke.c
-int WorldTrade_MyPoke_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_MyPoke_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_MyPoke_End(WorldTradeWork *wk, int seq);
+int WorldTrade_MyPokemon_Init(WorldTradeWork *wk, int seq);
+int WorldTrade_MyPokemon_Main(WorldTradeWork *wk, int seq);
+int WorldTrade_MyPokemon_End(WorldTradeWork *wk, int seq);
 // Prints a Pokémon's nickname, gender, species, level and item into seven windows
-void WorldTrade_MyPokeInfoPrint(MsgData *msgManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
-                                BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print);
+void WorldTrade_MyPokemonInfoPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
+                                   BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print);
 // Prints the Pokémon's owner and its original trainer
-void WorldTrade_PokeInfoPrint2(MsgData *msgManager, BmpWin **win, u16 *name, PartyPkm *pkm, BmpWin **oyaWin,
-                               WorldTradePrint *print);
+void WorldTrade_PokemonInfoPrint2(MsgData *messageManager, BmpWin **win, u16 *name, PartyPkm *pkm, BmpWin **oyaWindow,
+                                  WorldTradePrint *print);
 // Uploads the Pokémon's front sprite to the main screen's OBJ characters
-void WorldTrade_TransPokeGraphic(PartyPkm *pkm);
+void WorldTrade_TransPokemonGraphic(PartyPkm *pkm);
 
 // worldtrade_partner.c
 int WorldTrade_Partner_Init(WorldTradeWork *wk, int seq);
@@ -590,10 +590,10 @@ void WorldTrade_SubLcdMatchObjAppear(WorldTradeWork *wk, int count, int appear);
 void WorldTrade_SubLcdMatchObjHide(WorldTradeWork *wk);
 void WorldTrade_FreeFieldObjData(WorldTradeWork *wk);
 // Puts the partner cursor on a person of the lower screen, offset by y
-void WorldTrade_SetPartnerCursorPos(WorldTradeWork *wk, int index, int offsetY);
+void WorldTrade_SetPartnerCursorPosition(WorldTradeWork *wk, int index, int offsetY);
 // Puts the people back where they stand, or 32 pixels lower
-void WorldTrade_SetPartnerExchangePos(WorldTradeWork *wk);
-void WorldTrade_SetPartnerExchangePosIsReturns(WorldTradeWork *wk);
+void WorldTrade_SetPartnerExchangePosition(WorldTradeWork *wk);
+void WorldTrade_SetPartnerExchangePositionIsReturns(WorldTradeWork *wk);
 
 // worldtrade_title.c
 int WorldTrade_Title_Init(WorldTradeWork *wk, int seq);
@@ -603,7 +603,7 @@ int WorldTrade_Title_End(WorldTradeWork *wk, int seq);
 void WorldTrade_SubLcdBgInit(WorldTradeWork *wk, int bg1YOffset, BOOL bg2NoClear);
 void WorldTrade_SubLcdBgExit(WorldTradeWork *wk);
 void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *wk);
-void WorldTrade_SubLcdWinGraphicSet(WorldTradeWork *wk);
+void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *wk);
 // Shows a text that explains the screen on the lower screen
 void WorldTrade_SubLcdExplainPut(WorldTradeWork *wk, int explain);
 
@@ -623,7 +623,7 @@ StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 msgNo, 
 void WorldTrade_BoxPkmToPartyPkm(BoxPkm *pkm, PartyPkm *dest);
 BoxPkm *WorldTrade_GetBoxPkm(PartyPkm *pkm);
 // The width of a string in the print's font
-int WorldTrade_GetStrWidth(WorldTradePrint *print, u8 font, StrBuf *str, int spacing);
+int WorldTrade_GetStringWidth(WorldTradePrint *print, u8 font, StrBuf *str, int spacing);
 void WorldTrade_PrintInit(WorldTradePrint *print, TrainerDataSave *config);
 void WorldTrade_PrintExit(WorldTradePrint *print);
 void WorldTrade_PrintMain(WorldTradePrint *print);
@@ -636,13 +636,13 @@ void WorldTrade_PrintColor(BmpWin *win, u8 font, StrBuf *str, int x, int y, int 
                            WorldTradePrint *print);
 // Forgets the windows that still print, and ends the stream
 void WorldTrade_PrintClear(WorldTradePrint *print);
-WorldTradeNumFont *WorldTrade_NumFontCreate(u32 unused0, u32 unused1, u32 unused2, HeapID heapId);
-void WorldTrade_NumFontDelete(WorldTradeNumFont *numFont);
-void WorldTrade_NumFontMain(WorldTradeNumFont *numFont);
+WorldTradeNumberFont *WorldTrade_NumberFontCreate(u32 unused0, u32 unused1, u32 unused2, HeapID heapId);
+void WorldTrade_NumberFontDelete(WorldTradeNumberFont *numberFont);
+void WorldTrade_NumberFontMain(WorldTradeNumberFont *numberFont);
 // Prints a number of digits at x and y of a window
-void WorldTrade_NumFontPrintNumber(WorldTradeNumFont *numFont, int num, int digits, int dispType, BmpWin *win, int x,
-                                   int y);
+void WorldTrade_NumberFontPrintNumber(WorldTradeNumberFont *numberFont, int num, int digits, int displayType,
+                                      BmpWin *win, int x, int y);
 // Prints the slash between two numbers
-void WorldTrade_NumFontPrintSlash(WorldTradeNumFont *numFont, int unused, BmpWin *win, int x, int y);
+void WorldTrade_NumberFontPrintSlash(WorldTradeNumberFont *numberFont, int unused, BmpWin *win, int x, int y);
 
 #endif // POKEBW2_COMMUNICATION_WORLD_TRADE_WORLD_TRADE_LOCAL_H

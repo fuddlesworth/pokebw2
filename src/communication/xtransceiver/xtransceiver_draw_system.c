@@ -25,7 +25,7 @@
 
 struct DrawSystem {
     u8 kind;
-    u16 numCommands;
+    u16 numberCommands;
     u16 writeIndex;
     u16 drawIndex;
     u16 clipLeft;
@@ -106,7 +106,7 @@ static const DrawPen sDrawPens[DRAW_PEN_MAX] = {
             { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
         },
     },
-    [DRAW_PEN_POKE_BALL] = {
+    [DRAW_PEN_POKEMON_BALL] = {
         18,
         18,
         {
@@ -219,9 +219,9 @@ DrawSystem *DrawSystem_Create(const DrawSystemParam *param) {
     DrawSystem *sys = GFL_HeapAllocate(param->heapId, sizeof(DrawSystem), TRUE, "draw_system.c", 64);
 
     sys->commands =
-        allocConfigDSSoftwareFeature(param->heapId, param->numCommands * sizeof(DrawCommand), "draw_system.c", 65);
+        allocConfigDSSoftwareFeature(param->heapId, param->numberCommands * sizeof(DrawCommand), "draw_system.c", 65);
     sys->kind = param->kind;
-    sys->numCommands = param->numCommands;
+    sys->numberCommands = param->numberCommands;
     sys->clipLeft = param->clipLeft;
     sys->clipRight = param->clipRight;
     sys->clipTop = param->clipTop;
@@ -321,8 +321,8 @@ void DrawSystem_AddCommand(DrawSystem *sys, const DrawCommand *cmd) {
 void DrawSystem_SetWriteIndex(DrawSystem *sys, u16 index) {
     sys->writeIndex = index;
     sys->drawIndex = index + 5;
-    if (sys->drawIndex >= sys->numCommands) {
-        sys->drawIndex -= sys->numCommands;
+    if (sys->drawIndex >= sys->numberCommands) {
+        sys->drawIndex -= sys->numberCommands;
     }
 }
 
@@ -336,7 +336,7 @@ static DrawCommand *DrawSystem_GetCommand(DrawSystem *sys, u16 index) {
 
 static void DrawSystem_NextIndex(DrawSystem *sys, u16 *index) {
     (*index)++;
-    if (*index >= sys->numCommands) {
+    if (*index >= sys->numberCommands) {
         *index = 0;
     }
 }

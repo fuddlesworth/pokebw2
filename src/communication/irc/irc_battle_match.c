@@ -49,14 +49,14 @@
 
 // The game's commands, from the high byte 0xc
 enum {
-    IRCMATCH_CMD_MODE = 0xc00,
-    IRCMATCH_CMD_PLAYER_INFO,
-    IRCMATCH_CMD_PARTY,
-    IRCMATCH_CMD_FRIEND_DATA,
-    IRCMATCH_CMD_MAC,
-    IRCMATCH_CMD_ORDER,
-    IRCMATCH_CMD_JOIN_AVENUE,
-    IRCMATCH_CMD_COUNT = 7,
+    IRCMATCH_COMMAND_MODE = 0xc00,
+    IRCMATCH_COMMAND_PLAYER_INFO,
+    IRCMATCH_COMMAND_PARTY,
+    IRCMATCH_COMMAND_FRIEND_DATA,
+    IRCMATCH_COMMAND_MAC,
+    IRCMATCH_COMMAND_ORDER,
+    IRCMATCH_COMMAND_JOIN_AVENUE,
+    IRCMATCH_COMMAND_COUNT = 7,
 };
 
 // The numbers the machines synchronize on, in the order they come
@@ -75,30 +75,30 @@ enum {
 
 // The messages of TEXT_BANK_IR_BATTLE_MENU (the infrared menu's, bank 62 of the system messages) that the screen shows
 enum {
-    IRCMATCH_MSG_BACK = 2,
-    IRCMATCH_MSG_CONNECT_OPPONENTS = 8,
-    IRCMATCH_MSG_CONNECT_PARTNER = 9,
-    IRCMATCH_MSG_CONNECT_LEADER = 11,
-    IRCMATCH_MSG_WAIT = 12,
-    IRCMATCH_MSG_QUIT_CONFIRM = 15,
-    IRCMATCH_MSG_CONNECT_TRADE_PARTNER = 16,
-    IRCMATCH_MSG_WAIT_MOMENT = 23,
-    IRCMATCH_MSG_MISMATCH = 24,
-    IRCMATCH_MSG_YES = 26,
-    IRCMATCH_MSG_NO = 27,
-    IRCMATCH_MSG_TRADE_STARTING = 29,
-    IRCMATCH_MSG_BATTLE_STARTING = 30,
-    IRCMATCH_MSG_CONNECT_FRIEND_CODE = 32,
-    IRCMATCH_MSG_FRIEND_ROSTER_FULL = 33,
-    IRCMATCH_MSG_FRIEND_COUNT = 34,
-    IRCMATCH_MSG_CONFIRM = 35,
-    IRCMATCH_MSG_MEMBERS_OK = 36,
-    IRCMATCH_MSG_CONNECT_ALL = 37,
-    IRCMATCH_MSG_CONNECT_SHOW_LEADER = 38,
-    IRCMATCH_MSG_MEMBER_COUNT = 39,
-    IRCMATCH_MSG_FRIEND_REGISTERED = 42,
-    IRCMATCH_MSG_FRIEND_UPDATED = 43,
-    IRCMATCH_MSG_CONNECT_PLAY_FRIEND = 46,
+    IRCMATCH_MESSAGE_BACK = 2,
+    IRCMATCH_MESSAGE_CONNECT_OPPONENTS = 8,
+    IRCMATCH_MESSAGE_CONNECT_PARTNER = 9,
+    IRCMATCH_MESSAGE_CONNECT_LEADER = 11,
+    IRCMATCH_MESSAGE_WAIT = 12,
+    IRCMATCH_MESSAGE_QUIT_CONFIRM = 15,
+    IRCMATCH_MESSAGE_CONNECT_TRADE_PARTNER = 16,
+    IRCMATCH_MESSAGE_WAIT_MOMENT = 23,
+    IRCMATCH_MESSAGE_MISMATCH = 24,
+    IRCMATCH_MESSAGE_YES = 26,
+    IRCMATCH_MESSAGE_NUMBER = 27,
+    IRCMATCH_MESSAGE_TRADE_STARTING = 29,
+    IRCMATCH_MESSAGE_BATTLE_STARTING = 30,
+    IRCMATCH_MESSAGE_CONNECT_FRIEND_CODE = 32,
+    IRCMATCH_MESSAGE_FRIEND_ROSTER_FULL = 33,
+    IRCMATCH_MESSAGE_FRIEND_COUNT = 34,
+    IRCMATCH_MESSAGE_CONFIRM = 35,
+    IRCMATCH_MESSAGE_MEMBERS_OK = 36,
+    IRCMATCH_MESSAGE_CONNECT_ALL = 37,
+    IRCMATCH_MESSAGE_CONNECT_SHOW_LEADER = 38,
+    IRCMATCH_MESSAGE_MEMBER_COUNT = 39,
+    IRCMATCH_MESSAGE_FRIEND_REGISTERED = 42,
+    IRCMATCH_MESSAGE_FRIEND_UPDATED = 43,
+    IRCMATCH_MESSAGE_CONNECT_PLAY_FRIEND = 46,
 };
 
 // The sprites' slots
@@ -120,7 +120,7 @@ typedef void (*IrcBattleMatchState)(IrcBattleMatch *work);
 // A message of the bank, which is passed by address
 typedef struct {
     u32 msgId;
-} IrcBattleMatchMsg;
+} IrcBattleMatchMessage;
 
 struct IrcBattleMatch {
     // The colors of BG 0's palette, then the same colors backwards, which the screen cycles through
@@ -142,7 +142,7 @@ struct IrcBattleMatch {
     WordSet *wordSet;
     Font *font;
     StrBuf *stringBuffer;
-    StrBuf *strbufFormatted;
+    StrBuf *stringBufferFormatted;
     u32 padding29C[5];
     TCB *vblankTcb;
     CellActorUnit *actUnit;
@@ -176,7 +176,7 @@ struct IrcBattleMatch {
     ButtonMan *buttonMan;
     u32 paddingCA8;
     s32 counter;
-    u32 currentMsgId;
+    u32 currentMessageId;
     void *paletteBackup;
     PrintQueue *printQueue;
     // Whether the menu has only the Back button
@@ -184,8 +184,8 @@ struct IrcBattleMatch {
     AppTaskMenu *menu;
     AppTaskMenuRes *menuRes;
     AppTaskMenuItem menuItems[2];
-    AppTaskMenuWin *taskWin0;
-    AppTaskMenuWin *taskWin1;
+    AppTaskMenuWin *taskWindow0;
+    AppTaskMenuWin *taskWindow1;
     // The member count that the window shows
     s32 shownCount;
     BOOL palettePulse;
@@ -205,7 +205,7 @@ static void IrcBattleMatch_StartWipeOut(IrcBattleMatch *work);
 static void IrcBattleMatch_LoadActorResources(IrcBattleMatch *work);
 static void IrcBattleMatch_CreateActor(IrcBattleMatch *work, s16 x, s16 y, int slot, int sequence);
 static void IrcBattleMatch_MoveActor(IrcBattleMatch *work, int dx, int dy, int slot);
-static void IrcBattleMatch_SetActorPos(IrcBattleMatch *work, s16 x, s16 y, int slot);
+static void IrcBattleMatch_SetActorPosition(IrcBattleMatch *work, s16 x, s16 y, int slot);
 static void IrcBattleMatch_OnNegotiated(void *work_, int netId);
 static void IrcBattleMatch_OnConnectDone(void *work_);
 static void IrcBattleMatch_RecvMode(int netId, int size, const void *data, void *work_, NetHandle *handle);
@@ -243,7 +243,7 @@ static void IrcBattleMatch_SetupBGs(IrcBattleMatch *work);
 static void IrcBattleMatch_VBlank(TCB *tcb, void *data);
 static void IrcBattleMatch_CreateYesNoMenu(IrcBattleMatch *work);
 static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm);
-static void IrcBattleMatch_ShowMessage(IrcBattleMatchMsg *msg, IrcBattleMatch *work);
+static void IrcBattleMatch_ShowMessage(IrcBattleMatchMessage *msg, IrcBattleMatch *work);
 static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work);
 static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work);
 static void IrcBattleMatch_FreeWindows(IrcBattleMatch *work);
@@ -283,7 +283,7 @@ static BOOL IrcBattleMatch_Exit(GameProc *proc, u32 *state, void *param, void *w
 // What the players' beacons say, which is the same for every mode
 static u32 sIrcBattleMatchBeaconData = 11;
 
-static const NetCommand sIrcBattleMatchCommands[IRCMATCH_CMD_COUNT] = {
+static const NetCommand sIrcBattleMatchCommands[IRCMATCH_COMMAND_COUNT] = {
     { IrcBattleMatch_RecvMode, NULL },
     { IrcBattleMatch_RecvPlayerInfo, NULL },
     { IrcBattleMatch_RecvParty, IrcBattleMatch_GetPartyBuffer },
@@ -436,7 +436,7 @@ static void IrcBattleMatch_MoveActor(IrcBattleMatch *work, int dx, int dy, int s
     }
 }
 
-static void IrcBattleMatch_SetActorPos(IrcBattleMatch *work, s16 x, s16 y, int slot) {
+static void IrcBattleMatch_SetActorPosition(IrcBattleMatch *work, s16 x, s16 y, int slot) {
     ClActorPos pos;
 
     if (work->actors[slot] != NULL) {
@@ -594,19 +594,19 @@ static void IrcBattleMatch_StateWaitResultSync(IrcBattleMatch *work) {
 
 // Shows whether the friend was registered or updated
 static void IrcBattleMatch_StateShowFriendResult(IrcBattleMatch *work) {
-    IrcBattleMatchMsg *msg;
+    IrcBattleMatchMessage *msg;
 
     if (work->friendResult != 0) {
-        IrcBattleMatchMsg registered = { IRCMATCH_MSG_FRIEND_REGISTERED };
+        IrcBattleMatchMessage registered = { IRCMATCH_MESSAGE_FRIEND_REGISTERED };
 
         msg = &registered;
     } else {
-        IrcBattleMatchMsg updated = { IRCMATCH_MSG_FRIEND_UPDATED };
+        IrcBattleMatchMessage updated = { IRCMATCH_MESSAGE_FRIEND_UPDATED };
 
         msg = &updated;
     }
     IrcBattleMatch_ShowMessage(msg, work);
-    IrcBattleMatch_ShowFriendCount(IRCMATCH_MSG_FRIEND_COUNT, work);
+    IrcBattleMatch_ShowFriendCount(IRCMATCH_MESSAGE_FRIEND_COUNT, work);
     GFL_SndSEPlay(SEQ_SE_FLD_124);
     NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_RESULT, IRCMATCH_TIMING_GROUP);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitResultSync);
@@ -658,7 +658,7 @@ static void IrcBattleMatch_StateSendParty(IrcBattleMatch *work) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), IRCMATCH_TIMING_ORDER, IRCMATCH_TIMING_GROUP)) {
         NetHandle *handle = NetHandle_GetOwn();
 
-        if (GFL_NetSendCommandToMachine(handle, 0xff, IRCMATCH_CMD_PARTY, PokeParty_GetSaveDataSize(),
+        if (GFL_NetSendCommandToMachine(handle, 0xff, IRCMATCH_COMMAND_PARTY, PokeParty_GetSaveDataSize(),
                                         work->param->party, 0, FALSE, TRUE)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_PARTY, IRCMATCH_TIMING_GROUP);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitPartySync);
@@ -669,7 +669,7 @@ static void IrcBattleMatch_StateSendParty(IrcBattleMatch *work) {
 static void IrcBattleMatch_StateSendOrder(IrcBattleMatch *work) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), IRCMATCH_TIMING_MAC, IRCMATCH_TIMING_GROUP)) {
         if (GFL_NetIsParent()) {
-            if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_CMD_ORDER, sizeof(work->param->order),
+            if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_COMMAND_ORDER, sizeof(work->param->order),
                                    work->param->order)) {
                 NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_ORDER, IRCMATCH_TIMING_GROUP);
                 IrcBattleMatch_SetState(work, IrcBattleMatch_StateSendParty);
@@ -693,7 +693,7 @@ static void IrcBattleMatch_StateSendMac(IrcBattleMatch *work) {
             return;
         }
         OS_GetMacAddress(mac);
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_CMD_MAC, sizeof(mac), mac)) {
+        if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_COMMAND_MAC, sizeof(mac), mac)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_MAC, IRCMATCH_TIMING_GROUP);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateSendOrder);
         }
@@ -705,7 +705,7 @@ static void IrcBattleMatch_StateSendFriendData(IrcBattleMatch *work) {
 
     if (work->mode == IRCBATTLEMATCH_MODE_FRIEND) {
         WifiList_CreateExchangeTokenFromUserData(&GameData_GetWifiList(work->param->gameData)->myUserData, &data);
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_CMD_FRIEND_DATA, sizeof(data), &data)) {
+        if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_COMMAND_FRIEND_DATA, sizeof(data), &data)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_FRIEND_DATA, IRCMATCH_TIMING_GROUP);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateSendMac);
             if (work->menu != NULL) {
@@ -754,7 +754,7 @@ static void IrcBattleMatch_StateSendPlayerInfo(IrcBattleMatch *work) {
     NetHandle *handle = NetHandle_GetOwn();
     u32 size = PlayerInfo_GetSize();
 
-    if (GFL_NetSendCommand(handle, IRCMATCH_CMD_PLAYER_INFO, size, GetGameDataPlayerInfo(work->param->gameData))) {
+    if (GFL_NetSendCommand(handle, IRCMATCH_COMMAND_PLAYER_INFO, size, GetGameDataPlayerInfo(work->param->gameData))) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_PLAYER_INFO, IRCMATCH_TIMING_GROUP);
         IrcBattleMatch_SetState(work, IrcBattleMatch_StateCheckVersions);
     }
@@ -782,10 +782,10 @@ static void IrcBattleMatch_StateWaitModeSync(IrcBattleMatch *work) {
 
 // Shows the message that was on the screen again, with a Back button
 static void IrcBattleMatch_StateReshowMessage(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg;
+    IrcBattleMatchMessage msg;
 
     IrcBattleMatch_FreeWindows(work);
-    msg.msgId = work->currentMsgId;
+    msg.msgId = work->currentMessageId;
     IrcBattleMatch_ShowMessage(&msg, work);
     IrcBattleMatch_CreateBackMenu(work, FALSE);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitStart);
@@ -810,12 +810,12 @@ static void IrcBattleMatch_StateQuitPromptAnswer(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateShowQuitPrompt(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg = { IRCMATCH_MSG_QUIT_CONFIRM };
-    u32 currentMsgId = work->currentMsgId;
+    IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_QUIT_CONFIRM };
+    u32 currentMessageId = work->currentMessageId;
 
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
-    work->currentMsgId = currentMsgId;
+    work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
     GFL_TextRndResetColorIndexLUT();
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateQuitPromptAnswer);
@@ -823,7 +823,7 @@ static void IrcBattleMatch_StateShowQuitPrompt(IrcBattleMatch *work) {
 
 static void IrcBattleMatch_StateSendJoinAvenue(IrcBattleMatch *work) {
     JoinAvenuePerson_InitPlayer(&work->person, work->param->gameData);
-    if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, IRCMATCH_CMD_JOIN_AVENUE, sizeof(work->person),
+    if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, IRCMATCH_COMMAND_JOIN_AVENUE, sizeof(work->person),
                                     &work->person, 1, FALSE, TRUE)) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_JOIN_AVENUE, IRCMATCH_TIMING_GROUP);
         IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitJoinAvenueSync);
@@ -851,7 +851,7 @@ static void IrcBattleMatch_StateWaitStart(IrcBattleMatch *work) {
         return;
     }
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), IRCMATCH_TIMING_COMMANDS, IRCMATCH_TIMING_GROUP)) {
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_CMD_MODE, sizeof(work->mode), &work->mode)) {
+        if (GFL_NetSendCommand(NetHandle_GetOwn(), IRCMATCH_COMMAND_MODE, sizeof(work->mode), &work->mode)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_MODE, IRCMATCH_TIMING_GROUP);
             IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitModeSync);
         }
@@ -859,7 +859,7 @@ static void IrcBattleMatch_StateWaitStart(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateRegisterCommands(IrcBattleMatch *work) {
-    NetCommand_AddTable(IRCMATCH_CMD_MODE, sIrcBattleMatchCommands, IRCMATCH_CMD_COUNT, work);
+    NetCommand_AddTable(IRCMATCH_COMMAND_MODE, sIrcBattleMatchCommands, IRCMATCH_COMMAND_COUNT, work);
     NetHandle_SendTimingPair(NetHandle_GetOwn(), IRCMATCH_TIMING_COMMANDS, IRCMATCH_TIMING_GROUP);
     GflNet_SetAutoExit(1);
     GFL_NetSetDisconnectError(1);
@@ -974,10 +974,10 @@ static void IrcBattleMatch_CreateYesNoMenu(IrcBattleMatch *work) {
     init.width = 13;
     init.height = 3;
     work->menuItems[0].str = GFL_StrBufCreate(100, work->heapId);
-    GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MSG_YES, work->menuItems[0].str);
+    GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_YES, work->menuItems[0].str);
     work->menuItems[0].color = 0x39e3;
     work->menuItems[1].str = GFL_StrBufCreate(100, work->heapId);
-    GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MSG_NO, work->menuItems[1].str);
+    GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_NUMBER, work->menuItems[1].str);
     work->menuItems[1].color = 0x39e3;
     work->menuItems[0].type = 0;
     work->menuItems[1].type = 0;
@@ -1005,11 +1005,11 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
         init.itemCount = 2;
         init.items = work->menuItems;
         work->menuItems[0].str = GFL_StrBufCreate(100, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MSG_CONFIRM, work->menuItems[0].str);
+        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_CONFIRM, work->menuItems[0].str);
         work->menuItems[0].color = 0x39e3;
         work->menuItems[0].type = 0;
         work->menuItems[1].str = GFL_StrBufCreate(100, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MSG_BACK, work->menuItems[1].str);
+        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[1].str);
         work->menuItems[1].color = 0x39e3;
         work->menuItems[1].type = APP_TASKMENU_ITEM_RETURN;
         work->menu = AppTaskMenu_Create(&init, work->menuRes);
@@ -1020,7 +1020,7 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
         init.itemCount = 1;
         init.items = work->menuItems;
         work->menuItems[0].str = GFL_StrBufCreate(100, work->heapId);
-        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MSG_BACK, work->menuItems[0].str);
+        GFL_MsgDataLoadStrbuf(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[0].str);
         work->menuItems[0].color = 0x39e3;
         work->menuItems[0].type = APP_TASKMENU_ITEM_RETURN;
         work->menu = AppTaskMenu_Create(&init, work->menuRes);
@@ -1034,7 +1034,7 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
 }
 
 // Shows a message in the window at the top, which it makes if it has none
-static void IrcBattleMatch_ShowMessage(IrcBattleMatchMsg *msg, IrcBattleMatch *work) {
+static void IrcBattleMatch_ShowMessage(IrcBattleMatchMessage *msg, IrcBattleMatch *work) {
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1a0, 0x20, work->heapId);
     if (work->messageWindow == NULL) {
         work->messageWindow = BmpWin_CreateDynamic(5, 1, 1, 30, 5, 13, 0);
@@ -1042,9 +1042,9 @@ static void IrcBattleMatch_ShowMessage(IrcBattleMatchMsg *msg, IrcBattleMatch *w
         BmpWin_DrawFrame(work->messageWindow, 0, CHAR_POS(work->windowFrameChars), 14);
     }
     GFL_BitmapFill(BmpWin_GetBitmap(work->messageWindow), 0xff);
-    work->currentMsgId = msg->msgId;
-    GFL_MsgDataLoadStrbuf(work->msgData, msg->msgId, work->strbufFormatted);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->messageWindow), 4, 4, work->strbufFormatted, work->font);
+    work->currentMessageId = msg->msgId;
+    GFL_MsgDataLoadStrbuf(work->msgData, msg->msgId, work->stringBufferFormatted);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->messageWindow), 4, 4, work->stringBufferFormatted, work->font);
     BmpWin_FlushChar(work->messageWindow);
 }
 
@@ -1062,8 +1062,8 @@ static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work) {
     count = WifiList_CountFriends(GameData_GetWifiList(work->param->gameData));
     WordSetNumber(work->wordSet, 0, count, 2, 1, TRUE);
     WordSetNumber(work->wordSet, 1, 32, 2, 1, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->strbufFormatted, work->stringBuffer);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->strbufFormatted, work->font);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
     BmpWin_FlushChar(work->countWindow);
 }
 
@@ -1078,8 +1078,8 @@ static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work) {
     BmpWin_DrawFrame(work->countWindow, 0, CHAR_POS(work->windowFrameChars), 14);
     GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, GFL_NetIwGetLinkedCount(), 1, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->strbufFormatted, work->stringBuffer);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->strbufFormatted, work->font);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
     BmpWin_FlushChar(work->countWindow);
 }
 
@@ -1115,43 +1115,43 @@ static void IrcBattleMatch_FreeActor(IrcBattleMatch *work, int slot) {
 // Shows what to do for the mode
 static void IrcBattleMatch_ShowConnectMessage(IrcBattleMatch *work) {
     if (work->connectDone == TRUE) {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_LEADER };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_LEADER };
 
         IrcBattleMatch_ShowMessage(&msg, work);
     } else if (work->mode == IRCBATTLEMATCH_MODE_FRIEND) {
         if (WifiList_CountFriends(GameData_GetWifiList(work->param->gameData)) == WIFI_LIST_FRIEND_MAX) {
-            IrcBattleMatchMsg msg = { IRCMATCH_MSG_FRIEND_ROSTER_FULL };
+            IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_FRIEND_ROSTER_FULL };
 
             IrcBattleMatch_ShowMessage(&msg, work);
         } else {
-            IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_FRIEND_CODE };
+            IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_FRIEND_CODE };
 
             IrcBattleMatch_ShowMessage(&msg, work);
-            IrcBattleMatch_ShowFriendCount(IRCMATCH_MSG_FRIEND_COUNT, work);
+            IrcBattleMatch_ShowFriendCount(IRCMATCH_MESSAGE_FRIEND_COUNT, work);
         }
     } else if (work->mode == IRCBATTLEMATCH_MODE_TRADE) {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_TRADE_PARTNER };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_TRADE_PARTNER };
 
         IrcBattleMatch_ShowMessage(&msg, work);
     } else if (work->mode == IRCBATTLEMATCH_MODE_MULTI) {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_PARTNER };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_PARTNER };
 
         IrcBattleMatch_ShowMessage(&msg, work);
     } else if (work->mode == IRCBATTLEMATCH_MODE_MUSICAL_ARG0) {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_ALL };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_ALL };
 
         IrcBattleMatch_ShowMessage(&msg, work);
-        IrcBattleMatch_ShowMemberCount(IRCMATCH_MSG_MEMBER_COUNT, work);
+        IrcBattleMatch_ShowMemberCount(IRCMATCH_MESSAGE_MEMBER_COUNT, work);
     } else if (work->mode == IRCBATTLEMATCH_MODE_MUSICAL_ARG1) {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_SHOW_LEADER };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_SHOW_LEADER };
 
         IrcBattleMatch_ShowMessage(&msg, work);
     } else if (work->mode == IRCBATTLEMATCH_MODE_BSUBWAY) {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_PLAY_FRIEND };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_PLAY_FRIEND };
 
         IrcBattleMatch_ShowMessage(&msg, work);
     } else {
-        IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_OPPONENTS };
+        IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_OPPONENTS };
 
         IrcBattleMatch_ShowMessage(&msg, work);
     }
@@ -1167,7 +1167,7 @@ static void IrcBattleMatch_InitScreen(IrcBattleMatch *work) {
     work->wordSet = GFL_WordSetSystemCreate(11, 200, work->heapId);
     IrcBattleMatch_InitGraphics(work);
     IrcBattleMatch_SetupBGs(work);
-    work->strbufFormatted = GFL_StrBufCreate(200, work->heapId);
+    work->stringBufferFormatted = GFL_StrBufCreate(200, work->heapId);
     work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
@@ -1323,7 +1323,7 @@ static void IrcBattleMatch_FreeScreen(IrcBattleMatch *work) {
     GFL_MsgDataFree(work->msgData);
     GFL_FontFree(work->font);
     GFL_StrBufFree(work->stringBuffer);
-    GFL_StrBufFree(work->strbufFormatted);
+    GFL_StrBufFree(work->stringBufferFormatted);
     GFL_BGSysSetBGEnabled(5, FALSE);
     AppTaskMenuRes_Free(work->menuRes);
     IrcBattleMatch_FreeGraphics(work);
@@ -1345,10 +1345,10 @@ static void IrcBattleMatch_StateWaitNet(IrcBattleMatch *work) {
 
 // Shows the message that was on the screen again, after the quit prompt in the connecting screen
 static void IrcBattleMatch_StateRestoreConnect(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg;
+    IrcBattleMatchMessage msg;
 
     IrcBattleMatch_FreeWindows(work);
-    msg.msgId = work->currentMsgId;
+    msg.msgId = work->currentMessageId;
     IrcBattleMatch_ShowMessage(&msg, work);
     if (work->mode == IRCBATTLEMATCH_MODE_MUSICAL_ARG0 && work->shownCount > 0) {
         IrcBattleMatch_CreateBackMenu(work, TRUE);
@@ -1407,7 +1407,7 @@ static void IrcBattleMatch_StateShowWaitMenu(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateRestoreAfterConfirm(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg = { work->currentMsgId };
+    IrcBattleMatchMessage msg = { work->currentMessageId };
 
     IrcBattleMatch_ShowMessage(&msg, work);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateConnectLoop);
@@ -1445,12 +1445,12 @@ static void IrcBattleMatch_StateWaitMismatchTouch(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateShowQuitPromptConnect(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg = { IRCMATCH_MSG_QUIT_CONFIRM };
-    u32 currentMsgId = work->currentMsgId;
+    IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_QUIT_CONFIRM };
+    u32 currentMessageId = work->currentMessageId;
 
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
-    work->currentMsgId = currentMsgId;
+    work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
     GFL_TextRndResetColorIndexLUT();
     if (work->buttonMan != NULL) {
@@ -1461,12 +1461,12 @@ static void IrcBattleMatch_StateShowQuitPromptConnect(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateShowConfirmPrompt(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg = { IRCMATCH_MSG_MEMBERS_OK };
-    u32 currentMsgId = work->currentMsgId;
+    IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_MEMBERS_OK };
+    u32 currentMessageId = work->currentMessageId;
 
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
-    work->currentMsgId = currentMsgId;
+    work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
     GFL_TextRndResetColorIndexLUT();
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateConfirmAnswer);
@@ -1482,10 +1482,10 @@ static void IrcBattleMatch_StateWaitFriendFull(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateShowWaitMessage(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg;
+    IrcBattleMatchMessage msg;
 
     IrcBattleMatch_FreeWindows(work);
-    msg.msgId = IRCMATCH_MSG_WAIT;
+    msg.msgId = IRCMATCH_MESSAGE_WAIT;
     IrcBattleMatch_ShowMessage(&msg, work);
     IrcBattleMatch_CreateBackMenu(work, FALSE);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitBackWaiting);
@@ -1510,12 +1510,12 @@ static void IrcBattleMatch_StateQuitAnswerWaiting(IrcBattleMatch *work) {
 }
 
 static void IrcBattleMatch_StateShowQuitPromptWaiting(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg = { IRCMATCH_MSG_QUIT_CONFIRM };
-    u32 currentMsgId = work->currentMsgId;
+    IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_QUIT_CONFIRM };
+    u32 currentMessageId = work->currentMessageId;
 
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x180, 0x20, work->heapId);
     IrcBattleMatch_ShowMessage(&msg, work);
-    work->currentMsgId = currentMsgId;
+    work->currentMessageId = currentMessageId;
     IrcBattleMatch_CreateYesNoMenu(work);
     GFL_TextRndResetColorIndexLUT();
     if (work->buttonMan != NULL) {
@@ -1532,7 +1532,7 @@ static void IrcBattleMatch_OnLeaderAnimEnd(u32 param, fx32 frame) {
     switch (sequence) {
     case 8:
         ClActor_SetSequence(work->actors[0], 11);
-        IrcBattleMatch_SetActorPos(work, 200, 38, 0);
+        IrcBattleMatch_SetActorPosition(work, 200, 38, 0);
         IrcBattleMatch_CreateActor(work, 128, 113, 4, 2);
         break;
     case 11:
@@ -1550,7 +1550,7 @@ static void IrcBattleMatch_OnPartnerAnimEnd(u32 param, fx32 frame) {
     switch (sequence) {
     case 9:
         ClActor_SetSequence(work->actors[2], 10);
-        IrcBattleMatch_SetActorPos(work, 57, 154, 2);
+        IrcBattleMatch_SetActorPosition(work, 57, 154, 2);
         IrcBattleMatch_CreateActor(work, 128, 77, 5, 3);
         break;
     case 10:
@@ -1562,7 +1562,7 @@ static void IrcBattleMatch_OnPartnerAnimEnd(u32 param, fx32 frame) {
 }
 
 static void IrcBattleMatch_StateShowMismatch(IrcBattleMatch *work) {
-    IrcBattleMatchMsg msg = { IRCMATCH_MSG_MISMATCH };
+    IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_MISMATCH };
 
     IrcBattleMatch_FreeWindows(work);
     IrcBattleMatch_ShowMessage(&msg, work);
@@ -1576,11 +1576,11 @@ static void IrcBattleMatch_UpdateLinkChange(IrcBattleMatch *work) {
     IrcBattleMatch_FreeWindows(work);
     if (work->linkChanged == TRUE) {
         if (work->linked != 0) {
-            IrcBattleMatchMsg msg = { IRCMATCH_MSG_CONNECT_LEADER };
+            IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_CONNECT_LEADER };
 
             IrcBattleMatch_ShowMessage(&msg, work);
         } else {
-            IrcBattleMatchMsg msg = { IRCMATCH_MSG_WAIT };
+            IrcBattleMatchMessage msg = { IRCMATCH_MESSAGE_WAIT };
 
             IrcBattleMatch_ShowMessage(&msg, work);
             IrcBattleMatch_FreeActor(work, 0);
@@ -1611,21 +1611,21 @@ static void IrcBattleMatch_UpdateLinkChange(IrcBattleMatch *work) {
 
 // The message the multi battle and the others show once the link is lost, by mode
 // clang-format off
-static IrcBattleMatchMsg sIrcBattleMatchWaitMessages[] = {
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_TRADE_STARTING },
-    { IRCMATCH_MSG_TRADE_STARTING },
-    { IRCMATCH_MSG_WAIT_MOMENT },
-    { IRCMATCH_MSG_WAIT_MOMENT },
-    { IRCMATCH_MSG_WAIT_MOMENT },
-    { IRCMATCH_MSG_BATTLE_STARTING },
-    { IRCMATCH_MSG_WAIT_MOMENT },
-    { IRCMATCH_MSG_WAIT_MOMENT },
+static IrcBattleMatchMessage sIrcBattleMatchWaitMessages[] = {
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_TRADE_STARTING },
+    { IRCMATCH_MESSAGE_TRADE_STARTING },
+    { IRCMATCH_MESSAGE_WAIT_MOMENT },
+    { IRCMATCH_MESSAGE_WAIT_MOMENT },
+    { IRCMATCH_MESSAGE_WAIT_MOMENT },
+    { IRCMATCH_MESSAGE_BATTLE_STARTING },
+    { IRCMATCH_MESSAGE_WAIT_MOMENT },
+    { IRCMATCH_MESSAGE_WAIT_MOMENT },
 };
 
 // clang-format on
@@ -1675,7 +1675,7 @@ static void IrcBattleMatch_StateConnectLoop(IrcBattleMatch *work) {
         }
     } else if (work->mode == IRCBATTLEMATCH_MODE_MUSICAL_ARG0) {
         if (work->shownCount != GFL_NetIwGetLinkedCount()) {
-            IrcBattleMatch_ShowMemberCount(IRCMATCH_MSG_MEMBER_COUNT, work);
+            IrcBattleMatch_ShowMemberCount(IRCMATCH_MESSAGE_MEMBER_COUNT, work);
             work->shownCount = GFL_NetIwGetLinkedCount();
         }
         if (work->shownCount > 0 && work->backOnly == TRUE) {
@@ -1721,10 +1721,10 @@ static inline BOOL IrcBattleMatch_CyclePalette(IrcBattleMatch *work) {
 static BOOL IrcBattleMatch_Main(GameProc *proc, u32 *state, void *param, void *work_) {
     IrcBattleMatch *work = work_;
     BOOL done = TRUE;
-    IrcBattleMatchState stateFunc = work->state;
+    IrcBattleMatchState stateFunction = work->state;
     work->palettePulse = IrcBattleMatch_CyclePalette(work);
-    if (stateFunc != NULL) {
-        stateFunc(work);
+    if (stateFunction != NULL) {
+        stateFunction(work);
         if (work->state != NULL) {
             done = FALSE;
         }
@@ -1732,11 +1732,11 @@ static BOOL IrcBattleMatch_Main(GameProc *proc, u32 *state, void *param, void *w
     if (work->menu != NULL) {
         AppTaskMenu_Update(work->menu);
     }
-    if (work->taskWin0 != NULL) {
-        AppTaskMenuWin_Update(work->taskWin0);
+    if (work->taskWindow0 != NULL) {
+        AppTaskMenuWin_Update(work->taskWindow0);
     }
-    if (work->taskWin1 != NULL) {
-        AppTaskMenuWin_Update(work->taskWin1);
+    if (work->taskWindow1 != NULL) {
+        AppTaskMenuWin_Update(work->taskWindow1);
     }
     GFL_BGSysMoveBG(4, BG_MOVE_SET_Y, work->scrollY);
     work->scrollY--;
@@ -1760,16 +1760,16 @@ static BOOL IrcBattleMatch_Exit(GameProc *proc, u32 *state, void *param, void *w
         return FALSE;
     }
     if (GFL_NetIsInitialized()) {
-        NetCommand_RemoveTable(IRCMATCH_CMD_MODE);
+        NetCommand_RemoveTable(IRCMATCH_COMMAND_MODE);
     }
     if (work->menu != NULL) {
         AppTaskMenu_Free(work->menu);
     }
-    if (work->taskWin0 != NULL) {
-        AppTaskMenuWin_Free(work->taskWin0);
+    if (work->taskWindow0 != NULL) {
+        AppTaskMenuWin_Free(work->taskWindow0);
     }
-    if (work->taskWin1 != NULL) {
-        AppTaskMenuWin_Free(work->taskWin1);
+    if (work->taskWindow1 != NULL) {
+        AppTaskMenuWin_Free(work->taskWindow1);
     }
     if (work->buttonMan != NULL) {
         GFL_BMN_Delete(work->buttonMan);

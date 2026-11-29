@@ -102,7 +102,7 @@ BOOL UnionMain_IsFieldReady(UnionSystem *unisys) {
 
 void UnionMain_OnFieldIn(void *param, void *work, Field *field) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_sys;
+    UnionColosseum *colosseum = unisys->colosseum_system;
 
     unisys->fieldActive = TRUE;
     if (unisys->updateDisabled == TRUE) {
@@ -118,12 +118,12 @@ void UnionMain_OnFieldIn(void *param, void *work, Field *field) {
 
 void UnionMain_OnFieldOut(void *param, void *work, Field *field) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_sys;
+    UnionColosseum *colosseum = unisys->colosseum_system;
 
     if (colosseum != NULL) {
         if (colosseum->exiting == 1) {
             Colosseum_Free(colosseum, unisys->param->gsys);
-            unisys->colosseum_sys = NULL;
+            unisys->colosseum_system = NULL;
         } else if (colosseum->started == TRUE) {
             CommPlayer_HideActors(colosseum->commPlayer);
         }

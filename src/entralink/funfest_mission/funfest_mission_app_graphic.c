@@ -34,7 +34,7 @@ typedef struct {
 
 struct FMissionAppGraphic {
     FMissionAppBG bg;
-    FMissionAppCellActor clact;
+    FMissionAppCellActor cellActor;
     FMissionAppG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -51,11 +51,12 @@ static void FMissionAppBG_Init(FMissionAppBG *bg, HeapID heapId);
 static void FMissionAppBG_Free(FMissionAppBG *bg);
 static void FMissionAppBG_Update(FMissionAppBG *bg);
 static void FMissionAppBG_VBlank(FMissionAppBG *bg);
-static void FMissionAppCellActor_Init(FMissionAppCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void FMissionAppCellActor_Free(FMissionAppCellActor *clact);
-static void FMissionAppCellActor_Update(FMissionAppCellActor *clact);
-static void FMissionAppCellActor_VBlank(FMissionAppCellActor *clact);
-static CellActorUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact);
+static void FMissionAppCellActor_Init(FMissionAppCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                      HeapID heapId);
+static void FMissionAppCellActor_Free(FMissionAppCellActor *cellActor);
+static void FMissionAppCellActor_Update(FMissionAppCellActor *cellActor);
+static void FMissionAppCellActor_VBlank(FMissionAppCellActor *cellActor);
+static CellActorUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *cellActor);
 static void FMissionAppG3dSystem_Init(FMissionAppG3dSystem *g3d, HeapID heapId);
 static void FMissionAppG3dSystem_Free(FMissionAppG3dSystem *g3d);
 static void FMissionAppG3dSystem_Begin(FMissionAppG3dSystem *g3d);
@@ -161,7 +162,7 @@ FMissionAppGraphic *FMissionAppGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     FMissionAppBG_Init(&graphic->bg, heapId);
-    FMissionAppCellActor_Init(&graphic->clact, &sFMissionAppVRAMConfig, heapId);
+    FMissionAppCellActor_Init(&graphic->cellActor, &sFMissionAppVRAMConfig, heapId);
     FMissionAppG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(FMissionAppGraphic_VBlank, graphic, 0);
     return graphic;
@@ -170,7 +171,7 @@ FMissionAppGraphic *FMissionAppGraphic_Create(u32 layout, HeapID heapId) {
 void FMissionAppGraphic_Free(FMissionAppGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     FMissionAppG3dSystem_Free(&graphic->g3d);
-    FMissionAppCellActor_Free(&graphic->clact);
+    FMissionAppCellActor_Free(&graphic->cellActor);
     FMissionAppBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -182,7 +183,7 @@ void FMissionAppGraphic_Free(FMissionAppGraphic *graphic) {
 }
 
 void FMissionAppGraphic_Update(FMissionAppGraphic *graphic) {
-    FMissionAppCellActor_Update(&graphic->clact);
+    FMissionAppCellActor_Update(&graphic->cellActor);
     FMissionAppBG_Update(&graphic->bg);
 }
 
@@ -195,14 +196,14 @@ void FMissionAppGraphic_End3D(FMissionAppGraphic *graphic) {
 }
 
 CellActorUnit *FMissionAppGraphic_GetCellActorUnit(FMissionAppGraphic *graphic) {
-    return FMissionAppCellActor_GetUnit(&graphic->clact);
+    return FMissionAppCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void FMissionAppGraphic_VBlank(TCB *tcb, void *data) {
     FMissionAppGraphic *graphic = data;
 
     FMissionAppBG_VBlank(&graphic->bg);
-    FMissionAppCellActor_VBlank(&graphic->clact);
+    FMissionAppCellActor_VBlank(&graphic->cellActor);
 }
 
 static void FMissionAppBG_Init(FMissionAppBG *bg, HeapID heapId) {
@@ -237,31 +238,32 @@ static void FMissionAppBG_VBlank(FMissionAppBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void FMissionAppCellActor_Init(FMissionAppCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(FMissionAppCellActor));
+static void FMissionAppCellActor_Init(FMissionAppCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                      HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(FMissionAppCellActor));
     ClActSys_Create(&sFMissionAppCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void FMissionAppCellActor_Free(FMissionAppCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void FMissionAppCellActor_Free(FMissionAppCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(FMissionAppCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(FMissionAppCellActor));
 }
 
-static void FMissionAppCellActor_Update(FMissionAppCellActor *clact) {
+static void FMissionAppCellActor_Update(FMissionAppCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void FMissionAppCellActor_VBlank(FMissionAppCellActor *clact) {
+static void FMissionAppCellActor_VBlank(FMissionAppCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void FMissionAppG3dSystem_Init(FMissionAppG3dSystem *g3d, HeapID heapId) {

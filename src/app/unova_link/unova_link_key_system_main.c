@@ -114,9 +114,9 @@ static KeySystemBG *KeySystemBG_Create(HeapID heapId);
 static void KeySystemBG_Free(KeySystemBG *bg);
 static void KeySystemBG_Load(KeySystemBG *bg, HeapID heapId);
 static void KeySystemBG_Update(KeySystemBG *bg);
-static void KeySystemClAct_Init(KeySystemClAct *clact, KeySystemGraphic *graphic, HeapID heapId);
-static void KeySystemClAct_LoadResources(KeySystemClAct *clact, HeapID heapId);
-static void KeySystemClAct_FreeResources(KeySystemClAct *clact);
+static void KeySystemClAct_Init(KeySystemClAct *cellActor, KeySystemGraphic *graphic, HeapID heapId);
+static void KeySystemClAct_LoadResources(KeySystemClAct *cellActor, HeapID heapId);
+static void KeySystemClAct_FreeResources(KeySystemClAct *cellActor);
 static void KeySystemTags_Init(KeySystemTag *tags, HeapID heapId);
 static void KeySystemTags_Clear(KeySystemTag *tags);
 static void KeySystem_CreateDefaultTitleWin(KeySystemWork *wk, HeapID heapId);
@@ -539,27 +539,27 @@ void KeySystemBG_LoadScreen(KeySystemBG *bg, u8 bgId, u32 screen) {
     loadBGScrToVramByNarcNoReserveNegAlign(ARCID_KEY_SYSTEM, fileId, bgId, 0, 0, FALSE, bg->heapId);
 }
 
-static void KeySystemClAct_Init(KeySystemClAct *clact, KeySystemGraphic *graphic, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(KeySystemClAct));
-    clact->unit = KeySystemGraphic_GetClActUnit(graphic);
+static void KeySystemClAct_Init(KeySystemClAct *cellActor, KeySystemGraphic *graphic, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(KeySystemClAct));
+    cellActor->unit = KeySystemGraphic_GetClActUnit(graphic);
 }
 
-static void KeySystemClAct_LoadResources(KeySystemClAct *clact, HeapID heapId) {
+static void KeySystemClAct_LoadResources(KeySystemClAct *cellActor, HeapID heapId) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_KEY_SYSTEM, heapId);
 
-    clact->resources[KEY_SYSTEM_RESOURCE_CHARACTERS] = ClActSys_LoadChars(arc, 5, FALSE, 0, heapId);
-    clact->resources[KEY_SYSTEM_RESOURCE_PALETTE] = ClActSys_LoadPlttRange(arc, 2, 0, 0, 0, 4, heapId);
-    clact->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS] = ClActSys_LoadCellAnims(arc, 13, 14, heapId);
+    cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS] = ClActSys_LoadChars(arc, 5, FALSE, 0, heapId);
+    cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE] = ClActSys_LoadPlttRange(arc, 2, 0, 0, 0, 4, heapId);
+    cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS] = ClActSys_LoadCellAnims(arc, 13, 14, heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void KeySystemClAct_FreeResources(KeySystemClAct *clact) {
-    ClActSys_FreePltt(clact->resources[KEY_SYSTEM_RESOURCE_PALETTE]);
-    ClActSys_FreeChars(clact->resources[KEY_SYSTEM_RESOURCE_CHARACTERS]);
-    ClActSys_FreeCellAnims(clact->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS]);
+static void KeySystemClAct_FreeResources(KeySystemClAct *cellActor) {
+    ClActSys_FreePltt(cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE]);
+    ClActSys_FreeChars(cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS]);
+    ClActSys_FreeCellAnims(cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS]);
 }
 
-CellActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId) {
+CellActor *KeySystemClAct_Create(KeySystemClAct *cellActor, u32 id, HeapID heapId) {
     ClActorSetup setup;
     BOOL autoAnim = TRUE;
     BOOL visible = TRUE;
@@ -698,32 +698,33 @@ CellActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId) {
     default:
         return NULL;
     }
-    clact->actors[id] = ClActor_Create(clact->unit, clact->resources[KEY_SYSTEM_RESOURCE_CHARACTERS],
-                                       clact->resources[KEY_SYSTEM_RESOURCE_PALETTE],
-                                       clact->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS], &setup, surface, heapId);
-    ClActor_SetAutoAnim(clact->actors[id], autoAnim);
-    ClActor_SetVisible(clact->actors[id], visible);
-    ClActor_SetAffineMode(clact->actors[id], affineMode);
-    return clact->actors[id];
+    cellActor->actors[id] =
+        ClActor_Create(cellActor->unit, cellActor->resources[KEY_SYSTEM_RESOURCE_CHARACTERS],
+                       cellActor->resources[KEY_SYSTEM_RESOURCE_PALETTE],
+                       cellActor->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS], &setup, surface, heapId);
+    ClActor_SetAutoAnim(cellActor->actors[id], autoAnim);
+    ClActor_SetVisible(cellActor->actors[id], visible);
+    ClActor_SetAffineMode(cellActor->actors[id], affineMode);
+    return cellActor->actors[id];
 }
 
-void KeySystemClAct_Delete(KeySystemClAct *clact, u32 id) {
-    if (clact->actors[id] != NULL) {
-        ClActor_Delete(clact->actors[id]);
-        clact->actors[id] = NULL;
+void KeySystemClAct_Delete(KeySystemClAct *cellActor, u32 id) {
+    if (cellActor->actors[id] != NULL) {
+        ClActor_Delete(cellActor->actors[id]);
+        cellActor->actors[id] = NULL;
     }
 }
 
-CellActor *KeySystemClAct_GetActor(KeySystemClAct *clact, u32 id) {
-    return clact->actors[id];
+CellActor *KeySystemClAct_GetActor(KeySystemClAct *cellActor, u32 id) {
+    return cellActor->actors[id];
 }
 
-u32 KeySystemClAct_GetResource(KeySystemClAct *clact, u32 id) {
-    return clact->resources[id];
+u32 KeySystemClAct_GetResource(KeySystemClAct *cellActor, u32 id) {
+    return cellActor->resources[id];
 }
 
-CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *clact) {
-    return clact->unit;
+CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void KeySystemTags_Init(KeySystemTag *tags, HeapID heapId) {
@@ -808,8 +809,8 @@ void KeySystem_Setup(KeySystemWork *wk, HeapID heapId) {
     wk->strBuf = GFL_StrBufCreate(128, heapId);
     wk->bg = KeySystemBG_Create(heapId);
     KeySystemBG_Load(wk->bg, heapId);
-    KeySystemClAct_Init(&wk->clact, wk->graphic, heapId);
-    KeySystemClAct_LoadResources(&wk->clact, heapId);
+    KeySystemClAct_Init(&wk->cellActor, wk->graphic, heapId);
+    KeySystemClAct_LoadResources(&wk->cellActor, heapId);
     wk->scene = KeySystemScene_Create(wk, heapId);
     KeySystemFlow_Init(wk, HEAPID_KEY_SYSTEM);
     DataConvert_Init(wk, HEAPID_KEY_SYSTEM);
@@ -845,7 +846,7 @@ void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds) {
     wk->scene = NULL;
     KeySystemBG_Free(wk->bg);
     wk->bg = NULL;
-    KeySystemClAct_FreeResources(&wk->clact);
+    KeySystemClAct_FreeResources(&wk->cellActor);
     KeySystemGraphic_Free(wk->graphic);
     wk->graphic = NULL;
     SaveOutside_Free(wk->ov331Work);

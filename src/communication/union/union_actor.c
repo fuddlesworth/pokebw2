@@ -28,28 +28,28 @@
 
 // Show the actor at its spot with its action command, then wait for the command
 enum {
-    UNION_ACTOR_APPEAR_SEQ_SHOW,
-    UNION_ACTOR_APPEAR_SEQ_WAIT_SHOW,
+    UNION_ACTOR_APPEAR_SEQUENCE_SHOW,
+    UNION_ACTOR_APPEAR_SEQUENCE_WAIT_SHOW,
 };
 
 // Start the action command that takes the actor away, then wait for it
 enum {
-    UNION_ACTOR_LEAVE_SEQ_START,
-    UNION_ACTOR_LEAVE_SEQ_WAIT_START,
+    UNION_ACTOR_LEAVE_SEQUENCE_START,
+    UNION_ACTOR_LEAVE_SEQUENCE_WAIT_START,
 };
 
 // Turn to the player who talks, lock the face, then wait until they stop
 enum {
-    UNION_ACTOR_TALK_SEQ_TURN,
-    UNION_ACTOR_TALK_SEQ_WAIT_TURN,
-    UNION_ACTOR_TALK_SEQ_WAIT_END,
+    UNION_ACTOR_TALK_SEQUENCE_TURN,
+    UNION_ACTOR_TALK_SEQUENCE_WAIT_TURN,
+    UNION_ACTOR_TALK_SEQUENCE_WAIT_END,
 };
 
 // A step of an actor
 typedef struct {
-    UnionActorFunc begin;
-    UnionActorFunc run;
-    UnionActorFunc end;
+    UnionActorFunction begin;
+    UnionActorFunction run;
+    UnionActorFunction end;
 } UnionActorStep;
 
 typedef struct {
@@ -215,7 +215,7 @@ static void UnionOneself_FreeActorSlot(UnionSystem *unisys, UnionBeaconEntry *en
     FieldActor *actor = UnionOneself_FindActor(unisys, entry, slot);
 
     if (field != NULL && actor != NULL) {
-        UnionEff_RemoveMark(Field_GetUnionEff(field), actor);
+        UnionEffect_RemoveMark(Field_GetUnionEff(field), actor);
     }
     DeleteActor(actor);
     MI_CpuFill8(slot, 0, sizeof(UnionActorSlot));
@@ -239,10 +239,10 @@ static void UnionOneself_UpdateEntryActors(UnionSystem *unisys, RivalDataSave *r
             entry->actor[i]->step = UNION_ACTOR_STEP_APPEAR;
             UnionOneself_SetActorNextStep(entry->actor[i], UNION_ACTOR_STEP_IDLE);
             if (i == 0) {
-                if (UnionEff_IsFriendBeacon(wifiList, &entry->beacon) == TRUE) {
-                    UnionEff_AddMark(effWork, actor, 0);
+                if (UnionEffect_IsFriendBeacon(wifiList, &entry->beacon) == TRUE) {
+                    UnionEffect_AddMark(effWork, actor, 0);
                 } else if (Misc_IsMetTrainer(rival, entry->beacon.trainerId) == TRUE) {
-                    UnionEff_AddMark(effWork, actor, 1);
+                    UnionEffect_AddMark(effWork, actor, 1);
                 }
             }
         }
@@ -286,7 +286,7 @@ static BOOL UnionOneself_ShowFocus(UnionSystem *unisys, UnionBeaconEntry *entry)
                     FieldActor *actor = FindFieldActor(GameData_GetMMSys(unisys->param->gameData), id);
 
                     if (actor != NULL) {
-                        UnionEff_AddFocus(effWork, actor);
+                        UnionEffect_AddFocus(effWork, actor);
                     }
                 }
             }
@@ -348,7 +348,7 @@ void UnionOneself_UpdateActors(UnionSystem *unisys, GameData *gameData, Field *f
 }
 
 static BOOL UnionOneself_RunActor(UnionSystem *unisys, UnionActorSlot *slot, Field *field) {
-    UnionActorFunc func;
+    UnionActorFunction func;
     BOOL done = TRUE;
 
     switch (slot->phase) {
@@ -409,10 +409,10 @@ void UnionOneself_UpdateMarks(UnionSystem *unisys, GameData *gameData, Field *fi
             FieldActor *actor = UnionOneself_FindActor(unisys, entry->actor[0]->entry, entry->actor[0]);
 
             if (actor != NULL) {
-                if (UnionEff_IsFriendBeacon(wifiList, &entry->beacon) == TRUE) {
-                    UnionEff_AddMark(effWork, actor, 0);
+                if (UnionEffect_IsFriendBeacon(wifiList, &entry->beacon) == TRUE) {
+                    UnionEffect_AddMark(effWork, actor, 0);
                 } else if (Misc_IsMetTrainer(rival, entry->beacon.trainerId) == TRUE) {
-                    UnionEff_AddMark(effWork, actor, 1);
+                    UnionEffect_AddMark(effWork, actor, 1);
                 }
             }
         }
@@ -422,7 +422,7 @@ void UnionOneself_UpdateMarks(UnionSystem *unisys, GameData *gameData, Field *fi
 static BOOL UnionOneself_ActorIdle(UnionSystem *unisys, UnionActorSlot *slot, Field *field, u8 *seq) {
     UnionBeaconEntry *entry = slot->entry;
     UnionSelf *situ = &unisys->situ;
-    u32 beaconAct;
+    u32 beaconActor;
 
     if (entry->timeout == 0) {
         UnionOneself_SetActorNextStep(slot, UNION_ACTOR_STEP_LEAVE);
@@ -432,15 +432,15 @@ static BOOL UnionOneself_ActorIdle(UnionSystem *unisys, UnionActorSlot *slot, Fi
         UnionOneself_SetActorNextStep(slot, UNION_ACTOR_STEP_LEAVE);
         return TRUE;
     }
-    beaconAct = UnionEff_GetKindStep(entry->beacon.activity);
+    beaconActor = UnionEffect_GetKindStep(entry->beacon.activity);
     if (situ->mycomm.targetActorId == UnionOneself_GetActorId(slot->entry, slot)) {
         UnionOneself_SetActorNextStep(slot, UNION_ACTOR_STEP_TALK);
         return TRUE;
     }
     if (situ->wantedKind != UNION_WANT_NONE &&
-        (situ->wantedKind == beaconAct ||
-         (beaconAct == UNION_WANT_NONE && situ->wantedKind == entry->beacon.wantedKind)) &&
-        slot->member == 0 && UnionMsg_GetActivityPlayerCount(entry->beacon.activity) > entry->beacon.memberCount) {
+        (situ->wantedKind == beaconActor ||
+         (beaconActor == UNION_WANT_NONE && situ->wantedKind == entry->beacon.wantedKind)) &&
+        slot->member == 0 && UnionMessage_GetActivityPlayerCount(entry->beacon.activity) > entry->beacon.memberCount) {
         FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
         if (IsAllActorAcmdFinished(actor) == TRUE) {
@@ -468,7 +468,7 @@ BOOL UnionActor_StepAppear(UnionSystem *unisys, UnionActorSlot *slot, Field *fie
     FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
     switch (*seq) {
-    case UNION_ACTOR_APPEAR_SEQ_SHOW:
+    case UNION_ACTOR_APPEAR_SEQUENCE_SHOW:
         if (IsAllActorAcmdFinished(actor) == TRUE) {
             FldAct_GetGPos(FieldPlayer_GetActor(Field_GetPlayer(field)), &playerPos);
             FldAct_GetGPos(actor, &actorPos);
@@ -479,7 +479,7 @@ BOOL UnionActor_StepAppear(UnionSystem *unisys, UnionActorSlot *slot, Field *fie
             }
         }
         break;
-    case UNION_ACTOR_APPEAR_SEQ_WAIT_SHOW:
+    case UNION_ACTOR_APPEAR_SEQUENCE_WAIT_SHOW:
         if (FldAct_CheckAcmdEnd(actor) == TRUE) {
             FldAct_EndAcmd(actor);
             return TRUE;
@@ -493,13 +493,13 @@ static BOOL UnionOneself_ActorLeave(UnionSystem *unisys, UnionActorSlot *slot, F
     FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
     switch (*seq) {
-    case UNION_ACTOR_LEAVE_SEQ_START:
+    case UNION_ACTOR_LEAVE_SEQUENCE_START:
         if (IsAllActorAcmdFinished(actor) == TRUE) {
             FldAct_SetAcmd(actor, 0x43);
             (*seq)++;
         }
         break;
-    case UNION_ACTOR_LEAVE_SEQ_WAIT_START:
+    case UNION_ACTOR_LEAVE_SEQUENCE_WAIT_START:
         if (FldAct_CheckAcmdEnd(actor) == TRUE) {
             FldAct_EndAcmd(actor);
             return TRUE;
@@ -514,7 +514,7 @@ static BOOL UnionOneself_ActorTalk(UnionSystem *unisys, UnionActorSlot *slot, Fi
     FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
     switch (*seq) {
-    case UNION_ACTOR_TALK_SEQ_TURN:
+    case UNION_ACTOR_TALK_SEQUENCE_TURN:
         if (IsAllActorAcmdFinished(actor) == TRUE) {
             u16 acmd;
 
@@ -537,13 +537,13 @@ static BOOL UnionOneself_ActorTalk(UnionSystem *unisys, UnionActorSlot *slot, Fi
             (*seq)++;
         }
         break;
-    case UNION_ACTOR_TALK_SEQ_WAIT_TURN:
+    case UNION_ACTOR_TALK_SEQUENCE_WAIT_TURN:
         if (FldAct_EndAcmd(actor) == TRUE) {
             SetActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
             (*seq)++;
         }
         break;
-    case UNION_ACTOR_TALK_SEQ_WAIT_END:
+    case UNION_ACTOR_TALK_SEQUENCE_WAIT_END:
         if (situ->mycomm.targetActorId != UnionOneself_GetActorId(slot->entry, slot)) {
             ClearActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
             return TRUE;

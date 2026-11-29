@@ -24,7 +24,7 @@ typedef struct {
 
 struct ThAwardGraphic {
     ThAwardBG bg;
-    ThAwardClAct clact;
+    ThAwardClAct cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -41,11 +41,11 @@ static void ThAwardBG_Init(ThAwardBG *bg, HeapID heapId);
 static void ThAwardBG_Free(ThAwardBG *bg);
 static void ThAwardBG_Update(ThAwardBG *bg);
 static void ThAwardBG_VBlank(ThAwardBG *bg);
-static void ThAwardClAct_Init(ThAwardClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void ThAwardClAct_Free(ThAwardClAct *clact);
-static void ThAwardClAct_Update(ThAwardClAct *clact);
-static void ThAwardClAct_VBlank(ThAwardClAct *clact);
-static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *clact);
+static void ThAwardClAct_Init(ThAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void ThAwardClAct_Free(ThAwardClAct *cellActor);
+static void ThAwardClAct_Update(ThAwardClAct *cellActor);
+static void ThAwardClAct_VBlank(ThAwardClAct *cellActor);
+static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *cellActor);
 
 static const BGSysLCDConfig sThAwardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 static const ClActSysSetup sThAwardClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -90,14 +90,14 @@ ThAwardGraphic *ThAwardGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     ThAwardBG_Init(&graphic->bg, heapId);
-    ThAwardClAct_Init(&graphic->clact, &sThAwardVRAMConfig, heapId);
+    ThAwardClAct_Init(&graphic->cellActor, &sThAwardVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(ThAwardGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void ThAwardGraphic_Free(ThAwardGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    ThAwardClAct_Free(&graphic->clact);
+    ThAwardClAct_Free(&graphic->cellActor);
     ThAwardBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -109,19 +109,19 @@ void ThAwardGraphic_Free(ThAwardGraphic *graphic) {
 }
 
 void ThAwardGraphic_Update(ThAwardGraphic *graphic) {
-    ThAwardClAct_Update(&graphic->clact);
+    ThAwardClAct_Update(&graphic->cellActor);
     ThAwardBG_Update(&graphic->bg);
 }
 
 CellActorUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic) {
-    return ThAwardClAct_GetUnit(&graphic->clact);
+    return ThAwardClAct_GetUnit(&graphic->cellActor);
 }
 
 static void ThAwardGraphic_VBlank(TCB *tcb, void *data) {
     ThAwardGraphic *graphic = data;
 
     ThAwardBG_VBlank(&graphic->bg);
-    ThAwardClAct_VBlank(&graphic->clact);
+    ThAwardClAct_VBlank(&graphic->cellActor);
 }
 
 static void ThAwardBG_Init(ThAwardBG *bg, HeapID heapId) {
@@ -156,29 +156,29 @@ static void ThAwardBG_VBlank(ThAwardBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void ThAwardClAct_Init(ThAwardClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(ThAwardClAct));
+static void ThAwardClAct_Init(ThAwardClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(ThAwardClAct));
     ClActSys_Create(&sThAwardClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void ThAwardClAct_Free(ThAwardClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void ThAwardClAct_Free(ThAwardClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(ThAwardClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(ThAwardClAct));
 }
 
-static void ThAwardClAct_Update(ThAwardClAct *clact) {
+static void ThAwardClAct_Update(ThAwardClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void ThAwardClAct_VBlank(ThAwardClAct *clact) {
+static void ThAwardClAct_VBlank(ThAwardClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *clact) {
-    return clact->unit;
+static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *cellActor) {
+    return cellActor->unit;
 }

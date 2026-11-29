@@ -25,7 +25,7 @@ typedef struct {
 
 struct BoxSearchGraphic {
     BoxSearchBG bg;
-    BoxSearchClAct clact;
+    BoxSearchClAct cellActor;
     u32 unused;
     TCB *vblankTask;
 };
@@ -42,11 +42,11 @@ static void BoxSearchBG_Create(BoxSearchBG *bg, HeapID heapId);
 static void BoxSearchBG_Delete(BoxSearchBG *bg);
 static void BoxSearchBG_Update(BoxSearchBG *bg);
 static void BoxSearchBG_VBlank(BoxSearchBG *bg);
-static void BoxSearchClAct_Create(BoxSearchClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void BoxSearchClAct_Delete(BoxSearchClAct *clact);
-static void BoxSearchClAct_Update(BoxSearchClAct *clact);
-static void BoxSearchClAct_VBlank(BoxSearchClAct *clact);
-static CellActorUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *clact);
+static void BoxSearchClAct_Create(BoxSearchClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void BoxSearchClAct_Delete(BoxSearchClAct *cellActor);
+static void BoxSearchClAct_Update(BoxSearchClAct *cellActor);
+static void BoxSearchClAct_VBlank(BoxSearchClAct *cellActor);
+static CellActorUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *cellActor);
 
 static const BGSysLCDConfig sBoxSearchLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -111,14 +111,14 @@ BoxSearchGraphic *BoxSearchGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     BoxSearchBG_Create(&graphic->bg, heapId);
-    BoxSearchClAct_Create(&graphic->clact, &sBoxSearchVRAMConfig, heapId);
+    BoxSearchClAct_Create(&graphic->cellActor, &sBoxSearchVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(BoxSearchGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void BoxSearchGraphic_Delete(BoxSearchGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    BoxSearchClAct_Delete(&graphic->clact);
+    BoxSearchClAct_Delete(&graphic->cellActor);
     BoxSearchBG_Delete(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -130,7 +130,7 @@ void BoxSearchGraphic_Delete(BoxSearchGraphic *graphic) {
 }
 
 void BoxSearchGraphic_Update(BoxSearchGraphic *graphic) {
-    BoxSearchClAct_Update(&graphic->clact);
+    BoxSearchClAct_Update(&graphic->cellActor);
     BoxSearchBG_Update(&graphic->bg);
 }
 
@@ -141,14 +141,14 @@ void BoxSearchGraphic_End3D(BoxSearchGraphic *graphic) {
 }
 
 CellActorUnit *BoxSearchGraphic_GetClActUnit(BoxSearchGraphic *graphic) {
-    return BoxSearchClAct_GetUnit(&graphic->clact);
+    return BoxSearchClAct_GetUnit(&graphic->cellActor);
 }
 
 static void BoxSearchGraphic_VBlank(TCB *tcb, void *data) {
     BoxSearchGraphic *graphic = data;
 
     BoxSearchBG_VBlank(&graphic->bg);
-    BoxSearchClAct_VBlank(&graphic->clact);
+    BoxSearchClAct_VBlank(&graphic->cellActor);
 }
 
 static void BoxSearchBG_Create(BoxSearchBG *bg, HeapID heapId) {
@@ -183,29 +183,29 @@ static void BoxSearchBG_VBlank(BoxSearchBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void BoxSearchClAct_Create(BoxSearchClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(BoxSearchClAct));
+static void BoxSearchClAct_Create(BoxSearchClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(BoxSearchClAct));
     ClActSys_Create(&sBoxSearchClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void BoxSearchClAct_Delete(BoxSearchClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void BoxSearchClAct_Delete(BoxSearchClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(BoxSearchClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(BoxSearchClAct));
 }
 
-static void BoxSearchClAct_Update(BoxSearchClAct *clact) {
+static void BoxSearchClAct_Update(BoxSearchClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void BoxSearchClAct_VBlank(BoxSearchClAct *clact) {
+static void BoxSearchClAct_VBlank(BoxSearchClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *clact) {
-    return clact->unit;
+static CellActorUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *cellActor) {
+    return cellActor->unit;
 }

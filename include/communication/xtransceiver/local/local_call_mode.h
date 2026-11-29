@@ -9,11 +9,11 @@
 
 // local_tvt_callmode.c: the calls the player makes
 
-// Whether the player picks the person, or the call is with LOCAL_TVT_CALL_SECRET at once
+// Whether the player picks the person, or the call is with LOCAL_XTRANSCEIVER_CALL_SECRET at once
 enum {
-    LOCAL_TVT_CALL_MODE_SELECT,
-    LOCAL_TVT_CALL_MODE_SECRET,
-    LOCAL_TVT_CALL_MODE_2,
+    LOCAL_XTRANSCEIVER_CALL_MODE_SELECT,
+    LOCAL_XTRANSCEIVER_CALL_MODE_SECRET,
+    LOCAL_XTRANSCEIVER_CALL_MODE_2,
 };
 
 struct LocalTvtCallModeSetup {
@@ -26,8 +26,8 @@ struct LocalTvtCallModeSetup {
     u32 mode;
 };
 
-LocalTvtCallMode *LocalTvtCallMode_Create(const LocalTvtCallModeSetup *setup, HeapID heapId);
-void LocalTvtCallMode_Free(LocalTvtCallMode *mode);
-BOOL LocalTvtCallMode_Main(LocalTvtCallMode *mode);
+LocalTvtCallMode *LocalXtransceiverCallMode_Create(const LocalTvtCallModeSetup *setup, HeapID heapId);
+void LocalXtransceiverCallMode_Free(LocalTvtCallMode *mode);
+BOOL LocalXtransceiverCallMode_Main(LocalTvtCallMode *mode);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_CALL_MODE_H

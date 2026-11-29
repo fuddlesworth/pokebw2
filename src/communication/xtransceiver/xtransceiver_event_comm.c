@@ -35,9 +35,9 @@ struct EventCommTvt {
     u32 unused30;
 };
 
-GameEventReturnCode EventCommTvt_Callback(GameEvent *event, u32 *state, void *data);
+GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state, void *data);
 
-GameEventReturnCode EventCommTvt_Callback(GameEvent *event, u32 *state, void *data) {
+GameEventReturnCode EventCommXtransceiver_Callback(GameEvent *event, u32 *state, void *data) {
     EventCommTvt *work = data;
     GameSystem *gsys = work->gsys;
     GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
@@ -57,16 +57,16 @@ GameEventReturnCode EventCommTvt_Callback(GameEvent *event, u32 *state, void *da
     case STEP_EMPTY:
         (*state)++;
     case STEP_START_FIELD_APP:
-        GSYS_QueueProc(gsys, OVERLAY_COMM_TVT_FIELD_APP, &COMM_TVT_FIELD_PROC_FUNCTIONS, work);
+        GSYS_QueueProc(gsys, OVERLAY_COMM_XTRANSCEIVER_FIELD_APP, &COMM_XTRANSCEIVER_FIELD_PROC_FUNCTIONS, work);
         (*state)++;
         break;
     case STEP_WAIT_FIELD_APP:
         if (!GSYS_GetProcMgrState(gsys)) {
             switch (work->mode) {
-            case COMM_TVT_FIELD_MODE_ENTRALINK_RETURN:
+            case COMM_XTRANSCEIVER_FIELD_MODE_ENTRALINK_RETURN:
                 *state = STEP_CLEAR_COMM_PARAM;
                 break;
-            case COMM_TVT_FIELD_MODE_VIDEO_CHAT:
+            case COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT:
                 work->bgm = GFL_SndBGMGetID();
                 GSYS_QueueProcAsEvent(event, OVERLAY_ID(257), &COMM_TVT_PROC_FUNCTIONS, work->commParam);
                 *state = STEP_WAIT_VIDEO_CHAT;
@@ -98,7 +98,7 @@ GameEventReturnCode EventCommTvt_Callback(GameEvent *event, u32 *state, void *da
         (*state)++;
         break;
     case STEP_RETURN:
-        if (work->mode == COMM_TVT_FIELD_MODE_ENTRALINK_RETURN) {
+        if (work->mode == COMM_XTRANSCEIVER_FIELD_MODE_ENTRALINK_RETURN) {
             GameEvent_Replace(event, EventEntralinkWarpReturn_Create(gsys, work->exitArgument));
             return GAMEEVENT_CONTINUE;
         }
@@ -111,7 +111,7 @@ GameEventReturnCode EventCommTvt_Callback(GameEvent *event, u32 *state, void *da
 }
 
 GameEvent *EventCommTvt_Create(GameSystem *gsys, void *args) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventCommTvt_Callback, sizeof(EventCommTvt));
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventCommXtransceiver_Callback, sizeof(EventCommTvt));
     EventCommTvt *work = GameEvent_GetData(event);
 
     work->gameData = GSYS_GetGameData(gsys);

@@ -9,8 +9,8 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-#define DELIVERY_BEACON_MAX_NUM 18
-#define DELIVERY_BEACON_ONCE_NUM 84
+#define DELIVERY_BEACON_MAX_NUMBER 18
+#define DELIVERY_BEACON_ONCE_NUMBER 84
 
 typedef struct {
     // The size of the data and where it goes

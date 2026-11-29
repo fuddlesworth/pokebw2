@@ -13,9 +13,9 @@
 #include "nitro/fx.h"
 #include "system/player/player_my_status.h"
 
-static u16 UnionEff_GetMemberLook(PlayerInfo *info);
+static u16 UnionEffect_GetMemberLook(PlayerInfo *info);
 
-BOOL UnionEff_AllColosseumMembersHere(UnionColosseum *colosseum) {
+BOOL UnionEffect_AllColosseumMembersHere(UnionColosseum *colosseum) {
     int count = 0;
     int i;
 
@@ -30,7 +30,7 @@ BOOL UnionEff_AllColosseumMembersHere(UnionColosseum *colosseum) {
     return FALSE;
 }
 
-BOOL UnionEff_AllColosseumCardsIn(UnionColosseum *colosseum) {
+BOOL UnionEffect_AllColosseumCardsIn(UnionColosseum *colosseum) {
     int count = 0;
     int i;
 
@@ -45,18 +45,18 @@ BOOL UnionEff_AllColosseumCardsIn(UnionColosseum *colosseum) {
     return FALSE;
 }
 
-BOOL UnionEff_AreColosseumPositionsReceived(UnionColosseum *colosseum) {
+BOOL UnionEffect_AreColosseumPositionsReceived(UnionColosseum *colosseum) {
     if (colosseum->positionsReceived == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnionEff_ClearColosseumPositionsReceived(UnionColosseum *colosseum) {
+void UnionEffect_ClearColosseumPositionsReceived(UnionColosseum *colosseum) {
     colosseum->positionsReceived = 0;
 }
 
-BOOL UnionEff_GetEntrySpot(Field *field, u32 playerCount, u32 *index) {
+BOOL UnionEffect_GetEntrySpot(Field *field, u32 playerCount, u32 *index) {
     static const s16 spotsTwo[2][2] = { { 3, 5 }, { 9, 5 } };
     static const s16 spotsFour[4][2] = { { 3, 4 }, { 9, 6 }, { 3, 6 }, { 9, 4 } };
     FieldPlayer *player = Field_GetPlayer(field);
@@ -87,7 +87,7 @@ BOOL UnionEff_GetEntrySpot(Field *field, u32 playerCount, u32 *index) {
     return FALSE;
 }
 
-BOOL UnionEff_AreAllColosseumMembersLeaving(UnionColosseum *colosseum) {
+BOOL UnionEffect_AreAllColosseumMembersLeaving(UnionColosseum *colosseum) {
     int count = 0;
     int i;
     u8 mask = colosseum->entryMask;
@@ -103,7 +103,7 @@ BOOL UnionEff_AreAllColosseumMembersLeaving(UnionColosseum *colosseum) {
     return FALSE;
 }
 
-BOOL UnionEff_IsAnyColosseumMemberLeaving(UnionColosseum *colosseum) {
+BOOL UnionEffect_IsAnyColosseumMemberLeaving(UnionColosseum *colosseum) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -114,7 +114,7 @@ BOOL UnionEff_IsAnyColosseumMemberLeaving(UnionColosseum *colosseum) {
     return FALSE;
 }
 
-static inline BOOL UnionEff_IsOnSpot(const s16 (*spots)[2], int count, int x, int z) {
+static inline BOOL UnionEffect_IsOnSpot(const s16 (*spots)[2], int count, int x, int z) {
     int i;
 
     for (i = 0; i < count; i++) {
@@ -125,7 +125,7 @@ static inline BOOL UnionEff_IsOnSpot(const s16 (*spots)[2], int count, int x, in
     return FALSE;
 }
 
-BOOL UnionEff_IsOnSeatSpot(Field *field) {
+BOOL UnionEffect_IsOnSeatSpot(Field *field) {
     static const s16 spotsA[5][2] = { { 0x48, 0xa8 }, { 0x58, 0xa8 }, { 0x68, 0xa8 }, { 0x78, 0xa8 }, { 0x88, 0xa8 } };
     static const s16 spotsB[5][2] = { { 0x48, 0xa8 }, { 0x58, 0xa8 }, { 0x68, 0xa8 }, { 0x78, 0xa8 }, { 0x88, 0xa8 } };
     const s16(*spots)[2];
@@ -151,7 +151,7 @@ BOOL UnionEff_IsOnSeatSpot(Field *field) {
     return FALSE;
 }
 
-void UnionEff_UpdateColosseumCommPlayers(UnionColosseum *colosseum) {
+void UnionEffect_UpdateColosseumCommPlayers(UnionColosseum *colosseum) {
     ColosseumChoice choice;
     u8 self = GFL_NetGetHandleNetId(NetHandle_GetOwn());
     int i;
@@ -164,7 +164,7 @@ void UnionEff_UpdateColosseumCommPlayers(UnionColosseum *colosseum) {
             continue;
         }
         if (CommPlayer_IsActive(colosseum->commPlayer, i) == FALSE) {
-            CommPlayer_Add(colosseum->commPlayer, i, UnionEff_GetMemberLook(&colosseum->members[i].info),
+            CommPlayer_Add(colosseum->commPlayer, i, UnionEffect_GetMemberLook(&colosseum->members[i].info),
                            (CommPlayerStatus *)&choice);
         } else {
             CommPlayer_SetStatus(colosseum->commPlayer, i, (CommPlayerStatus *)&choice);
@@ -172,7 +172,7 @@ void UnionEff_UpdateColosseumCommPlayers(UnionColosseum *colosseum) {
     }
 }
 
-static u16 UnionEff_GetMemberLook(PlayerInfo *info) {
+static u16 UnionEffect_GetMemberLook(PlayerInfo *info) {
     u32 look = PlayerInfo_GetVersion(info);
     u32 gender = getTrainerGender(info);
 

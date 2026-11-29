@@ -139,7 +139,7 @@ typedef struct {
     WordSet *wordSet;
     StrBuf *stringBuffer;
     CellActorUnit *clUnit;
-    CellActor *clact[HALL_OF_FAME_DEMO_OBJ_COUNT];
+    CellActor *cellActor[HALL_OF_FAME_DEMO_OBJ_COUNT];
     u32 chrRes[HALL_OF_FAME_DEMO_CHARACTER_COUNT];
     u32 palRes[HALL_OF_FAME_DEMO_PALETTE_COUNT];
     u32 celResource[HALL_OF_FAME_DEMO_CEL_COUNT];

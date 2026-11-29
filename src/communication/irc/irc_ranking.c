@@ -114,11 +114,11 @@ typedef struct {
 typedef struct {
     CellActorUnit *unit;
     u32 reserved[4];
-} IrcRankingClAct;
+} IrcRankingCellActor;
 
 typedef struct {
     IrcRankingBG bg;
-    IrcRankingClAct clact;
+    IrcRankingCellActor cellActor;
     TCB *vblankTask;
 } IrcRankingGraphic;
 
@@ -215,10 +215,10 @@ typedef struct {
 
 typedef struct IrcRankingStepMan IrcRankingStepMan;
 typedef struct IrcRankingWork IrcRankingWork;
-typedef void (*IrcRankingStepFunc)(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
+typedef void (*IrcRankingStepFunction)(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
 
 struct IrcRankingStepMan {
-    IrcRankingStepFunc step;
+    IrcRankingStepFunction step;
     BOOL done;
     int state;
     IrcRankingWork *work;
@@ -246,11 +246,11 @@ struct IrcRankingWork {
 static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL IrcRanking_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *wk, IrcRankingStepFunc step);
+static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *wk, IrcRankingStepFunction step);
 static void IrcRankingStepMan_Free(IrcRankingStepMan *mgr);
 static void IrcRankingStepMan_Run(IrcRankingStepMan *mgr);
 static BOOL IrcRankingStepMan_IsDone(IrcRankingStepMan *mgr);
-static void IrcRankingStepMan_SetStep(IrcRankingStepMan *mgr, IrcRankingStepFunc step);
+static void IrcRankingStepMan_SetStep(IrcRankingStepMan *mgr, IrcRankingStepFunction step);
 static void IrcRankingStepMan_SetDone(IrcRankingStepMan *mgr);
 enum {
     STEP_FADE_START,
@@ -266,11 +266,11 @@ static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapI
 static void IrcRankingBG_Free(IrcRankingBG *bg);
 static void IrcRankingBG_VBlank(IrcRankingBG *bg);
 static u32 IrcRankingBG_GetChars(IrcRankingBG *bg, BOOL main);
-static void IrcRankingClAct_Init(IrcRankingClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void IrcRankingClAct_Free(IrcRankingClAct *clact);
-static void IrcRankingClAct_Update(IrcRankingClAct *clact);
-static void IrcRankingClAct_VBlank(IrcRankingClAct *clact);
-static CellActorUnit *IrcRankingClAct_GetUnit(IrcRankingClAct *clact);
+static void IrcRankingCellActor_Init(IrcRankingCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IrcRankingCellActor_Free(IrcRankingCellActor *cellActor);
+static void IrcRankingCellActor_Update(IrcRankingCellActor *cellActor);
+static void IrcRankingCellActor_VBlank(IrcRankingCellActor *cellActor);
+static CellActorUnit *IrcRankingCellActor_GetUnit(IrcRankingCellActor *cellActor);
 static void IrcRankingGraphic_Create(IrcRankingGraphic *graphic, GameData *gameData, HeapID heapId);
 static void IrcRankingGraphic_Free(IrcRankingGraphic *graphic);
 static void IrcRankingGraphic_Update(IrcRankingGraphic *graphic);
@@ -322,9 +322,9 @@ static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 wid
                                                u8 paletteOffset, u32 surface, BmpOamSys *oam, PrintQueue *queue,
                                                HeapID heapId);
 static void IrcRankingLabel_Free(IrcRankingLabel *label);
-static void IrcRankingLabel_PrintMsg(IrcRankingLabel *label, MsgData *msgData, u32 msgId, Font *font);
+static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *msgData, u32 msgId, Font *font);
 static void IrcRankingLabel_SetColor(IrcRankingLabel *label, u16 color);
-static void IrcRankingLabel_SetPos(IrcRankingLabel *label, int x, int y, int align);
+static void IrcRankingLabel_SetPosition(IrcRankingLabel *label, int x, int y, int align);
 static BOOL IrcRankingLabel_Update(IrcRankingLabel *label);
 static void IrcRankingLabel_GetPosition(IrcRankingLabel *label, Font *font, IrcRankingPoint *pos);
 
@@ -338,7 +338,7 @@ static const VecFx32 sIrcRankingUpVector = { 0, FX32_ONE, 0 };
 
 static const BGSysLCDConfig sIrcRankingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const ClActSysSetup sIrcRankingClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 48, 48, 48, 48, 16, 16 };
+static const ClActSysSetup sIrcRankingCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 48, 48, 48, 48, 16, 16 };
 
 static const IrcRankingLabelDef sIrcRankingLabelDefs[LABEL_COUNT] = {
     { 8, 39, 6, 2 },
@@ -430,8 +430,8 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work)
         wk->labels[i] = IrcRankingLabel_Create(&setup, sIrcRankingLabelDefs[i].width, sIrcRankingLabelDefs[i].height,
                                                wk->palette, 0, 0, wk->bmpOam, wk->queue, HEAP_ID);
         IrcRankingLabel_SetColor(wk->labels[i], LABEL_COLOR);
-        IrcRankingLabel_SetPos(wk->labels[i], 0, 0, LABEL_ALIGN_CENTER);
-        IrcRankingLabel_PrintMsg(wk->labels[i], wk->msgData, i + 1, wk->font);
+        IrcRankingLabel_SetPosition(wk->labels[i], 0, 0, LABEL_ALIGN_CENTER);
+        IrcRankingLabel_PrintMessage(wk->labels[i], wk->msgData, i + 1, wk->font);
     }
     return TRUE;
 }
@@ -480,7 +480,7 @@ static BOOL IrcRanking_Main(GameProc *proc, u32 *state, void *param, void *work)
     return FALSE;
 }
 
-static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *wk, IrcRankingStepFunc step) {
+static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *wk, IrcRankingStepFunction step) {
     MI_CpuFill8(mgr, 0, sizeof(IrcRankingStepMan));
     mgr->work = wk;
     IrcRankingStepMan_SetStep(mgr, step);
@@ -500,7 +500,7 @@ static BOOL IrcRankingStepMan_IsDone(IrcRankingStepMan *mgr) {
     return mgr->done;
 }
 
-static void IrcRankingStepMan_SetStep(IrcRankingStepMan *mgr, IrcRankingStepFunc step) {
+static void IrcRankingStepMan_SetStep(IrcRankingStepMan *mgr, IrcRankingStepFunction step) {
     mgr->step = step;
     mgr->state = 0;
 }
@@ -708,31 +708,31 @@ static u32 IrcRankingBG_GetChars(IrcRankingBG *bg, BOOL main) {
     return bg->subChars;
 }
 
-static void IrcRankingClAct_Init(IrcRankingClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(IrcRankingClAct));
-    ClActSys_Create(&sIrcRankingClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+static void IrcRankingCellActor_Init(IrcRankingCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(IrcRankingCellActor));
+    ClActSys_Create(&sIrcRankingCellActorSetup, vramConfig, heapId);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void IrcRankingClAct_Free(IrcRankingClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void IrcRankingCellActor_Free(IrcRankingCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(IrcRankingClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(IrcRankingCellActor));
 }
 
-static void IrcRankingClAct_Update(IrcRankingClAct *clact) {
+static void IrcRankingCellActor_Update(IrcRankingCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void IrcRankingClAct_VBlank(IrcRankingClAct *clact) {
+static void IrcRankingCellActor_VBlank(IrcRankingCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *IrcRankingClAct_GetUnit(IrcRankingClAct *clact) {
-    return clact->unit;
+static CellActorUnit *IrcRankingCellActor_GetUnit(IrcRankingCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void IrcRankingGraphic_Create(IrcRankingGraphic *graphic, GameData *gameData, HeapID heapId) {
@@ -748,19 +748,19 @@ static void IrcRankingGraphic_Create(IrcRankingGraphic *graphic, GameData *gameD
     GFL_BGSysDisableAllA();
     GFL_TextRndInitColorIndexLUT();
     IrcRankingBG_Init(&graphic->bg, gameData, heapId);
-    IrcRankingClAct_Init(&graphic->clact, &sIrcRankingVRAMConfig, heapId);
+    IrcRankingCellActor_Init(&graphic->cellActor, &sIrcRankingVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(IrcRankingGraphic_VBlank, graphic, 0);
 }
 
 static void IrcRankingGraphic_Free(IrcRankingGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    IrcRankingClAct_Free(&graphic->clact);
+    IrcRankingCellActor_Free(&graphic->cellActor);
     IrcRankingBG_Free(&graphic->bg);
     MI_CpuFill8(graphic, 0, sizeof(IrcRankingGraphic));
 }
 
 static void IrcRankingGraphic_Update(IrcRankingGraphic *graphic) {
-    IrcRankingClAct_Update(&graphic->clact);
+    IrcRankingCellActor_Update(&graphic->cellActor);
 }
 
 static IrcRankingBG *IrcRankingGraphic_GetBG(IrcRankingGraphic *graphic) {
@@ -768,14 +768,14 @@ static IrcRankingBG *IrcRankingGraphic_GetBG(IrcRankingGraphic *graphic) {
 }
 
 static CellActorUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic) {
-    return IrcRankingClAct_GetUnit(&graphic->clact);
+    return IrcRankingCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void IrcRankingGraphic_VBlank(TCB *tcb, void *data) {
     IrcRankingGraphic *graphic = data;
 
     IrcRankingBG_VBlank(&graphic->bg);
-    IrcRankingClAct_VBlank(&graphic->clact);
+    IrcRankingCellActor_VBlank(&graphic->cellActor);
 }
 
 static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
@@ -1162,7 +1162,7 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
         GFL_HeapAllocate(heapId, sizeof(u32) + count * sizeof(IrcRankingEntry), FALSE, "irc_ranking.c", 2724);
     IrcRankingEntry *entry;
     u8 prevValue;
-    u8 prevRank;
+    u8 previousRank;
     u8 latest;
     u32 i;
 
@@ -1170,7 +1170,7 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
     ranking->count = count;
     if (count != 0) {
         prevValue = 0x80;
-        prevRank = 0;
+        previousRank = 0;
         latest = TrainerLogSave_GetLastSlot(log);
         for (i = 0; i < ranking->count; i++) {
             u8 male;
@@ -1183,7 +1183,7 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
             if (entry->value < prevValue) {
                 entry->rank = i + 1;
             } else if (entry->value == prevValue) {
-                entry->rank = prevRank;
+                entry->rank = previousRank;
             }
             male = TrainerLogSave_IsEntryMale(log, i);
             if (latest == i) {
@@ -1225,7 +1225,7 @@ static IrcRankingData *IrcRankingData_Create(GameData *gameData, HeapID heapId) 
             }
             TrainerLogSave_GetEntryPokemon(log, i, &entry->species, &entry->form, &entry->sex, &entry->isEgg);
             prevValue = entry->value;
-            prevRank = entry->rank;
+            previousRank = entry->rank;
         }
     }
     return ranking;
@@ -1473,7 +1473,7 @@ static void IrcRankingLabel_Free(IrcRankingLabel *label) {
     GFL_HeapFree(label);
 }
 
-static void IrcRankingLabel_PrintMsg(IrcRankingLabel *label, MsgData *msgData, u32 msgId, Font *font) {
+static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *msgData, u32 msgId, Font *font) {
     IrcRankingPoint pos;
 
     GFL_BitmapFill(label->bitmap, label->color & 0x1f);
@@ -1487,7 +1487,7 @@ static void IrcRankingLabel_SetColor(IrcRankingLabel *label, u16 color) {
     label->color = color;
 }
 
-static void IrcRankingLabel_SetPos(IrcRankingLabel *label, int x, int y, int align) {
+static void IrcRankingLabel_SetPosition(IrcRankingLabel *label, int x, int y, int align) {
     label->offset.x = x;
     label->offset.y = y;
     label->align = align;

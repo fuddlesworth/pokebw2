@@ -457,10 +457,10 @@ static void KeySystemFlow_SeqExchange(KeySystemSeq *seq, int *state, void *work)
     }
     case KEY_EXCHANGE_STEP_WAIT_CONNECTION:
         if (wk->choice) {
-            CellActor *actor0 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
-            CellActor *actor1 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
-            CellActor *actor2 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
-            CellActor *actor3 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_UPPER);
+            CellActor *actor0 = KeySystemClAct_GetActor(&wk->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
+            CellActor *actor1 = KeySystemClAct_GetActor(&wk->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
+            CellActor *actor2 = KeySystemClAct_GetActor(&wk->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
+            CellActor *actor3 = KeySystemClAct_GetActor(&wk->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_UPPER);
 
             ClActor_SetVisible(actor0, FALSE);
             ClActor_SetVisible(actor1, FALSE);
@@ -1337,10 +1337,10 @@ void KeySystemFlow_ConnectSceneInit(void *work, HeapID heapId) {
 
     KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_LaunchingInfraredCommunicationsDs,
                              KEY_SYSTEM_MSG_PRINT_WAIT_ICON);
-    KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER, heapId);
-    KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER, heapId);
-    KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_LOWER, heapId);
-    KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_UPPER, heapId);
+    KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER, heapId);
+    KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER, heapId);
+    KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_LOWER, heapId);
+    KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_UPPER, heapId);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_OBJ, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 16,
                        6);
     GX_SetVisibleWnd(GX_WNDMASK_W0);
@@ -1369,10 +1369,10 @@ void KeySystemFlow_ConnectSceneExit(void *work) {
     }
     G2_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_UPPER);
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_UPPER);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
     KeySystemMsgWin_StopWaitIcon(wk->msgWin);
     GFL_BGSysQueueScrLoad(4);
     GFL_BGSysQueueScrLoad(6);
@@ -1443,7 +1443,7 @@ void KeySystemFlow_DifficultySceneInit(void *work, HeapID heapId) {
     KeySystem_CreateInfoWin(wk, heapId);
     KeySystemMsgWin_PrintMsg(wk->infoWin, wk->msgData, KeySystemFlow_GetDifficultyMsg(wk->keyInfo),
                              KEY_SYSTEM_MSG_PRINT);
-    KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_DIFFICULTY, &wk->clact, &wk->list, wk->msgData, wk->font,
+    KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_DIFFICULTY, &wk->cellActor, &wk->list, wk->msgData, wk->font,
                             wk->keyInfo, wk->param->gameData, heapId);
 }
 
@@ -1474,8 +1474,8 @@ void KeySystemFlow_CitySceneInit(void *work, HeapID heapId) {
 
     KeySystem_CreateInfoWin(wk, heapId);
     KeySystemMsgWin_PrintMsg(wk->infoWin, wk->msgData, KeySystemFlow_GetCityMsg(wk->keyInfo), KEY_SYSTEM_MSG_PRINT);
-    KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_CITY, &wk->clact, &wk->list, wk->msgData, wk->font, wk->keyInfo,
-                            wk->param->gameData, heapId);
+    KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_CITY, &wk->cellActor, &wk->list, wk->msgData, wk->font,
+                            wk->keyInfo, wk->param->gameData, heapId);
 }
 
 BOOL KeySystemFlow_CitySceneMain(void *work) {
@@ -1503,7 +1503,7 @@ void KeySystemFlow_CitySceneExit(void *work) {
 void KeySystemFlow_KeyAnimSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    KeySystemKeyAnim_Init(&wk->keyAnim, &wk->clact, wk->msgWin, wk->font, heapId);
+    KeySystemKeyAnim_Init(&wk->keyAnim, &wk->cellActor, wk->msgWin, wk->font, heapId);
 }
 
 BOOL KeySystemFlow_KeyAnimSceneMain(void *work) {
@@ -1601,8 +1601,8 @@ void KeySystemFlow_ChamberSceneInit(void *work, HeapID heapId) {
 
     KeySystem_CreateInfoWin(wk, heapId);
     KeySystemMsgWin_PrintMsg(wk->infoWin, wk->msgData, KeySystemFlow_GetChamberMsg(wk->keyInfo), KEY_SYSTEM_MSG_PRINT);
-    KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_CHAMBER, &wk->clact, &wk->list, wk->msgData, wk->font, wk->keyInfo,
-                            wk->param->gameData, heapId);
+    KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_CHAMBER, &wk->cellActor, &wk->list, wk->msgData, wk->font,
+                            wk->keyInfo, wk->param->gameData, heapId);
 }
 
 BOOL KeySystemFlow_ChamberSceneMain(void *work) {

@@ -284,7 +284,7 @@ typedef struct {
     PokestarBriefingSystem system;
     PokestarBriefingText text;
     PokestarBriefingSet set;
-    PokestarBriefingCellActor clact;
+    PokestarBriefingCellActor cellActor;
     PokestarBriefingAudience audience;
     u32 unk3B4;
     u32 voice;
@@ -372,9 +372,9 @@ static void PokestarBriefingSet_Init(PokestarBriefingSet *set, HeapID heapId, s3
 static void PokestarBriefingSet_StepCamera(PokestarBriefingSet *set, HeapID heapId);
 static void PokestarBriefingSet_Draw(PokestarBriefingSet *set, HeapID heapId, int movie);
 static void PokestarBriefingSet_Free(PokestarBriefingSet *set);
-static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *clact, HeapID heapId);
-static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *clact, HeapID heapId);
-static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *clact);
+static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *cellActor, HeapID heapId);
+static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *cellActor, HeapID heapId);
+static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *cellActor);
 static void PokestarBriefing_RunBriefing(PokestarBriefingWork *wk);
 static void PokestarBriefing_InitWindow(void);
 static void PokestarBriefing_SetCreditsWindow(u32 side);
@@ -1066,7 +1066,7 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
         PokestarBriefingSystem_Init(&wk->system, wk, wk->heapId);
         PokestarBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
         PokestarBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
-        PokestarBriefingCellActor_Init(&wk->clact, wk->heapId);
+        PokestarBriefingCellActor_Init(&wk->cellActor, wk->heapId);
         PokestarBriefing_InitAudience(wk, TRUE, wk->heapId);
         PokestarBriefingText_LoadBriefing(&wk->text, wk->param->movie, wk->param->playerInfo, wk->heapId);
         PokestarBriefingText_CreateBriefingWindows(&wk->text, wk->heapId);
@@ -1112,7 +1112,7 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
         PokestarBriefing_FreeParties(wk);
         InfoWin_Exit();
         PokestarBriefingAudience_Free(&wk->audience);
-        PokestarBriefingCellActor_Free(&wk->clact);
+        PokestarBriefingCellActor_Free(&wk->cellActor);
         PokestarBriefingSet_Free(&wk->set);
         PokestarBriefingText_FreeBG(&wk->text);
         PokestarBriefingSystem_Free(&wk->system);
@@ -1151,7 +1151,7 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         PokestarBriefingSystem_InitCredits(&wk->system, wk, wk->heapId);
         PokestarBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
         PokestarBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
-        PokestarBriefingCellActor_Init(&wk->clact, wk->heapId);
+        PokestarBriefingCellActor_Init(&wk->cellActor, wk->heapId);
         PokestarBriefingText_LoadCreditsBG(&wk->text, wk->heapId, wk->layout);
         PokestarBriefing_InitAudience(wk, FALSE, wk->heapId);
         PokestarBriefing_LoadCredits(wk->param, &wk->text, wk->param->movie, wk->heapId);
@@ -1223,7 +1223,7 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         PokestarBriefing_FreeParties(wk);
         InfoWin_Exit();
         PokestarBriefingAudience_Free(&wk->audience);
-        PokestarBriefingCellActor_Free(&wk->clact);
+        PokestarBriefingCellActor_Free(&wk->cellActor);
         PokestarBriefingSet_Free(&wk->set);
         PokestarBriefingText_FreeBG(&wk->text);
         PokestarBriefingSystem_Free(&wk->system);
@@ -1268,7 +1268,7 @@ static void PokestarBriefing_Update(PokestarBriefingWork *wk) {
         PokestarBriefingSet_StepCamera(&wk->set, wk->heapId);
     } while (--frames != 0);
     PokestarBriefingSet_Draw(&wk->set, wk->heapId, wk->param->movie);
-    PokestarBriefingCellActor_Update(&wk->clact, wk->heapId);
+    PokestarBriefingCellActor_Update(&wk->cellActor, wk->heapId);
     PokestarBriefing_UpdateAudience(wk);
     InfoWin_Update();
 }
@@ -1723,19 +1723,19 @@ static void PokestarBriefingSet_Free(PokestarBriefingSet *set) {
     GFL_G3DMgrFree(set->manager);
 }
 
-static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *clact, HeapID heapId) {
+static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *cellActor, HeapID heapId) {
     ClActSys_Create(&gClActSysSetupSplitScreens, &sPokestarBriefingVRAMConfig, heapId);
-    clact->unit = ClActUnit_Create(64, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(64, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
-static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *clact, HeapID heapId) {
+static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *cellActor, HeapID heapId) {
     ClActSys_Draw();
 }
 
-static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
 }
 

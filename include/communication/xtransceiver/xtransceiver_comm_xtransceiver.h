@@ -11,10 +11,10 @@
 
 // How the Xtransceiver starts
 enum {
-    COMM_TVT_START_WAIT,
-    COMM_TVT_START_CALL,
+    COMM_XTRANSCEIVER_START_WAIT,
+    COMM_XTRANSCEIVER_START_CALL,
     // Answering the call of parentMac
-    COMM_TVT_START_ANSWER,
+    COMM_XTRANSCEIVER_START_ANSWER,
     // Over the connection that exists, the Wi-Fi Club's
     COMM_TVT_START_EXISTING,
 };

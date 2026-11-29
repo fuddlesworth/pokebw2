@@ -269,7 +269,7 @@ typedef struct {
 typedef struct KeySystemKeySelect {
     GameData *gameData;
     KeySystemList **list;
-    KeySystemClAct *clact;
+    KeySystemClAct *cellActor;
     KeyInfoSave *keyInfo;
     void (*setup)(struct KeySystemKeySelect *keySelect, KeySystemListSetup *setup);
     int (*select)(int index, struct KeySystemKeySelect *keySelect);
@@ -309,7 +309,7 @@ typedef struct {
 // The animation of a key being unlocked
 typedef struct KeySystemKeyAnim {
     KeySystemMsgWin *msgWin;
-    KeySystemClAct *clact;
+    KeySystemClAct *cellActor;
     CellActor *keyActor;
     CellActor *effectActor;
     CellActor *plateActor;
@@ -357,7 +357,7 @@ struct KeySystemWork {
     MsgData *msgData;
     WordSet *wordSet;
     KeySystemBG *bg;
-    KeySystemClAct clact;
+    KeySystemClAct cellActor;
     KeySystemTag tags[KEY_SYSTEM_TAG_COUNT];
     // key_system_flow.c's
     KeySystemKeySelect keySelect;
@@ -412,11 +412,11 @@ void KeySystem_SeqEndScene(KeySystemSeq *seq, int *state, void *work);
 void KeySystem_SeqWirelessOff(KeySystemSeq *seq, int *state, void *work);
 void KeySystemBG_StartFade(KeySystemBG *bg, u32 fade, u16 duration);
 void KeySystemBG_LoadScreen(KeySystemBG *bg, u8 bgId, u32 screen);
-CellActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId);
-void KeySystemClAct_Delete(KeySystemClAct *clact, u32 id);
-CellActor *KeySystemClAct_GetActor(KeySystemClAct *clact, u32 id);
-u32 KeySystemClAct_GetResource(KeySystemClAct *clact, u32 id);
-CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *clact);
+CellActor *KeySystemClAct_Create(KeySystemClAct *cellActor, u32 id, HeapID heapId);
+void KeySystemClAct_Delete(KeySystemClAct *cellActor, u32 id);
+CellActor *KeySystemClAct_GetActor(KeySystemClAct *cellActor, u32 id);
+u32 KeySystemClAct_GetResource(KeySystemClAct *cellActor, u32 id);
+CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *cellActor);
 void KeySystemTags_Set(KeySystemTag *tags, const char *tag, u32 value);
 void KeySystemTags_Remove(KeySystemTag *tags, const char *tag);
 BOOL KeySystemTags_Has(KeySystemTag *tags, const char *tag);

@@ -893,7 +893,7 @@ static void CygnusFlow_MsgSceneExit(void *work) {
 static void CygnusFlow_ReceiveSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
-    ClActor_SetVisible(KeySystemClAct_Create(&wk->clact, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
+    ClActor_SetVisible(KeySystemClAct_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
     KeySystemMsgWin_PrintMsg(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MSG_PRINT);
 }
 
@@ -910,7 +910,7 @@ static BOOL CygnusFlow_ReceiveSceneMain(void *work) {
 static void CygnusFlow_ReceiveSceneExit(void *work) {
     KeySystemWork *wk = work;
 
-    KeySystemClAct_Delete(&wk->clact, KEY_SYSTEM_ACTOR_LOADING);
+    KeySystemClAct_Delete(&wk->cellActor, KEY_SYSTEM_ACTOR_LOADING);
 }
 
 static CygnusAppear *CygnusAppear_Create(KeySystemParticle *particle, KeySystemGraphic *graphic, HeapID heapId) {

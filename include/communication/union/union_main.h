@@ -14,7 +14,7 @@
 // union_main.c, overlay 28, which the ROM names: the field side of the Union Room, which boots its communication, runs
 // its commands as field events, and handles the net commands from 0x1400 that its machines send each other
 
-// What overlay 34 allocates as the argument of the commands it starts (UnionSystem's cmdArg)
+// What overlay 34 allocates as the argument of the commands it starts (UnionSystem's commandArg)
 // The argument of the commands that run the activity's own proc: it starts with the app
 typedef struct {
     UnionApp *app;

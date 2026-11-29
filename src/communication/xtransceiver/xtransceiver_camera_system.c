@@ -48,7 +48,7 @@ enum {
 struct CameraSystem {
     HeapID heapId;
     void **buffers;
-    u8 numBuffers;
+    u8 numberBuffers;
     BOOL buffersAllocated;
     BOOL capturing;
     BOOL transferOffset;
@@ -98,7 +98,7 @@ CameraSystem *CameraSystem_Create(HeapID heapId) {
     sys->heapId = heapId;
     sys->buffers = NULL;
     sys->bufferIndex = 0;
-    sys->numBuffers = 0;
+    sys->numberBuffers = 0;
     sys->buffersAllocated = FALSE;
     sys->capturing = FALSE;
     sys->transferOffset = FALSE;
@@ -321,7 +321,7 @@ static void CameraSystem_OnDmaDone(void *arg) {
             if (sys->callback != NULL) {
                 sys->callback(sys->buffers[sys->bufferIndex], sys->callbackWork);
             }
-            sys->bufferIndex = (sys->bufferIndex + 1) % sys->numBuffers;
+            sys->bufferIndex = (sys->bufferIndex + 1) % sys->numberBuffers;
         }
         if (sys->capturing == TRUE) {
             CameraSystem_StartDma(sys);
@@ -341,7 +341,7 @@ void CameraSystem_AllocBuffers(CameraSystem *sys, int count, HeapID heapId) {
 
     if (sys->buffers == NULL) {
         sys->buffers = GFL_HeapAllocate(sys->heapId, count * sizeof(void *), FALSE, "camera_system.c", 529);
-        sys->numBuffers = count;
+        sys->numberBuffers = count;
         for (i = 0; i < count; i++) {
             sys->buffers[i] =
                 allocConfigDSSoftwareFeature(heapId, CAMERA_GET_FRAME_BYTES(width, height), "camera_system.c", 534);
@@ -355,12 +355,12 @@ static void CameraSystem_FreeBuffers(CameraSystem *sys) {
 
     if (sys->capturing == FALSE && CAMERA_IsBusy() == FALSE) {
         if (sys->buffersAllocated == TRUE) {
-            for (i = 0; i < sys->numBuffers; i++) {
+            for (i = 0; i < sys->numberBuffers; i++) {
                 GFL_NetFreeAligned32(sys->buffers[i]);
             }
         }
         GFL_HeapFree(sys->buffers);
-        sys->numBuffers = 0;
+        sys->numberBuffers = 0;
         sys->buffers = NULL;
     }
 }

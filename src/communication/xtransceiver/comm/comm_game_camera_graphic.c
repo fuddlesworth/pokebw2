@@ -17,15 +17,15 @@
 
 typedef struct {
     u32 unk0;
-} CtvtGameCamBG;
+} XtransceiverCommGameCameraBG;
 
 typedef struct {
     CellActorUnit *unit;
-} CtvtGameCamClAct;
+} XtransceiverCommGameCameraCellActor;
 
 struct CtvtGameCamGraphic {
-    CtvtGameCamBG bg;
-    CtvtGameCamClAct clact;
+    XtransceiverCommGameCameraBG bg;
+    XtransceiverCommGameCameraCellActor cellActor;
     u32 unk8;
 };
 
@@ -34,24 +34,27 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} CtvtGameCamBGSetup;
+} XtransceiverCommGameCameraBGSetup;
 
-static void CtvtGameCamBG_Init(CtvtGameCamBG *bg, HeapID heapId);
-static void CtvtGameCamBG_Free(CtvtGameCamBG *bg);
-static void CtvtGameCamClAct_Init(CtvtGameCamClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void CtvtGameCamClAct_Free(CtvtGameCamClAct *clact);
-static CellActorUnit *CtvtGameCamClAct_GetUnit(CtvtGameCamClAct *clact);
+static void XtransceiverCommGameCameraBG_Init(XtransceiverCommGameCameraBG *bg, HeapID heapId);
+static void XtransceiverCommGameCameraBG_Free(XtransceiverCommGameCameraBG *bg);
+static void XtransceiverCommGameCameraCellActor_Init(XtransceiverCommGameCameraCellActor *cellActor,
+                                                     const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void XtransceiverCommGameCameraCellActor_Free(XtransceiverCommGameCameraCellActor *cellActor);
+static CellActorUnit *XtransceiverCommGameCameraCellActor_GetUnit(XtransceiverCommGameCameraCellActor *cellActor);
 
-static const BGSysLCDConfig sCtvtGameCamLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3, GX_BG0_AS_2D };
-static const ClActSysSetup sCtvtGameCamClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSysLCDConfig sXtransceiverCommGameCameraLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3,
+                                                                     GX_BG0_AS_2D };
+static const ClActSysSetup sXtransceiverCommGameCameraCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                         0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sCtvtGameCamVRAMConfig = {
+static const BGSysVRAMConfig sXtransceiverCommGameCameraVRAMConfig = {
     GX_VRAM_BG_256_AB, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static const CtvtGameCamBGSetup sCtvtGameCamBGSetups[BG_COUNT] = {
+static const XtransceiverCommGameCameraBGSetup sXtransceiverCommGameCameraBGSetups[BG_COUNT] = {
     { 0,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x0800), GX_BG_CHARBASE(0x04000), 0x8000,
         GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE },
@@ -94,7 +97,7 @@ static const CtvtGameCamBGSetup sCtvtGameCamBGSetups[BG_COUNT] = {
       TRUE },
 };
 
-CtvtGameCamGraphic *CtvtGameCamGraphic_Create(u32 layout, HeapID heapId) {
+CtvtGameCamGraphic *XtransceiverCommGameCameraGraphic_Create(u32 layout, HeapID heapId) {
     CtvtGameCamGraphic *graphic =
         GFL_HeapAllocate(heapId, sizeof(CtvtGameCamGraphic), FALSE, "ctvt_game_cam_graphic.c", 436);
 
@@ -102,20 +105,20 @@ CtvtGameCamGraphic *CtvtGameCamGraphic_Create(u32 layout, HeapID heapId) {
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sCtvtGameCamVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sXtransceiverCommGameCameraVRAMConfig);
     GFL_BGSysSetDisplayLayout(layout);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
-    CtvtGameCamBG_Init(&graphic->bg, heapId);
-    CtvtGameCamClAct_Init(&graphic->clact, &sCtvtGameCamVRAMConfig, heapId);
+    XtransceiverCommGameCameraBG_Init(&graphic->bg, heapId);
+    XtransceiverCommGameCameraCellActor_Init(&graphic->cellActor, &sXtransceiverCommGameCameraVRAMConfig, heapId);
     return graphic;
 }
 
-void CtvtGameCamGraphic_Free(CtvtGameCamGraphic *graphic) {
-    CtvtGameCamClAct_Free(&graphic->clact);
-    CtvtGameCamBG_Free(&graphic->bg);
+void XtransceiverCommGameCameraGraphic_Free(CtvtGameCamGraphic *graphic) {
+    XtransceiverCommGameCameraCellActor_Free(&graphic->cellActor);
+    XtransceiverCommGameCameraBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
@@ -125,50 +128,53 @@ void CtvtGameCamGraphic_Free(CtvtGameCamGraphic *graphic) {
     GFL_HeapFree(graphic);
 }
 
-CellActorUnit *CtvtGameCamGraphic_GetClActUnit(CtvtGameCamGraphic *graphic) {
-    return CtvtGameCamClAct_GetUnit(&graphic->clact);
+CellActorUnit *XtransceiverCommGameCameraGraphic_GetCellActorUnit(CtvtGameCamGraphic *graphic) {
+    return XtransceiverCommGameCameraCellActor_GetUnit(&graphic->cellActor);
 }
 
-static void CtvtGameCamBG_Init(CtvtGameCamBG *bg, HeapID heapId) {
+static void XtransceiverCommGameCameraBG_Init(XtransceiverCommGameCameraBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(CtvtGameCamBG));
+    MI_CpuFill8(bg, 0, sizeof(XtransceiverCommGameCameraBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sCtvtGameCamLCDConfig);
-    for (i = 0; i < NELEMS(sCtvtGameCamBGSetups); i++) {
-        GFL_BGSysCreateBG(sCtvtGameCamBGSetups[i].bg, &sCtvtGameCamBGSetups[i].setup, sCtvtGameCamBGSetups[i].mode);
-        GFL_BGSysClearBG(sCtvtGameCamBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sCtvtGameCamBGSetups[i].bg, sCtvtGameCamBGSetups[i].enabled);
+    GFL_BGSysSetLCDConfig(&sXtransceiverCommGameCameraLCDConfig);
+    for (i = 0; i < NELEMS(sXtransceiverCommGameCameraBGSetups); i++) {
+        GFL_BGSysCreateBG(sXtransceiverCommGameCameraBGSetups[i].bg, &sXtransceiverCommGameCameraBGSetups[i].setup,
+                          sXtransceiverCommGameCameraBGSetups[i].mode);
+        GFL_BGSysClearBG(sXtransceiverCommGameCameraBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sXtransceiverCommGameCameraBGSetups[i].bg,
+                              sXtransceiverCommGameCameraBGSetups[i].enabled);
     }
 }
 
-static void CtvtGameCamBG_Free(CtvtGameCamBG *bg) {
+static void XtransceiverCommGameCameraBG_Free(XtransceiverCommGameCameraBG *bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(sCtvtGameCamBGSetups); i++) {
-        GFL_BGSysReleaseBG(sCtvtGameCamBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sXtransceiverCommGameCameraBGSetups); i++) {
+        GFL_BGSysReleaseBG(sXtransceiverCommGameCameraBGSetups[i].bg);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(bg, 0, sizeof(CtvtGameCamBG));
+    MI_CpuFill8(bg, 0, sizeof(XtransceiverCommGameCameraBG));
 }
 
-static void CtvtGameCamClAct_Init(CtvtGameCamClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(CtvtGameCamClAct));
-    ClActSys_Create(&sCtvtGameCamClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(16, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+static void XtransceiverCommGameCameraCellActor_Init(XtransceiverCommGameCameraCellActor *cellActor,
+                                                     const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(XtransceiverCommGameCameraCellActor));
+    ClActSys_Create(&sXtransceiverCommGameCameraCellActorSetup, vramConfig, heapId);
+    cellActor->unit = ClActUnit_Create(16, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void CtvtGameCamClAct_Free(CtvtGameCamClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void XtransceiverCommGameCameraCellActor_Free(XtransceiverCommGameCameraCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(CtvtGameCamClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(XtransceiverCommGameCameraCellActor));
 }
 
-static CellActorUnit *CtvtGameCamClAct_GetUnit(CtvtGameCamClAct *clact) {
-    return clact->unit;
+static CellActorUnit *XtransceiverCommGameCameraCellActor_GetUnit(XtransceiverCommGameCameraCellActor *cellActor) {
+    return cellActor->unit;
 }

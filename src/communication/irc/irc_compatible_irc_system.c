@@ -24,20 +24,20 @@
 
 // The commands of the link: the other player's id, a reply to it, and the count. They go after the base 0xd00
 enum {
-    CMD_ID = 0xd00,
-    CMD_ID_REPLY,
-    CMD_COUNT,
+    COMMAND_ID = 0xd00,
+    COMMAND_ID_REPLY,
+    COMMAND_COUNT,
 };
 // And those of the profile exchange, after the base 0x1000
 enum {
-    CMD_SELECTION = 0x1000,
-    CMD_PING,
-    CMD_PROFILE = 0x1003,
+    COMMAND_SELECTION = 0x1000,
+    COMMAND_PING,
+    COMMAND_PROFILE = 0x1003,
 };
 
 // What is exchanged besides the profiles: a selection of two numbers, and a ping
 typedef struct {
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     int state;
     u8 recvSelection[8];
     u32 sentSelection[2];
@@ -50,7 +50,7 @@ typedef struct {
     CompatibleIrcProfile *recvProfilePeer;
 } CompatibleIrcSync;
 
-struct CompatibleIrcSys {
+struct CompatibleIrcSystem {
     GameData *gameData;
     CompatibleIrcSync sync;
     int sentCount;
@@ -73,18 +73,18 @@ struct CompatibleIrcSys {
     u8 unk8A[2];
 };
 
-static BOOL CompatibleIrcSys_Send(CompatibleIrcSys *sys, int command, u16 size, const void *data);
-static void CompatibleIrcSys_OnNegotiated(void *work, int netId);
-static void *CompatibleIrcSys_GetInfo(void *work);
-static int CompatibleIrcSys_GetInfoSize(void *work);
-static BOOL CompatibleIrcSys_IsSameGame(u32 base, u32 beaconBase);
-static void CompatibleIrcSys_OnDisconnect(void *work);
-static void CompatibleIrcSys_NetInitDone(void *work);
-static void CompatibleIrcSys_NetExitDone(void *work);
-static void CompatibleIrcSys_RecvId(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void CompatibleIrcSys_RecvIdReply(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void CompatibleIrcSys_RecvCount(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void CompatibleIrcSync_Init(CompatibleIrcSync *sync, CompatibleIrcSys *sys, HeapID heapId);
+static BOOL CompatibleIrcSystem_Send(CompatibleIrcSystem *sys, int command, u16 size, const void *data);
+static void CompatibleIrcSystem_OnNegotiated(void *work, int netId);
+static void *CompatibleIrcSystem_GetInfo(void *work);
+static int CompatibleIrcSystem_GetInfoSize(void *work);
+static BOOL CompatibleIrcSystem_IsSameGame(u32 base, u32 beaconBase);
+static void CompatibleIrcSystem_OnDisconnect(void *work);
+static void CompatibleIrcSystem_NetInitDone(void *work);
+static void CompatibleIrcSystem_NetExitDone(void *work);
+static void CompatibleIrcSystem_RecvId(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void CompatibleIrcSystem_RecvIdReply(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void CompatibleIrcSystem_RecvCount(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void CompatibleIrcSync_Init(CompatibleIrcSync *sync, CompatibleIrcSystem *sys, HeapID heapId);
 static void CompatibleIrcSync_Exit(CompatibleIrcSync *sync);
 static BOOL CompatibleIrcSync_SendSelection(CompatibleIrcSync *sync, u32 a, u32 b);
 static BOOL CompatibleIrcSync_PollSelection(CompatibleIrcSync *sync);
@@ -99,10 +99,10 @@ static void CompatibleIrcSync_RecvProfile(int netId, int size, const void *data,
 static void *CompatibleIrcSync_GetProfileBuffer(int netId, void *work, int size);
 
 // The commands of the link, and then of the exchanges
-static const NetCommand sCompatibleIrcSysCommands[] = {
-    { CompatibleIrcSys_RecvId, NULL },
-    { CompatibleIrcSys_RecvIdReply, NULL },
-    { CompatibleIrcSys_RecvCount, NULL },
+static const NetCommand sCompatibleIrcSystemCommands[] = {
+    { CompatibleIrcSystem_RecvId, NULL },
+    { CompatibleIrcSystem_RecvIdReply, NULL },
+    { CompatibleIrcSystem_RecvCount, NULL },
 };
 
 static const NetCommand sCompatibleIrcSyncCommands[] = {
@@ -112,19 +112,19 @@ static const NetCommand sCompatibleIrcSyncCommands[] = {
     { CompatibleIrcSync_RecvProfile, CompatibleIrcSync_GetProfileBuffer },
 };
 
-static const GFLNetInitData sCompatibleIrcSysNetInit = {
-    sCompatibleIrcSysCommands,
-    NELEMS(sCompatibleIrcSysCommands),
+static const GFLNetInitData sCompatibleIrcSystemNetInit = {
+    sCompatibleIrcSystemCommands,
+    NELEMS(sCompatibleIrcSystemCommands),
     NULL,
-    CompatibleIrcSys_OnNegotiated,
+    CompatibleIrcSystem_OnNegotiated,
     NULL,
     NULL,
-    CompatibleIrcSys_GetInfo,
-    CompatibleIrcSys_GetInfoSize,
-    CompatibleIrcSys_IsSameGame,
+    CompatibleIrcSystem_GetInfo,
+    CompatibleIrcSystem_GetInfoSize,
+    CompatibleIrcSystem_IsSameGame,
     NULL,
     (void (*)(NetHandle *, int, void *))ErrorWindowScreen_Show,
-    CompatibleIrcSys_OnDisconnect,
+    CompatibleIrcSystem_OnDisconnect,
     NULL,
     { 0 },
     NULL,
@@ -151,7 +151,7 @@ static const GFLNetInitData sCompatibleIrcSysNetInit = {
 };
 
 // What the other player's beacon says of this game
-static u32 sCompatibleIrcSysInfo = 13;
+static u32 sCompatibleIrcSystemInfo = 13;
 
 // The steps of the functions that run over several frames, each with the state it keeps in the work
 enum {
@@ -193,10 +193,11 @@ enum {
     PROFILE_WAIT,
 };
 
-CompatibleIrcSys *CompatibleIrcSys_Create(int irTimeoutFrames, GameData *gameData, HeapID heapId, BOOL disabled) {
-    CompatibleIrcSys *sys = GFL_HeapAllocate(heapId, sizeof(CompatibleIrcSys), FALSE, "compatible_irc_sys.c", 275);
+CompatibleIrcSystem *CompatibleIrcSystem_Create(int irTimeoutFrames, GameData *gameData, HeapID heapId, BOOL disabled) {
+    CompatibleIrcSystem *sys =
+        GFL_HeapAllocate(heapId, sizeof(CompatibleIrcSystem), FALSE, "compatible_irc_sys.c", 275);
 
-    MI_CpuFill8(sys, 0, sizeof(CompatibleIrcSys));
+    MI_CpuFill8(sys, 0, sizeof(CompatibleIrcSystem));
     sys->irTimeoutFrames = irTimeoutFrames;
     sys->heapId = heapId;
     sys->syncStarted = FALSE;
@@ -205,11 +206,11 @@ CompatibleIrcSys *CompatibleIrcSys_Create(int irTimeoutFrames, GameData *gameDat
     return sys;
 }
 
-void CompatibleIrcSys_Free(CompatibleIrcSys *sys) {
+void CompatibleIrcSystem_Free(CompatibleIrcSystem *sys) {
     GFL_HeapFree(sys);
 }
 
-BOOL CompatibleIrcSys_StartNet(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_StartNet(CompatibleIrcSystem *sys) {
     GFLNetInitData init;
 
     if (sys->disabled) {
@@ -221,9 +222,9 @@ BOOL CompatibleIrcSys_StartNet(CompatibleIrcSys *sys) {
         if (GFL_NetIsInitialized()) {
             sys->state = START_SYNC_INIT;
         } else {
-            init = sCompatibleIrcSysNetInit;
+            init = sCompatibleIrcSystemNetInit;
             init.irTimeout.frames = sys->irTimeoutFrames;
-            GFL_NetInit(&init, CompatibleIrcSys_NetInitDone, sys);
+            GFL_NetInit(&init, CompatibleIrcSystem_NetInitDone, sys);
         }
         sys->state = START_WAIT;
         break;
@@ -244,7 +245,7 @@ BOOL CompatibleIrcSys_StartNet(CompatibleIrcSys *sys) {
     return FALSE;
 }
 
-BOOL CompatibleIrcSys_EndNet(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_EndNet(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
@@ -258,7 +259,7 @@ BOOL CompatibleIrcSys_EndNet(CompatibleIrcSys *sys) {
         sys->state = END_EXIT_NET;
         break;
     case END_EXIT_NET:
-        if (GFL_NetExit(CompatibleIrcSys_NetExitDone)) {
+        if (GFL_NetExit(CompatibleIrcSystem_NetExitDone)) {
             sys->state = END_WAIT_NET;
         } else {
             sys->state = END_DONE;
@@ -276,7 +277,7 @@ BOOL CompatibleIrcSys_EndNet(CompatibleIrcSys *sys) {
     return FALSE;
 }
 
-BOOL CompatibleIrcSys_StartNegotiation(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_StartNegotiation(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
@@ -301,7 +302,7 @@ BOOL CompatibleIrcSys_StartNegotiation(CompatibleIrcSys *sys) {
     return FALSE;
 }
 
-BOOL CompatibleIrcSys_Sync(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_Sync(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
@@ -322,14 +323,14 @@ BOOL CompatibleIrcSys_Sync(CompatibleIrcSys *sys) {
     return FALSE;
 }
 
-BOOL CompatibleIrcSys_IsConnected(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_IsConnected(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
     return sys->connected;
 }
 
-BOOL CompatibleIrcSys_ExchangeIds(CompatibleIrcSys *sys, u32 value) {
+BOOL CompatibleIrcSystem_ExchangeIds(CompatibleIrcSystem *sys, u32 value) {
     int i;
 
     if (sys->disabled) {
@@ -338,7 +339,7 @@ BOOL CompatibleIrcSys_ExchangeIds(CompatibleIrcSys *sys, u32 value) {
     switch (sys->state) {
     case IDS_SEND:
         sys->idsReplied = FALSE;
-        if (CompatibleIrcSys_Send(sys, CMD_ID, 4, &value)) {
+        if (CompatibleIrcSystem_Send(sys, COMMAND_ID, 4, &value)) {
             sys->state = IDS_CHECK;
         }
         break;
@@ -357,7 +358,7 @@ BOOL CompatibleIrcSys_ExchangeIds(CompatibleIrcSys *sys, u32 value) {
         }
         break;
     case IDS_REPLY:
-        if (CompatibleIrcSys_Send(sys, CMD_ID_REPLY, 4, &value)) {
+        if (CompatibleIrcSystem_Send(sys, COMMAND_ID_REPLY, 4, &value)) {
             sys->state = IDS_DONE;
         }
         break;
@@ -373,33 +374,33 @@ BOOL CompatibleIrcSys_ExchangeIds(CompatibleIrcSys *sys, u32 value) {
     return FALSE;
 }
 
-void CompatibleIrcSys_ResetState(CompatibleIrcSys *sys) {
+void CompatibleIrcSystem_ResetState(CompatibleIrcSystem *sys) {
     sys->state = 0;
 }
 
-void CompatibleIrcSys_ResetCounts(CompatibleIrcSys *sys) {
+void CompatibleIrcSystem_ResetCounts(CompatibleIrcSystem *sys) {
     sys->receivedCount = 0;
     sys->sentCount = 0;
 }
 
-void CompatibleIrcSys_SetCount(CompatibleIrcSys *sys, int count) {
+void CompatibleIrcSystem_SetCount(CompatibleIrcSystem *sys, int count) {
     sys->sentCount = count;
 }
 
-BOOL CompatibleIrcSys_Update(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_Update(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
     if (sys->timer++ > 180) {
         sys->timer = 0;
-        if (!NetSystem_HasQueuedCommand(CMD_COUNT, GFL_NetGetHandleNetId(NetHandle_GetOwn()))) {
-            return CompatibleIrcSys_SendCount(sys);
+        if (!NetSystem_HasQueuedCommand(COMMAND_COUNT, GFL_NetGetHandleNetId(NetHandle_GetOwn()))) {
+            return CompatibleIrcSystem_SendCount(sys);
         }
     }
     return FALSE;
 }
 
-BOOL CompatibleIrcSys_SendCount(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_SendCount(CompatibleIrcSystem *sys) {
     int dest;
     u8 sendId;
 
@@ -412,88 +413,89 @@ BOOL CompatibleIrcSys_SendCount(CompatibleIrcSys *sys) {
     } else {
         sendId = FALSE;
     }
-    if (!NetSystem_HasQueuedCommand(CMD_COUNT, dest)) {
-        return CompatibleIrcSys_SendEx(sys, CMD_COUNT, 4, &sys->sentCount, sendId, 0, 0, TRUE);
+    if (!NetSystem_HasQueuedCommand(COMMAND_COUNT, dest)) {
+        return CompatibleIrcSystem_SendEx(sys, COMMAND_COUNT, 4, &sys->sentCount, sendId, 0, 0, TRUE);
     }
     return FALSE;
 }
 
-int CompatibleIrcSys_GetPendingCount(CompatibleIrcSys *sys) {
+int CompatibleIrcSystem_GetPendingCount(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return 0;
     }
     return sys->sentCount - sys->receivedCount;
 }
 
-static BOOL CompatibleIrcSys_Send(CompatibleIrcSys *sys, int command, u16 size, const void *data) {
+static BOOL CompatibleIrcSystem_Send(CompatibleIrcSystem *sys, int command, u16 size, const void *data) {
     if (sys->disabled) {
         return TRUE;
     }
     return GFL_NetSendCommand(NetHandle_GetOwn(), command, size, data);
 }
 
-BOOL CompatibleIrcSys_SendEx(CompatibleIrcSys *sys, u16 command, u32 size, const void *data, u8 sendId, u32 unused,
-                             BOOL noDuplicate, BOOL noCopy) {
+BOOL CompatibleIrcSystem_SendEx(CompatibleIrcSystem *sys, u16 command, u32 size, const void *data, u8 sendId,
+                                u32 unused, BOOL noDuplicate, BOOL noCopy) {
     if (sys->disabled) {
         return TRUE;
     }
     return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), sendId, command, size, data, unused, noDuplicate, noCopy);
 }
 
-void CompatibleIrcSys_AddCommands(CompatibleIrcSys *sys, int base, const NetCommand *list, int count, void *work) {
+void CompatibleIrcSystem_AddCommands(CompatibleIrcSystem *sys, int base, const NetCommand *list, int count,
+                                     void *work) {
     if (!sys->disabled) {
         NetCommand_AddTable(base, list, count, work);
     }
 }
 
-void CompatibleIrcSys_RemoveCommands(CompatibleIrcSys *sys, int base) {
+void CompatibleIrcSystem_RemoveCommands(CompatibleIrcSystem *sys, int base) {
     if (!sys->disabled) {
         NetCommand_RemoveTable(base);
     }
 }
 
-BOOL CompatibleIrcSys_SendSelection(CompatibleIrcSys *sys, u32 a, u32 b) {
+BOOL CompatibleIrcSystem_SendSelection(CompatibleIrcSystem *sys, u32 a, u32 b) {
     if (sys->disabled) {
         return TRUE;
     }
     return CompatibleIrcSync_SendSelection(&sys->sync, a, b);
 }
 
-BOOL CompatibleIrcSys_PollSelection(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_PollSelection(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
     return CompatibleIrcSync_PollSelection(&sys->sync);
 }
 
-BOOL CompatibleIrcSys_SendPing(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_SendPing(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
     return CompatibleIrcSync_SendPing(&sys->sync);
 }
 
-BOOL CompatibleIrcSys_PollPing(CompatibleIrcSys *sys) {
+BOOL CompatibleIrcSystem_PollPing(CompatibleIrcSystem *sys) {
     if (sys->disabled) {
         return TRUE;
     }
     return CompatibleIrcSync_PollPing(&sys->sync);
 }
 
-BOOL CompatibleIrcSys_ExchangeProfiles(CompatibleIrcSys *sys, GameSystem *gsys) {
+BOOL CompatibleIrcSystem_ExchangeProfiles(CompatibleIrcSystem *sys, GameSystem *gsys) {
     if (sys->disabled) {
         return TRUE;
     }
     return CompatibleIrcSync_ExchangeProfiles(&sys->sync, gsys);
 }
 
-void CompatibleIrcSys_GetPeerProfile(CompatibleIrcSys *sys, CompatibleIrcProfile *dest) {
+void CompatibleIrcSystem_GetPeerProfile(CompatibleIrcSystem *sys, CompatibleIrcProfile *dest) {
     if (!sys->disabled) {
         CompatibleIrcSync_GetPeerProfile(&sys->sync, dest);
     }
 }
 
-void CompatibleIrcSys_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *profile) {
+void CompatibleIrcSystem_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *profile) {
     OSOwnerInfo owner;
     GameData *gameData;
     PlayerInfo *trainer;
@@ -523,8 +525,8 @@ void CompatibleIrcSys_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *profi
     profile->date = (date.year << 24) | ((date.month & 0xff) << 16) | ((date.day & 0xff) << 8) | date.week;
 }
 
-static void CompatibleIrcSys_OnNegotiated(void *work, int netId) {
-    CompatibleIrcSys *sys = work;
+static void CompatibleIrcSystem_OnNegotiated(void *work, int netId) {
+    CompatibleIrcSystem *sys = work;
 
     sys->negotiatedBits |= 1 << netId;
     if (MATH_CountPopulation(sys->negotiatedBits) >= 2) {
@@ -532,38 +534,38 @@ static void CompatibleIrcSys_OnNegotiated(void *work, int netId) {
     }
 }
 
-static void *CompatibleIrcSys_GetInfo(void *work) {
-    return &sCompatibleIrcSysInfo;
+static void *CompatibleIrcSystem_GetInfo(void *work) {
+    return &sCompatibleIrcSystemInfo;
 }
 
-static int CompatibleIrcSys_GetInfoSize(void *work) {
+static int CompatibleIrcSystem_GetInfoSize(void *work) {
     return 4;
 }
 
-static BOOL CompatibleIrcSys_IsSameGame(u32 base, u32 beaconBase) {
+static BOOL CompatibleIrcSystem_IsSameGame(u32 base, u32 beaconBase) {
     if (base == beaconBase) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void CompatibleIrcSys_OnDisconnect(void *work) {
-    CompatibleIrcSys *sys = work;
+static void CompatibleIrcSystem_OnDisconnect(void *work) {
+    CompatibleIrcSystem *sys = work;
 
     sys->connected = FALSE;
 }
 
-static void CompatibleIrcSys_NetInitDone(void *work) {
+static void CompatibleIrcSystem_NetInitDone(void *work) {
 }
 
-static void CompatibleIrcSys_NetExitDone(void *work) {
-    CompatibleIrcSys *sys = work;
+static void CompatibleIrcSystem_NetExitDone(void *work) {
+    CompatibleIrcSystem *sys = work;
 
     sys->netEnded = TRUE;
 }
 
-static void CompatibleIrcSys_RecvId(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    CompatibleIrcSys *sys = work;
+static void CompatibleIrcSystem_RecvId(int netId, int size, const void *data, void *work, NetHandle *handle) {
+    CompatibleIrcSystem *sys = work;
     u32 id;
 
     if (GFL_NetIsParent()) {
@@ -572,16 +574,16 @@ static void CompatibleIrcSys_RecvId(int netId, int size, const void *data, void 
     }
 }
 
-static void CompatibleIrcSys_RecvIdReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    CompatibleIrcSys *sys = work;
+static void CompatibleIrcSystem_RecvIdReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
+    CompatibleIrcSystem *sys = work;
 
     if (handle == NetHandle_GetOwn()) {
         sys->idsReplied = TRUE;
     }
 }
 
-static void CompatibleIrcSys_RecvCount(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    CompatibleIrcSys *sys = work;
+static void CompatibleIrcSystem_RecvCount(int netId, int size, const void *data, void *work, NetHandle *handle) {
+    CompatibleIrcSystem *sys = work;
 
     if (handle == NetHandle_GetOwn()) {
         if (netId != NetSystem_GetNetId()) {
@@ -590,7 +592,7 @@ static void CompatibleIrcSys_RecvCount(int netId, int size, const void *data, vo
     }
 }
 
-static void CompatibleIrcSync_Init(CompatibleIrcSync *sync, CompatibleIrcSys *sys, HeapID heapId) {
+static void CompatibleIrcSync_Init(CompatibleIrcSync *sync, CompatibleIrcSystem *sys, HeapID heapId) {
     MI_CpuFill8(sync, 0, sizeof(CompatibleIrcSync));
     sync->sys = sys;
     sync->ownProfile = GFL_HeapAllocate(heapId, sizeof(CompatibleIrcProfile), FALSE, "compatible_irc_sys.c", 1403);
@@ -599,11 +601,11 @@ static void CompatibleIrcSync_Init(CompatibleIrcSync *sync, CompatibleIrcSys *sy
     MI_CpuFill8(sync->recvProfileOwn, 0, sizeof(CompatibleIrcProfile));
     sync->recvProfilePeer = GFL_HeapAllocate(heapId, sizeof(CompatibleIrcProfile), FALSE, "compatible_irc_sys.c", 1407);
     MI_CpuFill8(sync->recvProfilePeer, 0, sizeof(CompatibleIrcProfile));
-    CompatibleIrcSys_AddCommands(sys, 0x1000, sCompatibleIrcSyncCommands, NELEMS(sCompatibleIrcSyncCommands), sync);
+    CompatibleIrcSystem_AddCommands(sys, 0x1000, sCompatibleIrcSyncCommands, NELEMS(sCompatibleIrcSyncCommands), sync);
 }
 
 static void CompatibleIrcSync_Exit(CompatibleIrcSync *sync) {
-    CompatibleIrcSys_RemoveCommands(sync->sys, 0x1000);
+    CompatibleIrcSystem_RemoveCommands(sync->sys, 0x1000);
     GFL_HeapFree(sync->ownProfile);
     GFL_HeapFree(sync->recvProfileOwn);
     GFL_HeapFree(sync->recvProfilePeer);
@@ -613,7 +615,7 @@ static void CompatibleIrcSync_Exit(CompatibleIrcSync *sync) {
 static BOOL CompatibleIrcSync_SendSelection(CompatibleIrcSync *sync, u32 a, u32 b) {
     sync->sentSelection[1] = a;
     sync->sentSelection[0] = b;
-    if (CompatibleIrcSys_Send(sync->sys, CMD_SELECTION, 8, sync->sentSelection)) {
+    if (CompatibleIrcSystem_Send(sync->sys, COMMAND_SELECTION, 8, sync->sentSelection)) {
         return TRUE;
     }
     return FALSE;
@@ -631,7 +633,7 @@ static BOOL CompatibleIrcSync_SendPing(CompatibleIrcSync *sync) {
     // The ping carries no data, only its arrival counts
     u32 ping;
 
-    if (CompatibleIrcSys_Send(sync->sys, CMD_PING, 4, &ping)) {
+    if (CompatibleIrcSystem_Send(sync->sys, COMMAND_PING, 4, &ping)) {
         return TRUE;
     }
     return FALSE;
@@ -649,12 +651,12 @@ static BOOL CompatibleIrcSync_ExchangeProfiles(CompatibleIrcSync *sync, GameSyst
     switch (sync->state) {
     case PROFILE_SEND:
         if (gsys != NULL) {
-            CompatibleIrcSys_BuildProfile(gsys, sync->ownProfile);
+            CompatibleIrcSystem_BuildProfile(gsys, sync->ownProfile);
         } else {
             return TRUE;
         }
-        if (CompatibleIrcSys_SendEx(sync->sys, CMD_PROFILE, sizeof(CompatibleIrcProfile), sync->ownProfile, 0xff, 0, 0,
-                                    TRUE)) {
+        if (CompatibleIrcSystem_SendEx(sync->sys, COMMAND_PROFILE, sizeof(CompatibleIrcProfile), sync->ownProfile, 0xff,
+                                       0, 0, TRUE)) {
             sync->state = PROFILE_WAIT;
         }
         break;

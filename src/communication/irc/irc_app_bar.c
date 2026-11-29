@@ -46,9 +46,9 @@ struct IrcAppBar {
     int active;
 };
 
-static void IrcAppBar_LoadObjRes(IrcAppBar *bar, u32 vramType, u32 unused2, u32 unused3, u32 unused4, u8 objPalette,
-                                 HeapID heapId);
-static void IrcAppBar_FreeObjRes(IrcAppBar *bar);
+static void IrcAppBar_LoadObjResource(IrcAppBar *bar, u32 vramType, u32 unused2, u32 unused3, u32 unused4,
+                                      u8 objPalette, HeapID heapId);
+static void IrcAppBar_FreeObjResource(IrcAppBar *bar);
 static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unused2, u32 surface, u8 priority,
                                   HeapID heapId);
 static void IrcAppBar_FreeActors(IrcAppBar *bar);
@@ -77,7 +77,7 @@ IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette,
         vramType = 0;
         surface = 0;
     }
-    IrcAppBar_LoadObjRes(bar, vramType, surface, unused5, palette, objPalette, heapId);
+    IrcAppBar_LoadObjResource(bar, vramType, surface, unused5, palette, objPalette, heapId);
     bar->res = AppTaskMenuRes_Create(bg, palette, font, queue, heapId);
     IrcAppBar_CreateActor(bar, unit, unused0, isSub, GFL_BGSysGetBGPriority(bg), heapId);
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
@@ -95,7 +95,7 @@ void IrcAppBar_Free(IrcAppBar *bar) {
     AppTaskMenuWin_Free(bar->win);
     IrcAppBar_FreeActors(bar);
     AppTaskMenuRes_Free(bar->res);
-    IrcAppBar_FreeObjRes(bar);
+    IrcAppBar_FreeObjResource(bar);
     GFL_HeapFree(bar);
 }
 
@@ -179,8 +179,8 @@ void IrcAppBar_SetLabel(IrcAppBar *bar, int label) {
     }
 }
 
-static void IrcAppBar_LoadObjRes(IrcAppBar *bar, u32 vramType, u32 unused2, u32 unused3, u32 unused4, u8 objPalette,
-                                 HeapID heapId) {
+static void IrcAppBar_LoadObjResource(IrcAppBar *bar, u32 vramType, u32 unused2, u32 unused3, u32 unused4,
+                                      u8 objPalette, HeapID heapId) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(93, heapId);
 
     bar->palRes = ClActSys_LoadPlttRange(arc, 41, vramType, (u16)(objPalette << 5), 0, 1, heapId);
@@ -189,7 +189,7 @@ static void IrcAppBar_LoadObjRes(IrcAppBar *bar, u32 vramType, u32 unused2, u32 
     GFL_ArcToolFree(arc);
 }
 
-static void IrcAppBar_FreeObjRes(IrcAppBar *bar) {
+static void IrcAppBar_FreeObjResource(IrcAppBar *bar) {
     ClActSys_FreeCellAnims(bar->cellRes);
     ClActSys_FreeChars(bar->charRes);
     ClActSys_FreePltt(bar->palRes);

@@ -6,7 +6,7 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-void LocalTvtMother_Setup(LocalTvtPersonFuncs *funcs, LocalTvtMessage *message, MsgData *msgData, GameData *gameData,
-                          HeapID heapId);
+void LocalXtransceiverMother_Setup(LocalTvtPersonFuncs *funcs, LocalTvtMessage *message, MsgData *msgData,
+                                   GameData *gameData, HeapID heapId);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_PERSON_MOTHER_H

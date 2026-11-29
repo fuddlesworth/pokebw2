@@ -32,7 +32,7 @@ typedef struct {
 
 struct KeySystemGraphic {
     KeySystemGraphicBG bg;
-    KeySystemGraphicClAct clact;
+    KeySystemGraphicClAct cellActor;
     KeySystemG3dSys g3d;
     TCB *vblankTask;
     u16 heapId;
@@ -51,11 +51,12 @@ static void KeySystemGraphicBG_Init(KeySystemGraphicBG *bg, HeapID heapId);
 static void KeySystemGraphicBG_Free(KeySystemGraphicBG *bg);
 static void KeySystemGraphicBG_Update(KeySystemGraphicBG *bg);
 static void KeySystemGraphicBG_VBlank(KeySystemGraphicBG *bg);
-static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *clact);
-static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *clact);
-static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *clact);
-static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *clact);
+static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig,
+                                       HeapID heapId);
+static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *cellActor);
+static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *cellActor);
+static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *cellActor);
+static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *cellActor);
 static void KeySystemG3dSys_Init(KeySystemG3dSys *g3d, HeapID heapId);
 static void KeySystemG3dSys_Free(KeySystemG3dSys *g3d);
 static void KeySystemG3dSys_Begin(KeySystemG3dSys *g3d);
@@ -161,14 +162,14 @@ KeySystemGraphic *KeySystemGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     KeySystemGraphicBG_Init(&graphic->bg, heapId);
-    KeySystemGraphicClAct_Init(&graphic->clact, &sVRAMConfig, heapId);
+    KeySystemGraphicClAct_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(KeySystemGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void KeySystemGraphic_Free(KeySystemGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    KeySystemGraphicClAct_Free(&graphic->clact);
+    KeySystemGraphicClAct_Free(&graphic->cellActor);
     KeySystemGraphicBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -180,7 +181,7 @@ void KeySystemGraphic_Free(KeySystemGraphic *graphic) {
 }
 
 void KeySystemGraphic_Update(KeySystemGraphic *graphic) {
-    KeySystemGraphicClAct_Update(&graphic->clact);
+    KeySystemGraphicClAct_Update(&graphic->cellActor);
     KeySystemGraphicBG_Update(&graphic->bg);
 }
 
@@ -193,7 +194,7 @@ void KeySystemGraphic_End3D(KeySystemGraphic *graphic) {
 }
 
 CellActorUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic) {
-    return KeySystemGraphicClAct_GetUnit(&graphic->clact);
+    return KeySystemGraphicClAct_GetUnit(&graphic->cellActor);
 }
 
 void KeySystemGraphic_Set3D(KeySystemGraphic *graphic, u32 mode) {
@@ -217,7 +218,7 @@ static void KeySystemGraphic_VBlank(TCB *tcb, void *data) {
     KeySystemGraphic *graphic = data;
 
     KeySystemGraphicBG_VBlank(&graphic->bg);
-    KeySystemGraphicClAct_VBlank(&graphic->clact);
+    KeySystemGraphicClAct_VBlank(&graphic->cellActor);
 }
 
 static void KeySystemGraphicBG_Init(KeySystemGraphicBG *bg, HeapID heapId) {
@@ -252,34 +253,35 @@ static void KeySystemGraphicBG_VBlank(KeySystemGraphicBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(KeySystemGraphicClAct));
+static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig,
+                                       HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicClAct));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(32, 0, heapId);
-    clact->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
-    ClActUnit_SetRenderer(clact->unit, clact->renderer);
-    ClActRenderer_SetCulling(clact->renderer, TRUE);
+    cellActor->unit = ClActUnit_Create(32, 0, heapId);
+    cellActor->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
+    ClActUnit_SetRenderer(cellActor->unit, cellActor->renderer);
+    ClActRenderer_SetCulling(cellActor->renderer, TRUE);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *clact) {
-    ClActRenderer_Delete(clact->renderer);
-    ClActUnit_Delete(clact->unit);
+static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *cellActor) {
+    ClActRenderer_Delete(cellActor->renderer);
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(KeySystemGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(KeySystemGraphicClAct));
 }
 
-static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *clact) {
+static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *clact) {
+static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *clact) {
-    return clact->unit;
+static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void KeySystemG3dSys_Init(KeySystemG3dSys *g3d, HeapID heapId) {

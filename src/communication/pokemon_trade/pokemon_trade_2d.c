@@ -62,39 +62,40 @@
 #define SCREEN_CELLS (0x24 / 2)
 #define SCREEN_WIDTH 32
 
-static u8 Poketrade2D_GetMonMarkingIcon(BoxPkm *pkm, HeapID heapId);
-static void Poketrade2D_BuildBoxMarkingTable(PokemonTradeWork *wk, int box, u8 *colors);
-static void Poketrade2D_BuildPartyMarkingTable(PokemonTradeWork *wk, PokeParty *party, u8 *colors);
-static u16 Poketrade2D_GetBoxScreenEntry(int x, int y, PokemonTradeWork *wk, BOOL marked);
-static BOOL Poketrade2D_HitTestBoxGrid(PokemonTradeWork *wk, int x, int y);
-static void Poketrade2D_LoadBoxScreenData(PokemonTradeWork *wk, u32 chars);
-static void Poketrade2D_FreeBoxScreenData(PokemonTradeWork *wk);
-static void Poketrade2D_DeleteBoxIconRow(PokemonTradeWork *wk, int index);
-static void Poketrade2D_GetGridCellPos(int column, int row, ClActorPos *pos);
-static BoxPkm *Poketrade2D_ResolveGridCell(BoxSaveAccessor *boxes, int column, int row, PokemonTradeWork *wk,
-                                           BOOL *isParty);
-static TradeBoxEntry *Poketrade2D_GetGridCellMon(int column, int row, PokemonTradeWork *wk);
-static BOOL Poketrade2D_IsBoxIconFiltered(PokemonTradeWork *wk, int species);
-static void Poketrade2D_UpdateIconObjMode(PokemonTradeWork *wk, int column, int row, BoxPkm *pkm, BOOL isParty,
-                                          int index);
-static void Poketrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *boxes, int column, int index, BOOL async);
-static void Poketrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk);
-static int Poketrade2D_WrapIndex12(int column);
-static void Poketrade2D_HideAllBoxIcons(PokemonTradeWork *wk);
-static void Poketrade2D_CreateCuredPokerusIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm);
-static void Poketrade2D_TaskSetMainPlaneVisible(TCB *tcb, void *data);
-static void Poketrade2D_TaskSetSubPlaneVisible(TCB *tcb, void *data);
-static void Poketrade2D_InitBezierCurve(TradeCurve *curve, VecFx32 *start, VecFx32 *control1, VecFx32 *control2,
-                                        VecFx32 *end, int frames);
-static BOOL Poketrade2D_StepBezierCurve(TradeCurve *curve);
-static void Poketrade2D_Setup3DRenderState(void);
-static void Poketrade2D_SetCursorSlidePositions(PokemonTradeWork *wk);
-static void Poketrade2D_OnCursorAnimDone(u32 param, fx32 frame);
-static void Poketrade2D_FadePaletteBank(const PokemonTradeWork *wk, u32 vram, u32 paletteMask);
-static void Poketrade2D_FadePaletteCopy(PokemonTradeWork *wk, BOOL dim, u16 vram, u32 paletteMask);
+static u8 PokemonTrade2D_GetMonMarkingIcon(BoxPkm *pkm, HeapID heapId);
+static void PokemonTrade2D_BuildBoxMarkingTable(PokemonTradeWork *wk, int box, u8 *colors);
+static void PokemonTrade2D_BuildPartyMarkingTable(PokemonTradeWork *wk, PokeParty *party, u8 *colors);
+static u16 PokemonTrade2D_GetBoxScreenEntry(int x, int y, PokemonTradeWork *wk, BOOL marked);
+static BOOL PokemonTrade2D_HitTestBoxGrid(PokemonTradeWork *wk, int x, int y);
+static void PokemonTrade2D_LoadBoxScreenData(PokemonTradeWork *wk, u32 chars);
+static void PokemonTrade2D_FreeBoxScreenData(PokemonTradeWork *wk);
+static void PokemonTrade2D_DeleteBoxIconRow(PokemonTradeWork *wk, int index);
+static void PokemonTrade2D_GetGridCellPosition(int column, int row, ClActorPos *pos);
+static BoxPkm *PokemonTrade2D_ResolveGridCell(BoxSaveAccessor *boxes, int column, int row, PokemonTradeWork *wk,
+                                              BOOL *isParty);
+static TradeBoxEntry *PokemonTrade2D_GetGridCellMon(int column, int row, PokemonTradeWork *wk);
+static BOOL PokemonTrade2D_IsBoxIconFiltered(PokemonTradeWork *wk, int species);
+static void PokemonTrade2D_UpdateIconObjMode(PokemonTradeWork *wk, int column, int row, BoxPkm *pkm, BOOL isParty,
+                                             int index);
+static void PokemonTrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *boxes, int column, int index,
+                                         BOOL async);
+static void PokemonTrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk);
+static int PokemonTrade2D_WrapIndex12(int column);
+static void PokemonTrade2D_HideAllBoxIcons(PokemonTradeWork *wk);
+static void PokemonTrade2D_CreateCuredPokerusIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm);
+static void PokemonTrade2D_TaskSetMainPlaneVisible(TCB *tcb, void *data);
+static void PokemonTrade2D_TaskSetSubPlaneVisible(TCB *tcb, void *data);
+static void PokemonTrade2D_InitBezierCurve(TradeCurve *curve, VecFx32 *start, VecFx32 *control1, VecFx32 *control2,
+                                           VecFx32 *end, int frames);
+static BOOL PokemonTrade2D_StepBezierCurve(TradeCurve *curve);
+static void PokemonTrade2D_Setup3DRenderState(void);
+static void PokemonTrade2D_SetCursorSlidePositions(PokemonTradeWork *wk);
+static void PokemonTrade2D_OnCursorAnimDone(u32 param, fx32 frame);
+static void PokemonTrade2D_FadePaletteBank(const PokemonTradeWork *wk, u32 vram, u32 paletteMask);
+static void PokemonTrade2D_FadePaletteCopy(PokemonTradeWork *wk, BOOL dim, u16 vram, u32 paletteMask);
 
 // The cell actor systems of the trade demo, which has only a few sprites, and of the trade
-static const ClActSysSetup sDemoClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 5, 5, 5, 5, 16, 16 };
+static const ClActSysSetup sDemoCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 5, 5, 5, 5, 16, 16 };
 static const ClActSysSetup sClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 128, 128, 128, 128, 16, 16 };
 
 static const Light sLights[] = {
@@ -112,7 +113,7 @@ static const BGSysVRAMConfig sVRAMConfig = {
 
 // The colour of a Pokémon's slot, an index into the box palette: none for an empty slot, the species' colour, or the
 // colour of an egg, Manaphy's being different
-static u8 Poketrade2D_GetMonMarkingIcon(BoxPkm *pkm, HeapID heapId) {
+static u8 PokemonTrade2D_GetMonMarkingIcon(BoxPkm *pkm, HeapID heapId) {
     u16 color = 0;
     BOOL encrypted = PML_PkmDecrypt(pkm);
     u32 species = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
@@ -135,21 +136,21 @@ static u8 Poketrade2D_GetMonMarkingIcon(BoxPkm *pkm, HeapID heapId) {
     return color;
 }
 
-static void Poketrade2D_BuildBoxMarkingTable(PokemonTradeWork *wk, int box, u8 *colors) {
+static void PokemonTrade2D_BuildBoxMarkingTable(PokemonTradeWork *wk, int box, u8 *colors) {
     u8 i;
 
     for (i = 0; i < BOX_MAX_POS; i++) {
-        colors[i] = Poketrade2D_GetMonMarkingIcon(BoxSaveAccessor_GetPkm(wk->boxes, box, i), wk->heapId);
+        colors[i] = PokemonTrade2D_GetMonMarkingIcon(BoxSaveAccessor_GetPkm(wk->boxes, box, i), wk->heapId);
     }
 }
 
-static void Poketrade2D_BuildPartyMarkingTable(PokemonTradeWork *wk, PokeParty *party, u8 *colors) {
+static void PokemonTrade2D_BuildPartyMarkingTable(PokemonTradeWork *wk, PokeParty *party, u8 *colors) {
     int count = PokeParty_GetPkmCount(party);
     u8 i;
 
     for (i = 0; i < PARTY_SIZE; i++) {
         if (count > i) {
-            colors[i] = Poketrade2D_GetMonMarkingIcon(PokeParty_GetBoxPkm(PokeParty_GetPkm(party, i)), wk->heapId);
+            colors[i] = PokemonTrade2D_GetMonMarkingIcon(PokeParty_GetBoxPkm(PokeParty_GetPkm(party, i)), wk->heapId);
         } else {
             colors[i] = 0;
         }
@@ -158,32 +159,32 @@ static void Poketrade2D_BuildPartyMarkingTable(PokemonTradeWork *wk, PokeParty *
 
 // Works out the colours of this machine's box, one a frame, and the party's after the last box; TRUE when that is
 // done
-BOOL Poketrade2D_BuildMarkingTablesFrom(PokemonTradeWork *wk, int box) {
+BOOL PokemonTrade2D_BuildMarkingTablesFrom(PokemonTradeWork *wk, int box) {
     // One box a frame: the loop stops after its first pass, as the original's does
     while (box < wk->boxCount + 1) {
         if (box == wk->boxCount) {
-            Poketrade2D_BuildPartyMarkingTable(wk, wk->party, wk->boxColors[0].party);
+            PokemonTrade2D_BuildPartyMarkingTable(wk, wk->party, wk->boxColors[0].party);
             return TRUE;
         }
-        Poketrade2D_BuildBoxMarkingTable(wk, box, wk->boxColors[0].boxes[box]);
+        PokemonTrade2D_BuildBoxMarkingTable(wk, box, wk->boxColors[0].boxes[box]);
         break;
     }
     return FALSE;
 }
 
-void Poketrade2D_InitClactSystemMain(PokemonTradeWork *wk) {
-    ClActSys_Create(&sDemoClActSetup, &sVRAMConfig, wk->heapId);
+void PokemonTrade2D_InitCellActorSystemMain(PokemonTradeWork *wk) {
+    ClActSys_Create(&sDemoCellActorSetup, &sVRAMConfig, wk->heapId);
 }
 
-void Poketrade2D_InitClactSystemSub(PokemonTradeWork *wk) {
+void PokemonTrade2D_InitCellActorSystemSub(PokemonTradeWork *wk) {
     ClActSys_Create(&sClActSetup, &sVRAMConfig, wk->heapId);
 }
 
-void Poketrade2D_LoadBackgroundGfx(PokemonTradeWork *wk) {
+void PokemonTrade2D_LoadBackgroundGfx(PokemonTradeWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
     int screen;
 
-    if (PokemonTrade_IsNegoType(wk)) {
+    if (PokemonTrade_IsNegotiationType(wk)) {
         screen = 4;
     } else {
         screen = 11;
@@ -196,39 +197,39 @@ void Poketrade2D_LoadBackgroundGfx(PokemonTradeWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-void Poketrade2D_FreeBackgroundPalette(PokemonTradeWork *wk) {
+void PokemonTrade2D_FreeBackgroundPalette(PokemonTradeWork *wk) {
     if (wk->bg2Chars != 0) {
         GFL_BGSysFreeCharMemory(2, CHAR_POS(wk->bg2Chars), CHAR_SIZE(wk->bg2Chars));
     }
     wk->bg2Chars = 0;
 }
 
-void Poketrade2D_LoadSubBackgroundGfx(PokemonTradeWork *wk) {
+void PokemonTrade2D_LoadSubBackgroundGfx(PokemonTradeWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
 
     GFL_G2DIOLoadNSCRSync(arc, 12, 4, 0, CHAR_POS(wk->bg5Chars), 0, FALSE, wk->heapId);
     GFL_ArcToolFree(arc);
 }
 
-void Poketrade2D_NoOp(PokemonTradeWork *wk) {
+void PokemonTrade2D_NoOp(PokemonTradeWork *wk) {
 }
 
-void Poketrade2D_LoadMainGfxAndMessageWindow(PokemonTradeWork *wk) {
+void PokemonTrade2D_LoadMainGfxAndMessageWindow(PokemonTradeWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 17, 4, 0, 0xc0, wk->heapId);
     wk->bg7Chars = GFL_BGSysLoadArcNCGRDynamic(arc, 13, 7, 0, FALSE, wk->heapId);
     wk->bg5Chars = GFL_BGSysLoadArcNCGRDynamic(arc, 13, 5, 0, FALSE, wk->heapId);
     GFL_ArcToolFree(arc);
-    Poketrade2D_LoadBoxScreenData(wk, wk->bg7Chars);
+    PokemonTrade2D_LoadBoxScreenData(wk, wk->bg7Chars);
 }
 
-void Poketrade2D_CreateFontResource(PokemonTradeWork *wk) {
+void PokemonTrade2D_CreateFontResource(PokemonTradeWork *wk) {
     wk->cursorImage = LoadCursorImageEndOfHeap(6, 15, 0, wk->heapId);
 }
 
-void Poketrade2D_FreeMainResources(PokemonTradeWork *wk) {
-    Poketrade2D_FreeBoxScreenData(wk);
+void PokemonTrade2D_FreeMainResources(PokemonTradeWork *wk) {
+    PokemonTrade2D_FreeBoxScreenData(wk);
     if (wk->bg5Chars != 0) {
         GFL_BGSysFreeCharMemory(5, CHAR_POS(wk->bg5Chars), CHAR_SIZE(wk->bg5Chars));
         wk->bg5Chars = 0;
@@ -244,7 +245,7 @@ void Poketrade2D_FreeMainResources(PokemonTradeWork *wk) {
 }
 
 // Loads the common UI sprites once
-void Poketrade2D_RegisterIconCharResources(PokemonTradeWork *wk) {
+void PokemonTrade2D_RegisterIconCharResources(PokemonTradeWork *wk) {
     if (wk->objRes[TRADE_OBJRES_PLTT_COMMON] == 0) {
         ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
 
@@ -258,7 +259,7 @@ void Poketrade2D_RegisterIconCharResources(PokemonTradeWork *wk) {
     }
 }
 
-void Poketrade2D_LoadSummaryBackground(PokemonTradeWork *wk, int side, int page) {
+void PokemonTrade2D_LoadSummaryBackground(PokemonTradeWork *wk, int side, int page) {
     u32 screens[] = { 27, 28 };
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
 
@@ -273,16 +274,16 @@ void Poketrade2D_LoadSummaryBackground(PokemonTradeWork *wk, int side, int page)
     GFL_BGSysSetBGEnabled(4, TRUE);
 }
 
-void Poketrade2D_ClearSummaryBackground(PokemonTradeWork *wk) {
+void PokemonTrade2D_ClearSummaryBackground(PokemonTradeWork *wk) {
     GFL_BGSysSetBGEnabled(4, FALSE);
     GFL_BGSysMoveBG(4, BG_MOVE_SET_X, 0);
-    Poketrade2D_SetupSubBlend(wk);
+    PokemonTrade2D_SetupSubBlend(wk);
     GFL_BGSysClearScr(4);
     GFL_BGSysQueueScrLoad(4);
 }
 
 // The cell of the strip's background at a tile, the strip repeating every stripTileWidth tiles
-static u16 Poketrade2D_GetBoxScreenEntry(int x, int y, PokemonTradeWork *wk, BOOL marked) {
+static u16 PokemonTrade2D_GetBoxScreenEntry(int x, int y, PokemonTradeWork *wk, BOOL marked) {
     if (x >= wk->stripTileWidth) {
         x -= wk->stripTileWidth;
     }
@@ -300,7 +301,7 @@ static u16 Poketrade2D_GetBoxScreenEntry(int x, int y, PokemonTradeWork *wk, BOO
 }
 
 // Whether a tile of the screen is under a marked icon
-static BOOL Poketrade2D_HitTestBoxGrid(PokemonTradeWork *wk, int x, int y) {
+static BOOL PokemonTrade2D_HitTestBoxGrid(PokemonTradeWork *wk, int x, int y) {
     int i, j;
 
     for (i = 0; i < ICON_COLUMNS; i++) {
@@ -324,15 +325,15 @@ static BOOL Poketrade2D_HitTestBoxGrid(PokemonTradeWork *wk, int x, int y) {
 }
 
 // Draws the strip's background at its scroll, with the marked icons' slots lit
-void Poketrade2D_DrawBoxGridScreen(PokemonTradeWork *wk) {
+void PokemonTrade2D_DrawBoxGridScreen(PokemonTradeWork *wk) {
     int scroll = wk->scrollX / 8;
     int x, y;
 
-    Poketrade2D_GetScrollColumn(wk);
+    PokemonTrade2D_GetScrollColumn(wk);
     for (y = 0; y < 24; y++) {
         for (x = 0; x < 52; x++) {
-            GFL_BGSysSetScrTile(7, x, y,
-                                Poketrade2D_GetBoxScreenEntry(scroll + x, y, wk, Poketrade2D_HitTestBoxGrid(wk, x, y)));
+            GFL_BGSysSetScrTile(
+                7, x, y, PokemonTrade2D_GetBoxScreenEntry(scroll + x, y, wk, PokemonTrade2D_HitTestBoxGrid(wk, x, y)));
         }
     }
     wk->bgScrollX = wk->scrollX % 8;
@@ -341,7 +342,7 @@ void Poketrade2D_DrawBoxGridScreen(PokemonTradeWork *wk) {
 }
 
 // Reads the strip's screens and moves their cells to the characters where they were loaded
-static void Poketrade2D_LoadBoxScreenData(PokemonTradeWork *wk, u32 chars) {
+static void PokemonTrade2D_LoadBoxScreenData(PokemonTradeWork *wk, u32 chars) {
     int i;
 
     wk->stripScreens[0] = GFL_ArcSysReadHeapNew(ARCID_POKEMONTRADE, 14, wk->heapId);
@@ -355,10 +356,10 @@ static void Poketrade2D_LoadBoxScreenData(PokemonTradeWork *wk, u32 chars) {
         wk->stripScreens[3][SCREEN_CELLS + i] += CHAR_POS(chars);
     }
     wk->scrollX = wk->stripWidth - 80;
-    Poketrade2D_DrawBoxGridScreen(wk);
+    PokemonTrade2D_DrawBoxGridScreen(wk);
 }
 
-static void Poketrade2D_FreeBoxScreenData(PokemonTradeWork *wk) {
+static void PokemonTrade2D_FreeBoxScreenData(PokemonTradeWork *wk) {
     if (wk->stripScreens[0] != NULL) {
         GFL_HeapFree(wk->stripScreens[0]);
         wk->stripScreens[0] = NULL;
@@ -372,7 +373,7 @@ static void Poketrade2D_FreeBoxScreenData(PokemonTradeWork *wk) {
 }
 
 // Draws the names of the boxes, and the party's, into their windows
-void Poketrade2D_CreateBoxWindows(PokemonTradeWork *wk) {
+void PokemonTrade2D_CreateBoxWindows(PokemonTradeWork *wk) {
     int i;
 
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, wk->heapId);
@@ -381,19 +382,19 @@ void Poketrade2D_CreateBoxWindows(PokemonTradeWork *wk) {
             wk->boxNameWindows[i] = BmpWin_CreateDynamic(5, 0, 0, 15, 2, 14, FALSE);
         }
         if (i == wk->boxCount) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_Party, wk->drawStr);
+            GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_Party, wk->drawString);
         } else {
-            loadBoxNameToStrbuf(wk->boxes, i, wk->drawStr);
+            loadBoxNameToStrbuf(wk->boxes, i, wk->drawString);
         }
         GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
         GFL_BitmapFill(BmpWin_GetBitmap(wk->boxNameWindows[i]), 0);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->boxNameWindows[i]), 0, 1, wk->drawStr, wk->font);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->boxNameWindows[i]), 0, 1, wk->drawString, wk->font);
         BmpWin_FlushChar(wk->boxNameWindows[i]);
         BmpWin_SetPosY(wk->boxNameWindows[i], 0);
     }
 }
 
-void Poketrade2D_DeleteBoxWindows(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteBoxWindows(PokemonTradeWork *wk) {
     int i;
 
     for (i = 0; i < BOX_MAX_TRAY + 1; i++) {
@@ -405,7 +406,7 @@ void Poketrade2D_DeleteBoxWindows(PokemonTradeWork *wk) {
 }
 
 // Puts the names of the boxes on screen over the strip at its scroll
-void Poketrade2D_DrawBoxNames(PokemonTradeWork *wk) {
+void PokemonTrade2D_DrawBoxNames(PokemonTradeWork *wk) {
     int scroll = wk->scrollX / 8;
     int x, y, i, box;
 
@@ -446,7 +447,7 @@ void Poketrade2D_DrawBoxNames(PokemonTradeWork *wk) {
 }
 
 // Loads the icons' palette and cells, and sets up the icons of the strip's columns with their cursors, all hidden
-void Poketrade2D_CreateBoxIconActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_CreateBoxIconActors(PokemonTradeWork *wk) {
     ClActorSetup setup;
     int i, j;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, wk->heapId);
@@ -479,7 +480,7 @@ void Poketrade2D_CreateBoxIconActors(PokemonTradeWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void Poketrade2D_DeleteBoxIconRow(PokemonTradeWork *wk, int index) {
+static void PokemonTrade2D_DeleteBoxIconRow(PokemonTradeWork *wk, int index) {
     int i;
 
     for (i = 0; i < COLUMN_ROWS; i++) {
@@ -498,12 +499,12 @@ static void Poketrade2D_DeleteBoxIconRow(PokemonTradeWork *wk, int index) {
     }
 }
 
-void Poketrade2D_DeleteAllBoxIcons(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteAllBoxIcons(PokemonTradeWork *wk) {
     int i;
 
-    Poketrade2D_DeletePickedIconActor(wk);
+    PokemonTrade2D_DeletePickedIconActor(wk);
     for (i = 0; i < ICON_COLUMNS; i++) {
-        Poketrade2D_DeleteBoxIconRow(wk, i);
+        PokemonTrade2D_DeleteBoxIconRow(wk, i);
     }
     if (wk->objRes[TRADE_OBJRES_PLTT_ICON] != 0) {
         ClActSys_FreePltt(wk->objRes[TRADE_OBJRES_PLTT_ICON]);
@@ -519,11 +520,11 @@ void Poketrade2D_DeleteAllBoxIcons(PokemonTradeWork *wk) {
     wk->iconCharData = NULL;
 }
 
-void Poketrade2D_DeleteOfferIcons(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteOfferIcons(PokemonTradeWork *wk) {
     int i;
 
-    Poketrade2D_DeleteCursorActor(wk);
-    PoketradeSave_DeleteOfferStatusIcons(wk);
+    PokemonTrade2D_DeleteCursorActor(wk);
+    PokemonTradeSave_DeleteOfferStatusIcons(wk);
     for (i = 0; i < 10; i++) {
         if (wk->actors[i] != NULL) {
             ClActor_Delete(wk->actors[i]);
@@ -550,7 +551,7 @@ void Poketrade2D_DeleteOfferIcons(PokemonTradeWork *wk) {
     }
 }
 
-static void Poketrade2D_GetGridCellPos(int column, int row, ClActorPos *pos) {
+static void PokemonTrade2D_GetGridCellPosition(int column, int row, ClActorPos *pos) {
     // A column's width and a row's height, and where the first row is. They are the first bytes of the file's
     // .rodata, though their reads fold
     static const u8 width = 24;
@@ -562,8 +563,8 @@ static void Poketrade2D_GetGridCellPos(int column, int row, ClActorPos *pos) {
 }
 
 // The Pokémon in a column's row of the strip, and whether it is in the party
-static BoxPkm *Poketrade2D_ResolveGridCell(BoxSaveAccessor *boxes, int column, int row, PokemonTradeWork *wk,
-                                           BOOL *isParty) {
+static BoxPkm *PokemonTrade2D_ResolveGridCell(BoxSaveAccessor *boxes, int column, int row, PokemonTradeWork *wk,
+                                              BOOL *isParty) {
     if (column >= PARTY_COLUMNS) {
         int box = PokemonTrade_GetColumnBox(column, wk);
         int slot = PokemonTrade_GetColumnSlot(column, row);
@@ -578,7 +579,7 @@ static BoxPkm *Poketrade2D_ResolveGridCell(BoxSaveAccessor *boxes, int column, i
     return NULL;
 }
 
-static TradeBoxEntry *Poketrade2D_GetGridCellMon(int column, int row, PokemonTradeWork *wk) {
+static TradeBoxEntry *PokemonTrade2D_GetGridCellMon(int column, int row, PokemonTradeWork *wk) {
     if (column >= PARTY_COLUMNS) {
         int box = PokemonTrade_GetColumnBox(column, wk);
 
@@ -591,7 +592,7 @@ static TradeBoxEntry *Poketrade2D_GetGridCellMon(int column, int row, PokemonTra
 }
 
 // Takes the place of the cursor shown under an icon as where the stylus is
-void Poketrade2D_PlaceBoxIconActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_PlaceBoxIconActors(PokemonTradeWork *wk) {
     int i, j;
 
     for (i = 0; i < COLUMN_ROWS; i++) {
@@ -648,14 +649,14 @@ static u8 sSpeciesInitials[] = {
 };
 
 // Whether a species has the initial searched for
-static BOOL Poketrade2D_IsBoxIconFiltered(PokemonTradeWork *wk, int species) {
+static BOOL PokemonTrade2D_IsBoxIconFiltered(PokemonTradeWork *wk, int species) {
     if (wk->searchInitial != 0 && wk->searchInitial - 1 == sSpeciesInitials[species]) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Poketrade2D_IsBoxIconMatch(u32 species, u32 initial) {
+BOOL PokemonTrade2D_IsBoxIconMatch(u32 species, u32 initial) {
     if (initial == sSpeciesInitials[species]) {
         return TRUE;
     }
@@ -663,18 +664,18 @@ BOOL Poketrade2D_IsBoxIconMatch(u32 species, u32 initial) {
 }
 
 // Greys an icon out or not
-void Poketrade2D_SetIconObjMode(PokemonTradeWork *wk, CellActor *icon, BOOL grey) {
+void PokemonTrade2D_SetIconObjMode(PokemonTradeWork *wk, CellActor *icon, BOOL grey) {
     ClActor_SetObjMode(icon, grey ? 1 : 0);
 }
 
-static void Poketrade2D_UpdateIconObjMode(PokemonTradeWork *wk, int column, int row, BoxPkm *pkm, BOOL isParty,
-                                          int index) {
+static void PokemonTrade2D_UpdateIconObjMode(PokemonTradeWork *wk, int column, int row, BoxPkm *pkm, BOOL isParty,
+                                             int index) {
     BOOL grey = FALSE;
 
-    if (PoketradeNego_IsMonOwnOffer(wk, column, row)) {
+    if (PokemonTradeNegotiation_IsMonOwnOffer(wk, column, row)) {
         grey = TRUE;
     }
-    Poketrade2D_SetIconObjMode(wk, wk->icons[index][row], grey);
+    PokemonTrade2D_SetIconObjMode(wk, wk->icons[index][row], grey);
 }
 
 // Where an image's characters are in a screen's OBJ VRAM, as NNS_G2dGetImageLocation(), inlined
@@ -684,7 +685,8 @@ static inline u32 ImageProxy_GetLocation(const NNSG2dImageProxy *proxy, int type
 
 // Sets up the icons of a column of the strip in the icon column at an index, loading the characters of the ones that
 // changed, in the V-blank if asked and the icon is on screen
-static void Poketrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *boxes, int column, int index, BOOL async) {
+static void PokemonTrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *boxes, int column, int index,
+                                         BOOL async) {
     int i;
     BoxPkm *pkm;
     TradeBoxEntry *entry;
@@ -699,8 +701,8 @@ static void Poketrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *box
     for (i = 0; i < COLUMN_ROWS; i++) {
         int species, form, sex;
 
-        pkm = Poketrade2D_ResolveGridCell(boxes, column, i, wk, &isParty);
-        entry = Poketrade2D_GetGridCellMon(column, i, wk);
+        pkm = PokemonTrade2D_ResolveGridCell(boxes, column, i, wk, &isParty);
+        entry = PokemonTrade2D_GetGridCellMon(column, i, wk);
         if (entry == NULL) {
             wk->iconColumns[index][i] = ICON_NO_COLUMN;
             continue;
@@ -715,7 +717,7 @@ static void Poketrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *box
         sex = entry->sex;
         if (species == wk->iconSpecies[index][i] && form == wk->iconForms[index][i] && sex == wk->iconSexes[index][i]) {
             ClActor_SetVisible(wk->icons[index][i], TRUE);
-            Poketrade2D_UpdateIconObjMode(wk, column, i, pkm, isParty, index);
+            PokemonTrade2D_UpdateIconObjMode(wk, column, i, pkm, isParty, index);
         } else if (species != wk->iconSpecies[index][i] ||
                    (species == wk->iconSpecies[index][i] && form != wk->iconForms[index][i]) ||
                    (species == wk->iconSpecies[index][i] && sex != wk->iconSexes[index][i])) {
@@ -724,7 +726,7 @@ static void Poketrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *box
             wk->iconSpecies[index][i] = species;
             wk->iconForms[index][i] = form;
             wk->iconSexes[index][i] = sex;
-            Poketrade2D_GetGridCellPos(column, i, &pos);
+            PokemonTrade2D_GetGridCellPosition(column, i, &pos);
             ClActor_GetImageProxy(wk->icons[index][i], &proxy);
             box = PokemonTrade_GetColumnBox(column, wk);
             slot = PokemonTrade_GetColumnSlot(column, i);
@@ -745,19 +747,19 @@ static void Poketrade2D_CreateBoxIcon(PokemonTradeWork *wk, BoxSaveAccessor *box
                     (void *)((u32)G2S_GetOBJCharPtr() + ImageProxy_GetLocation(&proxy, NNS_G2D_VRAM_TYPE_2DSUB)),
                     0x200);
             }
-            Poketrade2D_UpdateIconObjMode(wk, column, i, pkm, isParty, index);
+            PokemonTrade2D_UpdateIconObjMode(wk, column, i, pkm, isParty, index);
             ClActor_SetPalette(wk->icons[index][i], PokeIcon_GetPaletteOfPkm(pkm), CLACT_VRAM_SUB);
             ClActor_SetAutoAnim(wk->icons[index][i], FALSE);
             ClActor_SetVisible(wk->icons[index][i], TRUE);
         }
-        if (!PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL) && Poketrade2D_IsBoxIconFiltered(wk, species)) {
+        if (!PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL) && PokemonTrade2D_IsBoxIconFiltered(wk, species)) {
             wk->iconMarked[index][i] = TRUE;
         }
     }
 }
 
 // The column of the strip at the left edge of the screen
-int Poketrade2D_GetScrollColumn(PokemonTradeWork *wk) {
+int PokemonTrade2D_GetScrollColumn(PokemonTradeWork *wk) {
     int x = wk->scrollX;
     int column;
 
@@ -784,8 +786,8 @@ int Poketrade2D_GetScrollColumn(PokemonTradeWork *wk) {
 }
 
 // Whether the cursor's column is on screen, and the third column on screen, where the cursor goes if not
-BOOL Poketrade2D_GetVisibleColumnRange(PokemonTradeWork *wk, int *column) {
-    int first = Poketrade2D_GetScrollColumn(wk);
+BOOL PokemonTrade2D_GetVisibleColumnRange(PokemonTradeWork *wk, int *column) {
+    int first = PokemonTrade2D_GetScrollColumn(wk);
     int last = first + 10;
 
     *column = first + 2;
@@ -808,9 +810,9 @@ BOOL Poketrade2D_GetVisibleColumnRange(PokemonTradeWork *wk, int *column) {
 }
 
 // Sets up the icons for the strip's scroll when the columns on screen changed, and places them
-void Poketrade2D_UpdateVisibleColumns(BoxSaveAccessor *boxes, PokemonTradeWork *wk, BOOL async) {
+void PokemonTrade2D_UpdateVisibleColumns(BoxSaveAccessor *boxes, PokemonTradeWork *wk, BOOL async) {
     int i, j;
-    int column = Poketrade2D_GetScrollColumn(wk);
+    int column = PokemonTrade2D_GetScrollColumn(wk);
 
     if (wk->firstColumn != column) {
         wk->firstColumn = column;
@@ -821,26 +823,26 @@ void Poketrade2D_UpdateVisibleColumns(BoxSaveAccessor *boxes, PokemonTradeWork *
             }
         }
         wk->unk1090 = column;
-        Poketrade2D_HideAllBoxIcons(wk);
+        PokemonTrade2D_HideAllBoxIcons(wk);
         for (i = 0; i < ICON_COLUMNS; i++) {
-            Poketrade2D_CreateBoxIcon(wk, boxes, column, Poketrade2D_WrapIndex12(wk->firstColumn + i), async);
+            PokemonTrade2D_CreateBoxIcon(wk, boxes, column, PokemonTrade2D_WrapIndex12(wk->firstColumn + i), async);
             column++;
             if (column >= wk->columnCount) {
                 column = 0;
             }
         }
     }
-    Poketrade2D_UpdateBoxIconPositions(wk);
+    PokemonTrade2D_UpdateBoxIconPositions(wk);
 }
 
 // Places the icons and their cursors where their columns are at the strip's scroll, lifting the one the cursor is on
-static void Poketrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
+static void PokemonTrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
     int i, j;
     int wrap = 0;
     int column = wk->firstColumn;
 
     for (i = 0; i < ICON_COLUMNS; i++) {
-        int index = Poketrade2D_WrapIndex12(wk->firstColumn + i);
+        int index = PokemonTrade2D_WrapIndex12(wk->firstColumn + i);
 
         if (column >= wk->columnCount) {
             column -= wk->columnCount;
@@ -849,7 +851,7 @@ static void Poketrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
         for (j = 0; j < COLUMN_ROWS; j++) {
             int y = j * 24 + 32;
             int x;
-            ClActorPos pos, markPos;
+            ClActorPos pos, markPosition;
 
             if (column == 0) {
                 x = 28;
@@ -862,8 +864,8 @@ static void Poketrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
             }
             pos.x = wrap + (x - wk->scrollX);
             pos.y = y;
-            markPos = pos;
-            if (PoketradeNego_IsMonPeerSelected(wk, column, j) && GCTX_HIDIsUsingTouch() == TRUE) {
+            markPosition = pos;
+            if (PokemonTradeNegotiation_IsMonPeerSelected(wk, column, j) && GCTX_HIDIsUsingTouch() == TRUE) {
                 pos.y -= 8;
                 ClActor_SetPriority(wk->icons[index][j], 11);
             } else {
@@ -871,7 +873,7 @@ static void Poketrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
             }
             ClActor_SetSurfacePos(wk->icons[index][j], &pos, CLACT_VRAM_SUB);
             if (wk->iconMarked[index][j]) {
-                wk->iconPos[index][j] = markPos;
+                wk->iconPos[index][j] = markPosition;
             }
             pos.y = y + 3;
             ClActor_SetSurfacePos(wk->iconCursors[index][j], &pos, CLACT_VRAM_SUB);
@@ -882,7 +884,7 @@ static void Poketrade2D_UpdateBoxIconPositions(PokemonTradeWork *wk) {
 
 // Copies the characters of the icons of a box's Pokémon, or of the party's after the last box, one box a call; the
 // first call allocates room for all of them
-void Poketrade2D_LoadBoxIconGfx(PokemonTradeWork *wk, int box) {
+void PokemonTrade2D_LoadBoxIconGfx(PokemonTradeWork *wk, int box) {
     ArcTool *arc;
     int i, slot;
     void *file;
@@ -920,11 +922,11 @@ void Poketrade2D_LoadBoxIconGfx(PokemonTradeWork *wk, int box) {
 }
 
 // The icon column that a column of the strip is set up in
-static int Poketrade2D_WrapIndex12(int column) {
+static int PokemonTrade2D_WrapIndex12(int column) {
     return column % ICON_COLUMNS;
 }
 
-static void Poketrade2D_HideAllBoxIcons(PokemonTradeWork *wk) {
+static void PokemonTrade2D_HideAllBoxIcons(PokemonTradeWork *wk) {
     int i, j;
 
     for (i = 0; i < ICON_COLUMNS; i++) {
@@ -936,8 +938,8 @@ static void Poketrade2D_HideAllBoxIcons(PokemonTradeWork *wk) {
 
 // The Pokémon icon at a point of the screen. If asked, the box and slot of its Pokémon, NULL if the icon shows none,
 // and the column of the strip, the row and the icon column it is in
-CellActor *Poketrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *box, int *slot, int *column, int *row,
-                                       int *index) {
+CellActor *PokemonTrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *box, int *slot, int *column,
+                                          int *row, int *index) {
     int i, j;
     int iconColumn;
 
@@ -972,10 +974,10 @@ CellActor *Poketrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *
 }
 
 // Sets up the trade demo's BGs 6 and 7 on the lower screen, with the graphics of the trade or of the other demo
-void Poketrade2D_SetupSummaryBgs(PokemonTradeWork *wk, BOOL other) {
+void PokemonTrade2D_SetupSummaryBgs(PokemonTradeWork *wk, BOOL other) {
     ArcTool *arc;
 
-    Poketrade2D_SetDisplayConfig(1);
+    PokemonTrade2D_SetDisplayConfig(1);
     wk->demoBGsCreated = TRUE;
     {
         BGSetup setup = { 0,
@@ -1031,7 +1033,7 @@ void Poketrade2D_SetupSummaryBgs(PokemonTradeWork *wk, BOOL other) {
     }
 }
 
-void Poketrade2D_ExitSummaryBgs(PokemonTradeWork *wk) {
+void PokemonTrade2D_ExitSummaryBgs(PokemonTradeWork *wk) {
     if (wk->demoBGsCreated) {
         GFL_BGSysFreeFilledChar(6, 1, 0);
         GFL_BGSysReleaseBG(6);
@@ -1041,16 +1043,16 @@ void Poketrade2D_ExitSummaryBgs(PokemonTradeWork *wk) {
 }
 
 // Sets up the VRAM and the cell actor system, with every BG hidden
-void Poketrade2D_InitDisplayAndClact(PokemonTradeWork *wk) {
+void PokemonTrade2D_InitDisplayAndCellActor(PokemonTradeWork *wk) {
     GFL_BGSysSetVRAMBanks(&sVRAMConfig);
     ClActSys_Create(&sClActSetup, &sVRAMConfig, wk->heapId);
-    Poketrade2D_SetDisplayConfig(0);
+    PokemonTrade2D_SetDisplayConfig(0);
     GFL_BGSysSetEnabledBGsA(0);
     GFL_BGSysSetEnabledBGsB(0);
 }
 
 // Sets up the upper screen's BGs 1 to 3, over the 3D of BG 0
-void Poketrade2D_SetupMainBgs(PokemonTradeWork *wk) {
+void PokemonTrade2D_SetupMainBgs(PokemonTradeWork *wk) {
     {
         BGSetup setup = { 0,
                           0,
@@ -1116,7 +1118,7 @@ void Poketrade2D_SetupMainBgs(PokemonTradeWork *wk) {
 }
 
 // The 3D system calls this once it is set up
-static void Poketrade2D_Setup3DRenderState(void) {
+static void PokemonTrade2D_Setup3DRenderState(void) {
     u32 i;
 
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
@@ -1134,7 +1136,7 @@ static void Poketrade2D_Setup3DRenderState(void) {
 }
 
 // Sets up the 3D system and the upper screen's camera
-void Poketrade2D_InitG3DSystem(PokemonTradeWork *wk) {
+void PokemonTrade2D_InitG3DSystem(PokemonTradeWork *wk) {
     // Nothing reads it, but the original's .rodata has these 16 zero bytes after the camera's vectors. Its type and
     // name are a guess: the eight colors that G3X_SetEdgeColorTable takes, which overlay 207's p_sta_sys.c sets in
     // the same place, just before G3X_EdgeMarking(FALSE), in a setup otherwise like this one. These four are declared
@@ -1146,7 +1148,7 @@ void Poketrade2D_InitG3DSystem(PokemonTradeWork *wk) {
     static const VecFx32 sCameraTarget = { 0, 0, 0 };
     static const VecFx32 sCameraUp = { 0, FX32_ONE, 0 };
 
-    GFL_G3DSysCreate(FALSE, 2, FALSE, 1, 0, HEAPID_TAIL(wk->heapId), Poketrade2D_Setup3DRenderState);
+    GFL_G3DSysCreate(FALSE, 2, FALSE, 1, 0, HEAPID_TAIL(wk->heapId), PokemonTrade2D_Setup3DRenderState);
     {
         HeapID heapId = HEAPID_TAIL(wk->heapId);
         VecFx32 up = { 0, FX32_ONE, 0 };
@@ -1162,7 +1164,7 @@ void Poketrade2D_InitG3DSystem(PokemonTradeWork *wk) {
 }
 
 // Sets up the lower screen's BGs
-void Poketrade2D_SetupSubBgs(PokemonTradeWork *wk) {
+void PokemonTrade2D_SetupSubBgs(PokemonTradeWork *wk) {
     {
         BGSetup setup = { 0,
                           0,
@@ -1243,7 +1245,7 @@ void Poketrade2D_SetupSubBgs(PokemonTradeWork *wk) {
     wk->subBGsCreated = TRUE;
 }
 
-void Poketrade2D_ExitSubBgs(PokemonTradeWork *wk) {
+void PokemonTrade2D_ExitSubBgs(PokemonTradeWork *wk) {
     if (wk->subBGsCreated == TRUE) {
         GFL_BGSysFreeFilledChar(4, 1, 0);
         GFL_BGSysFreeFilledChar(6, 1, 0);
@@ -1262,12 +1264,12 @@ static const BGSysLCDConfig sLCDConfigs[] = {
 };
 
 // Sets the display up for the trade, or for the trade demo
-void Poketrade2D_SetDisplayConfig(int config) {
+void PokemonTrade2D_SetDisplayConfig(int config) {
     GFL_BGSysSetLCDConfig(&sLCDConfigs[config]);
 }
 
 // Loads the sprites of the upper screen once
-void Poketrade2D_RegisterMarkerResources(PokemonTradeWork *wk) {
+void PokemonTrade2D_RegisterMarkerResources(PokemonTradeWork *wk) {
     if (wk->objRes[TRADE_OBJRES_CHAR_MAIN] == 0) {
         ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
 
@@ -1278,7 +1280,7 @@ void Poketrade2D_RegisterMarkerResources(PokemonTradeWork *wk) {
     }
 }
 
-void Poketrade2D_ReleaseMarkerResources(PokemonTradeWork *wk) {
+void PokemonTrade2D_ReleaseMarkerResources(PokemonTradeWork *wk) {
     if (wk->objRes[TRADE_OBJRES_CHAR_MAIN] != 0) {
         ClActSys_FreeChars(wk->objRes[TRADE_OBJRES_CHAR_MAIN]);
         ClActSys_FreePltt(wk->objRes[TRADE_OBJRES_PLTT_MAIN]);
@@ -1290,7 +1292,7 @@ void Poketrade2D_ReleaseMarkerResources(PokemonTradeWork *wk) {
 }
 
 // Loads the sprites of the lower screen, and shows the one at the bottom of the strip
-void Poketrade2D_RegisterIconSpriteResources(PokemonTradeWork *wk) {
+void PokemonTrade2D_RegisterIconSpriteResources(PokemonTradeWork *wk) {
     ClActorSetup setup;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
 
@@ -1309,7 +1311,7 @@ void Poketrade2D_RegisterIconSpriteResources(PokemonTradeWork *wk) {
     ClActor_SetVisible(wk->actors[2], TRUE);
 }
 
-void Poketrade2D_LoadMainPalette(PokemonTradeWork *wk) {
+void PokemonTrade2D_LoadMainPalette(PokemonTradeWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
 
     GFL_G2DIOLoadNSCRSync(arc, 29, 2, 0, CHAR_POS(wk->bg2Chars), 0, FALSE, wk->heapId);
@@ -1317,7 +1319,7 @@ void Poketrade2D_LoadMainPalette(PokemonTradeWork *wk) {
 }
 
 // Sets up the sprites of the two Pokémon traded, over the upper screen's panels, and the arrows between them
-void Poketrade2D_CreateTouchbarActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_CreateTouchbarActors(PokemonTradeWork *wk) {
     ArcTool *arc;
     BoxPkm *pkm0, *pkm1;
     ClActorSetup setup;
@@ -1373,7 +1375,7 @@ void Poketrade2D_CreateTouchbarActors(PokemonTradeWork *wk) {
 }
 
 // Places the icons of the two Pokémon, the one of the side picked raised unless they are level
-void Poketrade2D_PlaceTouchbarActors(PokemonTradeWork *wk, int side, BOOL level) {
+void PokemonTrade2D_PlaceTouchbarActors(PokemonTradeWork *wk, int side, BOOL level) {
     ClActorPos pos;
 
     if (level) {
@@ -1393,7 +1395,7 @@ void Poketrade2D_PlaceTouchbarActors(PokemonTradeWork *wk, int side, BOOL level)
     }
 }
 
-void Poketrade2D_DeleteTouchbarActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteTouchbarActors(PokemonTradeWork *wk) {
     if (wk->actors[3] != NULL) {
         ClActor_Delete(wk->actors[3]);
     }
@@ -1421,14 +1423,14 @@ void Poketrade2D_DeleteTouchbarActors(PokemonTradeWork *wk) {
 }
 
 // Where the windows of the letters of the search by initial go, in tiles
-static u32 sInitialWindowPos[][2] = {
+static u32 sInitialWindowPosition[][2] = {
     { 1, 9 },   { 4, 9 },   { 7, 9 },  { 10, 9 }, { 13, 9 },  { 16, 9 },  { 19, 9 },  { 22, 9 },  { 25, 9 },
     { 28, 9 },  { 1, 12 },  { 4, 12 }, { 7, 12 }, { 10, 12 }, { 13, 12 }, { 16, 12 }, { 19, 12 }, { 22, 12 },
     { 25, 12 }, { 28, 12 }, { 1, 15 }, { 4, 15 }, { 7, 15 },  { 10, 15 }, { 13, 15 }, { 16, 15 },
 };
 
 // Opens the search by initial: its screen, and a window for each letter
-void Poketrade2D_LoadSubScreenGfx(PokemonTradeWork *wk) {
+void PokemonTrade2D_LoadSubScreenGfx(PokemonTradeWork *wk) {
     ArcTool *arc;
     int i;
 
@@ -1441,11 +1443,11 @@ void Poketrade2D_LoadSubScreenGfx(PokemonTradeWork *wk) {
     GFL_BGSysMoveBG(6, BG_MOVE_SET_X, -4);
     GFL_ArcToolFree(arc);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    for (i = 0; i < NELEMS(sInitialWindowPos); i++) {
+    for (i = 0; i < NELEMS(sInitialWindowPosition); i++) {
         wk->initialWindows[i] =
-            BmpWin_CreateDynamic(6, sInitialWindowPos[i][0], sInitialWindowPos[i][1], 2, 2, 14, FALSE);
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_A + i, wk->drawStr);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->initialWindows[i]), 0, 0, wk->drawStr, wk->font);
+            BmpWin_CreateDynamic(6, sInitialWindowPosition[i][0], sInitialWindowPosition[i][1], 2, 2, 14, FALSE);
+        GFL_MsgDataLoadStrbuf(wk->msgData, PokemonTrade_Text_A + i, wk->drawString);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->initialWindows[i]), 0, 0, wk->drawString, wk->font);
         BmpWin_FlushMap(wk->initialWindows[i]);
         BmpWin_FlushChar(wk->initialWindows[i]);
     }
@@ -1455,7 +1457,7 @@ void Poketrade2D_LoadSubScreenGfx(PokemonTradeWork *wk) {
 }
 
 // Closes the search by initial
-void Poketrade2D_ClearSubScreen(PokemonTradeWork *wk) {
+void PokemonTrade2D_ClearSubScreen(PokemonTradeWork *wk) {
     int i;
 
     GFL_BGSysSetBGEnabled(4, FALSE);
@@ -1479,7 +1481,7 @@ void Poketrade2D_ClearSubScreen(PokemonTradeWork *wk) {
 }
 
 // Shows the icon of a Pokémon's held item, a letter for mail, over a side's panel or, for side 2, the summary
-void Poketrade2D_CreateMarkingIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
+void PokemonTrade2D_CreateMarkingIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
     PokemonTradeSprite *sprite = &wk->infoIcons[0];
     UIObjResSetup setup;
     int x, y;
@@ -1527,7 +1529,7 @@ void Poketrade2D_CreateMarkingIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm
     }
 }
 
-void Poketrade2D_DeleteMarkingIcon(PokemonTradeSprite *sprite) {
+void PokemonTrade2D_DeleteMarkingIcon(PokemonTradeSprite *sprite) {
     if (sprite->actor != NULL) {
         ClActor_Delete(sprite->actor);
         UIObjRes_Free(&sprite->res);
@@ -1537,7 +1539,7 @@ void Poketrade2D_DeleteMarkingIcon(PokemonTradeSprite *sprite) {
 
 // Shows the Pokérus icon of a Pokémon that has it, over a side's panel or in the summary, or the icon of a Pokémon
 // that had it
-void Poketrade2D_CreatePokerusIcon(PokemonTradeWork *wk, int side, BOOL summary, PartyPkm *pkm) {
+void PokemonTrade2D_CreatePokerusIcon(PokemonTradeWork *wk, int side, BOOL summary, PartyPkm *pkm) {
     PokemonTradeSprite *sprite = &wk->infoIcons[1];
     UIObjResSetup setup;
     BOOL pokerus = pokerusDuration(pkm);
@@ -1552,7 +1554,7 @@ void Poketrade2D_CreatePokerusIcon(PokemonTradeWork *wk, int side, BOOL summary,
     }
     if (!pokerus) {
         if (!summary) {
-            Poketrade2D_CreateCuredPokerusIcon(wk, side, pkm);
+            PokemonTrade2D_CreateCuredPokerusIcon(wk, side, pkm);
         }
         return;
     }
@@ -1580,13 +1582,13 @@ void Poketrade2D_CreatePokerusIcon(PokemonTradeWork *wk, int side, BOOL summary,
 }
 
 // Shows the icon of a Pokémon that had Pokérus over a side's panel
-static void Poketrade2D_CreateCuredPokerusIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
+static void PokemonTrade2D_CreateCuredPokerusIcon(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
     PokemonTradeSprite *sprite = &wk->infoIcons[2];
     UIObjResSetup setup;
     BOOL cured = pokeHasPkrs(pkm);
 
     if (cured) {
-        // The same test of an existing icon as Poketrade2D_CreatePokerusIcon's, though it can only be shown here
+        // The same test of an existing icon as PokemonTrade2D_CreatePokerusIcon's, though it can only be shown here
         if (sprite->actor != NULL) {
             if (!cured) {
                 ClActor_SetVisible(sprite->actor, FALSE);
@@ -1618,7 +1620,7 @@ enum {
 
 // Shows the icons of a Pokémon's markings in the summary, each lit if it is set, and the rare and Pokérus flags,
 // which show only when set. An egg shows no rare flag
-void Poketrade2D_CreateSummaryIcons(PokemonTradeWork *wk, PartyPkm *pkm, BOOL isEgg) {
+void PokemonTrade2D_CreateSummaryIcons(PokemonTradeWork *wk, PartyPkm *pkm, BOOL isEgg) {
     u32 marks = PokeParty_GetParam(pkm, PKM_PARAM_MARKINGS, NULL);
     UIObjResSetup setup;
     u32 xs[] = { 25, 26, 27, 28, 29, 30, 20, 21 };
@@ -1677,7 +1679,7 @@ void Poketrade2D_CreateSummaryIcons(PokemonTradeWork *wk, PartyPkm *pkm, BOOL is
     }
 }
 
-void Poketrade2D_DeleteSummaryIcons(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteSummaryIcons(PokemonTradeWork *wk) {
     TradeMarkIcons *marks = &wk->markIcons;
     int i;
 
@@ -1694,101 +1696,101 @@ void Poketrade2D_DeleteSummaryIcons(PokemonTradeWork *wk) {
 }
 
 // Loads the box palette into a BG palette slot, with the colours of the UI's last four after it
-void Poketrade2D_UploadWindowPalette(PokemonTradeWork *wk, u32 palette, u32 type) {
+void PokemonTrade2D_UploadWindowPalette(PokemonTradeWork *wk, u32 palette, u32 type) {
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, type, palette * 32, 32, wk->heapId);
     GFL_G2DIOLoadNCLR(getUINarcIdx(), 31, type, 0x1c, palette * 32 + 0x1c, 4, wk->heapId);
 }
 
-void Poketrade2D_DeleteOfferIconActor(PokemonTradeWork *wk, int side, int index) {
-    if (wk->negoIcons[side][index] != NULL) {
-        ClActor_Delete(wk->negoIcons[side][index]);
-        wk->negoIcons[side][index] = NULL;
-        ClActSys_FreeChars(wk->negoIconChars[side][index]);
+void PokemonTrade2D_DeleteOfferIconActor(PokemonTradeWork *wk, int side, int index) {
+    if (wk->negotiationIcons[side][index] != NULL) {
+        ClActor_Delete(wk->negotiationIcons[side][index]);
+        wk->negotiationIcons[side][index] = NULL;
+        ClActSys_FreeChars(wk->negotiationIconChars[side][index]);
     }
 }
 
-void Poketrade2D_SetOfferIconsVisible(PokemonTradeWork *wk, int side, BOOL visible) {
+void PokemonTrade2D_SetOfferIconsVisible(PokemonTradeWork *wk, int side, BOOL visible) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (wk->negoIcons[side][i] != NULL) {
-            ClActor_SetVisible(wk->negoIcons[side][i], visible);
+        if (wk->negotiationIcons[side][i] != NULL) {
+            ClActor_SetVisible(wk->negotiationIcons[side][i], visible);
         }
     }
 }
 
 // Where the icons of the Pokémon of a negotiation go, for each side: in the row on the main screen, and on the sub
 // screen's panels
-static const u32 sNegoIconPosMain[6][2] = {
+static const u32 sNegotiationIconPositionMain[6][2] = {
     { 32, 96 }, { 64, 96 }, { 96, 96 }, { 168, 96 }, { 200, 96 }, { 232, 96 },
 };
-static const u32 sNegoIconPosSub[6][2] = {
+static const u32 sNegotiationIconPositionSub[6][2] = {
     { 24, 46 }, { 24, 94 }, { 24, 142 }, { 152, 46 }, { 152, 94 }, { 152, 142 },
 };
 
 // Sets up the icon of a Pokémon offered in a negotiation, in the row of the main screen or on the sub screen's panel
-void Poketrade2D_CreateOfferIconActor(PokemonTradeWork *wk, int side, int index, PartyPkm *pkm, BOOL onMain,
-                                      BOOL visible) {
+void PokemonTrade2D_CreateOfferIconActor(PokemonTradeWork *wk, int side, int index, PartyPkm *pkm, BOOL onMain,
+                                         BOOL visible) {
     BoxPkm *boxPkm = PokeParty_GetBoxPkm(pkm);
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, wk->heapId);
     ClActorSetup setup;
     u32 vramType;
 
-    Poketrade2D_DeleteOfferIconActor(wk, side, index);
+    PokemonTrade2D_DeleteOfferIconActor(wk, side, index);
     if (onMain) {
-        setup.x = sNegoIconPosMain[side * 3 + index][0];
-        setup.y = sNegoIconPosMain[side * 3 + index][1];
+        setup.x = sNegotiationIconPositionMain[side * 3 + index][0];
+        setup.y = sNegotiationIconPositionMain[side * 3 + index][1];
         vramType = CLACT_VRAM_MAIN;
     } else {
-        setup.x = sNegoIconPosSub[side * 3 + index][0];
-        setup.y = sNegoIconPosSub[side * 3 + index][1];
+        setup.x = sNegotiationIconPositionSub[side * 3 + index][0];
+        setup.y = sNegotiationIconPositionSub[side * 3 + index][1];
         vramType = CLACT_VRAM_SUB;
     }
     setup.sequence = 1;
     setup.priority = 16;
     setup.bgPriority = 1;
-    wk->negoIconChars[side][index] =
+    wk->negotiationIconChars[side][index] =
         ClActSys_LoadChars(arc, PokeIcon_GetFileOfPkm(boxPkm), FALSE, vramType, wk->heapId);
-    wk->negoIcons[side][index] =
-        ClActor_Create(wk->clactUnit, wk->negoIconChars[side][index], wk->objRes[TRADE_OBJRES_PLTT_NEGO],
-                       wk->objRes[TRADE_OBJRES_CELL_NEGO], &setup, vramType, wk->heapId);
-    ClActor_SetPalette(wk->negoIcons[side][index], PokeIcon_GetPaletteOfPkm(boxPkm), CLACT_VRAM_SUB);
-    ClActor_SetAutoAnim(wk->negoIcons[side][index], FALSE);
-    ClActor_SetVisible(wk->negoIcons[side][index], visible);
+    wk->negotiationIcons[side][index] =
+        ClActor_Create(wk->clactUnit, wk->negotiationIconChars[side][index], wk->objRes[TRADE_OBJRES_PLTT_NEGOTIATION],
+                       wk->objRes[TRADE_OBJRES_CELL_NEGOTIATION], &setup, vramType, wk->heapId);
+    ClActor_SetPalette(wk->negotiationIcons[side][index], PokeIcon_GetPaletteOfPkm(boxPkm), CLACT_VRAM_SUB);
+    ClActor_SetAutoAnim(wk->negotiationIcons[side][index], FALSE);
+    ClActor_SetVisible(wk->negotiationIcons[side][index], visible);
     GFL_ArcToolFree(arc);
 }
 
 // Places the icons on the panels of a negotiation, the one picked raised
-void Poketrade2D_UpdateOfferIconHighlight(PokemonTradeWork *wk, int side, int index) {
+void PokemonTrade2D_UpdateOfferIconHighlight(PokemonTradeWork *wk, int side, int index) {
     int i, j;
     ClActorPos pos;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            if (wk->negoIcons[i][j] != NULL) {
-                pos.x = sNegoIconPosSub[i * 3 + j][0];
-                pos.y = sNegoIconPosSub[i * 3 + j][1];
+            if (wk->negotiationIcons[i][j] != NULL) {
+                pos.x = sNegotiationIconPositionSub[i * 3 + j][0];
+                pos.y = sNegotiationIconPositionSub[i * 3 + j][1];
                 if (i == side && j == index) {
                     pos.y -= 4;
                 }
-                ClActor_SetSurfacePos(wk->negoIcons[i][j], &pos, CLACT_VRAM_SUB);
+                ClActor_SetSurfacePos(wk->negotiationIcons[i][j], &pos, CLACT_VRAM_SUB);
             }
         }
     }
 }
 
-void Poketrade2D_DeleteAllOfferIconActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteAllOfferIconActors(PokemonTradeWork *wk) {
     int j, i;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            Poketrade2D_DeleteOfferIconActor(wk, i, j);
+            PokemonTrade2D_DeleteOfferIconActor(wk, i, j);
         }
     }
 }
 
 // Makes the copy of an icon that the stylus carries
-void Poketrade2D_CreateFloatingIconActor(PokemonTradeWork *wk, int column, int row, int x, int y, BoxPkm *pkm) {
+void PokemonTrade2D_CreateFloatingIconActor(PokemonTradeWork *wk, int column, int row, int x, int y, BoxPkm *pkm) {
     ClActorSetup setup;
 
     setup.x = x;
@@ -1802,19 +1804,19 @@ void Poketrade2D_CreateFloatingIconActor(PokemonTradeWork *wk, int column, int r
 }
 
 // Lets the carried icon go: it flies on in the direction the stylus moved it and curves off to the upper left
-void Poketrade2D_StartIconFlight(PokemonTradeWork *wk) {
+void PokemonTrade2D_StartIconFlight(PokemonTradeWork *wk) {
     ClActorPos pos;
     VecFx32 points[4];
     fx32 x, y, dx, dy, length;
 
     ClActor_GetSurfacePos(wk->actors[9], &pos, CLACT_VRAM_SUB);
-    dx = (pos.x - wk->heldPrevPos.x) * FX32_ONE;
-    dy = (pos.y - wk->heldPrevPos.y) * FX32_ONE;
+    dx = (pos.x - wk->heldPreviousPosition.x) * FX32_ONE;
+    dy = (pos.y - wk->heldPreviousPosition.y) * FX32_ONE;
     points[0].x = pos.x * FX32_ONE;
     points[0].y = pos.y * FX32_ONE;
     points[0].z = 0;
-    points[1].x = (pos.x * 2 - wk->heldPrevPos.x) * FX32_ONE;
-    points[1].y = (pos.y * 2 - wk->heldPrevPos.y) * FX32_ONE;
+    points[1].x = (pos.x * 2 - wk->heldPreviousPosition.x) * FX32_ONE;
+    points[1].y = (pos.y * 2 - wk->heldPreviousPosition.y) * FX32_ONE;
     points[1].z = 0;
     points[3].x = FX32_CONST(28);
     points[3].y = 0;
@@ -1825,12 +1827,12 @@ void Poketrade2D_StartIconFlight(PokemonTradeWork *wk) {
     points[2].x = x + FX_Mul(dx, length);
     points[2].y = y + FX_Mul(dy, length);
     points[2].z = 0;
-    Poketrade2D_InitBezierCurve(&wk->curve, &points[0], &points[1], &points[2], &points[3], 19);
+    PokemonTrade2D_InitBezierCurve(&wk->curve, &points[0], &points[1], &points[2], &points[3], 19);
     wk->curveTimer = 21;
 }
 
 // Moves the icon that was let go along its curve; TRUE when its flight is over
-BOOL Poketrade2D_UpdateIconFlight(PokemonTradeWork *wk) {
+BOOL PokemonTrade2D_UpdateIconFlight(PokemonTradeWork *wk) {
     ClActorPos pos;
 
     if (wk->curveTimer != 0) {
@@ -1843,9 +1845,9 @@ BOOL Poketrade2D_UpdateIconFlight(PokemonTradeWork *wk) {
             wk->curveTimer = 1;
         }
         if (wk->curveTimer == 1) {
-            Poketrade2D_DeleteFloatingIconActor(wk);
+            PokemonTrade2D_DeleteFloatingIconActor(wk);
         } else {
-            Poketrade2D_StepBezierCurve(&wk->curve);
+            PokemonTrade2D_StepBezierCurve(&wk->curve);
             pos.x = wk->curve.pos.x / FX32_ONE;
             pos.y = wk->curve.pos.y / FX32_ONE;
             ClActor_SetSurfacePos(wk->actors[9], &pos, CLACT_VRAM_SUB);
@@ -1854,20 +1856,20 @@ BOOL Poketrade2D_UpdateIconFlight(PokemonTradeWork *wk) {
     return FALSE;
 }
 
-void Poketrade2D_DeleteFloatingIconActor(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteFloatingIconActor(PokemonTradeWork *wk) {
     if (wk->actors[9] != NULL) {
         ClActor_Delete(wk->actors[9]);
         wk->actors[9] = NULL;
     }
 }
 
-void Poketrade2D_SetupSubBlend(PokemonTradeWork *wk) {
+void PokemonTrade2D_SetupSubBlend(PokemonTradeWork *wk) {
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3,
                        8, 8);
 }
 
 // Shows a stamp's button, under the lower screen's panels
-void Poketrade2D_CreateMarkerActor(PokemonTradeWork *wk, int index) {
+void PokemonTrade2D_CreateMarkerActor(PokemonTradeWork *wk, int index) {
     ClActorSetup setup;
 
     if (wk->stampButtons[index] == NULL) {
@@ -1884,11 +1886,11 @@ void Poketrade2D_CreateMarkerActor(PokemonTradeWork *wk, int index) {
     ClActor_SetVisible(wk->stampButtons[index], TRUE);
 }
 
-void Poketrade2D_SetMarkerActorVisible(PokemonTradeWork *wk, int index, BOOL visible) {
+void PokemonTrade2D_SetMarkerActorVisible(PokemonTradeWork *wk, int index, BOOL visible) {
     ClActor_SetVisible(wk->stampButtons[index], visible);
 }
 
-void Poketrade2D_DeleteMarkerActor(PokemonTradeWork *wk, int index) {
+void PokemonTrade2D_DeleteMarkerActor(PokemonTradeWork *wk, int index) {
     if (wk->stampButtons[index] != NULL) {
         ClActor_Delete(wk->stampButtons[index]);
         wk->stampButtons[index] = NULL;
@@ -1896,12 +1898,12 @@ void Poketrade2D_DeleteMarkerActor(PokemonTradeWork *wk, int index) {
 }
 
 // Plays the animation of a stamp's button being pressed
-void Poketrade2D_SetMarkerActorAnim(PokemonTradeWork *wk, u32 index) {
+void PokemonTrade2D_SetMarkerActorAnim(PokemonTradeWork *wk, u32 index) {
     ClActor_SetSequence(wk->stampButtons[index], index + 15);
 }
 
 // Shows a stamp in a side's balloon
-void Poketrade2D_CreateMarkerButtonActor(PokemonTradeWork *wk, u32 index, int side) {
+void PokemonTrade2D_CreateMarkerButtonActor(PokemonTradeWork *wk, u32 index, int side) {
     ClActorSetup setup;
 
     setup.x = side * 206 + 8;
@@ -1931,7 +1933,7 @@ void Poketrade2D_CreateMarkerButtonActor(PokemonTradeWork *wk, u32 index, int si
     }
 }
 
-void Poketrade2D_DeleteMarkerButtonPair(PokemonTradeWork *wk, int side) {
+void PokemonTrade2D_DeleteMarkerButtonPair(PokemonTradeWork *wk, int side) {
     if (wk->stamps[side * 2 + 1] != NULL) {
         ClActor_Delete(wk->stamps[side * 2 + 1]);
         wk->stamps[side * 2 + 1] = NULL;
@@ -1943,44 +1945,45 @@ void Poketrade2D_DeleteMarkerButtonPair(PokemonTradeWork *wk, int side) {
 }
 
 // Puts the cursor on one of the six panels of a negotiation's Pokémon, or hides it for -1
-void Poketrade2D_MovePickedIconActor(PokemonTradeWork *wk, int cursor) {
+void PokemonTrade2D_MovePickedIconActor(PokemonTradeWork *wk, int cursor) {
     ClActorPos positions[] = {
         { 64, 48 }, { 64, 96 }, { 64, 144 }, { 192, 48 }, { 192, 96 }, { 192, 144 },
     };
     ClActorSetup setup;
 
     if (cursor == -1) {
-        if (wk->negoCursor != NULL) {
-            ClActor_SetVisible(wk->negoCursor, FALSE);
+        if (wk->negotiationCursor != NULL) {
+            ClActor_SetVisible(wk->negotiationCursor, FALSE);
         }
         return;
     }
-    if (wk->negoCursor == NULL) {
+    if (wk->negotiationCursor == NULL) {
         setup.x = 64;
         setup.y = 48;
         setup.sequence = 23;
         setup.priority = 0;
         setup.bgPriority = 1;
-        wk->negoCursor =
+        wk->negotiationCursor =
             ClActor_Create(wk->clactUnit, wk->objRes[TRADE_OBJRES_CHAR_SUB], wk->objRes[TRADE_OBJRES_PLTT_SUB],
                            wk->objRes[TRADE_OBJRES_CELL_SUB], &setup, CLACT_VRAM_SUB, wk->heapId);
     }
-    ClActor_SetAutoAnim(wk->negoCursor, TRUE);
-    ClActor_SetVisible(wk->negoCursor, TRUE);
-    ClActor_SetSurfacePos(wk->negoCursor, &positions[cursor], CLACT_VRAM_SUB);
+    ClActor_SetAutoAnim(wk->negotiationCursor, TRUE);
+    ClActor_SetVisible(wk->negotiationCursor, TRUE);
+    ClActor_SetSurfacePos(wk->negotiationCursor, &positions[cursor], CLACT_VRAM_SUB);
 }
 
-void Poketrade2D_DeletePickedIconActor(PokemonTradeWork *wk) {
-    if (wk->negoCursor != NULL) {
-        ClActor_Delete(wk->negoCursor);
-        wk->negoCursor = NULL;
+void PokemonTrade2D_DeletePickedIconActor(PokemonTradeWork *wk) {
+    if (wk->negotiationCursor != NULL) {
+        ClActor_Delete(wk->negotiationCursor);
+        wk->negotiationCursor = NULL;
     }
 }
 
 // Slides the panels of a negotiation in, each side from its edge, 4 pixels a frame; TRUE when they are in
-BOOL Poketrade2D_StepCursorSlide(PokemonTradeWork *wk) {
+BOOL PokemonTrade2D_StepCursorSlide(PokemonTradeWork *wk) {
     // The 4 of the file's .rodata, though its reads fold. Whose it is is a guess: as the 4 of
-    // Poketrade2D_UpdateOfferIconHighlight's icon raise it gives the same layout, but this is the 4 the file uses most
+    // PokemonTrade2D_UpdateOfferIconHighlight's icon raise it gives the same layout, but this is the 4 the file uses
+    // most
     static const int speed = 4;
     ClActorPos pos, leftPos, rightPos;
     int i;
@@ -1991,26 +1994,26 @@ BOOL Poketrade2D_StepCursorSlide(PokemonTradeWork *wk) {
         return TRUE;
     }
     for (i = 0; i < 8; i++) {
-        ClActor_GetSurfacePos(wk->negoPanels[i], &pos, CLACT_VRAM_SUB);
+        ClActor_GetSurfacePos(wk->negotiationPanels[i], &pos, CLACT_VRAM_SUB);
         if (i / 4) {
             pos.x += speed;
         } else {
             pos.x -= speed;
         }
-        ClActor_SetSurfacePos(wk->negoPanels[i], &pos, CLACT_VRAM_SUB);
+        ClActor_SetSurfacePos(wk->negotiationPanels[i], &pos, CLACT_VRAM_SUB);
     }
     for (i = 0; i < 3; i++) {
-        if (wk->negoIcons[0][i] != NULL) {
-            ClActor_GetSurfacePos(wk->negoIcons[0][i], &leftPos, CLACT_VRAM_SUB);
+        if (wk->negotiationIcons[0][i] != NULL) {
+            ClActor_GetSurfacePos(wk->negotiationIcons[0][i], &leftPos, CLACT_VRAM_SUB);
             leftPos.x -= speed;
-            ClActor_SetSurfacePos(wk->negoIcons[0][i], &leftPos, CLACT_VRAM_SUB);
+            ClActor_SetSurfacePos(wk->negotiationIcons[0][i], &leftPos, CLACT_VRAM_SUB);
         }
     }
     for (i = 0; i < 3; i++) {
-        if (wk->negoIcons[1][i] != NULL) {
-            ClActor_GetSurfacePos(wk->negoIcons[1][i], &rightPos, CLACT_VRAM_SUB);
+        if (wk->negotiationIcons[1][i] != NULL) {
+            ClActor_GetSurfacePos(wk->negotiationIcons[1][i], &rightPos, CLACT_VRAM_SUB);
             rightPos.x += speed;
-            ClActor_SetSurfacePos(wk->negoIcons[1][i], &rightPos, CLACT_VRAM_SUB);
+            ClActor_SetSurfacePos(wk->negotiationIcons[1][i], &rightPos, CLACT_VRAM_SUB);
         }
     }
     GFL_BGSysMoveBG(5, BG_MOVE_SET_X, -wk->panelSlide);
@@ -2019,33 +2022,33 @@ BOOL Poketrade2D_StepCursorSlide(PokemonTradeWork *wk) {
 }
 
 // Moves the panels of a negotiation and their icons off the screen, each side past its edge, for them to slide in
-static void Poketrade2D_SetCursorSlidePositions(PokemonTradeWork *wk) {
+static void PokemonTrade2D_SetCursorSlidePositions(PokemonTradeWork *wk) {
     ClActorPos pos, leftPos, rightPos;
     int i;
 
     for (i = 0; i < 8; i++) {
-        ClActor_GetSurfacePos(wk->negoPanels[i], &pos, CLACT_VRAM_SUB);
+        ClActor_GetSurfacePos(wk->negotiationPanels[i], &pos, CLACT_VRAM_SUB);
         if (i / 4) {
             pos.x -= 128;
-            ClActor_SetBgPriority(wk->negoPanels[i], 3);
+            ClActor_SetBgPriority(wk->negotiationPanels[i], 3);
         } else {
             pos.x += 128;
         }
-        ClActor_SetSurfacePos(wk->negoPanels[i], &pos, CLACT_VRAM_SUB);
+        ClActor_SetSurfacePos(wk->negotiationPanels[i], &pos, CLACT_VRAM_SUB);
     }
     for (i = 0; i < 3; i++) {
-        if (wk->negoIcons[0][i] != NULL) {
-            ClActor_GetSurfacePos(wk->negoIcons[0][i], &leftPos, CLACT_VRAM_SUB);
+        if (wk->negotiationIcons[0][i] != NULL) {
+            ClActor_GetSurfacePos(wk->negotiationIcons[0][i], &leftPos, CLACT_VRAM_SUB);
             leftPos.x += 128;
-            ClActor_SetSurfacePos(wk->negoIcons[0][i], &leftPos, CLACT_VRAM_SUB);
+            ClActor_SetSurfacePos(wk->negotiationIcons[0][i], &leftPos, CLACT_VRAM_SUB);
         }
     }
     for (i = 0; i < 3; i++) {
-        if (wk->negoIcons[1][i] != NULL) {
-            ClActor_GetSurfacePos(wk->negoIcons[1][i], &rightPos, CLACT_VRAM_SUB);
+        if (wk->negotiationIcons[1][i] != NULL) {
+            ClActor_GetSurfacePos(wk->negotiationIcons[1][i], &rightPos, CLACT_VRAM_SUB);
             rightPos.x -= 128;
-            ClActor_SetSurfacePos(wk->negoIcons[1][i], &rightPos, CLACT_VRAM_SUB);
-            ClActor_SetBgPriority(wk->negoIcons[1][i], 3);
+            ClActor_SetSurfacePos(wk->negotiationIcons[1][i], &rightPos, CLACT_VRAM_SUB);
+            ClActor_SetBgPriority(wk->negotiationIcons[1][i], 3);
         }
     }
     GFL_BGSysSetBGPriority(4, 2);
@@ -2053,7 +2056,7 @@ static void Poketrade2D_SetCursorSlidePositions(PokemonTradeWork *wk) {
 }
 
 // Sets up the lower screen's BGs for a negotiation, with its panels off the screen
-void Poketrade2D_SetupCursorBg(PokemonTradeWork *wk) {
+void PokemonTrade2D_SetupCursorBg(PokemonTradeWork *wk) {
     ArcTool *arc;
 
     wk->cursorImage = LoadCursorImageEndOfHeap(6, 15, 0, wk->heapId);
@@ -2086,13 +2089,13 @@ void Poketrade2D_SetupCursorBg(PokemonTradeWork *wk) {
     GFL_G2DIOLoadNSCRSync(arc, 11, 2, 0, CHAR_POS(wk->bg2Chars), 0, FALSE, wk->heapId);
     GFL_ArcToolFree(arc);
     wk->panelSlide = 0;
-    Poketrade2D_SetCursorSlidePositions(wk);
+    PokemonTrade2D_SetCursorSlidePositions(wk);
     GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 |
                             GX_PLANEMASK_OBJ);
 }
 
 // Sets up the panels of a negotiation: their bitmaps, the characters they are copied to, and their sprites
-void Poketrade2D_CreateOfferWindows(PokemonTradeWork *wk) {
+void PokemonTrade2D_CreateOfferWindows(PokemonTradeWork *wk) {
     ClActorPos positions[] = {
         { 96, 32 }, { 104, 64 }, { 104, 112 }, { 104, 160 }, { 224, 32 }, { 232, 64 }, { 232, 112 }, { 232, 160 },
     };
@@ -2100,11 +2103,11 @@ void Poketrade2D_CreateOfferWindows(PokemonTradeWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
     int i;
 
-    wk->negoPanelPltt = ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0x1c0, 0, 1, wk->heapId);
-    wk->negoPanelCells = ClActSys_LoadCellAnims(arc, 2, 1, wk->heapId);
+    wk->negotiationPanelPltt = ClActSys_LoadPlttRange(arc, 0, CLACT_VRAM_SUB, 0x1c0, 0, 1, wk->heapId);
+    wk->negotiationPanelCells = ClActSys_LoadCellAnims(arc, 2, 1, wk->heapId);
     for (i = 0; i < 8; i++) {
-        wk->negoBitmaps[i] = GFL_BitmapCreate(16, 6, 32, wk->heapId);
-        wk->negoPanelChars[i] = ClActSys_LoadChars(arc, 3, FALSE, CLACT_VRAM_SUB, wk->heapId);
+        wk->negotiationBitmaps[i] = GFL_BitmapCreate(16, 6, 32, wk->heapId);
+        wk->negotiationPanelChars[i] = ClActSys_LoadChars(arc, 3, FALSE, CLACT_VRAM_SUB, wk->heapId);
     }
     for (i = 0; i < 8; i++) {
         setup.x = positions[i].x;
@@ -2112,56 +2115,56 @@ void Poketrade2D_CreateOfferWindows(PokemonTradeWork *wk) {
         setup.sequence = 0;
         setup.priority = 0;
         setup.bgPriority = 1;
-        wk->negoPanels[i] = ClActor_Create(wk->clactUnit, wk->negoPanelChars[i], wk->negoPanelPltt, wk->negoPanelCells,
-                                           &setup, CLACT_VRAM_SUB, wk->heapId);
-        ClActor_SetVisible(wk->negoPanels[i], TRUE);
+        wk->negotiationPanels[i] = ClActor_Create(wk->clactUnit, wk->negotiationPanelChars[i], wk->negotiationPanelPltt,
+                                                  wk->negotiationPanelCells, &setup, CLACT_VRAM_SUB, wk->heapId);
+        ClActor_SetVisible(wk->negotiationPanels[i], TRUE);
     }
     GFL_ArcToolFree(arc);
 }
 
-void Poketrade2D_DeleteOfferWindowActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteOfferWindowActors(PokemonTradeWork *wk) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        if (wk->negoPanels[i] != NULL) {
-            ClActor_Delete(wk->negoPanels[i]);
-            wk->negoPanels[i] = NULL;
-            GFL_BitmapFree(wk->negoBitmaps[i]);
-            wk->negoBitmaps[i] = NULL;
-            ClActSys_FreeChars(wk->negoPanelChars[i]);
-            wk->negoPanelChars[i] = 0;
+        if (wk->negotiationPanels[i] != NULL) {
+            ClActor_Delete(wk->negotiationPanels[i]);
+            wk->negotiationPanels[i] = NULL;
+            GFL_BitmapFree(wk->negotiationBitmaps[i]);
+            wk->negotiationBitmaps[i] = NULL;
+            ClActSys_FreeChars(wk->negotiationPanelChars[i]);
+            wk->negotiationPanelChars[i] = 0;
         }
     }
-    if (wk->negoPanelPltt != 0) {
-        ClActSys_FreePltt(wk->negoPanelPltt);
-        wk->negoPanelPltt = 0;
+    if (wk->negotiationPanelPltt != 0) {
+        ClActSys_FreePltt(wk->negotiationPanelPltt);
+        wk->negotiationPanelPltt = 0;
     }
 #ifdef BUGFIX
-    if (wk->negoPanelCells != 0) {
-        ClActSys_FreeCellAnims(wk->negoPanelCells);
-        wk->negoPanelCells = 0;
+    if (wk->negotiationPanelCells != 0) {
+        ClActSys_FreeCellAnims(wk->negotiationPanelCells);
+        wk->negotiationPanelCells = 0;
     }
 #else
     // BUG: This tests the palette again, freed just above, so the cells are never freed, and it would free a panel's
     // characters
-    if (wk->negoPanelPltt != 0) {
-        ClActSys_FreeCellAnims(wk->negoPanelChars[2]);
-        wk->negoPanelPltt = 0;
+    if (wk->negotiationPanelPltt != 0) {
+        ClActSys_FreeCellAnims(wk->negotiationPanelChars[2]);
+        wk->negotiationPanelPltt = 0;
     }
 #endif
 }
 
 // Copies the bitmaps of the panels of a negotiation to their characters, which take the 8 tiles of a row of the
 // bitmap two rows apart
-void Poketrade2D_UpdateOfferWindowActors(PokemonTradeWork *wk) {
+void PokemonTrade2D_UpdateOfferWindowActors(PokemonTradeWork *wk) {
     u8 order[] = { 0, 2, 4, 6, 1, 3, 5, 7 };
     int i, j;
 
     for (i = 0; i < 8; i++) {
-        u32 dest = ClActSys_GetCharVramAddr(wk->negoPanelChars[i], TRUE);
-        u8 *pixels = GFL_BitmapGetPixelData(wk->negoBitmaps[i]);
+        u32 dest = ClActSys_GetCharVramAddr(wk->negotiationPanelChars[i], TRUE);
+        u8 *pixels = GFL_BitmapGetPixelData(wk->negotiationBitmaps[i]);
 
-        DC_FlushRange(pixels, GFL_BitmapCalcPixelDataSize(wk->negoBitmaps[i]));
+        DC_FlushRange(pixels, GFL_BitmapCalcPixelDataSize(wk->negotiationBitmaps[i]));
         for (j = 0; j < 8; j++) {
             GXS_LoadOBJ(pixels + order[j] * 0x100, dest, 0x100);
             dest += 0x100;
@@ -2170,7 +2173,7 @@ void Poketrade2D_UpdateOfferWindowActors(PokemonTradeWork *wk) {
 }
 
 // Shows the background of a side's panel on the sub screen
-void Poketrade2D_LoadMonPalette(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
+void PokemonTrade2D_LoadMonPalette(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEMONTRADE, wk->heapId);
     NNSG2dScreenData *screen;
     void *file;
@@ -2200,14 +2203,14 @@ void Poketrade2D_LoadMonPalette(PokemonTradeWork *wk, int side, PartyPkm *pkm) {
     GFL_BGSysQueueScrLoad(1);
 }
 
-static void Poketrade2D_OnCursorAnimDone(u32 param, fx32 frame) {
+static void PokemonTrade2D_OnCursorAnimDone(u32 param, fx32 frame) {
     PokemonTradeWork *wk = (PokemonTradeWork *)param;
 
     wk->boxCursorDone = TRUE;
 }
 
 // Shows the cursor over a box of the box list, at its top left corner
-void Poketrade2D_CreateCursorActor(PokemonTradeWork *wk, u8 x, u8 y) {
+void PokemonTrade2D_CreateCursorActor(PokemonTradeWork *wk, u8 x, u8 y) {
     ClActorSetup setup;
     ClActorCallback callback;
 
@@ -2216,7 +2219,7 @@ void Poketrade2D_CreateCursorActor(PokemonTradeWork *wk, u8 x, u8 y) {
     setup.sequence = 24;
     setup.priority = 0;
     setup.bgPriority = 0;
-    Poketrade2D_DeleteCursorActor(wk);
+    PokemonTrade2D_DeleteCursorActor(wk);
     wk->boxCursor = ClActor_Create(wk->clactUnit, wk->objRes[TRADE_OBJRES_CHAR_SUB], wk->objRes[TRADE_OBJRES_PLTT_SUB],
                                    wk->objRes[TRADE_OBJRES_CELL_SUB], &setup, CLACT_VRAM_SUB, wk->heapId);
     ClActor_SetVisible(wk->boxCursor, TRUE);
@@ -2224,11 +2227,11 @@ void Poketrade2D_CreateCursorActor(PokemonTradeWork *wk, u8 x, u8 y) {
     wk->boxCursorDone = FALSE;
     callback.type = CLACT_CALLBACK_LAST_FRAME;
     callback.param = (u32)wk;
-    callback.func = Poketrade2D_OnCursorAnimDone;
+    callback.func = PokemonTrade2D_OnCursorAnimDone;
     ClActor_SetAnimCallback(wk->boxCursor, &callback);
 }
 
-void Poketrade2D_DeleteCursorActor(PokemonTradeWork *wk) {
+void PokemonTrade2D_DeleteCursorActor(PokemonTradeWork *wk) {
     if (wk->boxCursor != NULL) {
         ClActor_Delete(wk->boxCursor);
         wk->boxCursor = NULL;
@@ -2237,16 +2240,16 @@ void Poketrade2D_DeleteCursorActor(PokemonTradeWork *wk) {
 }
 
 // Removes the box list's cursor once its animation has ended; TRUE while it plays
-BOOL Poketrade2D_ClearCursorIfDisabled(PokemonTradeWork *wk) {
+BOOL PokemonTrade2D_ClearCursorIfDisabled(PokemonTradeWork *wk) {
     if (wk->boxCursorDone) {
-        Poketrade2D_DeleteCursorActor(wk);
+        PokemonTrade2D_DeleteCursorActor(wk);
         return FALSE;
     }
     return TRUE;
 }
 
 // Dims the palettes of a standard palette memory (PALFADE_VRAM_*) in paletteMask
-static void Poketrade2D_FadePaletteBank(const PokemonTradeWork *wk, u32 vram, u32 paletteMask) {
+static void PokemonTrade2D_FadePaletteBank(const PokemonTradeWork *wk, u32 vram, u32 paletteMask) {
     PaletteFade *fade = PaletteFade_Create(wk->heapId);
     u8 *colors;
     int i;
@@ -2280,14 +2283,14 @@ static void Poketrade2D_FadePaletteBank(const PokemonTradeWork *wk, u32 vram, u3
 
 // Dims the palettes in paletteMask of the lower screen's OBJ or BG palettes, keeping a copy of them, or puts the copy
 // back
-static void Poketrade2D_FadePaletteCopy(PokemonTradeWork *wk, BOOL dim, u16 vram, u32 paletteMask) {
+static void PokemonTrade2D_FadePaletteCopy(PokemonTradeWork *wk, BOOL dim, u16 vram, u32 paletteMask) {
     if (dim) {
         if (vram == PALFADE_VRAM_SUB_OBJ) {
             MI_CpuCopy8((void *)HW_DB_OBJ_PLTT, wk->savedObjPalette, 0x200);
         } else if (vram == PALFADE_VRAM_SUB_BG) {
             MI_CpuCopy8((void *)HW_DB_BG_PLTT, wk->savedBGPalette, 0x200);
         }
-        Poketrade2D_FadePaletteBank(wk, vram, paletteMask);
+        PokemonTrade2D_FadePaletteBank(wk, vram, paletteMask);
     } else if (vram == PALFADE_VRAM_SUB_OBJ) {
         DC_FlushRange(wk->savedObjPalette, 0x200);
         GXS_LoadOBJPltt(wk->savedObjPalette, 0, 0x200);
@@ -2298,33 +2301,33 @@ static void Poketrade2D_FadePaletteCopy(PokemonTradeWork *wk, BOOL dim, u16 vram
 }
 
 // Dims the lower screen's OBJ palettes but the first, or brings them back
-void Poketrade2D_FadePaletteAll(PokemonTradeWork *wk, BOOL dim) {
-    Poketrade2D_FadePaletteCopy(wk, dim, PALFADE_VRAM_SUB_OBJ, 0xfffe);
+void PokemonTrade2D_FadePaletteAll(PokemonTradeWork *wk, BOOL dim) {
+    PokemonTrade2D_FadePaletteCopy(wk, dim, PALFADE_VRAM_SUB_OBJ, 0xfffe);
 }
 
 // Sets the planes of the main screen shown, in the next V-blank
-void Poketrade2D_ScheduleMainPlaneVisible(PokemonTradeWork *wk, int planes) {
-    GFL_TCBMgrAddTask(GFL_VBlankGetTCBMgr(), Poketrade2D_TaskSetMainPlaneVisible, (void *)planes, 10);
+void PokemonTrade2D_ScheduleMainPlaneVisible(PokemonTradeWork *wk, int planes) {
+    GFL_TCBMgrAddTask(GFL_VBlankGetTCBMgr(), PokemonTrade2D_TaskSetMainPlaneVisible, (void *)planes, 10);
 }
 
 // Sets the planes of the sub screen shown, in the next V-blank
-void Poketrade2D_ScheduleSubPlaneVisible(PokemonTradeWork *wk, int planes) {
-    GFL_TCBMgrAddTask(GFL_VBlankGetTCBMgr(), Poketrade2D_TaskSetSubPlaneVisible, (void *)planes, 10);
+void PokemonTrade2D_ScheduleSubPlaneVisible(PokemonTradeWork *wk, int planes) {
+    GFL_TCBMgrAddTask(GFL_VBlankGetTCBMgr(), PokemonTrade2D_TaskSetSubPlaneVisible, (void *)planes, 10);
 }
 
-static void Poketrade2D_TaskSetMainPlaneVisible(TCB *tcb, void *data) {
+static void PokemonTrade2D_TaskSetMainPlaneVisible(TCB *tcb, void *data) {
     GFL_BGSysSetEnabledBGsA((int)data);
     GFL_TCBRemove(tcb);
 }
 
-static void Poketrade2D_TaskSetSubPlaneVisible(TCB *tcb, void *data) {
+static void PokemonTrade2D_TaskSetSubPlaneVisible(TCB *tcb, void *data) {
     GFL_BGSysSetEnabledBGsB((int)data);
     GFL_TCBRemove(tcb);
 }
 
 // Starts a point along the curve from start to end, over frames
-static void Poketrade2D_InitBezierCurve(TradeCurve *curve, VecFx32 *start, VecFx32 *control1, VecFx32 *control2,
-                                        VecFx32 *end, int frames) {
+static void PokemonTrade2D_InitBezierCurve(TradeCurve *curve, VecFx32 *start, VecFx32 *control1, VecFx32 *control2,
+                                           VecFx32 *end, int frames) {
     curve->pos = *start;
     curve->points[0] = *start;
     curve->points[1] = *control1;
@@ -2335,7 +2338,7 @@ static void Poketrade2D_InitBezierCurve(TradeCurve *curve, VecFx32 *start, VecFx
 }
 
 // Moves the point to the curve's next frame; TRUE once it is at the end
-static BOOL Poketrade2D_StepBezierCurve(TradeCurve *curve) {
+static BOOL PokemonTrade2D_StepBezierCurve(TradeCurve *curve) {
     fx32 t, t2, s, s2, b0, b1, b2, b3;
 
     if (curve->frame < curve->frames - 1) {

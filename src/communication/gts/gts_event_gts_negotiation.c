@@ -24,13 +24,13 @@ typedef struct {
     u8 buffer[0x174];
     GameSystem *gsys;
     u32 unk180;
-    GtsNegoParam nego;
+    GtsNegotiationParam nego;
     PokemonTradeParam trade;
     WifiLoginParam login;
     WifiLogoutParam logout;
     PokeParty *party;
     u32 unk3B0;
-} EventGtsNego;
+} EventGtsNegotiation;
 
 enum {
     STEP_SAVE_BGM = 0,
@@ -52,11 +52,11 @@ enum {
     STEP_DONE,
 };
 
-GameEventReturnCode EventGtsNego_Callback(GameEvent *event, u32 *state, void *data);
-EventGtsNego *EventGtsNego_Init(GameEvent *event, GameSystem *gsys, Field *field, u32 unk3B0);
+GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, void *data);
+EventGtsNegotiation *EventGtsNegotiation_Init(GameEvent *event, GameSystem *gsys, Field *field, u32 unk3B0);
 
-GameEventReturnCode EventGtsNego_Callback(GameEvent *event, u32 *state, void *data) {
-    EventGtsNego *wk = data;
+GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, void *data) {
+    EventGtsNegotiation *wk = data;
     GameSystem *gsys = wk->gsys;
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
@@ -91,14 +91,14 @@ GameEventReturnCode EventGtsNego_Callback(GameEvent *event, u32 *state, void *da
         break;
     case STEP_NEGOTIATE:
         wk->nego.result = 0;
-        GSYS_QueueProc(gsys, OVERLAY_GTSNEGO, &GTSNEGO_PROC_FUNCTIONS, &wk->nego);
+        GSYS_QueueProc(gsys, OVERLAY_GTS_NEGOTIATION, &GTS_NEGOTIATION_PROC_FUNCTIONS, &wk->nego);
         (*state)++;
         break;
     case STEP_NEGOTIATE_WAIT:
         if (!GSYS_GetProcMgrState(gsys)) {
-            if (wk->nego.result == GTSNEGO_RESULT_EXIT) {
+            if (wk->nego.result == GTS_NEGOTIATION_RESULT_EXIT) {
                 *state = STEP_LOGOUT;
-            } else if (wk->nego.result == GTSNEGO_RESULT_RETRY_LOGIN) {
+            } else if (wk->nego.result == GTS_NEGOTIATION_RESULT_RETRY_LOGIN) {
                 wk->login.mode = WIFILOGIN_MODE_RETRY;
                 *state = STEP_LOGIN;
             } else {
@@ -111,7 +111,7 @@ GameEventReturnCode EventGtsNego_Callback(GameEvent *event, u32 *state, void *da
         wk->trade.gameData = gameData;
         wk->trade.nego = &wk->nego;
         wk->trade.buffer = wk->buffer;
-        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMONTRADE_PROC_FUNCTIONS, &wk->trade);
+        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMON_TRADE_PROC_FUNCTIONS, &wk->trade);
         (*state)++;
         break;
     case STEP_TRADE_WAIT:
@@ -200,8 +200,8 @@ GameEventReturnCode EventGtsNego_Callback(GameEvent *event, u32 *state, void *da
     return GAMEEVENT_CONTINUE;
 }
 
-EventGtsNego *EventGtsNego_Init(GameEvent *event, GameSystem *gsys, Field *field, u32 unk3B0) {
-    EventGtsNego *wk;
+EventGtsNegotiation *EventGtsNegotiation_Init(GameEvent *event, GameSystem *gsys, Field *field, u32 unk3B0) {
+    EventGtsNegotiation *wk;
     PlayerInfo *playerInfo;
 
     if (GameCommSys_BootCheck(GSYS_GetGameCommSystem(gsys))) {
@@ -213,7 +213,7 @@ EventGtsNego *EventGtsNego_Init(GameEvent *event, GameSystem *gsys, Field *field
     wk->unk3B0 = unk3B0;
     wk->party = PokeParty_Create(HEAPID_GAMEEVENT);
     wk->trade.party = wk->party;
-    MI_CpuFill8(&wk->nego, 0, sizeof(GtsNegoParam));
+    MI_CpuFill8(&wk->nego, 0, sizeof(GtsNegotiationParam));
     wk->nego.gameData = GSYS_GetGameData(gsys);
     wk->nego.playerInfo = GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 291);
     wk->nego.playerInfo2 = GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 292);
@@ -230,15 +230,15 @@ EventGtsNego *EventGtsNego_Init(GameEvent *event, GameSystem *gsys, Field *field
     return wk;
 }
 
-GameEvent *EventGtsNego_Create(GameSystem *gsys, Field *field) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventGtsNego_Callback, sizeof(EventGtsNego));
+GameEvent *EventGtsNegotiation_Create(GameSystem *gsys, Field *field) {
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventGtsNegotiation_Callback, sizeof(EventGtsNegotiation));
 
-    EventGtsNego_Init(event, gsys, field, 0);
+    EventGtsNegotiation_Init(event, gsys, field, 0);
     return event;
 }
 
 // Called through GameEvent_CreateOverlayDelegate, by the NetConnectGTSNegotiation script command, which passes the
 // field instead of a pointer to arguments
 GameEvent *EventGtsNego_CreateFromArgs(GameSystem *gsys, void *field) {
-    return EventGtsNego_Create(gsys, field);
+    return EventGtsNegotiation_Create(gsys, field);
 }

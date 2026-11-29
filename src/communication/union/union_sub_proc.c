@@ -45,13 +45,13 @@
 // What a command's handler gets: the GameSystem, the UnionSystem, the Field, the command's argument, the event that
 // runs it, a place for an event to run before the next call, and the step, which starts at 0. It returns whether it is
 // done
-typedef BOOL (*UnionCommandFunc)(GameSystem *gsys, UnionSystem *unisys, Field *field, void *arg, GameEvent *event,
-                                 GameEvent **next, u8 *step);
+typedef BOOL (*UnionCommandFunction)(GameSystem *gsys, UnionSystem *unisys, Field *field, void *arg, GameEvent *event,
+                                     GameEvent **next, u8 *step);
 
 // A row of the command table: what a command does, and the activity that this machine is in while it does:
 // UNION_ACTIVITY_NONE leaves it as it is
 typedef struct {
-    UnionCommandFunc func;
+    UnionCommandFunction func;
     u8 startActivity;
     u8 endActivity;
 } UnionCommandInfo;
@@ -80,8 +80,8 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
                                    GameEvent **next, u8 *step);
 static BOOL Colosseum_CommandBattle(GameSystem *gsys, UnionSystem *unisys, Field *field, void *param, GameEvent *event,
                                     GameEvent **next, u8 *step);
-static BOOL Colosseum_CommandPmsSelect(GameSystem *gsys, UnionSystem *unisys, Field *field, void *param,
-                                       GameEvent *event, GameEvent **next, u8 *step);
+static BOOL Colosseum_CommandEasyChatSelect(GameSystem *gsys, UnionSystem *unisys, Field *field, void *param,
+                                            GameEvent *event, GameEvent **next, u8 *step);
 
 GameEvent *UnionCommand_CreateEvent(GameSystem *gsys, Field *field, UnionSystem *unisys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, UnionMain_RunCommand, sizeof(UnionCommandEvent));
@@ -127,7 +127,7 @@ static const UnionCommandInfo sUnionCommands[] = {
     { UnionCommand_Colosseum, UNION_ACTIVITY_NONE, UNION_ACTIVITY_NONE },
     { Colosseum_CommandBattle, UNION_ACTIVITY_NONE, UNION_ACTIVITY_NONE },
     { UnionCommand_TrainerCard, UNION_ACTIVITY_NONE, UNION_ACTIVITY_NONE },
-    { Colosseum_CommandPmsSelect, UNION_ACTIVITY_NONE, UNION_ACTIVITY_NONE },
+    { Colosseum_CommandEasyChatSelect, UNION_ACTIVITY_NONE, UNION_ACTIVITY_NONE },
 };
 
 enum {
@@ -146,7 +146,7 @@ static GameEventReturnCode UnionMain_RunCommand(GameEvent *event, u32 *seq, void
 
     switch (*seq) {
     case UNION_COMMAND_EVENT_STEP_BEGIN:
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         if (sUnionCommands[subproc->id].startActivity != UNION_ACTIVITY_NONE) {
             UnionComm_SetSelf(unisys, UNION_SELF_ACTIVITY, sUnionCommands[subproc->id].startActivity);
         }
@@ -230,7 +230,7 @@ static BOOL UnionCommand_Trade(GameSystem *gsys, UnionSystem *unisys, Field *fie
         (*step)++;
         break;
     case STEP_START_TRADE:
-        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMONTRADE_UNION_PROC_FUNCTIONS, trade);
+        GSYS_QueueProc(gsys, OVERLAY_POKEMONTRADE, &POKEMON_TRADE_UNION_PROC_FUNCTIONS, trade);
         (*step)++;
         break;
     case STEP_WAIT_TRADE:
@@ -532,7 +532,7 @@ enum {
 static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field *field, void *arg, GameEvent *event,
                                    GameEvent **next, u8 *step) {
     UnionColosseumParam *param = arg;
-    UnionColosseum *colosseum = unisys->colosseum_sys;
+    UnionColosseum *colosseum = unisys->colosseum_system;
     UnionSelf *self = &unisys->situ;
     PStatusParam *status = &param->status;
     ColosseumBattleParam *battle = param->battle;
@@ -731,8 +731,8 @@ static BOOL Colosseum_CommandBattle(GameSystem *gsys, UnionSystem *unisys, Field
     return FALSE;
 }
 
-static BOOL Colosseum_CommandPmsSelect(GameSystem *gsys, UnionSystem *unisys, Field *field, void *param,
-                                       GameEvent *event, GameEvent **next, u8 *step) {
+static BOOL Colosseum_CommandEasyChatSelect(GameSystem *gsys, UnionSystem *unisys, Field *field, void *param,
+                                            GameEvent *event, GameEvent **next, u8 *step) {
     if (*step == UNION_ONESHOT_STEP_START) {
         *next = EventFieldSubprocessTransition_Create(gsys, field, OVERLAY_ID(185), &PMS_SELECT_PROC_FUNCTIONS, param);
     } else {

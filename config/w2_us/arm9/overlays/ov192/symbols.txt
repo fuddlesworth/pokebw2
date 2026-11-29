@@ -18,9 +18,9 @@ PokemonTradeIrcDemo_StartMove kind:function(thumb,size=0x140) addr:0x021b37cc
 PokemonTradeIrcDemo_Start kind:function(thumb,size=0x6c) addr:0x021b390c
 PokemonTradeIrcDemo_Init kind:function(thumb,size=0xf4) addr:0x021b3978
 PokemonTradeIrcDemo_Run kind:function(thumb,size=0x4f4) addr:0x021b3a6c
-sIrcDemoPosEnd kind:data(any) addr:0x021b3f60
-sIrcDemoPosSecond kind:data(any) addr:0x021b3f6c
-sIrcDemoPosFirst kind:data(any) addr:0x021b3f78
+sIrcDemoPositionEnd kind:data(any) addr:0x021b3f60
+sIrcDemoPositionSecond kind:data(any) addr:0x021b3f6c
+sIrcDemoPositionFirst kind:data(any) addr:0x021b3f78
 data_ov192_021b3f44 kind:data(any) addr:0x021b3f84
 sIrcDemoHopPath kind:data(any) addr:0x021b3fa0
 sIrcDemoDelayedHopPath kind:data(any) addr:0x021b4078

@@ -31,7 +31,7 @@ typedef struct {
 
 struct UnSelectGraphic {
     UnSelectBG bg;
-    UnSelectClAct clact;
+    UnSelectClAct cellActor;
     UnSelectG3dSys g3d;
     TCB *vblankTask;
 };
@@ -48,11 +48,11 @@ static void UnSelectBG_Init(UnSelectBG *bg, HeapID heapId);
 static void UnSelectBG_Free(UnSelectBG *bg);
 static void UnSelectBG_Update(UnSelectBG *bg);
 static void UnSelectBG_VBlank(UnSelectBG *bg);
-static void UnSelectClAct_Init(UnSelectClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void UnSelectClAct_Free(UnSelectClAct *clact);
-static void UnSelectClAct_Update(UnSelectClAct *clact);
-static void UnSelectClAct_VBlank(UnSelectClAct *clact);
-static CellActorUnit *UnSelectClAct_GetUnit(UnSelectClAct *clact);
+static void UnSelectClAct_Init(UnSelectClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void UnSelectClAct_Free(UnSelectClAct *cellActor);
+static void UnSelectClAct_Update(UnSelectClAct *cellActor);
+static void UnSelectClAct_VBlank(UnSelectClAct *cellActor);
+static CellActorUnit *UnSelectClAct_GetUnit(UnSelectClAct *cellActor);
 static void UnSelectG3dSys_Init(UnSelectG3dSys *g3d, HeapID heapId);
 static void UnSelectG3dSys_Free(UnSelectG3dSys *g3d);
 
@@ -150,7 +150,7 @@ UnSelectGraphic *UnSelectGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     UnSelectBG_Init(&graphic->bg, heapId);
-    UnSelectClAct_Init(&graphic->clact, &sUnSelectVRAMConfig, heapId);
+    UnSelectClAct_Init(&graphic->cellActor, &sUnSelectVRAMConfig, heapId);
     UnSelectG3dSys_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(UnSelectGraphic_VBlank, graphic, 0);
     return graphic;
@@ -159,7 +159,7 @@ UnSelectGraphic *UnSelectGraphic_Create(u32 layout, HeapID heapId) {
 void UnSelectGraphic_Free(UnSelectGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     UnSelectG3dSys_Free(&graphic->g3d);
-    UnSelectClAct_Free(&graphic->clact);
+    UnSelectClAct_Free(&graphic->cellActor);
     UnSelectBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -171,19 +171,19 @@ void UnSelectGraphic_Free(UnSelectGraphic *graphic) {
 }
 
 void UnSelectGraphic_Update(UnSelectGraphic *graphic) {
-    UnSelectClAct_Update(&graphic->clact);
+    UnSelectClAct_Update(&graphic->cellActor);
     UnSelectBG_Update(&graphic->bg);
 }
 
 CellActorUnit *UnSelectGraphic_GetClActUnit(UnSelectGraphic *graphic) {
-    return UnSelectClAct_GetUnit(&graphic->clact);
+    return UnSelectClAct_GetUnit(&graphic->cellActor);
 }
 
 static void UnSelectGraphic_VBlank(TCB *tcb, void *data) {
     UnSelectGraphic *graphic = data;
 
     UnSelectBG_VBlank(&graphic->bg);
-    UnSelectClAct_VBlank(&graphic->clact);
+    UnSelectClAct_VBlank(&graphic->cellActor);
 }
 
 static void UnSelectBG_Init(UnSelectBG *bg, HeapID heapId) {
@@ -218,31 +218,31 @@ static void UnSelectBG_VBlank(UnSelectBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void UnSelectClAct_Init(UnSelectClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(UnSelectClAct));
+static void UnSelectClAct_Init(UnSelectClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(UnSelectClAct));
     ClActSys_Create(&sUnSelectClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void UnSelectClAct_Free(UnSelectClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void UnSelectClAct_Free(UnSelectClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(UnSelectClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(UnSelectClAct));
 }
 
-static void UnSelectClAct_Update(UnSelectClAct *clact) {
+static void UnSelectClAct_Update(UnSelectClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void UnSelectClAct_VBlank(UnSelectClAct *clact) {
+static void UnSelectClAct_VBlank(UnSelectClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *UnSelectClAct_GetUnit(UnSelectClAct *clact) {
-    return clact->unit;
+static CellActorUnit *UnSelectClAct_GetUnit(UnSelectClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void UnSelectG3dSys_Init(UnSelectG3dSys *g3d, HeapID heapId) {

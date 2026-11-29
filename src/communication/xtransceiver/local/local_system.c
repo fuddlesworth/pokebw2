@@ -34,151 +34,152 @@ struct LocalTvtSys {
     void (*exitMode)(LocalTvtSys *sys);
 };
 
-static BOOL LocalTvt_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL LocalTvt_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL LocalTvt_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void LocalTvtSys_SetMode(LocalTvtSys *sys, u32 mode);
-static void LocalTvtSys_InitScriptMode(LocalTvtSys *sys);
-static BOOL LocalTvtSys_MainScriptMode(LocalTvtSys *sys);
-static void LocalTvtSys_ExitScriptMode(LocalTvtSys *sys);
-static void LocalTvtSys_InitCallMode(LocalTvtSys *sys);
-static void LocalTvtSys_InitCallSecretMode(LocalTvtSys *sys);
-static BOOL LocalTvtSys_MainCallMode(LocalTvtSys *sys);
-static void LocalTvtSys_ExitCallMode(LocalTvtSys *sys);
+static BOOL LocalXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL LocalXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode);
+static void LocalXtransceiverSystem_InitScriptMode(LocalTvtSys *sys);
+static BOOL LocalXtransceiverSystem_MainScriptMode(LocalTvtSys *sys);
+static void LocalXtransceiverSystem_ExitScriptMode(LocalTvtSys *sys);
+static void LocalXtransceiverSystem_InitCallMode(LocalTvtSys *sys);
+static void LocalXtransceiverSystem_InitCallSecretMode(LocalTvtSys *sys);
+static BOOL LocalXtransceiverSystem_MainCallMode(LocalTvtSys *sys);
+static void LocalXtransceiverSystem_ExitCallMode(LocalTvtSys *sys);
 
 const GameProcFunctions XTRANSCEIVER_PROC_FUNCTIONS = {
-    LocalTvt_ProcInit,
-    LocalTvt_ProcMain,
-    LocalTvt_ProcExit,
+    LocalXtransceiver_ProcInit,
+    LocalXtransceiver_ProcMain,
+    LocalXtransceiver_ProcExit,
 };
 
-static BOOL LocalTvt_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL LocalXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     LocalTvtSys *sys;
-    LocalTvtParam *tvtParam = param;
-    LocalTvtCharaSetup charaSetup;
+    LocalTvtParam *xtransceiverParam = param;
+    LocalTvtCharaSetup characterSetup;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_LOCAL_TVT, 0x40000);
-    sys = GFL_ProcInitSubsystem(proc, sizeof(LocalTvtSys), HEAPID_LOCAL_TVT);
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_LOCAL_XTRANSCEIVER, 0x40000);
+    sys = GFL_ProcInitSubsystem(proc, sizeof(LocalTvtSys), HEAPID_LOCAL_XTRANSCEIVER);
     // Without parameters it runs on its own, as a debug start would
-    if (tvtParam == NULL) {
+    if (xtransceiverParam == NULL) {
         InitZoneDataSystem(HEAPID_USER);
-        tvtParam = GFL_HeapAllocate(HEAPID_LOCAL_TVT, sizeof(LocalTvtParam), FALSE, "local_tvt_sys.c", 104);
-        tvtParam->gameData = GameData_Create(HEAPID_USER);
-        tvtParam->scriptId = 1;
+        xtransceiverParam =
+            GFL_HeapAllocate(HEAPID_LOCAL_XTRANSCEIVER, sizeof(LocalTvtParam), FALSE, "local_tvt_sys.c", 104);
+        xtransceiverParam->gameData = GameData_Create(HEAPID_USER);
+        xtransceiverParam->scriptId = 1;
         if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
-            tvtParam->scriptId = 5;
+            xtransceiverParam->scriptId = 5;
         }
     }
-    sys->heapId = HEAPID_LOCAL_TVT;
-    sys->param = tvtParam;
-    LocalTvtSys_SetMode(sys, tvtParam->mode);
-    sys->graphic = LocalTvtGraphic_Create(1, sys->heapId);
-    sys->message = LocalTvtMessage_Create(sys->heapId);
-    LocalTvtMessage_SetPlayerName(sys->message, sys->param->gameData);
-    MI_CpuFill8(&charaSetup, 0, sizeof(charaSetup));
-    charaSetup.unit = LocalTvtGraphic_GetClActUnit(sys->graphic);
-    charaSetup.playerInfo = GetGameDataPlayerInfo(tvtParam->gameData);
-    charaSetup.rival = getHollow_RivalData(GameData_GetSaveControl(tvtParam->gameData));
-    charaSetup.message = sys->message;
-    charaSetup.timeOfDay = LocalTvtUtil_GetTime(tvtParam->gameData);
-    sys->chara = LocalTvtChara_Create(&charaSetup, sys->heapId);
-    sys->bg = LocalTvtBG_Create(tvtParam->gameData, sys->heapId, sys->param->swapPalette);
+    sys->heapId = HEAPID_LOCAL_XTRANSCEIVER;
+    sys->param = xtransceiverParam;
+    LocalXtransceiverSystem_SetMode(sys, xtransceiverParam->mode);
+    sys->graphic = LocalXtransceiverGraphic_Create(1, sys->heapId);
+    sys->message = LocalXtransceiverMessage_Create(sys->heapId);
+    LocalXtransceiverMessage_SetPlayerName(sys->message, sys->param->gameData);
+    MI_CpuFill8(&characterSetup, 0, sizeof(characterSetup));
+    characterSetup.unit = LocalXtransceiverGraphic_GetCellActorUnit(sys->graphic);
+    characterSetup.playerInfo = GetGameDataPlayerInfo(xtransceiverParam->gameData);
+    characterSetup.rival = getHollow_RivalData(GameData_GetSaveControl(xtransceiverParam->gameData));
+    characterSetup.message = sys->message;
+    characterSetup.timeOfDay = LocalXtransceiverUtil_GetTime(xtransceiverParam->gameData);
+    sys->chara = LocalXtransceiverCharacter_Create(&characterSetup, sys->heapId);
+    sys->bg = LocalXtransceiverBG_Create(xtransceiverParam->gameData, sys->heapId, sys->param->swapPalette);
     sys->initMode(sys);
     GFL_NetSetIconScreen(FALSE, sys->heapId);
     return TRUE;
 }
 
-static BOOL LocalTvt_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL LocalXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
     LocalTvtSys *sys = work;
 
     sys->exitMode(sys);
-    LocalTvtBG_Free(sys->bg);
-    LocalTvtChara_Free(sys->chara);
-    LocalTvtMessage_Free(sys->message);
-    LocalTvtGraphic_Free(sys->graphic);
+    LocalXtransceiverBG_Free(sys->bg);
+    LocalXtransceiverCharacter_Free(sys->chara);
+    LocalXtransceiverMessage_Free(sys->message);
+    LocalXtransceiverGraphic_Free(sys->graphic);
     if (param == NULL) {
         GameData_Free(sys->param->gameData);
         GFL_HeapFree(sys->param);
         FreeZoneDataSystem();
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_LOCAL_TVT);
+    GFL_HeapDelete(HEAPID_LOCAL_XTRANSCEIVER);
     return TRUE;
 }
 
-static BOOL LocalTvt_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     LocalTvtSys *sys = work;
     BOOL finished = sys->mainMode(sys);
 
-    LocalTvtMessage_Update(sys->message);
-    LocalTvtChara_Update(sys->chara);
-    LocalTvtGraphic_Update(sys->graphic);
+    LocalXtransceiverMessage_Update(sys->message);
+    LocalXtransceiverCharacter_Update(sys->chara);
+    LocalXtransceiverGraphic_Update(sys->graphic);
     return finished == TRUE ? TRUE : FALSE;
 }
 
-static void LocalTvtSys_SetMode(LocalTvtSys *sys, u32 mode) {
+static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode) {
     switch (mode) {
     case LOCAL_TVT_MODE_SCRIPT:
-        sys->initMode = LocalTvtSys_InitScriptMode;
-        sys->mainMode = LocalTvtSys_MainScriptMode;
-        sys->exitMode = LocalTvtSys_ExitScriptMode;
+        sys->initMode = LocalXtransceiverSystem_InitScriptMode;
+        sys->mainMode = LocalXtransceiverSystem_MainScriptMode;
+        sys->exitMode = LocalXtransceiverSystem_ExitScriptMode;
         break;
     case LOCAL_TVT_MODE_CALL:
-        sys->initMode = LocalTvtSys_InitCallMode;
-        sys->mainMode = LocalTvtSys_MainCallMode;
-        sys->exitMode = LocalTvtSys_ExitCallMode;
+        sys->initMode = LocalXtransceiverSystem_InitCallMode;
+        sys->mainMode = LocalXtransceiverSystem_MainCallMode;
+        sys->exitMode = LocalXtransceiverSystem_ExitCallMode;
         break;
     case LOCAL_TVT_MODE_CALL_SECRET:
-        sys->initMode = LocalTvtSys_InitCallSecretMode;
-        sys->mainMode = LocalTvtSys_MainCallMode;
-        sys->exitMode = LocalTvtSys_ExitCallMode;
+        sys->initMode = LocalXtransceiverSystem_InitCallSecretMode;
+        sys->mainMode = LocalXtransceiverSystem_MainCallMode;
+        sys->exitMode = LocalXtransceiverSystem_ExitCallMode;
         break;
     }
 }
 
-static void LocalTvtSys_InitScriptMode(LocalTvtSys *sys) {
-    sys->scriptMode = LocalTvtScriptMode_Create(sys->heapId, sys->param->gsys, sys->param->gameData,
-                                                sys->param->scriptId, sys->chara);
+static void LocalXtransceiverSystem_InitScriptMode(LocalTvtSys *sys) {
+    sys->scriptMode = LocalXtransceiverScriptMode_Create(sys->heapId, sys->param->gsys, sys->param->gameData,
+                                                         sys->param->scriptId, sys->chara);
 }
 
-static BOOL LocalTvtSys_MainScriptMode(LocalTvtSys *sys) {
-    return LocalTvtScriptMode_Main(sys->scriptMode);
+static BOOL LocalXtransceiverSystem_MainScriptMode(LocalTvtSys *sys) {
+    return LocalXtransceiverScriptMode_Main(sys->scriptMode);
 }
 
-static void LocalTvtSys_ExitScriptMode(LocalTvtSys *sys) {
-    LocalTvtScriptMode_Free(sys->scriptMode);
+static void LocalXtransceiverSystem_ExitScriptMode(LocalTvtSys *sys) {
+    LocalXtransceiverScriptMode_Free(sys->scriptMode);
 }
 
-static void LocalTvtSys_InitCallMode(LocalTvtSys *sys) {
+static void LocalXtransceiverSystem_InitCallMode(LocalTvtSys *sys) {
     LocalTvtCallModeSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.gameData = sys->param->gameData;
     setup.chara = sys->chara;
     setup.message = sys->message;
-    setup.unit = LocalTvtGraphic_GetClActUnit(sys->graphic);
-    setup.mode = LOCAL_TVT_CALL_MODE_SELECT;
+    setup.unit = LocalXtransceiverGraphic_GetCellActorUnit(sys->graphic);
+    setup.mode = LOCAL_XTRANSCEIVER_CALL_MODE_SELECT;
     setup.gsys = sys->param->gsys;
-    sys->callMode = LocalTvtCallMode_Create(&setup, sys->heapId);
+    sys->callMode = LocalXtransceiverCallMode_Create(&setup, sys->heapId);
 }
 
-static void LocalTvtSys_InitCallSecretMode(LocalTvtSys *sys) {
+static void LocalXtransceiverSystem_InitCallSecretMode(LocalTvtSys *sys) {
     LocalTvtCallModeSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.gameData = sys->param->gameData;
     setup.chara = sys->chara;
     setup.message = sys->message;
-    setup.unit = LocalTvtGraphic_GetClActUnit(sys->graphic);
-    setup.mode = LOCAL_TVT_CALL_MODE_SECRET;
+    setup.unit = LocalXtransceiverGraphic_GetCellActorUnit(sys->graphic);
+    setup.mode = LOCAL_XTRANSCEIVER_CALL_MODE_SECRET;
     setup.gsys = sys->param->gsys;
-    sys->callMode = LocalTvtCallMode_Create(&setup, sys->heapId);
+    sys->callMode = LocalXtransceiverCallMode_Create(&setup, sys->heapId);
 }
 
-static BOOL LocalTvtSys_MainCallMode(LocalTvtSys *sys) {
-    return LocalTvtCallMode_Main(sys->callMode);
+static BOOL LocalXtransceiverSystem_MainCallMode(LocalTvtSys *sys) {
+    return LocalXtransceiverCallMode_Main(sys->callMode);
 }
 
-static void LocalTvtSys_ExitCallMode(LocalTvtSys *sys) {
-    LocalTvtCallMode_Free(sys->callMode);
+static void LocalXtransceiverSystem_ExitCallMode(LocalTvtSys *sys) {
+    LocalXtransceiverCallMode_Free(sys->callMode);
 }

@@ -13,7 +13,7 @@ typedef struct {
     u16 padding2;
     // The seed of the data's encryption
     u32 seed;
-    u8 data[DELIVERY_BEACON_ONCE_NUM];
+    u8 data[DELIVERY_BEACON_ONCE_NUMBER];
     // Which of the beacons this is, from 1, and how many there are
     u8 index;
     u8 count;
@@ -23,15 +23,15 @@ typedef struct {
     u32 mask;
 } DeliveryBeaconData;
 
-typedef void (*DeliveryBeaconSeq)(void *work);
+typedef void (*DeliveryBeaconSequence)(void *work);
 
 struct DeliveryBeaconWork {
     DeliveryInit aInit;
-    DeliveryBeaconData beacons[7][DELIVERY_BEACON_MAX_NUM];
+    DeliveryBeaconData beacons[7][DELIVERY_BEACON_MAX_NUMBER];
     int sendIndex;
     // The setId of the beacons taken, 0xff until the first one
     u8 setId;
-    DeliveryBeaconSeq seq;
+    DeliveryBeaconSequence seq;
 };
 
 static void DeliveryBeacon_OnDisconnect(void *work, int netId);
@@ -41,14 +41,14 @@ static void DeliveryBeacon_OnNetEnd(void *work);
 static void *DeliveryBeacon_GetSendBeacon(void *work);
 static int DeliveryBeacon_GetBeaconSize(void *work);
 static BOOL DeliveryBeacon_IsMatchingBeacon(u32 a, u32 b);
-static void DeliveryBeacon_SetSeq(DeliveryBeaconWork *pWork, DeliveryBeaconSeq seq);
-static void DeliveryBeacon_SetSeqWithLine(DeliveryBeaconWork *pWork, DeliveryBeaconSeq seq, u32 line);
-static void DeliveryBeacon_SeqIdle(void *work);
+static void DeliveryBeacon_SetSequence(DeliveryBeaconWork *pWork, DeliveryBeaconSequence seq);
+static void DeliveryBeacon_SetSequenceWithLine(DeliveryBeaconWork *pWork, DeliveryBeaconSequence seq, u32 line);
+static void DeliveryBeacon_SequenceIdle(void *work);
 static void DeliveryBeacon_CheckDataSize(DeliveryBeaconWork *pWork);
 static BOOL DeliveryBeacon_IsAllReceived(DeliveryBeaconWork *pWork);
-static void DeliveryBeacon_SeqReceive(void *work);
+static void DeliveryBeacon_SequenceReceive(void *work);
 static void DeliveryBeacon_DecryptData(DeliveryBeaconWork *pWork);
-static void DeliveryBeacon_SeqStartNet(void *work);
+static void DeliveryBeacon_SequenceStartNet(void *work);
 static void DeliveryBeacon_OnNetInit(void *work);
 
 static const NetCommand sDeliveryBeaconCommands[] = {
@@ -111,8 +111,8 @@ static void DeliveryBeacon_OnNetEnd(void *work) {
 // The beacon to send
 static void *DeliveryBeacon_GetSendBeacon(void *work) {
     DeliveryBeaconWork *pWork = work;
-    int index = pWork->sendIndex % DELIVERY_BEACON_MAX_NUM;
-    int dataIndex = pWork->sendIndex / DELIVERY_BEACON_MAX_NUM;
+    int index = pWork->sendIndex % DELIVERY_BEACON_MAX_NUMBER;
+    int dataIndex = pWork->sendIndex / DELIVERY_BEACON_MAX_NUMBER;
 
     if (dataIndex >= pWork->aInit.dataNum) {
         pWork->sendIndex = 0;
@@ -132,15 +132,15 @@ static BOOL DeliveryBeacon_IsMatchingBeacon(u32 a, u32 b) {
     return FALSE;
 }
 
-static void DeliveryBeacon_SetSeq(DeliveryBeaconWork *pWork, DeliveryBeaconSeq seq) {
+static void DeliveryBeacon_SetSequence(DeliveryBeaconWork *pWork, DeliveryBeaconSequence seq) {
     pWork->seq = seq;
 }
 
-static void DeliveryBeacon_SetSeqWithLine(DeliveryBeaconWork *pWork, DeliveryBeaconSeq seq, u32 line) {
-    DeliveryBeacon_SetSeq(pWork, seq);
+static void DeliveryBeacon_SetSequenceWithLine(DeliveryBeaconWork *pWork, DeliveryBeaconSequence seq, u32 line) {
+    DeliveryBeacon_SetSequence(pWork, seq);
 }
 
-static void DeliveryBeacon_SeqIdle(void *work) {
+static void DeliveryBeacon_SequenceIdle(void *work) {
 }
 
 DeliveryBeaconWork *DeliveryBeacon_Init(const DeliveryInit *init) {
@@ -158,7 +158,10 @@ static void DeliveryBeacon_CheckDataSize(DeliveryBeaconWork *pWork) {
     if (pWork->aInit.data[0].datasize != 0) {
         // The assert's text is the game's, spacing included
         // clang-format off
-        GFL_ASSERT_WITH_FILE(sDeliveryBeaconAssertFileName, pWork->aInit.data[0].datasize < (DELIVERY_BEACON_MAX_NUM*DELIVERY_BEACON_ONCE_NUM));
+        // GFL_ASSERT written out: the game prints the names this code had before, for DELIVERY_BEACON_MAX_NUMBER (DELIVERY_BEACON_MAX_NUM), DELIVERY_BEACON_ONCE_NUMBER (DELIVERY_BEACON_ONCE_NUM)
+        if (!(pWork->aInit.data[0].datasize < (DELIVERY_BEACON_MAX_NUMBER*DELIVERY_BEACON_ONCE_NUMBER))) {
+            GFL_DebugAssertFail(sDeliveryBeaconAssertFileName, 0, "pWork->aInit.data[0].datasize < (DELIVERY_BEACON_MAX_NUM*DELIVERY_BEACON_ONCE_NUM)");
+        }
         // clang-format on
     }
 }
@@ -180,7 +183,7 @@ static BOOL DeliveryBeacon_IsAllReceived(DeliveryBeaconWork *pWork) {
 }
 
 // Takes the beacons that have come
-static void DeliveryBeacon_SeqReceive(void *work) {
+static void DeliveryBeacon_SequenceReceive(void *work) {
     DeliveryBeaconWork *pWork = work;
     int i;
     int index;
@@ -200,8 +203,8 @@ static void DeliveryBeacon_SeqReceive(void *work) {
             NetWhpipe_RemoveBeacon(i);
         } else {
             index = beacon->index - 1;
-            if (index < DELIVERY_BEACON_MAX_NUM && pWork->beacons[0][index].index == 0) {
-                crc = getCRC16(beacon->data, DELIVERY_BEACON_ONCE_NUM);
+            if (index < DELIVERY_BEACON_MAX_NUMBER && pWork->beacons[0][index].index == 0) {
+                crc = getCRC16(beacon->data, DELIVERY_BEACON_ONCE_NUMBER);
                 if (crc != beacon->crc) {
                     NetWhpipe_RemoveBeacon(i);
                 } else {
@@ -223,27 +226,27 @@ static void DeliveryBeacon_DecryptData(DeliveryBeaconWork *pWork) {
     DeliveryBeaconData *beacon;
     u16 pos;
 
-    for (i = 0; i < DELIVERY_BEACON_MAX_NUM; i++) {
-        pos = i * DELIVERY_BEACON_ONCE_NUM;
+    for (i = 0; i < DELIVERY_BEACON_MAX_NUMBER; i++) {
+        pos = i * DELIVERY_BEACON_ONCE_NUMBER;
         beacon = &pWork->beacons[0][i];
-        decryptData(beacon->data, DELIVERY_BEACON_ONCE_NUM, beacon->seed);
-        if (pWork->aInit.data[0].datasize > pos + DELIVERY_BEACON_ONCE_NUM) {
-            MI_CpuCopy8(beacon->data, pWork->aInit.data[0].pData + i * DELIVERY_BEACON_ONCE_NUM,
-                        DELIVERY_BEACON_ONCE_NUM);
+        decryptData(beacon->data, DELIVERY_BEACON_ONCE_NUMBER, beacon->seed);
+        if (pWork->aInit.data[0].datasize > pos + DELIVERY_BEACON_ONCE_NUMBER) {
+            MI_CpuCopy8(beacon->data, pWork->aInit.data[0].pData + i * DELIVERY_BEACON_ONCE_NUMBER,
+                        DELIVERY_BEACON_ONCE_NUMBER);
         } else {
-            MI_CpuCopy8(beacon->data, pWork->aInit.data[0].pData + i * DELIVERY_BEACON_ONCE_NUM,
+            MI_CpuCopy8(beacon->data, pWork->aInit.data[0].pData + i * DELIVERY_BEACON_ONCE_NUMBER,
                         pWork->aInit.data[0].datasize - pos);
         }
     }
 }
 
-static void DeliveryBeacon_SeqStartNet(void *work) {
+static void DeliveryBeacon_SequenceStartNet(void *work) {
     GFL_NetStartScan();
-    DeliveryBeacon_SetSeqWithLine(work, DeliveryBeacon_SeqReceive, 471);
+    DeliveryBeacon_SetSequenceWithLine(work, DeliveryBeacon_SequenceReceive, 471);
 }
 
 static void DeliveryBeacon_OnNetInit(void *work) {
-    DeliveryBeacon_SetSeqWithLine(work, DeliveryBeacon_SeqStartNet, 477);
+    DeliveryBeacon_SetSequenceWithLine(work, DeliveryBeacon_SequenceStartNet, 477);
 }
 
 BOOL DeliveryBeacon_RecvStart(DeliveryBeaconWork *pWork) {
@@ -254,14 +257,14 @@ BOOL DeliveryBeacon_RecvStart(DeliveryBeaconWork *pWork) {
     pWork->setId = 0xff;
     DeliveryBeacon_CheckDataSize(pWork);
     GFL_NetInit(&sDeliveryBeaconNetInit, DeliveryBeacon_OnNetInit, pWork);
-    DeliveryBeacon_SetSeqWithLine(pWork, DeliveryBeacon_SeqIdle, 498);
+    DeliveryBeacon_SetSequenceWithLine(pWork, DeliveryBeacon_SequenceIdle, 498);
     return TRUE;
 }
 
 BOOL DeliveryBeacon_IsAnyReceived(DeliveryBeaconWork *pWork) {
     int i;
 
-    for (i = 0; i < DELIVERY_BEACON_MAX_NUM; i++) {
+    for (i = 0; i < DELIVERY_BEACON_MAX_NUMBER; i++) {
         if (pWork->beacons[0][i].count != 0) {
             return TRUE;
         }

@@ -50,7 +50,7 @@
 
 #define HEAP_ID 0x37
 #define BG_COUNT 7
-#define CLACT_COUNT 32
+#define CELL_ACTOR_COUNT 32
 #define SPARKLE_COUNT 32
 #define THUMB_COUNT 2
 #define TRACE_POINT_COUNT 10
@@ -163,7 +163,7 @@ typedef struct {
 } IrcSyncRect;
 
 typedef struct {
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     int state;
     IrcSyncData peer;
     IrcSyncData own;
@@ -176,8 +176,8 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    CellActor *actors[CLACT_COUNT + 1];
-} IrcSyncCheckClAct;
+    CellActor *actors[CELL_ACTOR_COUNT + 1];
+} IrcSyncCheckCellActor;
 
 typedef struct {
     // The characters of the window frame
@@ -212,7 +212,7 @@ typedef struct {
     IrcSyncCheckBG bg;
     IrcSyncCheckG3d g3d;
     u32 unkC8;
-    IrcSyncCheckClAct clact;
+    IrcSyncCheckCellActor cellActor;
     IrcSyncCheckThumbs thumbs;
     TCB *vblankTask;
 } IrcSyncCheckGraphic;
@@ -246,7 +246,7 @@ typedef struct {
 } IrcSyncCheckSparkles;
 
 typedef struct IrcSyncCheckWork IrcSyncCheckWork;
-typedef void (*IrcSyncCheckStepFunc)(IrcSyncCheckWork *wk, u16 *state);
+typedef void (*IrcSyncCheckStepFunction)(IrcSyncCheckWork *wk, u16 *state);
 
 struct IrcSyncCheckWork {
     IrcSyncCheckGraphic graphic;
@@ -254,7 +254,7 @@ struct IrcSyncCheckWork {
     // The message
     IrcSyncCheckWindow messageWindow;
     IrcSyncCheckSparkles sparkles;
-    IrcSyncCheckStepFunc step;
+    IrcSyncCheckStepFunction step;
     u16 stepState;
     u16 timer;
     BOOL stepDone;
@@ -289,12 +289,13 @@ static void IrcSyncCheckGraphic_VBlank(TCB *tcb, void *data);
 static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId);
 static void IrcSyncCheckBG_Free(IrcSyncCheckBG *bg);
 static void IrcSyncCheckBG_VBlank(IrcSyncCheckBG *bg);
-static void IrcSyncCheckClAct_Init(IrcSyncCheckClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void IrcSyncCheckClAct_Free(IrcSyncCheckClAct *clact);
-static void IrcSyncCheckClAct_Update(IrcSyncCheckClAct *clact);
-static void IrcSyncCheckClAct_VBlank(IrcSyncCheckClAct *clact);
-static CellActor *IrcSyncCheckClAct_GetActor(IrcSyncCheckClAct *clact, int index);
-static CellActorUnit *IrcSyncCheckClAct_GetUnit(IrcSyncCheckClAct *clact);
+static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                       HeapID heapId);
+static void IrcSyncCheckCellActor_Free(IrcSyncCheckCellActor *cellActor);
+static void IrcSyncCheckCellActor_Update(IrcSyncCheckCellActor *cellActor);
+static void IrcSyncCheckCellActor_VBlank(IrcSyncCheckCellActor *cellActor);
+static CellActor *IrcSyncCheckCellActor_GetActor(IrcSyncCheckCellActor *cellActor, int index);
+static CellActorUnit *IrcSyncCheckCellActor_GetUnit(IrcSyncCheckCellActor *cellActor);
 static void IrcSyncCheckG3d_Init(IrcSyncCheckG3d *g3d, HeapID heapId);
 static void IrcSyncCheckG3d_Free(IrcSyncCheckG3d *g3d);
 static void IrcSyncCheckG3d_Begin(IrcSyncCheckG3d *g3d);
@@ -314,7 +315,7 @@ static void IrcSyncCheckText_Free(IrcSyncCheckText *text);
 static BOOL IrcSyncCheckText_Update(IrcSyncCheckText *text);
 static Font *IrcSyncCheckText_GetFont(IrcSyncCheckText *text);
 static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text);
-static MsgData *IrcSyncCheckText_GetMsgData(IrcSyncCheckText *text);
+static MsgData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text);
 static WordSet *IrcSyncCheckText_GetWordSet(IrcSyncCheckText *text);
 static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                     HeapID heapId);
@@ -322,21 +323,21 @@ static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 
                                              u8 palette, u16 color, u8 fromEnd, HeapID heapId);
 static void IrcSyncCheckWindow_Free(IrcSyncCheckWindow *win);
 static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *text);
-static void IrcSyncCheckWindow_PrintMsg(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId, int x, s16 y);
-static void IrcSyncCheckWindow_PrintMsgCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId);
-static void IrcSyncCheckWindow_PrintMsgPlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
-                                              CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
+static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId, int x, s16 y);
+static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId);
+static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
+                                                  CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
 static void IrcSyncCheckWindow_Clear(IrcSyncCheckWindow *win);
-static void IrcSyncCheck_PrintMsgNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *wk, u32 msgId);
-static void IrcSyncCheck_SetStep(IrcSyncCheckWork *wk, IrcSyncCheckStepFunc step);
-static void IrcSyncCheck_SetStepAt(IrcSyncCheckWork *wk, IrcSyncCheckStepFunc step, u16 state);
+static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *wk, u32 msgId);
+static void IrcSyncCheck_SetStep(IrcSyncCheckWork *wk, IrcSyncCheckStepFunction step);
+static void IrcSyncCheck_SetStepAt(IrcSyncCheckWork *wk, IrcSyncCheckStepFunction step, u16 state);
 static void IrcSyncCheck_SetStepDone(IrcSyncCheckWork *wk);
 static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *wk, u16 *state);
 static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *wk, u16 *state);
 static void IrcSyncCheck_StepTraceB(IrcSyncCheckWork *wk, u16 *state);
 static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state);
 static void IrcSyncCheck_StepInterrupted(IrcSyncCheckWork *wk, u16 *state);
-static void IrcSyncNet_Init(IrcSyncNet *net, CompatibleIrcSys *sys);
+static void IrcSyncNet_Init(IrcSyncNet *net, CompatibleIrcSystem *sys);
 static void IrcSyncNet_Free(IrcSyncNet *net);
 static BOOL IrcSyncNet_Send(IrcSyncNet *net, const IrcSyncData *data);
 static void IrcSyncNet_GetReceived(IrcSyncNet *net, IrcSyncData *dest);
@@ -446,7 +447,7 @@ static BOOL IrcSyncCheck_Init(GameProc *proc, u32 *state, void *param, void *wor
     IrcSyncCheckWindow_Init(&wk->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
     BmpWin_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
     IrcSyncCheckWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
-    IrcSyncCheckWindow_PrintMsgCentered(&wk->titleWindow, &wk->text, IrSyncCheck_Text_SyncCheck);
+    IrcSyncCheckWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrSyncCheck_Text_SyncCheck);
     GFL_BGSysScaleBGReq(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSysScaleBGReq(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSysAdjustBGOriginReq(7, BG_CENTER_SET_X, 0x80);
@@ -458,7 +459,7 @@ static BOOL IrcSyncCheck_Init(GameProc *proc, u32 *state, void *param, void *wor
     font = IrcSyncCheckText_GetFont(&wk->text);
     queue = IrcSyncCheckText_GetQueue(&wk->text);
     wk->button = IrcAppBar_Create(2, unit, 1, 13, 13, 2, font, queue, HEAP_ID);
-    CompatibleIrcSys_SetCount(wk->param->sys, 2);
+    CompatibleIrcSystem_SetCount(wk->param->sys, 2);
     IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepWaitFirst);
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ,
@@ -530,7 +531,7 @@ static BOOL IrcSyncCheck_Main(GameProc *proc, u32 *state, void *param, void *wor
         IrcSyncCheckWindow_Flush(&wk->titleWindow, &wk->text);
     }
     IrcSyncCheckGraphic_Update(&wk->graphic);
-    CompatibleIrcSys_Update(wk->param->sys);
+    CompatibleIrcSystem_Update(wk->param->sys);
     IrcAppBar_Update(wk->button);
     return FALSE;
 }
@@ -542,7 +543,7 @@ static void IrcSyncCheckGraphic_Create(IrcSyncCheckGraphic *graphic, HeapID heap
     GFL_BGSysSetDisplayLayout(0);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
-    IrcSyncCheckClAct_Init(&graphic->clact, &sIrcSyncCheckVRAMConfig, heapId);
+    IrcSyncCheckCellActor_Init(&graphic->cellActor, &sIrcSyncCheckVRAMConfig, heapId);
     IrcSyncCheckBG_Init(&graphic->bg, heapId);
     IrcSyncCheckG3d_Init(&graphic->g3d, heapId);
     IrcSyncCheckThumbs_Init(&graphic->thumbs, &graphic->g3d, heapId);
@@ -554,22 +555,22 @@ static void IrcSyncCheckGraphic_Free(IrcSyncCheckGraphic *graphic) {
     IrcSyncCheckThumbs_Free(&graphic->thumbs);
     IrcSyncCheckG3d_Free(&graphic->g3d);
     IrcSyncCheckBG_Free(&graphic->bg);
-    IrcSyncCheckClAct_Free(&graphic->clact);
+    IrcSyncCheckCellActor_Free(&graphic->cellActor);
 }
 
 static void IrcSyncCheckGraphic_Update(IrcSyncCheckGraphic *graphic) {
-    IrcSyncCheckClAct_Update(&graphic->clact);
+    IrcSyncCheckCellActor_Update(&graphic->cellActor);
     IrcSyncCheckG3d_Begin(&graphic->g3d);
     IrcSyncCheckThumbs_Update(&graphic->thumbs);
     IrcSyncCheckG3d_End(&graphic->g3d);
 }
 
 static CellActor *IrcSyncCheckGraphic_GetActor(IrcSyncCheckGraphic *graphic, int index) {
-    return IrcSyncCheckClAct_GetActor(&graphic->clact, index);
+    return IrcSyncCheckCellActor_GetActor(&graphic->cellActor, index);
 }
 
 static CellActorUnit *IrcSyncCheckGraphic_GetUnit(IrcSyncCheckGraphic *graphic) {
-    return IrcSyncCheckClAct_GetUnit(&graphic->clact);
+    return IrcSyncCheckCellActor_GetUnit(&graphic->cellActor);
 }
 
 static IrcSyncCheckThumbs *IrcSyncCheckGraphic_GetThumbs(IrcSyncCheckGraphic *graphic) {
@@ -580,7 +581,7 @@ static void IrcSyncCheckGraphic_VBlank(TCB *tcb, void *data) {
     IrcSyncCheckGraphic *graphic = data;
 
     IrcSyncCheckBG_VBlank(&graphic->bg);
-    IrcSyncCheckClAct_VBlank(&graphic->clact);
+    IrcSyncCheckCellActor_VBlank(&graphic->cellActor);
 }
 
 static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId) {
@@ -631,63 +632,64 @@ static void IrcSyncCheckBG_VBlank(IrcSyncCheckBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void IrcSyncCheckClAct_Init(IrcSyncCheckClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+static void IrcSyncCheckCellActor_Init(IrcSyncCheckCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                       HeapID heapId) {
     ArcTool *arc;
     ClActorSetup setup;
     int i;
 
-    MI_CpuFill8(clact, 0, sizeof(IrcSyncCheckClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(IrcSyncCheckCellActor));
     ClActSys_Create(&gClActSysSetupSplitScreens, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     arc = GFL_ArcSysCreateFileHandle(ARCID_IRC_COMPAT, heapId);
-    clact->palette = ClActSys_LoadPltt(arc, 12, CLACT_VRAM_SUB, 0, heapId);
-    clact->chars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_SUB, heapId);
-    clact->cellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
+    cellActor->palette = ClActSys_LoadPltt(arc, 12, CLACT_VRAM_SUB, 0, heapId);
+    cellActor->chars = ClActSys_LoadChars(arc, 11, FALSE, CLACT_VRAM_SUB, heapId);
+    cellActor->cellAnims = ClActSys_LoadCellAnims(arc, 10, 9, heapId);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
-    for (i = 0; i < CLACT_COUNT; i++) {
-        clact->actors[i] = ClActor_Create(clact->unit, clact->chars, clact->palette, clact->cellAnims, &setup,
-                                          CLACT_SURFACE_SUB, heapId);
-        ClActor_SetVisible(clact->actors[i], FALSE);
-        ClActor_SetBgPriority(clact->actors[i], 3);
-        ClActor_SetAutoAnim(clact->actors[i], TRUE);
-        ClActor_SetSequence(clact->actors[i], 0);
+    for (i = 0; i < CELL_ACTOR_COUNT; i++) {
+        cellActor->actors[i] = ClActor_Create(cellActor->unit, cellActor->chars, cellActor->palette,
+                                              cellActor->cellAnims, &setup, CLACT_SURFACE_SUB, heapId);
+        ClActor_SetVisible(cellActor->actors[i], FALSE);
+        ClActor_SetBgPriority(cellActor->actors[i], 3);
+        ClActor_SetAutoAnim(cellActor->actors[i], TRUE);
+        ClActor_SetSequence(cellActor->actors[i], 0);
     }
 }
 
-static void IrcSyncCheckClAct_Free(IrcSyncCheckClAct *clact) {
+static void IrcSyncCheckCellActor_Free(IrcSyncCheckCellActor *cellActor) {
     int i;
 
-    for (i = 0; i < CLACT_COUNT + 1; i++) {
-        if (clact->actors[i] != NULL) {
-            ClActor_Delete(clact->actors[i]);
+    for (i = 0; i < CELL_ACTOR_COUNT + 1; i++) {
+        if (cellActor->actors[i] != NULL) {
+            ClActor_Delete(cellActor->actors[i]);
         }
     }
-    ClActSys_FreePltt(clact->palette);
-    ClActSys_FreeChars(clact->chars);
-    ClActSys_FreeCellAnims(clact->cellAnims);
-    ClActUnit_Delete(clact->unit);
+    ClActSys_FreePltt(cellActor->palette);
+    ClActSys_FreeChars(cellActor->chars);
+    ClActSys_FreeCellAnims(cellActor->cellAnims);
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(IrcSyncCheckClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(IrcSyncCheckCellActor));
 }
 
-static void IrcSyncCheckClAct_Update(IrcSyncCheckClAct *clact) {
+static void IrcSyncCheckCellActor_Update(IrcSyncCheckCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void IrcSyncCheckClAct_VBlank(IrcSyncCheckClAct *clact) {
+static void IrcSyncCheckCellActor_VBlank(IrcSyncCheckCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActor *IrcSyncCheckClAct_GetActor(IrcSyncCheckClAct *clact, int index) {
-    return clact->actors[index];
+static CellActor *IrcSyncCheckCellActor_GetActor(IrcSyncCheckCellActor *cellActor, int index) {
+    return cellActor->actors[index];
 }
 
-static CellActorUnit *IrcSyncCheckClAct_GetUnit(IrcSyncCheckClAct *clact) {
-    return clact->unit;
+static CellActorUnit *IrcSyncCheckCellActor_GetUnit(IrcSyncCheckCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void IrcSyncCheckG3d_Init(IrcSyncCheckG3d *g3d, HeapID heapId) {
@@ -865,7 +867,7 @@ static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text) {
     return text->queue;
 }
 
-static MsgData *IrcSyncCheckText_GetMsgData(IrcSyncCheckText *text) {
+static MsgData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text) {
     return text->msgData;
 }
 
@@ -906,8 +908,8 @@ static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcSyncCheckWindow_PrintMsg(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId, int x, s16 y) {
-    MsgData *msgData = IrcSyncCheckText_GetMsgData(text);
+static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId, int x, s16 y) {
+    MsgData *msgData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
 
@@ -917,8 +919,8 @@ static void IrcSyncCheckWindow_PrintMsg(IrcSyncCheckWindow *win, IrcSyncCheckTex
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcSyncCheckWindow_PrintMsgCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId) {
-    MsgData *msgData = IrcSyncCheckText_GetMsgData(text);
+static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId) {
+    MsgData *msgData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
     u16 x;
@@ -934,8 +936,8 @@ static void IrcSyncCheckWindow_PrintMsgCentered(IrcSyncCheckWindow *win, IrcSync
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcSyncCheckWindow_PrintMsgPlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
-                                              CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
+static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
+                                                  CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
@@ -944,7 +946,7 @@ static void IrcSyncCheckWindow_PrintMsgPlayer(IrcSyncCheckWindow *win, IrcSyncCh
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     wordSet = IrcSyncCheckText_GetWordSet(text);
-    msgData = IrcSyncCheckText_GetMsgData(text);
+    msgData = IrcSyncCheckText_GetMessageData(text);
     copyVarForText(wordSet, 0, &other->trainer);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
     GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
@@ -956,11 +958,11 @@ static void IrcSyncCheckWindow_PrintMsgPlayer(IrcSyncCheckWindow *win, IrcSyncCh
 }
 
 // Prints a message with the other player's name in it, if there is a link
-static void IrcSyncCheck_PrintMsgNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *wk, u32 msgId) {
+static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *wk, u32 msgId) {
     if (wk->param->gsys != NULL) {
-        IrcSyncCheckWindow_PrintMsgPlayer(win, &wk->text, msgId, wk->param->profile, 0, 0, HEAP_ID);
+        IrcSyncCheckWindow_PrintMessagePlayer(win, &wk->text, msgId, wk->param->profile, 0, 0, HEAP_ID);
     } else {
-        IrcSyncCheckWindow_PrintMsg(win, &wk->text, msgId, 0, 0);
+        IrcSyncCheckWindow_PrintMessage(win, &wk->text, msgId, 0, 0);
     }
 }
 
@@ -969,12 +971,12 @@ static void IrcSyncCheckWindow_Clear(IrcSyncCheckWindow *win) {
     BmpWin_FlushChar(win->window);
 }
 
-static void IrcSyncCheck_SetStep(IrcSyncCheckWork *wk, IrcSyncCheckStepFunc step) {
+static void IrcSyncCheck_SetStep(IrcSyncCheckWork *wk, IrcSyncCheckStepFunction step) {
     wk->step = step;
     wk->stepState = 0;
 }
 
-static void IrcSyncCheck_SetStepAt(IrcSyncCheckWork *wk, IrcSyncCheckStepFunc step, u16 state) {
+static void IrcSyncCheck_SetStepAt(IrcSyncCheckWork *wk, IrcSyncCheckStepFunction step, u16 state) {
     wk->step = step;
     wk->stepState = state;
 }
@@ -996,16 +998,16 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *wk, u16 *state) {
         switch (*state) {
         case WAIT_FIRST_STEP_PRINT:
             if (IrcSyncTrace_IsDone(&wk->traceA)) {
-                IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_PleaseRemoveBothThumbs, 0,
-                                            0);
+                IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_PleaseRemoveBothThumbs,
+                                                0, 0);
             } else {
                 if (wk->param->gsys != NULL) {
-                    IrcSyncCheckWindow_PrintMsgPlayer(&wk->messageWindow, &wk->text,
-                                                      IrSyncCheck_Text_PlaceLeftThumbOutline, wk->param->profile, 0, 0,
-                                                      HEAP_ID);
+                    IrcSyncCheckWindow_PrintMessagePlayer(&wk->messageWindow, &wk->text,
+                                                          IrSyncCheck_Text_PlaceLeftThumbOutline, wk->param->profile, 0,
+                                                          0, HEAP_ID);
                 } else {
-                    IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_PlaceLeftThumbOutline,
-                                                0, 0);
+                    IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text,
+                                                    IrSyncCheck_Text_PlaceLeftThumbOutline, 0, 0);
                 }
             }
             thumbs = IrcSyncCheckGraphic_GetThumbs(&wk->graphic);
@@ -1027,18 +1029,18 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *wk, u16 *state) {
                 IrcSyncCheckThumbs_Place(thumbs, 0, first->x, first->y);
                 GFL_SndSEPlay(SEQ_SE_SYS_18);
                 if (IrcSyncTrace_IsDone(&wk->traceA)) {
-                    IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady, 0,
-                                                0);
+                    IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady,
+                                                    0, 0);
                     IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAP_ID);
                     IrcSyncCheck_SetStepAt(wk, IrcSyncCheck_StepTraceA, TRACE_A_STEP_WAIT_SECOND);
                 } else {
                     if (wk->param->gsys != NULL) {
-                        IrcSyncCheckWindow_PrintMsgPlayer(&wk->messageWindow, &wk->text,
-                                                          IrSyncCheck_Text_CheckingHowSynchronized, wk->param->profile,
-                                                          0, 0, HEAP_ID);
+                        IrcSyncCheckWindow_PrintMessagePlayer(&wk->messageWindow, &wk->text,
+                                                              IrSyncCheck_Text_CheckingHowSynchronized,
+                                                              wk->param->profile, 0, 0, HEAP_ID);
                     } else {
-                        IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text,
-                                                    IrSyncCheck_Text_CheckingHowSynchronized, 0, 0);
+                        IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text,
+                                                        IrSyncCheck_Text_CheckingHowSynchronized, 0, 0);
                     }
                     IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepTraceA);
                 }
@@ -1047,16 +1049,16 @@ static void IrcSyncCheck_StepWaitFirst(IrcSyncCheckWork *wk, u16 *state) {
                     wk->hintTimer = 0;
                     wk->hintToggle ^= 1;
                     if (wk->hintToggle) {
-                        IrcSyncCheck_PrintMsgNamed(&wk->messageWindow, wk, IrSyncCheck_Text_IfNothingHappensPlace);
+                        IrcSyncCheck_PrintMessageNamed(&wk->messageWindow, wk, IrSyncCheck_Text_IfNothingHappensPlace);
                     } else {
-                        IrcSyncCheck_PrintMsgNamed(&wk->messageWindow, wk, IrSyncCheck_Text_PlaceLeftThumbOutline);
+                        IrcSyncCheck_PrintMessageNamed(&wk->messageWindow, wk, IrSyncCheck_Text_PlaceLeftThumbOutline);
                     }
                 }
             }
             break;
         }
     }
-    if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
         IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepInterrupted);
     }
 }
@@ -1076,8 +1078,8 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *wk, u16 *state) {
         case TRACE_A_STEP_FIRST:
             if (IrcSyncRect_IsHeld(&sIrcSyncCheckRectFirst, &point)) {
                 if (IrcSyncTrace_Update(trace, &sIrcSyncCheckRectFirst)) {
-                    IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady, 0,
-                                                0);
+                    IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady,
+                                                    0, 0);
                     IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAP_ID);
                     *state = TRACE_A_STEP_WAIT_SECOND;
                 }
@@ -1086,8 +1088,8 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *wk, u16 *state) {
                 IrcSyncCheckThumbs_Place(thumbs, 0, point.x, point.y);
             } else {
                 if (IrcSyncTrace_IsDone(trace)) {
-                    IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady, 0,
-                                                0);
+                    IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_KeepLeftThumbSteady,
+                                                    0, 0);
                     IrcSyncCheck_ShowOutlines(OUTLINE_FIRST | OUTLINE_SECOND, HEAP_ID);
                     *state = TRACE_A_STEP_WAIT_SECOND;
                 } else {
@@ -1100,12 +1102,12 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *wk, u16 *state) {
             if (IrcSyncRect_IsHeld(&sIrcSyncCheckRectSecond, second)) {
                 IrcSyncCheck_ShowOutlines(0, HEAP_ID);
                 if (wk->param->gsys != NULL) {
-                    IrcSyncCheckWindow_PrintMsgPlayer(&wk->messageWindow, &wk->text,
-                                                      IrSyncCheck_Text_CheckingHowSynchronized, wk->param->profile, 0,
-                                                      0, HEAP_ID);
+                    IrcSyncCheckWindow_PrintMessagePlayer(&wk->messageWindow, &wk->text,
+                                                          IrSyncCheck_Text_CheckingHowSynchronized, wk->param->profile,
+                                                          0, 0, HEAP_ID);
                 } else {
-                    IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_CheckingHowSynchronized,
-                                                0, 0);
+                    IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text,
+                                                    IrSyncCheck_Text_CheckingHowSynchronized, 0, 0);
                 }
                 IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepTraceB);
                 thumbs = IrcSyncCheckGraphic_GetThumbs(&wk->graphic);
@@ -1122,7 +1124,7 @@ static void IrcSyncCheck_StepTraceA(IrcSyncCheckWork *wk, u16 *state) {
             break;
         }
     }
-    if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
         IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepInterrupted);
     }
 }
@@ -1141,8 +1143,8 @@ static void IrcSyncCheck_StepTraceB(IrcSyncCheckWork *wk, u16 *state) {
         case TRACE_B_STEP_TRACE:
             if (IrcSyncRect_IsHeld(&sIrcSyncCheckRectSecond, &point)) {
                 if (IrcSyncTrace_Update(trace, &sIrcSyncCheckRectSecond)) {
-                    IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text,
-                                                IrSyncCheck_Text_CheckCompleteCreateInfrared, 0, 0);
+                    IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text,
+                                                    IrSyncCheck_Text_CheckCompleteCreateInfrared, 0, 0);
                     GFL_SndSEPlay(SEQ_SE_SYS_21);
                     IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepResult);
                 }
@@ -1162,7 +1164,7 @@ static void IrcSyncCheck_StepTraceB(IrcSyncCheckWork *wk, u16 *state) {
             break;
         }
     }
-    if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
         IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepInterrupted);
     }
 }
@@ -1181,14 +1183,14 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state) {
     }
     switch (*state) {
     case RESULT_EXCHANGE_IDS_FIRST:
-        if (!CompatibleIrcSys_ExchangeIds(wk->param->sys, 4)) {
+        if (!CompatibleIrcSystem_ExchangeIds(wk->param->sys, 4)) {
             break;
         }
         *state = RESULT_PRINT_CHECKING;
         break;
     case RESULT_PRINT_CHECKING:
-        IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_CheckingPleaseMaintainInfrared, 0,
-                                    0);
+        IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_CheckingPleaseMaintainInfrared,
+                                        0, 0);
         *state = RESULT_SEND_TRACES;
         break;
     case RESULT_SEND_TRACES:
@@ -1208,14 +1210,14 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state) {
         *state = RESULT_SEND_COUNT;
         break;
     case RESULT_SEND_COUNT:
-        CompatibleIrcSys_SetCount(wk->param->sys, 3);
-        if (!CompatibleIrcSys_SendCount(wk->param->sys)) {
+        CompatibleIrcSystem_SetCount(wk->param->sys, 3);
+        if (!CompatibleIrcSystem_SendCount(wk->param->sys)) {
             break;
         }
         *state = RESULT_EXCHANGE_IDS_LAST;
         break;
     case RESULT_EXCHANGE_IDS_LAST:
-        if (!CompatibleIrcSys_ExchangeIds(wk->param->sys, 5)) {
+        if (!CompatibleIrcSystem_ExchangeIds(wk->param->sys, 5)) {
             break;
         }
         IrcAppBar_SetActive(wk->button, FALSE);
@@ -1226,8 +1228,8 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state) {
             break;
         }
         GFL_SndSEPlay(SEQ_SE_SYS_12);
-        IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_YouveCreatedInfraredConnection, 0,
-                                    0);
+        IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text, IrSyncCheck_Text_YouveCreatedInfraredConnection,
+                                        0, 0);
         wk->counter = 0;
         *state = RESULT_WAIT_SCORE;
         break;
@@ -1247,7 +1249,7 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state) {
         return;
     }
     if (*state < RESULT_SEND_COUNT) {
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) != 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
             IrcSyncCheck_SetStep(wk, IrcSyncCheck_StepInterrupted);
         }
     }
@@ -1260,11 +1262,11 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *wk, u16 *state) {
 static void IrcSyncCheck_StepInterrupted(IrcSyncCheckWork *wk, u16 *state) {
     switch (*state) {
     case INTERRUPTED_STEP_CHECK:
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) > 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) > 0) {
             *state = INTERRUPTED_STEP_SET_RESULT;
             return;
         }
-        if (CompatibleIrcSys_GetPendingCount(wk->param->sys) < 0) {
+        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) < 0) {
             wk->param->score = 0;
             wk->param->result = IRC_SYNC_CHECK_RESULT_INTERRUPTED;
             IrcSyncCheck_SetStepDone(wk);
@@ -1277,12 +1279,12 @@ static void IrcSyncCheck_StepInterrupted(IrcSyncCheckWork *wk, u16 *state) {
         *state = INTERRUPTED_STEP_PRINT;
         break;
     case INTERRUPTED_STEP_PRINT:
-        IrcSyncCheckWindow_PrintMsg(&wk->messageWindow, &wk->text, IrSyncCheck_Text_ConnectionInterruptedPleaseCreate,
-                                    0, 0);
+        IrcSyncCheckWindow_PrintMessage(&wk->messageWindow, &wk->text,
+                                        IrSyncCheck_Text_ConnectionInterruptedPleaseCreate, 0, 0);
         *state = INTERRUPTED_STEP_EXCHANGE_IDS;
         break;
     case INTERRUPTED_STEP_EXCHANGE_IDS:
-        if (CompatibleIrcSys_ExchangeIds(wk->param->sys, 6)) {
+        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 6)) {
             *state = INTERRUPTED_STEP_END;
         }
         break;
@@ -1292,14 +1294,14 @@ static void IrcSyncCheck_StepInterrupted(IrcSyncCheckWork *wk, u16 *state) {
     }
 }
 
-static void IrcSyncNet_Init(IrcSyncNet *net, CompatibleIrcSys *sys) {
+static void IrcSyncNet_Init(IrcSyncNet *net, CompatibleIrcSystem *sys) {
     MI_CpuFill8(net, 0, sizeof(IrcSyncNet));
     net->sys = sys;
-    CompatibleIrcSys_AddCommands(sys, NET_COMMAND_BASE, sIrcSyncCheckCommands, NELEMS(sIrcSyncCheckCommands), net);
+    CompatibleIrcSystem_AddCommands(sys, NET_COMMAND_BASE, sIrcSyncCheckCommands, NELEMS(sIrcSyncCheckCommands), net);
 }
 
 static void IrcSyncNet_Free(IrcSyncNet *net) {
-    CompatibleIrcSys_RemoveCommands(net->sys, NET_COMMAND_BASE);
+    CompatibleIrcSystem_RemoveCommands(net->sys, NET_COMMAND_BASE);
     MI_CpuFill8(net, 0, sizeof(IrcSyncNet));
 }
 
@@ -1311,8 +1313,8 @@ static BOOL IrcSyncNet_Send(IrcSyncNet *net, const IrcSyncData *data) {
         net->state = NET_STEP_SEND;
         break;
     case NET_STEP_SEND:
-        if (CompatibleIrcSys_SendEx(net->sys, NET_COMMAND_BASE, sizeof(IrcSyncData), &net->send,
-                                    !GFL_NetGetHandleNetId(NetHandle_GetOwn()), 0, FALSE, TRUE)) {
+        if (CompatibleIrcSystem_SendEx(net->sys, NET_COMMAND_BASE, sizeof(IrcSyncData), &net->send,
+                                       !GFL_NetGetHandleNetId(NetHandle_GetOwn()), 0, FALSE, TRUE)) {
             net->state = NET_STEP_WAIT_RECEIVED;
         }
         break;

@@ -9,8 +9,8 @@
 // The faces that float up in the target game. No string names this file; ctvt_game_target.c is a guess, from the
 // order of ctvt_game.c's data, which ends before this file's bounds table
 
-static BOOL CtvtGameTarget_UpdateHit(CtvtGameTarget *target);
-static BOOL CtvtGameTarget_Fade(CtvtGameTarget *target);
+static BOOL XtransceiverCommGameTarget_UpdateHit(CtvtGameTarget *target);
+static BOOL XtransceiverCommGameTarget_Fade(CtvtGameTarget *target);
 
 // Where a target of each depth leaves the screen
 static const struct {
@@ -23,7 +23,7 @@ static const struct {
     { FX32_CONST(250), FX32_CONST(-200), FX32_CONST(200) },
 };
 
-void CtvtGameTarget_Init(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Init(CtvtGameTarget *target) {
     target->srt.scale.x = FX32_ONE;
     target->srt.scale.y = FX32_ONE;
     target->srt.scale.z = FX32_ONE;
@@ -43,21 +43,21 @@ void CtvtGameTarget_Init(CtvtGameTarget *target) {
     target->hitFrame = 0;
     target->hitAnimating = FALSE;
     target->grow = 0;
-    target->hitKind = CTVT_TARGET_HIT_OWN;
+    target->hitKind = XTRANSCEIVER_COMM_TARGET_HIT_OWN;
     target->hitPending = FALSE;
     target->tcb = NULL;
 }
 
-void CtvtGameTarget_Delete(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Delete(CtvtGameTarget *target) {
     if (target->tcb != NULL) {
         GFL_TCBRemove(target->tcb);
         target->tcb = NULL;
     }
-    CtvtGameTarget_Init(target);
+    XtransceiverCommGameTarget_Init(target);
 }
 
-void CtvtGameTarget_Update(CtvtGameTarget *target) {
-    u16 frame = CtvtGame_GetFrame(target->game);
+void XtransceiverCommGameTarget_Update(CtvtGameTarget *target) {
+    u16 frame = XtransceiverCommGame_GetFrame(target->game);
     int elapsed = frame - target->frame;
     u8 i;
 
@@ -68,11 +68,11 @@ void CtvtGameTarget_Update(CtvtGameTarget *target) {
     for (i = 0; i < elapsed; i++) {
         if (target->actor != 0) {
             if (target->alpha == 31) {
-                if (CtvtGameTarget_UpdateHit(target) == TRUE) {
+                if (XtransceiverCommGameTarget_UpdateHit(target) == TRUE) {
                     target->alpha--;
                 }
-            } else if (CtvtGameTarget_Fade(target) == TRUE) {
-                CtvtGameTarget_Delete(target);
+            } else if (XtransceiverCommGameTarget_Fade(target) == TRUE) {
+                XtransceiverCommGameTarget_Delete(target);
                 return;
             }
         } else {
@@ -82,11 +82,11 @@ void CtvtGameTarget_Update(CtvtGameTarget *target) {
     if (target->srt.translation.y > sTargetBounds[target->depth - 1].maxY ||
         target->srt.translation.x > sTargetBounds[target->depth - 1].maxX ||
         target->srt.translation.x < sTargetBounds[target->depth - 1].minX) {
-        CtvtGameTarget_Delete(target);
+        XtransceiverCommGameTarget_Delete(target);
     }
 }
 
-void CtvtGameTarget_Draw(CtvtGameTarget *target) {
+void XtransceiverCommGameTarget_Draw(CtvtGameTarget *target) {
     G3DActor *actor;
     fx32 count;
     u16 first;
@@ -113,20 +113,20 @@ void CtvtGameTarget_Draw(CtvtGameTarget *target) {
     }
 }
 
-static BOOL CtvtGameTarget_UpdateHit(CtvtGameTarget *target) {
+static BOOL XtransceiverCommGameTarget_UpdateHit(CtvtGameTarget *target) {
     VecFx32 grow;
     u16 first;
 
     switch (target->hitKind) {
-    case CTVT_TARGET_HIT_OWN:
-    case CTVT_TARGET_HIT_OWN_HURRY:
+    case XTRANSCEIVER_COMM_TARGET_HIT_OWN:
+    case XTRANSCEIVER_COMM_TARGET_HIT_OWN_HURRY:
         first = GFL_G3DMgrGetSceneFirstActorIdx(target->g3d, target->scene);
         if (!GFL_G3DActorStepAnmFrameLoop(GFL_G3DMgrGetActor(target->g3d, first + target->actor), 2, FX32_ONE)) {
             return TRUE;
         }
         break;
-    case CTVT_TARGET_HIT_OTHER:
-    case CTVT_TARGET_HIT_OTHER_HURRY:
+    case XTRANSCEIVER_COMM_TARGET_HIT_OTHER:
+    case XTRANSCEIVER_COMM_TARGET_HIT_OTHER_HURRY:
         if (target->grow < 0x310) {
             target->grow += 0x4a;
             if (target->grow > 0x310) {
@@ -145,11 +145,11 @@ static BOOL CtvtGameTarget_UpdateHit(CtvtGameTarget *target) {
     return FALSE;
 }
 
-static BOOL CtvtGameTarget_Fade(CtvtGameTarget *target) {
+static BOOL XtransceiverCommGameTarget_Fade(CtvtGameTarget *target) {
     target->alpha -= 3;
     if (target->alpha <= 0) {
         target->alpha = 0;
-        if (target->hitKind <= CTVT_TARGET_HIT_OWN_HURRY) {
+        if (target->hitKind <= XTRANSCEIVER_COMM_TARGET_HIT_OWN_HURRY) {
             return TRUE;
         }
         if (target->active == TRUE) {
@@ -158,7 +158,7 @@ static BOOL CtvtGameTarget_Fade(CtvtGameTarget *target) {
         } else {
             target->fadeFrames--;
             if (target->fadeFrames <= 0) {
-                CtvtGameTarget_Delete(target);
+                XtransceiverCommGameTarget_Delete(target);
                 return TRUE;
             }
         }

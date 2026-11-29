@@ -13,21 +13,21 @@
 // whose header this one includes
 
 // Whether the player stands on the Union Room's spot (the one entry of its table)
-BOOL UnionEff_IsPlayerOnSpot(Field *field);
+BOOL UnionEffect_IsPlayerOnSpot(Field *field);
 // The UNION_WANT_* of a UNION_ACTIVITY_*, which marks the players who want the same: the battles, the drawing, the
 // trade, the spin trade and 0x1a
-int UnionEff_GetKindStep(int activity);
+int UnionEffect_GetKindStep(int activity);
 // Whether the beacon's player is one of the wifi list's friends
-BOOL UnionEff_IsFriendBeacon(WifiList *wifiList, const UnionBeacon *beacon);
+BOOL UnionEffect_IsFriendBeacon(WifiList *wifiList, const UnionBeacon *beacon);
 UnionEffect *UnionEff_Create(HeapID heapId);
 void UnionEff_Free(UnionEffect *work);
 void UnionEff_Update(UnionEffect *work);
 void UnionEff_Draw(UnionEffect *work);
 // Focus on an actor
-void UnionEff_AddFocus(UnionEffect *work, FieldActor *actor);
+void UnionEffect_AddFocus(UnionEffect *work, FieldActor *actor);
 // Put a mark over an actor, the played one when played is TRUE and else the friend one
-void UnionEff_AddMark(UnionEffect *work, FieldActor *actor, BOOL played);
+void UnionEffect_AddMark(UnionEffect *work, FieldActor *actor, BOOL played);
 // Take the mark off an actor
-void UnionEff_RemoveMark(UnionEffect *work, FieldActor *actor);
+void UnionEffect_RemoveMark(UnionEffect *work, FieldActor *actor);
 
 #endif // POKEBW2_COMMUNICATION_UNION_UNION_EFFECT_H

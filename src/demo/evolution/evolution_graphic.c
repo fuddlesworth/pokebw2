@@ -35,7 +35,7 @@ typedef struct {
 
 struct EvolutionDemoGraphic {
     EvolutionDemoBG bg;
-    EvolutionDemoCellActor clact;
+    EvolutionDemoCellActor cellActor;
     EvolutionDemoG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -52,12 +52,12 @@ static void EvolutionDemoBG_Init(EvolutionDemoBG *bg, HeapID heapId);
 static void EvolutionDemoBG_Free(EvolutionDemoBG *bg);
 static void EvolutionDemoBG_Update(EvolutionDemoBG *bg);
 static void EvolutionDemoBG_VBlank(EvolutionDemoBG *bg);
-static void EvolutionDemoCellActor_Init(EvolutionDemoCellActor *clact, const BGSysVRAMConfig *vramConfig,
+static void EvolutionDemoCellActor_Init(EvolutionDemoCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
                                         HeapID heapId);
-static void EvolutionDemoCellActor_Free(EvolutionDemoCellActor *clact);
-static void EvolutionDemoCellActor_Update(EvolutionDemoCellActor *clact);
-static void EvolutionDemoCellActor_VBlank(EvolutionDemoCellActor *clact);
-static CellActorUnit *EvolutionDemoCellActor_GetUnit(EvolutionDemoCellActor *clact);
+static void EvolutionDemoCellActor_Free(EvolutionDemoCellActor *cellActor);
+static void EvolutionDemoCellActor_Update(EvolutionDemoCellActor *cellActor);
+static void EvolutionDemoCellActor_VBlank(EvolutionDemoCellActor *cellActor);
+static CellActorUnit *EvolutionDemoCellActor_GetUnit(EvolutionDemoCellActor *cellActor);
 static void EvolutionDemoG3dSystem_Init(EvolutionDemoG3dSystem *g3d, HeapID heapId);
 static void EvolutionDemoG3dSystem_Free(EvolutionDemoG3dSystem *g3d);
 static void EvolutionDemoG3dSystem_Begin(EvolutionDemoG3dSystem *g3d);
@@ -150,7 +150,7 @@ EvolutionDemoGraphic *EvolutionDemoGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     EvolutionDemoBG_Init(&graphic->bg, heapId);
-    EvolutionDemoCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+    EvolutionDemoCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     EvolutionDemoG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(EvolutionDemoGraphic_VBlank, graphic, 0);
     return graphic;
@@ -159,7 +159,7 @@ EvolutionDemoGraphic *EvolutionDemoGraphic_Create(u32 layout, HeapID heapId) {
 void EvolutionDemoGraphic_Free(EvolutionDemoGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     EvolutionDemoG3dSystem_Free(&graphic->g3d);
-    EvolutionDemoCellActor_Free(&graphic->clact);
+    EvolutionDemoCellActor_Free(&graphic->cellActor);
     EvolutionDemoBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -171,7 +171,7 @@ void EvolutionDemoGraphic_Free(EvolutionDemoGraphic *graphic) {
 }
 
 void EvolutionDemoGraphic_Update(EvolutionDemoGraphic *graphic) {
-    EvolutionDemoCellActor_Update(&graphic->clact);
+    EvolutionDemoCellActor_Update(&graphic->cellActor);
     EvolutionDemoBG_Update(&graphic->bg);
 }
 
@@ -184,7 +184,7 @@ void EvolutionDemoGraphic_End3D(EvolutionDemoGraphic *graphic) {
 }
 
 CellActorUnit *EvolutionDemoGraphic_GetCellActorUnit(EvolutionDemoGraphic *graphic) {
-    return EvolutionDemoCellActor_GetUnit(&graphic->clact);
+    return EvolutionDemoCellActor_GetUnit(&graphic->cellActor);
 }
 
 void EvolutionDemoGraphic_InitSubBG(EvolutionDemoGraphic *graphic) {
@@ -214,7 +214,7 @@ static void EvolutionDemoGraphic_VBlank(TCB *tcb, void *data) {
     EvolutionDemoGraphic *graphic = data;
 
     EvolutionDemoBG_VBlank(&graphic->bg);
-    EvolutionDemoCellActor_VBlank(&graphic->clact);
+    EvolutionDemoCellActor_VBlank(&graphic->cellActor);
 }
 
 static void EvolutionDemoBG_Init(EvolutionDemoBG *bg, HeapID heapId) {
@@ -253,32 +253,32 @@ static void EvolutionDemoBG_VBlank(EvolutionDemoBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void EvolutionDemoCellActor_Init(EvolutionDemoCellActor *clact, const BGSysVRAMConfig *vramConfig,
+static void EvolutionDemoCellActor_Init(EvolutionDemoCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
                                         HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(EvolutionDemoCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(EvolutionDemoCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void EvolutionDemoCellActor_Free(EvolutionDemoCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void EvolutionDemoCellActor_Free(EvolutionDemoCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(EvolutionDemoCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(EvolutionDemoCellActor));
 }
 
-static void EvolutionDemoCellActor_Update(EvolutionDemoCellActor *clact) {
+static void EvolutionDemoCellActor_Update(EvolutionDemoCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void EvolutionDemoCellActor_VBlank(EvolutionDemoCellActor *clact) {
+static void EvolutionDemoCellActor_VBlank(EvolutionDemoCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *EvolutionDemoCellActor_GetUnit(EvolutionDemoCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *EvolutionDemoCellActor_GetUnit(EvolutionDemoCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 static void EvolutionDemoG3dSystem_Init(EvolutionDemoG3dSystem *g3d, HeapID heapId) {

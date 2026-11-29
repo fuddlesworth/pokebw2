@@ -32,56 +32,56 @@
 // asks the server, and picks one of the trainers found on the lower screen. The names are ours, guessed
 
 enum {
-    SEARCH_SEQ_START,
-    SEARCH_SEQ_MAIN,
-    SEARCH_SEQ_END,
-    SEARCH_SEQ_END_TO_ENTER,
-    SEARCH_SEQ_INPUT_POKENAME_MES,
-    SEARCH_SEQ_POKENAME_SELECT_LIST,
-    SEARCH_SEQ_POKENAME_SELECT_WAIT,
-    SEARCH_SEQ_SEX_SELECT_MES,
-    SEARCH_SEQ_SEX_SELECT_LIST,
-    SEARCH_SEQ_SEX_SELECT_WAIT,
-    SEARCH_SEQ_LEVEL_SELECT_MES,
-    SEARCH_SEQ_LEVEL_SELECT_LIST,
-    SEARCH_SEQ_LEVEL_SELECT_WAIT,
-    SEARCH_SEQ_COUNTRY_SELECT_MES,
-    SEARCH_SEQ_COUNTRY_SELECT_LIST,
-    SEARCH_SEQ_COUNTRY_SELECT_WAIT,
-    SEARCH_SEQ_SEARCH_CHECK,
-    SEARCH_SEQ_SERVER_QUERY,
-    SEARCH_SEQ_SERVER_RESULT,
-    SEARCH_SEQ_SEARCH_RESULT_MESSAGE,
-    SEARCH_SEQ_SEARCH_RESULT_MESSAGE_WAIT,
-    SEARCH_SEQ_RESULT_TOUCH_MESSAGE,
-    SEARCH_SEQ_SERVER_QUERY_FAILURE,
-    SEARCH_SEQ_MES_WAIT,
-    SEARCH_SEQ_MES_WAIT_KEY,
-    SEARCH_SEQ_MES_WAIT_FRAMES,
-    SEARCH_SEQ_YESNO,
-    SEARCH_SEQ_YESNO_SELECT,
-    SEARCH_SEQ_TO_MAIN,
-    SEARCH_SEQ_SEARCH_ERROR_MES,
-    SEARCH_SEQ_ERROR_DISCONNECT_MES1,
-    SEARCH_SEQ_ERROR_DISCONNECT_MES2,
-    SEARCH_SEQ_EXCHANGE_SCREEN1,
-    SEARCH_SEQ_RETURN_SCREEN2,
-    SEARCH_SEQ_EXCHANGE_MAIN,
-    SEARCH_SEQ_CURSOR_DECIDE_WAIT,
-    SEARCH_SEQ_CURSOR_QUIT_WAIT,
-    SEARCH_SEQ_CURSOR_VIEW_WAIT,
+    SEARCH_SEQUENCE_START,
+    SEARCH_SEQUENCE_MAIN,
+    SEARCH_SEQUENCE_END,
+    SEARCH_SEQUENCE_END_TO_ENTER,
+    SEARCH_SEQUENCE_INPUT_POKENAME_MES,
+    SEARCH_SEQUENCE_POKENAME_SELECT_LIST,
+    SEARCH_SEQUENCE_POKENAME_SELECT_WAIT,
+    SEARCH_SEQUENCE_SEX_SELECT_MES,
+    SEARCH_SEQUENCE_SEX_SELECT_LIST,
+    SEARCH_SEQUENCE_SEX_SELECT_WAIT,
+    SEARCH_SEQUENCE_LEVEL_SELECT_MES,
+    SEARCH_SEQUENCE_LEVEL_SELECT_LIST,
+    SEARCH_SEQUENCE_LEVEL_SELECT_WAIT,
+    SEARCH_SEQUENCE_COUNTRY_SELECT_MES,
+    SEARCH_SEQUENCE_COUNTRY_SELECT_LIST,
+    SEARCH_SEQUENCE_COUNTRY_SELECT_WAIT,
+    SEARCH_SEQUENCE_SEARCH_CHECK,
+    SEARCH_SEQUENCE_SERVER_QUERY,
+    SEARCH_SEQUENCE_SERVER_RESULT,
+    SEARCH_SEQUENCE_SEARCH_RESULT_MESSAGE,
+    SEARCH_SEQUENCE_SEARCH_RESULT_MESSAGE_WAIT,
+    SEARCH_SEQUENCE_RESULT_TOUCH_MESSAGE,
+    SEARCH_SEQUENCE_SERVER_QUERY_FAILURE,
+    SEARCH_SEQUENCE_MES_WAIT,
+    SEARCH_SEQUENCE_MES_WAIT_KEY,
+    SEARCH_SEQUENCE_MES_WAIT_FRAMES,
+    SEARCH_SEQUENCE_YESNO,
+    SEARCH_SEQUENCE_YESNO_SELECT,
+    SEARCH_SEQUENCE_TO_MAIN,
+    SEARCH_SEQUENCE_SEARCH_ERROR_MES,
+    SEARCH_SEQUENCE_ERROR_DISCONNECT_MES1,
+    SEARCH_SEQUENCE_ERROR_DISCONNECT_MES2,
+    SEARCH_SEQUENCE_EXCHANGE_SCREEN1,
+    SEARCH_SEQUENCE_RETURN_SCREEN2,
+    SEARCH_SEQUENCE_EXCHANGE_MAIN,
+    SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT,
+    SEARCH_SEQUENCE_CURSOR_QUIT_WAIT,
+    SEARCH_SEQUENCE_CURSOR_VIEW_WAIT,
 };
 
 // Where the cursor is: the conditions on the left, the buttons on the right
 enum {
-    CURSOR_POS_POKEMON,
-    CURSOR_POS_SEX,
-    CURSOR_POS_LEVEL,
-    CURSOR_POS_NATION,
-    CURSOR_POS_VIEW,
-    CURSOR_POS_SEARCH,
-    CURSOR_POS_BACK,
-    CURSOR_POS_NUM,
+    CURSOR_POSITION_POKEMON,
+    CURSOR_POSITION_SEX,
+    CURSOR_POSITION_LEVEL,
+    CURSOR_POSITION_NATION,
+    CURSOR_POSITION_VIEW,
+    CURSOR_POSITION_SEARCH,
+    CURSOR_POSITION_BACK,
+    CURSOR_POSITION_NUMBER,
 };
 
 // The text color of the conditions and of the labels
@@ -96,106 +96,107 @@ static void Search_BgExit(void);
 static void Search_BgGraphicSet(WorldTradeWork *wk);
 static void Search_SetCellActor(WorldTradeWork *wk);
 static void Search_DelCellActor(WorldTradeWork *wk);
-static void Search_BmpWinInit(WorldTradeWork *wk);
-static void Search_BmpWinDelete(WorldTradeWork *wk);
+static void Search_BmpWindowInit(WorldTradeWork *wk);
+static void Search_BmpWindowDelete(WorldTradeWork *wk);
 static void Search_InitWork(WorldTradeWork *wk);
 static void Search_FreeWork(WorldTradeWork *wk);
-static int Search_SubSeqStart(WorldTradeWork *wk);
-static int Search_TouchPanelFunc(WorldTradeWork *wk);
-static void Search_DecideFunc(WorldTradeWork *wk, int decide);
-static int Search_SubSeqMain(WorldTradeWork *wk);
-static int Search_SubSeqSearchCheck(WorldTradeWork *wk);
-static int Search_SubSeqServerQuery(WorldTradeWork *wk);
-static int Search_SubSeqServerResult(WorldTradeWork *wk);
-static int Search_SubSeqSearchResultMessage(WorldTradeWork *wk);
-static int Search_SubSeqSearchResultMessageWait(WorldTradeWork *wk);
-static int Search_SubSeqResultTouchMessage(WorldTradeWork *wk);
-static int Search_SubSeqServerQueryFailure(WorldTradeWork *wk);
-static int Search_SubSeqErrorDisconnectMessage1(WorldTradeWork *wk);
-static int Search_SubSeqErrorDisconnectMessage2(WorldTradeWork *wk);
-static int Search_CursorPosGet(WorldTradeWork *wk);
+static int Search_SubSequenceStart(WorldTradeWork *wk);
+static int Search_TouchPanelFunction(WorldTradeWork *wk);
+static void Search_DecideFunction(WorldTradeWork *wk, int decide);
+static int Search_SubSequenceMain(WorldTradeWork *wk);
+static int Search_SubSequenceSearchCheck(WorldTradeWork *wk);
+static int Search_SubSequenceServerQuery(WorldTradeWork *wk);
+static int Search_SubSequenceServerResult(WorldTradeWork *wk);
+static int Search_SubSequenceSearchResultMessage(WorldTradeWork *wk);
+static int Search_SubSequenceSearchResultMessageWait(WorldTradeWork *wk);
+static int Search_SubSequenceResultTouchMessage(WorldTradeWork *wk);
+static int Search_SubSequenceServerQueryFailure(WorldTradeWork *wk);
+static int Search_SubSequenceErrorDisconnectMessage1(WorldTradeWork *wk);
+static int Search_SubSequenceErrorDisconnectMessage2(WorldTradeWork *wk);
+static int Search_CursorPositionGet(WorldTradeWork *wk);
 static void Search_CursorMove(WorldTradeWork *wk);
 static void Search_TouchCursorMove(WorldTradeWork *wk, int touch);
-static int Search_SubSeqEnd(WorldTradeWork *wk);
-static int Search_SubSeqEndToEnter(WorldTradeWork *wk);
-static int Search_SubSeqInputPokenameMessage(WorldTradeWork *wk);
-static int Search_SubSeqPokenameSelectList(WorldTradeWork *wk);
-static int Search_SubSeqPokenameSelectWait(WorldTradeWork *wk);
-static int Search_SubSeqSexSelectMes(WorldTradeWork *wk);
-static int Search_SubSeqSexSelectList(WorldTradeWork *wk);
-static int Search_SubSeqSexSelectWait(WorldTradeWork *wk);
-static int Search_SubSeqLevelSelectMes(WorldTradeWork *wk);
-static int Search_SubSeqLevelSelectList(WorldTradeWork *wk);
-static int Search_SubSeqLevelSelectWait(WorldTradeWork *wk);
-static int Search_SubSeqCountrySelectMes(WorldTradeWork *wk);
-static int Search_SubSeqCountrySelectList(WorldTradeWork *wk);
-static int Search_SubSeqCountrySelectWait(WorldTradeWork *wk);
-static int Search_SubSeqYesNo(WorldTradeWork *wk);
-static int Search_SubSeqYesNoSelect(WorldTradeWork *wk);
-static int Search_SubSeqToMain(WorldTradeWork *wk);
-static int Search_SubSeqSearchErrorMessage(WorldTradeWork *wk);
-static int Search_SubSeqMessageWait(WorldTradeWork *wk);
-static int Search_SubSeqMessageWaitKey(WorldTradeWork *wk);
-static int Search_SubSeqMessageWaitFrames(WorldTradeWork *wk);
-static int Search_SubSeqExchangeScreen1(WorldTradeWork *wk);
-static int Search_SubSeqReturnScreen2(WorldTradeWork *wk);
-static int Search_SubSeqExchangeMain(WorldTradeWork *wk);
-static int Search_SubSeqCursorDecideWait(WorldTradeWork *wk);
-static int Search_SubSeqCursorQuitWait(WorldTradeWork *wk);
-static int Search_SubSeqCursorViewWait(WorldTradeWork *wk);
-static void Search_SubSeqMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat);
-static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWin, MsgData *msgManager, WorldTradePrint *print);
-static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *msgManager, int flag, WorldTradePrint *print);
+static int Search_SubSequenceEnd(WorldTradeWork *wk);
+static int Search_SubSequenceEndToEnter(WorldTradeWork *wk);
+static int Search_SubSequenceInputPokenameMessage(WorldTradeWork *wk);
+static int Search_SubSequencePokenameSelectList(WorldTradeWork *wk);
+static int Search_SubSequencePokenameSelectWait(WorldTradeWork *wk);
+static int Search_SubSequenceSexSelectMes(WorldTradeWork *wk);
+static int Search_SubSequenceSexSelectList(WorldTradeWork *wk);
+static int Search_SubSequenceSexSelectWait(WorldTradeWork *wk);
+static int Search_SubSequenceLevelSelectMes(WorldTradeWork *wk);
+static int Search_SubSequenceLevelSelectList(WorldTradeWork *wk);
+static int Search_SubSequenceLevelSelectWait(WorldTradeWork *wk);
+static int Search_SubSequenceCountrySelectMes(WorldTradeWork *wk);
+static int Search_SubSequenceCountrySelectList(WorldTradeWork *wk);
+static int Search_SubSequenceCountrySelectWait(WorldTradeWork *wk);
+static int Search_SubSequenceYesNumber(WorldTradeWork *wk);
+static int Search_SubSequenceYesNoSelect(WorldTradeWork *wk);
+static int Search_SubSequenceToMain(WorldTradeWork *wk);
+static int Search_SubSequenceSearchErrorMessage(WorldTradeWork *wk);
+static int Search_SubSequenceMessageWait(WorldTradeWork *wk);
+static int Search_SubSequenceMessageWaitKey(WorldTradeWork *wk);
+static int Search_SubSequenceMessageWaitFrames(WorldTradeWork *wk);
+static int Search_SubSequenceExchangeScreen1(WorldTradeWork *wk);
+static int Search_SubSequenceReturnScreen2(WorldTradeWork *wk);
+static int Search_SubSequenceExchangeMain(WorldTradeWork *wk);
+static int Search_SubSequenceCursorDecideWait(WorldTradeWork *wk);
+static int Search_SubSequenceCursorQuitWait(WorldTradeWork *wk);
+static int Search_SubSequenceCursorViewWait(WorldTradeWork *wk);
+static void Search_SubSequenceMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat);
+static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWindow, MsgData *messageManager,
+                                  WorldTradePrint *print);
+static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *messageManager, int flag, WorldTradePrint *print);
 static BOOL Search_DpwSearchCompare(const Dpw_Tr_PokemonSearchData *s1, const Dpw_Tr_PokemonSearchData *s2,
                                     int countryCode1, int countryCode2);
-static void Search_SlideScreenVFunc(WorldTradeWork *wk);
+static void Search_SlideScreenVFunction(WorldTradeWork *wk);
 static void Search_BgBlendSet(int rate);
 
 // The cursor's position, its animation and its animation when chosen, at each place
-static u16 sSearchCursorPos[CURSOR_POS_NUM][4] = {
+static u16 sSearchCursorPosition[CURSOR_POSITION_NUMBER][4] = {
     { 0, 0, 2, 11 },    { 0, 40, 2, 11 },   { 0, 80, 2, 11 },    { 0, 120, 2, 11 },
     { 192, 32, 3, 12 }, { 192, 72, 3, 12 }, { 192, 112, 3, 12 },
 };
 
-static int (*sSearchSubSeqTable[])(WorldTradeWork *wk) = {
-    Search_SubSeqStart,
-    Search_SubSeqMain,
-    Search_SubSeqEnd,
-    Search_SubSeqEndToEnter,
-    Search_SubSeqInputPokenameMessage,
-    Search_SubSeqPokenameSelectList,
-    Search_SubSeqPokenameSelectWait,
-    Search_SubSeqSexSelectMes,
-    Search_SubSeqSexSelectList,
-    Search_SubSeqSexSelectWait,
-    Search_SubSeqLevelSelectMes,
-    Search_SubSeqLevelSelectList,
-    Search_SubSeqLevelSelectWait,
-    Search_SubSeqCountrySelectMes,
-    Search_SubSeqCountrySelectList,
-    Search_SubSeqCountrySelectWait,
-    Search_SubSeqSearchCheck,
-    Search_SubSeqServerQuery,
-    Search_SubSeqServerResult,
-    Search_SubSeqSearchResultMessage,
-    Search_SubSeqSearchResultMessageWait,
-    Search_SubSeqResultTouchMessage,
-    Search_SubSeqServerQueryFailure,
-    Search_SubSeqMessageWait,
-    Search_SubSeqMessageWaitKey,
-    Search_SubSeqMessageWaitFrames,
-    Search_SubSeqYesNo,
-    Search_SubSeqYesNoSelect,
-    Search_SubSeqToMain,
-    Search_SubSeqSearchErrorMessage,
-    Search_SubSeqErrorDisconnectMessage1,
-    Search_SubSeqErrorDisconnectMessage2,
-    Search_SubSeqExchangeScreen1,
-    Search_SubSeqReturnScreen2,
-    Search_SubSeqExchangeMain,
-    Search_SubSeqCursorDecideWait,
-    Search_SubSeqCursorQuitWait,
-    Search_SubSeqCursorViewWait,
+static int (*sSearchSubSequenceTable[])(WorldTradeWork *wk) = {
+    Search_SubSequenceStart,
+    Search_SubSequenceMain,
+    Search_SubSequenceEnd,
+    Search_SubSequenceEndToEnter,
+    Search_SubSequenceInputPokenameMessage,
+    Search_SubSequencePokenameSelectList,
+    Search_SubSequencePokenameSelectWait,
+    Search_SubSequenceSexSelectMes,
+    Search_SubSequenceSexSelectList,
+    Search_SubSequenceSexSelectWait,
+    Search_SubSequenceLevelSelectMes,
+    Search_SubSequenceLevelSelectList,
+    Search_SubSequenceLevelSelectWait,
+    Search_SubSequenceCountrySelectMes,
+    Search_SubSequenceCountrySelectList,
+    Search_SubSequenceCountrySelectWait,
+    Search_SubSequenceSearchCheck,
+    Search_SubSequenceServerQuery,
+    Search_SubSequenceServerResult,
+    Search_SubSequenceSearchResultMessage,
+    Search_SubSequenceSearchResultMessageWait,
+    Search_SubSequenceResultTouchMessage,
+    Search_SubSequenceServerQueryFailure,
+    Search_SubSequenceMessageWait,
+    Search_SubSequenceMessageWaitKey,
+    Search_SubSequenceMessageWaitFrames,
+    Search_SubSequenceYesNumber,
+    Search_SubSequenceYesNoSelect,
+    Search_SubSequenceToMain,
+    Search_SubSequenceSearchErrorMessage,
+    Search_SubSequenceErrorDisconnectMessage1,
+    Search_SubSequenceErrorDisconnectMessage2,
+    Search_SubSequenceExchangeScreen1,
+    Search_SubSequenceReturnScreen2,
+    Search_SubSequenceExchangeMain,
+    Search_SubSequenceCursorDecideWait,
+    Search_SubSequenceCursorQuitWait,
+    Search_SubSequenceCursorViewWait,
 };
 
 int WorldTrade_Search_Init(WorldTradeWork *wk, int seq) {
@@ -204,58 +205,58 @@ int WorldTrade_Search_Init(WorldTradeWork *wk, int seq) {
     Search_InitWork(wk);
     Search_BgInit();
     Search_BgGraphicSet(wk);
-    Search_BmpWinInit(wk);
+    Search_BmpWindowInit(wk);
     Search_SetCellActor(wk);
     WorldTrade_SubLcdBgInit(wk, 0, 0);
-    WorldTrade_SubLcdWinGraphicSet(wk);
+    WorldTrade_SubLcdWindowGraphicSet(wk);
     WorldTrade_SubLcdExplainPut(wk, 4);
     wk->subLcdBgKeep = 0;
 
     // The header's config is left unset
     header.menuWin = wk->menuWin;
-    header.backWin = &wk->backWin;
-    header.cursorAct = wk->subCursorAct;
-    header.arrowAct[0] = wk->boxArrowAct[0];
-    header.arrowAct[1] = wk->boxArrowAct[1];
-    header.searchCursorAct = wk->cursorAct;
-    header.msgManager = wk->msgManager;
+    header.backWindow = &wk->backWindow;
+    header.cursorAct = wk->subCursorActor;
+    header.arrowActor[0] = wk->boxArrowActor[0];
+    header.arrowActor[1] = wk->boxArrowActor[1];
+    header.searchCursorActor = wk->cursorAct;
+    header.messageManager = wk->messageManager;
     header.monsNameManager = wk->monsNameManager;
     header.countryNameManager = wk->countryNameManager;
     header.dex = wk->param->pokedex;
     header.sinnohTable = wk->dw->sinnohTable;
     wk->inputWork = WorldTrade_Input_Init(&header, 2, INPUT_SITUATION_SEARCH);
 
-    Search_WantLabelPrint(&wk->infoWin[0], wk->countryWin, wk->msgManager, &wk->print);
-    Search_FriendViewButtonPrint(wk->infoWin[8], wk->msgManager, wk->subLcdTouchOK, &wk->print);
-    WorldTrade_PokeNamePrint(wk->infoWin[1], wk->monsNameManager, wk->search.characterNo, WT_TEXT_ALIGN_LEFT, 0,
-                             SEARCH_INFO_COLOR, &wk->print);
-    WorldTrade_SexPrint(wk->infoWin[3], wk->msgManager, wk->search.gender, 1, 0, WT_TEXT_ALIGN_LEFT, SEARCH_INFO_COLOR,
-                        &wk->print);
+    Search_WantLabelPrint(&wk->infoWin[0], wk->countryWindow, wk->messageManager, &wk->print);
+    Search_FriendViewButtonPrint(wk->infoWin[8], wk->messageManager, wk->subLcdTouchOK, &wk->print);
+    WorldTrade_PokemonNamePrint(wk->infoWin[1], wk->monsNameManager, wk->search.characterNo, WT_TEXT_ALIGN_LEFT, 0,
+                                SEARCH_INFO_COLOR, &wk->print);
+    WorldTrade_SexPrint(wk->infoWin[3], wk->messageManager, wk->search.gender, 1, 0, WT_TEXT_ALIGN_LEFT,
+                        SEARCH_INFO_COLOR, &wk->print);
     WorldTrade_WantLevelPrint(
-        wk->infoWin[5], wk->msgManager,
-        WorldTrade_LevelTermGet(wk->search.level_min, wk->search.level_max, LEVEL_PRINT_TBL_SEARCH), WT_TEXT_ALIGN_LEFT,
-        0, SEARCH_INFO_COLOR, LEVEL_PRINT_TBL_SEARCH, &wk->print);
-    WorldTrade_CountryPrint(wk->countryWin[1], wk->countryNameManager, wk->msgManager, wk->countryCode,
+        wk->infoWin[5], wk->messageManager,
+        WorldTrade_LevelTermGet(wk->search.level_min, wk->search.level_max, LEVEL_PRINT_TABLE_SEARCH),
+        WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR, LEVEL_PRINT_TABLE_SEARCH, &wk->print);
+    WorldTrade_CountryPrint(wk->countryWindow[1], wk->countryNameManager, wk->messageManager, wk->countryCode,
                             WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR, &wk->print);
 
-    wk->vfunc2 = Search_SlideScreenVFunc;
+    wk->vfunc2 = Search_SlideScreenVFunction;
     if (wk->subProcessMode == WT_MODE_SEARCH_FROM_TITLE) {
         GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
     }
-    wk->subprocessSeq = SEARCH_SEQ_START;
-    return WT_SEQ_FADEIN;
+    wk->subprocessSequence = SEARCH_SEQUENCE_START;
+    return WT_SEQUENCE_FADEIN;
 }
 
 int WorldTrade_Search_Main(WorldTradeWork *wk, int seq) {
-    int ret = sSearchSubSeqTable[wk->subprocessSeq](wk);
+    int ret = sSearchSubSequenceTable[wk->subprocessSequence](wk);
     int i;
 
     for (i = 0; i < 8; i++) {
-        WorldTrade_ActPos(wk->subAct[i], wk->subActY[i][0], wk->subActY[i][1] + wk->drawOffset);
+        WorldTrade_ActorPosition(wk->subActor[i], wk->subActorY[i][0], wk->subActorY[i][1] + wk->drawOffset);
     }
-    WorldTrade_CLACT_PosChange(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][0],
-                               sSearchCursorPos[Search_CursorPosGet(wk)][1] - wk->drawOffset);
-    WorldTrade_ActPos(wk->promptDsAct, 55, wk->drawOffset + 168);
+    WorldTrade_CellActor_PositionChange(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][0],
+                                        sSearchCursorPosition[Search_CursorPositionGet(wk)][1] - wk->drawOffset);
+    WorldTrade_ActorPosition(wk->promptDsActor, 55, wk->drawOffset + 168);
     return ret;
 }
 
@@ -264,15 +265,15 @@ int WorldTrade_Search_End(WorldTradeWork *wk, int seq) {
     WorldTrade_Input_Exit(wk->inputWork);
     Search_DelCellActor(wk);
     Search_FreeWork(wk);
-    Search_BmpWinDelete(wk);
+    Search_BmpWindowDelete(wk);
     Search_BgExit();
     if (wk->subNextProcess == WORLDTRADE_TITLE) {
         wk->subLcdBgKeep = 1;
     }
     WorldTrade_SubLcdBgExit(wk);
-    ClActor_SetVisible(wk->promptDsAct, FALSE);
+    ClActor_SetVisible(wk->promptDsActor, FALSE);
     WorldTrade_SubProcessUpdate(wk);
-    return WT_SEQ_INIT;
+    return WT_SEQUENCE_INIT;
 }
 
 static void Search_BgInit(void) {
@@ -393,13 +394,14 @@ static void Search_SetCellActor(WorldTradeWork *wk) {
     ClActorSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
-    setup.x = sSearchCursorPos[0][0];
-    setup.y = sSearchCursorPos[0][1];
-    wk->cursorAct = ClActor_Create(wk->clactUnit, wk->clactRes[WT_CLACT_RES_MAIN2][WT_CLACT_RES_CHAR],
-                                   wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_PLTT],
-                                   wk->clactRes[WT_CLACT_RES_MAIN2][WT_CLACT_RES_CELL], &setup, 0, HEAPID_WORLDTRADE);
+    setup.x = sSearchCursorPosition[0][0];
+    setup.y = sSearchCursorPosition[0][1];
+    wk->cursorAct = ClActor_Create(
+        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
     ClActor_SetAutoAnim(wk->cursorAct, TRUE);
-    ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[0][2]);
+    ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[0][2]);
     ClActor_SetBgPriority(wk->cursorAct, 1);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
         ClActor_SetVisible(wk->cursorAct, FALSE);
@@ -409,57 +411,57 @@ static void Search_SetCellActor(WorldTradeWork *wk) {
 
     setup.x = 160;
     setup.y = 32;
-    wk->subCursorAct =
-        ClActor_Create(wk->clactUnit, wk->clactRes[WT_CLACT_RES_MAIN2][WT_CLACT_RES_CHAR],
-                       wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_PLTT],
-                       wk->clactRes[WT_CLACT_RES_MAIN2][WT_CLACT_RES_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    ClActor_SetSequence(wk->subCursorAct, 4);
-    ClActor_SetVisible(wk->subCursorAct, FALSE);
+    wk->subCursorActor = ClActor_Create(
+        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
+    ClActor_SetSequence(wk->subCursorActor, 4);
+    ClActor_SetVisible(wk->subCursorActor, FALSE);
 
     setup.x = 228;
     setup.y = 117;
-    wk->boxArrowAct[0] =
-        ClActor_Create(wk->clactUnit, wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_CHAR],
-                       wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_PLTT],
-                       wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    ClActor_SetSequence(wk->boxArrowAct[0], 38);
-    ClActor_SetVisible(wk->boxArrowAct[0], FALSE);
+    wk->boxArrowActor[0] = ClActor_Create(
+        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
+    ClActor_SetSequence(wk->boxArrowActor[0], 38);
+    ClActor_SetVisible(wk->boxArrowActor[0], FALSE);
 
     setup.x = 140;
-    wk->boxArrowAct[1] =
-        ClActor_Create(wk->clactUnit, wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_CHAR],
-                       wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_PLTT],
-                       wk->clactRes[WT_CLACT_RES_MAIN][WT_CLACT_RES_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    ClActor_SetSequence(wk->boxArrowAct[1], 39);
-    ClActor_SetVisible(wk->boxArrowAct[1], FALSE);
+    wk->boxArrowActor[1] = ClActor_Create(
+        wk->clactUnit, wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        wk->clactRes[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
+    ClActor_SetSequence(wk->boxArrowActor[1], 39);
+    ClActor_SetVisible(wk->boxArrowActor[1], FALSE);
 
     GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
 }
 
 static void Search_DelCellActor(WorldTradeWork *wk) {
     ClActor_Delete(wk->cursorAct);
-    ClActor_Delete(wk->subCursorAct);
-    ClActor_Delete(wk->boxArrowAct[0]);
-    ClActor_Delete(wk->boxArrowAct[1]);
+    ClActor_Delete(wk->subCursorActor);
+    ClActor_Delete(wk->boxArrowActor[0]);
+    ClActor_Delete(wk->boxArrowActor[1]);
 }
 
 // The windows of the search's conditions, of its buttons and of its country
-static const u16 sSearchCountryWinPos[2][2] = {
+static const u16 sSearchCountryWindowPosition[2][2] = {
     { 1, 16 },
     { 2, 18 },
 };
 
-static const u16 sSearchButtonWinPos[3][2] = {
+static const u16 sSearchButtonWindowPosition[3][2] = {
     { 22, 8 },
     { 22, 13 },
     { 22, 3 },
 };
 
-static const u16 sSearchInfoWinPos[6][2] = {
+static const u16 sSearchInfoWindowPosition[6][2] = {
     { 1, 1 }, { 2, 3 }, { 1, 6 }, { 2, 8 }, { 1, 11 }, { 2, 13 },
 };
 
-static void Search_BmpWinInit(WorldTradeWork *wk) {
+static void Search_BmpWindowInit(WorldTradeWork *wk) {
     BmpWin *win;
     int i;
 
@@ -472,7 +474,8 @@ static void Search_BmpWinInit(WorldTradeWork *wk) {
     GFL_BGSysFillChar(3, 0, 1, 0);
 
     for (i = 0; i < 6; i++) {
-        wk->infoWin[i] = BmpWin_CreateDynamic(3, sSearchInfoWinPos[i][0], sSearchInfoWinPos[i][1], 11, 2, 13, FALSE);
+        wk->infoWin[i] =
+            BmpWin_CreateDynamic(3, sSearchInfoWindowPosition[i][0], sSearchInfoWindowPosition[i][1], 11, 2, 13, FALSE);
         GFL_BitmapFill(BmpWin_GetBitmap(wk->infoWin[i]), 0);
         win = wk->infoWin[i];
         BmpWin_FlushChar(win);
@@ -480,17 +483,17 @@ static void Search_BmpWinInit(WorldTradeWork *wk) {
         GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
     }
     for (i = 0; i < 2; i++) {
-        wk->countryWin[i] =
-            BmpWin_CreateDynamic(3, sSearchCountryWinPos[i][0], sSearchCountryWinPos[i][1], 28, 2, 13, FALSE);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->countryWin[i]), 0);
-        win = wk->countryWin[i];
+        wk->countryWindow[i] = BmpWin_CreateDynamic(3, sSearchCountryWindowPosition[i][0],
+                                                    sSearchCountryWindowPosition[i][1], 28, 2, 13, FALSE);
+        GFL_BitmapFill(BmpWin_GetBitmap(wk->countryWindow[i]), 0);
+        win = wk->countryWindow[i];
         BmpWin_FlushChar(win);
         BmpWin_FlushMap(win);
         GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
     }
     for (i = 0; i < 3; i++) {
-        wk->infoWin[6 + i] =
-            BmpWin_CreateDynamic(3, sSearchButtonWinPos[i][0], sSearchButtonWinPos[i][1], 10, 2, 13, FALSE);
+        wk->infoWin[6 + i] = BmpWin_CreateDynamic(3, sSearchButtonWindowPosition[i][0],
+                                                  sSearchButtonWindowPosition[i][1], 10, 2, 13, FALSE);
         GFL_BitmapFill(BmpWin_GetBitmap(wk->infoWin[6 + i]), 0);
         win = wk->infoWin[6 + i];
         BmpWin_FlushChar(win);
@@ -499,28 +502,28 @@ static void Search_BmpWinInit(WorldTradeWork *wk) {
     }
 }
 
-static void Search_BmpWinDelete(WorldTradeWork *wk) {
+static void Search_BmpWindowDelete(WorldTradeWork *wk) {
     int i;
 
     WorldTrade_PrintClear(&wk->print);
-    BmpWin_Free(wk->explainWin);
+    BmpWin_Free(wk->explainWindow);
     BmpWin_Free(wk->msgWin);
     for (i = 0; i < 9; i++) {
         BmpWin_Free(wk->infoWin[i]);
     }
     for (i = 0; i < 2; i++) {
-        BmpWin_Free(wk->countryWin[i]);
+        BmpWin_Free(wk->countryWindow[i]);
     }
     GFL_BGSysFreeFilledChar(3, 1, 0);
 }
 
 static void Search_InitWork(WorldTradeWork *wk) {
     wk->talkString = GFL_StrBufCreate(180, HEAPID_WORLDTRADE);
-    wk->titleString = GFL_MsgDataLoadStrbufNew(wk->msgManager, 0x30);
+    wk->titleString = GFL_MsgDataLoadStrbufNew(wk->messageManager, 0x30);
     wk->dw = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WorldTradeDepositWork), FALSE, "worldtrade_search.c", 849);
     MIi_CpuClearFast(0, wk->dw, sizeof(WorldTradeDepositWork));
     wk->dw->sinnohTable = WorldTrade_SinnohPokedexDataGet(HEAPID_WORLDTRADE);
-    WorldTrade_SelectListPosInit(&wk->selectListPos);
+    WorldTrade_SelectListPositionInit(&wk->selectListPosition);
 }
 
 static void Search_FreeWork(WorldTradeWork *wk) {
@@ -530,7 +533,7 @@ static void Search_FreeWork(WorldTradeWork *wk) {
     GFL_StrBufFree(wk->titleString);
 }
 
-static int Search_SubSeqStart(WorldTradeWork *wk) {
+static int Search_SubSequenceStart(WorldTradeWork *wk) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
         ClActor_SetVisible(wk->cursorAct, FALSE);
     } else {
@@ -539,22 +542,22 @@ static int Search_SubSeqStart(WorldTradeWork *wk) {
 
     if (wk->subProcessMode == WT_MODE_SEARCH_PARTNER_RETURN) {
         if (wk->searchResult != 0) {
-            Search_SubSeqMessagePrint(wk, 0x26, 0, 0, 0xf0f);
+            Search_SubSequenceMessagePrint(wk, 0x26, 0, 0, 0xf0f);
         } else {
-            Search_SubSeqMessagePrint(wk, 8, 1, 0, 0xf0f);
+            Search_SubSequenceMessagePrint(wk, 8, 1, 0, 0xf0f);
         }
         if (GX_GetMasterBrightness() == -16) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 16, 1, HEAPID_WORLDTRADE);
-            wk->subprocessSeq = SEARCH_SEQ_RETURN_SCREEN2;
+            wk->subprocessSequence = SEARCH_SEQUENCE_RETURN_SCREEN2;
         } else {
-            wk->subprocessSeq = SEARCH_SEQ_MAIN;
+            wk->subprocessSequence = SEARCH_SEQUENCE_MAIN;
         }
     } else {
-        Search_SubSeqMessagePrint(wk, 8, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
+        Search_SubSequenceMessagePrint(wk, 8, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
     }
-    ClActor_SetVisible(wk->promptDsAct, TRUE);
-    return WT_SEQ_MAIN;
+    ClActor_SetVisible(wk->promptDsActor, TRUE);
+    return WT_SEQUENCE_MAIN;
 }
 
 static const TouchRect sSearchTouchRects[] = {
@@ -563,23 +566,23 @@ static const TouchRect sSearchTouchRects[] = {
 };
 
 // The column and row of the cursor that each touch rectangle puts it on
-static u8 sSearchCursorTable[CURSOR_POS_NUM][2] = {
+static u8 sSearchCursorTable[CURSOR_POSITION_NUMBER][2] = {
     { 0, 0 }, { 0, 1 }, { 0, 2 }, { 0, 3 }, { 1, 0 }, { 1, 1 }, { 1, 2 },
 };
 
-static int Search_TouchPanelFunc(WorldTradeWork *wk) {
+static int Search_TouchPanelFunction(WorldTradeWork *wk) {
     return GFL_HIDGetTouchPressedRect(sSearchTouchRects);
 }
 
-static void Search_DecideFunc(WorldTradeWork *wk, int decide) {
+static void Search_DecideFunction(WorldTradeWork *wk, int decide) {
     PersonalData *personal;
     int sexSelection;
 
     switch (decide) {
-    case CURSOR_POS_POKEMON:
-        wk->subprocessSeq = SEARCH_SEQ_INPUT_POKENAME_MES;
+    case CURSOR_POSITION_POKEMON:
+        wk->subprocessSequence = SEARCH_SEQUENCE_INPUT_POKENAME_MES;
         break;
-    case CURSOR_POS_SEX:
+    case CURSOR_POSITION_SEX:
         if (wk->search.characterNo != 0) {
             personal = PML_PersonalLoad(wk->search.characterNo, 0, HEAPID_WORLDTRADE);
             sexSelection = PML_PersonalGetParam(personal, PERSONAL_SEX_RATIO);
@@ -589,32 +592,32 @@ static void Search_DecideFunc(WorldTradeWork *wk, int decide) {
                 break;
             }
         }
-        wk->subprocessSeq = SEARCH_SEQ_SEX_SELECT_MES;
+        wk->subprocessSequence = SEARCH_SEQUENCE_SEX_SELECT_MES;
         break;
-    case CURSOR_POS_LEVEL:
-        wk->subprocessSeq = SEARCH_SEQ_LEVEL_SELECT_MES;
+    case CURSOR_POSITION_LEVEL:
+        wk->subprocessSequence = SEARCH_SEQUENCE_LEVEL_SELECT_MES;
         break;
-    case CURSOR_POS_NATION:
-        wk->subprocessSeq = SEARCH_SEQ_COUNTRY_SELECT_MES;
+    case CURSOR_POSITION_NATION:
+        wk->subprocessSequence = SEARCH_SEQUENCE_COUNTRY_SELECT_MES;
         break;
-    case CURSOR_POS_VIEW:
+    case CURSOR_POSITION_VIEW:
         if (wk->searchResult != 0) {
-            wk->subprocessSeq = SEARCH_SEQ_EXCHANGE_SCREEN1;
+            wk->subprocessSequence = SEARCH_SEQUENCE_EXCHANGE_SCREEN1;
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 16, 1, HEAPID_WORLDTRADE);
         }
         break;
-    case CURSOR_POS_SEARCH:
-        wk->subprocessSeq = SEARCH_SEQ_SEARCH_CHECK;
+    case CURSOR_POSITION_SEARCH:
+        wk->subprocessSequence = SEARCH_SEQUENCE_SEARCH_CHECK;
         break;
-    case CURSOR_POS_BACK:
-        Search_SubSeqMessagePrint(wk, 0xf, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_YESNO);
+    case CURSOR_POSITION_BACK:
+        Search_SubSequenceMessagePrint(wk, 0xf, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_YESNO);
         break;
     }
 }
 
-static int Search_SubSeqMain(WorldTradeWork *wk) {
-    int touch = Search_TouchPanelFunc(wk);
+static int Search_SubSequenceMain(WorldTradeWork *wk) {
+    int touch = Search_TouchPanelFunction(wk);
     PersonalData *personal;
     int sexSelection;
     int pos;
@@ -622,9 +625,9 @@ static int Search_SubSeqMain(WorldTradeWork *wk) {
     if (touch != TOUCH_RECT_NONE) {
         GCTX_HIDSetUsingTouch(TRUE);
         Search_TouchCursorMove(wk, touch);
-        pos = Search_CursorPosGet(wk);
+        pos = Search_CursorPositionGet(wk);
         switch (pos) {
-        case CURSOR_POS_SEX:
+        case CURSOR_POSITION_SEX:
             if (wk->search.characterNo != 0) {
                 personal = PML_PersonalLoad(wk->search.characterNo, 0, HEAPID_WORLDTRADE);
                 sexSelection = PML_PersonalGetParam(personal, PERSONAL_SEX_RATIO);
@@ -632,17 +635,17 @@ static int Search_SubSeqMain(WorldTradeWork *wk) {
                 wk->dw->sexSelection = sexSelection;
                 if (WorldTrade_SexSelectionCheck(&wk->search, wk->dw->sexSelection)) {
                     ClActor_SetVisible(wk->cursorAct, TRUE);
-                    ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
+                    ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
                     GFL_SndSEPlay(SEQ_SE_BEEP);
-                    return WT_SEQ_MAIN;
+                    return WT_SEQUENCE_MAIN;
                 }
             }
             ClActor_SetVisible(wk->cursorAct, TRUE);
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-            wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+            wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
             break;
-        case CURSOR_POS_SEARCH:
+        case CURSOR_POSITION_SEARCH:
             if (wk->search.characterNo == 0 ||
                 Search_DpwSearchCompare(&wk->search, &wk->searchBackup, wk->countryCode, wk->searchBackupCountryCode)) {
                 GFL_SndSEPlay(SEQ_SE_BEEP);
@@ -650,31 +653,31 @@ static int Search_SubSeqMain(WorldTradeWork *wk) {
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
             }
             ClActor_SetVisible(wk->cursorAct, TRUE);
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-            wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+            wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
             break;
-        case CURSOR_POS_VIEW:
+        case CURSOR_POSITION_VIEW:
             if (wk->searchResult != 0) {
                 ClActor_SetVisible(wk->cursorAct, TRUE);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-                wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+                wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
             } else {
                 ClActor_SetVisible(wk->cursorAct, TRUE);
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
                 GFL_SndSEPlay(SEQ_SE_BEEP);
-                wk->subprocessSeq = SEARCH_SEQ_CURSOR_VIEW_WAIT;
+                wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_VIEW_WAIT;
             }
             break;
         default:
             ClActor_SetVisible(wk->cursorAct, TRUE);
-            if (pos == CURSOR_POS_BACK) {
+            if (pos == CURSOR_POSITION_BACK) {
                 GFL_SndSEPlay(SEQ_SE_CANCEL1);
             } else {
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
             }
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-            wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+            wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
             break;
         }
     } else {
@@ -682,13 +685,13 @@ static int Search_SubSeqMain(WorldTradeWork *wk) {
             ClActor_SetVisible(wk->cursorAct, TRUE);
             GCTX_HIDSetUsingTouch(FALSE);
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            return WT_SEQ_MAIN;
+            return WT_SEQUENCE_MAIN;
         }
         Search_CursorMove(wk);
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-            pos = Search_CursorPosGet(wk);
+            pos = Search_CursorPositionGet(wk);
             switch (pos) {
-            case CURSOR_POS_SEX:
+            case CURSOR_POSITION_SEX:
                 if (wk->search.characterNo != 0) {
                     personal = PML_PersonalLoad(wk->search.characterNo, 0, HEAPID_WORLDTRADE);
                     sexSelection = PML_PersonalGetParam(personal, PERSONAL_SEX_RATIO);
@@ -696,17 +699,17 @@ static int Search_SubSeqMain(WorldTradeWork *wk) {
                     wk->dw->sexSelection = sexSelection;
                     if (WorldTrade_SexSelectionCheck(&wk->search, wk->dw->sexSelection)) {
                         ClActor_SetVisible(wk->cursorAct, TRUE);
-                        ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
+                        ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
                         GFL_SndSEPlay(SEQ_SE_BEEP);
-                        return WT_SEQ_MAIN;
+                        return WT_SEQUENCE_MAIN;
                     }
                 }
                 ClActor_SetVisible(wk->cursorAct, TRUE);
                 GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-                wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+                wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
                 break;
-            case CURSOR_POS_SEARCH:
+            case CURSOR_POSITION_SEARCH:
                 if (wk->search.characterNo == 0 ||
                     Search_DpwSearchCompare(&wk->search, &wk->searchBackup, wk->countryCode,
                                             wk->searchBackupCountryCode)) {
@@ -714,64 +717,64 @@ static int Search_SubSeqMain(WorldTradeWork *wk) {
                 } else {
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                 }
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-                wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+                wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
                 break;
-            case CURSOR_POS_VIEW:
+            case CURSOR_POSITION_VIEW:
                 if (wk->searchResult != 0) {
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
-                    ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-                    wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+                    ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+                    wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
                 } else {
                     ClActor_SetVisible(wk->cursorAct, TRUE);
-                    ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
+                    ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
                     GFL_SndSEPlay(SEQ_SE_BEEP);
-                    wk->subprocessSeq = SEARCH_SEQ_CURSOR_VIEW_WAIT;
+                    wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_VIEW_WAIT;
                 }
                 break;
             default:
-                if (pos == CURSOR_POS_BACK) {
+                if (pos == CURSOR_POSITION_BACK) {
                     GFL_SndSEPlay(SEQ_SE_CANCEL1);
                 } else {
                     GFL_SndSEPlay(SEQ_SE_DECIDE1);
                 }
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-                wk->subprocessSeq = SEARCH_SEQ_CURSOR_DECIDE_WAIT;
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+                wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_DECIDE_WAIT;
                 break;
             }
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             wk->dw->cursorSide = 1;
-            wk->dw->rightCursorPos = 2;
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][3]);
-            wk->subprocessSeq = SEARCH_SEQ_CURSOR_QUIT_WAIT;
+            wk->dw->rightCursorPosition = 2;
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][3]);
+            wk->subprocessSequence = SEARCH_SEQUENCE_CURSOR_QUIT_WAIT;
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
         }
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSearchCheck(WorldTradeWork *wk) {
+static int Search_SubSequenceSearchCheck(WorldTradeWork *wk) {
     if (wk->search.characterNo == 0) {
-        Search_SubSeqMessagePrint(wk, 0xc, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
+        Search_SubSequenceMessagePrint(wk, 0xc, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
     } else if (Search_DpwSearchCompare(&wk->search, &wk->searchBackup, wk->countryCode, wk->searchBackupCountryCode)) {
-        Search_SubSeqMessagePrint(wk, 0x27, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
+        Search_SubSequenceMessagePrint(wk, 0x27, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
     } else {
         GFL_SndSEPlay(SEQ_SE_SYS_78);
         wk->searchResultDelay = 118;
-        Search_SubSeqMessagePrint(wk, 0xd, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_SERVER_QUERY);
+        Search_SubSequenceMessagePrint(wk, 0xd, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_SERVER_QUERY);
         if (wk->searchResult > 0) {
             WorldTrade_SubLcdMatchObjHide(wk);
         }
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqServerQuery(WorldTradeWork *wk) {
+static int Search_SubSequenceServerQuery(WorldTradeWork *wk) {
     if (wk->countryCode == 0) {
-        DpwTr_Search(&wk->search, SEARCH_POKE_MAX, wk->downloadPokemonData);
+        DpwTr_Search(&wk->search, SEARCH_POKEMON_MAX, wk->downloadPokemonData);
     } else {
         Dpw_Tr_PokemonSearchDataEx searchEx;
 
@@ -781,19 +784,19 @@ static int Search_SubSeqServerQuery(WorldTradeWork *wk) {
         searchEx.level_min = wk->search.level_min;
         searchEx.level_max = wk->search.level_max;
         searchEx.unused = wk->search.unused;
-        searchEx.maxNum = SEARCH_POKE_MAX;
+        searchEx.maxNum = SEARCH_POKEMON_MAX;
         searchEx.countryCode = wk->countryCode;
         DpwTr_SearchEx(&searchEx, wk->downloadPokemonData);
     }
     wk->searchBackup = wk->search;
     wk->searchBackupCountryCode = wk->countryCode;
     wk->timeoutCount = 0;
-    wk->subprocessSeq = SEARCH_SEQ_SERVER_RESULT;
+    wk->subprocessSequence = SEARCH_SEQUENCE_SERVER_RESULT;
     wk->subLcdTouchOK = 0;
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqServerResult(WorldTradeWork *wk) {
+static int Search_SubSequenceServerResult(WorldTradeWork *wk) {
     s32 result;
 
     if (DpwTr_IsFinished()) {
@@ -809,13 +812,13 @@ static int Search_SubSeqServerResult(WorldTradeWork *wk) {
         case 6:
         case 7:
             wk->searchResult = result;
-            wk->subprocessSeq = SEARCH_SEQ_SEARCH_RESULT_MESSAGE;
+            wk->subprocessSequence = SEARCH_SEQUENCE_SEARCH_RESULT_MESSAGE;
             break;
         case DPW_TR_RESULT_SERVER_MAINTENANCE:
         case -14:
             GFL_SndStop();
             wk->searchResult = 0;
-            wk->subprocessSeq = SEARCH_SEQ_ERROR_DISCONNECT_MES1;
+            wk->subprocessSequence = SEARCH_SEQUENCE_ERROR_DISCONNECT_MES1;
             GFL_NetErrShutdown();
             NetState_ClearWifiError();
             GFL_NetErrClear();
@@ -828,85 +831,85 @@ static int Search_SubSeqServerResult(WorldTradeWork *wk) {
         case DPW_TR_RESULT_CANCELED:
         case -15:
             GFL_SndStop();
-            wk->subprocessSeq = SEARCH_SEQ_SERVER_QUERY_FAILURE;
+            wk->subprocessSequence = SEARCH_SEQUENCE_SERVER_QUERY_FAILURE;
             break;
         }
     } else if (++wk->timeoutCount == SEARCH_TIMEOUT) {
         GFL_SndStop();
         WorldTrade_ShowFatalError(wk);
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSearchResultMessage(WorldTradeWork *wk) {
+static int Search_SubSequenceSearchResultMessage(WorldTradeWork *wk) {
     if (wk->searchResultDelay == 0) {
         GFL_SndStop();
         WorldTrade_SubLcdMatchObjAppear(wk, wk->searchResult, 1);
         if (wk->searchResult == 0) {
-            Search_FriendViewButtonPrint(wk->infoWin[8], wk->msgManager, 0, &wk->print);
+            Search_FriendViewButtonPrint(wk->infoWin[8], wk->messageManager, 0, &wk->print);
         } else {
-            Search_FriendViewButtonPrint(wk->infoWin[8], wk->msgManager, 1, &wk->print);
+            Search_FriendViewButtonPrint(wk->infoWin[8], wk->messageManager, 1, &wk->print);
         }
-        wk->subprocessSeq = SEARCH_SEQ_SEARCH_RESULT_MESSAGE_WAIT;
+        wk->subprocessSequence = SEARCH_SEQUENCE_SEARCH_RESULT_MESSAGE_WAIT;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSearchResultMessageWait(WorldTradeWork *wk) {
+static int Search_SubSequenceSearchResultMessageWait(WorldTradeWork *wk) {
     if (wk->searchResult == 0) {
-        Search_SubSeqMessagePrint(wk, 0xe, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
+        Search_SubSequenceMessagePrint(wk, 0xe, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
         GFL_SndSEPlay(SEQ_SE_BEEP);
     } else {
-        Search_SubSeqMessagePrint(wk, 0x24, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_RESULT_TOUCH_MESSAGE);
+        Search_SubSequenceMessagePrint(wk, 0x24, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_RESULT_TOUCH_MESSAGE);
         wk->wait = 0;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqResultTouchMessage(WorldTradeWork *wk) {
+static int Search_SubSequenceResultTouchMessage(WorldTradeWork *wk) {
     if (++wk->wait > 45) {
-        Search_SubSeqMessagePrint(wk, 0x26, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
+        Search_SubSequenceMessagePrint(wk, 0x26, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
         wk->subLcdTouchOK = 1;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqServerQueryFailure(WorldTradeWork *wk) {
+static int Search_SubSequenceServerQueryFailure(WorldTradeWork *wk) {
     wk->searchBackup.characterNo = 0;
-    Search_SubSeqMessagePrint(wk, 0x2c, 1, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
+    Search_SubSequenceMessagePrint(wk, 0x2c, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
     GFL_SndSEPlay(SEQ_SE_BEEP);
     wk->searchResult = 0;
-    Search_FriendViewButtonPrint(wk->infoWin[8], wk->msgManager, 0, &wk->print);
-    return WT_SEQ_MAIN;
+    Search_FriendViewButtonPrint(wk->infoWin[8], wk->messageManager, 0, &wk->print);
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqErrorDisconnectMessage1(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 0xab, 4, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT_KEY, SEARCH_SEQ_ERROR_DISCONNECT_MES2);
+static int Search_SubSequenceErrorDisconnectMessage1(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 0xab, 4, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT_KEY, SEARCH_SEQUENCE_ERROR_DISCONNECT_MES2);
     wk->wait = 0;
     GFL_SndSEPlay(SEQ_SE_BEEP);
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqErrorDisconnectMessage2(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 0xac, 4, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT_KEY, SEARCH_SEQ_END_TO_ENTER);
+static int Search_SubSequenceErrorDisconnectMessage2(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 0xac, 4, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT_KEY, SEARCH_SEQUENCE_END_TO_ENTER);
     WorldTrade_SubProcessChange(wk, WORLDTRADE_ENTER, WT_MODE_RELOGIN);
     GFL_SndSEPlay(SEQ_SE_BEEP);
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_CursorPosGet(WorldTradeWork *wk) {
+static int Search_CursorPositionGet(WorldTradeWork *wk) {
     int pos;
 
     if (wk->dw->cursorSide == 0) {
-        pos = wk->dw->leftCursorPos;
+        pos = wk->dw->leftCursorPosition;
     } else {
-        pos = wk->dw->rightCursorPos + 4;
+        pos = wk->dw->rightCursorPosition + 4;
     }
     GFL_ASSERT(pos < 7);
     return pos;
@@ -915,33 +918,33 @@ static int Search_CursorPosGet(WorldTradeWork *wk) {
 static void Search_CursorMove(WorldTradeWork *wk) {
     if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
         if (wk->dw->cursorSide == 0) {
-            if (wk->dw->leftCursorPos > 0) {
-                wk->dw->leftCursorPos--;
+            if (wk->dw->leftCursorPosition > 0) {
+                wk->dw->leftCursorPosition--;
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
             }
-        } else if (wk->dw->rightCursorPos > 0) {
+        } else if (wk->dw->rightCursorPosition > 0) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            wk->dw->rightCursorPos--;
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+            wk->dw->rightCursorPosition--;
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_DOWN) {
         if (wk->dw->cursorSide == 0) {
-            if (wk->dw->leftCursorPos < 3) {
-                wk->dw->leftCursorPos++;
+            if (wk->dw->leftCursorPosition < 3) {
+                wk->dw->leftCursorPosition++;
                 GFL_SndSEPlay(SEQ_SE_SELECT1);
-                ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+                ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
             }
-        } else if (wk->dw->rightCursorPos < 2) {
+        } else if (wk->dw->rightCursorPosition < 2) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            wk->dw->rightCursorPos++;
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+            wk->dw->rightCursorPosition++;
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_RIGHT) {
         if (wk->dw->cursorSide != 1) {
             wk->dw->cursorSide = 1;
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         } else {
             wk->dw->cursorSide = 1;
         }
@@ -949,57 +952,57 @@ static void Search_CursorMove(WorldTradeWork *wk) {
         if (wk->dw->cursorSide != 0) {
             wk->dw->cursorSide = 0;
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+            ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         } else {
             wk->dw->cursorSide = 0;
         }
     }
-    WorldTrade_CLACT_PosChange(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][0],
-                               sSearchCursorPos[Search_CursorPosGet(wk)][1]);
+    WorldTrade_CellActor_PositionChange(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][0],
+                                        sSearchCursorPosition[Search_CursorPositionGet(wk)][1]);
 }
 
 static void Search_TouchCursorMove(WorldTradeWork *wk, int touch) {
     if (sSearchCursorTable[touch][0] == 0) {
         wk->dw->cursorSide = 0;
-        wk->dw->leftCursorPos = sSearchCursorTable[touch][1];
+        wk->dw->leftCursorPosition = sSearchCursorTable[touch][1];
     } else {
         wk->dw->cursorSide = 1;
-        wk->dw->rightCursorPos = sSearchCursorTable[touch][1];
+        wk->dw->rightCursorPosition = sSearchCursorTable[touch][1];
     }
-    WorldTrade_CLACT_PosChange(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][0],
-                               sSearchCursorPos[Search_CursorPosGet(wk)][1]);
+    WorldTrade_CellActor_PositionChange(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][0],
+                                        sSearchCursorPosition[Search_CursorPositionGet(wk)][1]);
 }
 
-static int Search_SubSeqEnd(WorldTradeWork *wk) {
+static int Search_SubSequenceEnd(WorldTradeWork *wk) {
     if (wk->drawOffset == 0) {
         GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
     }
-    wk->subprocessSeq = SEARCH_SEQ_START;
-    return WT_SEQ_FADEOUT;
+    wk->subprocessSequence = SEARCH_SEQUENCE_START;
+    return WT_SEQUENCE_FADEOUT;
 }
 
-static int Search_SubSeqEndToEnter(WorldTradeWork *wk) {
+static int Search_SubSequenceEndToEnter(WorldTradeWork *wk) {
     DpwTr_End();
     WorldTrade_TimeIconDel(wk);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
-    wk->subprocessSeq = SEARCH_SEQ_START;
-    return WT_SEQ_FADEOUT;
+    wk->subprocessSequence = SEARCH_SEQUENCE_START;
+    return WT_SEQUENCE_FADEOUT;
 }
 
-static int Search_SubSeqInputPokenameMessage(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 9, 1, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_POKENAME_SELECT_LIST);
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceInputPokenameMessage(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 9, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_POKENAME_SELECT_LIST);
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqPokenameSelectList(WorldTradeWork *wk) {
+static int Search_SubSequencePokenameSelectList(WorldTradeWork *wk) {
     WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_POKEMON_NAME);
     Search_BgBlendSet(9);
-    wk->subprocessSeq = SEARCH_SEQ_POKENAME_SELECT_WAIT;
-    return WT_SEQ_MAIN;
+    wk->subprocessSequence = SEARCH_SEQUENCE_POKENAME_SELECT_WAIT;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqPokenameSelectWait(WorldTradeWork *wk) {
+static int Search_SubSequencePokenameSelectWait(WorldTradeWork *wk) {
     u32 ret = WorldTrade_Input_Main(wk->inputWork);
     PersonalData *personal;
     int sexSelection;
@@ -1007,49 +1010,51 @@ static int Search_SubSeqPokenameSelectWait(WorldTradeWork *wk) {
     switch (ret) {
     case BMPMENULIST_CANCEL:
         Search_BgBlendSet(0);
-        wk->subprocessSeq = SEARCH_SEQ_START;
-        WorldTrade_SelectNameListBackup(&wk->selectListPos, wk->dw->headwordListPos + wk->dw->headwordPos,
-                                        wk->dw->nameListPos, wk->dw->namePos);
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
+        WorldTrade_SelectNameListBackup(&wk->selectListPosition,
+                                        wk->dw->headwordListPosition + wk->dw->headwordPosition,
+                                        wk->dw->nameListPosition, wk->dw->namePosition);
         break;
     case BMPMENULIST_NULL:
         break;
     default:
         Search_BgBlendSet(0);
         wk->search.characterNo = ret;
-        wk->subprocessSeq = SEARCH_SEQ_START;
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
         GFL_BitmapFill(BmpWin_GetBitmap(wk->infoWin[1]), 0);
-        WorldTrade_PokeNamePrint(wk->infoWin[1], wk->monsNameManager, ret, WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR,
-                                 &wk->print);
+        WorldTrade_PokemonNamePrint(wk->infoWin[1], wk->monsNameManager, ret, WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR,
+                                    &wk->print);
         personal = PML_PersonalLoad(ret, 0, HEAPID_WORLDTRADE);
         sexSelection = PML_PersonalGetParam(personal, PERSONAL_SEX_RATIO);
         PML_PersonalFree(personal);
         wk->dw->sexSelection = sexSelection;
-        WorldTrade_SelectNameListBackup(&wk->selectListPos, wk->dw->headwordListPos + wk->dw->headwordPos,
-                                        wk->dw->nameListPos, wk->dw->namePos);
+        WorldTrade_SelectNameListBackup(&wk->selectListPosition,
+                                        wk->dw->headwordListPosition + wk->dw->headwordPosition,
+                                        wk->dw->nameListPosition, wk->dw->namePosition);
         if (WorldTrade_SexSelectionCheck(&wk->search, wk->dw->sexSelection)) {
             GFL_BitmapFill(BmpWin_GetBitmap(wk->infoWin[3]), 0);
-            WorldTrade_SexPrint(wk->infoWin[3], wk->msgManager, wk->search.gender, 1, 0, WT_TEXT_ALIGN_LEFT,
+            WorldTrade_SexPrint(wk->infoWin[3], wk->messageManager, wk->search.gender, 1, 0, WT_TEXT_ALIGN_LEFT,
                                 SEARCH_INFO_COLOR, &wk->print);
         }
         break;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSexSelectMes(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 10, 1, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_SEX_SELECT_LIST);
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceSexSelectMes(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 10, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_SEX_SELECT_LIST);
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSexSelectList(WorldTradeWork *wk) {
+static int Search_SubSequenceSexSelectList(WorldTradeWork *wk) {
     WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_SEX);
     Search_BgBlendSet(9);
-    wk->subprocessSeq = SEARCH_SEQ_SEX_SELECT_WAIT;
-    return WT_SEQ_MAIN;
+    wk->subprocessSequence = SEARCH_SEQUENCE_SEX_SELECT_WAIT;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSexSelectWait(WorldTradeWork *wk) {
+static int Search_SubSequenceSexSelectWait(WorldTradeWork *wk) {
     u32 ret = WorldTrade_Input_Main(wk->inputWork);
     BmpWin *win;
 
@@ -1061,184 +1066,184 @@ static int Search_SubSeqSexSelectWait(WorldTradeWork *wk) {
         BmpWin_FlushChar(win);
         BmpWin_FlushMap(win);
         GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
-        wk->subprocessSeq = SEARCH_SEQ_START;
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
         break;
     case WT_INPUT_SEX_MALE:
     case WT_INPUT_SEX_FEMALE:
     case WT_INPUT_SEX_ANY:
         Search_BgBlendSet(0);
         wk->search.gender = ret + 1;
-        wk->subprocessSeq = SEARCH_SEQ_START;
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
         GFL_BitmapFill(BmpWin_GetBitmap(wk->infoWin[3]), 0);
-        WorldTrade_SexPrint(wk->infoWin[3], wk->msgManager, wk->search.gender, 1, 0, WT_TEXT_ALIGN_LEFT,
+        WorldTrade_SexPrint(wk->infoWin[3], wk->messageManager, wk->search.gender, 1, 0, WT_TEXT_ALIGN_LEFT,
                             SEARCH_INFO_COLOR, &wk->print);
         break;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqLevelSelectMes(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 11, 1, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_LEVEL_SELECT_LIST);
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceLevelSelectMes(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 11, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_LEVEL_SELECT_LIST);
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqLevelSelectList(WorldTradeWork *wk) {
+static int Search_SubSequenceLevelSelectList(WorldTradeWork *wk) {
     wk->listpos = WT_LISTPOS_NONE;
     WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_LEVEL);
     Search_BgBlendSet(9);
-    wk->subprocessSeq = SEARCH_SEQ_LEVEL_SELECT_WAIT;
-    return WT_SEQ_MAIN;
+    wk->subprocessSequence = SEARCH_SEQUENCE_LEVEL_SELECT_WAIT;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqLevelSelectWait(WorldTradeWork *wk) {
+static int Search_SubSequenceLevelSelectWait(WorldTradeWork *wk) {
     u32 ret = WorldTrade_Input_Main(wk->inputWork);
 
     switch (ret) {
-    case SEARCH_LEVEL_SELECT_NUM:
+    case SEARCH_LEVEL_SELECT_NUMBER:
     case BMPMENULIST_CANCEL:
         Search_BgBlendSet(0);
-        wk->subprocessSeq = SEARCH_SEQ_START;
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
         break;
     case BMPMENULIST_NULL:
         break;
     default:
         Search_BgBlendSet(0);
-        WorldTrade_LevelMinMaxSet(&wk->search, ret, LEVEL_PRINT_TBL_SEARCH);
-        wk->subprocessSeq = SEARCH_SEQ_START;
+        WorldTrade_LevelMinMaxSet(&wk->search, ret, LEVEL_PRINT_TABLE_SEARCH);
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
         GFL_BitmapFill(BmpWin_GetBitmap(wk->infoWin[5]), 0);
-        WorldTrade_WantLevelPrint(wk->infoWin[5], wk->msgManager, ret, WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR,
-                                  LEVEL_PRINT_TBL_SEARCH, &wk->print);
+        WorldTrade_WantLevelPrint(wk->infoWin[5], wk->messageManager, ret, WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR,
+                                  LEVEL_PRINT_TABLE_SEARCH, &wk->print);
         break;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqCountrySelectMes(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 0xbe, 1, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_COUNTRY_SELECT_LIST);
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceCountrySelectMes(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 0xbe, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_COUNTRY_SELECT_LIST);
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqCountrySelectList(WorldTradeWork *wk) {
+static int Search_SubSequenceCountrySelectList(WorldTradeWork *wk) {
     wk->listpos = WT_LISTPOS_NONE;
     WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_NATION);
     Search_BgBlendSet(9);
-    wk->subprocessSeq = SEARCH_SEQ_COUNTRY_SELECT_WAIT;
-    return WT_SEQ_MAIN;
+    wk->subprocessSequence = SEARCH_SEQUENCE_COUNTRY_SELECT_WAIT;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqCountrySelectWait(WorldTradeWork *wk) {
+static int Search_SubSequenceCountrySelectWait(WorldTradeWork *wk) {
     u32 ret = WorldTrade_Input_Main(wk->inputWork);
     BmpWin *win;
 
     if (ret != BMPMENULIST_NULL) {
-        if (ret == BMPMENULIST_CANCEL || ret == WorldTrade_CountryListNum + 1) {
+        if (ret == BMPMENULIST_CANCEL || ret == WorldTrade_CountryListNumber + 1) {
             Search_BgBlendSet(0);
             BmpWin_ClearFrame(wk->msgWin, 0);
             win = wk->msgWin;
             BmpWin_FlushChar(win);
             BmpWin_FlushMap(win);
             GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
-            wk->subprocessSeq = SEARCH_SEQ_START;
+            wk->subprocessSequence = SEARCH_SEQUENCE_START;
         } else {
             Search_BgBlendSet(0);
             WorldTrade_CountryCodeSet(wk, ret);
-            wk->subprocessSeq = SEARCH_SEQ_START;
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->countryWin[1]), 0);
-            WorldTrade_CountryPrint(wk->countryWin[1], wk->countryNameManager, wk->msgManager, wk->countryCode,
+            wk->subprocessSequence = SEARCH_SEQUENCE_START;
+            GFL_BitmapFill(BmpWin_GetBitmap(wk->countryWindow[1]), 0);
+            WorldTrade_CountryPrint(wk->countryWindow[1], wk->countryNameManager, wk->messageManager, wk->countryCode,
                                     WT_TEXT_ALIGN_LEFT, 0, SEARCH_INFO_COLOR, &wk->print);
         }
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqYesNo(WorldTradeWork *wk) {
-    WorldTrade_TouchWinYesNoMake(wk, 20, 0x120, 3, TRUE);
-    wk->subprocessSeq = SEARCH_SEQ_YESNO_SELECT;
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceYesNumber(WorldTradeWork *wk) {
+    WorldTrade_TouchWindowYesNoMake(wk, 20, 0x120, 3, TRUE);
+    wk->subprocessSequence = SEARCH_SEQUENCE_YESNO_SELECT;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqYesNoSelect(WorldTradeWork *wk) {
+static int Search_SubSequenceYesNoSelect(WorldTradeWork *wk) {
     u32 ret = WorldTrade_TouchSwMain(wk);
 
     if (ret == WT_YESNO_YES) {
-        WorldTrade_TouchWinYesNoDel(wk);
-        wk->subprocessSeq = SEARCH_SEQ_END;
+        WorldTrade_TouchWindowYesNoDel(wk);
+        wk->subprocessSequence = SEARCH_SEQUENCE_END;
         WorldTrade_SubProcessChange(wk, WORLDTRADE_TITLE, 0);
         if (wk->searchResult > 0) {
             WorldTrade_SubLcdMatchObjHide(wk);
         }
         wk->searchResult = 0;
-    } else if (ret == WT_YESNO_NO) {
-        WorldTrade_TouchWinYesNoDel(wk);
-        wk->subprocessSeq = SEARCH_SEQ_START;
+    } else if (ret == WT_YESNO_NUMBER) {
+        WorldTrade_TouchWindowYesNoDel(wk);
+        wk->subprocessSequence = SEARCH_SEQUENCE_START;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqToMain(WorldTradeWork *wk) {
-    wk->subprocessSeq = SEARCH_SEQ_MAIN;
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceToMain(WorldTradeWork *wk) {
+    wk->subprocessSequence = SEARCH_SEQUENCE_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqSearchErrorMessage(WorldTradeWork *wk) {
-    Search_SubSeqMessagePrint(wk, 0x9e, 1, 0, 0xf0f);
-    WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_MAIN);
-    return WT_SEQ_MAIN;
+static int Search_SubSequenceSearchErrorMessage(WorldTradeWork *wk) {
+    Search_SubSequenceMessagePrint(wk, 0x9e, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_MAIN);
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqMessageWait(WorldTradeWork *wk) {
+static int Search_SubSequenceMessageWait(WorldTradeWork *wk) {
     if (!WorldTrade_PrintIsBusy(&wk->print)) {
-        wk->subprocessSeq = wk->subprocessNextSeq;
+        wk->subprocessSequence = wk->subprocessNextSequence;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqMessageWaitKey(WorldTradeWork *wk) {
+static int Search_SubSequenceMessageWaitKey(WorldTradeWork *wk) {
     if (!WorldTrade_PrintIsBusy(&wk->print)) {
         if (GCTX_HIDGetPressedKeys() || GFL_HIDIsTouchPressed()) {
-            wk->subprocessSeq = wk->subprocessNextSeq;
+            wk->subprocessSequence = wk->subprocessNextSequence;
         }
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqMessageWaitFrames(WorldTradeWork *wk) {
+static int Search_SubSequenceMessageWaitFrames(WorldTradeWork *wk) {
     if (!WorldTrade_PrintIsBusy(&wk->print)) {
         if (++wk->wait > 45) {
             wk->wait = 0;
-            wk->subprocessSeq = wk->subprocessNextSeq;
+            wk->subprocessSequence = wk->subprocessNextSequence;
         }
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqExchangeScreen1(WorldTradeWork *wk) {
+static int Search_SubSequenceExchangeScreen1(WorldTradeWork *wk) {
     wk->drawOffset++;
     if (GFL_WipeIsFinished()) {
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
         wk->drawOffset = -16;
         if (wk->subLcdTouchOK) {
-            wk->subprocessSeq = SEARCH_SEQ_END;
+            wk->subprocessSequence = SEARCH_SEQUENCE_END;
             WorldTrade_SubProcessChange(wk, WORLDTRADE_PARTNER, WT_MODE_PARTNER_FROM_SEARCH);
-            wk->touchTrainerPos = 0;
+            wk->touchTrainerPosition = 0;
         }
-        ClActor_SetVisible(wk->promptDsAct, FALSE);
+        ClActor_SetVisible(wk->promptDsActor, FALSE);
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqReturnScreen2(WorldTradeWork *wk) {
+static int Search_SubSequenceReturnScreen2(WorldTradeWork *wk) {
     wk->drawOffset--;
     if (GFL_WipeIsFinished()) {
         wk->drawOffset = 0;
-        wk->subprocessSeq = SEARCH_SEQ_MAIN;
+        wk->subprocessSequence = SEARCH_SEQUENCE_MAIN;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqExchangeMain(WorldTradeWork *wk) {
+static int Search_SubSequenceExchangeMain(WorldTradeWork *wk) {
     int touch;
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
@@ -1246,60 +1251,60 @@ static int Search_SubSeqExchangeMain(WorldTradeWork *wk) {
     } else {
         touch = WorldTrade_SubLcdObjHitCheck(wk->searchResult);
         if (wk->subLcdTouchOK && touch >= 0) {
-            ClActor_SetSequence(wk->subAct[touch + 1], touch * 4 + 16);
-            wk->subprocessSeq = SEARCH_SEQ_END;
+            ClActor_SetSequence(wk->subActor[touch + 1], touch * 4 + 16);
+            wk->subprocessSequence = SEARCH_SEQUENCE_END;
             WorldTrade_SubProcessChange(wk, WORLDTRADE_PARTNER, 0);
-            wk->touchTrainerPos = touch;
+            wk->touchTrainerPosition = touch;
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
         }
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqCursorDecideWait(WorldTradeWork *wk) {
+static int Search_SubSequenceCursorDecideWait(WorldTradeWork *wk) {
     if (!ClActor_IsAnimActive(wk->cursorAct)) {
-        ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+        ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             ClActor_SetVisible(wk->cursorAct, FALSE);
         } else {
             ClActor_SetVisible(wk->cursorAct, TRUE);
         }
-        Search_DecideFunc(wk, Search_CursorPosGet(wk));
+        Search_DecideFunction(wk, Search_CursorPositionGet(wk));
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqCursorQuitWait(WorldTradeWork *wk) {
+static int Search_SubSequenceCursorQuitWait(WorldTradeWork *wk) {
     if (!ClActor_IsAnimActive(wk->cursorAct)) {
-        ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+        ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             ClActor_SetVisible(wk->cursorAct, FALSE);
         } else {
             ClActor_SetVisible(wk->cursorAct, TRUE);
         }
-        Search_SubSeqMessagePrint(wk, 0xf, 1, 0, 0xf0f);
-        WorldTrade_SetNextSeq(wk, SEARCH_SEQ_MES_WAIT, SEARCH_SEQ_YESNO);
+        Search_SubSequenceMessagePrint(wk, 0xf, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(wk, SEARCH_SEQUENCE_MES_WAIT, SEARCH_SEQUENCE_YESNO);
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static int Search_SubSeqCursorViewWait(WorldTradeWork *wk) {
+static int Search_SubSequenceCursorViewWait(WorldTradeWork *wk) {
     if (!ClActor_IsAnimActive(wk->cursorAct)) {
-        ClActor_SetSequence(wk->cursorAct, sSearchCursorPos[Search_CursorPosGet(wk)][2]);
+        ClActor_SetSequence(wk->cursorAct, sSearchCursorPosition[Search_CursorPositionGet(wk)][2]);
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             ClActor_SetVisible(wk->cursorAct, FALSE);
         } else {
             ClActor_SetVisible(wk->cursorAct, TRUE);
         }
-        wk->subprocessSeq = SEARCH_SEQ_MAIN;
+        wk->subprocessSequence = SEARCH_SEQUENCE_MAIN;
     }
-    return WT_SEQ_MAIN;
+    return WT_SEQUENCE_MAIN;
 }
 
-static void Search_SubSeqMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat) {
+static void Search_SubSequenceMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat) {
     BmpWin *win;
 
-    GFL_MsgDataLoadStrbuf(wk->msgManager, msgNo, wk->talkString);
+    GFL_MsgDataLoadStrbuf(wk->messageManager, msgNo, wk->talkString);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWin), 15);
     BmpWin_DrawFrame(wk->msgWin, 0, 1, 14);
     WorldTrade_Print(wk->msgWin, 0, wk->talkString, 0, 0, &wk->print);
@@ -1309,31 +1314,32 @@ static void Search_SubSeqMessagePrint(WorldTradeWork *wk, int msgNo, int wait, i
     GFL_BGSysLoadScr(BmpWin_GetBGIndex(win));
 }
 
-static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWin, MsgData *msgManager, WorldTradePrint *print) {
+static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWindow, MsgData *messageManager,
+                                  WorldTradePrint *print) {
     StrBuf *str;
 
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0x43);
-    WorldTrade_SysPrint(win[0], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0x43);
+    WorldTrade_SystemPrint(win[0], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
     GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0x45);
-    WorldTrade_SysPrint(win[2], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0x45);
+    WorldTrade_SystemPrint(win[2], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
     GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0x47);
-    WorldTrade_SysPrint(win[4], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0x47);
+    WorldTrade_SystemPrint(win[4], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
     GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0xb9);
-    WorldTrade_SysPrint(countryWin[0], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0xb9);
+    WorldTrade_SystemPrint(countryWindow[0], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
     GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0x49);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0x49);
     WorldTrade_TouchPrint(win[6], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
     GFL_StrBufFree(str);
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0xfc);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0xfc);
     WorldTrade_TouchPrint(win[7], str, 0, 0, WT_TEXT_ALIGN_LEFT, SEARCH_LABEL_COLOR, print);
     GFL_StrBufFree(str);
 }
 
 // The button that shows the trainers found, lit only when there are some
-static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *msgManager, int flag, WorldTradePrint *print) {
+static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *messageManager, int flag, WorldTradePrint *print) {
     StrBuf *str;
     u16 color = SEARCH_INFO_COLOR;
     u8 palette;
@@ -1346,7 +1352,7 @@ static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *msgManager, int f
     }
     GFL_BGSysSetScrPaletteNo(1, 17, 2, 15, 4, palette);
     GFL_BGSysLoadScr(1);
-    str = GFL_MsgDataLoadStrbufNew(msgManager, 0x4b);
+    str = GFL_MsgDataLoadStrbufNew(messageManager, 0x4b);
     WorldTrade_TouchPrint(win, str, 0, 0, WT_TEXT_ALIGN_LEFT, color, print);
     GFL_StrBufFree(str);
 }
@@ -1361,7 +1367,7 @@ static BOOL Search_DpwSearchCompare(const Dpw_Tr_PokemonSearchData *s1, const Dp
     return FALSE;
 }
 
-static void Search_SlideScreenVFunc(WorldTradeWork *wk) {
+static void Search_SlideScreenVFunction(WorldTradeWork *wk) {
     GFL_BGSysMoveBG(0, BG_MOVE_SET_Y, wk->drawOffset);
     GFL_BGSysMoveBG(1, BG_MOVE_SET_Y, wk->drawOffset);
     GFL_BGSysMoveBG(2, BG_MOVE_SET_Y, wk->drawOffset);

@@ -31,13 +31,13 @@ ARCHIVES = {"calls": "a/2/4/0", "scripts": "a/2/3/4"}
 CALL_COUNT = 142  # CALL_DATA_COUNT
 CALL = struct.Struct("<10H")  # LocalTvtCallEntry
 # The persons the player can call (local_tvt_common.h) and where a call's face is
-PERSONS = ["LOCAL_TVT_CALL_DOCTOR", "LOCAL_TVT_CALL_RIVAL", "LOCAL_TVT_CALL_CHELEN", "LOCAL_TVT_CALL_SUPPORT",
-           "LOCAL_TVT_CALL_MOTHER", "LOCAL_TVT_CALL_SECRET"]
+PERSONS = ["LOCAL_XTRANSCEIVER_CALL_DOCTOR", "LOCAL_XTRANSCEIVER_CALL_RIVAL", "LOCAL_XTRANSCEIVER_CALL_CHEREN", "LOCAL_XTRANSCEIVER_CALL_SUPPORT",
+           "LOCAL_XTRANSCEIVER_CALL_MOTHER", "LOCAL_XTRANSCEIVER_CALL_SECRET"]
 BACKGROUNDS = ["zone", "background_0", "background_1"]  # CALL_BACKGROUND_*
 CALL_MESSAGES = ["greeting_message", "chat_message", "bye_message"]
 
-FACES = 4  # LOCAL_TVT_FACES
-PERSON_NONE = 0xFF  # LOCAL_TVT_PERSON_NONE
+FACES = 4  # LOCAL_XTRANSCEIVER_FACES
+PERSON_NONE = 0xFF  # LOCAL_XTRANSCEIVER_PERSON_NONE
 HEADER = struct.Struct(f"<{FACES}B{FACES}H")  # LocalTvtScriptHeader
 COMMAND = struct.Struct("<BBH")  # LocalTvtScriptCommand
 COMMANDS = ["end", "talk", "wait", "se", "wait_se"]  # SCRIPT_COMMAND_*

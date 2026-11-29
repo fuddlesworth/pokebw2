@@ -1,8 +1,8 @@
-IrCheck_ReadId kind:function(thumb,size=0xe4) addr:0x0217c940
-IrCheck_WaitBusy kind:function(thumb,size=0x10) addr:0x0217ca24
-IrCheck_SetControl kind:function(thumb,size=0x10) addr:0x0217ca34
-IrCheck_SendByte kind:function(thumb,size=0x60) addr:0x0217ca44
-IrCheck_RecvByte kind:function(thumb,size=0x54) addr:0x0217caa4
+InfraredCheck_ReadId kind:function(thumb,size=0xe4) addr:0x0217c940
+InfraredCheck_WaitBusy kind:function(thumb,size=0x10) addr:0x0217ca24
+InfraredCheck_SetControl kind:function(thumb,size=0x10) addr:0x0217ca34
+InfraredCheck_SendByte kind:function(thumb,size=0x60) addr:0x0217ca44
+InfraredCheck_RecvByte kind:function(thumb,size=0x54) addr:0x0217caa4
 IrCheck_IsGenuineCard kind:function(thumb,size=0x16) addr:0x0217caf8
 sLockId kind:data(any) addr:0x0217cb20
 sTransfer kind:bss addr:0x0217cb40

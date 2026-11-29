@@ -31,7 +31,7 @@ typedef struct {
 
 struct IntroGraphic {
     IntroBG bg;
-    IntroCellActor clact;
+    IntroCellActor cellActor;
     IntroG3dSystem g3d;
     TCB *vblankTask;
 };
@@ -49,11 +49,11 @@ static void IntroBG_Free(IntroBG *bg);
 static void IntroBG_Update(IntroBG *bg);
 static void IntroBG_VBlank(IntroBG *bg);
 static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId);
-static void IntroCellActor_Init(IntroCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void IntroCellActor_Free(IntroCellActor *clact);
-static void IntroCellActor_Update(IntroCellActor *clact);
-static void IntroCellActor_VBlank(IntroCellActor *clact);
-static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *clact);
+static void IntroCellActor_Init(IntroCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IntroCellActor_Free(IntroCellActor *cellActor);
+static void IntroCellActor_Update(IntroCellActor *cellActor);
+static void IntroCellActor_VBlank(IntroCellActor *cellActor);
+static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *cellActor);
 static void IntroG3dSystem_Init(IntroG3dSystem *g3d, HeapID heapId);
 static void IntroG3dSystem_InitNamed(IntroG3dSystem *g3d, HeapID heapId);
 static void IntroG3dSystem_Free(IntroG3dSystem *g3d);
@@ -150,12 +150,12 @@ IntroGraphic *IntroGraphic_Create(u32 layout, u32 mode, HeapID heapId) {
     if (mode == INTRO_MODE_PLAYER_NAMED || mode == INTRO_MODE_RIVAL_NAMED) {
         GFL_BGSysSetVRAMBanks(&sVRAMConfigNamed);
         IntroBG_InitNamed(&graphic->bg, heapId);
-        IntroCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+        IntroCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
         IntroG3dSystem_InitNamed(&graphic->g3d, heapId);
     } else {
         GFL_BGSysSetVRAMBanks(&sVRAMConfig);
         IntroBG_Init(&graphic->bg, heapId);
-        IntroCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+        IntroCellActor_Init(&graphic->cellActor, &sVRAMConfig, heapId);
         IntroG3dSystem_Init(&graphic->g3d, heapId);
     }
     GFL_TextRndInitColorIndexLUT();
@@ -166,7 +166,7 @@ IntroGraphic *IntroGraphic_Create(u32 layout, u32 mode, HeapID heapId) {
 void IntroGraphic_Free(IntroGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     IntroG3dSystem_Free(&graphic->g3d);
-    IntroCellActor_Free(&graphic->clact);
+    IntroCellActor_Free(&graphic->cellActor);
     IntroBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -178,7 +178,7 @@ void IntroGraphic_Free(IntroGraphic *graphic) {
 }
 
 void IntroGraphic_Update(IntroGraphic *graphic) {
-    IntroCellActor_Update(&graphic->clact);
+    IntroCellActor_Update(&graphic->cellActor);
     IntroBG_Update(&graphic->bg);
 }
 
@@ -191,14 +191,14 @@ void IntroGraphic_End3D(IntroGraphic *graphic) {
 }
 
 CellActorUnit *IntroGraphic_GetCellActorUnit(IntroGraphic *graphic) {
-    return IntroCellActor_GetUnit(&graphic->clact);
+    return IntroCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void IntroGraphic_VBlank(TCB *tcb, void *data) {
     IntroGraphic *graphic = data;
 
     IntroBG_VBlank(&graphic->bg);
-    IntroCellActor_VBlank(&graphic->clact);
+    IntroCellActor_VBlank(&graphic->cellActor);
 }
 
 static void IntroBG_Init(IntroBG *bg, HeapID heapId) {
@@ -323,31 +323,31 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
     GFL_BGSysSetBGEnabled(6, TRUE);
 }
 
-static void IntroCellActor_Init(IntroCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(IntroCellActor));
+static void IntroCellActor_Init(IntroCellActor *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(IntroCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void IntroCellActor_Free(IntroCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void IntroCellActor_Free(IntroCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(IntroCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(IntroCellActor));
 }
 
-static void IntroCellActor_Update(IntroCellActor *clact) {
+static void IntroCellActor_Update(IntroCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void IntroCellActor_VBlank(IntroCellActor *clact) {
+static void IntroCellActor_VBlank(IntroCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *cellActor) {
+    return cellActor->unit;
 }
 
 // The compiler lays out data by size, breaking ties in an order that depends on where each object is declared. These

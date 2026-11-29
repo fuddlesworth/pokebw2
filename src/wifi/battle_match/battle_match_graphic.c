@@ -25,7 +25,7 @@ typedef struct {
 
 struct WifiBattleMatchGraphic {
     WifiBattleMatchGraphicBG bg;
-    WifiBattleMatchGraphicCellActor clact;
+    WifiBattleMatchGraphicCellActor cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -42,12 +42,12 @@ static void WifiBattleMatchGraphic_BGInit(WifiBattleMatchGraphicBG *bg, HeapID h
 static void WifiBattleMatchGraphic_BGFree(WifiBattleMatchGraphicBG *bg);
 static void WifiBattleMatchGraphic_BGUpdate(WifiBattleMatchGraphicBG *bg);
 static void WifiBattleMatchGraphic_BGVBlank(WifiBattleMatchGraphicBG *bg);
-static void WifiBattleMatchGraphic_CellActorInit(WifiBattleMatchGraphicCellActor *clact,
+static void WifiBattleMatchGraphic_CellActorInit(WifiBattleMatchGraphicCellActor *cellActor,
                                                  const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void WifiBattleMatchGraphic_CellActorFree(WifiBattleMatchGraphicCellActor *clact);
-static void WifiBattleMatchGraphic_CellActorUpdate(WifiBattleMatchGraphicCellActor *clact);
-static void WifiBattleMatchGraphic_CellActorVBlank(WifiBattleMatchGraphicCellActor *clact);
-static CellActorUnit *WifiBattleMatchGraphic_CellActorGetUnit(WifiBattleMatchGraphicCellActor *clact);
+static void WifiBattleMatchGraphic_CellActorFree(WifiBattleMatchGraphicCellActor *cellActor);
+static void WifiBattleMatchGraphic_CellActorUpdate(WifiBattleMatchGraphicCellActor *cellActor);
+static void WifiBattleMatchGraphic_CellActorVBlank(WifiBattleMatchGraphicCellActor *cellActor);
+static CellActorUnit *WifiBattleMatchGraphic_CellActorGetUnit(WifiBattleMatchGraphicCellActor *cellActor);
 
 static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -117,14 +117,14 @@ WifiBattleMatchGraphic *WifiBattleMatchGraphic_Create(u32 layout, HeapID heapId)
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     WifiBattleMatchGraphic_BGInit(&graphic->bg, heapId);
-    WifiBattleMatchGraphic_CellActorInit(&graphic->clact, &sVRAMConfig, heapId);
+    WifiBattleMatchGraphic_CellActorInit(&graphic->cellActor, &sVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(WifiBattleMatchGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void WifiBattleMatchGraphic_Free(WifiBattleMatchGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    WifiBattleMatchGraphic_CellActorFree(&graphic->clact);
+    WifiBattleMatchGraphic_CellActorFree(&graphic->cellActor);
     WifiBattleMatchGraphic_BGFree(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -136,19 +136,19 @@ void WifiBattleMatchGraphic_Free(WifiBattleMatchGraphic *graphic) {
 }
 
 void WifiBattleMatchGraphic_Update(WifiBattleMatchGraphic *graphic) {
-    WifiBattleMatchGraphic_CellActorUpdate(&graphic->clact);
+    WifiBattleMatchGraphic_CellActorUpdate(&graphic->cellActor);
     WifiBattleMatchGraphic_BGUpdate(&graphic->bg);
 }
 
 CellActorUnit *WifiBattleMatchGraphic_GetCellActorUnit(WifiBattleMatchGraphic *graphic) {
-    return WifiBattleMatchGraphic_CellActorGetUnit(&graphic->clact);
+    return WifiBattleMatchGraphic_CellActorGetUnit(&graphic->cellActor);
 }
 
 static void WifiBattleMatchGraphic_VBlank(TCB *tcb, void *data) {
     WifiBattleMatchGraphic *graphic = data;
 
     WifiBattleMatchGraphic_BGVBlank(&graphic->bg);
-    WifiBattleMatchGraphic_CellActorVBlank(&graphic->clact);
+    WifiBattleMatchGraphic_CellActorVBlank(&graphic->cellActor);
 }
 
 static void WifiBattleMatchGraphic_BGInit(WifiBattleMatchGraphicBG *bg, HeapID heapId) {
@@ -183,30 +183,30 @@ static void WifiBattleMatchGraphic_BGVBlank(WifiBattleMatchGraphicBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void WifiBattleMatchGraphic_CellActorInit(WifiBattleMatchGraphicCellActor *clact,
+static void WifiBattleMatchGraphic_CellActorInit(WifiBattleMatchGraphicCellActor *cellActor,
                                                  const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(WifiBattleMatchGraphicCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(WifiBattleMatchGraphicCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void WifiBattleMatchGraphic_CellActorFree(WifiBattleMatchGraphicCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void WifiBattleMatchGraphic_CellActorFree(WifiBattleMatchGraphicCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(WifiBattleMatchGraphicCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(WifiBattleMatchGraphicCellActor));
 }
 
-static void WifiBattleMatchGraphic_CellActorUpdate(WifiBattleMatchGraphicCellActor *clact) {
+static void WifiBattleMatchGraphic_CellActorUpdate(WifiBattleMatchGraphicCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void WifiBattleMatchGraphic_CellActorVBlank(WifiBattleMatchGraphicCellActor *clact) {
+static void WifiBattleMatchGraphic_CellActorVBlank(WifiBattleMatchGraphicCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *WifiBattleMatchGraphic_CellActorGetUnit(WifiBattleMatchGraphicCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *WifiBattleMatchGraphic_CellActorGetUnit(WifiBattleMatchGraphicCellActor *cellActor) {
+    return cellActor->unit;
 }

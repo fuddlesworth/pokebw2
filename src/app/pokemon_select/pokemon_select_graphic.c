@@ -30,7 +30,7 @@ typedef struct {
 
 struct PselGraphic {
     PselBG bg;
-    PselClAct clact;
+    PselClAct cellActor;
     PselG3dSys g3d;
     TCB *vblankTask;
 };
@@ -47,11 +47,11 @@ static void PselBG_Init(PselBG *bg, HeapID heapId);
 static void PselBG_Free(PselBG *bg);
 static void PselBG_Update(PselBG *bg);
 static void PselBG_VBlank(PselBG *bg);
-static void PselClAct_Init(PselClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void PselClAct_Free(PselClAct *clact);
-static void PselClAct_Update(PselClAct *clact);
-static void PselClAct_VBlank(PselClAct *clact);
-static CellActorUnit *PselClAct_GetUnit(PselClAct *clact);
+static void PselClAct_Init(PselClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void PselClAct_Free(PselClAct *cellActor);
+static void PselClAct_Update(PselClAct *cellActor);
+static void PselClAct_VBlank(PselClAct *cellActor);
+static CellActorUnit *PselClAct_GetUnit(PselClAct *cellActor);
 static void PselG3dSys_Init(PselG3dSys *g3d, HeapID heapId);
 static void PselG3dSys_Free(PselG3dSys *g3d);
 static void PselG3dSys_Begin(PselG3dSys *g3d);
@@ -148,7 +148,7 @@ PselGraphic *PselGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PselBG_Init(&graphic->bg, heapId);
-    PselClAct_Init(&graphic->clact, &sPselVRAMConfig, heapId);
+    PselClAct_Init(&graphic->cellActor, &sPselVRAMConfig, heapId);
     PselG3dSys_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(PselGraphic_VBlank, graphic, 0);
     return graphic;
@@ -157,7 +157,7 @@ PselGraphic *PselGraphic_Create(u32 layout, HeapID heapId) {
 void PselGraphic_Free(PselGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     PselG3dSys_Free(&graphic->g3d);
-    PselClAct_Free(&graphic->clact);
+    PselClAct_Free(&graphic->cellActor);
     PselBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -169,7 +169,7 @@ void PselGraphic_Free(PselGraphic *graphic) {
 }
 
 void PselGraphic_Update(PselGraphic *graphic) {
-    PselClAct_Update(&graphic->clact);
+    PselClAct_Update(&graphic->cellActor);
     PselBG_Update(&graphic->bg);
 }
 
@@ -182,7 +182,7 @@ void PselGraphic_End3D(PselGraphic *graphic) {
 }
 
 CellActorUnit *PselGraphic_GetClActUnit(PselGraphic *graphic) {
-    return PselClAct_GetUnit(&graphic->clact);
+    return PselClAct_GetUnit(&graphic->cellActor);
 }
 
 G3DCamera *PselGraphic_GetCamera(PselGraphic *graphic) {
@@ -193,7 +193,7 @@ static void PselGraphic_VBlank(TCB *tcb, void *data) {
     PselGraphic *graphic = data;
 
     PselBG_VBlank(&graphic->bg);
-    PselClAct_VBlank(&graphic->clact);
+    PselClAct_VBlank(&graphic->cellActor);
 }
 
 static void PselBG_Init(PselBG *bg, HeapID heapId) {
@@ -228,31 +228,31 @@ static void PselBG_VBlank(PselBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PselClAct_Init(PselClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(PselClAct));
+static void PselClAct_Init(PselClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(PselClAct));
     ClActSys_Create(&sPselClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PselClAct_Free(PselClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void PselClAct_Free(PselClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(PselClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(PselClAct));
 }
 
-static void PselClAct_Update(PselClAct *clact) {
+static void PselClAct_Update(PselClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void PselClAct_VBlank(PselClAct *clact) {
+static void PselClAct_VBlank(PselClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PselClAct_GetUnit(PselClAct *clact) {
-    return clact->unit;
+static CellActorUnit *PselClAct_GetUnit(PselClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void PselG3dSys_Init(PselG3dSys *g3d, HeapID heapId) {

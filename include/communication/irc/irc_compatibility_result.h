@@ -10,6 +10,6 @@
 // today, Sweet Hearts. The ROM has no string for the file, so the name is a guess. Overlay 175 (irc_compatible.c) runs
 // it with an IrcCompatibleParam3. The names are ours
 
-extern const GameProcFunctions IRC_COMPAT_RESULT_PROC_FUNCTIONS;
+extern const GameProcFunctions IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS;
 
 #endif // POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBILITY_RESULT_H

@@ -42,31 +42,31 @@
 #include "system/zone/zone_data.h"
 #include "wifi/net/net_sync.h"
 
-// The net commands, from UNION_NET_CMD_BASE
-#define UNION_NET_CMD_BASE 0x1400
+// The net commands, from UNION_NET_COMMAND_BASE
+#define UNION_NET_COMMAND_BASE 0x1400
 enum {
-    UNION_NET_CMD_GROUP_DONE = UNION_NET_CMD_BASE,
-    UNION_NET_CMD_ACTIVITY,
-    UNION_NET_CMD_ACTIVITY_REPLY,
-    UNION_NET_CMD_MAC,
-    UNION_NET_CMD_CONNECT_REPLY,
-    UNION_NET_CMD_PLAYER_INFO,
-    UNION_NET_CMD_CARD_A,
-    UNION_NET_CMD_COLOSSEUM_MEMBER,
-    UNION_NET_CMD_COLOSSEUM_ENTRY_RESULT,
-    UNION_NET_CMD_COLOSSEUM_ENTRY_CANCEL,
-    UNION_NET_CMD_ENTRY_REQUEST,
-    UNION_NET_CMD_ENTRY_REPLY_2,
-    UNION_NET_CMD_ENTRY_REPLY_1,
-    UNION_NET_CMD_ENQUEUE,
-    UNION_NET_CMD_TURN,
-    UNION_NET_CMD_REQUEST_STATUS,
-    UNION_NET_CMD_STATUS,
-    UNION_NET_CMD_APP_PROFILE,
-    UNION_NET_CMD_PROFILE,
-    UNION_NET_CMD_CONFIRM_PROFILE,
-    UNION_NET_CMD_LEAVE,
-    UNION_NET_CMD_JOIN_AVENUE,
+    UNION_NET_COMMAND_GROUP_DONE = UNION_NET_COMMAND_BASE,
+    UNION_NET_COMMAND_ACTIVITY,
+    UNION_NET_COMMAND_ACTIVITY_REPLY,
+    UNION_NET_COMMAND_MAC,
+    UNION_NET_COMMAND_CONNECT_REPLY,
+    UNION_NET_COMMAND_PLAYER_INFO,
+    UNION_NET_COMMAND_CARD_A,
+    UNION_NET_COMMAND_COLOSSEUM_MEMBER,
+    UNION_NET_COMMAND_COLOSSEUM_ENTRY_RESULT,
+    UNION_NET_COMMAND_COLOSSEUM_ENTRY_CANCEL,
+    UNION_NET_COMMAND_ENTRY_REQUEST,
+    UNION_NET_COMMAND_ENTRY_REPLY_2,
+    UNION_NET_COMMAND_ENTRY_REPLY_1,
+    UNION_NET_COMMAND_ENQUEUE,
+    UNION_NET_COMMAND_TURN,
+    UNION_NET_COMMAND_REQUEST_STATUS,
+    UNION_NET_COMMAND_STATUS,
+    UNION_NET_COMMAND_APP_PROFILE,
+    UNION_NET_COMMAND_PROFILE,
+    UNION_NET_COMMAND_CONFIRM_PROFILE,
+    UNION_NET_COMMAND_LEAVE,
+    UNION_NET_COMMAND_JOIN_AVENUE,
 };
 
 void *UnionNet_GetRecvBuffer(int netId, void *work, int size) {
@@ -84,7 +84,7 @@ void UnionNet_RecvGroupDone(int netId, int size, const void *data, void *work, N
 }
 
 BOOL UnionMain_SendGroupDone(void) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_GROUP_DONE, 0, NULL);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_GROUP_DONE, 0, NULL);
 }
 
 void UnionNet_RecvActivity(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -98,7 +98,7 @@ void UnionNet_RecvActivity(int netId, int size, const void *data, void *work, Ne
 }
 
 BOOL UnionMain_SendActivity(u32 value) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_ACTIVITY, sizeof(u32), &value);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_ACTIVITY, sizeof(u32), &value);
 }
 
 void UnionNet_RecvActivityReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -112,7 +112,7 @@ void UnionNet_RecvActivityReply(int netId, int size, const void *data, void *wor
 }
 
 BOOL UnionMain_SendActivityReply(u32 value) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_ACTIVITY_REPLY, sizeof(u32), &value);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_ACTIVITY_REPLY, sizeof(u32), &value);
 }
 
 void UnionNet_RecvMac(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -130,7 +130,7 @@ BOOL UnionMain_SendMac(void) {
     MI_CpuFill8(mac, 0, sizeof(mac));
     OS_GetMacAddress(mac);
     mac[6] = 1;
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_MAC, sizeof(mac), mac);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_MAC, sizeof(mac), mac);
 }
 
 void UnionNet_RecvConnectReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -144,7 +144,7 @@ void UnionNet_RecvConnectReply(int netId, int size, const void *data, void *work
 }
 
 BOOL UnionMain_SendConnectReply(u32 value) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_CONNECT_REPLY, sizeof(u32), &value);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_CONNECT_REPLY, sizeof(u32), &value);
 }
 
 void UnionNet_RecvPlayerInfo(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -155,7 +155,7 @@ void UnionNet_RecvPlayerInfo(int netId, int size, const void *data, void *work, 
 }
 
 BOOL UnionMain_SendPlayerInfo(UnionSystem *unisys) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_PLAYER_INFO, PlayerInfo_GetSize(),
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_PLAYER_INFO, PlayerInfo_GetSize(),
                               GetGameDataPlayerInfo(unisys->param->gameData));
 }
 
@@ -171,19 +171,19 @@ void UnionNet_RecvCard(int netId, int size, const void *data, void *work, NetHan
 
 BOOL UnionMain_SendCard(UnionSystem *unisys) {
     GFL_ASSERT(unisys->alloc.my_card != NULL);
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, UNION_NET_CMD_CARD_A, 0x6c4, unisys->alloc.my_card,
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, UNION_NET_COMMAND_CARD_A, 0x6c4, unisys->alloc.my_card,
                                        TRUE, FALSE, TRUE);
 }
 
 BOOL UnionMain_SendCardHead(UnionSystem *unisys) {
     GFL_ASSERT(unisys->alloc.my_card != NULL);
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, UNION_NET_CMD_CARD_A, 0x678, unisys->alloc.my_card,
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, UNION_NET_COMMAND_CARD_A, 0x678, unisys->alloc.my_card,
                                        TRUE, FALSE, TRUE);
 }
 
 void UnionNet_RecvColosseumMember(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_sys;
+    UnionColosseum *colosseum = unisys->colosseum_system;
     GameData *gameData = GSYS_GetGameData(unisys->param->gsys);
     u8 mac[8];
 
@@ -198,7 +198,7 @@ void UnionNet_RecvColosseumMember(int netId, int size, const void *data, void *w
 
 void UnionNet_RecvColosseumEntryResult(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_sys;
+    UnionColosseum *colosseum = unisys->colosseum_system;
     const u32 *value = data;
 
     if (colosseum == NULL) {
@@ -210,7 +210,7 @@ void UnionNet_RecvColosseumEntryResult(int netId, int size, const void *data, vo
 
 void UnionNet_RecvColosseumEntryCancel(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_sys;
+    UnionColosseum *colosseum = unisys->colosseum_system;
 
     if (colosseum == NULL) {
         GFL_ASSERT(0);
@@ -220,7 +220,7 @@ void UnionNet_RecvColosseumEntryCancel(int netId, int size, const void *data, vo
 }
 
 BOOL UnionMain_SendColosseumEntryCancel(void) {
-    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_CMD_COLOSSEUM_ENTRY_CANCEL, 0, NULL);
+    return GFL_NetSendCommand(NetHandle_GetOwn(), UNION_NET_COMMAND_COLOSSEUM_ENTRY_CANCEL, 0, NULL);
 }
 
 void UnionNet_RecvEntryRequest(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -245,7 +245,7 @@ BOOL UnionMain_SendEntryRequest(UnionSystem *unisys) {
     unisys->entryReply = 0;
     handle = NetHandle_GetOwn();
     size = PlayerInfo_GetSize();
-    return GFL_NetSendCommandToMachine(handle, 0, UNION_NET_CMD_ENTRY_REQUEST, size,
+    return GFL_NetSendCommandToMachine(handle, 0, UNION_NET_COMMAND_ENTRY_REQUEST, size,
                                        GetGameDataPlayerInfo(unisys->param->gameData), TRUE, FALSE, FALSE);
 }
 
@@ -256,7 +256,7 @@ void UnionNet_RecvEntryReply2(int netId, int size, const void *data, void *work,
 }
 
 BOOL UnionMain_SendEntryReply2(u8 sendTo) {
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_CMD_ENTRY_REPLY_2, 0, NULL, TRUE, FALSE,
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_COMMAND_ENTRY_REPLY_2, 0, NULL, TRUE, FALSE,
                                     FALSE);
 }
 
@@ -267,7 +267,7 @@ void UnionNet_RecvEntryReply1(int netId, int size, const void *data, void *work,
 }
 
 BOOL UnionMain_SendEntryReply1(u8 sendTo) {
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_CMD_ENTRY_REPLY_1, 0, NULL, TRUE, FALSE,
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_COMMAND_ENTRY_REPLY_1, 0, NULL, TRUE, FALSE,
                                     FALSE);
 }
 
@@ -284,7 +284,7 @@ void UnionNet_RecvEnqueue(int netId, int size, const void *data, void *work, Net
 }
 
 BOOL UnionMain_SendEnqueue(void) {
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, UNION_NET_CMD_ENQUEUE, 0, NULL, TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, UNION_NET_COMMAND_ENQUEUE, 0, NULL, TRUE, FALSE, FALSE);
 }
 
 void UnionNet_RecvTurn(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -298,7 +298,7 @@ void UnionNet_RecvTurn(int netId, int size, const void *data, void *work, NetHan
 }
 
 BOOL UnionMain_SendTurn(u8 netId) {
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), netId, UNION_NET_CMD_TURN, 0, NULL, TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), netId, UNION_NET_COMMAND_TURN, 0, NULL, TRUE, FALSE, FALSE);
 }
 
 void UnionNet_RecvRequestStatus(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -314,7 +314,7 @@ void UnionNet_RecvRequestStatus(int netId, int size, const void *data, void *wor
 }
 
 BOOL UnionMain_SendRequestStatus(void) {
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, UNION_NET_CMD_REQUEST_STATUS, 0, NULL, TRUE, FALSE,
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0, UNION_NET_COMMAND_REQUEST_STATUS, 0, NULL, TRUE, FALSE,
                                        FALSE);
 }
 
@@ -333,8 +333,8 @@ void UnionNet_RecvStatus(int netId, int size, const void *data, void *work, NetH
 BOOL UnionMain_SendStatus(const UnionAppStatus *status, u8 sendTo) {
     NetHandle *handle = NetHandle_GetOwn();
 
-    return GFL_NetSendCommandToBits(handle, sendTo, UNION_NET_CMD_STATUS, UnionApp_GetStatusSize(), status, TRUE, FALSE,
-                                    FALSE);
+    return GFL_NetSendCommandToBits(handle, sendTo, UNION_NET_COMMAND_STATUS, UnionApp_GetStatusSize(), status, TRUE,
+                                    FALSE, FALSE);
 }
 
 void UnionNet_RecvAppProfile(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -354,7 +354,7 @@ BOOL UnionMain_SendAppProfile(u8 sendTo, const PlayerInfo *info) {
     MI_CpuFill8(&member, 0, sizeof(UnionAppMember));
     member.info = *info;
     OS_GetMacAddress(member.mac);
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_CMD_APP_PROFILE, sizeof(UnionAppMember),
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_COMMAND_APP_PROFILE, sizeof(UnionAppMember),
                                     &member, TRUE, FALSE, FALSE);
 }
 
@@ -369,8 +369,8 @@ void UnionNet_RecvProfile(int netId, int size, const void *data, void *work, Net
 }
 
 BOOL UnionMain_SendProfile(u8 sendTo, const UnionAppMember *member) {
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_CMD_PROFILE, sizeof(UnionAppMember), member,
-                                    TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_COMMAND_PROFILE, sizeof(UnionAppMember),
+                                    member, TRUE, FALSE, FALSE);
 }
 
 void UnionNet_RecvConfirmProfile(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -392,8 +392,8 @@ BOOL UnionMain_SendConfirmProfile(u8 sendTo, const PlayerInfo *info) {
     MI_CpuFill8(&member, 0, sizeof(UnionAppMember));
     member.info = *info;
     OS_GetMacAddress(member.mac);
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_CMD_CONFIRM_PROFILE, sizeof(UnionAppMember),
-                                    &member, TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_COMMAND_CONFIRM_PROFILE,
+                                    sizeof(UnionAppMember), &member, TRUE, FALSE, FALSE);
 }
 
 void UnionNet_RecvLeave(int netId, int size, const void *data, void *work, NetHandle *handle) {
@@ -422,11 +422,12 @@ void UnionNet_RecvJoinAvenue(int netId, int size, const void *data, void *work, 
 }
 
 BOOL UnionMain_SendLeave(u8 sendTo, u8 leftNetId) {
-    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_CMD_LEAVE, 1, &leftNetId, TRUE, FALSE, FALSE);
+    return GFL_NetSendCommandToBits(NetHandle_GetOwn(), sendTo, UNION_NET_COMMAND_LEAVE, 1, &leftNetId, TRUE, FALSE,
+                                    FALSE);
 }
 
 BOOL UnionMain_SendJoinAvenue(UnionSystem *unisys) {
     JoinAvenuePerson_InitPlayer(&unisys->joinPerson, GSYS_GetGameData(unisys->param->gsys));
-    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, UNION_NET_CMD_JOIN_AVENUE, sizeof(JoinAvenuePerson),
-                                       &unisys->joinPerson, TRUE, FALSE, TRUE);
+    return GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, UNION_NET_COMMAND_JOIN_AVENUE,
+                                       sizeof(JoinAvenuePerson), &unisys->joinPerson, TRUE, FALSE, TRUE);
 }

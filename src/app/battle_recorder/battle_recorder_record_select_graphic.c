@@ -34,7 +34,7 @@ typedef struct {
 
 struct BtlRecSelGraphic {
     BtlRecSelBG bg;
-    BtlRecSelClAct clact;
+    BtlRecSelClAct cellActor;
     BtlRecSelG3dSys g3d;
     TCB *vblankTask;
 };
@@ -51,11 +51,11 @@ static void BtlRecSelBG_Init(BtlRecSelBG *bg, HeapID heapId);
 static void BtlRecSelBG_Free(BtlRecSelBG *bg);
 static void BtlRecSelBG_Update(BtlRecSelBG *bg);
 static void BtlRecSelBG_VBlank(BtlRecSelBG *bg);
-static void BtlRecSelClAct_Init(BtlRecSelClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void BtlRecSelClAct_Free(BtlRecSelClAct *clact);
-static void BtlRecSelClAct_Update(BtlRecSelClAct *clact);
-static void BtlRecSelClAct_VBlank(BtlRecSelClAct *clact);
-static CellActorUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *clact);
+static void BtlRecSelClAct_Init(BtlRecSelClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void BtlRecSelClAct_Free(BtlRecSelClAct *cellActor);
+static void BtlRecSelClAct_Update(BtlRecSelClAct *cellActor);
+static void BtlRecSelClAct_VBlank(BtlRecSelClAct *cellActor);
+static CellActorUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *cellActor);
 static void BtlRecSelG3dSys_Init(BtlRecSelG3dSys *g3d, HeapID heapId);
 static void BtlRecSelG3dSys_Free(BtlRecSelG3dSys *g3d);
 static void BtlRecSelG3dSys_Begin(BtlRecSelG3dSys *g3d);
@@ -136,7 +136,7 @@ BtlRecSelGraphic *BtlRecSelGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     BtlRecSelBG_Init(&graphic->bg, heapId);
-    BtlRecSelClAct_Init(&graphic->clact, &sBtlRecSelVRAMConfig, heapId);
+    BtlRecSelClAct_Init(&graphic->cellActor, &sBtlRecSelVRAMConfig, heapId);
     BtlRecSelG3dSys_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(BtlRecSelGraphic_VBlank, graphic, 0);
     return graphic;
@@ -145,7 +145,7 @@ BtlRecSelGraphic *BtlRecSelGraphic_Create(u32 layout, HeapID heapId) {
 void BtlRecSelGraphic_Free(BtlRecSelGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
     BtlRecSelG3dSys_Free(&graphic->g3d);
-    BtlRecSelClAct_Free(&graphic->clact);
+    BtlRecSelClAct_Free(&graphic->cellActor);
     BtlRecSelBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -157,7 +157,7 @@ void BtlRecSelGraphic_Free(BtlRecSelGraphic *graphic) {
 }
 
 void BtlRecSelGraphic_Update(BtlRecSelGraphic *graphic) {
-    BtlRecSelClAct_Update(&graphic->clact);
+    BtlRecSelClAct_Update(&graphic->cellActor);
     BtlRecSelBG_Update(&graphic->bg);
 }
 
@@ -170,14 +170,14 @@ void BtlRecSelGraphic_End3D(BtlRecSelGraphic *graphic) {
 }
 
 CellActorUnit *BtlRecSelGraphic_GetClActUnit(BtlRecSelGraphic *graphic) {
-    return BtlRecSelClAct_GetUnit(&graphic->clact);
+    return BtlRecSelClAct_GetUnit(&graphic->cellActor);
 }
 
 static void BtlRecSelGraphic_VBlank(TCB *tcb, void *data) {
     BtlRecSelGraphic *graphic = data;
 
     BtlRecSelBG_VBlank(&graphic->bg);
-    BtlRecSelClAct_VBlank(&graphic->clact);
+    BtlRecSelClAct_VBlank(&graphic->cellActor);
 }
 
 static void BtlRecSelBG_Init(BtlRecSelBG *bg, HeapID heapId) {
@@ -212,31 +212,31 @@ static void BtlRecSelBG_VBlank(BtlRecSelBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void BtlRecSelClAct_Init(BtlRecSelClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(BtlRecSelClAct));
+static void BtlRecSelClAct_Init(BtlRecSelClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(BtlRecSelClAct));
     ClActSys_Create(&sBtlRecSelClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void BtlRecSelClAct_Free(BtlRecSelClAct *clact) {
-    ClActUnit_Delete(clact->unit);
+static void BtlRecSelClAct_Free(BtlRecSelClAct *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(BtlRecSelClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(BtlRecSelClAct));
 }
 
-static void BtlRecSelClAct_Update(BtlRecSelClAct *clact) {
+static void BtlRecSelClAct_Update(BtlRecSelClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void BtlRecSelClAct_VBlank(BtlRecSelClAct *clact) {
+static void BtlRecSelClAct_VBlank(BtlRecSelClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *clact) {
-    return clact->unit;
+static CellActorUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void BtlRecSelG3dSys_Init(BtlRecSelG3dSys *g3d, HeapID heapId) {

@@ -20,7 +20,7 @@ extern const GameProcFunctions IRC_COMPATIBLE_PROC_FUNCTIONS;
 // What each of the screens gets, and gives back
 typedef struct {
     GameSystem *gsys;
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     // The screen's first or later visit: 0 the first, 1 afterwards and 2 after a visit to the last screen
     int visit;
     // What the screen chose
@@ -30,7 +30,7 @@ typedef struct {
 
 typedef struct {
     GameSystem *gsys;
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     CompatibleIrcProfile *profile;
     int result;
     u8 score;
@@ -42,7 +42,7 @@ typedef struct {
 
 typedef struct {
     GameSystem *gsys;
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     CompatibleIrcProfile *profile;
     int result;
     u8 score;
@@ -52,7 +52,7 @@ typedef struct {
 
 typedef struct {
     GameSystem *gsys;
-    CompatibleIrcSys *sys;
+    CompatibleIrcSystem *sys;
     CompatibleIrcProfile *profile;
     u8 result;
 } IrcCompatibleParam3;
@@ -62,6 +62,6 @@ typedef struct {
 } IrcCompatibleParam4;
 
 // The screens' procs, in overlays 176 to 180. Their owners' headers declare them once the overlays are done
-extern const GameProcFunctions IRC_COMPAT_RESULT_PROC_FUNCTIONS;
+extern const GameProcFunctions IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS;
 
 #endif // POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBLE_H

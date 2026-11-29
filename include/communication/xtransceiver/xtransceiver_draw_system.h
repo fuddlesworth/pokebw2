@@ -11,7 +11,7 @@ enum {
     DRAW_PEN_SMALL,
     DRAW_PEN_ROUND,
     DRAW_PEN_HEART,
-    DRAW_PEN_POKE_BALL,
+    DRAW_PEN_POKEMON_BALL,
     DRAW_PEN_FACE,
     DRAW_PEN_STAR,
     DRAW_PEN_DROP,
@@ -31,7 +31,7 @@ struct DrawCommand {
 struct DrawSystemParam {
     HeapID heapId;
     u8 kind;
-    u16 numCommands;
+    u16 numberCommands;
     u16 clipLeft;
     u16 clipRight;
     u16 clipTop;

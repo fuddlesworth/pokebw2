@@ -26,7 +26,7 @@ typedef struct {
 
 struct PassPowerAppGraphic {
     PassPowerAppBG bg;
-    PassPowerAppCellActor clact;
+    PassPowerAppCellActor cellActor;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -43,11 +43,12 @@ static void PassPowerAppBG_Init(PassPowerAppBG *bg, HeapID heapId);
 static void PassPowerAppBG_Free(PassPowerAppBG *bg);
 static void PassPowerAppBG_Update(PassPowerAppBG *bg);
 static void PassPowerAppBG_VBlank(PassPowerAppBG *bg);
-static void PassPowerAppCellActor_Init(PassPowerAppCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void PassPowerAppCellActor_Free(PassPowerAppCellActor *clact);
-static void PassPowerAppCellActor_Update(PassPowerAppCellActor *clact);
-static void PassPowerAppCellActor_VBlank(PassPowerAppCellActor *clact);
-static CellActorUnit *PassPowerAppCellActor_GetUnit(PassPowerAppCellActor *clact);
+static void PassPowerAppCellActor_Init(PassPowerAppCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                       HeapID heapId);
+static void PassPowerAppCellActor_Free(PassPowerAppCellActor *cellActor);
+static void PassPowerAppCellActor_Update(PassPowerAppCellActor *cellActor);
+static void PassPowerAppCellActor_VBlank(PassPowerAppCellActor *cellActor);
+static CellActorUnit *PassPowerAppCellActor_GetUnit(PassPowerAppCellActor *cellActor);
 
 static const BGSysLCDConfig sPassPowerAppLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sPassPowerAppCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -118,14 +119,14 @@ PassPowerAppGraphic *PassPowerAppGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     PassPowerAppBG_Init(&graphic->bg, heapId);
-    PassPowerAppCellActor_Init(&graphic->clact, &sPassPowerAppVRAMConfig, heapId);
+    PassPowerAppCellActor_Init(&graphic->cellActor, &sPassPowerAppVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(PassPowerAppGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void PassPowerAppGraphic_Free(PassPowerAppGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    PassPowerAppCellActor_Free(&graphic->clact);
+    PassPowerAppCellActor_Free(&graphic->cellActor);
     PassPowerAppBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -137,7 +138,7 @@ void PassPowerAppGraphic_Free(PassPowerAppGraphic *graphic) {
 }
 
 void PassPowerAppGraphic_Update(PassPowerAppGraphic *graphic) {
-    PassPowerAppCellActor_Update(&graphic->clact);
+    PassPowerAppCellActor_Update(&graphic->cellActor);
     PassPowerAppBG_Update(&graphic->bg);
 }
 
@@ -148,14 +149,14 @@ void PassPowerAppGraphic_End3D(PassPowerAppGraphic *graphic) {
 }
 
 CellActorUnit *PassPowerAppGraphic_GetCellActorUnit(PassPowerAppGraphic *graphic) {
-    return PassPowerAppCellActor_GetUnit(&graphic->clact);
+    return PassPowerAppCellActor_GetUnit(&graphic->cellActor);
 }
 
 static void PassPowerAppGraphic_VBlank(TCB *tcb, void *data) {
     PassPowerAppGraphic *graphic = data;
 
     PassPowerAppBG_VBlank(&graphic->bg);
-    PassPowerAppCellActor_VBlank(&graphic->clact);
+    PassPowerAppCellActor_VBlank(&graphic->cellActor);
 }
 
 static void PassPowerAppBG_Init(PassPowerAppBG *bg, HeapID heapId) {
@@ -190,29 +191,30 @@ static void PassPowerAppBG_VBlank(PassPowerAppBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PassPowerAppCellActor_Init(PassPowerAppCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(PassPowerAppCellActor));
+static void PassPowerAppCellActor_Init(PassPowerAppCellActor *cellActor, const BGSysVRAMConfig *vramConfig,
+                                       HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(PassPowerAppCellActor));
     ClActSys_Create(&sPassPowerAppCellActorSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    ClActUnit_UseSystemRenderer(clact->unit);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    ClActUnit_UseSystemRenderer(cellActor->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PassPowerAppCellActor_Free(PassPowerAppCellActor *clact) {
-    ClActUnit_Delete(clact->unit);
+static void PassPowerAppCellActor_Free(PassPowerAppCellActor *cellActor) {
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(PassPowerAppCellActor));
+    MI_CpuFill8(cellActor, 0, sizeof(PassPowerAppCellActor));
 }
 
-static void PassPowerAppCellActor_Update(PassPowerAppCellActor *clact) {
+static void PassPowerAppCellActor_Update(PassPowerAppCellActor *cellActor) {
     ClActSys_Draw();
 }
 
-static void PassPowerAppCellActor_VBlank(PassPowerAppCellActor *clact) {
+static void PassPowerAppCellActor_VBlank(PassPowerAppCellActor *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PassPowerAppCellActor_GetUnit(PassPowerAppCellActor *clact) {
-    return clact->unit;
+static CellActorUnit *PassPowerAppCellActor_GetUnit(PassPowerAppCellActor *cellActor) {
+    return cellActor->unit;
 }

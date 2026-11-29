@@ -33,7 +33,7 @@ typedef struct {
 
 struct MysteryGraphic {
     MysteryGraphicBG bg;
-    MysteryGraphicClAct clact;
+    MysteryGraphicClAct cellActor;
     MysteryG3dSys g3d;
     TCB *vblankTask;
     u16 heapId;
@@ -52,11 +52,11 @@ static void MysteryGraphicBG_Init(MysteryGraphicBG *bg, HeapID heapId);
 static void MysteryGraphicBG_Free(MysteryGraphicBG *bg);
 static void MysteryGraphicBG_Update(MysteryGraphicBG *bg);
 static void MysteryGraphicBG_VBlank(MysteryGraphicBG *bg);
-static void MysteryGraphicClAct_Init(MysteryGraphicClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void MysteryGraphicClAct_Free(MysteryGraphicClAct *clact);
-static void MysteryGraphicClAct_Update(MysteryGraphicClAct *clact);
-static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *clact);
-static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *clact);
+static void MysteryGraphicClAct_Init(MysteryGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void MysteryGraphicClAct_Free(MysteryGraphicClAct *cellActor);
+static void MysteryGraphicClAct_Update(MysteryGraphicClAct *cellActor);
+static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *cellActor);
+static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *cellActor);
 static void MysteryG3dSys_Init(MysteryG3dSys *g3d, HeapID heapId);
 static void MysteryG3dSys_Free(MysteryG3dSys *g3d);
 static void MysteryG3dSys_Begin(MysteryG3dSys *g3d);
@@ -162,14 +162,14 @@ MysteryGraphic *MysteryGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     MysteryGraphicBG_Init(&graphic->bg, heapId);
-    MysteryGraphicClAct_Init(&graphic->clact, &sVRAMConfig, heapId);
+    MysteryGraphicClAct_Init(&graphic->cellActor, &sVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(MysteryGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void MysteryGraphic_Delete(MysteryGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    MysteryGraphicClAct_Free(&graphic->clact);
+    MysteryGraphicClAct_Free(&graphic->cellActor);
     MysteryGraphicBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -181,7 +181,7 @@ void MysteryGraphic_Delete(MysteryGraphic *graphic) {
 }
 
 void MysteryGraphic_Update(MysteryGraphic *graphic) {
-    MysteryGraphicClAct_Update(&graphic->clact);
+    MysteryGraphicClAct_Update(&graphic->cellActor);
     MysteryGraphicBG_Update(&graphic->bg);
 }
 
@@ -194,7 +194,7 @@ void MysteryGraphic_EndFrame3D(MysteryGraphic *graphic) {
 }
 
 CellActorUnit *MysteryGraphic_GetClactUnit(MysteryGraphic *graphic) {
-    return MysteryGraphicClAct_GetUnit(&graphic->clact);
+    return MysteryGraphicClAct_GetUnit(&graphic->cellActor);
 }
 
 void MysteryGraphic_Start3D(MysteryGraphic *graphic) {
@@ -219,7 +219,7 @@ static void MysteryGraphic_VBlank(TCB *tcb, void *data) {
     MysteryGraphic *graphic = data;
 
     MysteryGraphicBG_VBlank(&graphic->bg);
-    MysteryGraphicClAct_VBlank(&graphic->clact);
+    MysteryGraphicClAct_VBlank(&graphic->cellActor);
 }
 
 static void MysteryGraphicBG_Init(MysteryGraphicBG *bg, HeapID heapId) {
@@ -254,33 +254,33 @@ static void MysteryGraphicBG_VBlank(MysteryGraphicBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void MysteryGraphicClAct_Init(MysteryGraphicClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(MysteryGraphicClAct));
+static void MysteryGraphicClAct_Init(MysteryGraphicClAct *cellActor, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(cellActor, 0, sizeof(MysteryGraphicClAct));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
-    clact->unit = ClActUnit_Create(128, 0, heapId);
-    clact->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
-    ClActUnit_SetRenderer(clact->unit, clact->renderer);
+    cellActor->unit = ClActUnit_Create(128, 0, heapId);
+    cellActor->renderer = ClActRenderer_Create(sSurfaceSetups, NELEMS(sSurfaceSetups), heapId);
+    ClActUnit_SetRenderer(cellActor->unit, cellActor->renderer);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void MysteryGraphicClAct_Free(MysteryGraphicClAct *clact) {
-    ClActRenderer_Delete(clact->renderer);
-    ClActUnit_Delete(clact->unit);
+static void MysteryGraphicClAct_Free(MysteryGraphicClAct *cellActor) {
+    ClActRenderer_Delete(cellActor->renderer);
+    ClActUnit_Delete(cellActor->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(MysteryGraphicClAct));
+    MI_CpuFill8(cellActor, 0, sizeof(MysteryGraphicClAct));
 }
 
-static void MysteryGraphicClAct_Update(MysteryGraphicClAct *clact) {
+static void MysteryGraphicClAct_Update(MysteryGraphicClAct *cellActor) {
     ClActSys_Draw();
 }
 
-static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *clact) {
+static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *cellActor) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *clact) {
-    return clact->unit;
+static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *cellActor) {
+    return cellActor->unit;
 }
 
 static void MysteryG3dSys_Init(MysteryG3dSys *g3d, HeapID heapId) {

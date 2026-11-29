@@ -23,7 +23,7 @@ typedef struct {
     u32 evolveSpecies;
     u32 evolveMethod;
     GameData *gameData;
-    GtsNegoParam *nego;
+    GtsNegotiationParam *nego;
     PokeParty *party;
     // Not used by the trade, the events keep the evolution demo's parameter here
     EvolutionDemoParam *evolution;
@@ -46,18 +46,18 @@ typedef struct {
 } PokemonTradeDemoParam;
 
 // For GTS Negotiation
-extern const GameProcFunctions POKEMONTRADE_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_PROC_FUNCTIONS;
 extern const GameProcFunctions POKEMONTRADE_WIFICLUB_PROC_FUNCTIONS;
 // For the infrared event
 extern const GameProcFunctions POKEMONTRADE_IRC_PROC_FUNCTIONS;
 // The procs that only show the trade's animation: the infrared trade's, which the in-game trades show, and the Global
 // Trade Station's
 extern const GameProcFunctions POKEMONTRADE_IRCDEMO_PROC_FUNCTIONS;
-extern const GameProcFunctions POKEMONTRADE_GTS_WITHDRAW_PROC_FUNCTIONS;
-extern const GameProcFunctions POKEMONTRADE_GTS_TRADE_PROC_FUNCTIONS;
-extern const GameProcFunctions POKEMONTRADE_GTS_DEPOSIT_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_GTS_WITHDRAW_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_GTS_TRADE_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_GTS_DEPOSIT_PROC_FUNCTIONS;
 // For the Union Room
-extern const GameProcFunctions POKEMONTRADE_UNION_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_UNION_PROC_FUNCTIONS;
 
 // The trade demo's parameter for the Global Trade Station
 typedef struct {
@@ -70,8 +70,8 @@ typedef struct {
 } PokemonTradeGtsParam;
 
 // For the Global Trade Station: a deposit, a received trade, and a trade made or picked up
-extern const GameProcFunctions POKEMONTRADE_GTS_DEPOSIT_PROC_FUNCTIONS;
-extern const GameProcFunctions POKEMONTRADE_GTS_WITHDRAW_PROC_FUNCTIONS;
-extern const GameProcFunctions POKEMONTRADE_GTS_TRADE_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_GTS_DEPOSIT_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_GTS_WITHDRAW_PROC_FUNCTIONS;
+extern const GameProcFunctions POKEMON_TRADE_GTS_TRADE_PROC_FUNCTIONS;
 
 #endif // POKEBW2_APP_POKEMON_TRADE_H

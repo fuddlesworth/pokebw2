@@ -61,9 +61,9 @@ typedef struct {
 
 // A step of the machine
 typedef struct {
-    UnionSituFunc begin;
-    UnionSituFunc run;
-    UnionSituFunc end;
+    UnionSituFunction begin;
+    UnionSituFunction run;
+    UnionSituFunction end;
 } UnionSituStep;
 
 static void UnionOneself_CheckParentEntry(UnionSystem *unisys, UnionBeaconEntry *entry);
@@ -230,7 +230,7 @@ GameEvent *UnionOneself_ReturnFalse(GameSystem *gsys, Field *field) {
 
 u8 UnionOneself_RunStep(UnionSystem *unisys, Field *field) {
     UnionSelf *situ = &unisys->situ;
-    UnionSituFunc func;
+    UnionSituFunction func;
     BOOL done = TRUE;
 
     switch (situ->phase) {
@@ -420,7 +420,7 @@ static BOOL UnionOneself_CheckNetErrorEnd(UnionSystem *unisys) {
 static BOOL UnionOneself_StepIdleBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     UnionGroup_Init(unisys, &situ->mycomm);
     UnionComm_SetSelf(unisys, UNION_SELF_ACTIVITY, 0);
-    UnionMsg_FreeAll(unisys);
+    UnionMessage_FreeAll(unisys);
     UnionOneself_SetUpdateDisabled(unisys, field, FALSE);
     unisys->greetingRequested = 0;
     return TRUE;
@@ -478,7 +478,7 @@ static BOOL UnionOneself_StepIdleRun(UnionSystem *unisys, UnionSelf *situ, Field
         UnionOneself_SetNextStep(unisys, UNION_STEP_GREETING);
         return TRUE;
     }
-    if (UnionEff_IsPlayerOnSpot(field) == TRUE) {
+    if (UnionEffect_IsPlayerOnSpot(field) == TRUE) {
         if (unisys->counterArmed == 1) {
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COUNTER);
@@ -492,27 +492,27 @@ static BOOL UnionOneself_StepIdleRun(UnionSystem *unisys, UnionSelf *situ, Field
 // The net error step's restart of the link, UnionSelf.seq: stop the field, let the message finish, then take the
 // link down and up again
 enum {
-    UNION_ONESELF_NET_ERROR_SEQ_STOP_FIELD,
-    UNION_ONESELF_NET_ERROR_SEQ_WAIT_MESSAGE,
-    UNION_ONESELF_NET_ERROR_SEQ_RESET_LINK1,
-    UNION_ONESELF_NET_ERROR_SEQ_WAIT_LINK1,
-    UNION_ONESELF_NET_ERROR_SEQ_RESET_LINK2,
-    UNION_ONESELF_NET_ERROR_SEQ_WAIT_LINK2,
+    UNION_ONESELF_NET_ERROR_SEQUENCE_STOP_FIELD,
+    UNION_ONESELF_NET_ERROR_SEQUENCE_WAIT_MESSAGE,
+    UNION_ONESELF_NET_ERROR_SEQUENCE_RESET_LINK1,
+    UNION_ONESELF_NET_ERROR_SEQUENCE_WAIT_LINK1,
+    UNION_ONESELF_NET_ERROR_SEQUENCE_RESET_LINK2,
+    UNION_ONESELF_NET_ERROR_SEQUENCE_WAIT_LINK2,
 };
 
 static BOOL UnionOneself_StepNetErrorRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     switch (*seq) {
-    case UNION_ONESELF_NET_ERROR_SEQ_STOP_FIELD:
+    case UNION_ONESELF_NET_ERROR_SEQUENCE_STOP_FIELD:
         UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
         (*seq)++;
         break;
-    case UNION_ONESELF_NET_ERROR_SEQ_WAIT_MESSAGE:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
-            UnionMsg_FreeAll(unisys);
+    case UNION_ONESELF_NET_ERROR_SEQUENCE_WAIT_MESSAGE:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
+            UnionMessage_FreeAll(unisys);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_NET_ERROR_SEQ_RESET_LINK1:
+    case UNION_ONESELF_NET_ERROR_SEQUENCE_RESET_LINK1:
         if (GFL_NetErrCheck()) {
             GSYS_SetNetErrorPending(unisys->param->gsys, 1);
             return FALSE;
@@ -520,18 +520,18 @@ static BOOL UnionOneself_StepNetErrorRun(UnionSystem *unisys, UnionSelf *situ, F
         UnionComm_RequestLink1(unisys);
         (*seq)++;
         break;
-    case UNION_ONESELF_NET_ERROR_SEQ_WAIT_LINK1:
+    case UNION_ONESELF_NET_ERROR_SEQUENCE_WAIT_LINK1:
         if (!UnionComm_IsLinkRequested(unisys)) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_NET_ERROR_SEQ_RESET_LINK2:
+    case UNION_ONESELF_NET_ERROR_SEQUENCE_RESET_LINK2:
         UnionComm_FreeResources(unisys);
         UnionGroup_Init(unisys, &situ->mycomm);
         UnionComm_RequestLink2(unisys);
         (*seq)++;
         break;
-    case UNION_ONESELF_NET_ERROR_SEQ_WAIT_LINK2:
+    case UNION_ONESELF_NET_ERROR_SEQUENCE_WAIT_LINK2:
         if (!UnionComm_IsLinkRequested(unisys)) {
             (*seq)++;
         }
@@ -557,9 +557,9 @@ static BOOL UnionOneself_StepWaitCounter(UnionSystem *unisys, UnionSelf *situ, F
 
 // The greeting step's look select, UnionSelf.seq: open the player select, wait for it to close and put the look on
 enum {
-    UNION_ONESELF_GREETING_SEQ_START_SELECT,
-    UNION_ONESELF_GREETING_SEQ_WAIT_SELECT,
-    UNION_ONESELF_GREETING_SEQ_SET_LOOK,
+    UNION_ONESELF_GREETING_SEQUENCE_START_SELECT,
+    UNION_ONESELF_GREETING_SEQUENCE_WAIT_SELECT,
+    UNION_ONESELF_GREETING_SEQUENCE_SET_LOOK,
 };
 
 static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -567,7 +567,7 @@ static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Fiel
     PMSData *result;
 
     switch (*seq) {
-    case UNION_ONESELF_GREETING_SEQ_START_SELECT:
+    case UNION_ONESELF_GREETING_SEQUENCE_START_SELECT:
         if (unisys->greetingRequested == 0) {
             return TRUE;
         }
@@ -575,23 +575,23 @@ static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Fiel
         GFL_SndSEPlay(SEQ_SE_SELECT4);
         param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PMSSelectParam), TRUE, "union_oneself.c", 1050);
         param->save = GameData_GetSaveControl(unisys->param->gameData);
-        unisys->cmdArg = param;
+        unisys->commandArg = param;
         UnionCommand_Set(unisys, 29, param);
         (*seq)++;
         break;
-    case UNION_ONESELF_GREETING_SEQ_WAIT_SELECT:
+    case UNION_ONESELF_GREETING_SEQUENCE_WAIT_SELECT:
         if (!UnionCommand_IsActive(unisys)) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_GREETING_SEQ_SET_LOOK:
-        param = unisys->cmdArg;
+    case UNION_ONESELF_GREETING_SEQUENCE_SET_LOOK:
+        param = unisys->commandArg;
         result = param->result;
         if (param->cancel == 0) {
             UnionComm_SetLook(unisys, (const u16 *)result);
         }
-        GFL_HeapFree(unisys->cmdArg);
-        unisys->cmdArg = NULL;
+        GFL_HeapFree(unisys->commandArg);
+        unisys->commandArg = NULL;
         return TRUE;
     }
     return FALSE;
@@ -599,23 +599,23 @@ static BOOL UnionOneself_StepGreeting(UnionSystem *unisys, UnionSelf *situ, Fiel
 
 static BOOL UnionOneself_StepAskBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     GFL_SndSEPlay(SEQ_SE_MESSAGE);
-    UnionMsg_CreateAndPrint(unisys, field, 0xe2);
+    UnionMessage_CreateAndPrint(unisys, field, 0xe2);
     return TRUE;
 }
 
 // Asking another machine to connect, UnionSelf.seq: change the link over, wait for the answer, accept or refuse
 // the connection and sync the Join Avenue
 enum {
-    UNION_ONESELF_ASK_SEQ_CHANGEOVER,
-    UNION_ONESELF_ASK_SEQ_WAIT_ANSWER,
-    UNION_ONESELF_ASK_SEQ_CHECK_CONNECTION,
-    UNION_ONESELF_ASK_SEQ_CHECK_VERSION,
-    UNION_ONESELF_ASK_SEQ_WAIT_END,
-    UNION_ONESELF_ASK_SEQ_WAIT_LINK,
-    UNION_ONESELF_ASK_SEQ_WAIT_DISCONNECT,
-    UNION_ONESELF_ASK_SEQ_WAIT_RESET,
-    UNION_ONESELF_ASK_SEQ_SEND_JOIN_AVENUE,
-    UNION_ONESELF_ASK_SEQ_WAIT_JOIN_AVENUE,
+    UNION_ONESELF_ASK_SEQUENCE_CHANGEOVER,
+    UNION_ONESELF_ASK_SEQUENCE_WAIT_ANSWER,
+    UNION_ONESELF_ASK_SEQUENCE_CHECK_CONNECTION,
+    UNION_ONESELF_ASK_SEQUENCE_CHECK_VERSION,
+    UNION_ONESELF_ASK_SEQUENCE_WAIT_END,
+    UNION_ONESELF_ASK_SEQUENCE_WAIT_LINK,
+    UNION_ONESELF_ASK_SEQUENCE_WAIT_DISCONNECT,
+    UNION_ONESELF_ASK_SEQUENCE_WAIT_RESET,
+    UNION_ONESELF_ASK_SEQUENCE_SEND_JOIN_AVENUE,
+    UNION_ONESELF_ASK_SEQUENCE_WAIT_JOIN_AVENUE,
 };
 
 static BOOL UnionOneself_StepAskRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -625,13 +625,13 @@ static BOOL UnionOneself_StepAskRun(UnionSystem *unisys, UnionSelf *situ, Field 
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_ASK_SEQ_CHANGEOVER:
+    case UNION_ONESELF_ASK_SEQUENCE_CHANGEOVER:
         GFL_NetSetChangeoverMode(1, 1, NULL);
         situ->wait = 0;
         (*seq)++;
         break;
-    case UNION_ONESELF_ASK_SEQ_WAIT_ANSWER:
-        if (UnionMsg_IsPrintDone(unisys)) {
+    case UNION_ONESELF_ASK_SEQUENCE_WAIT_ANSWER:
+        if (UnionMessage_IsPrintDone(unisys)) {
             if (GFL_NetGetNegotiatedCount() > 1) {
                 for (i = 2; i < 5; i++) {
                     if (GFL_NetIsNegotiated((u8)i) == TRUE) {
@@ -639,14 +639,14 @@ static BOOL UnionOneself_StepAskRun(UnionSystem *unisys, UnionSelf *situ, Field 
                     }
                 }
                 if (i < 5 || NetSystem_CountConnected() > 2) {
-                    UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetNoReplyMessage(unisys));
+                    UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetNoReplyMessage(unisys));
                     UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
                     UnionComm_RequestLink0(unisys);
-                    *seq = UNION_ONESELF_ASK_SEQ_WAIT_END;
+                    *seq = UNION_ONESELF_ASK_SEQUENCE_WAIT_END;
                 } else {
                     GFL_NetSetDisconnectError(TRUE);
                     GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 0);
-                    *seq = UNION_ONESELF_ASK_SEQ_CHECK_CONNECTION;
+                    *seq = UNION_ONESELF_ASK_SEQUENCE_CHECK_CONNECTION;
                 }
             } else {
                 situ->wait++;
@@ -655,69 +655,69 @@ static BOOL UnionOneself_StepAskRun(UnionSystem *unisys, UnionSelf *situ, Field 
                     UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
                     UnionComm_SetSelf(unisys, UNION_SELF_ASKED, 0);
                     if (situ->wait > 600) {
-                        UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetNoReplyMessage(unisys));
+                        UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetNoReplyMessage(unisys));
                     } else {
-                        UnionMsg_CreateAndPrint(unisys, field, 0xa);
+                        UnionMessage_CreateAndPrint(unisys, field, 0xa);
                     }
-                    *seq = UNION_ONESELF_ASK_SEQ_WAIT_LINK;
+                    *seq = UNION_ONESELF_ASK_SEQUENCE_WAIT_LINK;
                 }
             }
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_CHECK_CONNECTION:
+    case UNION_ONESELF_ASK_SEQUENCE_CHECK_CONNECTION:
         if (situ->mycomm.connectedMac[6] == 1) {
             if (GFL_STD_MemCmp(situ->mycomm.connectedMac, situ->mycomm.asked->mac, 6) != 0) {
                 if (UnionMain_SendConnectReply(2) == TRUE) {
                     GFL_NetSetDisconnectError(FALSE);
-                    *seq = UNION_ONESELF_ASK_SEQ_WAIT_DISCONNECT;
+                    *seq = UNION_ONESELF_ASK_SEQUENCE_WAIT_DISCONNECT;
                 }
             } else if (UnionMain_SendConnectReply(1) == TRUE) {
                 GFL_SndSEPlay(SEQ_SE_SYS_101);
                 UnionOneself_SetNextStep(unisys, UNION_STEP_PARENT);
                 UnionComm_SetSelf(unisys, UNION_SELF_PARENT, (u32)situ->mycomm.asked);
                 UnionComm_SetSelf(unisys, UNION_SELF_ASKED, 0);
-                *seq = UNION_ONESELF_ASK_SEQ_CHECK_VERSION;
+                *seq = UNION_ONESELF_ASK_SEQUENCE_CHECK_VERSION;
             }
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_CHECK_VERSION:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_ASK_SEQUENCE_CHECK_VERSION:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             if (situ->mycomm.parent->beacon.version == VERSION_WHITE2 ||
                 situ->mycomm.parent->beacon.version == VERSION_BLACK2) {
-                *seq = UNION_ONESELF_ASK_SEQ_SEND_JOIN_AVENUE;
+                *seq = UNION_ONESELF_ASK_SEQUENCE_SEND_JOIN_AVENUE;
             } else {
                 return TRUE;
             }
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
+    case UNION_ONESELF_ASK_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
             return TRUE;
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_WAIT_LINK:
+    case UNION_ONESELF_ASK_SEQUENCE_WAIT_LINK:
         if (!UnionComm_IsLinkRequested(unisys)) {
-            *seq = UNION_ONESELF_ASK_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_ASK_SEQUENCE_WAIT_END;
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_WAIT_DISCONNECT:
+    case UNION_ONESELF_ASK_SEQUENCE_WAIT_DISCONNECT:
         if (NetSystem_CountConnected() <= 1) {
             UnionComm_RequestLink0(unisys);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_WAIT_RESET:
+    case UNION_ONESELF_ASK_SEQUENCE_WAIT_RESET:
         if (!UnionComm_IsLinkRequested(unisys)) {
             situ->mycomm.connectedMac[6] = 0;
-            *seq = UNION_ONESELF_ASK_SEQ_CHANGEOVER;
+            *seq = UNION_ONESELF_ASK_SEQUENCE_CHANGEOVER;
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_SEND_JOIN_AVENUE:
+    case UNION_ONESELF_ASK_SEQUENCE_SEND_JOIN_AVENUE:
         if (UnionMain_SendJoinAvenue(unisys)) {
-            *seq = UNION_ONESELF_ASK_SEQ_WAIT_JOIN_AVENUE;
+            *seq = UNION_ONESELF_ASK_SEQUENCE_WAIT_JOIN_AVENUE;
         }
         break;
-    case UNION_ONESELF_ASK_SEQ_WAIT_JOIN_AVENUE:
+    case UNION_ONESELF_ASK_SEQUENCE_WAIT_JOIN_AVENUE:
         if (situ->mycomm.joinAvenueReceived != 0) {
             return TRUE;
         }
@@ -733,7 +733,7 @@ static BOOL UnionOneself_StepAskEnd(UnionSystem *unisys, UnionSelf *situ, Field 
 
 static BOOL UnionOneself_StepAskedBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
     GFL_SndSEPlay(SEQ_SE_SYS_101);
-    UnionMsg_CreateAndPrint(unisys, field, 7);
+    UnionMessage_CreateAndPrint(unisys, field, 7);
     UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
     return TRUE;
 }
@@ -741,14 +741,14 @@ static BOOL UnionOneself_StepAskedBegin(UnionSystem *unisys, UnionSelf *situ, Fi
 // Answering the machine that asks to connect, UnionSelf.seq: change over, send our MAC, then accept or refuse the
 // connection and sync the Join Avenue
 enum {
-    UNION_ONESELF_ASKED_SEQ_CHANGEOVER,
-    UNION_ONESELF_ASKED_SEQ_WAIT_CONNECT,
-    UNION_ONESELF_ASKED_SEQ_WAIT_END,
-    UNION_ONESELF_ASKED_SEQ_SEND_MAC,
-    UNION_ONESELF_ASKED_SEQ_CHECK_REPLY,
-    UNION_ONESELF_ASKED_SEQ_WAIT_REFUSED,
-    UNION_ONESELF_ASKED_SEQ_SEND_JOIN_AVENUE,
-    UNION_ONESELF_ASKED_SEQ_WAIT_JOIN_AVENUE,
+    UNION_ONESELF_ASKED_SEQUENCE_CHANGEOVER,
+    UNION_ONESELF_ASKED_SEQUENCE_WAIT_CONNECT,
+    UNION_ONESELF_ASKED_SEQUENCE_WAIT_END,
+    UNION_ONESELF_ASKED_SEQUENCE_SEND_MAC,
+    UNION_ONESELF_ASKED_SEQUENCE_CHECK_REPLY,
+    UNION_ONESELF_ASKED_SEQUENCE_WAIT_REFUSED,
+    UNION_ONESELF_ASKED_SEQUENCE_SEND_JOIN_AVENUE,
+    UNION_ONESELF_ASKED_SEQUENCE_WAIT_JOIN_AVENUE,
 };
 
 static BOOL UnionOneself_StepAskedRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -756,16 +756,16 @@ static BOOL UnionOneself_StepAskedRun(UnionSystem *unisys, UnionSelf *situ, Fiel
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_ASKED_SEQ_CHANGEOVER:
+    case UNION_ONESELF_ASKED_SEQUENCE_CHANGEOVER:
         GFL_ASSERT(situ->mycomm.answer_pc != NULL);
         GFL_NetSetChangeoverMode(2, 1, situ->mycomm.answer_pc->mac);
         situ->wait = 0;
-        *seq = UNION_ONESELF_ASKED_SEQ_WAIT_CONNECT;
+        *seq = UNION_ONESELF_ASKED_SEQUENCE_WAIT_CONNECT;
         break;
-    case UNION_ONESELF_ASKED_SEQ_WAIT_CONNECT:
+    case UNION_ONESELF_ASKED_SEQUENCE_WAIT_CONNECT:
         if (GFL_NetGetNegotiatedCount() > 1) {
             GFL_NetSetDisconnectError(TRUE);
-            *seq = UNION_ONESELF_ASKED_SEQ_SEND_MAC;
+            *seq = UNION_ONESELF_ASKED_SEQUENCE_SEND_MAC;
         } else {
             situ->wait++;
             if (situ->wait > 600 || (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
@@ -773,31 +773,31 @@ static BOOL UnionOneself_StepAskedRun(UnionSystem *unisys, UnionSelf *situ, Fiel
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
                 UnionComm_SetSelf(unisys, UNION_SELF_ANSWER, 0);
                 if (situ->wait > 600) {
-                    UnionMsg_CreateAndPrint(unisys, field, 8);
+                    UnionMessage_CreateAndPrint(unisys, field, 8);
                 } else {
-                    UnionMsg_CreateAndPrint(unisys, field, 0xa);
+                    UnionMessage_CreateAndPrint(unisys, field, 0xa);
                 }
-                *seq = UNION_ONESELF_ASKED_SEQ_WAIT_END;
+                *seq = UNION_ONESELF_ASKED_SEQUENCE_WAIT_END;
             }
         }
         break;
-    case UNION_ONESELF_ASKED_SEQ_WAIT_END:
-        if (!UnionComm_IsLinkRequested(unisys) && UnionMsg_IsPrintDone(unisys) == TRUE &&
+    case UNION_ONESELF_ASKED_SEQUENCE_WAIT_END:
+        if (!UnionComm_IsLinkRequested(unisys) && UnionMessage_IsPrintDone(unisys) == TRUE &&
             (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
             return TRUE;
         }
         break;
-    case UNION_ONESELF_ASKED_SEQ_SEND_MAC:
+    case UNION_ONESELF_ASKED_SEQUENCE_SEND_MAC:
         if (UnionMain_SendMac() == TRUE) {
             if (situ->mycomm.answer_pc->beacon.version == VERSION_WHITE2 ||
                 situ->mycomm.answer_pc->beacon.version == VERSION_BLACK2) {
-                *seq = UNION_ONESELF_ASKED_SEQ_SEND_JOIN_AVENUE;
+                *seq = UNION_ONESELF_ASKED_SEQUENCE_SEND_JOIN_AVENUE;
             } else {
-                *seq = UNION_ONESELF_ASKED_SEQ_CHECK_REPLY;
+                *seq = UNION_ONESELF_ASKED_SEQUENCE_CHECK_REPLY;
             }
         }
         break;
-    case UNION_ONESELF_ASKED_SEQ_CHECK_REPLY:
+    case UNION_ONESELF_ASKED_SEQUENCE_CHECK_REPLY:
         switch (situ->mycomm.connectReply) {
         case 1:
             UnionComm_SetSelf(unisys, UNION_SELF_PARENT, (u32)situ->mycomm.answer_pc);
@@ -806,27 +806,27 @@ static BOOL UnionOneself_StepAskedRun(UnionSystem *unisys, UnionSelf *situ, Fiel
             return TRUE;
         case 2:
             UnionComm_SetSelf(unisys, UNION_SELF_ANSWER, 0);
-            UnionMsg_CreateAndPrint(unisys, field, 8);
+            UnionMessage_CreateAndPrint(unisys, field, 8);
             UnionComm_RequestLink0(unisys);
-            *seq = UNION_ONESELF_ASKED_SEQ_WAIT_REFUSED;
+            *seq = UNION_ONESELF_ASKED_SEQUENCE_WAIT_REFUSED;
             break;
         }
         break;
-    case UNION_ONESELF_ASKED_SEQ_WAIT_REFUSED:
-        if (!UnionComm_IsLinkRequested(unisys) && UnionMsg_IsPrintDone(unisys) == TRUE &&
+    case UNION_ONESELF_ASKED_SEQUENCE_WAIT_REFUSED:
+        if (!UnionComm_IsLinkRequested(unisys) && UnionMessage_IsPrintDone(unisys) == TRUE &&
             (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
             UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
             return TRUE;
         }
         break;
-    case UNION_ONESELF_ASKED_SEQ_SEND_JOIN_AVENUE:
+    case UNION_ONESELF_ASKED_SEQUENCE_SEND_JOIN_AVENUE:
         if (UnionMain_SendJoinAvenue(unisys)) {
-            *seq = UNION_ONESELF_ASKED_SEQ_WAIT_JOIN_AVENUE;
+            *seq = UNION_ONESELF_ASKED_SEQUENCE_WAIT_JOIN_AVENUE;
         }
         break;
-    case UNION_ONESELF_ASKED_SEQ_WAIT_JOIN_AVENUE:
+    case UNION_ONESELF_ASKED_SEQUENCE_WAIT_JOIN_AVENUE:
         if (situ->mycomm.joinAvenueReceived != 0) {
-            *seq = UNION_ONESELF_ASKED_SEQ_CHECK_REPLY;
+            *seq = UNION_ONESELF_ASKED_SEQUENCE_CHECK_REPLY;
         }
         break;
     }
@@ -841,10 +841,10 @@ static BOOL UnionOneself_StepAskedEnd(UnionSystem *unisys, UnionSelf *situ, Fiel
 // The handshake UnionOneself_StepParentBegin and UnionOneself_StepOfferBegin share, UnionSelf.seq: the beacon's
 // timing pair, the player info, and the others' answers
 enum {
-    UNION_ONESELF_GROUP_SYNC_SEQ_START,
-    UNION_ONESELF_GROUP_SYNC_SEQ_WAIT_PAIR,
-    UNION_ONESELF_GROUP_SYNC_SEQ_SEND_PLAYER_INFO,
-    UNION_ONESELF_GROUP_SYNC_SEQ_WAIT_PLAYER_INFO,
+    UNION_ONESELF_GROUP_SYNC_SEQUENCE_START,
+    UNION_ONESELF_GROUP_SYNC_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_GROUP_SYNC_SEQUENCE_SEND_PLAYER_INFO,
+    UNION_ONESELF_GROUP_SYNC_SEQUENCE_WAIT_PLAYER_INFO,
 };
 
 static BOOL UnionOneself_StepParentBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -857,24 +857,24 @@ static BOOL UnionOneself_StepParentBegin(UnionSystem *unisys, UnionSelf *situ, F
     }
     situ->result = 0;
     switch (*seq) {
-    case UNION_ONESELF_GROUP_SYNC_SEQ_START:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_START:
         UnionGroup_ResetTargets(&situ->mycomm);
         UnionComm_SetSelf(unisys, UNION_SELF_ACTIVITY, 1);
         UnionGroup_AddBeaconMember(&situ->mycomm, situ->mycomm.parent);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 2, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_GROUP_SYNC_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 2, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_GROUP_SYNC_SEQ_SEND_PLAYER_INFO:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_SEND_PLAYER_INFO:
         if (UnionMain_SendPlayerInfo(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_GROUP_SYNC_SEQ_WAIT_PLAYER_INFO:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_WAIT_PLAYER_INFO:
         if (MATH_CountPopulation(situ->mycomm.infoReceivedMask) > 1) {
             return TRUE;
         }
@@ -885,11 +885,11 @@ static BOOL UnionOneself_StepParentBegin(UnionSystem *unisys, UnionSelf *situ, F
 
 // The parent's main menu, UnionSelf.seq: greet the player spoken to, then ask what to do until they pick
 enum {
-    UNION_ONESELF_PARENT_SEQ_GREET,
-    UNION_ONESELF_PARENT_SEQ_WAIT_GREET,
-    UNION_ONESELF_PARENT_SEQ_OPEN_MENU,
-    UNION_ONESELF_PARENT_SEQ_UPDATE_MENU,
-    UNION_ONESELF_PARENT_SEQ_WAIT_REFUSAL,
+    UNION_ONESELF_PARENT_SEQUENCE_GREET,
+    UNION_ONESELF_PARENT_SEQUENCE_WAIT_GREET,
+    UNION_ONESELF_PARENT_SEQUENCE_OPEN_MENU,
+    UNION_ONESELF_PARENT_SEQUENCE_UPDATE_MENU,
+    UNION_ONESELF_PARENT_SEQUENCE_WAIT_REFUSAL,
 };
 
 static BOOL UnionOneself_StepParentRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -900,36 +900,38 @@ static BOOL UnionOneself_StepParentRun(UnionSystem *unisys, UnionSelf *situ, Fie
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_PARENT_SEQ_GREET:
+    case UNION_ONESELF_PARENT_SEQUENCE_GREET:
         if (situ->result == 1) {
             situ->result = 0;
         } else if (situ->mycomm.talkCount == 0) {
-            UnionMsg_CreateAndPrint(unisys, field,
-                                    UnionMsg_GetContactGreetingMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetContactGreetingMessage(situ->mycomm.target->beacon.gender));
             situ->mycomm.talkCount++;
         } else {
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetWhatToDoMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetWhatToDoMessage(situ->mycomm.target->beacon.gender));
         }
         (*seq)++;
         break;
-    case UNION_ONESELF_PARENT_SEQ_WAIT_GREET:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_PARENT_SEQUENCE_WAIT_GREET:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARENT_SEQ_OPEN_MENU:
-        UnionMsg_CreateMainMenu(unisys, field);
+    case UNION_ONESELF_PARENT_SEQUENCE_OPEN_MENU:
+        UnionMessage_CreateMainMenu(unisys, field);
         (*seq)++;
         break;
-    case UNION_ONESELF_PARENT_SEQ_UPDATE_MENU:
+    case UNION_ONESELF_PARENT_SEQUENCE_UPDATE_MENU:
         party = GameData_GetParty(unisys->param->gameData);
-        choice = UnionMsg_UpdateMainMenu(unisys, field);
+        choice = UnionMessage_UpdateMainMenu(unisys, field);
         if (choice == -1) {
             break;
         }
-        UnionMsg_FreeMainMenu(unisys);
+        UnionMessage_FreeMainMenu(unisys);
         if (choice == -2 || choice == 0) {
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetJustAskMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetJustAskMessage(situ->mycomm.target->beacon.gender));
             situ->mycomm.chosenActivity = 0;
             UnionOneself_SetNextStep(unisys, UNION_STEP_OFFER);
             return TRUE;
@@ -937,19 +939,20 @@ static BOOL UnionOneself_StepParentRun(UnionSystem *unisys, UnionSelf *situ, Fie
         if (choice == UNION_ACTIVITY_TRADE) {
             GSYS_GetGameData(unisys->param->gsys);
             if (howManyPartyPokesAreNotEggs(party) < 2) {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetOnePokemonCannotTradeMessage(situ->mycomm.target->beacon.gender));
-                *seq = UNION_ONESELF_PARENT_SEQ_WAIT_REFUSAL;
+                UnionMessage_CreateAndPrint(
+                    unisys, field, UnionMessage_GetOnePokemonCannotTradeMessage(situ->mycomm.target->beacon.gender));
+                *seq = UNION_ONESELF_PARENT_SEQUENCE_WAIT_REFUSAL;
                 break;
             }
         } else if (choice == UNION_ACTIVITY_SPIN_TRADE) {
             if (countSanityEggsInParty(party) > 0) {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetEggCannotTradeMessage(unisys));
-                *seq = UNION_ONESELF_PARENT_SEQ_WAIT_REFUSAL;
+                UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetEggCannotTradeMessage(unisys));
+                *seq = UNION_ONESELF_PARENT_SEQUENCE_WAIT_REFUSAL;
                 break;
             } else if (countAllEggsInParty(party) == 0) {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetNeedEggMessage(situ->mycomm.target->beacon.gender));
-                *seq = UNION_ONESELF_PARENT_SEQ_WAIT_REFUSAL;
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetNeedEggMessage(situ->mycomm.target->beacon.gender));
+                *seq = UNION_ONESELF_PARENT_SEQUENCE_WAIT_REFUSAL;
                 break;
             }
         }
@@ -960,9 +963,9 @@ static BOOL UnionOneself_StepParentRun(UnionSystem *unisys, UnionSelf *situ, Fie
         situ->mycomm.chosenActivity = choice;
         UnionOneself_SetNextStep(unisys, UNION_STEP_OFFER);
         return TRUE;
-    case UNION_ONESELF_PARENT_SEQ_WAIT_REFUSAL:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
-            *seq = UNION_ONESELF_PARENT_SEQ_GREET;
+    case UNION_ONESELF_PARENT_SEQUENCE_WAIT_REFUSAL:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
+            *seq = UNION_ONESELF_PARENT_SEQUENCE_GREET;
         }
         break;
     }
@@ -970,15 +973,15 @@ static BOOL UnionOneself_StepParentRun(UnionSystem *unisys, UnionSelf *situ, Fie
 }
 
 static BOOL UnionOneself_StepParentEnd(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionMsg_FreeMainMenu(unisys);
+    UnionMessage_FreeMainMenu(unisys);
     return TRUE;
 }
 
 // Offering the chosen activity, UnionSelf.seq: send it and wait for the other machine's answer
 enum {
-    UNION_ONESELF_OFFER_SEQ_SEND_ACTIVITY,
-    UNION_ONESELF_OFFER_SEQ_WAIT_REPLY,
-    UNION_ONESELF_OFFER_SEQ_WAIT_END,
+    UNION_ONESELF_OFFER_SEQUENCE_SEND_ACTIVITY,
+    UNION_ONESELF_OFFER_SEQUENCE_WAIT_REPLY,
+    UNION_ONESELF_OFFER_SEQUENCE_WAIT_END,
 };
 
 static BOOL UnionOneself_StepOfferRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -986,34 +989,34 @@ static BOOL UnionOneself_StepOfferRun(UnionSystem *unisys, UnionSelf *situ, Fiel
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_OFFER_SEQ_SEND_ACTIVITY:
+    case UNION_ONESELF_OFFER_SEQUENCE_SEND_ACTIVITY:
         if (UnionMain_SendActivity(situ->mycomm.chosenActivity) == TRUE) {
             if (situ->mycomm.chosenActivity == 0) {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_LEAVE);
                 return TRUE;
             }
-            UnionMsg_CreateAndPrint(
+            UnionMessage_CreateAndPrint(
                 unisys, field,
-                UnionMsg_GetShowCardMessage(situ->mycomm.chosenActivity, situ->mycomm.target->beacon.gender));
+                UnionMessage_GetShowCardMessage(situ->mycomm.chosenActivity, situ->mycomm.target->beacon.gender));
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_OFFER_SEQ_WAIT_REPLY:
-        if (UnionMsg_IsPrintDone(unisys)) {
+    case UNION_ONESELF_OFFER_SEQUENCE_WAIT_REPLY:
+        if (UnionMessage_IsPrintDone(unisys)) {
             if (situ->mycomm.activityReply == 1) {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_FOR_ACTIVITY(situ->mycomm.chosenActivity));
                 (*seq)++;
             } else if (situ->mycomm.activityReply == 0) {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_LEAVE);
-                UnionMsg_CreateAndPrint(
-                    unisys, field,
-                    UnionMsg_GetCardMissingMessage(situ->mycomm.chosenActivity, situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetCardMissingMessage(situ->mycomm.chosenActivity,
+                                                                               situ->mycomm.target->beacon.gender));
                 return TRUE;
             }
         }
         break;
-    case UNION_ONESELF_OFFER_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_OFFER_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             return TRUE;
         }
         break;
@@ -1026,24 +1029,24 @@ static BOOL UnionOneself_StepOfferBegin(UnionSystem *unisys, UnionSelf *situ, Fi
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_GROUP_SYNC_SEQ_START:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_START:
         UnionGroup_ResetTargets(&situ->mycomm);
         UnionComm_SetSelf(unisys, UNION_SELF_ACTIVITY, 1);
         UnionGroup_AddBeaconMember(&situ->mycomm, situ->mycomm.parent);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 2, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_GROUP_SYNC_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 2, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_GROUP_SYNC_SEQ_SEND_PLAYER_INFO:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_SEND_PLAYER_INFO:
         if (UnionMain_SendPlayerInfo(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_GROUP_SYNC_SEQ_WAIT_PLAYER_INFO:
+    case UNION_ONESELF_GROUP_SYNC_SEQUENCE_WAIT_PLAYER_INFO:
         if (MATH_CountPopulation(situ->mycomm.infoReceivedMask) > 1) {
             return TRUE;
         }
@@ -1055,18 +1058,18 @@ static BOOL UnionOneself_StepOfferBegin(UnionSystem *unisys, UnionSelf *situ, Fi
 // The party's answer to the activity offered, UnionSelf.seq: show the offer, its rules and the two rules windows,
 // ask yes/no and send the answer
 enum {
-    UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_INTRO,
-    UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_OFFER,
-    UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_RULES,
-    UNION_ONESELF_OFFER_PARTY_SEQ_ASK_ACCEPT,
-    UNION_ONESELF_OFFER_PARTY_SEQ_CHECK_ACCEPT,
-    UNION_ONESELF_OFFER_PARTY_SEQ_SEND_REPLY,
-    UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_PARTY_RULES,
-    UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_PARTY_RULES,
-    UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_BOX_RULES,
-    UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_BOX_RULES,
-    UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_RESULT,
-    UNION_ONESELF_OFFER_PARTY_SEQ_DONE,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_INTRO,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_OFFER,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_RULES,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_ASK_ACCEPT,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_CHECK_ACCEPT,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_SEND_REPLY,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_PARTY_RULES,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_PARTY_RULES,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_BOX_RULES,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_BOX_RULES,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_RESULT,
+    UNION_ONESELF_OFFER_PARTY_SEQUENCE_DONE,
 };
 
 static BOOL UnionOneself_StepOfferParty(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1076,58 +1079,58 @@ static BOOL UnionOneself_StepOfferParty(UnionSystem *unisys, UnionSelf *situ, Fi
     if (UnionOneself_CheckNetError(unisys) == TRUE) {
         return TRUE;
     }
-    if (!UnionMsg_IsPrintDone(unisys)) {
+    if (!UnionMessage_IsPrintDone(unisys)) {
         return FALSE;
     }
     switch (*seq) {
-    case UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_INTRO:
-        UnionMsg_CreateAndPrint(unisys, field, 9);
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_INTRO:
+        UnionMessage_CreateAndPrint(unisys, field, 9);
         (*seq)++;
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_OFFER:
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_OFFER:
         if (situ->mycomm.chosenActivity == 0xff) {
             break;
         }
         if (situ->mycomm.chosenActivity == 0) {
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBusyMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetBusyMessage(situ->mycomm.target->beacon.gender));
             UnionOneself_SetNextStep(unisys, UNION_STEP_LEAVE);
             return TRUE;
         }
         if (situ->mycomm.chosenActivity < UNION_ACTIVITY_NONE) {
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetOfferMessage(situ->mycomm.chosenActivity));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetOfferMessage(situ->mycomm.chosenActivity));
             if (UnionOneself_IsBattleActivity(situ->mycomm.chosenActivity) == TRUE) {
                 UnionOneself_SetRegulation(unisys, situ->mycomm.chosenActivity);
-                UnionMsg_CreateRulesWindow(unisys, field, 0,
-                                           UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 0);
-                *seq = UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_RULES;
+                UnionMessage_CreateRulesWindow(unisys, field, 0,
+                                               UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 0);
+                *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_RULES;
             } else {
-                *seq = UNION_ONESELF_OFFER_PARTY_SEQ_ASK_ACCEPT;
+                *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_ASK_ACCEPT;
             }
         } else if (UnionMain_SendActivityReply(0) == TRUE) {
-            UnionMsg_CreateAndPrint(unisys, field, 0x13d);
+            UnionMessage_CreateAndPrint(unisys, field, 0x13d);
             UnionOneself_SetNextStep(unisys, UNION_STEP_LEAVE);
             return TRUE;
         }
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE) {
-            *seq = UNION_ONESELF_OFFER_PARTY_SEQ_ASK_ACCEPT;
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE) {
+            *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_ASK_ACCEPT;
         }
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_ASK_ACCEPT:
-        UnionMsg_FreeRulesWindow(unisys);
-        UnionMsg_CreateYesNo(unisys, field);
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_ASK_ACCEPT:
+        UnionMessage_FreeRulesWindow(unisys);
+        UnionMessage_CreateYesNumber(unisys, field);
         (*seq)++;
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_CHECK_ACCEPT:
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_CHECK_ACCEPT:
         situ->result = 0;
-        if (UnionMsg_UpdateYesNo(unisys, &yes) == TRUE) {
+        if (UnionMessage_UpdateYesNumber(unisys, &yes) == TRUE) {
             party = GameData_GetParty(unisys->param->gameData);
-            UnionMsg_FreeYesNo(unisys);
+            UnionMessage_FreeYesNumber(unisys);
             if (yes == 1) {
                 if (!UnionOneself_CheckRegulation(unisys, situ->mycomm.chosenActivity, &situ->partyCheck,
                                                   &situ->boxCheck)) {
-                    UnionMsg_CreateAndPrint(unisys, field, 0x13e);
+                    UnionMessage_CreateAndPrint(unisys, field, 0x13e);
                     yes = 0;
                 } else if (situ->mycomm.chosenActivity == UNION_ACTIVITY_TRADE && yes == 1) {
                     GSYS_GetGameData(unisys->param->gsys);
@@ -1152,61 +1155,62 @@ static BOOL UnionOneself_StepOfferParty(UnionSystem *unisys, UnionSelf *situ, Fi
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_SEND_REPLY:
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_SEND_REPLY:
         if (UnionMain_SendActivityReply(situ->mycomm.activityReply) == TRUE) {
             if (situ->partyCheck != 0 && situ->boxCheck != 0) {
-                *seq = UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_PARTY_RULES;
+                *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_PARTY_RULES;
             } else {
-                *seq = UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_RESULT;
+                *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_RESULT;
             }
         }
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_PARTY_RULES:
-        UnionMsg_CreateRulesWindow(unisys, field, situ->partyCheck,
-                                   UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 1);
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_PARTY_RULES:
+        UnionMessage_CreateRulesWindow(unisys, field, situ->partyCheck,
+                                       UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 1);
         (*seq)++;
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_PARTY_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_PARTY_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
+            UnionMessage_FreeRulesWindow(unisys);
             if (situ->boxCheck == -1) {
-                *seq = UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_RESULT;
+                *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_RESULT;
             } else {
                 (*seq)++;
             }
         }
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_SHOW_BOX_RULES:
-        UnionMsg_CreateRulesWindow(unisys, field, situ->boxCheck,
-                                   UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 2);
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_SHOW_BOX_RULES:
+        UnionMessage_CreateRulesWindow(unisys, field, situ->boxCheck,
+                                       UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 2);
         (*seq)++;
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_WAIT_BOX_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_WAIT_BOX_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
-            *seq = UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_RESULT;
+            UnionMessage_FreeRulesWindow(unisys);
+            *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_RESULT;
         }
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_PRINT_RESULT:
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_PRINT_RESULT:
         if (situ->mycomm.activityReply == 0) {
             if (situ->result == 1) {
-                UnionMsg_CreateAndPrint(unisys, field, 0x28);
+                UnionMessage_CreateAndPrint(unisys, field, 0x28);
             } else if (situ->result == 2) {
-                UnionMsg_CreateAndPrint(unisys, field, 0x2f);
+                UnionMessage_CreateAndPrint(unisys, field, 0x2f);
             } else if (situ->result == 3) {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetEggCannotTradeResultMessage(unisys));
+                UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetEggCannotTradeResultMessage(unisys));
             } else {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetDeclinedMessage(situ->mycomm.chosenActivity));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetDeclinedMessage(situ->mycomm.chosenActivity));
             }
             UnionOneself_SetNextStep(unisys, UNION_STEP_LEAVE);
             return TRUE;
         }
         UnionOneself_SetNextStep(unisys, UNION_STEP_FOR_ACTIVITY(situ->mycomm.chosenActivity));
-        *seq = UNION_ONESELF_OFFER_PARTY_SEQ_DONE;
+        *seq = UNION_ONESELF_OFFER_PARTY_SEQUENCE_DONE;
         break;
-    case UNION_ONESELF_OFFER_PARTY_SEQ_DONE:
+    case UNION_ONESELF_OFFER_PARTY_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
@@ -1218,16 +1222,16 @@ static BOOL UnionOneself_StepOfferPartyEnd(UnionSystem *unisys, UnionSelf *situ,
 
 // The rules menu, UnionSelf.seq: open the kind and format menus, show the rules, and pick the activity
 enum {
-    UNION_ONESELF_RULE_SELECT_SEQ_INIT,
-    UNION_ONESELF_RULE_SELECT_SEQ_OPEN_MENU,
-    UNION_ONESELF_RULE_SELECT_SEQ_UPDATE_MENU,
-    UNION_ONESELF_RULE_SELECT_SEQ_SHOW_RULES,
-    UNION_ONESELF_RULE_SELECT_SEQ_WAIT_RULES,
-    UNION_ONESELF_RULE_SELECT_SEQ_SHOW_PARTY_RULES,
-    UNION_ONESELF_RULE_SELECT_SEQ_WAIT_PARTY_RULES,
-    UNION_ONESELF_RULE_SELECT_SEQ_SHOW_BOX_RULES,
-    UNION_ONESELF_RULE_SELECT_SEQ_WAIT_BOX_RULES,
-    UNION_ONESELF_RULE_SELECT_SEQ_RETRY,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_INIT,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_OPEN_MENU,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_UPDATE_MENU,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_RULES,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_WAIT_RULES,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_PARTY_RULES,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_WAIT_PARTY_RULES,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_BOX_RULES,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_WAIT_BOX_RULES,
+    UNION_ONESELF_RULE_SELECT_SEQUENCE_RETRY,
 };
 
 static BOOL UnionOneself_StepRuleSelectRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1238,51 +1242,51 @@ static BOOL UnionOneself_StepRuleSelectRun(UnionSystem *unisys, UnionSelf *situ,
     if (UnionOneself_CheckNetError(unisys) == TRUE) {
         return TRUE;
     }
-    if (!UnionMsg_IsPrintDone(unisys)) {
+    if (!UnionMessage_IsPrintDone(unisys)) {
         return FALSE;
     }
     switch (*seq) {
-    case UNION_ONESELF_RULE_SELECT_SEQ_INIT:
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_INIT:
         situ->result = 0;
         (*seq)++;
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_OPEN_MENU:
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_OPEN_MENU:
         if (situ->result == UNION_RULE_MENU_FOUR) {
-            UnionMsg_CreateInfoWindow(unisys, field);
+            UnionMessage_CreateInfoWindow(unisys, field);
         } else if (situ->result == UNION_RULE_MENU_PLAYERS) {
-            UnionMsg_FreeInfoWindow(unisys);
+            UnionMessage_FreeInfoWindow(unisys);
         }
-        UnionMsg_CreateRuleMenu(unisys, field, situ->result, situ->ruleSel);
+        UnionMessage_CreateRuleMenu(unisys, field, situ->result, situ->ruleSelect);
         (*seq)++;
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_UPDATE_MENU:
-        choice = UnionMsg_UpdateRuleMenu(unisys, &enter, situ->ruleSel, &fixed, field);
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_UPDATE_MENU:
+        choice = UnionMessage_UpdateRuleMenu(unisys, &enter, situ->ruleSelect, &fixed, field);
         if (enter == 1) {
             situ->result = choice;
-            UnionMsg_FreeRuleMenu(unisys);
+            UnionMessage_FreeRuleMenu(unisys);
             (*seq)--;
         } else if (choice == -2 || choice == 0) {
-            UnionMsg_FreeRuleMenu(unisys);
+            UnionMessage_FreeRuleMenu(unisys);
             if (situ->result > UNION_RULE_MENU_PLAYERS) {
                 situ->result = UNION_RULE_MENU_PLAYERS;
                 (*seq)--;
             } else {
-                UnionMsg_FreeInfoWindow(unisys);
+                UnionMessage_FreeInfoWindow(unisys);
                 UnionOneself_SetNextStep(unisys, UNION_STEP_PARENT);
                 return TRUE;
             }
         } else if (fixed == 1) {
-            UnionMsg_FreeInfoWindow(unisys);
-            UnionMsg_FreeRuleMenu(unisys);
+            UnionMessage_FreeInfoWindow(unisys);
+            UnionMessage_FreeRuleMenu(unisys);
             UnionOneself_SetRegulation(unisys, choice);
             situ->mycomm.chosenActivity = choice;
-            *seq = UNION_ONESELF_RULE_SELECT_SEQ_SHOW_RULES;
+            *seq = UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_RULES;
         } else if (choice != -1) {
-            UnionMsg_FreeInfoWindow(unisys);
-            UnionMsg_FreeRuleMenu(unisys);
+            UnionMessage_FreeInfoWindow(unisys);
+            UnionMessage_FreeRuleMenu(unisys);
             if (!UnionOneself_CheckRegulation(unisys, choice, &situ->partyCheck, &situ->boxCheck)) {
-                UnionMsg_CreateAndPrint(unisys, field, 0x13e);
-                *seq = UNION_ONESELF_RULE_SELECT_SEQ_SHOW_PARTY_RULES;
+                UnionMessage_CreateAndPrint(unisys, field, 0x13e);
+                *seq = UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_PARTY_RULES;
             } else {
                 situ->mycomm.chosenActivity = choice;
                 UnionOneself_SetNextStep(unisys, UNION_STEP_OFFER);
@@ -1290,48 +1294,49 @@ static BOOL UnionOneself_StepRuleSelectRun(UnionSystem *unisys, UnionSelf *situ,
             }
         }
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_SHOW_RULES:
-        UnionMsg_CreateRulesWindow(unisys, field, 0, UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 0);
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_RULES:
+        UnionMessage_CreateRulesWindow(unisys, field, 0, UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity),
+                                       0);
         (*seq)++;
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_WAIT_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_WAIT_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
-            *seq = UNION_ONESELF_RULE_SELECT_SEQ_OPEN_MENU;
+            UnionMessage_FreeRulesWindow(unisys);
+            *seq = UNION_ONESELF_RULE_SELECT_SEQUENCE_OPEN_MENU;
         }
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_SHOW_PARTY_RULES:
-        UnionMsg_CreateRulesWindow(unisys, field, situ->partyCheck,
-                                   UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 1);
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_PARTY_RULES:
+        UnionMessage_CreateRulesWindow(unisys, field, situ->partyCheck,
+                                       UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 1);
         (*seq)++;
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_WAIT_PARTY_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_WAIT_PARTY_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
+            UnionMessage_FreeRulesWindow(unisys);
             if (situ->boxCheck == -1) {
-                *seq = UNION_ONESELF_RULE_SELECT_SEQ_RETRY;
+                *seq = UNION_ONESELF_RULE_SELECT_SEQUENCE_RETRY;
             } else {
                 (*seq)++;
             }
         }
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_SHOW_BOX_RULES:
-        UnionMsg_CreateRulesWindow(unisys, field, situ->boxCheck,
-                                   UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 2);
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_SHOW_BOX_RULES:
+        UnionMessage_CreateRulesWindow(unisys, field, situ->boxCheck,
+                                       UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 2);
         (*seq)++;
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_WAIT_BOX_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_WAIT_BOX_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
-            *seq = UNION_ONESELF_RULE_SELECT_SEQ_RETRY;
+            UnionMessage_FreeRulesWindow(unisys);
+            *seq = UNION_ONESELF_RULE_SELECT_SEQUENCE_RETRY;
         }
         break;
-    case UNION_ONESELF_RULE_SELECT_SEQ_RETRY:
-        UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetWhatToDoMessage(situ->mycomm.target->beacon.gender));
-        *seq = UNION_ONESELF_RULE_SELECT_SEQ_INIT;
+    case UNION_ONESELF_RULE_SELECT_SEQUENCE_RETRY:
+        UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetWhatToDoMessage(situ->mycomm.target->beacon.gender));
+        *seq = UNION_ONESELF_RULE_SELECT_SEQUENCE_INIT;
         break;
     }
     return FALSE;
@@ -1340,18 +1345,18 @@ static BOOL UnionOneself_StepRuleSelectRun(UnionSystem *unisys, UnionSelf *situ,
 // Answering the player who spoke, UnionSelf.seq: show the activity's message, the rules of a battle, ask to join
 // and start the activity
 enum {
-    UNION_ONESELF_ANSWER_SEQ_SHOW_ACTIVITY,
-    UNION_ONESELF_ANSWER_SEQ_WAIT_MESSAGE,
-    UNION_ONESELF_ANSWER_SEQ_WAIT_END,
-    UNION_ONESELF_ANSWER_SEQ_WAIT_RULES,
-    UNION_ONESELF_ANSWER_SEQ_ASK_ACCEPT,
-    UNION_ONESELF_ANSWER_SEQ_CHECK_ACCEPT,
-    UNION_ONESELF_ANSWER_SEQ_SHOW_PARTY_RULES,
-    UNION_ONESELF_ANSWER_SEQ_WAIT_PARTY_RULES,
-    UNION_ONESELF_ANSWER_SEQ_SHOW_BOX_RULES,
-    UNION_ONESELF_ANSWER_SEQ_WAIT_BOX_RULES,
-    UNION_ONESELF_ANSWER_SEQ_ASK_JOIN,
-    UNION_ONESELF_ANSWER_SEQ_CHECK_JOIN,
+    UNION_ONESELF_ANSWER_SEQUENCE_SHOW_ACTIVITY,
+    UNION_ONESELF_ANSWER_SEQUENCE_WAIT_MESSAGE,
+    UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END,
+    UNION_ONESELF_ANSWER_SEQUENCE_WAIT_RULES,
+    UNION_ONESELF_ANSWER_SEQUENCE_ASK_ACCEPT,
+    UNION_ONESELF_ANSWER_SEQUENCE_CHECK_ACCEPT,
+    UNION_ONESELF_ANSWER_SEQUENCE_SHOW_PARTY_RULES,
+    UNION_ONESELF_ANSWER_SEQUENCE_WAIT_PARTY_RULES,
+    UNION_ONESELF_ANSWER_SEQUENCE_SHOW_BOX_RULES,
+    UNION_ONESELF_ANSWER_SEQUENCE_WAIT_BOX_RULES,
+    UNION_ONESELF_ANSWER_SEQUENCE_ASK_JOIN,
+    UNION_ONESELF_ANSWER_SEQUENCE_CHECK_JOIN,
 };
 
 static BOOL UnionOneself_StepAnswerRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1359,18 +1364,20 @@ static BOOL UnionOneself_StepAnswerRun(UnionSystem *unisys, UnionSelf *situ, Fie
     u32 activity = unisys->found[index].beacon.activity;
 
     switch (*seq) {
-    case UNION_ONESELF_ANSWER_SEQ_SHOW_ACTIVITY:
+    case UNION_ONESELF_ANSWER_SEQUENCE_SHOW_ACTIVITY:
         situ->mycomm.chosenActivity = activity;
         switch (activity) {
         case UNION_ACTIVITY_TALKING:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBusyTrainerMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetBusyTrainerMessage(situ->mycomm.target->beacon.gender));
             UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-            *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             break;
         case UNION_ACTIVITY_CARD:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetCardChatMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetCardChatMessage(situ->mycomm.target->beacon.gender));
             UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-            *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             break;
         case UNION_ACTIVITY_SINGLE:
         case UNION_ACTIVITY_SINGLE_NO_LAUNCHER:
@@ -1388,189 +1395,194 @@ static BOOL UnionOneself_StepAnswerRun(UnionSystem *unisys, UnionSelf *situ, Fie
         case UNION_ACTIVITY_ROTATION_NO_LAUNCHER:
         case UNION_ACTIVITY_ROTATION_FLAT:
         case UNION_ACTIVITY_ROTATION_FLAT_NO_LAUNCHER:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBattleChatMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetBattleChatMessage(situ->mycomm.target->beacon.gender));
             UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-            *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             break;
         case UNION_ACTIVITY_MULTI:
         case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
         case UNION_ACTIVITY_MULTI_FLAT:
         case UNION_ACTIVITY_MULTI_FLAT_NO_LAUNCHER:
-            if (unisys->found[index].beacon.memberCount < UnionMsg_GetActivityPlayerCount(activity)) {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetJoinMultiBattleMessage(situ->mycomm.target->beacon.gender));
+            if (unisys->found[index].beacon.memberCount < UnionMessage_GetActivityPlayerCount(activity)) {
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetJoinMultiBattleMessage(situ->mycomm.target->beacon.gender));
                 UnionOneself_SetRegulation(unisys, activity);
-                UnionMsg_CreateRulesWindow(unisys, field, 0, UnionOneself_HasWonderLauncher(activity), 0);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_RULES;
+                UnionMessage_CreateRulesWindow(unisys, field, 0, UnionOneself_HasWonderLauncher(activity), 0);
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_RULES;
             } else {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetBattleChatMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetBattleChatMessage(situ->mycomm.target->beacon.gender));
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             }
             break;
         case UNION_ACTIVITY_SPIN_TRADE:
-            if (unisys->found[index].beacon.memberCount < UnionMsg_GetActivityPlayerCount(activity) &&
+            if (unisys->found[index].beacon.memberCount < UnionMessage_GetActivityPlayerCount(activity) &&
                 !unisys->found[index].beacon.entryClosed) {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetJoinSpinTradeMessage(situ->mycomm.target->beacon.gender));
-                *seq = UNION_ONESELF_ANSWER_SEQ_ASK_JOIN;
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetJoinSpinTradeMessage(situ->mycomm.target->beacon.gender));
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_ASK_JOIN;
             } else {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetSpinTradeChatMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetSpinTradeChatMessage(situ->mycomm.target->beacon.gender));
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             }
             break;
         case UNION_ACTIVITY_DRAW:
-            if (unisys->found[index].beacon.memberCount < UnionMsg_GetActivityPlayerCount(activity)) {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetJoinDrawMessage(situ->mycomm.target->beacon.gender));
-                *seq = UNION_ONESELF_ANSWER_SEQ_ASK_JOIN;
+            if (unisys->found[index].beacon.memberCount < UnionMessage_GetActivityPlayerCount(activity)) {
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetJoinDrawMessage(situ->mycomm.target->beacon.gender));
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_ASK_JOIN;
             } else {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetDrawChatMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetDrawChatMessage(situ->mycomm.target->beacon.gender));
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             }
             break;
         case UNION_ACTIVITY_TRADE:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetTradeChatMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetTradeChatMessage(situ->mycomm.target->beacon.gender));
             UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-            *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             break;
         default:
-            UnionMsg_CreateAndPrint(unisys, field, 0x151);
+            UnionMessage_CreateAndPrint(unisys, field, 0x151);
             UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-            *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             break;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
+    case UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
             return TRUE;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_WAIT_MESSAGE:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_ANSWER_SEQUENCE_WAIT_MESSAGE:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             return TRUE;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_WAIT_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE) {
-            *seq = UNION_ONESELF_ANSWER_SEQ_ASK_ACCEPT;
+    case UNION_ONESELF_ANSWER_SEQUENCE_WAIT_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE) {
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_ASK_ACCEPT;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_ASK_ACCEPT:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
-            UnionMsg_FreeRulesWindow(unisys);
-            UnionMsg_CreateYesNo(unisys, field);
+    case UNION_ONESELF_ANSWER_SEQUENCE_ASK_ACCEPT:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
+            UnionMessage_FreeRulesWindow(unisys);
+            UnionMessage_CreateYesNumber(unisys, field);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_CHECK_ACCEPT: {
+    case UNION_ONESELF_ANSWER_SEQUENCE_CHECK_ACCEPT: {
         BOOL yes;
 
-        if (UnionMsg_UpdateYesNo(unisys, &yes) == TRUE) {
-            UnionMsg_FreeYesNo(unisys);
+        if (UnionMessage_UpdateYesNumber(unisys, &yes) == TRUE) {
+            UnionMessage_FreeYesNumber(unisys);
             if (yes == 0) {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetBattleDeclineMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetBattleDeclineMessage(situ->mycomm.target->beacon.gender));
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             } else if (!UnionOneself_CheckRegulation(unisys, situ->mycomm.chosenActivity, &situ->partyCheck,
                                                      &situ->boxCheck)) {
-                UnionMsg_CreateAndPrint(unisys, field, 0x13e);
+                UnionMessage_CreateAndPrint(unisys, field, 0x13e);
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                *seq = UNION_ONESELF_ANSWER_SEQ_SHOW_PARTY_RULES;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_SHOW_PARTY_RULES;
             } else {
                 situ->mycomm.activityReply = yes;
                 UnionOneself_SetNextStep(unisys, UNION_STEP_RECRUIT);
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetBattleAcceptMessage(situ->mycomm.target->beacon.gender));
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_MESSAGE;
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetBattleAcceptMessage(situ->mycomm.target->beacon.gender));
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_MESSAGE;
             }
         }
         break;
     }
-    case UNION_ONESELF_ANSWER_SEQ_SHOW_PARTY_RULES:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_ANSWER_SEQUENCE_SHOW_PARTY_RULES:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             return TRUE;
         }
-        UnionMsg_CreateRulesWindow(unisys, field, situ->partyCheck,
-                                   UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 1);
+        UnionMessage_CreateRulesWindow(unisys, field, situ->partyCheck,
+                                       UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 1);
         (*seq)++;
         break;
-    case UNION_ONESELF_ANSWER_SEQ_WAIT_PARTY_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_ANSWER_SEQUENCE_WAIT_PARTY_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
+            UnionMessage_FreeRulesWindow(unisys);
             if (situ->boxCheck == -1) {
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_MESSAGE;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_MESSAGE;
             } else {
                 (*seq)++;
             }
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_SHOW_BOX_RULES:
-        UnionMsg_CreateRulesWindow(unisys, field, situ->boxCheck,
-                                   UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 2);
+    case UNION_ONESELF_ANSWER_SEQUENCE_SHOW_BOX_RULES:
+        UnionMessage_CreateRulesWindow(unisys, field, situ->boxCheck,
+                                       UnionOneself_HasWonderLauncher(situ->mycomm.chosenActivity), 2);
         (*seq)++;
         break;
-    case UNION_ONESELF_ANSWER_SEQ_WAIT_BOX_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE &&
+    case UNION_ONESELF_ANSWER_SEQUENCE_WAIT_BOX_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE &&
             (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeRulesWindow(unisys);
-            *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_MESSAGE;
+            UnionMessage_FreeRulesWindow(unisys);
+            *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_MESSAGE;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_ASK_JOIN:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
-            UnionMsg_CreateYesNo(unisys, field);
+    case UNION_ONESELF_ANSWER_SEQUENCE_ASK_JOIN:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
+            UnionMessage_CreateYesNumber(unisys, field);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_ANSWER_SEQ_CHECK_JOIN: {
+    case UNION_ONESELF_ANSWER_SEQUENCE_CHECK_JOIN: {
         BOOL yes;
 
-        if (UnionMsg_UpdateYesNo(unisys, &yes) == TRUE) {
-            UnionMsg_FreeYesNo(unisys);
+        if (UnionMessage_UpdateYesNumber(unisys, &yes) == TRUE) {
+            UnionMessage_FreeYesNumber(unisys);
             if (yes == 0) {
                 switch (situ->mycomm.chosenActivity) {
                 case UNION_ACTIVITY_DRAW:
-                    UnionMsg_CreateAndPrint(unisys, field,
-                                            UnionMsg_GetDrawDeclineMessage(situ->mycomm.target->beacon.gender));
+                    UnionMessage_CreateAndPrint(unisys, field,
+                                                UnionMessage_GetDrawDeclineMessage(situ->mycomm.target->beacon.gender));
                     break;
                 case UNION_ACTIVITY_SPIN_TRADE:
-                    UnionMsg_CreateAndPrint(unisys, field,
-                                            UnionMsg_GetEggTradeDeclineMessage(situ->mycomm.target->beacon.gender));
+                    UnionMessage_CreateAndPrint(
+                        unisys, field, UnionMessage_GetEggTradeDeclineMessage(situ->mycomm.target->beacon.gender));
                     break;
                 }
                 UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
             } else {
                 situ->mycomm.activityReply = yes;
                 UnionOneself_SetNextStep(unisys, UNION_STEP_RECRUIT);
-                *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_MESSAGE;
+                *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_MESSAGE;
                 switch (situ->mycomm.chosenActivity) {
                 case UNION_ACTIVITY_DRAW:
-                    UnionMsg_CreateAndPrint(unisys, field,
-                                            UnionMsg_GetDrawAcceptMessage(situ->mycomm.target->beacon.gender));
+                    UnionMessage_CreateAndPrint(unisys, field,
+                                                UnionMessage_GetDrawAcceptMessage(situ->mycomm.target->beacon.gender));
                     break;
                 case UNION_ACTIVITY_SPIN_TRADE: {
                     PokeParty *party = GameData_GetParty(unisys->param->gameData);
 
                     if (countSanityEggsInParty(party) > 0) {
-                        UnionMsg_CreateAndPrint(
-                            unisys, field, UnionMsg_GetTargetEggCannotTradeMessage(situ->mycomm.target->beacon.gender));
+                        UnionMessage_CreateAndPrint(
+                            unisys, field,
+                            UnionMessage_GetTargetEggCannotTradeMessage(situ->mycomm.target->beacon.gender));
                         UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                        *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                        *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
                     } else if (countAllEggsInParty(party) == 0) {
-                        UnionMsg_CreateAndPrint(unisys, field,
-                                                UnionMsg_GetNoEggMessage(situ->mycomm.target->beacon.gender));
+                        UnionMessage_CreateAndPrint(unisys, field,
+                                                    UnionMessage_GetNoEggMessage(situ->mycomm.target->beacon.gender));
                         UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                        *seq = UNION_ONESELF_ANSWER_SEQ_WAIT_END;
+                        *seq = UNION_ONESELF_ANSWER_SEQUENCE_WAIT_END;
                     } else {
-                        UnionMsg_CreateAndPrint(unisys, field,
-                                                UnionMsg_GetEggTradeAcceptMessage(situ->mycomm.target->beacon.gender));
+                        UnionMessage_CreateAndPrint(
+                            unisys, field, UnionMessage_GetEggTradeAcceptMessage(situ->mycomm.target->beacon.gender));
                     }
                     break;
                 }
@@ -1585,8 +1597,8 @@ static BOOL UnionOneself_StepAnswerRun(UnionSystem *unisys, UnionSelf *situ, Fie
 
 // Answering a member's actor, UnionSelf.seq: show the activity's message and wait for a key
 enum {
-    UNION_ONESELF_ANSWER_MEMBER_SEQ_SHOW_ACTIVITY,
-    UNION_ONESELF_ANSWER_MEMBER_SEQ_WAIT_END,
+    UNION_ONESELF_ANSWER_MEMBER_SEQUENCE_SHOW_ACTIVITY,
+    UNION_ONESELF_ANSWER_MEMBER_SEQUENCE_WAIT_END,
 };
 
 static BOOL UnionOneself_StepAnswerMember(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1594,15 +1606,15 @@ static BOOL UnionOneself_StepAnswerMember(UnionSystem *unisys, UnionSelf *situ, 
     u8 activity;
 
     switch (*seq) {
-    case UNION_ONESELF_ANSWER_MEMBER_SEQ_SHOW_ACTIVITY:
+    case UNION_ONESELF_ANSWER_MEMBER_SEQUENCE_SHOW_ACTIVITY:
         gender = UnionOneself_GetActorGender(unisys, situ->mycomm.targetActorId);
         activity = unisys->found[UnionOneself_GetEntryIndex(situ->mycomm.targetActorId)].beacon.activity;
         switch (activity) {
         case UNION_ACTIVITY_TALKING:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBusyTrainerMessage(gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetBusyTrainerMessage(gender));
             break;
         case UNION_ACTIVITY_CARD:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetCardChatMessage(gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetCardChatMessage(gender));
             break;
         case UNION_ACTIVITY_SINGLE:
         case UNION_ACTIVITY_SINGLE_NO_LAUNCHER:
@@ -1624,26 +1636,26 @@ static BOOL UnionOneself_StepAnswerMember(UnionSystem *unisys, UnionSelf *situ, 
         case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
         case UNION_ACTIVITY_MULTI_FLAT:
         case UNION_ACTIVITY_MULTI_FLAT_NO_LAUNCHER:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBattleChatMessage(gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetBattleChatMessage(gender));
             break;
         case UNION_ACTIVITY_SPIN_TRADE:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetSpinTradeChatMessage(gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetSpinTradeChatMessage(gender));
             break;
         case UNION_ACTIVITY_DRAW:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetDrawChatMessage(gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetDrawChatMessage(gender));
             break;
         case UNION_ACTIVITY_TRADE:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetTradeChatMessage(gender));
+            UnionMessage_CreateAndPrint(unisys, field, UnionMessage_GetTradeChatMessage(gender));
             break;
         default:
-            UnionMsg_CreateAndPrint(unisys, field, 0x151);
+            UnionMessage_CreateAndPrint(unisys, field, 0x151);
             break;
         }
         UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
         (*seq)++;
         break;
-    case UNION_ONESELF_ANSWER_MEMBER_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
+    case UNION_ONESELF_ANSWER_MEMBER_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
             return TRUE;
         }
         break;
@@ -1668,7 +1680,7 @@ static u32 UnionOneself_GetCardVersion(UnionSystem *unisys, BOOL remote) {
         PlayerInfo *info;
 
         if (remote) {
-            info = &unisys->colosseum_sys->members[i].info;
+            info = &unisys->colosseum_system->members[i].info;
         } else {
             info = GameData_GetPlayerInfoByNetID(gameData, i);
         }
@@ -1683,17 +1695,17 @@ static u32 UnionOneself_GetCardVersion(UnionSystem *unisys, BOOL remote) {
 
 // The trainer cards, UnionSelf.seq: make and send the cards, show the other player's, then wait for the end message
 enum {
-    UNION_ONESELF_CARD_SEQ_CREATE_CARDS,
-    UNION_ONESELF_CARD_SEQ_WAIT_PAIR,
-    UNION_ONESELF_CARD_SEQ_SEND_CARD,
-    UNION_ONESELF_CARD_SEQ_SEND_CARD_HEAD,
-    UNION_ONESELF_CARD_SEQ_WAIT_CARD,
-    UNION_ONESELF_CARD_SEQ_SYNC_VIEW,
-    UNION_ONESELF_CARD_SEQ_WAIT_SYNC_VIEW,
-    UNION_ONESELF_CARD_SEQ_SHOW_CARD,
-    UNION_ONESELF_CARD_SEQ_WAIT_CARD_VIEW,
-    UNION_ONESELF_CARD_SEQ_PRINT_END,
-    UNION_ONESELF_CARD_SEQ_WAIT_END,
+    UNION_ONESELF_CARD_SEQUENCE_CREATE_CARDS,
+    UNION_ONESELF_CARD_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_CARD_SEQUENCE_SEND_CARD,
+    UNION_ONESELF_CARD_SEQUENCE_SEND_CARD_HEAD,
+    UNION_ONESELF_CARD_SEQUENCE_WAIT_CARD,
+    UNION_ONESELF_CARD_SEQUENCE_SYNC_VIEW,
+    UNION_ONESELF_CARD_SEQUENCE_WAIT_SYNC_VIEW,
+    UNION_ONESELF_CARD_SEQUENCE_SHOW_CARD,
+    UNION_ONESELF_CARD_SEQUENCE_WAIT_CARD_VIEW,
+    UNION_ONESELF_CARD_SEQUENCE_PRINT_END,
+    UNION_ONESELF_CARD_SEQUENCE_WAIT_END,
 };
 
 static BOOL UnionOneself_StepCardRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1705,7 +1717,7 @@ static BOOL UnionOneself_StepCardRun(UnionSystem *unisys, UnionSelf *situ, Field
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_CARD_SEQ_CREATE_CARDS:
+    case UNION_ONESELF_CARD_SEQUENCE_CREATE_CARDS:
         GFL_ASSERT(unisys->alloc.my_card == NULL && unisys->alloc.target_card == NULL);
         unisys->alloc.my_card = GFL_HeapAllocate(HEAPID_UNION, sizeof(TrainerCardData), TRUE, "union_oneself.c", 2594);
         unisys->alloc.target_card =
@@ -1714,63 +1726,63 @@ static BOOL UnionOneself_StepCardRun(UnionSystem *unisys, UnionSelf *situ, Field
         TrainerCardData_FillExtras(unisys->alloc.my_card, unisys->param->gameData, HEAPID_UNION);
         MI_CpuCopy8(unisys->alloc.my_card, unisys->alloc.target_card, 0x678);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 3, 0x14);
-        UnionMsg_CreateAndPrint(unisys, field,
-                                UnionMsg_GetOriginMessage(unisys, situ->mycomm.target->beacon.country,
-                                                          situ->mycomm.target->beacon.province));
+        UnionMessage_CreateAndPrint(unisys, field,
+                                    UnionMessage_GetOriginMessage(unisys, situ->mycomm.target->beacon.country,
+                                                                  situ->mycomm.target->beacon.province));
         (*seq)++;
         break;
-    case UNION_ONESELF_CARD_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_CARD_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 3, 0x14) == TRUE) {
             if (UnionOneself_GetCardVersion(unisys, FALSE) == UNION_ONESELF_CARD_VERSION_B2W2) {
-                *seq = UNION_ONESELF_CARD_SEQ_SEND_CARD;
+                *seq = UNION_ONESELF_CARD_SEQUENCE_SEND_CARD;
             } else {
-                *seq = UNION_ONESELF_CARD_SEQ_SEND_CARD_HEAD;
+                *seq = UNION_ONESELF_CARD_SEQUENCE_SEND_CARD_HEAD;
             }
         }
         break;
-    case UNION_ONESELF_CARD_SEQ_SEND_CARD:
+    case UNION_ONESELF_CARD_SEQUENCE_SEND_CARD:
         if (UnionMain_SendCard(unisys) == TRUE) {
-            *seq = UNION_ONESELF_CARD_SEQ_WAIT_CARD;
+            *seq = UNION_ONESELF_CARD_SEQUENCE_WAIT_CARD;
         }
         break;
-    case UNION_ONESELF_CARD_SEQ_SEND_CARD_HEAD:
+    case UNION_ONESELF_CARD_SEQUENCE_SEND_CARD_HEAD:
         if (UnionMain_SendCardHead(unisys) == TRUE) {
-            *seq = UNION_ONESELF_CARD_SEQ_WAIT_CARD;
+            *seq = UNION_ONESELF_CARD_SEQUENCE_WAIT_CARD;
         }
         break;
-    case UNION_ONESELF_CARD_SEQ_WAIT_CARD:
-        if (situ->mycomm.recvFlag == 1 && UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_CARD_SEQUENCE_WAIT_CARD:
+        if (situ->mycomm.recvFlag == 1 && UnionMessage_IsPrintDone(unisys) == TRUE) {
             unisys->alloc.target_card->isLocked = 1;
             unisys->alloc.cardParam =
                 TrainerCardParam_CreateView(unisys->param->gameData, unisys->alloc.target_card, HEAPID_UNION);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_CARD_SEQ_SYNC_VIEW:
+    case UNION_ONESELF_CARD_SEQUENCE_SYNC_VIEW:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 4, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_CARD_SEQ_WAIT_SYNC_VIEW:
+    case UNION_ONESELF_CARD_SEQUENCE_WAIT_SYNC_VIEW:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 4, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_CARD_SEQ_SHOW_CARD:
+    case UNION_ONESELF_CARD_SEQUENCE_SHOW_CARD:
         UnionCommand_Set(unisys, 1, unisys->alloc.cardParam);
         (*seq)++;
         break;
-    case UNION_ONESELF_CARD_SEQ_WAIT_CARD_VIEW:
+    case UNION_ONESELF_CARD_SEQUENCE_WAIT_CARD_VIEW:
         if (!UnionCommand_IsActive(unisys)) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_CARD_SEQ_PRINT_END:
-        UnionMsg_CreateAndPrint(unisys, field, 0x10);
+    case UNION_ONESELF_CARD_SEQUENCE_PRINT_END:
+        UnionMessage_CreateAndPrint(unisys, field, 0x10);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 5, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_CARD_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) && NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 5, 0x14) == TRUE) {
+    case UNION_ONESELF_CARD_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) && NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 5, 0x14) == TRUE) {
             GFL_HeapFree(unisys->alloc.my_card);
             GFL_HeapFree(unisys->alloc.target_card);
             unisys->alloc.cardParam = NULL;
@@ -1790,31 +1802,31 @@ static BOOL UnionOneself_StepCardRun(UnionSystem *unisys, UnionSelf *situ, Field
 
 // The trade, UnionSelf.seq: print the intro, wait for the other machine, run the trade command and print the end
 enum {
-    UNION_ONESELF_TRADE_SEQ_PRINT_INTRO,
-    UNION_ONESELF_TRADE_SEQ_WAIT_INTRO,
-    UNION_ONESELF_TRADE_SEQ_WAIT_PAIR,
-    UNION_ONESELF_TRADE_SEQ_START_TRADE,
-    UNION_ONESELF_TRADE_SEQ_WAIT_TRADE,
-    UNION_ONESELF_TRADE_SEQ_PRINT_END,
-    UNION_ONESELF_TRADE_SEQ_WAIT_END,
+    UNION_ONESELF_TRADE_SEQUENCE_PRINT_INTRO,
+    UNION_ONESELF_TRADE_SEQUENCE_WAIT_INTRO,
+    UNION_ONESELF_TRADE_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_TRADE_SEQUENCE_START_TRADE,
+    UNION_ONESELF_TRADE_SEQUENCE_WAIT_TRADE,
+    UNION_ONESELF_TRADE_SEQUENCE_PRINT_END,
+    UNION_ONESELF_TRADE_SEQUENCE_WAIT_END,
 };
 
 static BOOL UnionOneself_StepTradeRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    if (*seq != UNION_ONESELF_TRADE_SEQ_WAIT_TRADE && UnionOneself_CheckNetError(unisys) == TRUE) {
+    if (*seq != UNION_ONESELF_TRADE_SEQUENCE_WAIT_TRADE && UnionOneself_CheckNetError(unisys) == TRUE) {
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_TRADE_SEQ_PRINT_INTRO:
-        UnionMsg_CreateAndPrint(unisys, field, 0x26);
+    case UNION_ONESELF_TRADE_SEQUENCE_PRINT_INTRO:
+        UnionMessage_CreateAndPrint(unisys, field, 0x26);
         (*seq)++;
         break;
-    case UNION_ONESELF_TRADE_SEQ_WAIT_INTRO:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_TRADE_SEQUENCE_WAIT_INTRO:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 6, 0x14);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_TRADE_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_TRADE_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 6, 0x14) == TRUE) {
             GameData *gameData = GSYS_GetGameData(unisys->param->gsys);
             RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
@@ -1824,7 +1836,7 @@ static BOOL UnionOneself_StepTradeRun(UnionSystem *unisys, UnionSelf *situ, Fiel
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_TRADE_SEQ_START_TRADE: {
+    case UNION_ONESELF_TRADE_SEQUENCE_START_TRADE: {
         PokemonTradeParam *param =
             GFL_HeapAllocate(HEAPID_UNION, sizeof(PokemonTradeParam), TRUE, "union_oneself.c", 2766);
         EvolutionDemoParam *evolution;
@@ -1841,29 +1853,29 @@ static BOOL UnionOneself_StepTradeRun(UnionSystem *unisys, UnionSelf *situ, Fiel
         evolution->canCancel = FALSE;
         param->evolution = evolution;
         param->next = 0;
-        unisys->cmdArg = param;
+        unisys->commandArg = param;
         UnionCommand_Set(unisys, 2, param);
         (*seq)++;
         break;
     }
-    case UNION_ONESELF_TRADE_SEQ_WAIT_TRADE:
+    case UNION_ONESELF_TRADE_SEQUENCE_WAIT_TRADE:
         if (!UnionCommand_IsActive(unisys)) {
-            PokemonTradeParam *param = unisys->cmdArg;
+            PokemonTradeParam *param = unisys->commandArg;
 
             GFL_HeapFree(param->evolution);
             GFL_HeapFree(param->party);
-            GFL_HeapFree(unisys->cmdArg);
-            unisys->cmdArg = NULL;
+            GFL_HeapFree(unisys->commandArg);
+            unisys->commandArg = NULL;
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_TRADE_SEQ_PRINT_END:
-        UnionMsg_CreateAndPrint(unisys, field, 0x10);
+    case UNION_ONESELF_TRADE_SEQUENCE_PRINT_END:
+        UnionMessage_CreateAndPrint(unisys, field, 0x10);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 7, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_TRADE_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) && NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 7, 0x14) == TRUE) {
+    case UNION_ONESELF_TRADE_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) && NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 7, 0x14) == TRUE) {
             if (GFL_NetIsParent() == TRUE) {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_PARENT);
             } else {
@@ -1879,12 +1891,12 @@ static BOOL UnionOneself_StepTradeRun(UnionSystem *unisys, UnionSelf *situ, Fiel
 // Joining a recruit, UnionSelf.seq: change over, wait for the other machine, choose the join step, then wait for
 // the busy message
 enum {
-    UNION_ONESELF_RECRUIT_SEQ_CHANGEOVER,
-    UNION_ONESELF_RECRUIT_SEQ_WAIT_CONNECT,
-    UNION_ONESELF_RECRUIT_SEQ_SHOW_BUSY,
-    UNION_ONESELF_RECRUIT_SEQ_WAIT_END,
-    UNION_ONESELF_RECRUIT_SEQ_REQUEST_LINK,
-    UNION_ONESELF_RECRUIT_SEQ_WAIT_LINK,
+    UNION_ONESELF_RECRUIT_SEQUENCE_CHANGEOVER,
+    UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_CONNECT,
+    UNION_ONESELF_RECRUIT_SEQUENCE_SHOW_BUSY,
+    UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_END,
+    UNION_ONESELF_RECRUIT_SEQUENCE_REQUEST_LINK,
+    UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_LINK,
 };
 
 static BOOL UnionOneself_StepRecruitRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1895,20 +1907,20 @@ static BOOL UnionOneself_StepRecruitRun(UnionSystem *unisys, UnionSelf *situ, Fi
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_RECRUIT_SEQ_CHANGEOVER:
+    case UNION_ONESELF_RECRUIT_SEQUENCE_CHANGEOVER:
         situ->mycomm.sameActivityOnly = 1;
         UnionComm_SetCommandBase(situ->mycomm.chosenActivity);
         GFL_NetSetChangeoverMode(2, 1, unisys->found[entryIndex].mac);
         situ->wait = 0;
         (*seq)++;
         break;
-    case UNION_ONESELF_RECRUIT_SEQ_WAIT_CONNECT:
-        if (UnionMsg_IsPrintDone(unisys)) {
+    case UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_CONNECT:
+        if (UnionMessage_IsPrintDone(unisys)) {
             if (GFL_NetGetNegotiatedCount() > 1) {
                 GFL_NetSetDisconnectError(TRUE);
-                needed = UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity);
+                needed = UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity);
                 if (needed <= GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
-                    *seq = UNION_ONESELF_RECRUIT_SEQ_REQUEST_LINK;
+                    *seq = UNION_ONESELF_RECRUIT_SEQUENCE_REQUEST_LINK;
                 } else {
                     UnionComm_SetSelf(unisys, UNION_SELF_PARENT, (u32)&unisys->found[entryIndex]);
                     situ->mycomm.joinedRecruit = 1;
@@ -1935,47 +1947,50 @@ static BOOL UnionOneself_StepRecruitRun(UnionSystem *unisys, UnionSelf *situ, Fi
                         GFL_ASSERT(0);
                         break;
                     }
-                    *seq = UNION_ONESELF_RECRUIT_SEQ_WAIT_END;
+                    *seq = UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_END;
                 }
             } else {
                 situ->wait++;
                 if (situ->wait > 600 || (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
                     situ->mycomm.sameActivityOnly = 0;
                     UnionOneself_SetNextStep(unisys, UNION_STEP_IDLE);
-                    *seq = UNION_ONESELF_RECRUIT_SEQ_REQUEST_LINK;
+                    *seq = UNION_ONESELF_RECRUIT_SEQUENCE_REQUEST_LINK;
                 }
             }
         }
         break;
-    case UNION_ONESELF_RECRUIT_SEQ_SHOW_BUSY:
+    case UNION_ONESELF_RECRUIT_SEQUENCE_SHOW_BUSY:
         switch (situ->mycomm.chosenActivity) {
         case UNION_ACTIVITY_MULTI:
         case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
         case UNION_ACTIVITY_MULTI_FLAT:
         case UNION_ACTIVITY_MULTI_FLAT_NO_LAUNCHER:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBattleBusyMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetBattleBusyMessage(situ->mycomm.target->beacon.gender));
             break;
         case UNION_ACTIVITY_DRAW:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetDrawBusyMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetDrawBusyMessage(situ->mycomm.target->beacon.gender));
             break;
         case UNION_ACTIVITY_SPIN_TRADE:
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetEggTradeBusyMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetEggTradeBusyMessage(situ->mycomm.target->beacon.gender));
             break;
         }
-        *seq = UNION_ONESELF_RECRUIT_SEQ_WAIT_END;
+        *seq = UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_END;
         break;
-    case UNION_ONESELF_RECRUIT_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             return TRUE;
         }
         break;
-    case UNION_ONESELF_RECRUIT_SEQ_REQUEST_LINK:
+    case UNION_ONESELF_RECRUIT_SEQUENCE_REQUEST_LINK:
         UnionComm_RequestLink0(unisys);
         (*seq)++;
         break;
-    case UNION_ONESELF_RECRUIT_SEQ_WAIT_LINK:
+    case UNION_ONESELF_RECRUIT_SEQUENCE_WAIT_LINK:
         if (!UnionComm_IsLinkRequested(unisys)) {
-            *seq = UNION_ONESELF_RECRUIT_SEQ_SHOW_BUSY;
+            *seq = UNION_ONESELF_RECRUIT_SEQUENCE_SHOW_BUSY;
         }
         break;
     }
@@ -1984,10 +1999,10 @@ static BOOL UnionOneself_StepRecruitRun(UnionSystem *unisys, UnionSelf *situ, Fi
 
 // Leaving the group, UnionSelf.seq: stop the group, take the parent out, and wait for the end message
 enum {
-    UNION_ONESELF_LEAVE_SEQ_ACTIVATE_GROUP,
-    UNION_ONESELF_LEAVE_SEQ_LEAVE_GROUP,
-    UNION_ONESELF_LEAVE_SEQ_WAIT_LINK,
-    UNION_ONESELF_LEAVE_SEQ_WAIT_END,
+    UNION_ONESELF_LEAVE_SEQUENCE_ACTIVATE_GROUP,
+    UNION_ONESELF_LEAVE_SEQUENCE_LEAVE_GROUP,
+    UNION_ONESELF_LEAVE_SEQUENCE_WAIT_LINK,
+    UNION_ONESELF_LEAVE_SEQUENCE_WAIT_END,
 };
 
 static BOOL UnionOneself_StepLeaveRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -1995,11 +2010,11 @@ static BOOL UnionOneself_StepLeaveRun(UnionSystem *unisys, UnionSelf *situ, Fiel
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_LEAVE_SEQ_ACTIVATE_GROUP:
+    case UNION_ONESELF_LEAVE_SEQUENCE_ACTIVATE_GROUP:
         UnionComm_ActivateGroup(unisys);
         (*seq)++;
         break;
-    case UNION_ONESELF_LEAVE_SEQ_LEAVE_GROUP:
+    case UNION_ONESELF_LEAVE_SEQUENCE_LEAVE_GROUP:
         if (!UnionComm_IsLinkRequested(unisys) && GFL_NetIsEnded() == TRUE) {
             if (situ->mycomm.parent != NULL) {
                 UnionGroup_RemoveBeaconMember(&situ->mycomm, situ->mycomm.parent);
@@ -2009,13 +2024,13 @@ static BOOL UnionOneself_StepLeaveRun(UnionSystem *unisys, UnionSelf *situ, Fiel
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_LEAVE_SEQ_WAIT_LINK:
+    case UNION_ONESELF_LEAVE_SEQUENCE_WAIT_LINK:
         if (!UnionComm_IsLinkRequested(unisys)) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_LEAVE_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
+    case UNION_ONESELF_LEAVE_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & UNION_PAD_ANY)) {
             return TRUE;
         }
         break;
@@ -2026,47 +2041,47 @@ static BOOL UnionOneself_StepLeaveRun(UnionSystem *unisys, UnionSelf *situ, Fiel
 // Joining an activity's step, UnionSelf.seq: send the entry request, wait for its answer, start the activity and
 // wait for it to end
 enum {
-    UNION_ONESELF_JOIN_SEQ_CHECK_RECRUIT,
-    UNION_ONESELF_JOIN_SEQ_SEND_PAIR,
-    UNION_ONESELF_JOIN_SEQ_WAIT_PAIR,
-    UNION_ONESELF_JOIN_SEQ_START_ACTIVITY,
-    UNION_ONESELF_JOIN_SEQ_WAIT_ACTIVITY,
-    UNION_ONESELF_JOIN_SEQ_WAIT_LINK,
-    UNION_ONESELF_JOIN_SEQ_SEND_ENTRY_REQUEST,
-    UNION_ONESELF_JOIN_SEQ_CHECK_REPLY,
-    UNION_ONESELF_JOIN_SEQ_WAIT_END,
+    UNION_ONESELF_JOIN_SEQUENCE_CHECK_RECRUIT,
+    UNION_ONESELF_JOIN_SEQUENCE_SEND_PAIR,
+    UNION_ONESELF_JOIN_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_JOIN_SEQUENCE_START_ACTIVITY,
+    UNION_ONESELF_JOIN_SEQUENCE_WAIT_ACTIVITY,
+    UNION_ONESELF_JOIN_SEQUENCE_WAIT_LINK,
+    UNION_ONESELF_JOIN_SEQUENCE_SEND_ENTRY_REQUEST,
+    UNION_ONESELF_JOIN_SEQUENCE_CHECK_REPLY,
+    UNION_ONESELF_JOIN_SEQUENCE_WAIT_END,
 };
 
 static BOOL UnionOneself_StepJoinRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    if (*seq != UNION_ONESELF_JOIN_SEQ_WAIT_ACTIVITY && *seq != UNION_ONESELF_JOIN_SEQ_WAIT_LINK &&
-        *seq != UNION_ONESELF_JOIN_SEQ_WAIT_END && UnionOneself_CheckNetError(unisys) == TRUE) {
+    if (*seq != UNION_ONESELF_JOIN_SEQUENCE_WAIT_ACTIVITY && *seq != UNION_ONESELF_JOIN_SEQUENCE_WAIT_LINK &&
+        *seq != UNION_ONESELF_JOIN_SEQUENCE_WAIT_END && UnionOneself_CheckNetError(unisys) == TRUE) {
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_JOIN_SEQ_CHECK_RECRUIT:
+    case UNION_ONESELF_JOIN_SEQUENCE_CHECK_RECRUIT:
         if (situ->mycomm.joinedRecruit == 1) {
-            *seq = UNION_ONESELF_JOIN_SEQ_SEND_ENTRY_REQUEST;
+            *seq = UNION_ONESELF_JOIN_SEQUENCE_SEND_ENTRY_REQUEST;
             break;
         }
         (*seq)++;
         break;
-    case UNION_ONESELF_JOIN_SEQ_SEND_PAIR:
+    case UNION_ONESELF_JOIN_SEQUENCE_SEND_PAIR:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 8, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_JOIN_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_JOIN_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 8, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_JOIN_SEQ_START_ACTIVITY:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_JOIN_SEQUENCE_START_ACTIVITY:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             if (situ->step == UNION_STEP_JOIN_DRAW) {
                 UnionDrawParam *param =
                     GFL_HeapAllocate(HEAPID_UNION, sizeof(UnionDrawParam), TRUE, "union_oneself.c", 3092);
 
                 param->gameData = unisys->param->gameData;
-                unisys->cmdArg = param;
+                unisys->commandArg = param;
                 UnionCommand_Set(unisys, 3, param);
             } else {
                 UnionBattleParam *param =
@@ -2076,16 +2091,16 @@ static BOOL UnionOneself_StepJoinRun(UnionSystem *unisys, UnionSelf *situ, Field
                 param->party = GameData_GetParty(unisys->param->gameData);
                 param->save = GameData_GetSaveControl(unisys->param->gameData);
                 param->records = GameData_GetRecords(unisys->param->gameData);
-                unisys->cmdArg = param;
+                unisys->commandArg = param;
                 UnionCommand_Set(unisys, 4, param);
             }
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_JOIN_SEQ_WAIT_ACTIVITY:
+    case UNION_ONESELF_JOIN_SEQUENCE_WAIT_ACTIVITY:
         if (!UnionCommand_IsActive(unisys)) {
-            GFL_HeapFree(unisys->cmdArg);
-            unisys->cmdArg = NULL;
+            GFL_HeapFree(unisys->commandArg);
+            unisys->commandArg = NULL;
             if (GFL_NetErrCheck()) {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_RESET);
                 return TRUE;
@@ -2094,42 +2109,43 @@ static BOOL UnionOneself_StepJoinRun(UnionSystem *unisys, UnionSelf *situ, Field
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_JOIN_SEQ_WAIT_LINK:
+    case UNION_ONESELF_JOIN_SEQUENCE_WAIT_LINK:
         if (!UnionComm_IsLinkRequested(unisys)) {
             return TRUE;
         }
         break;
-    case UNION_ONESELF_JOIN_SEQ_SEND_ENTRY_REQUEST:
+    case UNION_ONESELF_JOIN_SEQUENCE_SEND_ENTRY_REQUEST:
         if (UnionMain_SendEntryRequest(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_JOIN_SEQ_CHECK_REPLY:
+    case UNION_ONESELF_JOIN_SEQUENCE_CHECK_REPLY:
         switch (unisys->entryReply) {
         case 1:
             if (situ->step == UNION_STEP_JOIN_DRAW) {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetDrawStartMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetDrawStartMessage(situ->mycomm.target->beacon.gender));
             } else {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetSpinTradeStartMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetSpinTradeStartMessage(situ->mycomm.target->beacon.gender));
             }
-            *seq = UNION_ONESELF_JOIN_SEQ_START_ACTIVITY;
+            *seq = UNION_ONESELF_JOIN_SEQUENCE_START_ACTIVITY;
             break;
         case 2:
             if (situ->step == UNION_STEP_JOIN_DRAW) {
-                UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetDrawBusyMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetDrawBusyMessage(situ->mycomm.target->beacon.gender));
             } else {
-                UnionMsg_CreateAndPrint(unisys, field,
-                                        UnionMsg_GetEggTradeBusyMessage(situ->mycomm.target->beacon.gender));
+                UnionMessage_CreateAndPrint(unisys, field,
+                                            UnionMessage_GetEggTradeBusyMessage(situ->mycomm.target->beacon.gender));
             }
             UnionComm_RequestLink0(unisys);
-            *seq = UNION_ONESELF_JOIN_SEQ_WAIT_END;
+            *seq = UNION_ONESELF_JOIN_SEQUENCE_WAIT_END;
             break;
         }
         break;
-    case UNION_ONESELF_JOIN_SEQ_WAIT_END:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && !UnionComm_IsLinkRequested(unisys)) {
+    case UNION_ONESELF_JOIN_SEQUENCE_WAIT_END:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && !UnionComm_IsLinkRequested(unisys)) {
             UnionComm_SetSelf(unisys, UNION_SELF_PARENT, 0);
             return TRUE;
         }
@@ -2141,12 +2157,12 @@ static BOOL UnionOneself_StepJoinRun(UnionSystem *unisys, UnionSelf *situ, Field
 // The child's start of a colosseum battle, UnionSelf.seq: make the colosseum, print its start, sync the players and
 // start the battle command
 enum {
-    UNION_ONESELF_COLOSSEUM_CHILD_SEQ_CREATE,
-    UNION_ONESELF_COLOSSEUM_CHILD_SEQ_WAIT_PRINT,
-    UNION_ONESELF_COLOSSEUM_CHILD_SEQ_SEND_PAIR,
-    UNION_ONESELF_COLOSSEUM_CHILD_SEQ_WAIT_PAIR,
-    UNION_ONESELF_COLOSSEUM_CHILD_SEQ_START_BATTLE,
-    UNION_ONESELF_COLOSSEUM_CHILD_SEQ_WAIT_BATTLE,
+    UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_CREATE,
+    UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_WAIT_PRINT,
+    UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_SEND_PAIR,
+    UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_START_BATTLE,
+    UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_WAIT_BATTLE,
 };
 
 static BOOL UnionOneself_StepColosseumChildRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -2154,32 +2170,36 @@ static BOOL UnionOneself_StepColosseumChildRun(UnionSystem *unisys, UnionSelf *s
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_CHILD_SEQ_CREATE:
-        GFL_ASSERT(unisys->colosseum_sys == NULL);
-        unisys->colosseum_sys = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
-                                                 unisys->param->playerInfo, situ->mycomm.joinedRecruit);
-        UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBattleStartMessage(situ->mycomm.target->beacon.gender));
+    case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_CREATE:
+        // GFL_ASSERT written out: the game prints the names this code had before, for colosseum_system (colosseum_sys)
+        if (!(unisys->colosseum_system == NULL)) {
+            GFL_DebugAssertFail("", 0, "unisys->colosseum_sys == NULL");
+        }
+        unisys->colosseum_system = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
+                                                    unisys->param->playerInfo, situ->mycomm.joinedRecruit);
+        UnionMessage_CreateAndPrint(unisys, field,
+                                    UnionMessage_GetBattleStartMessage(situ->mycomm.target->beacon.gender));
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_CHILD_SEQ_WAIT_PRINT:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_WAIT_PRINT:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_CHILD_SEQ_SEND_PAIR:
+    case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_SEND_PAIR:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xb, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_CHILD_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xb, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_CHILD_SEQ_START_BATTLE:
+    case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_START_BATTLE:
         UnionCommand_Set(unisys, situ->mycomm.chosenActivity + 1, NULL);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_CHILD_SEQ_WAIT_BATTLE:
+    case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_WAIT_BATTLE:
         if (!UnionCommand_IsActive(unisys)) {
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM);
@@ -2193,12 +2213,12 @@ static BOOL UnionOneself_StepColosseumChildRun(UnionSystem *unisys, UnionSelf *s
 // The parent's start of a colosseum battle, UnionSelf.seq: print its start, sync the players, start the battle
 // command, then make the colosseum
 enum {
-    UNION_ONESELF_COLOSSEUM_PARENT_SEQ_PRINT_START,
-    UNION_ONESELF_COLOSSEUM_PARENT_SEQ_WAIT_PRINT,
-    UNION_ONESELF_COLOSSEUM_PARENT_SEQ_SEND_PAIR,
-    UNION_ONESELF_COLOSSEUM_PARENT_SEQ_WAIT_PAIR,
-    UNION_ONESELF_COLOSSEUM_PARENT_SEQ_START_BATTLE,
-    UNION_ONESELF_COLOSSEUM_PARENT_SEQ_WAIT_BATTLE,
+    UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_PRINT_START,
+    UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_WAIT_PRINT,
+    UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_SEND_PAIR,
+    UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_START_BATTLE,
+    UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_WAIT_BATTLE,
 };
 
 static BOOL UnionOneself_StepColosseumParentRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -2206,27 +2226,28 @@ static BOOL UnionOneself_StepColosseumParentRun(UnionSystem *unisys, UnionSelf *
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_PARENT_SEQ_PRINT_START:
+    case UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_PRINT_START:
         if (situ->mycomm.joinedRecruit == 0) {
-            UnionMsg_CreateAndPrint(unisys, field, UnionMsg_GetBattleStartMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetBattleStartMessage(situ->mycomm.target->beacon.gender));
         } else {
-            UnionMsg_CreateAndPrint(unisys, field,
-                                    UnionMsg_GetMultiBattleStartMessage(situ->mycomm.target->beacon.gender));
+            UnionMessage_CreateAndPrint(unisys, field,
+                                        UnionMessage_GetMultiBattleStartMessage(situ->mycomm.target->beacon.gender));
         }
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_PARENT_SEQ_WAIT_PRINT:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_WAIT_PRINT:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_PARENT_SEQ_SEND_PAIR:
+    case UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_SEND_PAIR:
         if (situ->mycomm.joinedRecruit == 0) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xb, 0x14);
         }
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_PARENT_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_WAIT_PAIR:
         if (situ->mycomm.joinedRecruit == 0) {
             if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xb, 0x14) == TRUE) {
                 (*seq)++;
@@ -2235,15 +2256,19 @@ static BOOL UnionOneself_StepColosseumParentRun(UnionSystem *unisys, UnionSelf *
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_PARENT_SEQ_START_BATTLE:
+    case UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_START_BATTLE:
         UnionCommand_Set(unisys, situ->mycomm.chosenActivity + 1, NULL);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_PARENT_SEQ_WAIT_BATTLE:
+    case UNION_ONESELF_COLOSSEUM_PARENT_SEQUENCE_WAIT_BATTLE:
         if (!UnionCommand_IsActive(unisys)) {
-            GFL_ASSERT(unisys->colosseum_sys == NULL);
-            unisys->colosseum_sys = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
-                                                     unisys->param->playerInfo, situ->mycomm.joinedRecruit);
+            // GFL_ASSERT written out: the game prints the names this code had before, for colosseum_system
+            // (colosseum_sys)
+            if (!(unisys->colosseum_system == NULL)) {
+                GFL_DebugAssertFail("", 0, "unisys->colosseum_sys == NULL");
+            }
+            unisys->colosseum_system = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
+                                                        unisys->param->playerInfo, situ->mycomm.joinedRecruit);
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM);
             return TRUE;
@@ -2256,19 +2281,19 @@ static BOOL UnionOneself_StepColosseumParentRun(UnionSystem *unisys, UnionSelf *
 // The colosseum's entry menu, UnionSelf.seq: make the menu, wait for the players, then go on once it is done or
 // cancelled
 enum {
-    UNION_ONESELF_COLOSSEUM_SEQ_OPEN_ENTRY,
-    UNION_ONESELF_COLOSSEUM_SEQ_WAIT_PAIR,
-    UNION_ONESELF_COLOSSEUM_SEQ_PROCEED,
-    UNION_ONESELF_COLOSSEUM_SEQ_UPDATE_ENTRY,
-    UNION_ONESELF_COLOSSEUM_SEQ_UNUSED, // 4: empty, and nothing moves the sequence to it
-    UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_DONE = 0x64,
-    UNION_ONESELF_COLOSSEUM_SEQ_PRINT_CANCELLED = 0xc8,
-    UNION_ONESELF_COLOSSEUM_SEQ_WAIT_CANCELLED = 0xc9,
-    UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_CANCELLED_SILENT = 0x12c, // 300: cancels without a message
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_OPEN_ENTRY,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_PROCEED,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_UPDATE_ENTRY,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_UNUSED, // 4: empty, and nothing moves the sequence to it
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_DONE = 0x64,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_PRINT_CANCELLED = 0xc8,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_WAIT_CANCELLED = 0xc9,
+    UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_CANCELLED_SILENT = 0x12c, // 300: cancels without a message
 };
 
 static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     PlayerInfo *info;
 
     GFL_NetGetHandleNetId(NetHandle_GetOwn());
@@ -2277,19 +2302,19 @@ static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, 
         if (clsys->entryMenu != NULL) {
             CommEntryMenu_Free(clsys->entryMenu);
         }
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_SEQ_OPEN_ENTRY:
-        if (UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity) == 2) {
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_OPEN_ENTRY:
+        if (UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity) == 2) {
             clsys->entryResult = COLOSSEUM_ENTRY_DONE;
             if (GFL_NetIsParent() == TRUE) {
                 if (UnionMain_SendColosseumEntryCancel() == TRUE) {
-                    *seq = UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_DONE;
+                    *seq = UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_DONE;
                 }
             } else {
-                *seq = UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_DONE;
+                *seq = UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_DONE;
             }
             break;
         }
@@ -2297,22 +2322,22 @@ static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, 
         if (GFL_NetIsParent() == TRUE) {
             info = GetGameDataPlayerInfo(unisys->param->gameData);
             clsys->entryMenu =
-                CommEntryMenu_Create(info, field, UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity),
-                                     UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity), HEAPID_UNION,
+                CommEntryMenu_Create(info, field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity),
+                                     UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), HEAPID_UNION,
                                      COMM_ENTRY_MENU_LEADER, COMM_ENTRY_MENU_MULTI_BATTLE, NULL);
             CommEntryMenu_SetCallbacks(clsys->entryMenu, unisys, UnionOneself_AddColosseumMember,
                                        UnionOneself_RemoveColosseumMember);
         } else if (situ->mycomm.joinedRecruit == 0) {
             info = GetGameDataPlayerInfo(unisys->param->gameData);
             clsys->entryMenu =
-                CommEntryMenu_Create(info, field, UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity),
-                                     UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity), HEAPID_UNION,
+                CommEntryMenu_Create(info, field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity),
+                                     UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), HEAPID_UNION,
                                      COMM_ENTRY_MENU_JOIN, COMM_ENTRY_MENU_MULTI_BATTLE, NULL);
         } else {
             info = GetGameDataPlayerInfo(unisys->param->gameData);
             clsys->entryMenu =
-                CommEntryMenu_Create(info, field, UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity),
-                                     UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity), HEAPID_UNION,
+                CommEntryMenu_Create(info, field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity),
+                                     UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), HEAPID_UNION,
                                      COMM_ENTRY_MENU_ASK_TO_JOIN, COMM_ENTRY_MENU_MULTI_BATTLE, NULL);
         }
         if (situ->mycomm.joinedRecruit == 0) {
@@ -2321,7 +2346,7 @@ static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, 
         }
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_WAIT_PAIR:
         if (situ->mycomm.joinedRecruit == 0) {
             if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xc, 0x14) == TRUE) {
                 GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 1);
@@ -2331,12 +2356,12 @@ static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, 
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEQ_PROCEED:
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_PROCEED:
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SEQ_UNUSED:
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_UNUSED:
         break;
-    case UNION_ONESELF_COLOSSEUM_SEQ_UPDATE_ENTRY: {
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_UPDATE_ENTRY: {
         u32 result = CommEntryMenu_Update(clsys->entryMenu);
 
         if (result != COMM_ENTRY_MENU_RUNNING) {
@@ -2344,17 +2369,17 @@ static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, 
             clsys->entryMenu = NULL;
             switch (result) {
             case COMM_ENTRY_MENU_DONE:
-                *seq = UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_DONE;
+                *seq = UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_DONE;
                 GFL_NetSetDisconnectError(TRUE);
                 break;
             case COMM_ENTRY_MENU_CANCELLED:
-                *seq = UNION_ONESELF_COLOSSEUM_SEQ_PRINT_CANCELLED;
+                *seq = UNION_ONESELF_COLOSSEUM_SEQUENCE_PRINT_CANCELLED;
                 break;
             case COMM_ENTRY_MENU_REFUSED:
-                *seq = UNION_ONESELF_COLOSSEUM_SEQ_PRINT_CANCELLED;
+                *seq = UNION_ONESELF_COLOSSEUM_SEQUENCE_PRINT_CANCELLED;
                 break;
             case COMM_ENTRY_MENU_ERROR:
-                *seq = UNION_ONESELF_COLOSSEUM_SEQ_PRINT_CANCELLED;
+                *seq = UNION_ONESELF_COLOSSEUM_SEQUENCE_PRINT_CANCELLED;
                 break;
             default:
                 GFL_ASSERT(0);
@@ -2363,23 +2388,23 @@ static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, 
         }
         break;
     }
-    case UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_DONE:
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_DONE:
         clsys->entryResult = COLOSSEUM_ENTRY_DONE;
         UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_SEND);
         return TRUE;
-    case UNION_ONESELF_COLOSSEUM_SEQ_PRINT_CANCELLED:
-        UnionMsg_CreateAndPrint(unisys, field, 0x14c);
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_PRINT_CANCELLED:
+        UnionMessage_CreateAndPrint(unisys, field, 0x14c);
         clsys->entryResult = COLOSSEUM_ENTRY_CANCELLED;
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SEQ_WAIT_CANCELLED:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_WAIT_CANCELLED:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_END);
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             return TRUE;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEQ_ENTRY_CANCELLED_SILENT:
+    case UNION_ONESELF_COLOSSEUM_SEQUENCE_ENTRY_CANCELLED_SILENT:
         clsys->entryResult = COLOSSEUM_ENTRY_CANCELLED;
         UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_END);
         UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
@@ -2403,56 +2428,56 @@ static void UnionOneself_RemoveColosseumMember(void *work, const PlayerInfo *inf
 // Sending the colosseum's members, cards and start, UnionSelf.seq: the timing pairs, the member and card packets,
 // then the start
 enum {
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_START,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_START,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_REGISTER_COMMANDS,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_COMMANDS,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_MEMBER,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_MEMBERS,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_SYNC_CARDS,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_SYNC_CARDS,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_CARD,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_CARDS,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_START,
-    UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_CARD_HEAD = 0x12, // 18, when the other machine has the first pair
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_START,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_START,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_REGISTER_COMMANDS,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_COMMANDS,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_MEMBER,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_MEMBERS,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SYNC_CARDS,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_SYNC_CARDS,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_CARD,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_CARDS,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_START,
+    UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_CARD_HEAD = 0x12, // 18, when the other machine has the first pair
 };
 
 static BOOL UnionOneself_StepColosseumSendRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     u8 netId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     GFL_ASSERT(clsys != NULL);
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_START:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_START:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xd, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_START:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_START:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xd, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_REGISTER_COMMANDS:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_REGISTER_COMMANDS:
         Colosseum_RegisterCommands(unisys);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xe, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_COMMANDS:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_COMMANDS:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xe, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_MEMBER:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_MEMBER:
         if (Colosseum_SendMember(&clsys->members[netId], FALSE) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_MEMBERS:
-        if (UnionEff_AllColosseumMembersHere(clsys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_MEMBERS:
+        if (UnionEffect_AllColosseumMembersHere(clsys) == TRUE) {
             int count = GFL_NetGetNegotiatedCount();
             int i;
 
@@ -2466,35 +2491,35 @@ static BOOL UnionOneself_StepColosseumSendRun(UnionSystem *unisys, UnionSelf *si
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_SYNC_CARDS:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SYNC_CARDS:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xf, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_SYNC_CARDS:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_SYNC_CARDS:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xf, 0x14) == TRUE) {
             if (UnionOneself_GetCardVersion(unisys, TRUE) == UNION_ONESELF_CARD_VERSION_B2W2) {
-                *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_CARD;
+                *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_CARD;
             } else {
-                *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_CARD_HEAD;
+                *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_CARD_HEAD;
             }
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_CARD:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_CARD:
         if (Colosseum_SendCard(clsys->card[netId]) == TRUE) {
-            *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_CARDS;
+            *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_CARDS;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_SEND_CARD_HEAD:
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_CARD_HEAD:
         if (Colosseum_SendCardHead(clsys->cardCheck[netId]) == TRUE) {
-            *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_CARDS;
+            *seq = UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_CARDS;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_WAIT_CARDS:
-        if (UnionEff_AllColosseumCardsIn(clsys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_CARDS:
+        if (UnionEffect_AllColosseumCardsIn(clsys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SEND_SEQ_START: {
+    case UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_START: {
         RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(GSYS_GetGameData(unisys->param->gsys)));
         int count = GFL_NetGetNegotiatedCount();
         int i;
@@ -2513,13 +2538,13 @@ static BOOL UnionOneself_StepColosseumSendRun(UnionSystem *unisys, UnionSelf *si
 }
 
 static BOOL UnionOneself_StepIdleColosseumBegin(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionMsg_FreeAll(unisys);
+    UnionMessage_FreeAll(unisys);
     UnionOneself_SetUpdateDisabled(unisys, field, FALSE);
     return TRUE;
 }
 
 static BOOL UnionOneself_StepIdleColosseumRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     FieldPlayer *player = Field_GetPlayer(field);
     s16 z, y, x;
     u32 dir = 0;
@@ -2527,22 +2552,23 @@ static BOOL UnionOneself_StepIdleColosseumRun(UnionSystem *unisys, UnionSelf *si
     u32 pos;
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     if (*seq == 0) {
-        if (UnionEff_GetEntrySpot(field, UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos) == TRUE) {
+        if (UnionEffect_GetEntrySpot(field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos) ==
+            TRUE) {
             Colosseum_SetMyVote(clsys, pos);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_SIT);
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             return TRUE;
         }
-        if (UnionEff_IsAnyColosseumMemberLeaving(clsys) == TRUE) {
+        if (UnionEffect_IsAnyColosseumMemberLeaving(clsys) == TRUE) {
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_END);
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             return TRUE;
         }
-        if (UnionEff_IsOnSeatSpot(field) == TRUE) {
+        if (UnionEffect_IsOnSeatSpot(field) == TRUE) {
             UnionOneself_SetNextStep(unisys, UNION_STEP_QUIT);
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             return TRUE;
@@ -2565,33 +2591,33 @@ static BOOL UnionOneself_StepIdleColosseumRun(UnionSystem *unisys, UnionSelf *si
 
 // Sending the vote and sitting down, UnionSelf.seq: send the vote, wait for its reply and face the seat
 enum {
-    UNION_ONESELF_COLOSSEUM_SIT_SEQ_START,
-    UNION_ONESELF_COLOSSEUM_SIT_SEQ_SEND_VOTE,
-    UNION_ONESELF_COLOSSEUM_SIT_SEQ_WAIT_REPLY,
-    UNION_ONESELF_COLOSSEUM_SIT_SEQ_SIT,
-    UNION_ONESELF_COLOSSEUM_SIT_SEQ_WAIT_SIT,
+    UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_START,
+    UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_SEND_VOTE,
+    UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_WAIT_REPLY,
+    UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_SIT,
+    UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_WAIT_SIT,
 };
 
 static BOOL UnionOneself_StepColosseumSeatRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     FieldActor *actor;
     u32 pos;
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_SIT_SEQ_START:
+    case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_START:
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_SIT_SEQ_SEND_VOTE:
+    case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_SEND_VOTE:
         if (Colosseum_SendVote(clsys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SIT_SEQ_WAIT_REPLY:
-        if (UnionMsg_IsPrintDone(unisys)) {
+    case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_WAIT_REPLY:
+        if (UnionMessage_IsPrintDone(unisys)) {
             u8 result = Colosseum_GetMyVoteReply(clsys);
 
             if (result == 1) {
@@ -2602,15 +2628,15 @@ static BOOL UnionOneself_StepColosseumSeatRun(UnionSystem *unisys, UnionSelf *si
             }
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SIT_SEQ_SIT:
+    case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_SIT:
         actor = FieldPlayer_GetActor(Field_GetPlayer(field));
         if (IsAllActorAcmdFinished(actor) == TRUE) {
-            UnionEff_GetEntrySpot(field, UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos);
+            UnionEffect_GetEntrySpot(field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos);
             FldAct_SetAcmd(actor, (pos & 1) ? 2 : 3);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_SIT_SEQ_WAIT_SIT:
+    case UNION_ONESELF_COLOSSEUM_SIT_SEQUENCE_WAIT_SIT:
         actor = FieldPlayer_GetActor(Field_GetPlayer(field));
         if (FldAct_CheckAcmdEnd(actor) == TRUE) {
             FldAct_EndAcmd(actor);
@@ -2624,50 +2650,50 @@ static BOOL UnionOneself_StepColosseumSeatRun(UnionSystem *unisys, UnionSelf *si
 
 // Standing up, UnionSelf.seq: clear the vote, send it, wait for the reply, then play the stand command
 enum {
-    UNION_ONESELF_COLOSSEUM_STAND_SEQ_CLEAR_VOTE,
-    UNION_ONESELF_COLOSSEUM_STAND_SEQ_SEND_VOTE,
-    UNION_ONESELF_COLOSSEUM_STAND_SEQ_WAIT_REPLY,
-    UNION_ONESELF_COLOSSEUM_STAND_SEQ_CLEAR_MESSAGES,
-    UNION_ONESELF_COLOSSEUM_STAND_SEQ_STAND,
-    UNION_ONESELF_COLOSSEUM_STAND_SEQ_WAIT_STAND,
+    UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_CLEAR_VOTE,
+    UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_SEND_VOTE,
+    UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_WAIT_REPLY,
+    UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_CLEAR_MESSAGES,
+    UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_STAND,
+    UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_WAIT_STAND,
 };
 
 static BOOL UnionOneself_StepColosseumLeaveRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     FieldActor *actor = FieldPlayer_GetActor(Field_GetPlayer(field));
     u32 pos;
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_STAND_SEQ_CLEAR_VOTE:
+    case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_CLEAR_VOTE:
         Colosseum_SetMyVote(clsys, COLOSSEUM_VOTE_NONE);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_STAND_SEQ_SEND_VOTE:
+    case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_SEND_VOTE:
         if (Colosseum_SendVote(clsys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_STAND_SEQ_WAIT_REPLY:
+    case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_WAIT_REPLY:
         if (Colosseum_GetMyVoteReply(clsys) != COLOSSEUM_VOTE_REPLY_NONE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_STAND_SEQ_CLEAR_MESSAGES:
-        UnionMsg_FreeAll(unisys);
+    case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_CLEAR_MESSAGES:
+        UnionMessage_FreeAll(unisys);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_STAND_SEQ_STAND:
+    case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_STAND:
         if (IsAllActorAcmdFinished(actor) == TRUE) {
-            UnionEff_GetEntrySpot(field, UnionMsg_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos);
+            UnionEffect_GetEntrySpot(field, UnionMessage_GetActivityPlayerCount(situ->mycomm.chosenActivity), &pos);
             FldAct_SetAcmd(actor, (pos & 1) ? 0xb : 0xa);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_STAND_SEQ_WAIT_STAND:
+    case UNION_ONESELF_COLOSSEUM_STAND_SEQUENCE_WAIT_STAND:
         if (FldAct_CheckAcmdEnd(actor) == TRUE) {
             FldAct_EndAcmd(actor);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_IDLE);
@@ -2681,17 +2707,17 @@ static BOOL UnionOneself_StepColosseumLeaveRun(UnionSystem *unisys, UnionSelf *s
 // The party select, UnionSelf.seq: pick the party or the Battle Box, check it against the rules and show the rules
 // window
 enum {
-    UNION_ONESELF_PARTY_SELECT_SEQ_INIT,
-    UNION_ONESELF_PARTY_SELECT_SEQ_CHECK_BOX,
-    UNION_ONESELF_PARTY_SELECT_SEQ_CREATE_LIST,
-    UNION_ONESELF_PARTY_SELECT_SEQ_UPDATE_LIST,
-    UNION_ONESELF_PARTY_SELECT_SEQ_CHECK_REGULATION,
-    UNION_ONESELF_PARTY_SELECT_SEQ_WAIT_RULES,
-    UNION_ONESELF_PARTY_SELECT_SEQ_WAIT_KEY,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_INIT,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_CHECK_BOX,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_CREATE_LIST,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_UPDATE_LIST,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_CHECK_REGULATION,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_WAIT_RULES,
+    UNION_ONESELF_PARTY_SELECT_SEQUENCE_WAIT_KEY,
 };
 
 static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     u32 partyResult;
     u32 boxResult;
     u32 ineligible;
@@ -2700,25 +2726,25 @@ static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ
     u8 partyIneligible;
     u8 boxIneligible;
 
-    if (!UnionMsg_IsPrintDone(unisys)) {
+    if (!UnionMessage_IsPrintDone(unisys)) {
         return FALSE;
     }
     switch (*seq) {
-    case UNION_ONESELF_PARTY_SELECT_SEQ_INIT:
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_INIT:
         situ->result = 0;
         (*seq)++;
         // fallthrough
-    case UNION_ONESELF_PARTY_SELECT_SEQ_CHECK_BOX:
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_CHECK_BOX:
         if (BattleBoxSave_HasPkm(getBattleBox(GameData_GetSaveControl(unisys->param->gameData))) == TRUE) {
             (*seq)++;
         } else {
             clsys->partySource = 0;
             situ->result++;
-            *seq = UNION_ONESELF_PARTY_SELECT_SEQ_CHECK_REGULATION;
+            *seq = UNION_ONESELF_PARTY_SELECT_SEQUENCE_CHECK_REGULATION;
         }
         break;
-    case UNION_ONESELF_PARTY_SELECT_SEQ_CREATE_LIST:
-        UnionMsg_FreeAll(unisys);
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_CREATE_LIST:
+        UnionMessage_FreeAll(unisys);
         UnionOneself_CheckPartyRegulation(unisys, &partyResult);
         UnionOneself_CheckBoxRegulation(unisys, &boxResult);
         partyIneligible = TRUE;
@@ -2735,7 +2761,7 @@ static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ
                                    partyIneligible, boxIneligible, 0x15);
         (*seq)++;
         break;
-    case UNION_ONESELF_PARTY_SELECT_SEQ_UPDATE_LIST:
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_UPDATE_LIST:
         if (PartySelectList_Main(unisys->alloc.partySelect) == TRUE) {
             result = PartySelectList_Delete(unisys->alloc.partySelect, &ineligible);
             unisys->alloc.partySelect = NULL;
@@ -2758,7 +2784,7 @@ static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SELECT_SEQ_CHECK_REGULATION: {
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_CHECK_REGULATION: {
         u32 count = 0;
 
         if (clsys->partySource == 0) {
@@ -2769,26 +2795,26 @@ static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ
             kind = 2;
         }
         if (count != 0) {
-            UnionMsg_CreateMsgSystem(unisys, field);
-            UnionMsg_CreateRulesWindow(unisys, field, count, UnionOneself_HasWonderLauncher(situ->activity), kind);
-            *seq = UNION_ONESELF_PARTY_SELECT_SEQ_WAIT_RULES;
+            UnionMessage_CreateMessageSystem(unisys, field);
+            UnionMessage_CreateRulesWindow(unisys, field, count, UnionOneself_HasWonderLauncher(situ->activity), kind);
+            *seq = UNION_ONESELF_PARTY_SELECT_SEQUENCE_WAIT_RULES;
         } else {
             UnionOneself_SetNextStep(unisys, UNION_STEP_PARTY_WAIT);
             return TRUE;
         }
         break;
     }
-    case UNION_ONESELF_PARTY_SELECT_SEQ_WAIT_RULES:
-        if (UnionMsg_IsRulesPrinted(unisys, field) == TRUE) {
-            UnionMsg_CreateAndPrint(unisys, field, 0x115);
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_WAIT_RULES:
+        if (UnionMessage_IsRulesPrinted(unisys, field) == TRUE) {
+            UnionMessage_CreateAndPrint(unisys, field, 0x115);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SELECT_SEQ_WAIT_KEY:
+    case UNION_ONESELF_PARTY_SELECT_SEQUENCE_WAIT_KEY:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            UnionMsg_FreeRulesWindow(unisys);
+            UnionMessage_FreeRulesWindow(unisys);
             if (situ->result == 0) {
-                *seq = UNION_ONESELF_PARTY_SELECT_SEQ_INIT;
+                *seq = UNION_ONESELF_PARTY_SELECT_SEQUENCE_INIT;
             } else {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_STAND);
                 return TRUE;
@@ -2801,18 +2827,18 @@ static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ
 
 // Waiting for the other players' parties, UnionSelf.seq: send ready and wait, or cancel it
 enum {
-    UNION_ONESELF_PARTY_WAIT_SEQ_PRINT_WAITING,
-    UNION_ONESELF_PARTY_WAIT_SEQ_SEND_READY,
-    UNION_ONESELF_PARTY_WAIT_SEQ_WAIT_CANCEL,
-    UNION_ONESELF_PARTY_WAIT_SEQ_SEND_CANCEL = 0x64,
-    UNION_ONESELF_PARTY_WAIT_SEQ_WAIT_CANCEL_DONE = 0x65,
+    UNION_ONESELF_PARTY_WAIT_SEQUENCE_PRINT_WAITING,
+    UNION_ONESELF_PARTY_WAIT_SEQUENCE_SEND_READY,
+    UNION_ONESELF_PARTY_WAIT_SEQUENCE_WAIT_CANCEL,
+    UNION_ONESELF_PARTY_WAIT_SEQUENCE_SEND_CANCEL = 0x64,
+    UNION_ONESELF_PARTY_WAIT_SEQUENCE_WAIT_CANCEL_DONE = 0x65,
 };
 
 static BOOL UnionOneself_StepPartyWaitRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     if (clsys->allReady == 1) {
@@ -2822,27 +2848,27 @@ static BOOL UnionOneself_StepPartyWaitRun(UnionSystem *unisys, UnionSelf *situ, 
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_PARTY_WAIT_SEQ_PRINT_WAITING:
-        UnionMsg_CreateAndPrint(unisys, field, 0x116);
+    case UNION_ONESELF_PARTY_WAIT_SEQUENCE_PRINT_WAITING:
+        UnionMessage_CreateAndPrint(unisys, field, 0x116);
         (*seq)++;
         break;
-    case UNION_ONESELF_PARTY_WAIT_SEQ_SEND_READY:
+    case UNION_ONESELF_PARTY_WAIT_SEQUENCE_SEND_READY:
         if (Colosseum_SendReady() == TRUE) {
             clsys->readySent = 1;
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_WAIT_SEQ_WAIT_CANCEL:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
-            *seq = UNION_ONESELF_PARTY_WAIT_SEQ_SEND_CANCEL;
+    case UNION_ONESELF_PARTY_WAIT_SEQUENCE_WAIT_CANCEL:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
+            *seq = UNION_ONESELF_PARTY_WAIT_SEQUENCE_SEND_CANCEL;
         }
         break;
-    case UNION_ONESELF_PARTY_WAIT_SEQ_SEND_CANCEL:
+    case UNION_ONESELF_PARTY_WAIT_SEQUENCE_SEND_CANCEL:
         if (Colosseum_SendReadyCancel() == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_WAIT_SEQ_WAIT_CANCEL_DONE:
+    case UNION_ONESELF_PARTY_WAIT_SEQUENCE_WAIT_CANCEL_DONE:
         if (clsys->readySent == 0) {
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_STAND);
             return TRUE;
@@ -2855,27 +2881,27 @@ static BOOL UnionOneself_StepPartyWaitRun(UnionSystem *unisys, UnionSelf *situ, 
 // Sending the party and the players' positions, UnionSelf.seq: copy the party, sync the players, send it and wait
 // for the others, then send the positions
 enum {
-    UNION_ONESELF_PARTY_SEND_SEQ_COPY_PARTY,
-    UNION_ONESELF_PARTY_SEND_SEQ_RESET,
-    UNION_ONESELF_PARTY_SEND_SEQ_WAIT_RESET,
-    UNION_ONESELF_PARTY_SEND_SEQ_SEND_PARTY,
-    UNION_ONESELF_PARTY_SEND_SEQ_WAIT_PARTIES,
-    UNION_ONESELF_PARTY_SEND_SEQ_SYNC_POSITIONS,
-    UNION_ONESELF_PARTY_SEND_SEQ_WAIT_SYNC_POSITIONS,
-    UNION_ONESELF_PARTY_SEND_SEQ_SEND_POSITIONS,
-    UNION_ONESELF_PARTY_SEND_SEQ_WAIT_POSITIONS,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_COPY_PARTY,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_RESET,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_RESET,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_SEND_PARTY,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_PARTIES,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_SYNC_POSITIONS,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_SYNC_POSITIONS,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_SEND_POSITIONS,
+    UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_POSITIONS,
 };
 
 static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     u8 netId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_PARTY_SEND_SEQ_COPY_PARTY:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_COPY_PARTY:
         switch (clsys->partySource) {
         case 0:
         default:
@@ -2892,38 +2918,38 @@ static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, 
         PokeRegulation_ApplyLevelToParty(unisys->alloc.regulation, clsys->party[netId]);
         (*seq)++;
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_RESET:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_RESET:
         Colosseum_ClearParties(clsys, TRUE);
-        UnionEff_ClearColosseumPositionsReceived(clsys);
+        UnionEffect_ClearColosseumPositionsReceived(clsys);
         Colosseum_ResetConfirmCount(clsys);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x14, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_WAIT_RESET:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_RESET:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x14, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_SEND_PARTY:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_SEND_PARTY:
         if (Colosseum_SendParty(clsys->party[netId]) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_WAIT_PARTIES:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_PARTIES:
         if (Colosseum_AreAllPartiesReceived(clsys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_SYNC_POSITIONS:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_SYNC_POSITIONS:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x10, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_WAIT_SYNC_POSITIONS:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_SYNC_POSITIONS:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x10, 0x14) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_SEND_POSITIONS:
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_SEND_POSITIONS:
         if (GFL_NetIsParent() == TRUE) {
             if (Colosseum_SendPositions(clsys->vote) == TRUE) {
                 (*seq)++;
@@ -2932,8 +2958,8 @@ static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, 
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_PARTY_SEND_SEQ_WAIT_POSITIONS:
-        if (UnionEff_AreColosseumPositionsReceived(clsys) == TRUE) {
+    case UNION_ONESELF_PARTY_SEND_SEQUENCE_WAIT_POSITIONS:
+        if (UnionEffect_AreColosseumPositionsReceived(clsys) == TRUE) {
             UnionOneself_SetNextStep(unisys, UNION_STEP_BATTLE_LIST);
             return TRUE;
         }
@@ -2944,25 +2970,25 @@ static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, 
 
 // The battle list, UnionSelf.seq: print the battle's message, sync, then show the list and wait for it to close
 enum {
-    UNION_ONESELF_BATTLE_LIST_SEQ_PRINT_MESSAGE,
-    UNION_ONESELF_BATTLE_LIST_SEQ_SEND_PAIR,
-    UNION_ONESELF_BATTLE_LIST_SEQ_WAIT_PAIR,
-    UNION_ONESELF_BATTLE_LIST_SEQ_CREATE_LIST,
-    UNION_ONESELF_BATTLE_LIST_SEQ_WAIT_LIST,
+    UNION_ONESELF_BATTLE_LIST_SEQUENCE_PRINT_MESSAGE,
+    UNION_ONESELF_BATTLE_LIST_SEQUENCE_SEND_PAIR,
+    UNION_ONESELF_BATTLE_LIST_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_BATTLE_LIST_SEQUENCE_CREATE_LIST,
+    UNION_ONESELF_BATTLE_LIST_SEQUENCE_WAIT_LIST,
 };
 
 static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     UnionColosseumParam *param;
     int netId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     if (*seq < 3 && UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_BATTLE_LIST_SEQ_PRINT_MESSAGE:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_BATTLE_LIST_SEQUENCE_PRINT_MESSAGE:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             u32 msg;
 
             switch (situ->mycomm.chosenActivity) {
@@ -2990,23 +3016,23 @@ static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ,
                 msg = 0x11a;
                 break;
             }
-            UnionMsg_CreateAndPrint(unisys, field, msg);
+            UnionMessage_CreateAndPrint(unisys, field, msg);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_BATTLE_LIST_SEQ_SEND_PAIR:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_BATTLE_LIST_SEQUENCE_SEND_PAIR:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x11, 0x14);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_BATTLE_LIST_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_BATTLE_LIST_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x11, 0x14) == TRUE) {
-            UnionMsg_FreeAll(unisys);
+            UnionMessage_FreeAll(unisys);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_BATTLE_LIST_SEQ_CREATE_LIST: {
+    case UNION_ONESELF_BATTLE_LIST_SEQUENCE_CREATE_LIST: {
         int i;
         int count;
 
@@ -3044,17 +3070,17 @@ static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ,
         param->list.showPartners = TRUE;
         param->list.timerEnabled = FALSE;
         param->list.timeLeft = 0;
-        unisys->cmdArg = param;
+        unisys->commandArg = param;
         UnionCommand_Set(unisys, 0x1a, param);
         (*seq)++;
         break;
     }
-    case UNION_ONESELF_BATTLE_LIST_SEQ_WAIT_LIST:
+    case UNION_ONESELF_BATTLE_LIST_SEQUENCE_WAIT_LIST:
         if (UnionCommand_IsActive(unisys) != TRUE) {
-            param = unisys->cmdArg;
+            param = unisys->commandArg;
             GFL_HeapFree(param->battle);
-            GFL_HeapFree(unisys->cmdArg);
-            unisys->cmdArg = NULL;
+            GFL_HeapFree(unisys->commandArg);
+            unisys->commandArg = NULL;
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_STAND);
             return TRUE;
         }
@@ -3065,11 +3091,11 @@ static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ,
 
 // Quitting the colosseum seat, UnionSelf.seq: ask, wait for the answer and play the leave command
 enum {
-    UNION_ONESELF_QUIT_SEQ_ASK,
-    UNION_ONESELF_QUIT_SEQ_WAIT_ASK,
-    UNION_ONESELF_QUIT_SEQ_CHECK_ANSWER,
-    UNION_ONESELF_QUIT_SEQ_LEAVE_SEAT,
-    UNION_ONESELF_QUIT_SEQ_WAIT_LEAVE,
+    UNION_ONESELF_QUIT_SEQUENCE_ASK,
+    UNION_ONESELF_QUIT_SEQUENCE_WAIT_ASK,
+    UNION_ONESELF_QUIT_SEQUENCE_CHECK_ANSWER,
+    UNION_ONESELF_QUIT_SEQUENCE_LEAVE_SEAT,
+    UNION_ONESELF_QUIT_SEQUENCE_WAIT_LEAVE,
 };
 
 static BOOL UnionOneself_StepQuitRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
@@ -3077,38 +3103,38 @@ static BOOL UnionOneself_StepQuitRun(UnionSystem *unisys, UnionSelf *situ, Field
     BOOL yes;
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
-        UnionMsg_FreeAll(unisys);
+        UnionMessage_FreeAll(unisys);
         return TRUE;
     }
     switch (*seq) {
-    case UNION_ONESELF_QUIT_SEQ_ASK:
-        UnionMsg_CreateAndPrint(unisys, field, 0x14e);
+    case UNION_ONESELF_QUIT_SEQUENCE_ASK:
+        UnionMessage_CreateAndPrint(unisys, field, 0x14e);
         (*seq)++;
         break;
-    case UNION_ONESELF_QUIT_SEQ_WAIT_ASK:
-        if (UnionMsg_IsPrintDone(unisys)) {
-            UnionMsg_CreateYesNo(unisys, field);
+    case UNION_ONESELF_QUIT_SEQUENCE_WAIT_ASK:
+        if (UnionMessage_IsPrintDone(unisys)) {
+            UnionMessage_CreateYesNumber(unisys, field);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_QUIT_SEQ_CHECK_ANSWER:
-        if (UnionMsg_UpdateYesNo(unisys, &yes) == TRUE) {
-            UnionMsg_FreeYesNo(unisys);
+    case UNION_ONESELF_QUIT_SEQUENCE_CHECK_ANSWER:
+        if (UnionMessage_UpdateYesNumber(unisys, &yes) == TRUE) {
+            UnionMessage_FreeYesNumber(unisys);
             if (yes == 0) {
-                *seq = UNION_ONESELF_QUIT_SEQ_LEAVE_SEAT;
+                *seq = UNION_ONESELF_QUIT_SEQUENCE_LEAVE_SEAT;
             } else {
                 UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_END);
                 return TRUE;
             }
         }
         break;
-    case UNION_ONESELF_QUIT_SEQ_LEAVE_SEAT:
+    case UNION_ONESELF_QUIT_SEQUENCE_LEAVE_SEAT:
         if (IsAllActorAcmdFinished(actor) == TRUE) {
             FldAct_SetAcmd(actor, 8);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_QUIT_SEQ_WAIT_LEAVE:
+    case UNION_ONESELF_QUIT_SEQUENCE_WAIT_LEAVE:
         if (FldAct_CheckAcmdEnd(actor) == TRUE) {
             FldAct_EndAcmd(actor);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_IDLE);
@@ -3121,66 +3147,66 @@ static BOOL UnionOneself_StepQuitRun(UnionSystem *unisys, UnionSelf *situ, Field
 
 // The end of the colosseum, UnionSelf.seq: say goodbye, wait for the others to leave and disconnect, then relink
 enum {
-    UNION_ONESELF_COLOSSEUM_END_SEQ_PRINT_MESSAGE,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_SEND_LEAVE,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_LEAVE,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_MESSAGE,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_SEND_PAIR,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_PAIR,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_DISCONNECT,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_REQUEST_LINK1,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_LINK1,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_CLEANUP,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_FREE_COLOSSEUM,
-    UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_LINK2,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_PRINT_MESSAGE,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_SEND_LEAVE,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_LEAVE,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_MESSAGE,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_SEND_PAIR,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_PAIR,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_DISCONNECT,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_REQUEST_LINK1,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_LINK1,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_CLEANUP,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_FREE_COLOSSEUM,
+    UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_LINK2,
 };
 
 static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
     int i;
 
-    if (*seq < 7 && GFL_NetErrCheck() && UnionMsg_IsPrintDone(unisys) == TRUE) {
+    if (*seq < 7 && GFL_NetErrCheck() && UnionMessage_IsPrintDone(unisys) == TRUE) {
         UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
-        *seq = UNION_ONESELF_COLOSSEUM_END_SEQ_REQUEST_LINK1;
+        *seq = UNION_ONESELF_COLOSSEUM_END_SEQUENCE_REQUEST_LINK1;
     }
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_PRINT_MESSAGE:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_PRINT_MESSAGE:
         UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
         if (clsys->entryResult == COLOSSEUM_ENTRY_CANCELLED) {
-            if (UnionMsg_IsPrintDone(unisys) == TRUE) {
-                *seq = UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_DISCONNECT;
+            if (UnionMessage_IsPrintDone(unisys) == TRUE) {
+                *seq = UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_DISCONNECT;
             }
         } else {
-            UnionMsg_CreateAndPrint(unisys, field, 0x14c);
+            UnionMessage_CreateAndPrint(unisys, field, 0x14c);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_SEND_LEAVE:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_SEND_LEAVE:
         if (Colosseum_SendLeave() == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_LEAVE:
-        if (UnionEff_AreAllColosseumMembersLeaving(clsys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_LEAVE:
+        if (UnionEffect_AreAllColosseumMembersLeaving(clsys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_MESSAGE:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE) {
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_MESSAGE:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_SEND_PAIR:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_SEND_PAIR:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x13, 0x14);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_PAIR:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_PAIR:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x13, 0x14) == TRUE) {
             GFL_NetSetDisconnectError(FALSE);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_DISCONNECT:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_DISCONNECT:
         if (GFL_NetIsParent() == TRUE) {
             u8 mask = clsys->entryMask;
 
@@ -3200,24 +3226,24 @@ static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *sit
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_REQUEST_LINK1:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_REQUEST_LINK1:
         if (clsys->relinkRequested == 1 && UnionComm_IsLinkRequested(unisys) == TRUE) {
             return FALSE;
         }
         if (GFL_NetErrCheck()) {
-            UnionMsg_FreeAll(unisys);
+            UnionMessage_FreeAll(unisys);
             GSYS_SetNetErrorPending(unisys->param->gsys, 1);
             return FALSE;
         }
         UnionComm_RequestLink1(unisys);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_LINK1:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_LINK1:
         if (!UnionComm_IsLinkRequested(unisys)) {
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_CLEANUP:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_CLEANUP:
         clsys->exiting = 1;
         UnionComm_ClearBeacons(unisys);
         UnionOneself_ClearActors(unisys);
@@ -3225,17 +3251,17 @@ static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *sit
         UnionCommand_Set(unisys, 0x19, NULL);
         (*seq)++;
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_FREE_COLOSSEUM:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_FREE_COLOSSEUM:
         if (!UnionCommand_IsActive(unisys)) {
-            if (unisys->colosseum_sys != NULL) {
-                Colosseum_Free(unisys->colosseum_sys, unisys->param->gsys);
-                unisys->colosseum_sys = NULL;
+            if (unisys->colosseum_system != NULL) {
+                Colosseum_Free(unisys->colosseum_system, unisys->param->gsys);
+                unisys->colosseum_system = NULL;
             }
             UnionComm_RequestLink2(unisys);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_END_SEQ_WAIT_LINK2:
+    case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_WAIT_LINK2:
         if (!UnionComm_IsLinkRequested(unisys)) {
             return TRUE;
         }
@@ -3246,17 +3272,17 @@ static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *sit
 
 // The colosseum's trainer card, UnionSelf.seq: print the card's message, show the card and wait for it
 enum {
-    UNION_ONESELF_COLOSSEUM_CARD_SEQ_PRINT_CARD,
-    UNION_ONESELF_COLOSSEUM_CARD_SEQ_SHOW_CARD,
-    UNION_ONESELF_COLOSSEUM_CARD_SEQ_WAIT_CARD,
-    UNION_ONESELF_COLOSSEUM_CARD_SEQ_DONE,
+    UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_PRINT_CARD,
+    UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_SHOW_CARD,
+    UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_WAIT_CARD,
+    UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_DONE,
 };
 
 static BOOL UnionOneself_StepColosseumCardRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_sys;
+    UnionColosseum *clsys = unisys->colosseum_system;
 
     switch (*seq) {
-    case UNION_ONESELF_COLOSSEUM_CARD_SEQ_PRINT_CARD: {
+    case UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_PRINT_CARD: {
         u32 msg;
         u32 version;
 
@@ -3287,29 +3313,29 @@ static BOOL UnionOneself_StepColosseumCardRun(UnionSystem *unisys, UnionSelf *si
         } else {
             msg = 0x15d;
         }
-        UnionMsg_CreateMsgSystem(unisys, field);
+        UnionMessage_CreateMessageSystem(unisys, field);
         copyVarForText(unisys->wordset, 0, &clsys->members[clsys->talkTarget].info);
-        UnionMsg_PrintMessage(unisys, msg);
+        UnionMessage_PrintMessage(unisys, msg);
         (*seq)++;
         break;
     }
-    case UNION_ONESELF_COLOSSEUM_CARD_SEQ_SHOW_CARD:
-        if (UnionMsg_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            UnionMsg_FreeAll(unisys);
+    case UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_SHOW_CARD:
+        if (UnionMessage_IsPrintDone(unisys) == TRUE && (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+            UnionMessage_FreeAll(unisys);
             clsys->cardCheck[clsys->talkTarget]->isLocked = 1;
-            unisys->cmdArg =
+            unisys->commandArg =
                 TrainerCardParam_CreateView(unisys->param->gameData, clsys->cardCheck[clsys->talkTarget], HEAPID_UNION);
-            UnionCommand_Set(unisys, 0x1c, unisys->cmdArg);
+            UnionCommand_Set(unisys, 0x1c, unisys->commandArg);
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_CARD_SEQ_WAIT_CARD:
+    case UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_WAIT_CARD:
         if (!UnionCommand_IsActive(unisys)) {
-            unisys->cmdArg = NULL;
+            unisys->commandArg = NULL;
             (*seq)++;
         }
         break;
-    case UNION_ONESELF_COLOSSEUM_CARD_SEQ_DONE:
+    case UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_DONE:
         UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM_IDLE);
         return TRUE;
     }

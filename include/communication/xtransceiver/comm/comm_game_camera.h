@@ -16,29 +16,29 @@ struct CtvtGameCam {
     u8 character;
     // This machine's pictures
     void *pictures[3];
-    CtvtGameMember members[3];
+    XtransceiverCommGameMember members[3];
     CameraSystem *cameraSystem;
     // CTVT_GAME_TYPE_*
     int type;
 };
 
-// What CtvtGameCam_UpdateTask returns
+// What XtransceiverCommGameCamera_UpdateTask returns
 enum {
-    CTVT_GAME_CAM_RUNNING,
+    XTRANSCEIVER_COMM_GAME_CAMERA_RUNNING,
     // The pictures are taken and exchanged
-    CTVT_GAME_CAM_DONE,
+    XTRANSCEIVER_COMM_GAME_CAMERA_DONE,
     // Someone left the call
-    CTVT_GAME_CAM_ERROR,
+    XTRANSCEIVER_COMM_GAME_CAMERA_ERROR,
 };
 
 // Starts taking the pictures
-CtvtGameCamTask *CtvtGameCam_StartTask(CtvtGameCam *cam, HeapID heapId);
+CtvtGameCamTask *XtransceiverCommGameCamera_StartTask(CtvtGameCam *cam, HeapID heapId);
 // A CTVT_GAME_CAM_*
-int CtvtGameCam_UpdateTask(CtvtGameCamTask *task);
-void CtvtGameCam_EndTask(CtvtGameCamTask *task);
+int XtransceiverCommGameCamera_UpdateTask(CtvtGameCamTask *task);
+void XtransceiverCommGameCamera_EndTask(CtvtGameCamTask *task);
 // type is the game's, CTVT_GAME_TYPE_*, and members the others in the call
-CtvtGameCam *CtvtGameCam_Create(HeapID heapId, BOOL cameraEnabled, int type, u8 character, CtvtGameMember *members,
-                                CameraSystem *cameraSystem);
-void CtvtGameCam_Delete(CtvtGameCam *cam);
+CtvtGameCam *XtransceiverCommGameCamera_Create(HeapID heapId, BOOL cameraEnabled, int type, u8 character,
+                                               XtransceiverCommGameMember *members, CameraSystem *cameraSystem);
+void XtransceiverCommGameCamera_Delete(CtvtGameCam *cam);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_CAMERA_H

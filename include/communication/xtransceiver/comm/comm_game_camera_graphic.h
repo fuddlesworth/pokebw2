@@ -8,8 +8,8 @@
 
 // The BGs and cell actors of the camera game's screens
 
-CtvtGameCamGraphic *CtvtGameCamGraphic_Create(u32 layout, HeapID heapId);
-void CtvtGameCamGraphic_Free(CtvtGameCamGraphic *graphic);
-CellActorUnit *CtvtGameCamGraphic_GetClActUnit(CtvtGameCamGraphic *graphic);
+CtvtGameCamGraphic *XtransceiverCommGameCameraGraphic_Create(u32 layout, HeapID heapId);
+void XtransceiverCommGameCameraGraphic_Free(CtvtGameCamGraphic *graphic);
+CellActorUnit *XtransceiverCommGameCameraGraphic_GetCellActorUnit(CtvtGameCamGraphic *graphic);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_CAMERA_GRAPHIC_H

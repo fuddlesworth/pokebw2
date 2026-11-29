@@ -11,7 +11,7 @@
 // that two players run over the infrared port), which overlays 176 to 180's screens drive through it. The names are
 // descriptive guesses
 
-typedef struct CompatibleIrcSys CompatibleIrcSys;
+typedef struct CompatibleIrcSystem CompatibleIrcSystem;
 
 // What a player sends the other: the date, the birthday, the lead Pokémon and the trainer
 typedef struct {
@@ -29,34 +29,34 @@ typedef struct {
 } CompatibleIrcProfile;
 
 // Creates the link, and frees it. A link made with disabled set does nothing and always reports it is done
-CompatibleIrcSys *CompatibleIrcSys_Create(int irTimeoutFrames, GameData *gameData, HeapID heapId, BOOL disabled);
-void CompatibleIrcSys_Free(CompatibleIrcSys *sys);
+CompatibleIrcSystem *CompatibleIrcSystem_Create(int irTimeoutFrames, GameData *gameData, HeapID heapId, BOOL disabled);
+void CompatibleIrcSystem_Free(CompatibleIrcSystem *sys);
 
 // Each of these runs a step and returns whether it is done, and also returns TRUE at once if the link is off
-BOOL CompatibleIrcSys_StartNet(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_EndNet(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_StartNegotiation(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_Sync(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_IsConnected(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_ExchangeIds(CompatibleIrcSys *sys, u32 value);
-void CompatibleIrcSys_ResetState(CompatibleIrcSys *sys);
-void CompatibleIrcSys_ResetCounts(CompatibleIrcSys *sys);
-void CompatibleIrcSys_SetCount(CompatibleIrcSys *sys, int count);
+BOOL CompatibleIrcSystem_StartNet(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_EndNet(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_StartNegotiation(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_Sync(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_IsConnected(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_ExchangeIds(CompatibleIrcSystem *sys, u32 value);
+void CompatibleIrcSystem_ResetState(CompatibleIrcSystem *sys);
+void CompatibleIrcSystem_ResetCounts(CompatibleIrcSystem *sys);
+void CompatibleIrcSystem_SetCount(CompatibleIrcSystem *sys, int count);
 // Called each frame: now and then sends the other player the count
-BOOL CompatibleIrcSys_Update(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_SendCount(CompatibleIrcSys *sys);
-int CompatibleIrcSys_GetPendingCount(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_SendEx(CompatibleIrcSys *sys, u16 command, u32 size, const void *data, u8 sendId, u32 unused,
-                             BOOL noDuplicate, BOOL noCopy);
-void CompatibleIrcSys_AddCommands(CompatibleIrcSys *sys, int base, const NetCommand *list, int count, void *work);
-void CompatibleIrcSys_RemoveCommands(CompatibleIrcSys *sys, int base);
-BOOL CompatibleIrcSys_SendSelection(CompatibleIrcSys *sys, u32 a, u32 b);
-BOOL CompatibleIrcSys_PollSelection(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_SendPing(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_PollPing(CompatibleIrcSys *sys);
-BOOL CompatibleIrcSys_ExchangeProfiles(CompatibleIrcSys *sys, GameSystem *gsys);
-void CompatibleIrcSys_GetPeerProfile(CompatibleIrcSys *sys, CompatibleIrcProfile *dest);
+BOOL CompatibleIrcSystem_Update(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_SendCount(CompatibleIrcSystem *sys);
+int CompatibleIrcSystem_GetPendingCount(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_SendEx(CompatibleIrcSystem *sys, u16 command, u32 size, const void *data, u8 sendId,
+                                u32 unused, BOOL noDuplicate, BOOL noCopy);
+void CompatibleIrcSystem_AddCommands(CompatibleIrcSystem *sys, int base, const NetCommand *list, int count, void *work);
+void CompatibleIrcSystem_RemoveCommands(CompatibleIrcSystem *sys, int base);
+BOOL CompatibleIrcSystem_SendSelection(CompatibleIrcSystem *sys, u32 a, u32 b);
+BOOL CompatibleIrcSystem_PollSelection(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_SendPing(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_PollPing(CompatibleIrcSystem *sys);
+BOOL CompatibleIrcSystem_ExchangeProfiles(CompatibleIrcSystem *sys, GameSystem *gsys);
+void CompatibleIrcSystem_GetPeerProfile(CompatibleIrcSystem *sys, CompatibleIrcProfile *dest);
 // Fills a profile from the player's save
-void CompatibleIrcSys_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *profile);
+void CompatibleIrcSystem_BuildProfile(GameSystem *gsys, CompatibleIrcProfile *profile);
 
 #endif // POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBLE_IRC_SYSTEM_H
