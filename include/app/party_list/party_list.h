@@ -3,17 +3,17 @@
 
 #include "types.h"
 #include "app/pokemon_status/pokemon_status.h"
-#include "field/player/action.h"
-#include "gfl/arc_util.h"
-#include "gfl/g3d.h"
-#include "gfl/g3d/particle.h"
-#include "gfl/graphics/cell_actor.h"
+#include "field/player/player_action.h"
+#include "gfl/g3d/g3d_particle.h"
+#include "gfl/gfl_arc_util.h"
+#include "gfl/gfl_g3d.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_touch_panel.h"
+#include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "gfl/proc.h"
-#include "gfl/touch_panel.h"
-#include "save/reshiram_zekrom.h"
+#include "save/save_reshiram_zekrom.h"
 #include "struct_decls.h"
-#include "system/ui/print_system.h"
+#include "system/ui/ui_print_system.h"
 
 // Overlay 165's party list, which EventPokeList_Create runs, showing overlay 207's summary screen for a Pokémon
 // when asked to. Its files: pokelist.c (the proc), plist_sys.c (the screen), plist_plate.c (a Pokémon's plate),

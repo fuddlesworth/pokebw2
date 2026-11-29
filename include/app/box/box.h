@@ -2,8 +2,8 @@
 #define POKEBW2_APP_BOX_BOX_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The PC Box

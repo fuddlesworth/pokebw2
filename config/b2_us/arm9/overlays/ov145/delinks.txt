@@ -10,7 +10,7 @@ src/app/medal_box/medal_box.c:
     .rodata     start:0x021a0cc0 end:0x021a0fdc
     .data       start:0x021a0fe0 end:0x021a0fec
 
-src/app/medal_box/data_system.c:
+src/app/medal_box/medal_box_data_system.c:
     complete
     .text       start:0x021a0610 end:0x021a0cc0
     .data       start:0x021a0fec end:0x021a1400

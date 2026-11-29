@@ -2,11 +2,11 @@
 #define POKEBW2_APP_BAG_BAG_H
 
 #include "types.h"
-#include "field/player/action.h"
+#include "field/player/player_action.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
-#include "save/bag.h"
+#include "save/save_bag.h"
 #include "struct_decls.h"
 
 // The bag, overlay 142 (itemmenu.c and bag_item.c)

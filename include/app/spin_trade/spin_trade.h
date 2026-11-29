@@ -2,10 +2,10 @@
 #define POKEBW2_APP_SPIN_TRADE_SPIN_TRADE_H
 
 #include "types.h"
-#include "communication/union/app.h"
+#include "communication/union/union_app.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

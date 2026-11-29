@@ -2,10 +2,10 @@
 #define POKEBW2_APP_TOWN_MAP_TOWN_MAP_H
 
 #include "types.h"
-#include "gfl/graphics/cell_actor.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
 #include "struct_decls.h"
 
 // Overlay 144, the town map (townmap.c, townmap_grh.c, and townmap_data.c in app/town_map/, whose table of places other

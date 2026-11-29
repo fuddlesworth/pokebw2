@@ -34,7 +34,7 @@ When a claim there turns out wrong or incomplete, correct the bullet. Don't add 
 ## Style of docs/matching.md
 
 Match the bullets around it. Plain declarative present tense, as things the compiler does. No "we", no bold, no
-"Note:". Code spellings in backticks. A concrete example from the game ("as `tournament/world_tournament/system.c`'s bracket code does").
+"Note:". Code spellings in backticks. A concrete example from the game ("as `tournament/world_tournament/world_tournament_system.c`'s bracket code does").
 One bullet per behavior, a few lines long, wrapped at 120 columns like the rest of the file.
 
 > - A product assigned to a variable of its own goes to a new register, with its operand copied there first

@@ -5,12 +5,12 @@
 #include "constants/actor_event_types.h"
 #include "constants/directions.h"
 #include "constants/move_codes.h"
-#include "field/map/zone.h"
-#include "gfl/billboard_actor.h"
+#include "field/map/map_zone.h"
+#include "gfl/gfl_billboard_actor.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/game_event.h"
+#include "system/system_game_event.h"
 
 // The UID of the player's actor
 #define ACTOR_UID_PLAYER 0xff

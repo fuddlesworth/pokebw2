@@ -565,7 +565,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
 - A zero text-origin component missing from measured bounds: `CalcMsgWindowDimensions` shares a paired origin's
   field-by-field inline initializer with printer placement. (matching.md: "bounds include both components")
 - Cut-in text allocation heap IDs: pass `HEAPID_TAIL` at each call; saved `u32` and `HeapID` locals change
-  narrowing and sharing. (matching.md: "`field/encounter/field_3d_cutin.c`'s `EventFieldEffectCutinSub_DrawStrToTexture`")
+  narrowing and sharing. (matching.md: "`field/encounter/encounter_field_3d_cutin.c`'s `EventFieldEffectCutinSub_DrawStrToTexture`")
 
 - A constant built by `rsb`/`sub` from a small value already in a register (`mov r0, #5; rsb r0, r0, #0x204`): that
   value is a local built in steps. (matching.md: "A constant that a local holds and changes in steps")
@@ -674,7 +674,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
   through and then uses")
 - A global's address loaded from the pool again before each call, where ours keeps it in a saved register: a
   pointer local `T *p = &G;` passed to the calls, with `G` explicitly aligned, tells whether the original held the
-  address in a local; it is a diagnostic (`system/ui/print_system.c`, `os_thread.c`), not kept without other evidence. (matching.md:
+  address in a local; it is a diagnostic (`system/ui/ui_print_system.c`, `os_thread.c`), not kept without other evidence. (matching.md:
   "loaded from the pool again before each call")
 - A hardware address built with shifts and spilled, where ours loads it from the pool: the SDK inline that returns
   it, such as `G2_GetOBJCharPtr()`. (matching.md: "A hardware address that the original builds with shifts")
@@ -918,7 +918,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
   read: the original's read had a pointer conversion around the element's whole address (`*(f32 *)&words[v + k]`), a
   `volatile` address, an index sum converted to the other signedness or narrowed (also implicitly, through a `u32`
   index parameter), or a variable subscript. Use the one the code's types call for: a file's floats read from a `u8 *`
-  buffer of its bytes, `*(f32 *)(bytes + (v + k) * sizeof(f32))`, in `system/ui/ica_anim.c`; never a cast to the type the
+  buffer of its bytes, `*(f32 *)(bytes + (v + k) * sizeof(f32))`, in `system/ui/ui_ica_anim.c`; never a cast to the type the
   buffer already has. (matching.md: "only when one of these holds")
 - The loop passes off for a whole file, as a test: `-flag no-opt_loop_invariants` and
   `-flag no-opt_strength_reduction` in `--extra-flags`; the `-opt` sub-options do nothing after `-O4,p`.
@@ -1061,7 +1061,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
   Ask before going further: writing those functions back, global so that MWCC emits them and flagged in the
   file as unverifiable reconstructions, and listing them in `config/deadstrip.toml`, which strips their code and keeps
   their statics, is an exception to "Write C from the asm", made for `wipe_sub.c`'s 31 handlers (with the two
-  `system/ui/wipe_window.c` readers they call) alone; any other file is another exception for the maintainer to accept. Making the objects globals instead isn't kept.
+  `system/ui/ui_wipe_window.c` readers they call) alone; any other file is another exception for the maintainer to accept. Making the objects globals instead isn't kept.
   (matching.md: "A function-local static of a function MWCC doesn't emit"; configs.md: "Dead-stripped code")
 - A four-byte gap after a string can be its explicit extra terminator plus alignment (`dwc_profanity.c`'s `"/ac\0"`).
   Check the literal's recorded size before adding an object. (matching.md: "apparent four-byte gap")
@@ -1118,11 +1118,11 @@ text to `grep -n` there. Entries without a key come from later work and still be
   `GXRgb[8]` edge colors, function-local statics of the function that creates the camera. (matching.md: "camera
   setup's up vector and edge colors")
 - An "unreferenced global" there whose values a function uses as immediates is several scalars of that function, one
-  per value (`communication/xtransceiver/comm/game_camera.c`'s crop, four `u16`); their count orders equal-size initializers anywhere in the file.
+  per value (`communication/xtransceiver/comm/comm_game_camera.c`'s crop, four `u16`); their count orders equal-size initializers anywhere in the file.
   (matching.md: "The values a function already uses as immediates")
 - Unread 16 zero bytes among the shared `.rodata` of a file that sets up 3D: a function-local
-  `static const GXRgb sEdgeColors[8]` in the function that sets up the 3D system (`app/party_list/system.c`; a guess, backed by
-  overlay 207's `app/pokemon_status/system.c`). (matching.md: "its function shows what it is")
+  `static const GXRgb sEdgeColors[8]` in the function that sets up the 3D system (`app/party_list/party_list_system.c`; a guess, backed by
+  overlay 207's `app/pokemon_status/pokemon_status_system.c`). (matching.md: "its function shows what it is")
 - Function-local statics are listed last, after the tentative `.bss` statics, by function in reverse order; one in a
   `static inline` is listed where the inline is defined, and so are a local array and a local `static` that isn't
   `const`. (matching.md: "joins the size sort at the end of the file")
@@ -1219,7 +1219,7 @@ sm64ds-decomp's catalogue for another mwccarm build; the cases below are the one
 scheduler; `#pragma optimization_level 1` shows each constant built at its use (matching.md: "leave 1.1p1's Thumb
 code as it is").
 
-Tested here: `#pragma optimization_level 1` reproduced the whole shape of `battle/view/input.c`'s `BtlvInput_DrawMoveTiles` (a
+Tested here: `#pragma optimization_level 1` reproduced the whole shape of `battle/view/view_input.c`'s `BtlvInput_DrawMoveTiles` (a
 loop entered with a `b` to its bottom test, the hoisted-constant spill slots, the `i`/`work` registers) where -O4
 restructures it. `opt_common_subs off` alone gives it the original's size too, and with a 0/1 loop test leaves 186 lines
 against level 1's 249: its original computes `work + i * 4` and `param + i` again after every call, where the C without
@@ -1238,7 +1238,7 @@ a merged read wasn't compiled under it, as G2D's `NNS_G2dPushMtx` and `DoAffineT
 Ask first whether the function reads an aligned object, then try a 0/1 loop test: `Country_IsValidPlace`, which showed
 it too and came within a byte under `optimization_level 1` or `2`, matched at -O4 with one (matching.md: "has a test
 whose value is 0/1").
-`#pragma opt_common_subs off` around one function alone matched `battle/view/multi_cell_sprite.c`'s `BtlvMcss_MoveTaskEnd_Circle` and
+`#pragma opt_common_subs off` around one function alone matched `battle/view/view_multi_cell_sprite.c`'s `BtlvMcss_MoveTaskEnd_Circle` and
 `_Shake`, a field loaded ahead of a condition's other loads, where `opt_propagation`, `opt_lifetimes`,
 `opt_dead_assignments`, `scheduling` and `peephole` off changed nothing (matching.md: "is a global common
 subexpression, loaded into a").

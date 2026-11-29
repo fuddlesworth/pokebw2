@@ -1,12 +1,12 @@
 #include "types.h"
+#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
-#include "gfl/net/gfl_net.h"
+#include "gfl/net/net_gfl_net.h"
+#include "gfl/net/net_queue.h"
+#include "gfl/net/net_ring_buffer.h"
+#include "gfl/net/net_state.h"
 #include "gfl/net/net_system.h"
-#include "gfl/net/queue.h"
-#include "gfl/net/ring_buffer.h"
-#include "gfl/net/state.h"
-#include "gfl/net/wm_icon.h"
-#include "gfl/std.h"
+#include "gfl/net/net_wm_icon.h"
 
 // Packets between the machines: a header with a CRC, the size, the connected machines, flags and a sequence number,
 // then commands from the send queue. Each machine's received commands go through a ring buffer to their handlers

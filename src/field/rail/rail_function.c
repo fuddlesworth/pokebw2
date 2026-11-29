@@ -8,8 +8,8 @@
 // names.
 #include "types.h"
 #include "field/camera/camera.h"
-#include "field/rail/field_rail.h"
-#include "gfl/std.h"
+#include "field/rail/rail_field_rail.h"
+#include "gfl/gfl_std.h"
 #include "nitro/fx.h"
 
 // Position and length in the line's own units, before fixed-point conversion.

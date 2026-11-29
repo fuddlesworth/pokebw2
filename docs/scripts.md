@@ -1,6 +1,6 @@
 # Scripts
 
-The script VM in `src/system/vm.c` runs four sets of commands: field events, the trainer AI, battle animations and
+The script VM in `src/system/system_vm.c` runs four sets of commands: field events, the trainer AI, battle animations and
 musicals. Scripts are files in the ROM's NARC archives. Each command is a 16-bit ID followed by its arguments.
 
 The trainer AI scripts are built from source. Archive `a/1/6/9` holds 14 scripts, one per AI flag, which run in turn
@@ -20,7 +20,7 @@ Basic_CheckForImmunity:
     IfLoadedEqualTo ABILITY_VOLT_ABSORB, Basic_CheckElectricAbsorption
 ```
 
-Each macro is one command of `battle/ai/trainer_ai.c`. Its arguments are 32-bit. Jump and table arguments are labels,
+Each macro is one command of `battle/ai/ai_trainer_ai.c`. Its arguments are 32-bit. Jump and table arguments are labels,
 which the macros encode relative to the end of the argument. The Load commands set a value that `IfLoadedEqualTo`
 and the other comparisons test. Commands that behave differently from Gen 4's have a comment in the macros, and the
 commands that do nothing here are named `DummyNN` after their ID, as pokeplatinum does.
@@ -60,9 +60,9 @@ unless `--labels` gives names.
 
 ## Battle animation scripts
 
-The battle effect VM, `move_effect/battle_view_effect_vm.c`, plays the animations of the moves and of the battle's other effects,
-which the encounters' openings and the sending in of Pokémon (`battle/view/upper_screen.c`), the server's effect commands
-(`battle/view/core.c`) and Pokéstar Studios' battles (`battle/client.c`) start. Its scripts are built from source in `res/battle/animations/`, with the macros in `include/asm/btlv_effvm.inc`. An effect number below
+The battle effect VM, `move_effect/move_effect_battle_view_effect_vm.c`, plays the animations of the moves and of the battle's other effects,
+which the encounters' openings and the sending in of Pokémon (`battle/view/view_upper_screen.c`), the server's effect commands
+(`battle/view/view_core.c`) and Pokéstar Studios' battles (`battle/battle_client.c`) start. Its scripts are built from source in `res/battle/animations/`, with the macros in `include/asm/btlv_effvm.inc`. An effect number below
 `BTLV_EFFECT_FIRST` (0x231) is a move, whose script is the member of archive `a/0/6/5` with the move's number, written
 in `moves/<move>.s` after `generated/moves.txt`; the 41 members past the last move are copies of Pound's, numbered
 `560.s` to `600.s`, which nothing plays. The other effects are the 115 members of `a/0/6/6`, from `BTLV_EFFECT_FIRST`
@@ -85,7 +85,7 @@ Pound:
     End
 ```
 
-Each macro is one command of `move_effect/battle_view_effect_vm.c`'s `MOVE_SCRCMD`, named after its handler as the field's are:
+Each macro is one command of `move_effect/move_effect_battle_view_effect_vm.c`'s `MOVE_SCRCMD`, named after its handler as the field's are:
 `BtlvEffvm_CmdCameraMove` is `CameraMove`. Its arguments are 32-bit, in the order the handler reads them. Particles are
 the resources of `ARCID_BTLV_EFFVM_PARTICLES` (`res/particles/btlv_effvm_particles/`) and their emitters, by number;
 sounds are `SEQ_*` constants, and `Call` and `ChangeScript` take a move or `BTLV_EFFECT_FIRST + N`, the script of
@@ -114,7 +114,7 @@ the numbered files follow; the effects, which have no list, are all numbered.
 
 ## Musical stage scripts
 
-Overlay 209's stage VM (`musical/stage_script.c`) plays the musical's performances. Each program's stage scripts are member 2
+Overlay 209's stage VM (`musical/musical_stage_script.c`) plays the musical's performances. Each program's stage scripts are member 2
 of its archive (see [Musical programs](data.md#musical-programs)), built from `res/musicals/programs/<n>/script.s`
 with the macros in `include/asm/sta_script.inc`. A script file starts with the offsets of its scripts, in
 `ScriptHeader` and a `ScriptEntry` each; a program's has 14, of which the game reads the first, `Main`, and the third
@@ -190,10 +190,10 @@ until then. A handler that serves commands of two numbers names each with its nu
 | 1 | 50 | Battle Subway: Gear Station and the trains | |
 | 2 | 51 | The Royal Unova, the "pleasure boat" of overlay 36's `pleasure_boat.c` | |
 | 3 | 52 | Pokémon League: the Elite Four's rooms, whose gimmicks are overlays 122 (Shauntal), 123 (Grimsley), 124 (Marshal), 125 (Caitlin) and 120 (the Champion) | |
-| 4 | 53 | Poké Transfer Lab | `field/script_facility/script_command_palpark.c` |
+| 4 | 53 | Poké Transfer Lab | `field/script_facility/script_facility_script_command_palpark.c` |
 | 5 | 54 | Abyssal Ruins | |
 | 6, 7 | 55, and 56 or 57 | Pokémon World Tournament | `wbt_*.c` |
-| 8 | 58 and 59, with 60 swapped in for the shops | Join Avenue | `field/script_facility/script_command_join_avenue.c`, `field/script_facility/script_command_medal_info.c`, `field/script_facility/script_command_join_avenue_shop.c` |
+| 8 | 58 and 59, with 60 swapped in for the shops | Join Avenue | `field/script_facility/script_facility_script_command_join_avenue.c`, `field/script_facility/script_facility_script_command_medal_info.c`, `field/script_facility/script_facility_script_command_join_avenue_shop.c` |
 | 9 | 61 | Black Tower and White Treehollow | |
 | 10 | 62 | Pokéstar Studios | `pokewood_*.c` |
 | 11 | 63 | Victory Road's badge gates | |
@@ -201,11 +201,11 @@ until then. A handler that serves commands of two numbers names each with its nu
 | 13 | 65 | Pokémon Centers: Mr. Medal's Medal Rally, and records of link battles | |
 | 14 to 16 | 66 to 68 | Not identified yet: 15 has the DNA Splicers and Terrakion, 16 Meloetta's Relic Song and the Swords of Justice | |
 
-Our files take those names where the overlay has them, and otherwise follow them, as `field/script_facility/script_command_badge_gate.c`.
+Our files take those names where the overlay has them, and otherwise follow them, as `field/script_facility/script_facility_script_command_badge_gate.c`.
 
 Conditions are computed on a stack: `VMStackPush 0x8010`, `VMStackPushConst 0`, `VMStackCmp CMP_EQ`, and then
 `VMJumpIf CMP_STACK` jumps if the result is TRUE. `VMJumpIf` can also test the comparison register that
-`WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/vm.h`). The comparisons are in
+`WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/system_vm.h`). The comparisons are in
 `include/constants/field_script.h`. Arguments that take a value can take a variable instead: IDs from `0x4000` are
 saved event work and from `0x8000` the script's own work, and the scripts write them in hex.
 

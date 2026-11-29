@@ -4,11 +4,11 @@
 #include "field/actor/actor.h"
 #include "field/field.h"
 #include "field/menu/menu.h"
-#include "field/menu/subscreen.h"
-#include "gfl/std.h"
-#include "system/game_data.h"
-#include "system/game_event.h"
-#include "system/game_system.h"
+#include "field/menu/menu_subscreen.h"
+#include "gfl/gfl_std.h"
+#include "system/system_game_data.h"
+#include "system/system_game_event.h"
+#include "system/system_game_system.h"
 
 typedef struct EventFieldMenuReturn {
     GameEvent *event;

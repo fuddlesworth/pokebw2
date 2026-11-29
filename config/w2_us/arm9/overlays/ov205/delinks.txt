@@ -10,12 +10,12 @@ src/app/code_input/code_input.c:
     .rodata     start:0x021b942c end:0x021b9518
     .data       start:0x021b9600 end:0x021b9630
 
-src/app/code_input/private.c:
+src/app/code_input/code_input_private.c:
     complete
     .text       start:0x021b7750 end:0x021b8638
     .rodata     start:0x021b9518 end:0x021b95f8
     .data       start:0x021b9630 end:0x021b9680
 
-src/app/code_input/display.c:
+src/app/code_input/code_input_display.c:
     complete
     .text       start:0x021b8638 end:0x021b942c

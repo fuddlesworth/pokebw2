@@ -145,7 +145,7 @@
                 },
                 "by_tutor": {
                     "type": "array", "items": { "type": "string", "x-constant": "MOVE_" },
-                    "description": "The moves the species learns from the type move tutor (the pledges, the starters' ultimate moves and Draco Meteor) and the move tutors of Driftveil City, Lentimas Town, Humilau City and Nacrene City, whose lists are their shop tables in src/ov036/scrcmd_shop.c"
+                    "description": "The moves the species learns from the type move tutor (the pledges, the starters' ultimate moves and Draco Meteor) and the move tutors of Driftveil City, Lentimas Town, Humilau City and Nacrene City, whose lists are their shop tables in src/field/script/script_command_shop.c"
                 }
             }
         },

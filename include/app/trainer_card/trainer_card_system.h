@@ -5,10 +5,10 @@
 // trainer card screen and the screens it calls (the greeting's phrase select, overlay 187's medals)
 
 #include "types.h"
+#include "gfl/gfl_proc.h"
 #include "gfl/heap/heap.h"
-#include "gfl/proc.h"
 #include "struct_decls.h"
-#include "system/easy_chat.h"
+#include "system/system_easy_chat.h"
 
 // What the trainer card shows. TrainerCardData_Fill fills the front and the back, and TrainerCardData_FillExtras the
 // medals, the Pokémon World Tournament and Join Avenue

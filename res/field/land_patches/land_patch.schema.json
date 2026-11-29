@@ -22,7 +22,7 @@
                         "normal1": { "$ref": "#/$defs/normal", "description": "The normal of plane 1" },
                         "offset0": { "$ref": "#/$defs/fx32", "description": "Plane 0's distance from the origin along its normal, in 4096ths of a unit" },
                         "offset1": { "$ref": "#/$defs/fx32", "description": "Plane 1's distance" },
-                        "tile_type": { "type": "string", "pattern": "^0x[0-7][0-9a-fA-F]{7}$", "description": "The tile's type in hex, 31 bits: its flags (TILE_FLAG_* in include/field/field_map.h, GetTileFlags) in the high bits and its class (TILE_CLASS_*, GetTileClass) in the low 16" },
+                        "tile_type": { "type": "string", "pattern": "^0x[0-7][0-9a-fA-F]{7}$", "description": "The tile's type in hex, 31 bits: its flags (TILE_FLAG_* in include/field/map/map.h, GetTileFlags) in the high bits and its class (TILE_CLASS_*, GetTileClass) in the low 16" },
                         "diagonal": { "type": "boolean", "description": "Whether the tile is cut along x = z rather than x + z = 16" }
                     }
                 }

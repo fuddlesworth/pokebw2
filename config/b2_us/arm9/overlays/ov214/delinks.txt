@@ -11,77 +11,77 @@ src/communication/world_trade/world_trade.c:
     .data       start:0x021e29a0 end:0x021e2b78
     .bss        start:0x021e30c0 end:0x021e30e0
 
-src/communication/world_trade/box.c:
+src/communication/world_trade/world_trade_box.c:
     complete
     .text       start:0x021d3f9c end:0x021d5c48
     .rodata     start:0x021e1b5c end:0x021e1db8
     .data       start:0x021e2b78 end:0x021e2bec
 
-src/communication/world_trade/demo.c:
+src/communication/world_trade/world_trade_demo.c:
     complete
     .text       start:0x021d5c48 end:0x021d61dc
     .data       start:0x021e2bec end:0x021e2c24
 
-src/communication/world_trade/deposit.c:
+src/communication/world_trade/world_trade_deposit.c:
     complete
     .text       start:0x021d61dc end:0x021d77c8
     .rodata     start:0x021e1db8 end:0x021e20f8
     .data       start:0x021e2c24 end:0x021e2d1c
 
-src/communication/world_trade/enter.c:
+src/communication/world_trade/world_trade_enter.c:
     complete
     .text       start:0x021d77c8 end:0x021d8074
     .rodata     start:0x021e20f8 end:0x021e210c
     .data       start:0x021e2d1c end:0x021e2d48
 
-src/communication/world_trade/input.c:
+src/communication/world_trade/world_trade_input.c:
     complete
     .text       start:0x021d8074 end:0x021daeb8
     .rodata     start:0x021e210c end:0x021e23b8
     .data       start:0x021e2d48 end:0x021e2e10
 
-src/communication/world_trade/my_pokemon.c:
+src/communication/world_trade/world_trade_my_pokemon.c:
     complete
     .text       start:0x021daeb8 end:0x021dba8c
     .rodata     start:0x021e23b8 end:0x021e2508
     .data       start:0x021e2e10 end:0x021e2e34
 
-src/communication/world_trade/partner.c:
+src/communication/world_trade/world_trade_partner.c:
     complete
     .text       start:0x021dba8c end:0x021dc784
     .rodata     start:0x021e2508 end:0x021e26b4
     .data       start:0x021e2e34 end:0x021e2e58
 
-src/communication/world_trade/search.c:
+src/communication/world_trade/world_trade_search.c:
     complete
     .text       start:0x021dc784 end:0x021de3f8
     .rodata     start:0x021e26b4 end:0x021e2790
     .data       start:0x021e2e58 end:0x021e2f58
 
-src/communication/world_trade/status.c:
+src/communication/world_trade/world_trade_status.c:
     complete
     .text       start:0x021de3f8 end:0x021de510
     .data       start:0x021e2f58 end:0x021e2f6c
 
-src/communication/world_trade/sub_display.c:
+src/communication/world_trade/world_trade_sub_display.c:
     complete
     .text       start:0x021de510 end:0x021dec14
     .rodata     start:0x021e2790 end:0x021e27ec
     .data       start:0x021e2f6c end:0x021e2f80
 
-src/communication/world_trade/title.c:
+src/communication/world_trade/world_trade_title.c:
     complete
     .text       start:0x021dec14 end:0x021dfa78
     .rodata     start:0x021e27ec end:0x021e2910
     .data       start:0x021e2f80 end:0x021e2fbc
 
-src/communication/world_trade/upload.c:
+src/communication/world_trade/world_trade_upload.c:
     complete
     .text       start:0x021dfa78 end:0x021e14e0
     .rodata     start:0x021e2910 end:0x021e2980
     .data       start:0x021e2fbc end:0x021e308c
 
-src/communication/world_trade/adapter.c:
+src/communication/world_trade/world_trade_adapter.c:
     complete
     .text       start:0x021e14e0 end:0x021e1ab8
     .data       start:0x021e308c end:0x021e30c0

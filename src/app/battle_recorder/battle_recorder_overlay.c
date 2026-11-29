@@ -4,11 +4,11 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_overlay.h"
-#include "gfl/save/backup_system.h"
-#include "gfl/std.h"
-#include "save/battle_record.h"
-#include "system/game_data.h"
-#include "system/save_data/save_control.h"
+#include "gfl/gfl_std.h"
+#include "gfl/save/save_backup_system.h"
+#include "save/save_battle_record.h"
+#include "system/save_data/save_data_save_control.h"
+#include "system/system_game_data.h"
 
 // What the video saves in: each step, then the save
 enum {

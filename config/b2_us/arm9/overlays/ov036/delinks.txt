@@ -11,72 +11,72 @@ src/field/map/map.c:
     .data       start:0x021d4b20 end:0x021d4b2c
     .bss        start:0x021e57a0 end:0x021e57b0
 
-src/field/map/build_model.c:
+src/field/map/map_build_model.c:
     complete
     .text       start:0x0218304c end:0x02184244
     .rodata     start:0x021ca8ac end:0x021ca930
     .data       start:0x021d4b2c end:0x021d4b40
 
-src/field/map/g3d_mapper.c:
+src/field/map/map_g3d_mapper.c:
     complete
     .text       start:0x02184244 end:0x021856a0
     .rodata     start:0x021ca930 end:0x021ca988
     .data       start:0x021d4b40 end:0x021d4b60
 
-src/field/map/control_hybrid.c:
+src/field/map/map_control_hybrid.c:
     complete
     .text       start:0x0219e430 end:0x0219e9d0
     .data       start:0x021d4f18 end:0x021d4f5c
 
-src/field/script/command_medal.c:
+src/field/script/script_command_medal.c:
     complete
     .text       start:0x021c7b38 end:0x021c7fd8
     .rodata     start:0x021d4684 end:0x021d4704
 
-src/field/effect/vblank_request.c:
+src/field/effect/effect_vblank_request.c:
     complete
     .text       start:0x021c7fd8 end:0x021c81f4
     .data       start:0x021d56d4 end:0x021d56fc
 
-src/field/map/palace_system.c:
+src/field/map/map_palace_system.c:
     complete
     .text       start:0x021c81f4 end:0x021c83e8
     .rodata     start:0x021d4704 end:0x021d4768
     .data       start:0x021d56fc end:0x021d5710
 
-src/field/effect/go_out_effect.c:
+src/field/effect/effect_go_out_effect.c:
     complete
     .text       start:0x021c83e8 end:0x021c8808
     .data       start:0x021d5710 end:0x021d5728
 
-src/field/effect/go_out_effect_data.c:
+src/field/effect/effect_go_out_effect_data.c:
     complete
     .text       start:0x021c8808 end:0x021c8954
     .rodata     start:0x021d4768 end:0x021d4818
     .data       start:0x021d5728 end:0x021d5744
 
-src/field/join_avenue/map_create.c:
+src/field/join_avenue/join_avenue_map_create.c:
     complete
     .text       start:0x021c8954 end:0x021c8c34
     .data       start:0x021d5744 end:0x021d5758
 
-src/field/script/command_leaves.c:
+src/field/script/script_command_leaves.c:
     complete
     .text       start:0x021c97b8 end:0x021c9eb8
     .rodata     start:0x021d4920 end:0x021d4b10
     .data       start:0x021d5768 end:0x021d57a0
 
-src/field/map/ground_anim.c:
+src/field/map/map_ground_anim.c:
     complete
     .text       start:0x0219e9d0 end:0x0219f178
     .rodata     start:0x021cfe1c end:0x021cfe34
     .data       start:0x021d4f5c end:0x021d4f74
 
-src/field/event/entrance_effect.c:
+src/field/event/event_entrance_effect.c:
     complete
     .text       start:0x0219f178 end:0x0219fa10
 
-src/field/encounter/pokemon_set.c:
+src/field/encounter/encounter_pokemon_set.c:
     complete
     .text       start:0x021a0a1c end:0x021a1640
     .rodata     start:0x021d0118 end:0x021d0294
@@ -98,18 +98,18 @@ src/field/map/map_attribute.c:
     .text       start:0x021a29d0 end:0x021a2f08
     .rodata     start:0x021d0324 end:0x021d0374
 
-src/field/effect/phenomenon.c:
+src/field/effect/effect_phenomenon.c:
     complete
     .text       start:0x021a1fdc end:0x021a29d0
     .rodata     start:0x021d02c4 end:0x021d0324
     .data       start:0x021d4f94 end:0x021d4fa8
 
-src/field/camera/scene_area.c:
+src/field/camera/camera_scene_area.c:
     complete
     .text       start:0x021a2f08 end:0x021a30f8
     .data       start:0x021d4fa8 end:0x021d4fb8
 
-src/field/camera/scene_area_loader.c:
+src/field/camera/camera_scene_area_loader.c:
     complete
     .text       start:0x021a30f8 end:0x021a3664
     .rodata     start:0x021d0374 end:0x021d0388
@@ -121,142 +121,142 @@ src/field/effect/effect.c:
     .rodata     start:0x021d0388 end:0x021d0524
     .data       start:0x021d4ff8 end:0x021d5008
 
-src/field/effect/shadow.c:
+src/field/effect/effect_shadow.c:
     complete
     .text       start:0x021a3b34 end:0x021a3de0
     .rodata     start:0x021d0524 end:0x021d0544
     .data       start:0x021d5008 end:0x021d5018
 
-src/field/effect/dust.c:
+src/field/effect/effect_dust.c:
     complete
     .text       start:0x021a3de0 end:0x021a3fd8
     .rodata     start:0x021d0544 end:0x021d0558
     .data       start:0x021d5018 end:0x021d5028
 
-src/field/effect/grass.c:
+src/field/effect/effect_grass.c:
     complete
     .text       start:0x021a3fd8 end:0x021a4384
     .rodata     start:0x021d0558 end:0x021d05f4
     .data       start:0x021d5028 end:0x021d5060
 
-src/field/effect/phenomenon_model.c:
+src/field/effect/effect_phenomenon_model.c:
     complete
     .text       start:0x021a50a4 end:0x021a5604
     .rodata     start:0x021d06cc end:0x021d0728
     .data       start:0x021d5074 end:0x021d50dc
 
-src/field/effect/surf_pokemon.c:
+src/field/effect/effect_surf_pokemon.c:
     complete
     .text       start:0x021a4384 end:0x021a50a4
     .rodata     start:0x021d05f4 end:0x021d06cc
     .data       start:0x021d5060 end:0x021d5074
 
-src/field/effect/rock_smash.c:
+src/field/effect/effect_rock_smash.c:
     complete
     .text       start:0x021a5604 end:0x021a5828
     .rodata     start:0x021d0728 end:0x021d0778
     .data       start:0x021d50dc end:0x021d5100
 
-src/field/effect/fishing.c:
+src/field/effect/effect_fishing.c:
     complete
     .text       start:0x021a5828 end:0x021a5a18
     .rodata     start:0x021d0778 end:0x021d07d0
     .data       start:0x021d5100 end:0x021d5118
 
-src/field/effect/funfest_sparkle.c:
+src/field/effect/effect_funfest_sparkle.c:
     complete
     .text       start:0x021a5a18 end:0x021a5d2c
     .rodata     start:0x021d07d0 end:0x021d0820
     .data       start:0x021d5118 end:0x021d5138
 
-src/field/event/trainer_eye.c:
+src/field/event/event_trainer_eye.c:
     complete
     .text       start:0x021a5d2c end:0x021a6668
     .rodata     start:0x021d0820 end:0x021d0878
     .data       start:0x021d5138 end:0x021d514c
 
-src/field/script/command_trainer.c:
+src/field/script/script_command_trainer.c:
     complete
     .text       start:0x021a6668 end:0x021a6b80
 
-src/field/script/command_save.c:
+src/field/script/script_command_save.c:
     complete
     .text       start:0x021a6b80 end:0x021a6d14
 
-src/field/script/command_item.c:
+src/field/script/script_command_item.c:
     complete
     .text       start:0x021a74ac end:0x021a7724
 
-src/field/script/command_word.c:
+src/field/script/script_command_word.c:
     complete
     .text       start:0x021a7724 end:0x021a7eb8
 
-src/field/script/command_map_change.c:
+src/field/script/script_command_map_change.c:
     complete
     .text       start:0x021a7eb8 end:0x021a82bc
 
-src/field/script/command_sound.c:
+src/field/script/script_command_sound.c:
     complete
     .text       start:0x021a6d14 end:0x021a74ac
 
-src/field/script/command_menu.c:
+src/field/script/script_command_menu.c:
     complete
     .text       start:0x021a82bc end:0x021a861c
 
-src/field/script/command_gym.c:
+src/field/script/script_command_gym.c:
     complete
     .text       start:0x021aad44 end:0x021ab218
 
-src/field/script/command_fade.c:
+src/field/script/script_command_fade.c:
     complete
     .text       start:0x021ab218 end:0x021ab73c
 
-src/field/script/command_message.c:
+src/field/script/script_command_message.c:
     complete
     .text       start:0x021a861c end:0x021a98c4
     .rodata     start:0x021d0878 end:0x021d08e4
 
-src/field/script/command_build_model.c:
+src/field/script/script_command_build_model.c:
     complete
     .text       start:0x021ab73c end:0x021abb48
     .bss        start:0x021e57c0 end:0x021e57e0
 
-src/field/script/command_place_name.c:
+src/field/script/script_command_place_name.c:
     complete
     .text       start:0x021abb48 end:0x021abb70
 
-src/field/script/command_net.c:
+src/field/script/script_command_net.c:
     complete
     .text       start:0x021adc6c end:0x021add94
 
-src/field/script/command_encounter.c:
+src/field/script/script_command_encounter.c:
     complete
     .text       start:0x021ae394 end:0x021ae6d4
     .rodata     start:0x021d0f58 end:0x021d0f64
     .data       start:0x021d51f0 end:0x021d5204
 
-src/field/script/command_field_actor.c:
+src/field/script/script_command_field_actor.c:
     complete
     .text       start:0x021a98c4 end:0x021aad44
     .rodata     start:0x021d08e4 end:0x021d0918
     .data       start:0x021d514c end:0x021d5160
     .bss        start:0x021e57bc end:0x021e57c0
 
-src/field/script/command_camera.c:
+src/field/script/script_command_camera.c:
     complete
     .text       start:0x021ae6d4 end:0x021aea40
 
-src/field/script/command_proc_field.c:
+src/field/script/script_command_proc_field.c:
     complete
     .text       start:0x021add94 end:0x021ae394
     .data       start:0x021d51dc end:0x021d51f0
 
-src/field/script/command_field_battle.c:
+src/field/script/script_command_field_battle.c:
     complete
     .text       start:0x021aea40 end:0x021aedf4
     .data       start:0x021d5204 end:0x021d5218
 
-src/field/script/command_misc.c:
+src/field/script/script_command_misc.c:
     complete
     .text       start:0x021afcd4 end:0x021b0228
     .rodata     start:0x021d0f64 end:0x021d0f98
@@ -266,29 +266,29 @@ src/field/rail/rail_attribute.c:
     .text       start:0x021b3a3c end:0x021b3bac
     .data       start:0x021d525c end:0x021d5268
 
-src/field/script/command_shop.c:
+src/field/script/script_command_shop.c:
     complete
     .text       start:0x021abb70 end:0x021adc6c
     .rodata     start:0x021d0918 end:0x021d0f58
     .data       start:0x021d5160 end:0x021d51dc
 
-src/field/map/chunk_wb.c:
+src/field/map/map_chunk_wb.c:
     complete
     .text       start:0x0218a7f8 end:0x0218a8f8
 
-src/field/map/chunk_gc.c:
+src/field/map/map_chunk_gc.c:
     complete
     .text       start:0x0218a8f8 end:0x0218aa7c
 
-src/field/map/chunk_ng.c:
+src/field/map/map_chunk_ng.c:
     complete
     .text       start:0x0218aa7c end:0x0218ab60
 
-src/field/map/chunk_rd.c:
+src/field/map/map_chunk_rd.c:
     complete
     .text       start:0x0218ab60 end:0x0218adac
 
-src/field/map/chunk_height.c:
+src/field/map/map_chunk_height.c:
     complete
     .text       start:0x021c7028 end:0x021c71d4
     .rodata     start:0x021d2a04 end:0x021d4588
@@ -299,18 +299,18 @@ src/field/player/player.c:
     .rodata     start:0x021cfc10 end:0x021cfc60
     .data       start:0x021d4e88 end:0x021d4e98
 
-src/field/player/grid.c:
+src/field/player/player_grid.c:
     complete
     .text       start:0x0219b7a8 end:0x0219cea0
     .rodata     start:0x021cfcf0 end:0x021cfdcc
     .data       start:0x021d4eac end:0x021d4ec0
 
-src/field/map/no_grid_mapper.c:
+src/field/map/map_no_grid_mapper.c:
     complete
     .text       start:0x021b3bac end:0x021b3e50
     .data       start:0x021d5268 end:0x021d5280
 
-src/field/effect/emotion_bubble.c:
+src/field/effect/effect_emotion_bubble.c:
     complete
     .text       start:0x021b3e50 end:0x021b427c
     .rodata     start:0x021d1004 end:0x021d1078
@@ -321,22 +321,22 @@ src/field/map/map_function.c:
     .text       start:0x021b427c end:0x021b445c
     .data       start:0x021d5290 end:0x021d52a0
 
-src/field/effect/footmark.c:
+src/field/effect/effect_footmark.c:
     complete
     .text       start:0x021b46b0 end:0x021b496c
     .rodata     start:0x021d1080 end:0x021d10d8
     .data       start:0x021d5324 end:0x021d5338
 
-src/field/sound_obj.c:
+src/field/field_sound_obj.c:
     complete
     .text       start:0x021beb70 end:0x021bedd8
     .data       start:0x021d54d4 end:0x021d54e0
 
-src/field/event/name_entry.c:
+src/field/event/event_name_entry.c:
     complete
     .text       start:0x021bf914 end:0x021bfe88
 
-src/app/ui/shortcut_menu.c:
+src/app/ui/ui_shortcut_menu.c:
     complete
     .text       start:0x021bedd8 end:0x021bf914
     .rodata     start:0x021d2248 end:0x021d22a8
@@ -353,34 +353,34 @@ src/field/camera/camera.c:
     .rodata     start:0x021ca988 end:0x021ca9ac
     .data       start:0x021d4b60 end:0x021d4b98
 
-src/field/camera/anim.c:
+src/field/camera/camera_anim.c:
     complete
     .text       start:0x02186ed0 end:0x021876d0
     .data       start:0x021d4b98 end:0x021d4bb0
 
-src/field/menu/message_bg.c:
+src/field/menu/menu_message_bg.c:
     complete
     .text       start:0x021876d0 end:0x0218a7f8
     .rodata     start:0x021ca9ac end:0x021caab4
     .data       start:0x021d4bb0 end:0x021d4bc0
 
-src/field/comm/black_city_white_forest.c:
+src/field/comm/comm_black_city_white_forest.c:
     complete
     .text       start:0x0218adac end:0x0218ae38
     .data       start:0x021d4bc0 end:0x021d4bd0
 
-src/field/comm/actor.c:
+src/field/comm/comm_actor.c:
     complete
     .text       start:0x0218ae38 end:0x0218b12c
     .rodata     start:0x021caab4 end:0x021caad8
     .data       start:0x021d4bd0 end:0x021d4be4
 
-src/field/menu/talk_message_window.c:
+src/field/menu/menu_talk_message_window.c:
     complete
     .text       start:0x0218b1f8 end:0x0218d0e8
     .data       start:0x021d4be4 end:0x021d4c34
 
-src/communication/irc/battle_menu.c:
+src/communication/irc/irc_battle_menu.c:
     complete
     .text       start:0x0218d0e8 end:0x0218ed18
     .rodata     start:0x021caad8 end:0x021cacac
@@ -390,58 +390,58 @@ src/field/menu/menu_event.c:
     complete
     .text       start:0x0218b12c end:0x0218b1f8
 
-src/field/actor/action_command.c:
+src/field/actor/actor_action_command.c:
     complete
     .text       start:0x0218ed18 end:0x02191228
     .rodata     start:0x021cacac end:0x021cb87c
     .data       start:0x021d4d34 end:0x021d4d50
 
-src/field/actor/billboard.c:
+src/field/actor/actor_billboard.c:
     complete
     .text       start:0x02193680 end:0x021946b4
     .rodata     start:0x021cf2d8 end:0x021cf364
     .data       start:0x021d4d50 end:0x021d4d60
 
-src/field/actor/g3d_obj.c:
+src/field/actor/actor_g3d_obj.c:
     complete
     .text       start:0x021946b4 end:0x02195378
     .rodata     start:0x021cf364 end:0x021cf374
     .data       start:0x021d4d60 end:0x021d4d74
 
-src/field/actor/rail_actor.c:
+src/field/actor/actor_rail_actor.c:
     complete
     .text       start:0x02195378 end:0x02195590
     .rodata     start:0x021cf374 end:0x021cf69c
     .data       start:0x021d4d74 end:0x021d4d80
 
-src/field/rail/loader.c:
+src/field/rail/rail_loader.c:
     complete
     .text       start:0x02196238 end:0x0219749c
     .rodata     start:0x021cf7c8 end:0x021cf9a0
     .data       start:0x021d4de8 end:0x021d4dfc
 
-src/field/weather/fog.c:
+src/field/weather/weather_fog.c:
     complete
     .text       start:0x02197534 end:0x02197710
     .data       start:0x021d4dfc end:0x021d4e08
 
-src/field/weather/zone_fog.c:
+src/field/weather/weather_zone_fog.c:
     complete
     .text       start:0x02197710 end:0x02197820
     .data       start:0x021d4e08 end:0x021d4e18
 
-src/field/weather/light.c:
+src/field/weather/weather_light.c:
     complete
     .text       start:0x02197820 end:0x02198198
     .data       start:0x021d4e18 end:0x021d4e28
 
-src/field/menu/subscreen.c:
+src/field/menu/menu_subscreen.c:
     complete
     .text       start:0x02198198 end:0x02198bc0
     .rodata     start:0x021cf9b8 end:0x021cfb44
     .data       start:0x021d4e28 end:0x021d4e3c
 
-src/field/weather/3d_bg.c:
+src/field/weather/weather_3d_bg.c:
     complete
     .text       start:0x02198bc0 end:0x02199004
     .data       start:0x021d4e3c end:0x021d4e4c
@@ -459,81 +459,81 @@ src/field/weather/weather_task.c:
     .data       start:0x021d4e60 end:0x021d4e70
     .bss        start:0x021e57b0 end:0x021e57bc
 
-src/field/map/control_grid.c:
+src/field/map/map_control_grid.c:
     complete
     .text       start:0x0219a3b4 end:0x0219a47c
     .rodata     start:0x021cfbfc end:0x021cfc10
     .data       start:0x021d4e70 end:0x021d4e88
 
-src/field/player/core.c:
+src/field/player/player_core.c:
     complete
     .text       start:0x0219ad4c end:0x0219b7a8
     .rodata     start:0x021cfc60 end:0x021cfcf0
     .data       start:0x021d4e98 end:0x021d4eac
 
-src/field/player/no_grid.c:
+src/field/player/player_no_grid.c:
     complete
     .text       start:0x0219cea0 end:0x0219e328
     .rodata     start:0x021cfdcc end:0x021cfdf4
     .data       start:0x021d4ec0 end:0x021d4efc
 
-src/field/map/control_no_grid_work.c:
+src/field/map/map_control_no_grid_work.c:
     complete
     .text       start:0x0219e328 end:0x0219e430
     .rodata     start:0x021cfdf4 end:0x021cfe1c
     .data       start:0x021d4efc end:0x021d4f18
 
-src/field/script/command_pokemon_misc.c:
+src/field/script/script_command_pokemon_misc.c:
     complete
     .text       start:0x021aedf4 end:0x021afa2c
 
-src/field/script/command_pokemon_field.c:
+src/field/script/script_command_pokemon_field.c:
     complete
     .text       start:0x021afa2c end:0x021afcd4
     .data       start:0x021d5218 end:0x021d5230
 
-src/field/rail/field_rail.c:
+src/field/rail/rail_field_rail.c:
     complete
     .text       start:0x021b0228 end:0x021b2404
     .rodata     start:0x021d0f98 end:0x021d0fec
     .data       start:0x021d5230 end:0x021d525c
 
-src/communication/union/my_easy_chat.c:
+src/communication/union/union_my_easy_chat.c:
     complete
     .text       start:0x021b445c end:0x021b46b0
     .rodata     start:0x021d1078 end:0x021d1080
     .data       start:0x021d52a0 end:0x021d5324
 
-src/field/effect/reflect.c:
+src/field/effect/effect_reflect.c:
     complete
     .text       start:0x021b496c end:0x021b4eb4
     .rodata     start:0x021d10d8 end:0x021d1110
     .data       start:0x021d5338 end:0x021d534c
 
-src/field/menu/place_name.c:
+src/field/menu/menu_place_name.c:
     complete
     .text       start:0x021b4eb4 end:0x021b5b7c
     .rodata     start:0x021d1110 end:0x021d1140
     .data       start:0x021d534c end:0x021d5360
 
-src/entralink/funfest_mission/field_info.c:
+src/entralink/funfest_mission/funfest_mission_field_info.c:
     complete
     .text       start:0x021b5b7c end:0x021b64b0
     .rodata     start:0x021d1140 end:0x021d1170
     .data       start:0x021d5360 end:0x021d5378
 
-src/entralink/funfest_gimmick.c:
+src/entralink/entralink_funfest_gimmick.c:
     complete
     .text       start:0x021b64b0 end:0x021b6824
     .data       start:0x021d5378 end:0x021d5388
 
-src/field/menu/place_name_letter.c:
+src/field/menu/menu_place_name_letter.c:
     complete
     .text       start:0x021b6824 end:0x021b733c
     .rodata     start:0x021d1170 end:0x021d1244
     .data       start:0x021d5388 end:0x021d53c4
 
-src/field/camera/entrance_camera.c:
+src/field/camera/camera_entrance_camera.c:
     complete
     .text       start:0x021b733c end:0x021b7f7c
     .rodata     start:0x021d1244 end:0x021d1274
@@ -544,71 +544,71 @@ src/field/gimmick/gimmick.c:
     .text       start:0x021b7f7c end:0x021b804c
     .rodata     start:0x021d1274 end:0x021d1624
 
-src/field/map/expansion_obj.c:
+src/field/map/map_expansion_obj.c:
     complete
     .text       start:0x021b804c end:0x021b86d4
     .rodata     start:0x021d1624 end:0x021d1634
     .data       start:0x021d53d8 end:0x021d53e8
 
-src/field/effect/transition.c:
+src/field/effect/effect_transition.c:
     complete
     .text       start:0x021b86d4 end:0x021b9494
     .rodata     start:0x021d1634 end:0x021d1754
 
-src/field/effect/fade.c:
+src/field/effect/effect_fade.c:
     complete
     .text       start:0x021b9494 end:0x021ba5d0
     .rodata     start:0x021d1754 end:0x021d1760
     .data       start:0x021d53e8 end:0x021d53f8
 
-src/field/map/height_extra.c:
+src/field/map/map_height_extra.c:
     complete
     .text       start:0x021ba5d0 end:0x021ba81c
     .rodata     start:0x021d1760 end:0x021d176c
     .data       start:0x021d53f8 end:0x021d5404
 
-src/field/player/grid_event.c:
+src/field/player/player_grid_event.c:
     complete
     .text       start:0x021ba81c end:0x021bb590
     .rodata     start:0x021d176c end:0x021d1784
     .data       start:0x021d5404 end:0x021d5420
 
-src/field/effect/particle.c:
+src/field/effect/effect_particle.c:
     complete
     .text       start:0x021bb590 end:0x021bb67c
     .rodata     start:0x021d1784 end:0x021d1c80
     .data       start:0x021d5420 end:0x021d5430
 
-src/field/encounter/field_3d_cutin.c:
+src/field/encounter/encounter_field_3d_cutin.c:
     complete
     .text       start:0x021bb67c end:0x021bd2ac
     .rodata     start:0x021d1c80 end:0x021d20e4
     .data       start:0x021d5430 end:0x021d54a4
 
-src/field/event/day_care.c:
+src/field/event/event_day_care.c:
     complete
     .text       start:0x021bd2ac end:0x021be790
     .rodata     start:0x021d20e4 end:0x021d220c
     .data       start:0x021d54a4 end:0x021d54b0
 
-src/field/effect/ripple.c:
+src/field/effect/effect_ripple.c:
     complete
     .text       start:0x021be790 end:0x021be988
     .rodata     start:0x021d220c end:0x021d2234
     .data       start:0x021d54b0 end:0x021d54c4
 
-src/field/effect/splash.c:
+src/field/effect/effect_splash.c:
     complete
     .text       start:0x021be988 end:0x021beb70
     .rodata     start:0x021d2234 end:0x021d2248
     .data       start:0x021d54c4 end:0x021d54d4
 
-src/field/actor/field_g3d_obj.c:
+src/field/actor/actor_field_g3d_obj.c:
     complete
     .text       start:0x021bfe88 end:0x021c05d4
     .data       start:0x021d54f0 end:0x021d5500
 
-src/field/map/tcb_camera_zoom.c:
+src/field/map/map_tcb_camera_zoom.c:
     complete
     .text       start:0x021c05d4 end:0x021c0870
     .data       start:0x021d5500 end:0x021d551c
@@ -618,174 +618,174 @@ src/field/field_task.c:
     .text       start:0x021c0870 end:0x021c0914
     .data       start:0x021d551c end:0x021d552c
 
-src/field/task_manager.c:
+src/field/field_task_manager.c:
     complete
     .text       start:0x021c0914 end:0x021c1bc4
     .rodata     start:0x021d22a8 end:0x021d22c0
     .data       start:0x021d552c end:0x021d5544
 
-src/field/weather/flash.c:
+src/field/weather/weather_flash.c:
     complete
     .text       start:0x021c1bc4 end:0x021c1d88
     .rodata     start:0x021d22c0 end:0x021d22d0
     .data       start:0x021d5544 end:0x021d5554
 
-src/field/effect/skill_map_effect.c:
+src/field/effect/effect_skill_map_effect.c:
     complete
     .text       start:0x021c1d88 end:0x021c1e30
     .data       start:0x021d5554 end:0x021d5568
 
-src/field/effect/wipe_3d_obj.c:
+src/field/effect/effect_wipe_3d_obj.c:
     complete
     .text       start:0x021c1e30 end:0x021c2080
     .rodata     start:0x021d22d0 end:0x021d234c
     .data       start:0x021d5568 end:0x021d557c
 
-src/field/event/pleasure_boat.c:
+src/field/event/event_pleasure_boat.c:
     complete
     .text       start:0x021c2080 end:0x021c229c
     .data       start:0x021d557c end:0x021d558c
 
-src/field/player/slope_slip.c:
+src/field/player/player_slope_slip.c:
     complete
     .text       start:0x021c229c end:0x021c24b4
     .rodata     start:0x021d234c end:0x021d236c
 
-src/field/player/water_current.c:
+src/field/player/player_water_current.c:
     complete
     .text       start:0x021c24b4 end:0x021c2788
     .rodata     start:0x021d236c end:0x021d2394
 
-src/field/effect/chargestone_cave_electric.c:
+src/field/effect/effect_chargestone_cave_electric.c:
     complete
     .text       start:0x021c2788 end:0x021c2cbc
     .rodata     start:0x021d2394 end:0x021d24a8
     .data       start:0x021d558c end:0x021d55a0
 
-src/field/map/land_data_patch.c:
+src/field/map/map_land_data_patch.c:
     complete
     .text       start:0x021c2cbc end:0x021c2ddc
     .data       start:0x021d55a0 end:0x021d55b4
 
-src/field/effect/cut.c:
+src/field/effect/effect_cut.c:
     complete
     .text       start:0x021c2ddc end:0x021c3180
     .rodata     start:0x021d24a8 end:0x021d24f8
     .data       start:0x021d55b4 end:0x021d55d4
 
-src/app/party_list/party_select_list.c:
+src/app/party_list/party_list_party_select_list.c:
     complete
     .text       start:0x021c3180 end:0x021c3c34
     .rodata     start:0x021d24f8 end:0x021d2540
     .data       start:0x021d55d4 end:0x021d5620
 
-src/field/weather/billboard_color.c:
+src/field/weather/weather_billboard_color.c:
     complete
     .text       start:0x021c3c34 end:0x021c3d9c
     .rodata     start:0x021d2540 end:0x021d2560
     .data       start:0x021d5620 end:0x021d5634
 
-src/communication/comm_entry_menu.c:
+src/communication/communication_comm_entry_menu.c:
     complete
     .text       start:0x021c3d9c end:0x021c5d7c
     .rodata     start:0x021d2560 end:0x021d25ec
     .data       start:0x021d5634 end:0x021d5648
 
-src/field/effect/encounter_effect.c:
+src/field/effect/effect_encounter_effect.c:
     complete
     .text       start:0x021c5d7c end:0x021c649c
     .rodata     start:0x021d28e4 end:0x021d2920
     .data       start:0x021d5648 end:0x021d5654
 
-src/field/effect/subway_train.c:
+src/field/effect/effect_subway_train.c:
     complete
     .text       start:0x021c649c end:0x021c66e8
     .rodata     start:0x021d2920 end:0x021d2988
     .data       start:0x021d5654 end:0x021d5664
 
-src/field/effect/hide.c:
+src/field/effect/effect_hide.c:
     complete
     .text       start:0x021c66e8 end:0x021c6934
     .rodata     start:0x021d2988 end:0x021d29b4
     .data       start:0x021d5664 end:0x021d5674
 
-src/field/effect/bubble.c:
+src/field/effect/effect_bubble.c:
     complete
     .text       start:0x021c6934 end:0x021c6cc8
     .rodata     start:0x021d29b4 end:0x021d29e0
     .data       start:0x021d5674 end:0x021d56c0
 
-src/field/effect/save_anim.c:
+src/field/effect/effect_save_anim.c:
     complete
     .text       start:0x021c6cc8 end:0x021c7028
     .rodata     start:0x021d29e0 end:0x021d2a04
     .data       start:0x021d56c0 end:0x021d56d4
 
-src/field/script/command_field.c:
+src/field/script/script_command_field.c:
     complete
     .text       start:0x021c71d4 end:0x021c73dc
     .rodata     start:0x021d4588 end:0x021d463c
 
-src/field/script/command_hidden_hollow.c:
+src/field/script/script_command_hidden_hollow.c:
     complete
     .text       start:0x021c8cd0 end:0x021c944c
     .rodata     start:0x021d48e0 end:0x021d48f4
 
-src/field/effect/leaves.c:
+src/field/effect/effect_leaves.c:
     complete
     .text       start:0x021c944c end:0x021c97b8
     .rodata     start:0x021d48f4 end:0x021d4920
     .data       start:0x021d5758 end:0x021d5768
 
-src/field/effect/encounter_effect_data.c:
+src/field/effect/effect_encounter_effect_data.c:
     complete
     .rodata     start:0x021d25ec end:0x021d28e4
 
-src/field/actor/move_code.c:
+src/field/actor/actor_move_code.c:
     complete
     .text       start:0x02191228 end:0x021925a4
     .rodata     start:0x021cb87c end:0x021cbdb0
 
-src/field/actor/event_type.c:
+src/field/actor/actor_event_type.c:
     complete
     .text       start:0x021925a4 end:0x02192a4c
     .rodata     start:0x021cbdb0 end:0x021cbeec
 
-src/field/actor/move_code_pair.c:
+src/field/actor/actor_move_code_pair.c:
     complete
     .text       start:0x02192a4c end:0x02193680
     .rodata     start:0x021cbeec end:0x021cc004
 
-src/field/actor/move_data.c:
+src/field/actor/actor_move_data.c:
     complete
     .rodata     start:0x021cc004 end:0x021cd0f0
 
-src/field/actor/draw_data.c:
+src/field/actor/actor_draw_data.c:
     complete
     .rodata     start:0x021cd0f0 end:0x021cf2d8
 
-src/field/map/proc.c:
+src/field/map/map_proc.c:
     complete
     .text       start:0x0217f600 end:0x0217f73c
     .rodata     start:0x021c9eb8 end:0x021c9ec4
     .bss        start:0x021d57a0 end:0x021e57a0
 
-src/entralink/hidden_hollow_generate.c:
+src/entralink/entralink_hidden_hollow_generate.c:
     complete
     .text       start:0x021c8c34 end:0x021c8cd0
     .rodata     start:0x021d4818 end:0x021d48e0
 
-src/field/script/command_pep_quiz.c:
+src/field/script/script_command_pep_quiz.c:
     complete
     .text       start:0x021c73dc end:0x021c7498
     .rodata     start:0x021d463c end:0x021d467c
 
-src/field/script/command_pokemon_display.c:
+src/field/script/script_command_pokemon_display.c:
     complete
     .text       start:0x021c7498 end:0x021c7b38
     .rodata     start:0x021d467c end:0x021d4684
 
-src/field/actor/g3d_obj_draw.c:
+src/field/actor/actor_g3d_obj_draw.c:
     complete
     .text       start:0x0219749c end:0x02197534
     .rodata     start:0x021cf9a0 end:0x021cf9b8
@@ -795,7 +795,7 @@ src/field/actor/actor_rail.c:
     .text       start:0x02195590 end:0x02196208
     .rodata     start:0x021cf69c end:0x021cf7c8
 
-src/field/rail/data_handle.c:
+src/field/rail/rail_data_handle.c:
     complete
     .text       start:0x02196208 end:0x02196238
     .data       start:0x021d4d80 end:0x021d4de8

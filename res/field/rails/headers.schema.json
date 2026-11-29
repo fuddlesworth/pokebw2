@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The rail maps' headers: res/field/rails/headers.json",
-    "description": "The files of ARCID_RAIL_DATA (a/1/1/0), in order: the header that FieldNoGridMapper_LoadByHeader reads for a rail ID, which GetRailIDForZone gives a zone (ZONE_RAIL_ASSIGNMENTS in src/system/zonedata.c). tools/data/rail_data.py packs them.",
+    "description": "The files of ARCID_RAIL_DATA (a/1/1/0), in order: the header that FieldNoGridMapper_LoadByHeader reads for a rail ID, which GetRailIDForZone gives a zone (ZONE_RAIL_ASSIGNMENTS in src/system/system_zone_data.c). tools/data/rail_data.py packs them.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "headers" ],

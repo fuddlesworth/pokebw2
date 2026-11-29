@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A field actor's model: res/field/actors/<code>/data.json",
-    "description": "An object code's record of the field actors' model table (archive a/0/4/7, FieldActorConfig in include/field/field_actor.h, with swan's names), which tools/data/field_actor_data.py packs in the order of generated/obj_codes.txt. Its graphics are the directory's sprite.png and sprite.pal, or model.nsbmd, which the packer puts in a/0/4/8 and gives the record the place of.",
+    "description": "An object code's record of the field actors' model table (archive a/0/4/7, FieldActorConfig in include/field/actor/actor.h, with swan's names), which tools/data/field_actor_data.py packs in the order of generated/obj_codes.txt. Its graphics are the directory's sprite.png and sprite.pal, or model.nsbmd, which the packer puts in a/0/4/8 and gives the record the place of.",
     "type": "object",
     "additionalProperties": false,
     "required": [

@@ -3,16 +3,16 @@
 #include "constants/arc.h"
 #include "constants/obj_codes.h"
 #include "field/actor/actor.h"
-#include "field/actor/internal.h"
-#include "field/map/zone.h"
-#include "field/player/action.h"
-#include "gfl/arc.h"
+#include "field/actor/actor_internal.h"
+#include "field/map/map_zone.h"
+#include "field/player/player_action.h"
+#include "gfl/gfl_arc.h"
+#include "gfl/gfl_std.h"
+#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
-#include "gfl/std.h"
-#include "gfl/tcb.h"
 #include "nitro/fx.h"
 #include "nitro/os.h"
-#include "save/event_work.h"
+#include "save/save_event_work.h"
 
 // The field actors (the ROM's fldmmdl.c, by the file name that its allocations pass): the system that holds them, their
 // creation from a zone's entities, their state, and the saved positions of the strength boulders. swan's names here are

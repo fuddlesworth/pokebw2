@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The map replacements: res/field/matrices/replacements.json",
-    "description": "The one file of ARCID_MAP_REPLACE (a/0/1/0): the entries (MapReplaceEntry in include/field/field_map.h) that MapMatrix_Patch applies, in order, to a map matrix as the field loads it (map_matrix.c, map_replace.c). Each picks a value by its condition, and when that isn't the first, replaces the first. tools/data/map_replace_data.py packs them.",
+    "description": "The one file of ARCID_MAP_REPLACE (a/0/1/0): the entries (MapReplaceEntry in include/field/map/map.h) that MapMatrix_Patch applies, in order, to a map matrix as the field loads it (map_matrix.c, map_replace.c). Each picks a value by its condition, and when that isn't the first, replaces the first. tools/data/map_replace_data.py packs them.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "replacements" ],

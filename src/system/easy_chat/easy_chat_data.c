@@ -5,12 +5,12 @@
 #include "constants/pms_words.h"
 #include "constants/species.h"
 #include "constants/text_banks.h"
-#include "gfl/message.h"
-#include "gfl/string.h"
+#include "gfl/gfl_message.h"
+#include "gfl/gfl_string.h"
 #include "system/easy_chat/easy_chat_data.h"
-#include "system/easy_chat/word.h"
-#include "system/ui/print_system.h"
-#include "system/ui/word_set.h"
+#include "system/easy_chat/easy_chat_word.h"
+#include "system/ui/ui_print_system.h"
+#include "system/ui/ui_word_set.h"
 
 // Sentences with words filled in. The file's name is a guess: the ROM has no string for it
 

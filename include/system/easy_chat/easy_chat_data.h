@@ -2,8 +2,8 @@
 #define POKEBW2_SYSTEM_EASY_CHAT_EASY_CHAT_DATA_H
 
 #include "types.h"
+#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
-#include "gfl/string.h"
 #include "struct_decls.h"
 
 // Sentence banks for mail templates and word formatting; word-format record 1 is blank.

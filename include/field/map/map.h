@@ -5,7 +5,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/save_data/gimmick.h"
+#include "system/save_data/save_data_gimmick.h"
 
 struct MapMatrix {
     u16 heapId;

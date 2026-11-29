@@ -60,7 +60,7 @@ still linked, and objdiff shows how close it is.
   [Nonmatching functions](docs/nonmatching-functions.md) with both versions' addresses, the difference and what you
   tried. In `lib/` only, a function the SDK, or a library it bundles, wrote in assembly is written as an MWCC `asm`
   function, and assembly the library inlined at several call sites as a `static inline` with an `asm {}` block, each
-  with a comment saying so. One game function is an `asm` function too, `src/gfl/arc_tool.c`'s `ArchiveMoveImageTop`,
+  with a comment saying so. One game function is an `asm` function too, `src/gfl/gfl_arc_tool.c`'s `ArchiveMoveImageTop`,
   whose original build kept a dead store that no installed compiler produces from the C; the maintainer took this
   exception for the last non-matching function, and the file says so. A library that is hand-written assembly as a
   whole, whose routines have several entries or names (MSL's runtime, `fp_fastI.s`), is an assembly file, assembled
@@ -72,8 +72,8 @@ still linked, and objdiff shows how close it is.
   material, such as leaked source code, in any form.
 - **Names:** in English, without Japanese words or Game Freak's private abbreviations (`zukan` is `Pokedex`,
   `fldmmdl` `FieldActor`); well-known acronyms such as BGM, SE, HP and TM stay, as do util, info, param, config, proc,
-  comm, anim, init and sub, and other short forms are spelled out. File names follow the same rule, without a prefix
-  that only repeats their folder, and a file whose name isn't the ROM's gives the ROM's in its header and in
+  comm, anim, init and sub, and other short forms are spelled out. File names follow the same rule and start with their
+  folder's name, and a file whose name isn't the ROM's gives the ROM's in its header and in
   `config/rom_file_names.txt`. Use swan's names first, translated the
   same way (see [Names](docs/code-organization.md#names)). Name anything else through
   `tools/decomp/rename_symbol.py`, which records the name in `config/names.txt` and updates the source. Library

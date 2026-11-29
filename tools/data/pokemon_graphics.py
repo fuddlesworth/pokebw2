@@ -148,7 +148,7 @@ def battle_file(root, index, musical):
 
 @lru_cache(maxsize=1)
 def icon_palettes():
-    source = (ROOT / "src/pml/pokemon_icon.c").read_text()
+    source = (ROOT / "src/pml/pml_pokemon_icon.c").read_text()
     table = source.split("static const u8 sPokeIconPalettes[] = {", 1)[1].split("};", 1)[0]
     return [int(value, 16) for value in re.findall(r"0x[0-9a-fA-F]+", table)]
 

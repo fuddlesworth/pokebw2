@@ -4,27 +4,27 @@
     .data       start:0x021a7400 end:0x021a7900 kind:data align:32
     .bss        start:0x021a7900 end:0x021a7900 kind:bss align:32
 
-src/wifi/battle_match/p2p_match_room.c:
+src/wifi/battle_match/battle_match_p2p_match_room.c:
     complete
     .text       start:0x0219cec0 end:0x0219e0ec
     .rodata     start:0x021a62a8 end:0x021a62d8
 
-src/wifi/battle_match/p2p_match_net.c:
+src/wifi/battle_match/battle_match_p2p_match_net.c:
     complete
     .text       start:0x0219e0ec end:0x0219e130
     .rodata     start:0x021a62d8 end:0x021a6320
 
-src/wifi/battle_match/p2p_match_room_map.c:
+src/wifi/battle_match/battle_match_p2p_match_room_map.c:
     complete
     .text       start:0x0219e130 end:0x0219e148
     .rodata     start:0x021a6320 end:0x021a7148
     .data       start:0x021a7400 end:0x021a7410
 
-src/wifi/battle_match/status.c:
+src/wifi/battle_match/battle_match_status.c:
     complete
     .text       start:0x021a6200 end:0x021a62a8
 
-src/wifi/battle_match/p2p_match.c:
+src/wifi/battle_match/battle_match_p2p_match.c:
     complete
     .text       start:0x0219e148 end:0x021a6200
     .rodata     start:0x021a7148 end:0x021a73fc

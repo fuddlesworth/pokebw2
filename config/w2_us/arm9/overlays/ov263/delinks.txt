@@ -3,7 +3,7 @@
     .ctor       start:0x021c2ca8 end:0x021c2ca8 kind:rodata align:4
     .bss        start:0x021c2cc0 end:0x021c2cc0 kind:bss align:32
 
-src/wifi/battle_match/sub_proc.c:
+src/wifi/battle_match/battle_match_sub_proc.c:
     complete
     .text       start:0x021c25a0 end:0x021c2c90
     .rodata     start:0x021c2c90 end:0x021c2ca8

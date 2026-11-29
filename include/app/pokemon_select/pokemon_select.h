@@ -2,8 +2,8 @@
 #define POKEBW2_APP_POKEMON_SELECT_POKEMON_SELECT_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The choice of a starter Pokémon, overlay 316 (psel.c)

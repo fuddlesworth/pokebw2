@@ -4,13 +4,13 @@
     .data       start:0x021ddbc0 end:0x021ddc00 kind:data align:32
     .bss        start:0x021ddc00 end:0x021ddc00 kind:bss align:32
 
-src/app/name_input/graphic.c:
+src/app/name_input/name_input_graphic.c:
     complete
     .text       start:0x021dd2cc end:0x021dd508
     .rodata     start:0x021dd9e4 end:0x021ddba0
     .data       start:0x021ddbc4 end:0x021ddbd8
 
-src/app/name_input/data.c:
+src/app/name_input/name_input_data.c:
     complete
     .text       start:0x021dd508 end:0x021dd924
     .data       start:0x021ddbd8 end:0x021ddc00

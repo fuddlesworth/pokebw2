@@ -8,17 +8,17 @@ every section.
   overlay embeds strings such as `"resort_npc.c"`, which sit in that file's `.data`. A name with a Japanese word or one
   of Game Freak's private abbreviations is put in English, and the file's header gives the ROM's name
   (`// The ROM names this file X.`), as `config/rom_file_names.txt` does for `source_files.py`:
-  `zukan_toroku_graphic.c` is `app/pokedex/registration_graphic.c`, `fldmmdl_acmd.c` `field/actor/action_command.c`
+  `zukan_toroku_graphic.c` is `app/pokedex/pokedex_registration_graphic.c`, `fldmmdl_acmd.c` `field/actor/actor_action_command.c`
   ([Names](#names) has the words). The string in the code stays the ROM's, `__FILE__` included: MWCC gives it the
-  file's own name, so code that passes it to `GFL_HeapAllocate` writes the ROM's name out instead. A file in a feature
-  folder drops the prefix that only repeats its folders (`battle/select/b_bag_main.c` is `bag_main.c`,
-  `field/script/scrcmd_item.c` `command_item.c`), but dsd links each module's objects by their names, so where two files
-  of one module would share a name, each keeps its nearest folder's (`gfl/heap/heap_system.c`, `gfl/net/net_system.c`).
+  file's own name, so code that passes it to `GFL_HeapAllocate` writes the ROM's name out instead. Every file's name starts
+  with the name of the folder it is in, once (`battle/select/b_bag_main.c` is `select_bag_main.c`,
+  `field/script/scrcmd_item.c` `script_command_item.c`, `field/event/event_fly.c` stays): the names read the same way
+  everywhere, and dsd, which links each module's objects by their names, needs them unique in the module.
   A file whose name the ROM doesn't give gets a name for what it does, such as `gym_nacrene.c`; never an overlay number
   or a counter.
 - An original file is one entry in `delinks.txt`, covering its whole range in each section, even while only some of
   its functions are written. The entry stays without `complete` until every function matches, and the original code
-  is linked until then, as with `field/script_facility/script_command_join_avenue.c`. Never split a file into several entries to link the
+  is linked until then, as with `field/script_facility/script_facility_script_command_join_avenue.c`. Never split a file into several entries to link the
   matching parts early, and never put two original files in one entry. An original file that the code shows in two
   modules is one source file with one entry, in ARM9 main's `delinks.txt`, which lists the LTD autoload's part in
   `.ltdmain` sections (`docs/configs.md`, Migrated LTD sections): NitroSDK's `card_rom.c` and `pm.c`, whose DSi parts in
@@ -32,15 +32,15 @@ every section.
   exception to both rules above (`docs/configs.md`, "Dead-stripped code"): written back from another decomp so that
   the data it pooled with live code comes out, or because such code calls it, it has no address and sits among the
   live functions in that decomp's order, can't be checked against the asm, and doesn't keep its file from `complete`.
-  The file's comments flag it as reconstructions. It is used for `src/system/ui/wipe_sub.c`'s dead wipe handlers and for
-  the two `src/system/ui/wipe_window.c` window readers that their plane swap calls.
+  The file's comments flag it as reconstructions. It is used for `src/system/ui/ui_wipe_sub.c`'s dead wipe handlers and for
+  the two `src/system/ui/ui_wipe_window.c` window readers that their plane swap calls.
 - `src/` holds the code built with the game's compiler. An overlay's files go under the logical module that owns them
   (`src/battle/`, `src/field/`, …), grouped into feature subdirectories where a module has several (`src/battle/view/`,
   `src/battle/ai/`), and the main module's in `src/gfl/` (Game Freak's library) and `src/system/` (the game's own code),
   mirroring `include/`. The overlay a file belongs to is recorded in that overlay's `delinks.txt` under `config/`, not
   in the source path.
   The default flags are in `configure.py`; a file whose original code and data require another setting goes in
-  `config/compiler_flags.toml`, as `communication/xtransceiver/comm/draw.c` needs `-ipa function`. Different flags alone do not make a game
+  `config/compiler_flags.toml`, as `communication/xtransceiver/comm/comm_draw.c` needs `-ipa function`. Different flags alone do not make a game
   source a library. See `docs/configs.md` for the shared compiler settings.
 - `lib/` holds the libraries built apart from the game, as in pret's projects: `lib/<name>/include/` for the public
   headers, `lib/<name>/src/` for the sources and private headers (`lib/spl/src/spl_internal.h`), and
@@ -120,7 +120,7 @@ every section.
   DS Download Play parent, wireless helper and flow, which its screens call) and `lib/irc/include/irc/` (the
   infrared link).
   A header is named after the original file that owns its declarations, or after swan's header for it, such as
-  `field/encounter/3d_cutin.h`.
+  `field/encounter/encounter_3d_cutin.h`.
 - Put functions, data and callback tables used across source files or overlays in the owning file's header. Declare
   external data with `extern` there, and include the header at each use. Do not add `extern` declarations or
   prototypes of other files' functions in a `.c` file. A file includes its own header, so its definitions are checked
@@ -135,16 +135,16 @@ every section.
   its own duplicate, which one inline cannot, and a `same shape` group is not proven to be the same code.
 - Each proc that an event starts has a header in `app/` with its parameter struct, proc table and overlay ID, such as
   `communication/world_trade/world_trade.h`. Each event has a header in `field/` with its create functions, such as
-  `communication/world_trade/event_world_trade.h`. A proc built from many files keeps their headers in a directory of `app/` named after
+  `communication/world_trade/world_trade_event_world_trade.h`. A proc built from many files keeps their headers in a directory of `app/` named after
   it, such as `app/comm_tvt/` for the Xtransceiver's files.
 - Functions only called within their file are `static` where linking permits it and declared at the top of the file,
   since `-requireprotos` requires a prototype for every function.
 - Event callbacks take `void *data`, as `GameEventCallback` does, and cast it to their work.
 - A bug gets a `// BUG:` comment on what goes wrong. Where a fix is clear, it goes in an `#ifdef BUGFIX` block next to
-  the original code, which stays in the `#else` branch, as in `gfl/graphics/bg_system.c`'s `GFL_BGSysFlipTile`.
+  the original code, which stays in the `#else` branch, as in `gfl/graphics/graphics_bg_system.c`'s `GFL_BGSysFlipTile`.
 - Names, layouts and constants from swan are marked as such. swan's headers are generated for hacking tools, so
   they are a reference rather than copied as they are. A type that swan doesn't name gets a name from its owner,
-  such as `ResortNPC` in `field/join_avenue/npc.c`, and structs with the same layout and purpose are one type.
+  such as `ResortNPC` in `field/join_avenue/join_avenue_npc.c`, and structs with the same layout and purpose are one type.
 
 `ninja format` formats `src/`, `include/` and `lib/` with clang-format, using `.clang-format`; prefer running
 `clang-format -i` on the files you changed, since clang-format releases disagree. `compile_flags.txt`, which

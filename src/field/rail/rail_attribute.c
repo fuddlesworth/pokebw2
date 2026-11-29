@@ -5,9 +5,9 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/map/map.h"
-#include "field/map/zone.h"
-#include "field/rail/field_rail.h"
-#include "gfl/arc_util.h"
+#include "field/map/map_zone.h"
+#include "field/rail/rail_field_rail.h"
+#include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
 
 #define RAIL_ATTR_NONE 0xffffffff

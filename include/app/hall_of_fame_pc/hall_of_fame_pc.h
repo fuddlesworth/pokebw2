@@ -2,7 +2,7 @@
 #define POKEBW2_APP_HALL_OF_FAME_PC_HALL_OF_FAME_PC_H
 
 #include "types.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The Hall of Fame as the PC shows it, overlay 256: the teams that entered it, one to a page, with their Pokémon in

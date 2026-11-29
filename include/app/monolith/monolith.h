@@ -2,8 +2,8 @@
 #define POKEBW2_APP_MONOLITH_MONOLITH_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // Overlay 143, the Entralink monolith (monolith_main.c and the files in app/monolith/)

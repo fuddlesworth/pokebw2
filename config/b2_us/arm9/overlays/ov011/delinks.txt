@@ -4,19 +4,19 @@
     .data       start:0x021851e0 end:0x0218ba00 kind:data align:32
     .bss        start:0x0218ba00 end:0x021922c0 kind:bss align:32
 
-src/wifi/device/dwc_wrapper_common.c:
+src/wifi/device/device_dwc_wrapper_common.c:
     complete
     .text       start:0x02152078 end:0x0215251c
     .data       start:0x02185394 end:0x0218542c
     .bss        start:0x0218ba08 end:0x0218ba0c
 
-src/wifi/device/net_device_wifi.c:
+src/wifi/device/device_net_device_wifi.c:
     complete
     .text       start:0x021503c0 end:0x021505d4
     .data       start:0x021851e0 end:0x021852bc
     .bss        start:0x0218ba00 end:0x0218ba04
 
-src/wifi/device/dwc_wrapper.c:
+src/wifi/device/device_dwc_wrapper.c:
     complete
     .text       start:0x021505d4 end:0x02152078
     .rodata     start:0x02184fc8 end:0x02184fd4

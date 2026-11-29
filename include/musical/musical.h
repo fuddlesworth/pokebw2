@@ -5,16 +5,16 @@
 // commands of scrcmd_musical.c, and overlays 209, 210 and 211, which those load
 
 #include "types.h"
-#include "communication/irc/battle_match.h"
+#include "communication/irc/irc_battle_match.h"
+#include "gfl/gfl_proc.h"
 #include "gfl/heap/heap.h"
-#include "gfl/proc.h"
-#include "musical/comm_function.h"
-#include "musical/item_data.h"
-#include "musical/shot_system.h"
-#include "musical/system.h"
+#include "musical/musical_comm_function.h"
+#include "musical/musical_item_data.h"
+#include "musical/musical_shot_system.h"
+#include "musical/musical_system.h"
 #include "struct_decls.h"
-#include "system/game_event.h"
-#include "system/save_data/save_control.h"
+#include "system/save_data/save_data_save_control.h"
+#include "system/system_game_event.h"
 
 // The musical's communication work, which GameData_SetMusicalCommWork keeps in the game data
 struct MusicalCommWork {

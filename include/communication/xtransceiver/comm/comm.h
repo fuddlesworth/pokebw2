@@ -2,9 +2,9 @@
 #define POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_H
 
 #include "types.h"
-#include "communication/xtransceiver/draw_system.h"
+#include "communication/xtransceiver/xtransceiver_draw_system.h"
 #include "gfl/heap/heap.h"
-#include "save/player_info.h"
+#include "save/save_player_info.h"
 #include "struct_decls.h"
 
 // The Xtransceiver's communication: the wireless connection, the members of the call and what they send each other

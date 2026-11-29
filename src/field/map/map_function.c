@@ -1,10 +1,10 @@
 // The ROM names this file fieldmap_func.c.
 #include "types.h"
-#include "field/async_proc.h"
+#include "field/field_async_proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_std.h"
+#include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
-#include "gfl/std.h"
-#include "gfl/tcb.h"
 
 // The field's asynchronous processes: processes that run beside the field, each with a task in the field's update
 // and draw task managers, and with an overlay that is loaded while it runs, if it has one. The name is the ROM's own,

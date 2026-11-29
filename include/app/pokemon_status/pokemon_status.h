@@ -2,8 +2,8 @@
 #define POKEBW2_APP_POKEMON_STATUS_POKEMON_STATUS_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The Pokémon summary screen, overlay 207, which the party and box screens show and the evolution demo runs to pick

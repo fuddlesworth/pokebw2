@@ -4,120 +4,120 @@
     .data       start:0x0217c600 end:0x0217c660 kind:data align:32
     .bss        start:0x0217c660 end:0x0217c660 kind:bss align:32
 
-src/entralink/entree_forest.c:
+src/entralink/entralink_entree_forest.c:
     complete
     .text       start:0x02176b00 end:0x02176d88
     .rodata     start:0x0217c340 end:0x0217c3e8
 
-src/entralink/event_funfest_mission.c:
+src/entralink/entralink_event_funfest_mission.c:
     complete
     .text       start:0x02176d88 end:0x02176ec4
 
-src/entralink/entree_forest_first_warp.c:
+src/entralink/entralink_entree_forest_first_warp.c:
     complete
     .text       start:0x02176ec4 end:0x02176f90
     .rodata     start:0x0217c3e8 end:0x0217c3f4
 
-src/entralink/script_command_funfest.c:
+src/entralink/entralink_script_command_funfest.c:
     complete
     .text       start:0x02176f90 end:0x02177370
 
-src/entralink/warp.c:
+src/entralink/entralink_warp.c:
     complete
     .text       start:0x02177370 end:0x02177574
     .rodata     start:0x0217c3f4 end:0x0217c400
 
-src/field/event/c_gear_shutdown.c:
+src/field/event/event_c_gear_shutdown.c:
     complete
     .text       start:0x02177574 end:0x021775e8
 
-src/field/event/phrase_input.c:
+src/field/event/event_phrase_input.c:
     complete
     .text       start:0x021775e8 end:0x02177998
     .rodata     start:0x0217c400 end:0x0217c404
 
-src/entralink/pdw_postman.c:
+src/entralink/entralink_pdw_postman.c:
     complete
     .text       start:0x02177998 end:0x02178448
     .rodata     start:0x0217c404 end:0x0217c484
     .data       start:0x0217c600 end:0x0217c610
 
-src/field/script/command_field_move.c:
+src/field/script/script_command_field_move.c:
     complete
     .text       start:0x02178448 end:0x021785c4
 
-src/field/event/sweet_scent.c:
+src/field/event/event_sweet_scent.c:
     complete
     .text       start:0x021785c4 end:0x02178908
     .rodata     start:0x0217c484 end:0x0217c488
 
-src/field/event/fly.c:
+src/field/event/event_fly.c:
     complete
     .text       start:0x02178908 end:0x02178ca8
 
-src/field/event/chatot.c:
+src/field/event/event_chatot.c:
     complete
     .text       start:0x02178ca8 end:0x021791c0
     .rodata     start:0x0217c488 end:0x0217c490
 
-src/field/event/fishing.c:
+src/field/event/event_fishing.c:
     complete
     .text       start:0x021791c0 end:0x02179664
 
-src/field/event/hall_of_fame_machine.c:
+src/field/event/event_hall_of_fame_machine.c:
     complete
     .text       start:0x02179664 end:0x02179868
     .rodata     start:0x0217c490 end:0x0217c4d8
 
-src/field/event/pc.c:
+src/field/event/event_pc.c:
     complete
     .text       start:0x02179868 end:0x02179b54
 
-src/field/event/pokemon_center.c:
+src/field/event/event_pokemon_center.c:
     complete
     .text       start:0x02179b54 end:0x02179dd4
     .rodata     start:0x0217c4d8 end:0x0217c520
 
-src/field/event/game_manual.c:
+src/field/event/event_game_manual.c:
     complete
     .text       start:0x02179dd4 end:0x02179e98
     .data       start:0x0217c610 end:0x0217c624
 
-src/field/event/abyssal_ruins.c:
+src/field/event/event_abyssal_ruins.c:
     complete
     .text       start:0x02179e98 end:0x02179f04
     .rodata     start:0x0217c520 end:0x0217c534
 
-src/field/event/dive.c:
+src/field/event/event_dive.c:
     complete
     .text       start:0x02179f04 end:0x0217a1b0
 
-src/field/actor/animation.c:
+src/field/actor/actor_animation.c:
     complete
     .text       start:0x0217a1b0 end:0x0217a4a0
     .rodata     start:0x0217c534 end:0x0217c564
 
-src/communication/field_trade.c:
+src/communication/communication_field_trade.c:
     complete
     .text       start:0x0217a4a0 end:0x0217aa1c
     .data       start:0x0217c624 end:0x0217c630
 
-src/entralink/unity_visitor.c:
+src/entralink/entralink_unity_visitor.c:
     complete
     .text       start:0x0217aa1c end:0x0217ac70
 
-src/field/event/trial_house.c:
+src/field/event/event_trial_house_work.c:
     complete
     .text       start:0x0217ac70 end:0x0217b468
     .data       start:0x0217c630 end:0x0217c640
 
-src/tournament/battle_subway/script.c:
+src/tournament/battle_subway/battle_subway_script.c:
     complete
     .text       start:0x0217b468 end:0x0217c094
     .rodata     start:0x0217c564 end:0x0217c5b8
     .data       start:0x0217c640 end:0x0217c660
 
-src/tournament/battle_subway/trainers.c:
+src/tournament/battle_subway/battle_subway_trainers.c:
     complete
     .text       start:0x0217c094 end:0x0217c340
     .rodata     start:0x0217c5b8 end:0x0217c5f0

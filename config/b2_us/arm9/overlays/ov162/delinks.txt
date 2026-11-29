@@ -9,29 +9,29 @@ src/demo/title/title.c:
     .text       start:0x0219ce80 end:0x0219d914
     .rodata     start:0x021a1468 end:0x021a1674
 
-src/demo/title/start_menu.c:
+src/demo/title/title_start_menu.c:
     complete
     .text       start:0x0219d914 end:0x021a000c
     .rodata     start:0x021a1674 end:0x021a1914
     .data       start:0x021a1ae0 end:0x021a1aec
 
-src/demo/title/game_start.c:
+src/demo/title/title_game_start.c:
     complete
     .text       start:0x021a000c end:0x021a0a1c
     .rodata     start:0x021a1914 end:0x021a19e4
 
-src/demo/title/boot_screens.c:
+src/demo/title/title_boot_screens.c:
     complete
     .text       start:0x021a0a1c end:0x021a0d28
     .rodata     start:0x021a19e4 end:0x021a1a70
 
-src/demo/title/delete_save.c:
+src/demo/title/title_delete_save.c:
     complete
     .text       start:0x021a0d28 end:0x021a12c0
     .rodata     start:0x021a1a70 end:0x021a1adc
     .bss        start:0x021a1b00 end:0x021a1b20
 
-src/demo/title/background_save.c:
+src/demo/title/title_background_save.c:
     complete
     .text       start:0x021a12c0 end:0x021a1468
     .data       start:0x021a1aec end:0x021a1b00

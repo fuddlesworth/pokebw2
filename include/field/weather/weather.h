@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_WEATHER_WEATHER_H
 
 #include "types.h"
-#include "gfl/graphics/cell_actor.h"
+#include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "app/box/box.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
 #include "struct_decls.h"
 #include "wifi/login/login.h"
 

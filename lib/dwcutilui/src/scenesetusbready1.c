@@ -48,7 +48,7 @@ enum {
 
 static u8 sUsbSetupState;
 
-// A copy of gfl/ui.c's GCTX_HIDIsLidClosed
+// A copy of gfl/gfl_ui.c's GCTX_HIDIsLidClosed
 static BOOL DWCi_IsFold(void) {
     if (PAD_DetectFold()) {
         return TRUE;

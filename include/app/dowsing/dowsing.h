@@ -2,8 +2,8 @@
 #define POKEBW2_APP_DOWSING_DOWSING_H
 
 #include "types.h"
+#include "gfl/gfl_overlay.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
 #include "struct_decls.h"
 
 // The Dowsing MCHN's touch screen (FLD_SUBSCREEN_ID_DOWSING), overlay 86, named after the ROM's "dowsing.c". It shows

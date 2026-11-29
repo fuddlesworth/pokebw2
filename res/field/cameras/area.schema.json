@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A zone's camera areas: res/field/cameras/areas/<n>.json and rail_areas/<n>.json",
-    "description": "A file of ARCID_FIELD_CAMERA_MAP_PARAM (a/1/5/6), areas/<n>.json, which GetCameraIDForZone gives a zone (ZONE_CAMERA_ASSIGNMENTS in src/system/zonedata.c), or of ARCID_FIELD_SCENE_AREA (a/0/7/9), rail_areas/<n>.json, which a rail map's header names (res/field/rails/headers.json): the camera areas that LoadCameraDataToSceneAreaLoader loads (fld_scenearea_loader.c). FieldCameraArea_Update checks every area each frame and takes the last that the player is in, calling its enter function when the player comes into it, its stay function while they stay and its exit function when they leave. tools/data/camera_area_data.py packs them in order.",
+    "description": "A file of ARCID_FIELD_CAMERA_MAP_PARAM (a/1/5/6), areas/<n>.json, which GetCameraIDForZone gives a zone (ZONE_CAMERA_ASSIGNMENTS in src/system/system_zone_data.c), or of ARCID_FIELD_SCENE_AREA (a/0/7/9), rail_areas/<n>.json, which a rail map's header names (res/field/rails/headers.json): the camera areas that LoadCameraDataToSceneAreaLoader loads (fld_scenearea_loader.c). FieldCameraArea_Update checks every area each frame and takes the last that the player is in, calling its enter function when the player comes into it, its stay function while they stay and its exit function when they leave. tools/data/camera_area_data.py packs them in order.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "areas" ],

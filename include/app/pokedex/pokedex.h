@@ -2,8 +2,8 @@
 #define POKEBW2_APP_POKEDEX_POKEDEX_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The Pokédex, overlay 302 (pokedex.c, zukan.c by the ROM's string, and pokedex_common.c and pokedex_search_engine.c):

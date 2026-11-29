@@ -9,7 +9,7 @@ The calendar gives CALENDAR_ZONE_MAX zones a weather for each day of the year (c
 and each zone's CalendarZone, its ZONE_* and the offset of its days in file 0, which has a byte for each of 366 days,
 February with 29, that Calendar_GetDayOfYear counts. A zone the calendar doesn't have keeps its own weather
 (GetZoneEnvFlagsWeather). The file gives each zone's days by month, each day's weather by its WEATHER_* name of
-system/zone_weather.h.
+system/system_zone_weather.h.
 
 Both versions have the same file. calendar.schema.json describes the fields.
 """
@@ -27,7 +27,7 @@ MONTHS = {"january": 31, "february": 29, "march": 31, "april": 30, "may": 31, "j
           "september": 30, "october": 31, "november": 30, "december": 31}
 DAYS = sum(MONTHS.values())
 ZONE = struct.Struct("<HH")  # CalendarZone
-# The weathers of system/zone_weather.h
+# The weathers of system/system_zone_weather.h
 WEATHERS = ["WEATHER_SUNNY", "WEATHER_FLAKE", "WEATHER_RAIN", "WEATHER_SANDSTORM", "WEATHER_BLIZZARD",
             "WEATHER_FLUTTER", "WEATHER_THUNDERSTORM", "WEATHER_GUSTY_RAIN", "WEATHER_DIAMOND_DUST", "WEATHER_TINT_9",
             "WEATHER_TINT_10", "WEATHER_TINT_11", "WEATHER_SANDSTORM_2", "WEATHER_TINT_13", "WEATHER_TINT_14"]

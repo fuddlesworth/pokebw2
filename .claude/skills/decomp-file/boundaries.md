@@ -27,12 +27,12 @@ Pipe the output through `head` or `grep`; for a big overlay, use the `boundary-s
   more a section of its own: libVCT's `vct_audio.c` ends with its 32-aligned `sSendInfo`, after such a gap
   (`docs/matching.md`, "makes its file's whole `.bss` section 32-aligned").
 - **Sizes:** MWCC sorts a file's static data by size (`docs/matching.md`, "Static data is sorted by size"), so a run of
-  `.rodata` that gets smaller marks a boundary. `battle/server_flow_sub.c`'s 184-byte item effects followed by a 118-byte
-  and a 96-byte table split off `battle/handler_work.c` and `battle/server_command.c`, whose users confirmed it. It moves `.text`
+  `.rodata` that gets smaller marks a boundary. `battle/battle_server_flow_sub.c`'s 184-byte item effects followed by a 118-byte
+  and a 96-byte table split off `battle/battle_handler_work.c` and `battle/battle_server_command.c`, whose users confirmed it. It moves `.text`
   boundaries too: overlay 127's two 8-byte wall tables sit after the gimmick's 128-byte placements, so they start
   `infinity_dungeon.c`'s run, and the function that reads them (0x021efaf0), with everything after it, is that file's.
 - **Line numbers:** functions that pass `__LINE__` (asserts, and calls like ov167's `PushState`) climb through a file
-  and start low again in the next. `battle/server_flow_sub.c` begins where `PushState`'s lines drop from 16185 to 619.
+  and start low again in the next. `battle/battle_server_flow_sub.c` begins where `PushState`'s lines drop from 16185 to 619.
 - **SPL and other library code** may be in reverse order (see `docs/decompiling.md`'s compiler section).
 
 ## Naming
@@ -46,14 +46,14 @@ Pipe the output through `head` or `grep`; for a big overlay, use the `boundary-s
 ## Placement
 
 - Overlays go in `src/ovNNN/`. Main goes by library, by link order: the game's own code in `src/system/` (below
-  GFL's block, which starts at `gfl/heap/heap_system.c`, 0x02039a80), Game Freak's library in `src/gfl/` (through `gfl/text/string_sjis.c`),
+  GFL's block, which starts at `gfl/heap/heap_system.c`, 0x02039a80), Game Freak's library in `src/gfl/` (through `gfl/text/text_string_sjis.c`),
   then the libraries built apart from the game, each in `lib/<name>/` with its compiler in `library.toml`: SPL in
   `lib/spl/src/` from 0x02050a40, and later `lib/nitro/` and `lib/nnsys/` (headers only so far). `grep -E '^(src|lib)/'
   config/b2_us/arm9/delinks.txt` shows the current files. Headers mirror these under `include/` and
   `lib/<name>/include/`. A library's private header stays with its sources (`lib/spl/src/spl_internal.h`).
 - A header is named after the original file that owns its declarations, or after swan's header for it.
 - When the evidence for which library a file belongs to is ambiguous (the user once asked "wouldn't that be gfl
-  though?" about `system/ui/print_system.c`), state the evidence, such as its address against GFL's block and the strings, when you
+  though?" about `system/ui/ui_print_system.c`), state the evidence, such as its address against GFL's block and the strings, when you
   place it. Ask only if there is no evidence either way.
 
 ## White 2

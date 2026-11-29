@@ -56,7 +56,7 @@ which is evidence its authors did: DS Protect's emulator checks (`dsprot_detect.
 with `goto end` to `return code * 0xbf`, as pret's pokeheartgold has an older DS Protect's MAC check
 (`lib/dsprot/src/mac_owner.c`) jump to `EXIT`. Mark such a `goto` with `// style-ok: goto-return` and the evidence. The
 user chose this on 2026-10-19. A `do { ... } while (0)` is fine as a macro's body, or as a breakable block with code and
-locals between its `break`s (`battle/server_flow.c`), never as a wrapper around one statement.
+locals between its `break`s (`battle/battle_server_flow.c`), never as a wrapper around one statement.
 
 **Checked:** a `goto` whose label is followed by nothing but a `return` or the function's end.
 
@@ -280,7 +280,7 @@ decomps; fixed values, sizes and magic numbers are `#define`s. The SDK's own enu
 under `-enum int` an enum is a signed `int` (section 14), so a `u8` field keeps `u8` and takes the enum's constants.
 
 ```c
-/* Wrong, in field_player_grid.c and gfl/g3d.h */
+/* Wrong, in field_player_grid.c and gfl/gfl_g3d.h */
 #define GRID_COMMAND_NONE 0
 #define GRID_COMMAND_IDLE 1
 void GFL_G3DResFree(void *resource); /* whose first line is G3DResource *res = resource; */

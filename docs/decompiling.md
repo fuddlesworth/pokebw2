@@ -10,7 +10,7 @@ Matching is checked per function with [objdiff](https://github.com/encounter/obj
 The current C mismatches and attempted translations still in assembly are tracked in
 [Nonmatching functions](nonmatching-functions.md).
 
-1. Move a range of functions into a source file by adding it to the module's `delinks.txt`, as `communication/world_trade/event_world_trade.c`
+1. Move a range of functions into a source file by adding it to the module's `delinks.txt`, as `communication/world_trade/world_trade_event_world_trade.c`
    is in `config/b2_us/arm9/overlays/ov004/delinks.txt`. Mark it `complete` once all its functions match. Add the
    same entry to `config/w2_us` with White 2's addresses, which `build/version_map.tsv` lists.
 2. Write the C code. objdiff rebuilds the object with ninja whenever a source file changes, and diffs every function
@@ -42,7 +42,7 @@ shows only the hunks of the diff that differ, aligned so that an instruction mor
 after it, which is what makes a long function's diff readable. A function the file defines but the object lacks shows as `not emitted`: MWCC drops a
 `static` function nothing references, such as a callback whose table isn't written yet, so it has not been checked.
 A function the C leaves out entirely doesn't show at all, so compare the count of functions with the original object's
-before marking a file complete: `app/multiboot_parent/multiboot_comm_system.c` (overlay 181) linked without `MBComm_SendParentInfo`, whose callers in
+before marking a file complete: `app/multiboot_parent/multiboot_parent_multiboot_comm_system.c` (overlay 181) linked without `MBComm_SendParentInfo`, whose callers in
 other files then went through a veneer to address 0, which shifted the rest of the overlay.
 
 `tools/decomp/mark_complete.py src/...` enables the C object in every registered version after all functions and data

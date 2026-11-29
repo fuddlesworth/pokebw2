@@ -5,7 +5,7 @@ pack builds the archive from it, which the build does.
     pass_power_data.py dump extract/b2_us/files res/pass_powers
     pass_power_data.py pack res/pass_powers ARCHIVE
 
-The archive's one file is a PassPowerData (save/high_link.h) for each Pass Power, by its number to PASS_POWER_MAX,
+The archive's one file is a PassPowerData (save/save_high_link.h) for each Pass Power, by its number to PASS_POWER_MAX,
 which PassPowerData_Create reads: the levels that unlock it, its price, its name and description, messages of
 res/text/system/pass_powers.txt and monolith_power_info.txt by ID, its PASS_POWER_EFFECT_*, how strong the effect is
 and how long it lasts.
@@ -27,7 +27,7 @@ TEXT = ROOT / "res" / "text" / "system"
 NAMES = TEXT / "pass_powers.txt"  # TEXT_BANK_PASS_POWERS
 INFO = TEXT / "monolith_power_info.txt"  # TEXT_BANK_MONOLITH_POWER_INFO
 POWER = struct.Struct("<BBHHHHBB")  # PassPowerData
-# The effects of save/high_link.h
+# The effects of save/save_high_link.h
 EFFECTS = ["PASS_POWER_EFFECT_ENCOUNTER_UP", "PASS_POWER_EFFECT_ENCOUNTER_DOWN", "PASS_POWER_EFFECT_HATCH",
            "PASS_POWER_EFFECT_BEFRIEND", "PASS_POWER_EFFECT_BARGAIN", "PASS_POWER_EFFECT_HP_RESTORE",
            "PASS_POWER_EFFECT_PP_RESTORE", "PASS_POWER_EFFECT_EXP_UP", "PASS_POWER_EFFECT_EXP_DOWN",

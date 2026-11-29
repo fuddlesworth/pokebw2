@@ -1,0 +1,12 @@
+#ifndef POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_PERSON_MOTHER_H
+#define POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_PERSON_MOTHER_H
+
+#include "types.h"
+#include "communication/xtransceiver/local/local_common.h"
+#include "gfl/heap/heap.h"
+#include "struct_decls.h"
+
+void LocalTvtMother_Setup(LocalTvtPersonFuncs *funcs, LocalTvtMessage *message, MsgData *msgData, GameData *gameData,
+                          HeapID heapId);
+
+#endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_PERSON_MOTHER_H

@@ -1,11 +1,11 @@
 #include "types.h"
 #include "app/box/box.h"
-#include "app/box/main.h"
-#include "app/box/sequence.h"
+#include "app/box/box_main.h"
+#include "app/box/box_sequence.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
-#include "gfl/proc.h"
-#include "gfl/std.h"
-#include "save/box.h"
+#include "save/save_box.h"
 
 // The PC box's proc. The ROM doesn't name this file; it is named after the proc's overlay, box2, since its other files
 // are box2_main.c, box2_seq.c and box2_ui.c

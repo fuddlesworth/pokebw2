@@ -4,64 +4,64 @@
     .data       start:0x021f7ba0 end:0x021f7fc0 kind:data align:32
     .bss        start:0x021f7fc0 end:0x021f7fc0 kind:bss align:32
 
-src/app/battle_recorder/core.c:
+src/app/battle_recorder/battle_recorder_core.c:
     complete
     .text       start:0x021efe80 end:0x021f07b0
     .rodata     start:0x021f70e0 end:0x021f71f0
     .data       start:0x021f7ba0 end:0x021f7bc4
 
-src/app/battle_recorder/proc_system.c:
+src/app/battle_recorder/battle_recorder_proc_system.c:
     complete
     .text       start:0x021f07b0 end:0x021f0aac
     .data       start:0x021f7bc4 end:0x021f7c44
 
-src/app/battle_recorder/button_data.c:
+src/app/battle_recorder/battle_recorder_button_data.c:
     complete
     .text       start:0x021f23f8 end:0x021f26ac
     .rodata     start:0x021f7210 end:0x021f7718
     .data       start:0x021f7d18 end:0x021f7d90
 
-src/app/battle_recorder/button.c:
+src/app/battle_recorder/battle_recorder_button.c:
     complete
     .text       start:0x021f0aac end:0x021f23f8
     .rodata     start:0x021f71f0 end:0x021f7210
     .data       start:0x021f7c44 end:0x021f7d18
 
-src/app/battle_recorder/resource.c:
+src/app/battle_recorder/battle_recorder_resource.c:
     complete
     .text       start:0x021f26ac end:0x021f31f8
     .rodata     start:0x021f7718 end:0x021f7798
     .data       start:0x021f7d90 end:0x021f7e50
 
-src/app/battle_recorder/graphic.c:
+src/app/battle_recorder/battle_recorder_graphic.c:
     complete
     .text       start:0x021f31f8 end:0x021f34e0
     .rodata     start:0x021f7798 end:0x021f7968
     .data       start:0x021f7e50 end:0x021f7e60
 
-src/app/battle_recorder/util.c:
+src/app/battle_recorder/battle_recorder_util.c:
     complete
     .text       start:0x021f34e0 end:0x021f5518
     .rodata     start:0x021f7968 end:0x021f7a0c
     .data       start:0x021f7e60 end:0x021f7ef0
 
-src/app/battle_recorder/fade.c:
+src/app/battle_recorder/battle_recorder_fade.c:
     complete
     .text       start:0x021f5518 end:0x021f5ba8
     .data       start:0x021f7ef0 end:0x021f7efc
 
-src/app/battle_recorder/sidebar.c:
+src/app/battle_recorder/battle_recorder_sidebar.c:
     complete
     .text       start:0x021f5ba8 end:0x021f6264
     .rodata     start:0x021f7a0c end:0x021f7b2c
     .data       start:0x021f7efc end:0x021f7f14
 
-src/app/battle_recorder/net.c:
+src/app/battle_recorder/battle_recorder_net.c:
     complete
     .text       start:0x021f6264 end:0x021f6a5c
     .data       start:0x021f7f14 end:0x021f7f48
 
-src/app/battle_recorder/pokemon_search.c:
+src/app/battle_recorder/battle_recorder_pokemon_search.c:
     complete
     .text       start:0x021f6a5c end:0x021f70e0
     .rodata     start:0x021f7b2c end:0x021f7b90

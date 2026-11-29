@@ -9,7 +9,7 @@ lib/nitro/src/mi/mi_dma_itcm.c:
     complete
     .text       start:0x01ff8bf0 end:0x01ff8c88
 
-src/gfl/graphics/cell_actor_itcm.c:
+src/gfl/graphics/graphics_cell_actor_itcm.c:
     complete
     .text       start:0x01ff8020 end:0x01ff8bf0
 

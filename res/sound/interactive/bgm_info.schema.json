@@ -16,7 +16,7 @@
                     "bgm": { "type": [ "string", "integer" ], "x-constant": "SEQ_", "minimum": 0, "maximum": 65535, "description": "A SEQ_* constant" },
                     "subsystem": {
                         "enum": [ "ISS_SUBSYSTEM_NONE", "ISS_SUBSYSTEM_UNUSED_1", "ISS_SUBSYSTEM_ROAD", "ISS_SUBSYSTEM_CITY", "ISS_SUBSYSTEM_3D_SOUND", "ISS_SUBSYSTEM_DUNGEON", "ISS_SUBSYSTEM_UNUSED_6", "ISS_SUBSYSTEM_SWITCH", "ISS_SUBSYSTEM_ZONE" ],
-                        "description": "The subsystem, of the ISS_SUBSYSTEM_* enum (include/system/iss_sys.h): the road's, the towns' (cities.json), 3D sound (3d_sound.json), the dungeons' (dungeons.json), the BGM switches' (switches.json) or the zones' (zones.json); 1 and 6 have none"
+                        "description": "The subsystem, of the ISS_SUBSYSTEM_* enum (include/system/sound/interactive_sound/interactive_sound_system.h): the road's, the towns' (cities.json), 3D sound (3d_sound.json), the dungeons' (dungeons.json), the BGM switches' (switches.json) or the zones' (zones.json); 1 and 6 have none"
                     }
                 }
             }

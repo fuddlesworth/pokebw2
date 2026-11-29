@@ -2,8 +2,8 @@
 #define POKEBW2_COMMUNICATION_WORLD_TRADE_WORLD_TRADE_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The Global Trade Station

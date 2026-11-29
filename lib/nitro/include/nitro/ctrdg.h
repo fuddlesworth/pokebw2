@@ -37,8 +37,8 @@ void CTRDGi_SendtoPxi(u32 data);
 // one that ignores its words, and sends the ARM7 the first word. The game calls it once, at the start
 void CTRDG_DummyInit(void);
 
-// CTRDG_Init, which OS_Init calls: a weak function of the SDK, which the game replaces (system/machine_use.c) with one
-// that calls CTRDG_DummyInit and leaves the slot unused
+// CTRDG_Init, which OS_Init calls: a weak function of the SDK, which the game replaces (system/system_machine_use.c)
+// with one that calls CTRDG_DummyInit and leaves the slot unused
 void CTRDG_Init(void);
 
 #endif // POKEBW2_NITRO_CTRDG_H

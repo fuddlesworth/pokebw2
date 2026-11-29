@@ -7,7 +7,7 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "musical/dress_up_system.h"
+#include "musical/musical_dress_up_system.h"
 
 // The dressing room's work, whose layout only dup_fitting.c needs
 typedef struct DupFittingWork DupFittingWork;

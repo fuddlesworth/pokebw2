@@ -2,9 +2,9 @@
 #define POKEBW2_FIELD_JOIN_AVENUE_JOIN_AVENUE_H
 
 #include "types.h"
+#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
-#include "gfl/string.h"
-#include "save/join_avenue.h"
+#include "save/save_join_avenue.h"
 #include "struct_decls.h"
 
 // The two hidden-type rows, or the people row with the camera predicate

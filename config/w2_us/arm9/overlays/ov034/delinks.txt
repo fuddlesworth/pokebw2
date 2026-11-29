@@ -4,31 +4,31 @@
     .data       start:0x0217c700 end:0x0217c980 kind:data align:32
     .bss        start:0x0217c980 end:0x0217c980 kind:bss align:32
 
-src/communication/union/oneself.c:
+src/communication/union/union_oneself.c:
     complete
     .text       start:0x02177484 end:0x0217aabc
     .rodata     start:0x0217bf9c end:0x0217c218
     .data       start:0x0217c718 end:0x0217c7d4
 
-src/communication/union/message.c:
+src/communication/union/union_message.c:
     complete
     .text       start:0x0217aabc end:0x0217b6cc
     .rodata     start:0x0217c218 end:0x0217c640
     .data       start:0x0217c7d4 end:0x0217c8f0
 
-src/communication/union/effect.c:
+src/communication/union/union_effect.c:
     complete
     .text       start:0x0217b6cc end:0x0217bcc4
     .rodata     start:0x0217c640 end:0x0217c6bc
     .data       start:0x0217c8f0 end:0x0217c980
 
-src/communication/union/actor.c:
+src/communication/union/union_actor.c:
     complete
     .text       start:0x02176b40 end:0x02177484
     .rodata     start:0x0217bf0c end:0x0217bf9c
     .data       start:0x0217c700 end:0x0217c718
 
-src/communication/union/colosseum_tool.c:
+src/communication/union/union_colosseum_tool.c:
     complete
     .text       start:0x0217bcc4 end:0x0217bf0c
     .rodata     start:0x0217c6bc end:0x0217c6fc

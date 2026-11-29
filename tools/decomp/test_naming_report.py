@@ -133,7 +133,7 @@ class Measurements(unittest.TestCase):
             "    .text       start:0x01ff8000 end:0x01ff939c kind:code align:32\n"
             "    .bss        start:0x01ff93a0 end:0x01ff93a0 kind:bss align:32\n"
             "\n"
-            "src/gfl/graphics/cell_actor_itcm.c:\n"
+            "src/gfl/graphics/graphics_cell_actor_itcm.c:\n"
             "    complete\n"
             "    .text       start:0x01ff8020 end:0x01ff8bf0\n",
             image=b"\x00" * 0x40)

@@ -4,33 +4,33 @@
     .data       start:0x0219ce60 end:0x0219cec0 kind:data align:32
     .bss        start:0x0219cec0 end:0x0219cec0 kind:bss align:32
 
-src/app/ui/print_message.c:
+src/app/ui/ui_print_message.c:
     complete
     .text       start:0x0219a2e4 end:0x0219a478
 
-src/app/ui/message_search.c:
+src/app/ui/ui_message_search.c:
     complete
     .text       start:0x0219a478 end:0x0219a5c4
     .data       start:0x0219ce78 end:0x0219ce84
 
-src/app/ui/scene.c:
+src/app/ui/ui_scene.c:
     complete
     .text       start:0x02199900 end:0x02199ae0
     .data       start:0x0219ce60 end:0x0219ce6c
 
-src/app/ui/touch_bar.c:
+src/app/ui/ui_touch_bar.c:
     complete
     .text       start:0x02199ae0 end:0x0219a2e4
     .rodata     start:0x0219cd58 end:0x0219cde4
     .data       start:0x0219ce6c end:0x0219ce78
 
-src/app/ui/yes_no_menu.c:
+src/app/ui/ui_yes_no_menu.c:
     complete
     .text       start:0x0219a5c4 end:0x0219af5c
     .rodata     start:0x0219cde4 end:0x0219ce24
     .data       start:0x0219ce84 end:0x0219ce94
 
-src/app/ui/frame_list.c:
+src/app/ui/ui_frame_list.c:
     complete
     .text       start:0x0219af5c end:0x0219cd58
     .rodata     start:0x0219ce24 end:0x0219ce50

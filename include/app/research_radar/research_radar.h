@@ -1,8 +1,8 @@
 #ifndef POKEBW2_APP_RESEARCH_RADAR_RESEARCH_RADAR_H
 #define POKEBW2_APP_RESEARCH_RADAR_RESEARCH_RADAR_H
 
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 
 #define OVERLAY_RESEARCH_RADAR_APP OVERLAY_ID(310)
 

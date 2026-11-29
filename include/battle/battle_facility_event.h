@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "tournament/battle_subway/script.h"
+#include "tournament/battle_subway/battle_subway_script.h"
 
 // The party screen for picking the Pokémon to enter, under the regulation of the file. The picked slots go to
 // picked, the screen's choice and result to choice and result, and the Pokémon picked are added to entered

@@ -15,11 +15,11 @@ a rule here changes, change it there too.
   change configs only with the scripts, which update both versions and record what they did:
   `add_source_file.py`, `mark_complete.py`, `rename_symbol.py`, `config_fixes.py`.
 - **One source file per original file**, named in English after the ROM's embedded string (`zukan_toroku_graphic.c` is
-  `app/pokedex/registration_graphic.c`), or descriptively, with the guess said in the header and the commit; never an
+  `app/pokedex/pokedex_registration_graphic.c`), or descriptively, with the guess said in the header and the commit; never an
   overlay number. A file whose name isn't the ROM's says the ROM's in its header (`// The ROM names this file X.`) and
-  in `config/rom_file_names.txt`, which `source_files.py` reads. A file in a feature folder drops the prefix that only
-  repeats the folder (`app/battle_recorder/br_bvdelete_proc.c` is `battle_video_delete_proc.c`), except where dsd needs
-  each object's name unique in its module (`gfl/heap/heap_system.c`). Functions go in address order, and in reverse for
+  in `config/rom_file_names.txt`, which `source_files.py` reads. Every file's name starts with its folder's name
+  (`app/battle_recorder/br_bvdelete_proc.c` is `battle_recorder_battle_video_delete_proc.c`, `field/event/event_fly.c`
+  stays), which also keeps each object's name unique in its module, as dsd needs. Functions go in address order, and in reverse for
   SPL, whose `1.2/base` compiler emits them reversed. `src/` is code built with the game's compiler, by module and
   feature (`src/battle/view/`, `src/field/actor/`), ARM9 main's in `src/gfl/` and `src/system/` and their feature
   folders, mirrored by `include/`. Libraries built apart, with their own compiler, go in `lib/<name>/{include,src}`
@@ -46,7 +46,7 @@ a rule here changes, change it there too.
   NitroSDK's `MTX_Identity43`, the CP15 cache functions or DWC's big-number helpers) is an MWCC `asm` function, said
   to be one in a comment, and assembly the library inlined at several sites (DS Protect's cache flush) is a
   `static inline` with an `asm {}` block, said to be one in a comment. The user chose both. One game function is an
-  `asm` function too: `src/gfl/arc_tool.c`'s `ArchiveMoveImageTop`, whose original build kept a dead store of
+  `asm` function too: `src/gfl/gfl_arc_tool.c`'s `ArchiveMoveImageTop`, whose original build kept a dead store of
   `fimgOffset + 8` back to its stack slot that no installed compiler produces from the C; the maintainer took this
   exception for the last non-matching function on 2026-10-27, and the file says so. A library that is
   hand-written assembly as a whole, whose routines have several entries or names (MSL's runtime, `fp_fastI.s`), is an

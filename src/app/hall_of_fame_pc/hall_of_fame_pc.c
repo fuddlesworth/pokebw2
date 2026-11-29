@@ -1,10 +1,10 @@
 #include "types.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc.h"
-#include "app/hall_of_fame_pc/main.h"
-#include "app/hall_of_fame_pc/sequence.h"
+#include "app/hall_of_fame_pc/hall_of_fame_pc_main.h"
+#include "app/hall_of_fame_pc/hall_of_fame_pc_sequence.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
-#include "gfl/proc.h"
-#include "gfl/std.h"
 
 // The Hall of Fame PC's proc. The ROM doesn't name this file; the name is a guess, after the screen's subject
 

@@ -18,7 +18,7 @@ python3 tools/data/nitro_cells.py check                                         
 (`pokemon_graphics.py`, `trainer_graphics.py`, `graphics_archive.py` and `item_icon_data.py`) pack a file from its JSON
 where it has one, and stop at a file that has both. A JSON that packs to the game's file keeps the game's bytes; an
 edited one is compressed again where the game reads it compressed (`GFL_G2DIOReadNANR` with `TRUE` in
-`src/pml/multi_cell_sprite.c`). `git checkout` of the file, with the JSON removed, undoes `edit`. Run `python3 configure.py`
+`src/pml/pml_multi_cell_sprite.c`). `git checkout` of the file, with the JSON removed, undoes `edit`. Run `python3 configure.py`
 after `edit`, as after adding any source file. A compressed file (`*.nanr.lz11`) is read decompressed, and `pack` writes
 it uncompressed. All 15,343 such files under `res/`, the Pokémon's, the trainers' and the menus', come back byte for
 byte. The trainers' `mcss.bin` has another layout, which this doesn't read.
@@ -28,7 +28,7 @@ byte. The trainers' `mcss.bin` has another layout, which this doesn't read.
 ## How a battle sprite is drawn
 
 Each Pokémon's front and back sprite is a puppet: parts of one image, `front.png` or `back.png`, each moved by its own
-animation. MCSS (`src/pml/multi_cell_sprite.c`) draws it each frame through four files, from the outside in:
+animation. MCSS (`src/pml/pml_multi_cell_sprite.c`) draws it each frame through four files, from the outside in:
 
 ```
 front_multi_animations.nmar   which pose to show, and for how long
@@ -192,7 +192,7 @@ slot share it. A new or edited frame needs no slot.
 ## MCSS files (`*_info.bin`)
 
 The quads that MCSS draws for each cell, and which nodes keep moving while the idle animation stops the others
-(`MCSSBin` in `src/pml/multi_cell_sprite.c`). All values are in 4096ths of a pixel.
+(`MCSSBin` in `src/pml/pml_multi_cell_sprite.c`). All values are in 4096ths of a pixel.
 
 ```json
 {
@@ -225,7 +225,7 @@ The image is 256×128 pixels, so `s` and `t` stay below 1048576 and 524288.
 
 ## The musical's MCSS files (`musical/*_info.bin`)
 
-The Pokémon Musical's older sprites (`MusicalMcssBin` in `musical/multi_cell_sprite.c`): each cell's quads as above, the
+The Pokémon Musical's older sprites (`MusicalMcssBin` in `musical/musical_multi_cell_sprite.c`): each cell's quads as above, the
 marker cells it carries, which aren't drawn but tell the musical where to put the props, and the markers.
 
 | Field | Meaning |

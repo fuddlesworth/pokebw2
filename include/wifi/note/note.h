@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "dwc/dwc.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
 #include "struct_decls.h"
 
 // The Pal Pad (overlay 204), the key item that lists the Wi-Fi friends, registers Friend Codes and shows the player's

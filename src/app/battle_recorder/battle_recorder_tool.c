@@ -5,13 +5,13 @@
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_tool.h"
 #include "constants/battle.h"
+#include "gfl/gfl_std.h"
+#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
-#include "gfl/std.h"
-#include "gfl/string.h"
-#include "pml/pokemon_party.h"
-#include "save/config.h"
-#include "save/player_info.h"
-#include "system/battle_setup.h"
+#include "pml/pml_pokemon_party.h"
+#include "save/save_config.h"
+#include "save/save_player_info.h"
+#include "system/system_battle_setup.h"
 
 // Positions in the movie conversion helpers, independent of BATTLE_REC_CLIENT_* tags; both current callers pass one
 // client

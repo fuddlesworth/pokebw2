@@ -2,9 +2,9 @@
 #define POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_H
 
 #include "types.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
-#include "save/player_info.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
+#include "save/save_player_info.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
 

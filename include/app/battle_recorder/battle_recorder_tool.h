@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "pml/pokemon_party.h"
-#include "save/battle_record.h"
-#include "save/pokestar.h"
+#include "pml/pml_pokemon_party.h"
+#include "save/save_battle_record.h"
+#include "save/save_pokestar.h"
 #include "struct_decls.h"
 
 // The stored data to load; independent of the battle's studio mode

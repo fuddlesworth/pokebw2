@@ -1,16 +1,16 @@
 // The ROM names this file p_status.c.
 #include "app/pokemon_status/pokemon_status.h"
-#include "app/pokemon_status/local.h"
+#include "app/pokemon_status/pokemon_status_local.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
+#include "gfl/gfl_key.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_random.h"
+#include "gfl/gfl_std.h"
+#include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
-#include "gfl/key.h"
-#include "gfl/proc.h"
-#include "gfl/random.h"
-#include "gfl/std.h"
-#include "gfl/ui.h"
-#include "pml/pokemon_party.h"
-#include "system/game_data.h"
+#include "pml/pml_pokemon_party.h"
+#include "system/system_game_data.h"
 
 // The summary screen's process. Started without a parameter, as from a debug menu, it makes one of its own: a party
 // of five test Pokémon, or with X held a box of thirty, some of them empty

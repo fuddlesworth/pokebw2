@@ -37,7 +37,7 @@ static void procError1(void);
 // Whether the test reached its first step; FALSE when it was ended or failed
 static u8 sTestStartPassed;
 
-// A copy of gfl/ui.c's GCTX_HIDIsLidClosed
+// A copy of gfl/gfl_ui.c's GCTX_HIDIsLidClosed
 static BOOL DWCi_IsFold(void) {
     if (PAD_DetectFold()) {
         return TRUE;

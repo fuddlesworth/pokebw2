@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The stadiums' trainers: res/field/stadium/trainers.json",
-    "description": "ARCID_SCRCMD_STADIUM (a/2/0/6), a StadiumTrainerEntry per trainer (include/field/stadium_script.h), which the stadium's script commands load and set NPCs up from (scrcmd_stadium.c). tools/data/stadium_data.py packs it.",
+    "description": "ARCID_SCRCMD_STADIUM (a/2/0/6), a StadiumTrainerEntry per trainer (include/field/script_facility/script_facility_stadium_script.h), which the stadium's script commands load and set NPCs up from (scrcmd_stadium.c). tools/data/stadium_data.py packs it.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "trainers" ],

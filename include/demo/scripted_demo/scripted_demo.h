@@ -2,8 +2,8 @@
 #define POKEBW2_DEMO_SCRIPTED_DEMO_SCRIPTED_DEMO_H
 
 #include "types.h"
-#include "gfl/proc.h"
-#include "gfl/tcb.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_tcb.h"
 
 // The demos the game plays before the title screen, the Game Freak logo and the opening (ov264, cdemo_main.c). The
 // names are ours

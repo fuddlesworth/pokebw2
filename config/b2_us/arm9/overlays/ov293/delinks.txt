@@ -4,46 +4,46 @@
     .data       start:0x021ab360 end:0x021ab420 kind:data align:32
     .bss        start:0x021ab420 end:0x021ab420 kind:bss align:32
 
-src/demo/demo_3d/3d.c:
+src/demo/demo_3d/demo_3d_3d.c:
     complete
     .text       start:0x021a1b20 end:0x021a1ea4
     .rodata     start:0x021a3d6c end:0x021a3d88
     .data       start:0x021ab360 end:0x021ab36c
 
-src/demo/demo_3d/graphic.c:
+src/demo/demo_3d/demo_3d_graphic.c:
     complete
     .text       start:0x021a1ea4 end:0x021a22b4
     .rodata     start:0x021a3d88 end:0x021a3f14
     .data       start:0x021ab36c end:0x021ab380
 
-src/demo/demo_3d/engine.c:
+src/demo/demo_3d/demo_3d_engine.c:
     complete
     .text       start:0x021a22b4 end:0x021a298c
     .rodata     start:0x021a3f14 end:0x021a3f38
     .data       start:0x021ab380 end:0x021ab390
 
-src/demo/demo_3d/data.c:
+src/demo/demo_3d/demo_3d_data.c:
     complete
     .text       start:0x021a298c end:0x021a2ba8
     .rodata     start:0x021a3f38 end:0x021ab230
     .data       start:0x021ab390 end:0x021ab3a0
 
-src/demo/demo_3d/capture.c:
+src/demo/demo_3d/demo_3d_capture.c:
     complete
     .text       start:0x021a2ba8 end:0x021a2db8
     .rodata     start:0x021ab230 end:0x021ab25c
 
-src/demo/demo_3d/command.c:
+src/demo/demo_3d/demo_3d_command.c:
     complete
     .text       start:0x021a2db8 end:0x021a39e4
     .data       start:0x021ab3a0 end:0x021ab3f0
 
-src/demo/demo_3d/command_system.c:
+src/demo/demo_3d/demo_3d_command_system.c:
     complete
     .text       start:0x021a39e4 end:0x021a3c00
     .data       start:0x021ab3f0 end:0x021ab400
 
-src/demo/demo_3d/royal_unova_cruise.c:
+src/demo/demo_3d/demo_3d_royal_unova_cruise.c:
     complete
     .text       start:0x021a3c00 end:0x021a3d6c
     .rodata     start:0x021ab25c end:0x021ab340

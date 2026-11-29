@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A musical program's data: res/musicals/programs/<n>/data.json",
-    "description": "Member 0 of the archive ARCID_MUSICAL_PROGRAM + n (a/1/1/2 to a/1/1/5), the program's MusicalProgramData (src/ov012/musical_program.c), which MusicalSystem_LoadProgramData loads; tools/data/musical_program_data.py packs it with the program's other members.",
+    "description": "Member 0 of the archive ARCID_MUSICAL_PROGRAM + n (a/1/1/2 to a/1/1/5), the program's MusicalProgramData (src/musical/musical_program.c), which MusicalSystem_LoadProgramData loads; tools/data/musical_program_data.py packs it with the program's other members.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "base_program", "points", "bonus", "prop_list", "unk07", "performers" ],

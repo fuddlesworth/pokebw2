@@ -3,19 +3,19 @@
 // weather to the next, at once or over each other. Names from swan (https://github.com/ds-pokemon-hacking/swan,
 // GPL-3.0); the layout is ours
 #include "types.h"
-#include "field/weather/3d_bg.h"
-#include "field/weather/environment.h"
-#include "field/weather/fog.h"
-#include "field/weather/particles.h"
-#include "field/weather/rain.h"
-#include "field/weather/sandstorm.h"
-#include "field/weather/tint.h"
 #include "field/weather/weather.h"
-#include "gfl/graphics/cell_actor.h"
+#include "field/weather/weather_3d_bg.h"
+#include "field/weather/weather_environment.h"
+#include "field/weather/weather_fog.h"
+#include "field/weather/weather_particles.h"
+#include "field/weather/weather_rain.h"
+#include "field/weather/weather_sandstorm.h"
+#include "field/weather/weather_tint.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_tcb.h"
+#include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "gfl/overlay.h"
-#include "gfl/tcb.h"
-#include "system/zone_weather.h"
+#include "system/system_zone_weather.h"
 
 struct FieldWeather {
     Field3DBg *layers[2];

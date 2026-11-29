@@ -1,6 +1,6 @@
 #include "types.h"
 #include "constants/sound.h"
-#include "gfl/sound.h"
+#include "gfl/gfl_sound.h"
 #include "nitro/os.h"
 #include "nnsys/snd.h"
 #include "twl/sndex.h"

@@ -1,12 +1,12 @@
-// The ROM names this file net.c.
+// The ROM names this file net_save.c.
 #include "types.h"
+#include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
-#include "gfl/net/gfl_net.h"
-#include "gfl/net/handle.h"
-#include "gfl/random.h"
-#include "gfl/save/backup_system.h"
-#include "system/game_data.h"
-#include "system/net_save.h"
+#include "gfl/net/net_gfl_net.h"
+#include "gfl/net/net_handle.h"
+#include "gfl/save/save_backup_system.h"
+#include "system/system_game_data.h"
+#include "system/system_net_save.h"
 
 // Saving the game on two machines at once, each waiting for the other between the steps so that both saves end
 // together or not at all. The name is the ROM's string.

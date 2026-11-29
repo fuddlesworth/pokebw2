@@ -4,19 +4,19 @@
     .data       start:0x0219a660 end:0x0219a680 kind:data align:32
     .bss        start:0x0219a680 end:0x0219a680 kind:bss align:32
 
-src/battle/entree_forest_capture/capture.c:
+src/battle/entree_forest_capture/entree_forest_capture_capture.c:
     complete
     .text       start:0x02199900 end:0x021999e8
     .rodata     start:0x0219a57c end:0x0219a588
     .data       start:0x0219a660 end:0x0219a668
 
-src/battle/entree_forest_capture/main.c:
+src/battle/entree_forest_capture/entree_forest_capture_main.c:
     complete
     .text       start:0x021999e8 end:0x02199fd4
     .rodata     start:0x0219a588 end:0x0219a62c
     .data       start:0x0219a668 end:0x0219a674
 
-src/battle/entree_forest_capture/message.c:
+src/battle/entree_forest_capture/entree_forest_capture_message.c:
     complete
     .text       start:0x02199fd4 end:0x0219a57c
     .rodata     start:0x0219a62c end:0x0219a64c

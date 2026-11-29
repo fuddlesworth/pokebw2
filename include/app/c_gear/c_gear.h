@@ -2,7 +2,7 @@
 #define POKEBW2_APP_C_GEAR_C_GEAR_H
 
 #include "types.h"
-#include "gfl/overlay.h"
+#include "gfl/gfl_overlay.h"
 #include "struct_decls.h"
 
 // The C-Gear, the field's touch screen while it is on: overlay 79, named after the ROM's "c_gear_sw.c". Overlay 36's

@@ -4,19 +4,19 @@
     .data       start:0x021c5fe0 end:0x021c6060 kind:data align:32
     .bss        start:0x021c6060 end:0x021c6060 kind:bss align:32
 
-src/wifi/battle_match/graphic.c:
+src/wifi/battle_match/battle_match_graphic.c:
     complete
     .text       start:0x021c25a0 end:0x021c27dc
     .rodata     start:0x021c5d38 end:0x021c5ef4
     .data       start:0x021c5fe0 end:0x021c5ffc
 
-src/wifi/battle_match/view.c:
+src/wifi/battle_match/battle_match_view.c:
     complete
     .text       start:0x021c27dc end:0x021c56cc
     .rodata     start:0x021c5ef4 end:0x021c5fa0
     .data       start:0x021c5ffc end:0x021c6014
 
-src/wifi/battle_match/util.c:
+src/wifi/battle_match/battle_match_util.c:
     complete
     .text       start:0x021c56cc end:0x021c5d38
     .rodata     start:0x021c5fa0 end:0x021c5fd4

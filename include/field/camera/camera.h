@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "field/field_task.h"
-#include "gfl/arc.h"
-#include "gfl/g3d.h"
+#include "gfl/gfl_arc.h"
+#include "gfl/gfl_g3d.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"

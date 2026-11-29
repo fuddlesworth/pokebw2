@@ -3,10 +3,10 @@
 #include "constants/sound.h"
 #include "constants/text_banks.h"
 #include "demo/intro/intro.h"
-#include "gfl/message.h"
-#include "gfl/std.h"
+#include "gfl/gfl_message.h"
+#include "gfl/gfl_std.h"
 #include "nitro/gx.h"
-#include "system/ui/gf_font.h"
+#include "system/ui/ui_gf_font.h"
 
 // The intro's process. ov294 has no file name for this file, which is named after the others (intro_cmd.c and so on)
 

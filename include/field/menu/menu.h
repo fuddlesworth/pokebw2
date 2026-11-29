@@ -2,10 +2,10 @@
 #define POKEBW2_FIELD_MENU_MENU_H
 
 #include "types.h"
-#include "field/app_call.h"
+#include "field/field_app_call.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/game_event.h"
+#include "system/system_game_event.h"
 
 struct FieldMenuWork {
     u16 code;

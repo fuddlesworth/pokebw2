@@ -17,7 +17,7 @@
 #include "dwc/screen.h"
 #include "dwc/soap.h"
 #include "nitro/os.h"
-#include "system/rtc.h"
+#include "system/system_rtc.h"
 #include <ctype.h>
 #include <stdarg.h>
 #include <stddef.h>

@@ -4,50 +4,50 @@
     .data       start:0x021ab780 end:0x021ab7c0 kind:data align:32
     .bss        start:0x021ab7c0 end:0x021ab7c0 kind:bss align:32
 
-src/app/mail/tool.c:
+src/app/mail/mail_tool.c:
     complete
     .text       start:0x021a75a0 end:0x021a771c
     .data       start:0x021ab780 end:0x021ab78c
 
-src/app/mail/system.c:
+src/app/mail/mail_system.c:
     complete
     .text       start:0x021a771c end:0x021a84e4
     .rodata     start:0x021ab004 end:0x021ab0a8
     .data       start:0x021ab78c end:0x021ab798
 
-src/app/mail/view.c:
+src/app/mail/mail_view.c:
     complete
     .text       start:0x021a84e4 end:0x021a8d68
     .rodata     start:0x021ab0a8 end:0x021ab158
     .data       start:0x021ab798 end:0x021ab7a4
 
-src/app/mail/mailbox_sequence.c:
+src/app/mail/mail_mailbox_sequence.c:
     complete
     .text       start:0x021aa188 end:0x021aaefc
     .rodata     start:0x021ab610 end:0x021ab6c8
     .data       start:0x021ab7a4 end:0x021ab7c0
 
-src/app/mail/mailbox.c:
+src/app/mail/mail_mailbox.c:
     complete
     .text       start:0x021a8d68 end:0x021a8de4
     .rodata     start:0x021ab158 end:0x021ab164
 
-src/app/mail/mailbox_main.c:
+src/app/mail/mail_mailbox_main.c:
     complete
     .text       start:0x021a8de4 end:0x021a9740
     .rodata     start:0x021ab164 end:0x021ab2d4
 
-src/app/mail/mailbox_bmp.c:
+src/app/mail/mail_mailbox_bmp.c:
     complete
     .text       start:0x021a9740 end:0x021a9d90
     .rodata     start:0x021ab2d4 end:0x021ab454
 
-src/app/mail/mailbox_obj.c:
+src/app/mail/mail_mailbox_obj.c:
     complete
     .text       start:0x021a9d90 end:0x021aa188
     .rodata     start:0x021ab454 end:0x021ab610
 
-src/app/mail/mailbox_ui.c:
+src/app/mail/mail_mailbox_ui.c:
     complete
     .text       start:0x021aaefc end:0x021ab004
     .rodata     start:0x021ab6c8 end:0x021ab778

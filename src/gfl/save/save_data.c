@@ -1,8 +1,8 @@
 // The ROM names this file savedata.c.
 #include "types.h"
+#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "gfl/save/save_data.h"
-#include "gfl/std.h"
 
 typedef struct {
     u32 gmdataID;

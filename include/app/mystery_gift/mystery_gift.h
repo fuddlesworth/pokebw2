@@ -2,7 +2,7 @@
 #define POKEBW2_APP_MYSTERY_GIFT_MYSTERY_GIFT_H
 
 #include "types.h"
-#include "gfl/proc.h"
+#include "gfl/gfl_proc.h"
 
 // Mystery Gift (ov197, mystery.c)
 extern const GameProcFunctions MYSTERY_GIFT_PROC_FUNCTIONS;

@@ -3,13 +3,13 @@
 
 #include "types.h"
 #include "field/field.h"
-#include "field/script/trainer_script.h"
-#include "field/script_facility/stadium_script.h"
+#include "field/script/script_trainer_script.h"
+#include "field/script_facility/script_facility_stadium_script.h"
+#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
-#include "gfl/string.h"
 #include "struct_decls.h"
-#include "system/game_event.h"
-#include "system/ui/time_icon.h"
+#include "system/system_game_event.h"
+#include "system/ui/ui_time_icon.h"
 
 // What ScriptWork_GetFieldWork returns: the field's message BG system and the field, or NULLs outside the field
 typedef struct {

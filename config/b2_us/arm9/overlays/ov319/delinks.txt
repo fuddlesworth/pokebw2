@@ -9,51 +9,51 @@ src/app/manual/manual.c:
     .text       start:0x0219ce80 end:0x0219d1e0
     .rodata     start:0x0219f6f8 end:0x0219f704
 
-src/app/manual/graphic.c:
+src/app/manual/manual_graphic.c:
     complete
     .text       start:0x0219d1e0 end:0x0219d41c
     .rodata     start:0x0219f704 end:0x0219f810
     .data       start:0x0219f8e0 end:0x0219f8f4
 
-src/app/manual/data.c:
+src/app/manual/manual_data.c:
     complete
     .text       start:0x0219d41c end:0x0219d62c
     .data       start:0x0219f8f4 end:0x0219f904
 
-src/app/manual/common.c:
+src/app/manual/manual_common.c:
     complete
     .text       start:0x0219d62c end:0x0219d838
     .data       start:0x0219f904 end:0x0219f914
 
-src/app/manual/touch_bar.c:
+src/app/manual/manual_touch_bar.c:
     complete
     .text       start:0x0219d838 end:0x0219df70
     .rodata     start:0x0219f810 end:0x0219f8a0
     .data       start:0x0219f914 end:0x0219f928
 
-src/app/manual/list.c:
+src/app/manual/manual_list.c:
     complete
     .text       start:0x0219df70 end:0x0219ebc8
     .rodata     start:0x0219f8a0 end:0x0219f8b0
     .data       start:0x0219f928 end:0x0219f938
 
-src/app/manual/top.c:
+src/app/manual/manual_top.c:
     complete
     .text       start:0x0219ebc8 end:0x0219eff4
     .rodata     start:0x0219f8b0 end:0x0219f8bc
     .data       start:0x0219f938 end:0x0219f948
 
-src/app/manual/category.c:
+src/app/manual/manual_category.c:
     complete
     .text       start:0x0219eff4 end:0x0219f168
     .data       start:0x0219f948 end:0x0219f95c
 
-src/app/manual/title.c:
+src/app/manual/manual_title.c:
     complete
     .text       start:0x0219f168 end:0x0219f388
     .data       start:0x0219f95c end:0x0219f96c
 
-src/app/manual/explain.c:
+src/app/manual/manual_explain.c:
     complete
     .text       start:0x0219f388 end:0x0219f6f8
     .rodata     start:0x0219f8bc end:0x0219f8d8

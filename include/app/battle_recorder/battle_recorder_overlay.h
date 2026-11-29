@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/battle_record.h"
+#include "save/save_battle_record.h"
 #include "struct_decls.h"
 
 // battle_rec_ov.c in overlay 201: what the Global Data Server client and the Battle Recorder do with the loaded battle

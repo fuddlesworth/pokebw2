@@ -4,9 +4,9 @@
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
-#include "gfl/proc.h"
-#include "gfl/string.h"
-#include "save/player_info.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_string.h"
+#include "save/save_player_info.h"
 #include "struct_decls.h"
 
 // The visitors on the floor of the Unity Tower the player is on, which the game data keeps

@@ -3,14 +3,14 @@
 #include "app/party_list/party_list.h"
 #include "app/pokemon_status/pokemon_status.h"
 #include "app/spin_trade/spin_trade.h"
+#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
-#include "gfl/net/gfl_net.h"
-#include "gfl/overlay.h"
-#include "gfl/proc.h"
-#include "gfl/std.h"
-#include "pml/pokemon_party.h"
-#include "system/game_data.h"
-#include "system/save_data/pokedex.h"
+#include "gfl/net/net_gfl_net.h"
+#include "pml/pml_pokemon_party.h"
+#include "system/save_data/save_data_pokedex.h"
+#include "system/system_game_data.h"
 
 // spin_trade.c, which the ROM names: the proc of the Union Room's Spin Trade. It runs the receipt screen, where the
 // group gathers, the party list on which each member picks an Egg, and the main screen with the disc. Names are ours

@@ -3,19 +3,19 @@
 // ROM's own, from GFL_HeapAllocate's file argument. The layouts are ours
 #include "types.h"
 #include "field/camera/camera.h"
-#include "field/weather/3d_bg.h"
-#include "field/weather/environment.h"
-#include "field/weather/fog.h"
 #include "field/weather/weather.h"
-#include "gfl/arc.h"
-#include "gfl/g3d.h"
-#include "gfl/graphics/cell_actor.h"
+#include "field/weather/weather_3d_bg.h"
+#include "field/weather/weather_environment.h"
+#include "field/weather/weather_fog.h"
+#include "gfl/gfl_arc.h"
+#include "gfl/gfl_g3d.h"
+#include "gfl/gfl_sound.h"
+#include "gfl/gfl_std.h"
+#include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "gfl/sound.h"
-#include "gfl/std.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"
-#include "system/sound/field_sound.h"
+#include "system/sound/sound_field_sound.h"
 
 // The weather's graphics, which the particles use
 typedef struct {

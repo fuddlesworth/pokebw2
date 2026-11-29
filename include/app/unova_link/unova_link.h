@@ -2,18 +2,18 @@
 #define POKEBW2_APP_UNOVA_LINK_UNOVA_LINK_H
 
 #include "types.h"
-#include "gfl/graphics/cell_actor.h"
+#include "gfl/gfl_message.h"
+#include "gfl/gfl_proc.h"
+#include "gfl/gfl_string.h"
+#include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "gfl/message.h"
-#include "gfl/proc.h"
-#include "gfl/string.h"
 #include "nitro/fx.h"
-#include "save/player_info.h"
+#include "save/save_player_info.h"
 #include "struct_decls.h"
-#include "system/save_data/memory_link.h"
-#include "system/ui/gf_font.h"
-#include "system/ui/print_system.h"
-#include "system/ui/word_set.h"
+#include "system/save_data/save_data_memory_link.h"
+#include "system/ui/ui_gf_font.h"
+#include "system/ui/ui_print_system.h"
+#include "system/ui/ui_word_set.h"
 
 // Phases of the shared start-scene callback.
 enum {

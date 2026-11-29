@@ -4,19 +4,19 @@
     .data       start:0x021b7320 end:0x021b73c0 kind:data align:32
     .bss        start:0x021b73c0 end:0x021b73c0 kind:bss align:32
 
-src/tournament/world_tournament/download_system.c:
+src/tournament/world_tournament/world_tournament_download_system.c:
     complete
     .text       start:0x021b5d80 end:0x021b60a4
     .rodata     start:0x021b70d4 end:0x021b7120
     .data       start:0x021b7320 end:0x021b7354
 
-src/tournament/world_tournament/download_net_graphic.c:
+src/tournament/world_tournament/world_tournament_download_net_graphic.c:
     complete
     .text       start:0x021b60a4 end:0x021b62f0
     .rodata     start:0x021b7120 end:0x021b72fc
     .data       start:0x021b7354 end:0x021b7370
 
-src/tournament/world_tournament/download_net_util.c:
+src/tournament/world_tournament/world_tournament_download_net_util.c:
     complete
     .text       start:0x021b62f0 end:0x021b70d4
     .rodata     start:0x021b72fc end:0x021b7308

@@ -4,30 +4,30 @@
     .data       start:0x021e7560 end:0x021e75c0 kind:data align:32
     .bss        start:0x021e75c0 end:0x021e75c0 kind:bss align:32
 
-src/tournament/world_tournament/script_command_world_tournament.c:
+src/tournament/world_tournament/world_tournament_script_command_world_tournament.c:
     complete
     .text       start:0x021e5800 end:0x021e5b98
     .rodata     start:0x021e7264 end:0x021e735c
 
-src/tournament/world_tournament/system.c:
+src/tournament/world_tournament/world_tournament_system.c:
     complete
     .text       start:0x021e5b98 end:0x021e6388
     .rodata     start:0x021e735c end:0x021e74f8
     .data       start:0x021e7560 end:0x021e7570
 
-src/tournament/world_tournament/tool.c:
+src/tournament/world_tournament/world_tournament_tool.c:
     complete
     .text       start:0x021e6388 end:0x021e67f4
     .rodata     start:0x021e74f8 end:0x021e753c
     .data       start:0x021e7570 end:0x021e757c
 
-src/tournament/world_tournament/setup.c:
+src/tournament/world_tournament/world_tournament_setup.c:
     complete
     .text       start:0x021e67f4 end:0x021e6b04
     .rodata     start:0x021e753c end:0x021e7548
     .data       start:0x021e757c end:0x021e7588
 
-src/tournament/world_tournament/party.c:
+src/tournament/world_tournament/world_tournament_party.c:
     complete
     .text       start:0x021e6b04 end:0x021e7264
     .data       start:0x021e7588 end:0x021e75c0
