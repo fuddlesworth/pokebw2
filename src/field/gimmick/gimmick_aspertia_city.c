@@ -34,13 +34,13 @@ typedef struct {
     // The picture is wanted on the next update
     BOOL bgWanted;
     BOOL bgLoaded;
-} GimmickWork;
+} AspertiaCityGimmickWork;
 
-static void AspertiaCity_LoadBG(GimmickWork *work);
-static void AspertiaCity_FreeBG(GimmickWork *work);
-static void AspertiaCity_LoadModels(GimmickWork *work);
-static void AspertiaCity_FreeScene(GimmickWork *work);
-static void AspertiaCity_StepAnimations(GimmickWork *work);
+static void AspertiaCity_LoadBG(AspertiaCityGimmickWork *work);
+static void AspertiaCity_FreeBG(AspertiaCityGimmickWork *work);
+static void AspertiaCity_LoadModels(AspertiaCityGimmickWork *work);
+static void AspertiaCity_FreeScene(AspertiaCityGimmickWork *work);
+static void AspertiaCity_StepAnimations(AspertiaCityGimmickWork *work);
 static void AspertiaCity_ShowSeasonModel(FieldExpObjSystem *system, u8 season);
 
 static const G3DSceneAnimationSetup sSpringAnimations[] = { { 1, 0 }, { 2, 0 } };
@@ -70,9 +70,9 @@ static const G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActo
 static const u32 sAnimationCounts[SEASON_COUNT] = { 2, 2, 2, 2 };
 
 void AspertiaCity_Init(Field *field) {
-    GimmickWork *work;
+    AspertiaCityGimmickWork *work;
 
-    Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(GimmickWork));
+    Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(AspertiaCityGimmickWork));
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     work->field = field;
     work->expObj = Field_GetExpObjSystem(field);
@@ -82,7 +82,7 @@ void AspertiaCity_Init(Field *field) {
 }
 
 void AspertiaCity_End(Field *field) {
-    GimmickWork *work;
+    AspertiaCityGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     if (work->bgLoaded == TRUE) {
@@ -93,7 +93,7 @@ void AspertiaCity_End(Field *field) {
 }
 
 void AspertiaCity_Update(Field *field) {
-    GimmickWork *work;
+    AspertiaCityGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     if (work->bgWanted == TRUE) {
@@ -106,7 +106,7 @@ void AspertiaCity_Update(Field *field) {
 
 void AspertiaCity_PlaySeasonModel(GameSystem *gsys) {
     GameData *gameData;
-    GimmickWork *work;
+    AspertiaCityGimmickWork *work;
     u8 season;
 
     gameData = GSYS_GetGameData(gsys);
@@ -124,14 +124,14 @@ void AspertiaCity_PlaySeasonModel(GameSystem *gsys) {
 
 void AspertiaCity_RequestBG(GameSystem *gsys) {
     GameData *gameData;
-    GimmickWork *work;
+    AspertiaCityGimmickWork *work;
 
     gameData = GSYS_GetGameData(gsys);
     work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
     work->bgWanted = TRUE;
 }
 
-static void AspertiaCity_LoadBG(GimmickWork *work) {
+static void AspertiaCity_LoadBG(AspertiaCityGimmickWork *work) {
     HeapID heapId;
     ArcTool *arc;
 
@@ -163,12 +163,12 @@ static void AspertiaCity_LoadBG(GimmickWork *work) {
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
 }
 
-static void AspertiaCity_FreeBG(GimmickWork *work) {
+static void AspertiaCity_FreeBG(AspertiaCityGimmickWork *work) {
     GFL_BGSystemReleaseBG(GIMMICK_BG);
 }
 
 // Loads the four models, hidden and with their animations stopped at their first frame
-static void AspertiaCity_LoadModels(GimmickWork *work) {
+static void AspertiaCity_LoadModels(AspertiaCityGimmickWork *work) {
     SRTMatrix *matrix;
     FieldExpObjAnim *anm;
     int i;
@@ -193,11 +193,11 @@ static void AspertiaCity_LoadModels(GimmickWork *work) {
     }
 }
 
-static void AspertiaCity_FreeScene(GimmickWork *work) {
+static void AspertiaCity_FreeScene(AspertiaCityGimmickWork *work) {
     FieldExpObj_FreeScene(work->expObj, 0);
 }
 
-static void AspertiaCity_StepAnimations(GimmickWork *work) {
+static void AspertiaCity_StepAnimations(AspertiaCityGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->expObj);
 }
 

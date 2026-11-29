@@ -36,13 +36,6 @@ struct RegionalPokedexAwardGraphic {
     TCB *vblankTask;
 };
 
-typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} RegionalPokedexAwardBGSetup;
-
 static void RegionalPokedexAwardGraphic_VBlank(TCB *tcb, void *data);
 static void RegionalPokedexAwardBG_Init(RegionalPokedexAwardBG *bg, HeapID heapId);
 static void RegionalPokedexAwardBG_Free(RegionalPokedexAwardBG *bg);

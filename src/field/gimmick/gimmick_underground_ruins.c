@@ -13,14 +13,14 @@
 typedef struct {
     FieldExpObjSystem *expObj;
     Field *field;
-} GimmickWork;
+} UndergroundRuinsGimmickWork;
 
 // The actors 1 to 4 are the models the scripts show one of, and this one is shown to begin with
 #define ACTOR_DEFAULT_MODEL 4
 
-static void UndergroundRuins_LoadScene(GimmickWork *work);
-static void UndergroundRuins_FreeScene(GimmickWork *work);
-static void UndergroundRuins_StepAnimations(GimmickWork *work);
+static void UndergroundRuins_LoadScene(UndergroundRuinsGimmickWork *work);
+static void UndergroundRuins_FreeScene(UndergroundRuinsGimmickWork *work);
+static void UndergroundRuins_StepAnimations(UndergroundRuinsGimmickWork *work);
 
 static const G3DSceneAnimationSetup sAnimations[] = { { 1, 0 } };
 
@@ -41,9 +41,9 @@ static const G3DSceneActorSetup sActors[] = {
 static const G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NELEMS(sActors) };
 
 void UndergroundRuins_Init(Field *field) {
-    GimmickWork *work;
+    UndergroundRuinsGimmickWork *work;
 
-    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(GimmickWork));
+    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(UndergroundRuinsGimmickWork));
     work = Field_GetGimmickWorkBlock(field, 1);
     work->field = field;
     work->expObj = Field_GetExpObjSystem(field);
@@ -61,7 +61,7 @@ void UndergroundRuins_Update(Field *field) {
 
 void UndergroundRuins_ShowModel(GameSystem *gsys, u8 model) {
     GameData *gameData;
-    GimmickWork *work;
+    UndergroundRuinsGimmickWork *work;
 
     gameData = GSYS_GetGameData(gsys);
     work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), 1);
@@ -74,7 +74,7 @@ void UndergroundRuins_ShowModel(GameSystem *gsys, u8 model) {
 
 void UndergroundRuins_SetAnimEnd(GameSystem *gsys, u16 atEnd) {
     GameData *gameData;
-    GimmickWork *work;
+    UndergroundRuinsGimmickWork *work;
     FieldExpObjAnim *anm;
     fx32 lastFrame;
     int i;
@@ -95,7 +95,7 @@ void UndergroundRuins_SetAnimEnd(GameSystem *gsys, u16 atEnd) {
 
 void UndergroundRuins_PlayAnim(GameSystem *gsys, u16 forward) {
     GameData *gameData;
-    GimmickWork *work;
+    UndergroundRuinsGimmickWork *work;
     int i;
     FieldExpObjAnim *anm;
 
@@ -114,7 +114,7 @@ void UndergroundRuins_PlayAnim(GameSystem *gsys, u16 forward) {
     }
 }
 
-static void UndergroundRuins_LoadScene(GimmickWork *work) {
+static void UndergroundRuins_LoadScene(UndergroundRuinsGimmickWork *work) {
     SRTMatrix *matrix;
     int i;
 
@@ -148,10 +148,10 @@ static void UndergroundRuins_LoadScene(GimmickWork *work) {
     }
 }
 
-static void UndergroundRuins_FreeScene(GimmickWork *work) {
+static void UndergroundRuins_FreeScene(UndergroundRuinsGimmickWork *work) {
     FieldExpObj_FreeScene(work->expObj, 0);
 }
 
-static void UndergroundRuins_StepAnimations(GimmickWork *work) {
+static void UndergroundRuins_StepAnimations(UndergroundRuinsGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->expObj);
 }

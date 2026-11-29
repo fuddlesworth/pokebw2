@@ -54,11 +54,6 @@ enum {
     TRGRA_FILE_COUNT,
 };
 
-typedef struct {
-    u8 x;
-    u8 y;
-} SpindaSpotPixel;
-
 static void PokemonGraphic_ImageToCellChars(NNSG2dCharacterData *chars, HeapID heapId);
 static void PokemonGraphic_DrawSpindaSpots(NNSG2dCharacterData *chars, u32 personality);
 static void GetPokemonDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL rare, u32 dir, BOOL egg, u32 *base,

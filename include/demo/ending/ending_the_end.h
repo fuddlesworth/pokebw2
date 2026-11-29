@@ -4,6 +4,7 @@
 // The end screen after the credits. The ROM names the_end_graphic.c; the_end.c, the proc file before it, is a guess
 
 #include "types.h"
+#include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "gfl/task/task_gf_overlay.h"
 #include "gfl/task/task_proc_system.h"
@@ -21,5 +22,12 @@ extern const GameProcFunctions THE_END_PROC_FUNCTIONS;
 TheEndGraphic *TheEndGraphic_Create(u32 layout, HeapID heapId);
 void TheEndGraphic_Free(TheEndGraphic *graphic);
 void TheEndGraphic_Update(TheEndGraphic *graphic);
+
+typedef struct {
+    u32 bg;
+    BGSetup setup;
+    u32 mode;
+    u32 enabled;
+} TheEndBGSetup;
 
 #endif // POKEBW2_DEMO_ENDING_ENDING_THE_END_H

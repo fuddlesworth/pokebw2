@@ -15,4 +15,9 @@ void PokestarSelectScreenGraphic_Free(PokestarSelectScreenGraphic *graphic);
 void PokestarSelectScreenGraphic_Update(PokestarSelectScreenGraphic *graphic);
 CellActorUnit *PokestarSelectScreenGraphic_GetCellActorUnit(PokestarSelectScreenGraphic *graphic);
 
+typedef struct {
+    // The BG system's state: never read or written
+    u32 state;
+} PokestarSelectScreenBG;
+
 #endif // POKEBW2_POKESTAR_POKESTAR_SELECT_SCREEN_GRAPHIC_H

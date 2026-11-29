@@ -36,13 +36,6 @@ enum {
 };
 
 typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} SubwayMapBGSetup;
-
-typedef struct {
     u16 heapId;
     SubwayMapParam *param;
     SubwayMapGraphic *graphic;

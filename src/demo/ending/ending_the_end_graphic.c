@@ -34,13 +34,6 @@ struct TheEndGraphic {
     TCB *vblankTask;
 };
 
-typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} TheEndBGSetup;
-
 static void TheEndGraphic_VBlank(TCB *tcb, void *data);
 static void TheEndBG_Init(TheEndBG *bg, HeapID heapId);
 static void TheEndBG_Free(TheEndBG *bg);

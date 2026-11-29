@@ -80,14 +80,14 @@ typedef struct {
     u32 kind;
     // The task of the Pokémon the splash follows, or NULL
     FieldEffectTask *parent;
-} SplashTaskParams;
+} SurfPokemonSplashTaskParams;
 
 typedef struct {
     VecFx32 offset;
     BOOL animEnded;
     u16 objIdx;
-    SplashTaskParams params;
-} SplashTask;
+    SurfPokemonSplashTaskParams params;
+} SurfPokemonSplashTask;
 
 static void FieldEffectSurfPokemon_LoadResources(FieldEffectSurfPokemon *surfPokemon);
 static void FieldEffectSurfPokemon_FreeResources(FieldEffectSurfPokemon *surfPokemon);
@@ -109,7 +109,7 @@ static void FieldEffectSurfPokemonSplash_Draw(FieldEffectTask *task, void *work)
 
 // clang-format off
 static const FieldEffectTaskVTable SPLASH_TASK_VTABLE = {
-    sizeof(SplashTask),
+    sizeof(SurfPokemonSplashTask),
     FieldEffectSurfPokemonSplash_Init,
     FieldEffectSurfPokemonSplash_Exit,
     FieldEffectSurfPokemonSplash_Update,
@@ -657,7 +657,7 @@ static void FieldEffectSurfPokemonSplash_FreeResources(FieldEffectSurfPokemonSpl
 }
 
 FieldEffectTask *FieldEffectSurfPokemonSplash_StartOnEffect(FieldEffects *effects, u32 kind, FieldEffectTask *parent) {
-    SplashTaskParams params;
+    SurfPokemonSplashTaskParams params;
 
     params.splash = FieldEffects_GetHandleData(effects, FIELD_EFFECT_SURF_POKEMON_SPLASH);
     params.kind = kind;
@@ -667,7 +667,7 @@ FieldEffectTask *FieldEffectSurfPokemonSplash_StartOnEffect(FieldEffects *effect
 }
 
 FieldEffectTask *FieldEffectSurfPokemonSplash_StartAtPosition(FieldEffects *effects, u32 kind, const VecFx32 *pos) {
-    SplashTaskParams params;
+    SurfPokemonSplashTaskParams params;
 
     params.splash = FieldEffects_GetHandleData(effects, FIELD_EFFECT_SURF_POKEMON_SPLASH);
     params.kind = kind;
@@ -678,7 +678,7 @@ FieldEffectTask *FieldEffectSurfPokemonSplash_StartAtPosition(FieldEffects *effe
 
 BOOL FieldEffectSurfPokemonSplash_IsFinished(FieldEffectTask *task) {
     if (task != NULL) {
-        SplashTask *splashTask = FieldEffects_GetObjectWork(task);
+        SurfPokemonSplashTask *splashTask = FieldEffects_GetObjectWork(task);
 
         return splashTask->animEnded;
     }
@@ -686,8 +686,8 @@ BOOL FieldEffectSurfPokemonSplash_IsFinished(FieldEffectTask *task) {
 }
 
 static void FieldEffectSurfPokemonSplash_Init(FieldEffectTask *task, void *work) {
-    SplashTask *splashTask = work;
-    SplashTaskParams *params = FieldEffects_GetObjectParam(task);
+    SurfPokemonSplashTask *splashTask = work;
+    SurfPokemonSplashTaskParams *params = FieldEffects_GetObjectParam(task);
     FieldG3DObjSystem *objSystem;
 
     splashTask->params = *params;
@@ -725,7 +725,7 @@ static void FieldEffectSurfPokemonSplash_Init(FieldEffectTask *task, void *work)
 }
 
 static void FieldEffectSurfPokemonSplash_Exit(FieldEffectTask *task, void *work) {
-    SplashTask *splashTask = work;
+    SurfPokemonSplashTask *splashTask = work;
 
     FieldG3DObjSystem_FreeObj(FieldEffects_GetFieldMapData(splashTask->params.splash->effects), splashTask->objIdx);
 }
@@ -733,7 +733,7 @@ static void FieldEffectSurfPokemonSplash_Exit(FieldEffectTask *task, void *work)
 // Play the animation, once for kind 0 and over and over for the others, and follow the Pokémon
 static void FieldEffectSurfPokemonSplash_Update(FieldEffectTask *task, void *work) {
     VecFx32 pos;
-    SplashTask *splashTask = work;
+    SurfPokemonSplashTask *splashTask = work;
     FieldG3DObjSystem *objSystem;
 
     if (splashTask->animEnded == TRUE && splashTask->params.endWithAnim == TRUE) {
@@ -758,7 +758,7 @@ static void FieldEffectSurfPokemonSplash_Update(FieldEffectTask *task, void *wor
 }
 
 static void FieldEffectSurfPokemonSplash_Draw(FieldEffectTask *task, void *work) {
-    SplashTask *splashTask = work;
+    SurfPokemonSplashTask *splashTask = work;
     SRTMatrix *transform = FieldG3DObjSystem_GetObjTransform(
         FieldEffects_GetFieldMapData(splashTask->params.splash->effects), splashTask->objIdx);
 

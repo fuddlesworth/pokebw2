@@ -116,7 +116,7 @@ typedef struct {
     fx32 speed;
     u16 time;
     u8 lastFrame;
-} LiftWork;
+} ActionCommandLiftWork;
 
 // The work of a move that shifts the model while a sound plays
 typedef struct {
@@ -2150,7 +2150,7 @@ static BOOL FieldActionCommandTCB_Dash2FMove(FieldActor *actor) {
 }
 
 static BOOL FieldActionCommandTCB_FlyUpInit(FieldActor *actor) {
-    LiftWork *work = FieldActor_InitMoveCommandWork(actor, 0x10);
+    ActionCommandLiftWork *work = FieldActor_InitMoveCommandWork(actor, 0x10);
     work->speed = 0x2000;
     work->time = 0;
     work->lastFrame = 0;
@@ -2160,7 +2160,7 @@ static BOOL FieldActionCommandTCB_FlyUpInit(FieldActor *actor) {
 }
 
 static BOOL FieldActionCommandTCB_FlyUpMove(FieldActor *actor) {
-    LiftWork *work = FieldActor_GetMoveCommandWork(actor);
+    ActionCommandLiftWork *work = FieldActor_GetMoveCommandWork(actor);
     u16 anim;
     u16 step;
     if (RailActorAnim_GetBillboardActorAnimTypeA(actor, &anim, &step) != TRUE) {

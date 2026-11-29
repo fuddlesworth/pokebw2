@@ -40,4 +40,11 @@ void BGFont_PrintString(BGFont *bgFont, const StringBuf *str);
 void BGFont_SetVisible(BGFont *bgFont, BOOL visible);
 void BGFont_SetPalette(BGFont *bgFont, u8 palette);
 
+typedef struct {
+    BGFontWindow window;
+    u32 messageDataIndex;
+    u32 stringId;
+    BOOL centered;
+} BGFontEntry;
+
 #endif // POKEBW2_APP_RESEARCH_RADAR_RESEARCH_RADAR_BG_FONT_H

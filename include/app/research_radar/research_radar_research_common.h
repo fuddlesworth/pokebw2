@@ -85,4 +85,33 @@ void ResearchCommon_SetForceExit(ResearchCommon *common);
 #define RESEARCH_RADAR_BG_SUB_TEXT 7
 #define RESEARCH_RADAR_BG_SUB_TITLE 6
 
+// A bitmap shown as an actor, with the text drawn into it, over a picture loaded from an archive when hasBase is set
+typedef struct {
+    u32 width;
+    u32 height;
+    u32 tileSize;
+    u32 messageDataIndex;
+    u32 stringId;
+    u32 textX;
+    u32 textY;
+    u8 letterColor;
+    u8 shadowColor;
+    u8 backColor;
+    u32 arcId;
+    u32 fileId;
+    BOOL hasBase;
+} BitmapEntry;
+
+// The actor of a bitmap: where it is, and its palette resource and offset
+typedef struct {
+    s16 x;
+    s16 y;
+    u32 palette;
+    u32 paletteOffset;
+    u8 priority;
+    u8 bgPriority;
+    u16 surface;
+    u32 vramType;
+} BmpOamEntry;
+
 #endif // POKEBW2_APP_RESEARCH_RADAR_RESEARCH_RADAR_RESEARCH_COMMON_H

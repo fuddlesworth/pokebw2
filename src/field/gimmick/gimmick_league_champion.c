@@ -4,6 +4,7 @@
 #include "field/camera/camera.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_league_champion.h"
+#include "field/gimmick/gimmick_pokemon_league_gimmicks.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/map/map_expansion_obj.h"
@@ -42,25 +43,6 @@ typedef struct {
     Field *field;
     ChampionRoomState *state;
 } ChampionRoomWork;
-
-// A shake of the camera's target up and down
-typedef struct {
-    s16 amplitude;
-    u8 count;
-    u32 period;
-    u32 frame;
-    // Frames to wait before it starts
-    s16 delay;
-} CameraShake;
-
-typedef struct {
-    Field *field;
-    FieldCamera *camera;
-    u32 state;
-    CameraShake shake;
-    const VecFx32 *bind;
-    const VecFx32 *refBind;
-} CameraShakeTaskWork;
 
 static void GimmickChampion_ShowSavedState(ChampionRoomWork *work);
 static void GimmickChampion_Init(ChampionRoomWork *work);

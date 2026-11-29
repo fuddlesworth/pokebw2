@@ -113,13 +113,6 @@ struct ResearchTop {
     u32 next;
 };
 
-typedef struct {
-    BGFontWindow window;
-    u32 messageDataIndex;
-    u32 stringId;
-    BOOL centered;
-} BGFontEntry;
-
 static void ResearchTop_SequenceSetup(ResearchTop *work);
 static void ResearchTop_SequenceTouch(ResearchTop *work);
 static void ResearchTop_SequenceCursor(ResearchTop *work);

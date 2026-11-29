@@ -67,13 +67,6 @@ enum {
 };
 
 typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} TrialHouseAwardBGSetup;
-
-typedef struct {
     u8 bg;
     u8 x;
     u8 y;

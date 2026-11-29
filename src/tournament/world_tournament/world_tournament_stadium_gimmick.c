@@ -41,12 +41,12 @@ typedef struct {
     NNSG2dPaletteData *palette;
     void *characterFile;
     void *paletteFile;
-} GimmickWork;
+} StadiumGimmickWork;
 
 // The data of the tasks that draw the portraits and then show them
 typedef struct {
     u16 state;
-    GimmickWork *work;
+    StadiumGimmickWork *work;
 } PortraitTaskData;
 
 enum {
@@ -82,33 +82,33 @@ enum {
     PORTRAIT_END = 3,
 };
 
-static void WorldTournamentStadiumGimmick_LoadMainScene(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_FreeScenes(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_UpdateAnimations(GimmickWork *work);
+static void WorldTournamentStadiumGimmick_LoadMainScene(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_FreeScenes(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_UpdateAnimations(StadiumGimmickWork *work);
 static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, u16 actor, s32 animCount, VecFx32 pos);
 static void WorldTournamentStadiumGimmick_StartAnim(FieldExpObjSystem *expObj, u16 actor, u16 anm, BOOL looped);
-static void WorldTournamentStadiumGimmick_StartAnmsActor11(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_StartAnmsActor12(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_StartAnmsActor13(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_StartAnmsActor14(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_ShowActor4(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_AddNamesTask(GimmickWork *work, u32 mode);
-static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font *font, u32 plate, StringBuf *name,
-                                                        u16 heapId);
-static void WorldTournamentStadiumGimmick_DrawPortrait(GimmickWork *work, u32 mode, u16 file);
-static void WorldTournamentStadiumGimmick_AddPortraitsTask(GimmickWork *work);
+static void WorldTournamentStadiumGimmick_StartAnmsActor11(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_StartAnmsActor12(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_StartAnmsActor13(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_StartAnmsActor14(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_ShowActor4(StadiumGimmickWork *work);
+static void WorldTournamentStadiumGimmick_AddNamesTask(StadiumGimmickWork *work, u32 mode);
+static void WorldTournamentStadiumGimmick_DrawNamePlate(StadiumGimmickWork *work, Font *font, u32 plate,
+                                                        StringBuf *name, u16 heapId);
+static void WorldTournamentStadiumGimmick_DrawPortrait(StadiumGimmickWork *work, u32 mode, u16 file);
+static void WorldTournamentStadiumGimmick_AddPortraitsTask(StadiumGimmickWork *work);
 static BOOL WorldTournamentStadiumGimmick_PortraitsTask(void *data);
-static void WorldTournamentStadiumGimmick_AddPortraitTask(GimmickWork *work);
+static void WorldTournamentStadiumGimmick_AddPortraitTask(StadiumGimmickWork *work);
 static BOOL WorldTournamentStadiumGimmick_PortraitTask(void *data);
 static u32 WorldTournamentStadiumGimmick_GetTexAddr(const NNSG3dResTex *tex, const NNSG3dResDictTexData *texData);
 static u32 WorldTournamentStadiumGimmick_GetPlttAddr(const NNSG3dResTex *tex, const NNSG3dResDictPlttData *plttData);
 static void WorldTournamentStadiumGimmick_MakeResourceName(NNSG3dResName *resourceName, const char *name);
 static u32 WorldTournamentStadiumGimmick_FindTexAddr(const NNSG3dResTex *tex, const char *name);
 static u32 WorldTournamentStadiumGimmick_FindPlttAddr(const NNSG3dResTex *tex, const char *name);
-static void WorldTournamentStadiumGimmick_LoadPortrait(GimmickWork *work, G3DResource *texResource, const char *texName,
-                                                       const char *plttName, u16 file, u16 heapId);
-static void WorldTournamentStadiumGimmick_LoadSinglePortraitScene(GimmickWork *work, u8 position);
-static void WorldTournamentStadiumGimmick_AddEndTask(GimmickWork *work);
+static void WorldTournamentStadiumGimmick_LoadPortrait(StadiumGimmickWork *work, G3DResource *texResource,
+                                                       const char *texName, const char *plttName, u16 file, u16 heapId);
+static void WorldTournamentStadiumGimmick_LoadSinglePortraitScene(StadiumGimmickWork *work, u8 position);
+static void WorldTournamentStadiumGimmick_AddEndTask(StadiumGimmickWork *work);
 static BOOL WorldTournamentStadiumGimmick_EndTask(void *data);
 
 // The animations of the stage's actors (named by actor), the scene 0 setup, and the textures and palettes of the
@@ -161,7 +161,8 @@ static char *sNamePlttNames[3] = { "wbt_name01_pl", "wbt_name02_pl", "wbt_name03
 
 void WorldTournamentStadiumGimmick_Setup(Field *field) {
     GameData *gameData = GSYS_GetGameData(Field_GetGameSystem(field));
-    GimmickWork *work = Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(GimmickWork));
+    StadiumGimmickWork *work =
+        Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(StadiumGimmickWork));
 
     work->heapId = HEAPID_FIELD_MAP;
     work->expObj = Field_GetExpObjSystem(field);
@@ -184,7 +185,7 @@ void WorldTournamentStadiumGimmick_Update(Field *field) {
 // Sets the paired or single name plates and stores the portrait files for their drawing tasks
 void WorldTournamentStadiumGimmick_SetNames(Field *field, u8 mode, StringBuf *name, StringBuf *playerName, u16 file,
                                             u16 playerFile) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
+    StadiumGimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
     HeapID heapId = HEAPID_TAIL(work->heapId);
     Font *font;
 
@@ -208,7 +209,7 @@ void WorldTournamentStadiumGimmick_SetNames(Field *field, u8 mode, StringBuf *na
 }
 
 void WorldTournamentStadiumGimmick_ShowPortraits(Field *field, u8 mode) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
+    StadiumGimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
 
     FieldExpObj_SetActorHidden(work->expObj, 0, 0, TRUE);
     FieldExpObj_SetActorHidden(work->expObj, 0, 1, TRUE);
@@ -228,7 +229,7 @@ void WorldTournamentStadiumGimmick_ShowPortraits(Field *field, u8 mode) {
 
 // Loads scene 2, the portraits' one, with the resources of the fighters of the given position
 void WorldTournamentStadiumGimmick_LoadPortraitScene(Field *field, u8 position, u8 side) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
+    StadiumGimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
     G3DSceneResourceSetup resources[4] = { 0 };
     G3DSceneAnimationSetup anms[3] = { 0 };
     G3DSceneActorSetup actor = { 0 };
@@ -286,7 +287,7 @@ void WorldTournamentStadiumGimmick_LoadPortraitScene(Field *field, u8 position, 
 }
 
 void WorldTournamentStadiumGimmick_PlayIntro(Field *field) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
+    StadiumGimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
     u8 i;
 
     FieldExpObj_SetActorHidden(work->expObj, 0, 5, FALSE);
@@ -302,7 +303,7 @@ void WorldTournamentStadiumGimmick_PlayIntro(Field *field) {
 }
 
 void WorldTournamentStadiumGimmick_SwitchLights(Field *field, u8 which, u8 pair) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
+    StadiumGimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
     u16 hidden;
     u16 shown;
 
@@ -318,7 +319,7 @@ void WorldTournamentStadiumGimmick_SwitchLights(Field *field, u8 which, u8 pair)
 }
 
 void WorldTournamentStadiumGimmick_PlayCrowd(Field *field, u8 which) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
+    StadiumGimmickWork *work = Field_GetGimmickWorkBlock(field, 1);
 
     switch (which) {
     case WORLD_TOURNAMENT_STADIUM_CROWD_ACTOR11:
@@ -338,7 +339,7 @@ void WorldTournamentStadiumGimmick_PlayCrowd(Field *field, u8 which) {
     }
 }
 
-static void WorldTournamentStadiumGimmick_LoadMainScene(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_LoadMainScene(StadiumGimmickWork *work) {
     // Nothing reads it, but 4 bytes of it are in the original's .rodata, before the animation lists
     static const u8 sUnused[4] = { 4, 28, 4, 32 };
     VecFx32 positionA = { 0x170000, 0, 0xa0000 };
@@ -365,7 +366,7 @@ static void WorldTournamentStadiumGimmick_LoadMainScene(GimmickWork *work) {
     WorldTournamentStadiumGimmick_SetupActor(work->expObj, 14, 3, positionB);
 }
 
-static void WorldTournamentStadiumGimmick_FreeScenes(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_FreeScenes(StadiumGimmickWork *work) {
     // Nothing reads it either
     static const G3DSceneAnimationSetup sUnusedAnim[1] = { { 6, 0 } };
     FieldExpObj_FreeScene(work->expObj, 0);
@@ -375,7 +376,7 @@ static void WorldTournamentStadiumGimmick_FreeScenes(GimmickWork *work) {
 }
 
 // Steps the animations and, once the intro of actor 5 is over, loops the one of actor 6 in its place
-static void WorldTournamentStadiumGimmick_UpdateAnimations(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_UpdateAnimations(StadiumGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->expObj);
     if (work->introPlaying == TRUE) {
         if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, 5, 0)) == TRUE) {
@@ -427,29 +428,29 @@ static void WorldTournamentStadiumGimmick_StartAnim(FieldExpObjSystem *expObj, u
     FieldExpObj_SetAnimFrame(expObj, 0, actor, anm, 0);
 }
 
-static void WorldTournamentStadiumGimmick_StartAnmsActor11(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_StartAnmsActor11(StadiumGimmickWork *work) {
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 11, 0, FALSE);
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 11, 1, FALSE);
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 11, 2, FALSE);
 }
 
-static void WorldTournamentStadiumGimmick_StartAnmsActor12(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_StartAnmsActor12(StadiumGimmickWork *work) {
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 12, 0, FALSE);
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 12, 1, FALSE);
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 12, 2, FALSE);
 }
 
-static void WorldTournamentStadiumGimmick_StartAnmsActor13(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_StartAnmsActor13(StadiumGimmickWork *work) {
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 13, 0, FALSE);
 }
 
-static void WorldTournamentStadiumGimmick_StartAnmsActor14(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_StartAnmsActor14(StadiumGimmickWork *work) {
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 14, 0, FALSE);
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 14, 1, FALSE);
     WorldTournamentStadiumGimmick_StartAnim(work->expObj, 14, 2, FALSE);
 }
 
-static void WorldTournamentStadiumGimmick_ShowActor4(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_ShowActor4(StadiumGimmickWork *work) {
     int i;
 
     FieldExpObj_SetActorHidden(work->expObj, 0, 4, FALSE);
@@ -462,7 +463,7 @@ static void WorldTournamentStadiumGimmick_ShowActor4(GimmickWork *work) {
     }
 }
 
-static void WorldTournamentStadiumGimmick_AddNamesTask(GimmickWork *work, u32 mode) {
+static void WorldTournamentStadiumGimmick_AddNamesTask(StadiumGimmickWork *work, u32 mode) {
     switch (mode) {
     case WORLD_TOURNAMENT_STADIUM_NAMES_PLAYER:
     case WORLD_TOURNAMENT_STADIUM_NAMES_OPPONENT:
@@ -475,8 +476,8 @@ static void WorldTournamentStadiumGimmick_AddNamesTask(GimmickWork *work, u32 mo
 }
 
 // Draws a Trainer's name on a plate of scene 0's actors: plates 0 and 1 on actor 1, plate 2 on actor 3
-static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font *font, u32 plate, StringBuf *name,
-                                                        u16 heapId) {
+static void WorldTournamentStadiumGimmick_DrawNamePlate(StadiumGimmickWork *work, Font *font, u32 plate,
+                                                        StringBuf *name, u16 heapId) {
     int x = 0;
     u16 actor;
     G3DTextDrawResource resource;
@@ -501,7 +502,7 @@ static void WorldTournamentStadiumGimmick_DrawNamePlate(GimmickWork *work, Font 
 }
 
 // Draws the portrait of an archive 0x123 file on a face texture
-static void WorldTournamentStadiumGimmick_DrawPortrait(GimmickWork *work, u32 mode, u16 file) {
+static void WorldTournamentStadiumGimmick_DrawPortrait(StadiumGimmickWork *work, u32 mode, u16 file) {
     u16 actor;
     HeapID heapId = HEAPID_TAIL(work->heapId);
     G3DResource *tex;
@@ -523,7 +524,7 @@ static void WorldTournamentStadiumGimmick_DrawPortrait(GimmickWork *work, u32 mo
     GFL_HeapFree(work->paletteFile);
 }
 
-static void WorldTournamentStadiumGimmick_AddPortraitsTask(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_AddPortraitsTask(StadiumGimmickWork *work) {
     HeapID heapId = HEAPID_TAIL(work->heapId);
     FieldTaskManager *manager = Field_GetTaskManager(work->field);
     FieldTask *task = FieldTask_Create(heapId, sizeof(PortraitTaskData), WorldTournamentStadiumGimmick_PortraitsTask);
@@ -536,7 +537,7 @@ static void WorldTournamentStadiumGimmick_AddPortraitsTask(GimmickWork *work) {
 
 static BOOL WorldTournamentStadiumGimmick_PortraitsTask(void *data) {
     PortraitTaskData *task = data;
-    GimmickWork *work = task->work;
+    StadiumGimmickWork *work = task->work;
     FieldExpObjSystem *expObj = work->expObj;
 
     switch (task->state) {
@@ -566,7 +567,7 @@ static BOOL WorldTournamentStadiumGimmick_PortraitsTask(void *data) {
     return FALSE;
 }
 
-static void WorldTournamentStadiumGimmick_AddPortraitTask(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_AddPortraitTask(StadiumGimmickWork *work) {
     HeapID heapId = HEAPID_TAIL(work->heapId);
     FieldTaskManager *manager = Field_GetTaskManager(work->field);
     FieldTask *task = FieldTask_Create(heapId, sizeof(PortraitTaskData), WorldTournamentStadiumGimmick_PortraitTask);
@@ -579,7 +580,7 @@ static void WorldTournamentStadiumGimmick_AddPortraitTask(GimmickWork *work) {
 
 static BOOL WorldTournamentStadiumGimmick_PortraitTask(void *data) {
     PortraitTaskData *task = data;
-    GimmickWork *work = task->work;
+    StadiumGimmickWork *work = task->work;
     FieldExpObjSystem *expObj = work->expObj;
 
     switch (task->state) {
@@ -659,8 +660,9 @@ static u32 WorldTournamentStadiumGimmick_FindPlttAddr(const NNSG3dResTex *tex, c
 
 // Reads the portrait's character and palette, 4 by 4 characters taken from the 28th character of the first four
 // rows, and sends them to the texture and palette in VRAM
-static void WorldTournamentStadiumGimmick_LoadPortrait(GimmickWork *work, G3DResource *texResource, const char *texName,
-                                                       const char *plttName, u16 file, u16 heapId) {
+static void WorldTournamentStadiumGimmick_LoadPortrait(StadiumGimmickWork *work, G3DResource *texResource,
+                                                       const char *texName, const char *plttName, u16 file,
+                                                       u16 heapId) {
     NNSG3dResTex *tex;
     u32 texAddr;
     u32 plttAddr;
@@ -692,7 +694,7 @@ static void WorldTournamentStadiumGimmick_LoadPortrait(GimmickWork *work, G3DRes
 }
 
 // Loads scene 2 with the two actors of a lone portrait (the Trainer's own and a cutscene's)
-static void WorldTournamentStadiumGimmick_LoadSinglePortraitScene(GimmickWork *work, u8 side) {
+static void WorldTournamentStadiumGimmick_LoadSinglePortraitScene(StadiumGimmickWork *work, u8 side) {
     G3DSceneResourceSetup resources[6] = { 0 };
     G3DSceneAnimationSetup anms1[1] = { 0 };
     G3DSceneAnimationSetup anms2[3] = { 0 };
@@ -770,7 +772,7 @@ static void WorldTournamentStadiumGimmick_LoadSinglePortraitScene(GimmickWork *w
     WorldTournamentStadiumGimmick_AddEndTask(work);
 }
 
-static void WorldTournamentStadiumGimmick_AddEndTask(GimmickWork *work) {
+static void WorldTournamentStadiumGimmick_AddEndTask(StadiumGimmickWork *work) {
     HeapID heapId = HEAPID_TAIL(work->heapId);
     FieldTaskManager *manager = Field_GetTaskManager(work->field);
     FieldTask *task = FieldTask_Create(heapId, sizeof(PortraitTaskData), WorldTournamentStadiumGimmick_EndTask);

@@ -77,20 +77,20 @@ typedef struct {
     BGMParams bgmParams;
     s32 bgmVolume;
     PassingSE passingSE;
-} GimmickWork;
+} SkyarrowBridgeGimmickWork;
 
-static void SkyarrowBridge_Init(GimmickWork *work, Field *field);
-static void SkyarrowBridge_LoadWaitRanges(GimmickWork *work);
-static void SkyarrowBridge_LoadBGMParams(GimmickWork *work);
-static void SkyarrowBridge_SaveFrames(GimmickWork *work, Field *field);
-static void SkyarrowBridge_LoadFrames(GimmickWork *work, Field *field);
-static void SkyarrowBridge_StartWait(GimmickWork *work, s32 obj);
-static void SkyarrowBridge_RestartObj(GimmickWork *work, s32 obj);
-static void SkyarrowBridge_ApplyBGMVolume(GimmickWork *work);
-static void SkyarrowBridge_UpdateBGMVolume(GimmickWork *work, Field *field);
-static s32 SkyarrowBridge_GetTargetBGMVolume(GimmickWork *work, Field *field);
-static void SkyarrowBridge_RaiseBGMVolume(GimmickWork *work, s32 target);
-static void SkyarrowBridge_LowerBGMVolume(GimmickWork *work, s32 target);
+static void SkyarrowBridge_Init(SkyarrowBridgeGimmickWork *work, Field *field);
+static void SkyarrowBridge_LoadWaitRanges(SkyarrowBridgeGimmickWork *work);
+static void SkyarrowBridge_LoadBGMParams(SkyarrowBridgeGimmickWork *work);
+static void SkyarrowBridge_SaveFrames(SkyarrowBridgeGimmickWork *work, Field *field);
+static void SkyarrowBridge_LoadFrames(SkyarrowBridgeGimmickWork *work, Field *field);
+static void SkyarrowBridge_StartWait(SkyarrowBridgeGimmickWork *work, s32 obj);
+static void SkyarrowBridge_RestartObj(SkyarrowBridgeGimmickWork *work, s32 obj);
+static void SkyarrowBridge_ApplyBGMVolume(SkyarrowBridgeGimmickWork *work);
+static void SkyarrowBridge_UpdateBGMVolume(SkyarrowBridgeGimmickWork *work, Field *field);
+static s32 SkyarrowBridge_GetTargetBGMVolume(SkyarrowBridgeGimmickWork *work, Field *field);
+static void SkyarrowBridge_RaiseBGMVolume(SkyarrowBridgeGimmickWork *work, s32 target);
+static void SkyarrowBridge_LowerBGMVolume(SkyarrowBridgeGimmickWork *work, s32 target);
 static void PassingSE_Init(PassingSE *se);
 static void PassingSE_Update(PassingSE *se, FieldCamera *camera, FieldPlayer *player);
 
@@ -117,7 +117,7 @@ void SkyarrowBridge_Setup(Field *field) {
     u16 heapId;
     FieldExpObjSystem *system;
     FieldExpObjAnim *anm;
-    GimmickWork *work;
+    SkyarrowBridgeGimmickWork *work;
 
     heapId = Field_GetHeapID(field);
     system = Field_GetExpObjSystem(field);
@@ -126,7 +126,7 @@ void SkyarrowBridge_Setup(Field *field) {
     anm = FieldExpObj_GetAnimInfo(system, 0, 4, 0);
     FieldExpObjAnim_SetPaused(anm, FALSE);
     FieldExpObjAnim_SetLooped(anm, TRUE);
-    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
+    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(SkyarrowBridgeGimmickWork));
     SkyarrowBridge_Init(work, field);
     SkyarrowBridge_LoadFrames(work, field);
     InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 127);
@@ -134,7 +134,7 @@ void SkyarrowBridge_Setup(Field *field) {
 
 void SkyarrowBridge_End(Field *field) {
     s32 i;
-    GimmickWork *work;
+    SkyarrowBridgeGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
     InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 0);
@@ -148,7 +148,7 @@ void SkyarrowBridge_End(Field *field) {
 
 void SkyarrowBridge_Update(Field *field) {
     s32 i;
-    GimmickWork *work;
+    SkyarrowBridgeGimmickWork *work;
     FieldCamera *camera;
     VecFx32 eye;
     VecFx32 target;
@@ -182,7 +182,7 @@ void SkyarrowBridge_Update(Field *field) {
     PassingSE_Update(&work->passingSE, camera, Field_GetPlayer(field));
 }
 
-static void SkyarrowBridge_Init(GimmickWork *work, Field *field) {
+static void SkyarrowBridge_Init(SkyarrowBridgeGimmickWork *work, Field *field) {
     s32 i;
     u16 heapId;
     FieldExpObjSystem *system;
@@ -232,7 +232,7 @@ static void SkyarrowBridge_Init(GimmickWork *work, Field *field) {
     PassingSE_Init(&work->passingSE);
 }
 
-static void SkyarrowBridge_LoadWaitRanges(GimmickWork *work) {
+static void SkyarrowBridge_LoadWaitRanges(SkyarrowBridgeGimmickWork *work) {
     u32 fileIds[OBJ_COUNT] = { 2, 4, 7, 9, 13 };
     s32 i;
     ObjWaitRange *range;
@@ -245,12 +245,12 @@ static void SkyarrowBridge_LoadWaitRanges(GimmickWork *work) {
     }
 }
 
-static void SkyarrowBridge_LoadBGMParams(GimmickWork *work) {
+static void SkyarrowBridge_LoadBGMParams(SkyarrowBridgeGimmickWork *work) {
     GFL_ArcSystemReadRange(&work->bgmParams, ARCID_SKYARROW_BRIDGE, 0, 0, sizeof(BGMParams));
 }
 
 // The gimmick state keeps each object's frame on its curve while the zone is unloaded
-static void SkyarrowBridge_SaveFrames(GimmickWork *work, Field *field) {
+static void SkyarrowBridge_SaveFrames(SkyarrowBridgeGimmickWork *work, Field *field) {
     s32 i;
     s32 *frames;
 
@@ -261,7 +261,7 @@ static void SkyarrowBridge_SaveFrames(GimmickWork *work, Field *field) {
     }
 }
 
-static void SkyarrowBridge_LoadFrames(GimmickWork *work, Field *field) {
+static void SkyarrowBridge_LoadFrames(SkyarrowBridgeGimmickWork *work, Field *field) {
     s32 i;
     s32 *frames;
 
@@ -272,19 +272,19 @@ static void SkyarrowBridge_LoadFrames(GimmickWork *work, Field *field) {
     }
 }
 
-static void SkyarrowBridge_StartWait(GimmickWork *work, s32 obj) {
+static void SkyarrowBridge_StartWait(SkyarrowBridgeGimmickWork *work, s32 obj) {
     work->waits[obj] = work->waitMin[obj] + GFL_RandomLCAlt(work->waitMax[obj] - work->waitMin[obj] + 1);
 }
 
-static void SkyarrowBridge_RestartObj(GimmickWork *work, s32 obj) {
+static void SkyarrowBridge_RestartObj(SkyarrowBridgeGimmickWork *work, s32 obj) {
     FieldSoundEmitter_SetAnimFrame(work->emitters[obj], 0);
 }
 
-static void SkyarrowBridge_ApplyBGMVolume(GimmickWork *work) {
+static void SkyarrowBridge_ApplyBGMVolume(SkyarrowBridgeGimmickWork *work) {
     GFL_SoundBGMSetVolume(work->bgmParams.trackMask, work->bgmVolume);
 }
 
-static void SkyarrowBridge_UpdateBGMVolume(GimmickWork *work, Field *field) {
+static void SkyarrowBridge_UpdateBGMVolume(SkyarrowBridgeGimmickWork *work, Field *field) {
     s32 target;
 
     target = SkyarrowBridge_GetTargetBGMVolume(work, field);
@@ -296,7 +296,7 @@ static void SkyarrowBridge_UpdateBGMVolume(GimmickWork *work, Field *field) {
 }
 
 // Silent at or below the low height, full above the high one, and linear between them
-static s32 SkyarrowBridge_GetTargetBGMVolume(GimmickWork *work, Field *field) {
+static s32 SkyarrowBridge_GetTargetBGMVolume(SkyarrowBridgeGimmickWork *work, Field *field) {
     VecFx32 eye;
     f32 height;
     f32 range;
@@ -313,14 +313,14 @@ static s32 SkyarrowBridge_GetTargetBGMVolume(GimmickWork *work, Field *field) {
     return 127.0f * (height - work->bgmParams.minHeight) / range;
 }
 
-static void SkyarrowBridge_RaiseBGMVolume(GimmickWork *work, s32 target) {
+static void SkyarrowBridge_RaiseBGMVolume(SkyarrowBridgeGimmickWork *work, s32 target) {
     work->bgmVolume += 16;
     if (target < work->bgmVolume) {
         work->bgmVolume = target;
     }
 }
 
-static void SkyarrowBridge_LowerBGMVolume(GimmickWork *work, s32 target) {
+static void SkyarrowBridge_LowerBGMVolume(SkyarrowBridgeGimmickWork *work, s32 target) {
     work->bgmVolume -= 16;
     if (work->bgmVolume < target) {
         work->bgmVolume = target;

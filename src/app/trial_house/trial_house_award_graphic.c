@@ -29,13 +29,6 @@ struct TrialHouseAwardGraphic {
     TCB *vblankTask;
 };
 
-typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} TrialHouseAwardBGSetup;
-
 static void TrialHouseAwardGraphic_VBlank(TCB *tcb, void *data);
 static void TrialHouseAwardBG_Init(TrialHouseAwardBG *bg, HeapID heapId);
 static void TrialHouseAwardBG_Free(TrialHouseAwardBG *bg);

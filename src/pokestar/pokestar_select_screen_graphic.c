@@ -18,11 +18,6 @@
 #define BG_COUNT 8
 
 typedef struct {
-    // The BG system's state: never read or written
-    u32 state;
-} PokestarSelectScreenBG;
-
-typedef struct {
     CellActorUnit *unit;
 } PokestarSelectScreenCellActor;
 

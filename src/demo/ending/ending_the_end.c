@@ -37,13 +37,6 @@ enum {
 };
 
 typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} TheEndBGSetup;
-
-typedef struct {
     u16 heapId;
     TheEndGraphic *graphic;
     Font *font;

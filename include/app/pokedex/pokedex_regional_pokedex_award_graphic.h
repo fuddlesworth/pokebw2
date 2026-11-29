@@ -5,6 +5,7 @@
 // "chihou_zukan_award_graphic.c"
 
 #include "types.h"
+#include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
@@ -14,5 +15,12 @@ RegionalPokedexAwardGraphic *RegionalPokedexAwardGraphic_Create(u32 layout, Heap
 void RegionalPokedexAwardGraphic_Free(RegionalPokedexAwardGraphic *graphic);
 void RegionalPokedexAwardGraphic_Update(RegionalPokedexAwardGraphic *graphic);
 CellActorUnit *RegionalPokedexAwardGraphic_GetCellActorUnit(RegionalPokedexAwardGraphic *graphic);
+
+typedef struct {
+    u32 bg;
+    BGSetup setup;
+    u32 mode;
+    u32 enabled;
+} RegionalPokedexAwardBGSetup;
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_REGIONAL_POKEDEX_AWARD_GRAPHIC_H

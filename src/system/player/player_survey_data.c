@@ -18,14 +18,14 @@ typedef struct {
     u8 firstAnswer;
     // The first bit of the player's answer
     u8 firstBit;
-} SurveyQuestion;
+} SurveyQuestionData;
 
 static const u8 sAnswerMessageIdCounts[SURVEY_QUESTION_COUNT] = {
     2, 2, 2, 2, 2, 2, 2, 3, 3, 2, 3, 3, 4, 2, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 5, 8, 8, 8, 17, 11,
 };
 
 // clang-format off
-static const SurveyQuestion sQuestions[SURVEY_QUESTION_COUNT] = {
+static const SurveyQuestionData sQuestions[SURVEY_QUESTION_COUNT] = {
     { 1, 3, 2, 0, 0 },
     { 0, 3, 2, 2, 2 },
     { 0, 3, 2, 4, 4 },

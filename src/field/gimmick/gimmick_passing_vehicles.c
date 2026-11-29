@@ -43,12 +43,12 @@ typedef struct {
     u32 unused[2];
     // The one that goes up the road, and the one that comes down
     Vehicle vehicles[2];
-} GimmickWork;
+} PassingVehiclesGimmickWork;
 
 static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *playerPosition, Vehicle *vehicle,
                                           fx32 vehicleX, u32 se);
-static void PassingVehicles_PlaceAll(GimmickWork *work, Field *field);
-static void PassingVehicles_PlaceVehicle(GimmickWork *work, Field *field, u32 first, u32 second);
+static void PassingVehicles_PlaceAll(PassingVehiclesGimmickWork *work, Field *field);
+static void PassingVehicles_PlaceVehicle(PassingVehiclesGimmickWork *work, Field *field, u32 first, u32 second);
 
 static const G3DSceneResourceSetup sResources[MODEL_COUNT] = {
     { ARCID_GIMMICK_PASSING_VEHICLES, 0, 0 }, { ARCID_GIMMICK_PASSING_VEHICLES, 1, 0 },
@@ -66,13 +66,13 @@ static G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NE
 
 void PassingVehicles_Init(Field *field) {
     FieldExpObjSystem *expObj;
-    GimmickWork *work;
+    PassingVehiclesGimmickWork *work;
     HeapID heapId;
 
     heapId = Field_GetHeapID(field);
     expObj = Field_GetExpObjSystem(field);
     GameData_GetGimmickState(GSYS_GetGameData(Field_GetGameSystem(field)));
-    Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(GimmickWork));
+    Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(PassingVehiclesGimmickWork));
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     LoadFieldExpandObjData(expObj, &sSceneSetup, 0);
     PassingVehicles_PlaceAll(work, field);
@@ -112,7 +112,7 @@ static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *play
 void PassingVehicles_Update(Field *field) {
     GameData *gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     FieldExpObjSystem *expObj;
-    GimmickWork *work;
+    PassingVehiclesGimmickWork *work;
     FieldSound *sound;
     VecFx32 playerPosition;
     Vehicle *vehicle;
@@ -179,14 +179,14 @@ void PassingVehicles_Update(Field *field) {
     }
 }
 
-static void PassingVehicles_PlaceAll(GimmickWork *work, Field *field) {
+static void PassingVehicles_PlaceAll(PassingVehiclesGimmickWork *work, Field *field) {
     PassingVehicles_PlaceVehicle(work, field, 0, 1);
     PassingVehicles_PlaceVehicle(work, field, 4, 5);
     PassingVehicles_PlaceVehicle(work, field, 8, 9);
 }
 
 // Places a vehicle's models for both lanes, the first model and the one behind it
-static void PassingVehicles_PlaceVehicle(GimmickWork *work, Field *field, u32 first, u32 second) {
+static void PassingVehicles_PlaceVehicle(PassingVehiclesGimmickWork *work, Field *field, u32 first, u32 second) {
     HeapID heapId;
     FieldExpObjSystem *expObj;
     SRTMatrix *matrix;

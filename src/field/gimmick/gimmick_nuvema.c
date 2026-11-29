@@ -18,7 +18,7 @@
 typedef struct {
     BOOL playing;
     BOOL night;
-} GimmickWork;
+} NuvemaGimmickWork;
 
 static GameEventReturnCode GimmickNuvema_WaitEvent(GameEvent *event, u32 *state, void *data);
 
@@ -44,7 +44,7 @@ void GimmickNuvema_Init(Field *field) {
     u32 period;
     FieldExpObjAnim *anm;
     s32 i;
-    GimmickWork *work;
+    NuvemaGimmickWork *work;
     FieldExpObjSystem *system;
     u32 *state;
     GameData *gameData;
@@ -52,7 +52,7 @@ void GimmickNuvema_Init(Field *field) {
     gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     state = GimmickState_GetUserData(GameData_GetGimmickState(gameData), GIMMICK_NUVEMA);
     system = Field_GetExpObjSystem(field);
-    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(GimmickWork));
+    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(NuvemaGimmickWork));
     work = Field_GetGimmickWorkBlock(field, 1);
     work->playing = FALSE;
     period = GetRealTimeDayPeriod(GameData_GetSeason(gameData));
@@ -86,7 +86,7 @@ void GimmickNuvema_End(Field *field) {
 
 void GimmickNuvema_Update(Field *field) {
     FieldExpObjSystem *system;
-    GimmickWork *work;
+    NuvemaGimmickWork *work;
     u32 *state;
 
     system = Field_GetExpObjSystem(field);
@@ -108,7 +108,7 @@ void GimmickNuvema_Update(Field *field) {
 
 void GimmickNuvema_PlayModel(Field *field) {
     s32 i;
-    GimmickWork *work;
+    NuvemaGimmickWork *work;
     FieldExpObjSystem *system;
 
     system = Field_GetExpObjSystem(field);
@@ -130,7 +130,7 @@ GameEvent *GimmickNuvema_CreateWaitEvent(GameSystem *gsys) {
 }
 
 static GameEventReturnCode GimmickNuvema_WaitEvent(GameEvent *event, u32 *state, void *data) {
-    GimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(GameEvent_GetGameSystem(event)), 1);
+    NuvemaGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(GameEvent_GetGameSystem(event)), 1);
 
     if (work->playing) {
         return GAMEEVENT_CONTINUE;

@@ -5,6 +5,7 @@
 // "zenkoku_zukan_award_graphic.c"
 
 #include "types.h"
+#include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
@@ -14,5 +15,12 @@ NationalPokedexAwardGraphic *NationalPokedexAwardGraphic_Create(u32 layout, Heap
 void NationalPokedexAwardGraphic_Free(NationalPokedexAwardGraphic *graphic);
 void NationalPokedexAwardGraphic_Update(NationalPokedexAwardGraphic *graphic);
 CellActorUnit *NationalPokedexAwardGraphic_GetCellActorUnit(NationalPokedexAwardGraphic *graphic);
+
+typedef struct {
+    u32 bg;
+    BGSetup setup;
+    u32 mode;
+    u32 enabled;
+} NationalPokedexAwardBGSetup;
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_NATIONAL_POKEDEX_AWARD_GRAPHIC_H

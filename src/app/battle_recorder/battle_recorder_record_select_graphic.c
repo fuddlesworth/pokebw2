@@ -39,13 +39,6 @@ struct BattleRecordSelectGraphic {
     TCB *vblankTask;
 };
 
-typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} BattleRecordSelectBGSetup;
-
 static void BattleRecordSelectGraphic_VBlank(TCB *tcb, void *data);
 static void BattleRecordSelectBG_Init(BattleRecordSelectBG *bg, HeapID heapId);
 static void BattleRecordSelectBG_Free(BattleRecordSelectBG *bg);

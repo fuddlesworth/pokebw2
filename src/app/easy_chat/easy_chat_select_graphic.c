@@ -15,14 +15,14 @@
 
 typedef struct {
     u32 unused;
-} EasyChatSelectBG;
+} EasyChatSelectGraphicBG;
 
 typedef struct {
     CellActorUnit *unit;
 } EasyChatSelectCellActor;
 
 struct EasyChatSelectGraphic {
-    EasyChatSelectBG bg;
+    EasyChatSelectGraphicBG bg;
     EasyChatSelectCellActor cellActor;
     u32 unused;
     TCB *vblankTask;
@@ -36,10 +36,10 @@ typedef struct {
 } EasyChatSelectBGSetup;
 
 static void EasyChatSelectGraphic_VBlank(TCB *tcb, void *data);
-static void EasyChatSelectGraphic_BGInit(EasyChatSelectBG *bg, HeapID heapId);
-static void EasyChatSelectGraphic_BGExit(EasyChatSelectBG *bg);
-static void EasyChatSelectGraphic_BGMain(EasyChatSelectBG *bg);
-static void EasyChatSelectGraphic_BGVBlank(EasyChatSelectBG *bg);
+static void EasyChatSelectGraphic_BGInit(EasyChatSelectGraphicBG *bg, HeapID heapId);
+static void EasyChatSelectGraphic_BGExit(EasyChatSelectGraphicBG *bg);
+static void EasyChatSelectGraphic_BGMain(EasyChatSelectGraphicBG *bg);
+static void EasyChatSelectGraphic_BGVBlank(EasyChatSelectGraphicBG *bg);
 static void EasyChatSelectGraphic_CellActorInit(EasyChatSelectCellActor *cellActor,
                                                 const BGSystemVRAMConfig *vramConfig, HeapID heapId);
 static void EasyChatSelectGraphic_CellActorExit(EasyChatSelectCellActor *cellActor);
@@ -143,10 +143,10 @@ static void EasyChatSelectGraphic_VBlank(TCB *tcb, void *data) {
     EasyChatSelectGraphic_CellActorVBlank(&graphic->cellActor);
 }
 
-static void EasyChatSelectGraphic_BGInit(EasyChatSelectBG *bg, HeapID heapId) {
+static void EasyChatSelectGraphic_BGInit(EasyChatSelectGraphicBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(EasyChatSelectBG));
+    MI_CpuFill8(bg, 0, sizeof(EasyChatSelectGraphicBG));
     GFL_BGSystemCreate(heapId);
     BmpWindow_InitAllocator(heapId);
     GFL_BGSystemSetLCDConfig(&sEasyChatSelectLCDConfig);
@@ -158,7 +158,7 @@ static void EasyChatSelectGraphic_BGInit(EasyChatSelectBG *bg, HeapID heapId) {
     }
 }
 
-static void EasyChatSelectGraphic_BGExit(EasyChatSelectBG *bg) {
+static void EasyChatSelectGraphic_BGExit(EasyChatSelectGraphicBG *bg) {
     u32 i;
 
     for (i = 0; i < NELEMS(sEasyChatSelectBGSetups); i++) {
@@ -166,13 +166,13 @@ static void EasyChatSelectGraphic_BGExit(EasyChatSelectBG *bg) {
     }
     BmpWindow_FreeAllocator();
     GFL_BGSystemFree();
-    MI_CpuFill8(bg, 0, sizeof(EasyChatSelectBG));
+    MI_CpuFill8(bg, 0, sizeof(EasyChatSelectGraphicBG));
 }
 
-static void EasyChatSelectGraphic_BGMain(EasyChatSelectBG *bg) {
+static void EasyChatSelectGraphic_BGMain(EasyChatSelectGraphicBG *bg) {
 }
 
-static void EasyChatSelectGraphic_BGVBlank(EasyChatSelectBG *bg) {
+static void EasyChatSelectGraphic_BGVBlank(EasyChatSelectGraphicBG *bg) {
     GFL_BGSystemUpdate();
 }
 

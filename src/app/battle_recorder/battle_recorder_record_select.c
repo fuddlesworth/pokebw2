@@ -214,13 +214,6 @@ typedef struct {
 } BattleRecordSelectWork;
 
 typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} BattleRecordSelectBGSetup;
-
-typedef struct {
     u8 bg;
     u8 x;
     u8 y;

@@ -6,6 +6,7 @@
 #include "field/field_grid.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_league_marshal.h"
+#include "field/gimmick/gimmick_pokemon_league_gimmicks.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/map/map_expansion_obj.h"
@@ -75,25 +76,6 @@ typedef struct {
     u16 bounceFrame;
     s16 bounceHeight;
 } PlatformEventWork;
-
-// A shake of the camera's target up and down
-typedef struct {
-    s16 amplitude;
-    u8 count;
-    u32 period;
-    u32 frame;
-    // Frames to wait before it starts
-    s16 delay;
-} CameraShake;
-
-typedef struct {
-    Field *field;
-    FieldCamera *camera;
-    u32 state;
-    CameraShake shake;
-    const VecFx32 *bind;
-    const VecFx32 *refBind;
-} CameraShakeTaskWork;
 
 static void MarshalRoom_ShowSavedState(MarshalRoomWork *work);
 static void MarshalRoom_LoadScene(MarshalRoomWork *work);

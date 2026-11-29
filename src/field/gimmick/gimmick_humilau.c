@@ -21,7 +21,7 @@
 typedef struct {
     FieldExpObjSystem *system;
     Field *field;
-} GimmickWork;
+} HumilauGimmickWork;
 
 typedef struct {
     FieldActor *actor;
@@ -31,9 +31,9 @@ typedef struct {
     VecFx32 end;
 } JumpWork;
 
-static void GimmickHumilau_LoadSplash(GimmickWork *work);
-static void GimmickHumilau_FreeScene(GimmickWork *work);
-static void GimmickHumilau_StepAnimations(GimmickWork *work);
+static void GimmickHumilau_LoadSplash(HumilauGimmickWork *work);
+static void GimmickHumilau_FreeScene(HumilauGimmickWork *work);
+static void GimmickHumilau_StepAnimations(HumilauGimmickWork *work);
 static void GimmickHumilau_PlayActor(FieldExpObjSystem *system, u16 actor);
 static GameEventReturnCode GimmickHumilau_JumpEvent(GameEvent *event, u32 *state, void *data);
 
@@ -60,9 +60,9 @@ static const fx32 sJumpHeights[] = {
 };
 
 void GimmickHumilau_Init(Field *field) {
-    GimmickWork *work;
+    HumilauGimmickWork *work;
 
-    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(GimmickWork));
+    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(HumilauGimmickWork));
     work = Field_GetGimmickWorkBlock(field, 1);
     work->field = field;
     work->system = Field_GetExpObjSystem(field);
@@ -81,7 +81,7 @@ void GimmickHumilau_Update(Field *field) {
 void GimmickHumilau_ShowSplash(GameSystem *gsys, u16 x, u16 y, u16 z) {
     GameData *gameData;
     Field *field;
-    GimmickWork *work;
+    HumilauGimmickWork *work;
     FieldExpObjSystem *system;
     SRTMatrix *matrix;
 
@@ -136,7 +136,7 @@ GameEvent *GimmickHumilau_CreateJumpEvent(GameSystem *gsys, u16 actorId, u16 x, 
     return event;
 }
 
-static void GimmickHumilau_LoadSplash(GimmickWork *work) {
+static void GimmickHumilau_LoadSplash(HumilauGimmickWork *work) {
     u32 i;
     FieldExpObjAnim *anm;
     SRTMatrix *matrix;
@@ -156,11 +156,11 @@ static void GimmickHumilau_LoadSplash(GimmickWork *work) {
     }
 }
 
-static void GimmickHumilau_FreeScene(GimmickWork *work) {
+static void GimmickHumilau_FreeScene(HumilauGimmickWork *work) {
     FieldExpObj_FreeScene(work->system, 0);
 }
 
-static void GimmickHumilau_StepAnimations(GimmickWork *work) {
+static void GimmickHumilau_StepAnimations(HumilauGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->system);
 }
 

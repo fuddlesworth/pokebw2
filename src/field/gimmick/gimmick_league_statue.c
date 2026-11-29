@@ -11,11 +11,11 @@
 
 typedef struct {
     u16 heapId;
-} GimmickWork;
+} LeagueStatueGimmickWork;
 
-void LeagueStatue_LoadScene(GimmickWork *work, Field *field);
-void LeagueStatue_DummyInit(GimmickWork *work, Field *field);
-void LeagueStatue_DummyEnd(GimmickWork *work, Field *field);
+void LeagueStatue_LoadScene(LeagueStatueGimmickWork *work, Field *field);
+void LeagueStatue_DummyInit(LeagueStatueGimmickWork *work, Field *field);
+void LeagueStatue_DummyEnd(LeagueStatueGimmickWork *work, Field *field);
 
 static const G3DSceneAnimationSetup sAnimations01[] = { { 1, 0 } };
 static const G3DSceneAnimationSetup sAnimations08[] = { { 8, 0 }, { 9, 0 } };
@@ -63,17 +63,17 @@ static const VecFx32 sActorPositions[6] = {
 
 void LeagueStatue_Init(Field *field) {
     u16 heapId;
-    GimmickWork *work;
+    LeagueStatueGimmickWork *work;
 
     heapId = Field_GetHeapID(field);
-    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
+    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(LeagueStatueGimmickWork));
     work->heapId = heapId;
     LeagueStatue_LoadScene(work, field);
     LeagueStatue_DummyInit(work, field);
 }
 
 void LeagueStatue_End(Field *field) {
-    GimmickWork *work;
+    LeagueStatueGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
     LeagueStatue_DummyEnd(work, field);
@@ -84,7 +84,7 @@ void LeagueStatue_Update(Field *field) {
     FieldExpObj_StepAllAnimations(Field_GetExpObjSystem(field));
 }
 
-void LeagueStatue_LoadScene(GimmickWork *work, Field *field) {
+void LeagueStatue_LoadScene(LeagueStatueGimmickWork *work, Field *field) {
     EventWork *eventWork;
     FieldExpObjSystem *system;
     SRTMatrix *matrix;
@@ -130,8 +130,8 @@ void LeagueStatue_LoadScene(GimmickWork *work, Field *field) {
     }
 }
 
-void LeagueStatue_DummyInit(GimmickWork *work, Field *field) {
+void LeagueStatue_DummyInit(LeagueStatueGimmickWork *work, Field *field) {
 }
 
-void LeagueStatue_DummyEnd(GimmickWork *work, Field *field) {
+void LeagueStatue_DummyEnd(LeagueStatueGimmickWork *work, Field *field) {
 }

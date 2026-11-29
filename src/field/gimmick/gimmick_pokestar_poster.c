@@ -23,12 +23,12 @@
 typedef struct {
     FieldExpObjSystem *expObj;
     Field *field;
-} GimmickWork;
+} PokestarPosterGimmickWork;
 
-static void PokestarPoster_Init(GimmickWork *work);
-static void PokestarPoster_Free(GimmickWork *work);
-static void PokestarPoster_StepAnimations(GimmickWork *work);
-static void PokestarPoster_LoadPoster(GimmickWork *work, u32 poster);
+static void PokestarPoster_Init(PokestarPosterGimmickWork *work);
+static void PokestarPoster_Free(PokestarPosterGimmickWork *work);
+static void PokestarPoster_StepAnimations(PokestarPosterGimmickWork *work);
+static void PokestarPoster_LoadPoster(PokestarPosterGimmickWork *work, u32 poster);
 static void PokestarPoster_WriteImage(G3DResource *texResource, const char *texName, const char *plttName, u32 image,
                                       HeapID heapId);
 static u32 PokestarPoster_GetTexAddr(const NNSG3dResTex *tex, const NNSG3dResDictTexData *texData);
@@ -51,7 +51,8 @@ static const char *sPosterPlttNames[POSTER_COUNT] = { "c15_poster1_pl", "c15_pos
 
 void GimmickPokestarPoster_Setup(Field *field) {
     int i;
-    GimmickWork *work = Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(GimmickWork));
+    PokestarPosterGimmickWork *work =
+        Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(PokestarPosterGimmickWork));
 
     work->expObj = Field_GetExpObjSystem(field);
     work->field = field;
@@ -70,7 +71,7 @@ void GimmickPokestarPoster_Update(Field *field) {
     PokestarPoster_StepAnimations(Field_GetGimmickWorkBlock(field, 1));
 }
 
-static void PokestarPoster_Init(GimmickWork *work) {
+static void PokestarPoster_Init(PokestarPosterGimmickWork *work) {
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
     {
         VecFx32 position = { FX32_CONST(728), FX32_CONST(16), FX32_CONST(288) };
@@ -84,15 +85,15 @@ static void PokestarPoster_Init(GimmickWork *work) {
     FieldExpObj_SetActorHidden(work->expObj, 0, 0, FALSE);
 }
 
-static void PokestarPoster_Free(GimmickWork *work) {
+static void PokestarPoster_Free(PokestarPosterGimmickWork *work) {
     FieldExpObj_FreeScene(work->expObj, 0);
 }
 
-static void PokestarPoster_StepAnimations(GimmickWork *work) {
+static void PokestarPoster_StepAnimations(PokestarPosterGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->expObj);
 }
 
-static void PokestarPoster_LoadPoster(GimmickWork *work, u32 poster) {
+static void PokestarPoster_LoadPoster(PokestarPosterGimmickWork *work, u32 poster) {
     HeapID heapId = HEAPID_TAIL(Field_GetHeapID(work->field));
     PokestarSave *save = PokestarSave_Get(GSYS_GetGameData(Field_GetGameSystem(work->field)));
     G3DResource *texResource = GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(FieldExpObj_GetActor(work->expObj, 0, 0)));

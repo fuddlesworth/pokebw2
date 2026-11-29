@@ -41,14 +41,14 @@ typedef struct {
     s32 waits[TRAIN_COUNT];
     s32 waitMin[TRAIN_COUNT];
     s32 waitMax[TRAIN_COUNT];
-} GimmickWork;
+} TubelineBridgeGimmickWork;
 
-static void TubelineBridge_Init(GimmickWork *work, Field *field);
-static void TubelineBridge_LoadWaitRanges(GimmickWork *work);
-static void TubelineBridge_SaveFrames(GimmickWork *work, Field *field);
-static void TubelineBridge_LoadFrames(GimmickWork *work, Field *field);
-static void TubelineBridge_StartWait(GimmickWork *work, s32 train);
-static void TubelineBridge_RestartTrain(GimmickWork *work, s32 train);
+static void TubelineBridge_Init(TubelineBridgeGimmickWork *work, Field *field);
+static void TubelineBridge_LoadWaitRanges(TubelineBridgeGimmickWork *work);
+static void TubelineBridge_SaveFrames(TubelineBridgeGimmickWork *work, Field *field);
+static void TubelineBridge_LoadFrames(TubelineBridgeGimmickWork *work, Field *field);
+static void TubelineBridge_StartWait(TubelineBridgeGimmickWork *work, s32 train);
+static void TubelineBridge_RestartTrain(TubelineBridgeGimmickWork *work, s32 train);
 
 static const G3DSceneResourceSetup sResources[] = {
     { ARCID_TUBELINE_BRIDGE, 0, 0 },
@@ -63,11 +63,11 @@ static G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NE
 
 void TubelineBridge_Setup(Field *field) {
     u16 heapId;
-    GimmickWork *work;
+    TubelineBridgeGimmickWork *work;
 
     heapId = Field_GetHeapID(field);
     FieldExpObj_AddScene(Field_GetExpObjSystem(field), &sSceneSetup, 0);
-    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
+    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(TubelineBridgeGimmickWork));
     TubelineBridge_Init(work, field);
     TubelineBridge_LoadFrames(work, field);
     InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 127);
@@ -75,7 +75,7 @@ void TubelineBridge_Setup(Field *field) {
 
 void TubelineBridge_End(Field *field) {
     s32 i;
-    GimmickWork *work;
+    TubelineBridgeGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
     InteractiveSound3DSoundSystem_RequestChangeMasterVolume(work->soundSystem, 0);
@@ -88,7 +88,7 @@ void TubelineBridge_End(Field *field) {
 
 void TubelineBridge_Update(Field *field) {
     s32 i;
-    GimmickWork *work;
+    TubelineBridgeGimmickWork *work;
     G3DCamera *camera;
     VecFx32 pos;
     VecFx32 target;
@@ -109,7 +109,7 @@ void TubelineBridge_Update(Field *field) {
     }
 }
 
-static void TubelineBridge_Init(GimmickWork *work, Field *field) {
+static void TubelineBridge_Init(TubelineBridgeGimmickWork *work, Field *field) {
     s32 i;
     u16 heapId;
     FieldExpObjSystem *system;
@@ -141,7 +141,7 @@ static void TubelineBridge_Init(GimmickWork *work, Field *field) {
     TubelineBridge_LoadWaitRanges(work);
 }
 
-static void TubelineBridge_LoadWaitRanges(GimmickWork *work) {
+static void TubelineBridge_LoadWaitRanges(TubelineBridgeGimmickWork *work) {
     u32 fileIds[TRAIN_COUNT] = { 5, 6 };
     s32 i;
     TrainWaitRange *range;
@@ -155,7 +155,7 @@ static void TubelineBridge_LoadWaitRanges(GimmickWork *work) {
 }
 
 // The gimmick state keeps each train's frame on its curve while the zone is unloaded
-static void TubelineBridge_SaveFrames(GimmickWork *work, Field *field) {
+static void TubelineBridge_SaveFrames(TubelineBridgeGimmickWork *work, Field *field) {
     s32 i;
     s32 *frames;
 
@@ -166,7 +166,7 @@ static void TubelineBridge_SaveFrames(GimmickWork *work, Field *field) {
     }
 }
 
-static void TubelineBridge_LoadFrames(GimmickWork *work, Field *field) {
+static void TubelineBridge_LoadFrames(TubelineBridgeGimmickWork *work, Field *field) {
     s32 i;
     s32 *frames;
 
@@ -177,10 +177,10 @@ static void TubelineBridge_LoadFrames(GimmickWork *work, Field *field) {
     }
 }
 
-static void TubelineBridge_StartWait(GimmickWork *work, s32 train) {
+static void TubelineBridge_StartWait(TubelineBridgeGimmickWork *work, s32 train) {
     work->waits[train] = work->waitMin[train] + GFL_RandomLCAlt(work->waitMax[train] - work->waitMin[train] + 1);
 }
 
-static void TubelineBridge_RestartTrain(GimmickWork *work, s32 train) {
+static void TubelineBridge_RestartTrain(TubelineBridgeGimmickWork *work, s32 train) {
     FieldSoundEmitter_SetAnimFrame(work->emitters[train], 0);
 }

@@ -72,4 +72,10 @@ u32 TrainerGraphic_LoadCellActorCellAnims(u32 trainerClass, u32 mapping, u32 vra
 void TrainerGraphic_ReplaceCellActorCharsAndPalette(ArcTool *arc, u32 trainerClass, u32 chars, u32 palette,
                                                     HeapID heapId);
 
+// A pixel of a spot in the sprite's 64x64 body, from the spot's place in the personality value
+typedef struct {
+    u8 x;
+    u8 y;
+} SpindaSpotPixel;
+
 #endif // POKEBW2_PML_PML_POKEMON_GRAPHIC_H

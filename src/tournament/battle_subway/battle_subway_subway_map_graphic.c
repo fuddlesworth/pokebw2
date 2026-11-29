@@ -34,13 +34,6 @@ struct SubwayMapGraphic {
     TCB *vblankTask;
 };
 
-typedef struct {
-    u32 bg;
-    BGSetup setup;
-    u32 mode;
-    u32 enabled;
-} SubwayMapBGSetup;
-
 static void SubwayMapGraphic_VBlank(TCB *tcb, void *data);
 static void SubwayMapBG_Init(SubwayMapBG *bg, HeapID heapId);
 static void SubwayMapBG_Free(SubwayMapBG *bg);

@@ -8,11 +8,11 @@
 
 typedef struct {
     u16 heapId;
-} GimmickWork;
+} LeagueLiftGimmickWork;
 
-void GimmickLeagueLift_LoadScene(GimmickWork *work, Field *field);
-void GimmickLeagueLift_DummyInit(GimmickWork *work, Field *field);
-void GimmickLeagueLift_DummyEnd(GimmickWork *work, Field *field);
+void GimmickLeagueLift_LoadScene(LeagueLiftGimmickWork *work, Field *field);
+void GimmickLeagueLift_DummyInit(LeagueLiftGimmickWork *work, Field *field);
+void GimmickLeagueLift_DummyEnd(LeagueLiftGimmickWork *work, Field *field);
 
 static const G3DSceneAnimationSetup sAnimations01[] = { { 1, 0 } };
 static const G3DSceneAnimationSetup sAnimations03[] = { { 3, 0 }, { 4, 0 } };
@@ -38,17 +38,17 @@ static const VecFx32 sActorPositions[2] = {
 
 void GimmickLeagueLift_Init(Field *field) {
     u16 heapId;
-    GimmickWork *work;
+    LeagueLiftGimmickWork *work;
 
     heapId = Field_GetHeapID(field);
-    work = Field_AllocGimmickWorkBlock(field, 1, heapId, sizeof(GimmickWork));
+    work = Field_AllocGimmickWorkBlock(field, 1, heapId, sizeof(LeagueLiftGimmickWork));
     work->heapId = heapId;
     GimmickLeagueLift_LoadScene(work, field);
     GimmickLeagueLift_DummyInit(work, field);
 }
 
 void GimmickLeagueLift_End(Field *field) {
-    GimmickWork *work;
+    LeagueLiftGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 1);
     GimmickLeagueLift_DummyEnd(work, field);
@@ -131,7 +131,7 @@ BOOL GimmickLeagueLift_IsArrivalModelDone(Field *field) {
     return TRUE;
 }
 
-void GimmickLeagueLift_LoadScene(GimmickWork *work, Field *field) {
+void GimmickLeagueLift_LoadScene(LeagueLiftGimmickWork *work, Field *field) {
     FieldExpObjSystem *system;
     SRTMatrix *matrix;
     s32 i;
@@ -148,8 +148,8 @@ void GimmickLeagueLift_LoadScene(GimmickWork *work, Field *field) {
     GimmickLeagueLift_HideArrivalModel(field);
 }
 
-void GimmickLeagueLift_DummyInit(GimmickWork *work, Field *field) {
+void GimmickLeagueLift_DummyInit(LeagueLiftGimmickWork *work, Field *field) {
 }
 
-void GimmickLeagueLift_DummyEnd(GimmickWork *work, Field *field) {
+void GimmickLeagueLift_DummyEnd(LeagueLiftGimmickWork *work, Field *field) {
 }

@@ -261,7 +261,7 @@ typedef struct {
     u32 se;
     int state;
     CellActor *actor;
-} Button;
+} PokedexDetailFormButton;
 
 struct PokedexDetailFormWork {
     CellActorUnit *unit;
@@ -299,7 +299,7 @@ struct PokedexDetailFormWork {
     PokedexDetailBackground *backgroundSub;
     u32 resources[POKEDEX_DETAIL_FORM_RESOURCE_COUNT];
     CellActor *actors[ACTOR_COUNT];
-    Button buttons[BUTTON_COUNT];
+    PokedexDetailFormButton buttons[BUTTON_COUNT];
     // The BUTTON_* playing its animation, or BUTTON_NONE
     int pushed;
     // Whether the slider's knob jumps to the second entry's place, and whether it is held

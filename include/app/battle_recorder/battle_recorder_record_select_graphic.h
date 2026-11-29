@@ -5,6 +5,7 @@
 // "btl_rec_sel_graphic.c"
 
 #include "types.h"
+#include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
@@ -17,5 +18,12 @@ void BattleRecordSelectGraphic_Update(BattleRecordSelectGraphic *graphic);
 void BattleRecordSelectGraphic_Begin3D(BattleRecordSelectGraphic *graphic);
 void BattleRecordSelectGraphic_End3D(BattleRecordSelectGraphic *graphic);
 CellActorUnit *BattleRecordSelectGraphic_GetCellActorUnit(BattleRecordSelectGraphic *graphic);
+
+typedef struct {
+    u32 bg;
+    BGSetup setup;
+    u32 mode;
+    u32 enabled;
+} BattleRecordSelectBGSetup;
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_RECORD_SELECT_GRAPHIC_H

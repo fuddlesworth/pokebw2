@@ -105,11 +105,6 @@ enum {
     STATE_DETAILS,
 };
 
-typedef struct {
-    // The BG system's state: never read or written
-    u32 state;
-} PokestarSelectScreenBG;
-
 // The resources of a group of cell actors
 typedef struct {
     u32 chars;

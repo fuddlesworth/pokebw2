@@ -10,12 +10,6 @@
 // this file's table of spots, where a file's literals come after its tables. SetupPokemonLoaderByBoxData,
 // SetupPokemonLoaderFSTool and GetTrainerSpriteResourceIDs are swan's names
 
-// A pixel of a spot in the sprite's 64x64 body, from the spot's place in the personality value
-typedef struct {
-    u8 x;
-    u8 y;
-} SpindaSpotPixel;
-
 #define SPINDA_SPOT_COUNT 4
 #define SPINDA_SPOT_END 0xff
 

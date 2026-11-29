@@ -15,11 +15,11 @@
 typedef struct {
     FieldExpObjSystem *system;
     Field *field;
-} GimmickWork;
+} PlasmaFrigateDeckGimmickWork;
 
-static void PlasmaFrigateDeck_LoadObjects(GimmickWork *work);
-static void PlasmaFrigateDeck_FreeObjects(GimmickWork *work);
-static void PlasmaFrigateDeck_StepAnimations(GimmickWork *work);
+static void PlasmaFrigateDeck_LoadObjects(PlasmaFrigateDeckGimmickWork *work);
+static void PlasmaFrigateDeck_FreeObjects(PlasmaFrigateDeckGimmickWork *work);
+static void PlasmaFrigateDeck_StepAnimations(PlasmaFrigateDeckGimmickWork *work);
 
 static const G3DSceneResourceSetup sResources[] = {
     { ARCID_GIMMICK_PLASMA_FRIGATE_DECK, 0, 0 },
@@ -34,11 +34,11 @@ static const G3DSceneActorSetup sActors[] = {
 static const G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NELEMS(sActors) };
 
 void GimmickPlasmaFrigateDeck_Setup(Field *field) {
-    GimmickWork *work;
+    PlasmaFrigateDeckGimmickWork *work;
 
     // The game data is fetched and discarded
     GSYS_GetGameData(Field_GetGameSystem(field));
-    work = Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(GimmickWork));
+    work = Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(PlasmaFrigateDeckGimmickWork));
     work->system = Field_GetExpObjSystem(field);
     work->field = field;
     PlasmaFrigateDeck_LoadObjects(work);
@@ -53,7 +53,7 @@ void GimmickPlasmaFrigateDeck_Update(Field *field) {
     PlasmaFrigateDeck_StepAnimations(Field_GetGimmickWorkBlock(field, 1));
 }
 
-static void PlasmaFrigateDeck_LoadObjects(GimmickWork *work) {
+static void PlasmaFrigateDeck_LoadObjects(PlasmaFrigateDeckGimmickWork *work) {
     s32 i;
     SRTMatrix *matrix;
 
@@ -84,10 +84,10 @@ static void PlasmaFrigateDeck_LoadObjects(GimmickWork *work) {
     }
 }
 
-static void PlasmaFrigateDeck_FreeObjects(GimmickWork *work) {
+static void PlasmaFrigateDeck_FreeObjects(PlasmaFrigateDeckGimmickWork *work) {
     FieldExpObj_FreeScene(work->system, 0);
 }
 
-static void PlasmaFrigateDeck_StepAnimations(GimmickWork *work) {
+static void PlasmaFrigateDeck_StepAnimations(PlasmaFrigateDeckGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->system);
 }

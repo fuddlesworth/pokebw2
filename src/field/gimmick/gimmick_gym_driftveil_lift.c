@@ -41,10 +41,10 @@ typedef struct {
     u32 lift;
     // The actor riding along on the second lift, if any
     FieldActor *rider;
-} LiftWork;
+} DriftveilGymLiftWork;
 
 static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state, void *data);
-static BOOL DriftveilLift_HasArrived(LiftWork *work);
+static BOOL DriftveilLift_HasArrived(DriftveilGymLiftWork *work);
 static void DriftveilLift_ResetAnim(FieldExpObjSystem *system, u32 lift);
 
 static const G3DSceneAnimationSetup sAnimations03[] = { { 3, 0 } };
@@ -72,7 +72,7 @@ void DriftveilLift_Init(Field *field) {
     FieldExpObjAnim *anm;
 
     system = Field_GetExpObjSystem(field);
-    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(LiftWork));
+    Field_AllocGimmickWorkBlock(field, 1, Field_GetHeapID(field), sizeof(DriftveilGymLiftWork));
     LoadFieldExpandObjData(system, &sSceneSetup, 0);
 
     FieldExpObj_GetActorMatrixPtr(system, 0, 0)->translation = lift0Position;
@@ -114,7 +114,7 @@ void DriftveilLift_Update(Field *field) {
 
 GameEvent *DriftveilLift_CreateMoveEvent(GameSystem *gsys, BOOL down, BOOL withRider) {
     Field *field;
-    LiftWork *work;
+    DriftveilGymLiftWork *work;
 
     field = GSYS_GetField(gsys);
     work = Field_GetGimmickWorkBlock(field, 1);
@@ -144,7 +144,7 @@ GameEvent *DriftveilLift_CreateMoveEvent(GameSystem *gsys, BOOL down, BOOL withR
 static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state, void *data) {
     Field *field;
     FieldExpObjSystem *system;
-    LiftWork *work;
+    DriftveilGymLiftWork *work;
     FieldCamera *camera;
     FieldPlayer *player;
     VecFx32 playerPosition;
@@ -207,7 +207,7 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
 void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     Field *field;
     FieldExpObjSystem *system;
-    LiftWork *work;
+    DriftveilGymLiftWork *work;
     FieldCamera *camera;
     fx32 y;
     FieldPlayer *player;
@@ -240,7 +240,7 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     }
 }
 
-static BOOL DriftveilLift_HasArrived(LiftWork *work) {
+static BOOL DriftveilLift_HasArrived(DriftveilGymLiftWork *work) {
     if (work->speed < 0) {
         if (work->targetY >= work->y) {
             return TRUE;

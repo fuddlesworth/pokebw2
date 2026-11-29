@@ -30,13 +30,13 @@ typedef struct {
     FieldExpObjSystem *expObj;
     Field *field;
     BOOL bgLoaded;
-} GimmickWork;
+} LeagueCenterGimmickWork;
 
-static void LeagueCenter_LoadBG(GimmickWork *work);
-static void LeagueCenter_FreeBG(GimmickWork *work);
-static void LeagueCenter_LoadModel(GimmickWork *work);
-static void LeagueCenter_FreeScene(GimmickWork *work);
-static void LeagueCenter_StepAnimations(GimmickWork *work);
+static void LeagueCenter_LoadBG(LeagueCenterGimmickWork *work);
+static void LeagueCenter_FreeBG(LeagueCenterGimmickWork *work);
+static void LeagueCenter_LoadModel(LeagueCenterGimmickWork *work);
+static void LeagueCenter_FreeScene(LeagueCenterGimmickWork *work);
+static void LeagueCenter_StepAnimations(LeagueCenterGimmickWork *work);
 static void LeagueCenter_PlayActor(FieldExpObjSystem *system, u16 actor);
 
 static const G3DSceneResourceSetup sResources[] = {
@@ -55,9 +55,9 @@ static const G3DSceneActorSetup sActors[] = {
 static const G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NELEMS(sActors) };
 
 void LeagueCenter_Init(Field *field) {
-    GimmickWork *work;
+    LeagueCenterGimmickWork *work;
 
-    Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(GimmickWork));
+    Field_AllocGimmickWorkBlock(field, GIMMICK_WORK_ID, Field_GetHeapID(field), sizeof(LeagueCenterGimmickWork));
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     work->field = field;
     work->expObj = Field_GetExpObjSystem(field);
@@ -67,7 +67,7 @@ void LeagueCenter_Init(Field *field) {
 }
 
 void LeagueCenter_End(Field *field) {
-    GimmickWork *work;
+    LeagueCenterGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     LeagueCenter_FreeBG(work);
@@ -76,7 +76,7 @@ void LeagueCenter_End(Field *field) {
 }
 
 void LeagueCenter_Update(Field *field) {
-    GimmickWork *work;
+    LeagueCenterGimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     if (!work->bgLoaded) {
@@ -88,14 +88,14 @@ void LeagueCenter_Update(Field *field) {
 
 void LeagueCenter_PlayModel(GameSystem *gsys) {
     GameData *gameData;
-    GimmickWork *work;
+    LeagueCenterGimmickWork *work;
 
     gameData = GSYS_GetGameData(gsys);
     work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
     LeagueCenter_PlayActor(work->expObj, 0);
 }
 
-static void LeagueCenter_LoadBG(GimmickWork *work) {
+static void LeagueCenter_LoadBG(LeagueCenterGimmickWork *work) {
     HeapID heapId;
     ArcTool *arc;
 
@@ -127,12 +127,12 @@ static void LeagueCenter_LoadBG(GimmickWork *work) {
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, TRUE);
 }
 
-static void LeagueCenter_FreeBG(GimmickWork *work) {
+static void LeagueCenter_FreeBG(LeagueCenterGimmickWork *work) {
     GFL_BGSystemReleaseBG(GIMMICK_BG);
 }
 
 // Loads the model, at its place, with its animations stopped at their first frame
-static void LeagueCenter_LoadModel(GimmickWork *work) {
+static void LeagueCenter_LoadModel(LeagueCenterGimmickWork *work) {
     SRTMatrix *matrix;
     FieldExpObjAnim *anm;
     u32 i;
@@ -152,11 +152,11 @@ static void LeagueCenter_LoadModel(GimmickWork *work) {
     }
 }
 
-static void LeagueCenter_FreeScene(GimmickWork *work) {
+static void LeagueCenter_FreeScene(LeagueCenterGimmickWork *work) {
     FieldExpObj_FreeScene(work->expObj, 0);
 }
 
-static void LeagueCenter_StepAnimations(GimmickWork *work) {
+static void LeagueCenter_StepAnimations(LeagueCenterGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->expObj);
 }
 

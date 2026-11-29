@@ -4,6 +4,7 @@
 // The subway map. The ROM names subway_map_graphic.c; subway_map.c, the proc file before it, is a guess
 
 #include "types.h"
+#include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "gfl/task/task_gf_overlay.h"
 #include "gfl/task/task_proc_system.h"
@@ -25,5 +26,12 @@ extern const GameProcFunctions SUBWAY_MAP_PROC_FUNCTIONS;
 SubwayMapGraphic *SubwayMapGraphic_Create(u32 layout, HeapID heapId);
 void SubwayMapGraphic_Free(SubwayMapGraphic *graphic);
 void SubwayMapGraphic_Update(SubwayMapGraphic *graphic);
+
+typedef struct {
+    u32 bg;
+    BGSetup setup;
+    u32 mode;
+    u32 enabled;
+} SubwayMapBGSetup;
 
 #endif // POKEBW2_TOURNAMENT_BATTLE_SUBWAY_BATTLE_SUBWAY_SUBWAY_MAP_H
