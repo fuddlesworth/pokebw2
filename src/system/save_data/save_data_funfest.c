@@ -10,11 +10,11 @@
 #define FUNFEST_LEVEL_POINTS_COUNT 2
 #define FUNFEST_LEVEL_POINTS_MAX 100
 
-u32 FestRecords_GetSize(void) {
+u32 FunfestRecords_GetSize(void) {
     return sizeof(FunfestSave);
 }
 
-void FestRecords_Init(FunfestSave *save) {
+void FunfestRecords_Init(FunfestSave *save) {
     int i;
 
     MI_CpuFill8(save, 0, sizeof(FunfestSave));

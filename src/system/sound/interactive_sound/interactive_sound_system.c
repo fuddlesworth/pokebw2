@@ -13,7 +13,7 @@
 #include "system/sound/sound_system.h"
 
 // The interactive sound system. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
-// ISS_ChangeRoadSysZone
+// InteractiveSound_ChangeRoadSystemZone
 
 struct ISS {
     HeapID heapId;
@@ -21,12 +21,12 @@ struct ISS {
     // The BGM that the subsystems were last switched for
     u32 bgm;
     u32 frame;
-    ISSCitySys *citySys;
-    ISSRoadSys *roadSys;
+    ISSCitySys *citySystem;
+    ISSRoadSys *roadSystem;
     ISSDungeonSys *dungeonSys;
-    ISSZoneSys *zoneSys;
+    ISSZoneSys *zoneSystem;
     ISSSwitchSys *switchSys;
-    ISS3DSoundSys *soundSys3D;
+    ISS3DSoundSys *soundSystem3D;
 };
 
 // What enables and disables a subsystem
@@ -34,101 +34,103 @@ typedef struct {
     u8 subsystem;
     void (*enable)(ISS *iss);
     void (*disable)(ISS *iss);
-} ISSSubsystemFuncs;
+} InteractiveSoundSubsystemFuncs;
 
-static void ISS_Reset(ISS *iss);
-static void ISS_LoadGameData(ISS *iss, GameData *gameData, HeapID heapId);
-static void ISS_FreeSubsystems(ISS *iss);
-static void ISS_InitRoadSys(ISS *iss);
-static void ISS_InitCitySys(ISS *iss);
-static void ISS_InitDungeonSys(ISS *iss);
-static void ISS_InitZoneSys(ISS *iss);
-static void ISS_InitSwitchSys(ISS *iss);
-static void ISS_Init3DSoundSys(ISS *iss);
-static void ISS_FreeRoadSys(ISS *iss);
-static void ISS_FreeCitySys(ISS *iss);
-static void ISS_FreeDungeonSys(ISS *iss);
-static void ISS_FreeZoneSys(ISS *iss);
-static void ISS_FreeSwitchSys(ISS *iss);
-static void ISS_Free3DSoundSys(ISS *iss);
-static void ISS_UpdateRoadSys(ISS *iss);
-static void ISS_UpdateCitySys(ISS *iss);
-static void ISS_UpdateDungeonSys(ISS *iss);
-static void ISS_UpdateZoneSys(ISS *iss);
-static void ISS_UpdateSwitchSys(ISS *iss);
-static void ISS_Update3DSoundSys(ISS *iss);
-static void ISS_EnableRoadSys(ISS *iss);
-static void ISS_EnableCitySys(ISS *iss);
-static void ISS_EnableDungeonSys(ISS *iss);
-static void ISS_EnableZoneSys(ISS *iss);
-static void ISS_EnableSwitchSys(ISS *iss);
-static void ISS_Enable3DSoundSys(ISS *iss);
-static void ISS_DisableRoadSys(ISS *iss);
-static void ISS_DisableCitySys(ISS *iss);
-static void ISS_DisableDungeonSys(ISS *iss);
-static void ISS_DisableZoneSys(ISS *iss);
-static void ISS_DisableSwitchSys(ISS *iss);
-static void ISS_Disable3DSoundSys(ISS *iss);
-static void ISS_ChangeRoadSysZone(ISS *iss, u16 zoneId);
-static void ISS_ChangeCitySysZone(ISS *iss, u16 zoneId);
-static void ISS_ChangeDungeonSysZone(ISS *iss, u16 zoneId);
-static void ISS_ChangeZoneSysZone(ISS *iss, u16 zoneId);
-static void ISS_ChangeSwitchSysZone(ISS *iss, u16 zoneId);
-static void ISS_Change3DSoundSysZone(ISS *iss, u16 zoneId);
-static PlayerState *ISS_GetPlayerState(ISS *iss);
-static u16 ISS_GetZoneID(ISS *iss);
-static u32 ISS_GetBGMID(void);
-static u8 ISS_DecideUsedSubsystem(ISS *iss);
-static BOOL ISS_CheckBGMDesync(ISS *iss);
-static void ISS_SwitchSubsystem(ISS *iss);
+static void InteractiveSound_Reset(ISS *iss);
+static void InteractiveSound_LoadGameData(ISS *iss, GameData *gameData, HeapID heapId);
+static void InteractiveSound_FreeSubsystems(ISS *iss);
+static void InteractiveSound_InitRoadSystem(ISS *iss);
+static void InteractiveSound_InitCitySystem(ISS *iss);
+static void InteractiveSound_InitDungeonSystem(ISS *iss);
+static void InteractiveSound_InitZoneSystem(ISS *iss);
+static void InteractiveSound_InitSwitchSystem(ISS *iss);
+static void InteractiveSound_Init3DSoundSystem(ISS *iss);
+static void InteractiveSound_FreeRoadSystem(ISS *iss);
+static void InteractiveSound_FreeCitySystem(ISS *iss);
+static void InteractiveSound_FreeDungeonSystem(ISS *iss);
+static void InteractiveSound_FreeZoneSystem(ISS *iss);
+static void InteractiveSound_FreeSwitchSystem(ISS *iss);
+static void InteractiveSound_Free3DSoundSystem(ISS *iss);
+static void InteractiveSound_UpdateRoadSystem(ISS *iss);
+static void InteractiveSound_UpdateCitySystem(ISS *iss);
+static void InteractiveSound_UpdateDungeonSystem(ISS *iss);
+static void InteractiveSound_UpdateZoneSystem(ISS *iss);
+static void InteractiveSound_UpdateSwitchSystem(ISS *iss);
+static void InteractiveSound_Update3DSoundSystem(ISS *iss);
+static void InteractiveSound_EnableRoadSystem(ISS *iss);
+static void InteractiveSound_EnableCitySystem(ISS *iss);
+static void InteractiveSound_EnableDungeonSystem(ISS *iss);
+static void InteractiveSound_EnableZoneSystem(ISS *iss);
+static void InteractiveSound_EnableSwitchSystem(ISS *iss);
+static void InteractiveSound_Enable3DSoundSystem(ISS *iss);
+static void InteractiveSound_DisableRoadSystem(ISS *iss);
+static void InteractiveSound_DisableCitySystem(ISS *iss);
+static void InteractiveSound_DisableDungeonSystem(ISS *iss);
+static void InteractiveSound_DisableZoneSystem(ISS *iss);
+static void InteractiveSound_DisableSwitchSystem(ISS *iss);
+static void InteractiveSound_Disable3DSoundSystem(ISS *iss);
+static void InteractiveSound_ChangeRoadSystemZone(ISS *iss, u16 zoneId);
+static void InteractiveSound_ChangeCitySystemZone(ISS *iss, u16 zoneId);
+static void InteractiveSound_ChangeDungeonSystemZone(ISS *iss, u16 zoneId);
+static void InteractiveSound_ChangeZoneSystemZone(ISS *iss, u16 zoneId);
+static void InteractiveSound_ChangeSwitchSystemZone(ISS *iss, u16 zoneId);
+static void InteractiveSound_Change3DSoundSystemZone(ISS *iss, u16 zoneId);
+static PlayerState *InteractiveSound_GetPlayerState(ISS *iss);
+static u16 InteractiveSound_GetZoneID(ISS *iss);
+static u32 InteractiveSound_GetBGMID(void);
+static u8 InteractiveSound_DecideUsedSubsystem(ISS *iss);
+static BOOL InteractiveSound_CheckBGMDesync(ISS *iss);
+static void InteractiveSound_SwitchSubsystem(ISS *iss);
 
 // By subsystem: a BGM's subsystem is enabled and all the others disabled
-static const ISSSubsystemFuncs ISS_SUBSYSTEM_FUNCS[ISS_SUBSYSTEM_COUNT] = {
-    { ISS_SUBSYSTEM_NONE, NULL, NULL },
-    { ISS_SUBSYSTEM_UNUSED_1, NULL, NULL },
-    { ISS_SUBSYSTEM_ROAD, ISS_EnableRoadSys, ISS_DisableRoadSys },
-    { ISS_SUBSYSTEM_CITY, ISS_EnableCitySys, ISS_DisableCitySys },
-    { ISS_SUBSYSTEM_3D_SOUND, ISS_Enable3DSoundSys, ISS_Disable3DSoundSys },
-    { ISS_SUBSYSTEM_DUNGEON, ISS_EnableDungeonSys, ISS_DisableDungeonSys },
-    { ISS_SUBSYSTEM_UNUSED_6, NULL, NULL },
-    { ISS_SUBSYSTEM_SWITCH, ISS_EnableSwitchSys, ISS_DisableSwitchSys },
-    { ISS_SUBSYSTEM_ZONE, ISS_EnableZoneSys, ISS_DisableZoneSys },
+static const InteractiveSoundSubsystemFuncs INTERACTIVE_SOUND_SUBSYSTEM_FUNCS[INTERACTIVE_SOUND_SUBSYSTEM_COUNT] = {
+    { INTERACTIVE_SOUND_SUBSYSTEM_NONE, NULL, NULL },
+    { INTERACTIVE_SOUND_SUBSYSTEM_UNUSED_1, NULL, NULL },
+    { INTERACTIVE_SOUND_SUBSYSTEM_ROAD, InteractiveSound_EnableRoadSystem, InteractiveSound_DisableRoadSystem },
+    { INTERACTIVE_SOUND_SUBSYSTEM_CITY, InteractiveSound_EnableCitySystem, InteractiveSound_DisableCitySystem },
+    { INTERACTIVE_SOUND_SUBSYSTEM_3D_SOUND, InteractiveSound_Enable3DSoundSystem,
+      InteractiveSound_Disable3DSoundSystem },
+    { INTERACTIVE_SOUND_SUBSYSTEM_DUNGEON, InteractiveSound_EnableDungeonSystem,
+      InteractiveSound_DisableDungeonSystem },
+    { INTERACTIVE_SOUND_SUBSYSTEM_UNUSED_6, NULL, NULL },
+    { INTERACTIVE_SOUND_SUBSYSTEM_SWITCH, InteractiveSound_EnableSwitchSystem, InteractiveSound_DisableSwitchSystem },
+    { INTERACTIVE_SOUND_SUBSYSTEM_ZONE, InteractiveSound_EnableZoneSystem, InteractiveSound_DisableZoneSystem },
 };
 
-ISS *ISS_Create(GameData *gameData, HeapID heapId) {
+ISS *InteractiveSound_Create(GameData *gameData, HeapID heapId) {
     ISS *iss = GFL_HeapAllocate(heapId, sizeof(ISS), FALSE, "iss_sys.c", 164);
 
-    ISS_Reset(iss);
-    ISS_LoadGameData(iss, gameData, heapId);
+    InteractiveSound_Reset(iss);
+    InteractiveSound_LoadGameData(iss, gameData, heapId);
     return iss;
 }
 
-void ISS_Free(ISS *iss) {
-    ISS_FreeSubsystems(iss);
+void InteractiveSound_Free(ISS *iss) {
+    InteractiveSound_FreeSubsystems(iss);
     GFL_HeapFree(iss);
 }
 
-void ISS_Update(ISS *iss) {
-    if (ISS_CheckBGMDesync(iss) == TRUE) {
-        ISS_SwitchSubsystem(iss);
-        iss->bgm = ISS_GetBGMID();
+void InteractiveSound_Update(ISS *iss) {
+    if (InteractiveSound_CheckBGMDesync(iss) == TRUE) {
+        InteractiveSound_SwitchSubsystem(iss);
+        iss->bgm = InteractiveSound_GetBGMID();
     }
-    ISS_UpdateRoadSys(iss);
-    ISS_UpdateCitySys(iss);
-    ISS_UpdateDungeonSys(iss);
-    ISS_UpdateZoneSys(iss);
-    ISS_UpdateSwitchSys(iss);
-    ISS_Update3DSoundSys(iss);
+    InteractiveSound_UpdateRoadSystem(iss);
+    InteractiveSound_UpdateCitySystem(iss);
+    InteractiveSound_UpdateDungeonSystem(iss);
+    InteractiveSound_UpdateZoneSystem(iss);
+    InteractiveSound_UpdateSwitchSystem(iss);
+    InteractiveSound_Update3DSoundSystem(iss);
     iss->frame++;
 }
 
 void ISS_ChangeZone(ISS *iss, u16 zoneId) {
-    ISS_ChangeRoadSysZone(iss, zoneId);
-    ISS_ChangeCitySysZone(iss, zoneId);
-    ISS_ChangeDungeonSysZone(iss, zoneId);
-    ISS_ChangeZoneSysZone(iss, zoneId);
-    ISS_ChangeSwitchSysZone(iss, zoneId);
-    ISS_Change3DSoundSysZone(iss, zoneId);
+    InteractiveSound_ChangeRoadSystemZone(iss, zoneId);
+    InteractiveSound_ChangeCitySystemZone(iss, zoneId);
+    InteractiveSound_ChangeDungeonSystemZone(iss, zoneId);
+    InteractiveSound_ChangeZoneSystemZone(iss, zoneId);
+    InteractiveSound_ChangeSwitchSystemZone(iss, zoneId);
+    InteractiveSound_Change3DSoundSystemZone(iss, zoneId);
 }
 
 ISSSwitchSys *ISS_GetSwitchSys(ISS *iss) {
@@ -136,238 +138,240 @@ ISSSwitchSys *ISS_GetSwitchSys(ISS *iss) {
 }
 
 ISS3DSoundSys *ISS_Get3DSoundSys(ISS *iss) {
-    return iss->soundSys3D;
+    return iss->soundSystem3D;
 }
 
 ISSDungeonSys *ISS_GetDungeonSys(ISS *iss) {
     return iss->dungeonSys;
 }
 
-static void ISS_Reset(ISS *iss) {
+static void InteractiveSound_Reset(ISS *iss) {
     iss->heapId = 0;
     iss->gameData = NULL;
     iss->bgm = 0;
     iss->frame = 0;
-    iss->citySys = NULL;
-    iss->roadSys = NULL;
+    iss->citySystem = NULL;
+    iss->roadSystem = NULL;
     iss->dungeonSys = NULL;
-    iss->zoneSys = NULL;
+    iss->zoneSystem = NULL;
     iss->switchSys = NULL;
-    iss->soundSys3D = NULL;
+    iss->soundSystem3D = NULL;
 }
 
-static void ISS_LoadGameData(ISS *iss, GameData *gameData, HeapID heapId) {
+static void InteractiveSound_LoadGameData(ISS *iss, GameData *gameData, HeapID heapId) {
     iss->gameData = gameData;
     iss->bgm = -1;
     iss->heapId = heapId;
     iss->frame = 0;
-    ISS_InitRoadSys(iss);
-    ISS_InitCitySys(iss);
-    ISS_InitDungeonSys(iss);
-    ISS_InitZoneSys(iss);
-    ISS_InitSwitchSys(iss);
-    ISS_Init3DSoundSys(iss);
+    InteractiveSound_InitRoadSystem(iss);
+    InteractiveSound_InitCitySystem(iss);
+    InteractiveSound_InitDungeonSystem(iss);
+    InteractiveSound_InitZoneSystem(iss);
+    InteractiveSound_InitSwitchSystem(iss);
+    InteractiveSound_Init3DSoundSystem(iss);
 }
 
-static void ISS_FreeSubsystems(ISS *iss) {
-    ISS_FreeRoadSys(iss);
-    ISS_FreeCitySys(iss);
-    ISS_FreeDungeonSys(iss);
-    ISS_FreeZoneSys(iss);
-    ISS_FreeSwitchSys(iss);
-    ISS_Free3DSoundSys(iss);
+static void InteractiveSound_FreeSubsystems(ISS *iss) {
+    InteractiveSound_FreeRoadSystem(iss);
+    InteractiveSound_FreeCitySystem(iss);
+    InteractiveSound_FreeDungeonSystem(iss);
+    InteractiveSound_FreeZoneSystem(iss);
+    InteractiveSound_FreeSwitchSystem(iss);
+    InteractiveSound_Free3DSoundSystem(iss);
 }
 
-static void ISS_InitRoadSys(ISS *iss) {
-    iss->roadSys = ISSRoadSys_Create(ISS_GetPlayerState(iss), iss->heapId);
+static void InteractiveSound_InitRoadSystem(ISS *iss) {
+    iss->roadSystem = InteractiveSoundRoadSystem_Create(InteractiveSound_GetPlayerState(iss), iss->heapId);
 }
 
-static void ISS_InitCitySys(ISS *iss) {
-    iss->citySys = ISSCitySys_Create(ISS_GetPlayerState(iss), iss->heapId);
+static void InteractiveSound_InitCitySystem(ISS *iss) {
+    iss->citySystem = InteractiveSoundCitySystem_Create(InteractiveSound_GetPlayerState(iss), iss->heapId);
 }
 
-static void ISS_InitDungeonSys(ISS *iss) {
-    iss->dungeonSys = ISSDungeonSys_Create(iss->gameData, ISS_GetPlayerState(iss), iss->heapId);
+static void InteractiveSound_InitDungeonSystem(ISS *iss) {
+    iss->dungeonSys =
+        InteractiveSoundDungeonSystem_Create(iss->gameData, InteractiveSound_GetPlayerState(iss), iss->heapId);
 }
 
-static void ISS_InitZoneSys(ISS *iss) {
-    iss->zoneSys = ISSZoneSys_Create(iss->heapId);
+static void InteractiveSound_InitZoneSystem(ISS *iss) {
+    iss->zoneSystem = InteractiveSoundZoneSystem_Create(iss->heapId);
 }
 
-static void ISS_InitSwitchSys(ISS *iss) {
-    iss->switchSys = ISSSwitchSys_Create(iss->heapId);
+static void InteractiveSound_InitSwitchSystem(ISS *iss) {
+    iss->switchSys = InteractiveSoundSwitchSystem_Create(iss->heapId);
 }
 
-static void ISS_Init3DSoundSys(ISS *iss) {
-    iss->soundSys3D = ISS3DSoundSys_Create(iss->heapId);
+static void InteractiveSound_Init3DSoundSystem(ISS *iss) {
+    iss->soundSystem3D = InteractiveSound3DSoundSystem_Create(iss->heapId);
 }
 
-static void ISS_FreeRoadSys(ISS *iss) {
-    ISSRoadSys_Free(iss->roadSys);
-    iss->roadSys = NULL;
+static void InteractiveSound_FreeRoadSystem(ISS *iss) {
+    InteractiveSoundRoadSystem_Free(iss->roadSystem);
+    iss->roadSystem = NULL;
 }
 
-static void ISS_FreeCitySys(ISS *iss) {
-    ISSCitySys_Free(iss->citySys);
-    iss->citySys = NULL;
+static void InteractiveSound_FreeCitySystem(ISS *iss) {
+    InteractiveSoundCitySystem_Free(iss->citySystem);
+    iss->citySystem = NULL;
 }
 
-static void ISS_FreeDungeonSys(ISS *iss) {
-    ISSDungeonSys_Free(iss->dungeonSys);
+static void InteractiveSound_FreeDungeonSystem(ISS *iss) {
+    InteractiveSoundDungeonSystem_Free(iss->dungeonSys);
     iss->dungeonSys = NULL;
 }
 
-static void ISS_FreeZoneSys(ISS *iss) {
-    ISSZoneSys_Free(iss->zoneSys);
-    iss->zoneSys = NULL;
+static void InteractiveSound_FreeZoneSystem(ISS *iss) {
+    InteractiveSoundZoneSystem_Free(iss->zoneSystem);
+    iss->zoneSystem = NULL;
 }
 
-static void ISS_FreeSwitchSys(ISS *iss) {
-    ISSSwitchSys_Free(iss->switchSys);
+static void InteractiveSound_FreeSwitchSystem(ISS *iss) {
+    InteractiveSoundSwitchSystem_Free(iss->switchSys);
     iss->switchSys = NULL;
 }
 
-static void ISS_Free3DSoundSys(ISS *iss) {
-    ISS3DSoundSys_Free(iss->soundSys3D);
-    iss->soundSys3D = NULL;
+static void InteractiveSound_Free3DSoundSystem(ISS *iss) {
+    InteractiveSound3DSoundSystem_Free(iss->soundSystem3D);
+    iss->soundSystem3D = NULL;
 }
 
 // The road, city and 3D sound subsystems update every other frame
-static void ISS_UpdateRoadSys(ISS *iss) {
+static void InteractiveSound_UpdateRoadSystem(ISS *iss) {
     if (iss->frame % 2 == 0) {
-        ISSRoadSys_Update(iss->roadSys);
+        InteractiveSoundRoadSystem_Update(iss->roadSystem);
     }
 }
 
-static void ISS_UpdateCitySys(ISS *iss) {
+static void InteractiveSound_UpdateCitySystem(ISS *iss) {
     if (iss->frame % 2 == 0) {
-        ISSCitySys_Update(iss->citySys);
+        InteractiveSoundCitySystem_Update(iss->citySystem);
     }
 }
 
-static void ISS_UpdateDungeonSys(ISS *iss) {
-    ISSDungeonSys_Update(iss->dungeonSys);
+static void InteractiveSound_UpdateDungeonSystem(ISS *iss) {
+    InteractiveSoundDungeonSystem_Update(iss->dungeonSys);
 }
 
-static void ISS_UpdateZoneSys(ISS *iss) {
-    ISSZoneSys_Update(iss->zoneSys);
+static void InteractiveSound_UpdateZoneSystem(ISS *iss) {
+    InteractiveSoundZoneSystem_Update(iss->zoneSystem);
 }
 
-static void ISS_UpdateSwitchSys(ISS *iss) {
-    ISSSwitchSys_Update(iss->switchSys);
+static void InteractiveSound_UpdateSwitchSystem(ISS *iss) {
+    InteractiveSoundSwitchSystem_Update(iss->switchSys);
 }
 
-static void ISS_Update3DSoundSys(ISS *iss) {
+static void InteractiveSound_Update3DSoundSystem(ISS *iss) {
     if (iss->frame % 2 == 0) {
-        ISS3DSoundSys_Update(iss->soundSys3D);
+        InteractiveSound3DSoundSystem_Update(iss->soundSystem3D);
     }
 }
 
-static void ISS_EnableRoadSys(ISS *iss) {
-    ISSRoadSys_Enable(iss->roadSys);
+static void InteractiveSound_EnableRoadSystem(ISS *iss) {
+    InteractiveSoundRoadSystem_Enable(iss->roadSystem);
 }
 
-static void ISS_EnableCitySys(ISS *iss) {
-    ISSCitySys_Enable(iss->citySys);
+static void InteractiveSound_EnableCitySystem(ISS *iss) {
+    InteractiveSoundCitySystem_Enable(iss->citySystem);
 }
 
-static void ISS_EnableDungeonSys(ISS *iss) {
-    ISSDungeonSys_Enable(iss->dungeonSys);
+static void InteractiveSound_EnableDungeonSystem(ISS *iss) {
+    InteractiveSoundDungeonSystem_Enable(iss->dungeonSys);
 }
 
-static void ISS_EnableZoneSys(ISS *iss) {
-    ISSZoneSys_Enable(iss->zoneSys, ISS_GetZoneID(iss));
+static void InteractiveSound_EnableZoneSystem(ISS *iss) {
+    InteractiveSoundZoneSystem_Enable(iss->zoneSystem, InteractiveSound_GetZoneID(iss));
 }
 
-static void ISS_EnableSwitchSys(ISS *iss) {
-    ISSSwitchSys_Enable(iss->switchSys);
+static void InteractiveSound_EnableSwitchSystem(ISS *iss) {
+    InteractiveSoundSwitchSystem_Enable(iss->switchSys);
 }
 
-static void ISS_Enable3DSoundSys(ISS *iss) {
-    ISS3DSoundSys_Enable(iss->soundSys3D);
+static void InteractiveSound_Enable3DSoundSystem(ISS *iss) {
+    InteractiveSound3DSoundSystem_Enable(iss->soundSystem3D);
 }
 
-static void ISS_DisableRoadSys(ISS *iss) {
-    ISSRoadSys_Disable(iss->roadSys);
+static void InteractiveSound_DisableRoadSystem(ISS *iss) {
+    InteractiveSoundRoadSystem_Disable(iss->roadSystem);
 }
 
-static void ISS_DisableCitySys(ISS *iss) {
-    ISSCitySys_Disable(iss->citySys);
+static void InteractiveSound_DisableCitySystem(ISS *iss) {
+    InteractiveSoundCitySystem_Disable(iss->citySystem);
 }
 
-static void ISS_DisableDungeonSys(ISS *iss) {
-    ISSDungeonSys_Disable(iss->dungeonSys);
+static void InteractiveSound_DisableDungeonSystem(ISS *iss) {
+    InteractiveSoundDungeonSystem_Disable(iss->dungeonSys);
 }
 
-static void ISS_DisableZoneSys(ISS *iss) {
-    ISSZoneSys_Disable(iss->zoneSys);
+static void InteractiveSound_DisableZoneSystem(ISS *iss) {
+    InteractiveSoundZoneSystem_Disable(iss->zoneSystem);
 }
 
-static void ISS_DisableSwitchSys(ISS *iss) {
-    ISSSwitchSys_Disable(iss->switchSys);
+static void InteractiveSound_DisableSwitchSystem(ISS *iss) {
+    InteractiveSoundSwitchSystem_Disable(iss->switchSys);
 }
 
-static void ISS_Disable3DSoundSys(ISS *iss) {
-    ISS3DSoundSys_Disable(iss->soundSys3D);
+static void InteractiveSound_Disable3DSoundSystem(ISS *iss) {
+    InteractiveSound3DSoundSystem_Disable(iss->soundSystem3D);
 }
 
 // The road subsystem doesn't change with the zone
-static void ISS_ChangeRoadSysZone(ISS *iss, u16 zoneId) {
+static void InteractiveSound_ChangeRoadSystemZone(ISS *iss, u16 zoneId) {
 }
 
-static void ISS_ChangeCitySysZone(ISS *iss, u16 zoneId) {
-    ISSCitySys_ChangeZone(iss->citySys, zoneId);
+static void InteractiveSound_ChangeCitySystemZone(ISS *iss, u16 zoneId) {
+    InteractiveSoundCitySystem_ChangeZone(iss->citySystem, zoneId);
 }
 
-static void ISS_ChangeDungeonSysZone(ISS *iss, u16 zoneId) {
-    ISSDungeonSys_ReqChangeZone(iss->dungeonSys, zoneId);
+static void InteractiveSound_ChangeDungeonSystemZone(ISS *iss, u16 zoneId) {
+    InteractiveSoundDungeonSystem_RequestChangeZone(iss->dungeonSys, zoneId);
 }
 
-static void ISS_ChangeZoneSysZone(ISS *iss, u16 zoneId) {
-    ISSZoneSys_ChangeZone(iss->zoneSys, zoneId);
+static void InteractiveSound_ChangeZoneSystemZone(ISS *iss, u16 zoneId) {
+    InteractiveSoundZoneSystem_ChangeZone(iss->zoneSystem, zoneId);
 }
 
-static void ISS_ChangeSwitchSysZone(ISS *iss, u16 zoneId) {
-    ISSSwitchSys_ChangeZone(iss->switchSys, zoneId);
+static void InteractiveSound_ChangeSwitchSystemZone(ISS *iss, u16 zoneId) {
+    InteractiveSoundSwitchSystem_ChangeZone(iss->switchSys, zoneId);
 }
 
-static void ISS_Change3DSoundSysZone(ISS *iss, u16 zoneId) {
-    ISS3DSoundSys_ChangeZone(iss->soundSys3D, zoneId);
+static void InteractiveSound_Change3DSoundSystemZone(ISS *iss, u16 zoneId) {
+    InteractiveSound3DSoundSystem_ChangeZone(iss->soundSystem3D, zoneId);
 }
 
-static PlayerState *ISS_GetPlayerState(ISS *iss) {
+static PlayerState *InteractiveSound_GetPlayerState(ISS *iss) {
     return GameData_GetPlayerState(iss->gameData);
 }
 
-static u16 ISS_GetZoneID(ISS *iss) {
-    return PlayerState_GetZoneID(ISS_GetPlayerState(iss));
+static u16 InteractiveSound_GetZoneID(ISS *iss) {
+    return PlayerState_GetZoneID(InteractiveSound_GetPlayerState(iss));
 }
 
-static u32 ISS_GetBGMID(void) {
+static u32 InteractiveSound_GetBGMID(void) {
     return GFL_SndBGMGetID();
 }
 
-static u8 ISS_DecideUsedSubsystem(ISS *iss) {
-    return BGMInfo_GetISSSubsystem(GameData_GetBGMInfo(iss->gameData), ISS_GetBGMID());
+static u8 InteractiveSound_DecideUsedSubsystem(ISS *iss) {
+    return BGMInfo_GetInteractiveSoundSubsystem(GameData_GetBGMInfo(iss->gameData), InteractiveSound_GetBGMID());
 }
 
-static BOOL ISS_CheckBGMDesync(ISS *iss) {
-    if (iss->bgm != ISS_GetBGMID()) {
+static BOOL InteractiveSound_CheckBGMDesync(ISS *iss) {
+    if (iss->bgm != InteractiveSound_GetBGMID()) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void ISS_SwitchSubsystem(ISS *iss) {
-    u8 used = ISS_DecideUsedSubsystem(iss);
+static void InteractiveSound_SwitchSubsystem(ISS *iss) {
+    u8 used = InteractiveSound_DecideUsedSubsystem(iss);
     int i;
 
-    for (i = 0; i < ISS_SUBSYSTEM_COUNT; i++) {
-        if (used != ISS_SUBSYSTEM_FUNCS[i].subsystem && ISS_SUBSYSTEM_FUNCS[i].disable != NULL) {
-            ISS_SUBSYSTEM_FUNCS[i].disable(iss);
+    for (i = 0; i < INTERACTIVE_SOUND_SUBSYSTEM_COUNT; i++) {
+        if (used != INTERACTIVE_SOUND_SUBSYSTEM_FUNCS[i].subsystem &&
+            INTERACTIVE_SOUND_SUBSYSTEM_FUNCS[i].disable != NULL) {
+            INTERACTIVE_SOUND_SUBSYSTEM_FUNCS[i].disable(iss);
         }
     }
-    if (ISS_SUBSYSTEM_FUNCS[used].enable != NULL) {
-        ISS_SUBSYSTEM_FUNCS[used].enable(iss);
+    if (INTERACTIVE_SOUND_SUBSYSTEM_FUNCS[used].enable != NULL) {
+        INTERACTIVE_SOUND_SUBSYSTEM_FUNCS[used].enable(iss);
     }
 }

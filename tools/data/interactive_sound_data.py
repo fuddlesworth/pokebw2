@@ -29,14 +29,14 @@ from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 KINDS = {"cities": "a/1/3/3", "dungeons": "a/1/4/6", "zones": "a/1/3/6", "switches": "a/1/4/7", "3d_sound": "a/1/8/2"}
 
-CITY_KEYS = 6  # ISS_CITY_UNIT_KEY_COUNT
-CITY = struct.Struct(f"<HH3i{CITY_KEYS}B{CITY_KEYS}B{CITY_KEYS}B{CITY_KEYS}B")  # ISSCityUnitData
+CITY_KEYS = 6  # INTERACTIVE_SOUND_CITY_UNIT_KEY_COUNT
+CITY = struct.Struct(f"<HH3i{CITY_KEYS}B{CITY_KEYS}B{CITY_KEYS}B{CITY_KEYS}B")  # InteractiveSoundCityUnitData
 SEASONS = ["spring", "summer", "autumn", "winter"]
-DUNGEON = struct.Struct("<HH4h4H4h")  # ISSDungeonData
-ZONE = struct.Struct("<4H")  # ISSZoneConfig
+DUNGEON = struct.Struct("<HH4h4H4h")  # InteractiveSoundDungeonData
+ZONE = struct.Struct("<4H")  # InteractiveSoundZoneConfig
 SWITCH_COUNT = 9  # ISS_SWITCH_COUNT
 SWITCH = struct.Struct(f"<I{SWITCH_COUNT}HHB")
-SOUND_3D = struct.Struct("<IHH")  # ISS3DSoundConfig
+SOUND_3D = struct.Struct("<IHH")  # InteractiveSound3DSoundConfig
 
 
 def tracks(mask: int) -> list[int]:

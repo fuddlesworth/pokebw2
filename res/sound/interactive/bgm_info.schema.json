@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The BGM info: res/sound/interactive/bgm_info.json",
-    "description": "ARCID_BGM_INFO (a/0/8/6), which BGMInfo_LoadArcData reads (bgm_info.c): the interactive sound subsystem that each BGM uses, which BGMInfo_GetISSSubsystem gives the interactive sound system (iss_sys.c) for the BGM that plays. tools/data/bgm_info_data.py packs it.",
+    "description": "ARCID_BGM_INFO (a/0/8/6), which BGMInfo_LoadArcData reads (bgm_info.c): the interactive sound subsystem that each BGM uses, which BGMInfo_GetInteractiveSoundSubsystem gives the interactive sound system (iss_sys.c) for the BGM that plays. tools/data/bgm_info_data.py packs it.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "bgms" ],
@@ -15,7 +15,7 @@
                 "properties": {
                     "bgm": { "type": [ "string", "integer" ], "x-constant": "SEQ_", "minimum": 0, "maximum": 65535, "description": "A SEQ_* constant" },
                     "subsystem": {
-                        "enum": [ "ISS_SUBSYSTEM_NONE", "ISS_SUBSYSTEM_UNUSED_1", "ISS_SUBSYSTEM_ROAD", "ISS_SUBSYSTEM_CITY", "ISS_SUBSYSTEM_3D_SOUND", "ISS_SUBSYSTEM_DUNGEON", "ISS_SUBSYSTEM_UNUSED_6", "ISS_SUBSYSTEM_SWITCH", "ISS_SUBSYSTEM_ZONE" ],
+                        "enum": [ "INTERACTIVE_SOUND_SUBSYSTEM_NONE", "INTERACTIVE_SOUND_SUBSYSTEM_UNUSED_1", "INTERACTIVE_SOUND_SUBSYSTEM_ROAD", "INTERACTIVE_SOUND_SUBSYSTEM_CITY", "INTERACTIVE_SOUND_SUBSYSTEM_3D_SOUND", "INTERACTIVE_SOUND_SUBSYSTEM_DUNGEON", "INTERACTIVE_SOUND_SUBSYSTEM_UNUSED_6", "INTERACTIVE_SOUND_SUBSYSTEM_SWITCH", "INTERACTIVE_SOUND_SUBSYSTEM_ZONE" ],
                         "description": "The subsystem, of the ISS_SUBSYSTEM_* enum (include/system/sound/interactive_sound/interactive_sound_system.h): the road's, the towns' (cities.json), 3D sound (3d_sound.json), the dungeons' (dungeons.json), the BGM switches' (switches.json) or the zones' (zones.json); 1 and 6 have none"
                     }
                 }

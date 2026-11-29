@@ -34,7 +34,7 @@ typedef struct {
 
 struct VM {
     VMInitParam param;
-    u8 stackPos;
+    u8 stackPosition;
     u8 state;
     // The result of the last comparison: less, equal or greater than (0, 1, 2)
     u8 cmpResult;

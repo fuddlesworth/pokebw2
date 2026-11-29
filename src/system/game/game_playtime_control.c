@@ -11,44 +11,44 @@ typedef struct {
     // The seconds counted into the play time since startTick
     u64 seconds;
     u64 startTick;
-} PlayTimeCtrl;
+} PlayTimeControl;
 
-static PlayTimeCtrl g_GameSysTimer;
+static PlayTimeControl g_GameSystemTimer;
 
 void GameSystemTimer_Disable(void) {
-    g_GameSysTimer.active = FALSE;
+    g_GameSystemTimer.active = FALSE;
 }
 
 void GameSystemTimer_Start(void) {
-    g_GameSysTimer.active = TRUE;
-    g_GameSysTimer.lastTick = 0;
-    g_GameSysTimer.seconds = 0;
-    g_GameSysTimer.startTick = OS_GetTick();
+    g_GameSystemTimer.active = TRUE;
+    g_GameSystemTimer.lastTick = 0;
+    g_GameSystemTimer.seconds = 0;
+    g_GameSystemTimer.startTick = OS_GetTick();
 }
 
 void GameSystemTimer_Update(GameData *gameData) {
     u64 tick;
     u64 seconds;
 
-    if (g_GameSysTimer.active == FALSE) {
+    if (g_GameSystemTimer.active == FALSE) {
         return;
     }
     tick = OS_GetTick();
-    if (tick < g_GameSysTimer.lastTick) {
-        tick += g_GameSysTimer.lastTick;
+    if (tick < g_GameSystemTimer.lastTick) {
+        tick += g_GameSystemTimer.lastTick;
     } else {
-        g_GameSysTimer.lastTick = tick;
+        g_GameSystemTimer.lastTick = tick;
     }
-    seconds = OS_TicksToSeconds(tick - g_GameSysTimer.startTick);
-    if (g_GameSysTimer.seconds < seconds) {
-        GameData_UpdateTime(gameData, seconds - g_GameSysTimer.seconds);
-        if (g_GameSysTimer.lastTick == tick) {
-            g_GameSysTimer.seconds = seconds;
+    seconds = OS_TicksToSeconds(tick - g_GameSystemTimer.startTick);
+    if (g_GameSystemTimer.seconds < seconds) {
+        GameData_UpdateTime(gameData, seconds - g_GameSystemTimer.seconds);
+        if (g_GameSystemTimer.lastTick == tick) {
+            g_GameSystemTimer.seconds = seconds;
         } else {
             tick = OS_GetTick();
-            g_GameSysTimer.startTick = tick;
-            g_GameSysTimer.seconds = OS_TicksToSeconds(tick);
-            g_GameSysTimer.lastTick = tick;
+            g_GameSystemTimer.startTick = tick;
+            g_GameSystemTimer.seconds = OS_TicksToSeconds(tick);
+            g_GameSystemTimer.lastTick = tick;
         }
     }
 }

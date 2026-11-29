@@ -46,7 +46,7 @@
             ],
             "minimum": 0,
             "maximum": 254,
-            "description": "null for none (AREA_ANM_NONE)"
+            "description": "null for none (AREA_ANIM_NONE)"
         },
         "pattern_animation": {
             "type": [
@@ -55,7 +55,7 @@
             ],
             "minimum": 0,
             "maximum": 254,
-            "description": "null for none (AREA_ANM_NONE)"
+            "description": "null for none (AREA_ANIM_NONE)"
         },
         "exterior": {
             "type": "boolean",

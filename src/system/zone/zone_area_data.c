@@ -16,7 +16,7 @@ AreaData *AreaData_Create(HeapID heapId, u16 areaId, u32 variant) {
     if (id >= AREA_COUNT) {
         id = 0;
     }
-    return GFL_ArcSysReadRawResource(ARCID_AREADATA, heapId, id * sizeof(AreaData), sizeof(AreaData));
+    return GFL_ArcSystemReadRawResource(ARCID_AREADATA, heapId, id * sizeof(AreaData), sizeof(AreaData));
 }
 
 void AreaData_Free(AreaData *areaData) {
@@ -34,7 +34,7 @@ u32 AreaData_GetTexSetID(AreaData *areaData) {
 u32 AreaData_GetSRTAnmID(AreaData *areaData) {
     u32 id = areaData->srtAnmId;
 
-    if (id == AREA_ANM_NONE) {
+    if (id == AREA_ANIM_NONE) {
         return 0xffffffff;
     }
     return id;
@@ -43,7 +43,7 @@ u32 AreaData_GetSRTAnmID(AreaData *areaData) {
 u32 AreaData_GetPatAnmID(AreaData *areaData) {
     u32 id = areaData->patAnmId;
 
-    if (id == AREA_ANM_NONE) {
+    if (id == AREA_ANIM_NONE) {
         return 0xffffffff;
     }
     return id;

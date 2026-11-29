@@ -21,11 +21,11 @@ void wcharsncpy(const u16 *src, u16 *dest, u32 n);
 // Returns TRUE if the strings are the same
 BOOL wcharscmp(const u16 *a, const u16 *b);
 u16 GFL_StrCharToUpperCase(u16 c);
-u16 GFL_StrCharRemoveAccents(u16 c);
+u16 GFL_StringCharRemoveAccents(u16 c);
 // Returns TRUE if the strings are the same, taking accented letters as their plain ones
 BOOL GFL_StrBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b);
 // Copies src, expanding it if it is compressed, as Trainer names in message file 409 are
 void GFL_StrBufUncompress(StrBuf *dest, const StrBuf *src);
-BOOL GFL_StrBufIsCompressed(const StrBuf *stringBuffer);
+BOOL GFL_StringBufIsCompressed(const StrBuf *stringBuffer);
 
 #endif // POKEBW2_SYSTEM_UI_UI_STRING_TOOL_H

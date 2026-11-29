@@ -820,7 +820,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     // Fades in the switches for the train's cars
     case BATTLE_SUBWAY_TOOL_SHOW_CAR_SWITCHES: {
-        ISSSwitchIndex i = 0;
+        InteractiveSoundSwitchIndex i = 0;
         u16 count = BSubwayPlayData_GetRound(playData);
         ISSSwitchSys *switchSys;
 

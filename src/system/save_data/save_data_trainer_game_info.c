@@ -91,11 +91,11 @@ void TrainerGameInfo_SetPalParkHighScore(TrainerGameInfoSave *info, u32 score) {
 }
 
 u8 TrainerGameInfo_GetPalParkResult(TrainerGameInfoSave *info) {
-    return info->palParkResult;
+    return info->paletteParkResult;
 }
 
 void TrainerGameInfo_SetPalParkResult(TrainerGameInfoSave *info, u8 result) {
-    info->palParkResult = result;
+    info->paletteParkResult = result;
 }
 
 u32 TrainerCard_GetThankedCount(TrainerCardSave *trainerCard) {

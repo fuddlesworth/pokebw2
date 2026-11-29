@@ -24,22 +24,22 @@ typedef struct {
     u32 enabled : 1;
     u32 count : 31;
     void *buffer;
-} SndMic;
+} SoundMicrophone;
 
-static MICResult SndMic_StartSampling(MICAutoParam *param);
-static void *SndMic_GetAlignedBuffer(void);
+static MICResult SoundMicrophone_StartSampling(MICAutoParam *param);
+static void *SoundMicrophone_GetAlignedBuffer(void);
 
 // The microphone filter's coefficients, an SNDEXIirFilterParam, and a sixth halfword that is not sent
-static u16 sMicFilter[6] = { 0x7e46, 0x81ba, 0x7e46, 0x7e43, 0x836e, 0 };
+static u16 sMicrophoneFilter[6] = { 0x7e46, 0x81ba, 0x7e46, 0x7e43, 0x836e, 0 };
 
-static SndMic *sSndMic;
+static SoundMicrophone *sSoundMicrophone;
 
 void setupMic(HeapID heapId) {
-    SndMic *mic;
+    SoundMicrophone *mic;
     void *buffer;
 
-    mic = GFL_HeapAllocate(heapId, sizeof(SndMic), FALSE, "snd_mic.c", 89);
-    MI_CpuFill8(mic, 0, sizeof(SndMic));
+    mic = GFL_HeapAllocate(heapId, sizeof(SoundMicrophone), FALSE, "snd_mic.c", 89);
+    MI_CpuFill8(mic, 0, sizeof(SoundMicrophone));
     buffer = GFL_HeapAllocate(heapId, SND_MIC_BUFFER_SIZE, FALSE, "snd_mic.c", 95);
     MI_CpuFill8(buffer, 0, SND_MIC_BUFFER_SIZE);
     mic->buffer = buffer;
@@ -47,18 +47,18 @@ void setupMic(HeapID heapId) {
     PM_SetAmpGain(PM_AMPGAIN_80);
     mic->enabled = TRUE;
     MIC_Init();
-    SNDEX_SetIirFilter(SNDEX_IIR_FILTER_ADC_1, (const SNDEXIirFilterParam *)sMicFilter);
-    sSndMic = mic;
+    SNDEX_SetIirFilter(SNDEX_IIR_FILTER_ADC_1, (const SNDEXIirFilterParam *)sMicrophoneFilter);
+    sSoundMicrophone = mic;
 }
 
 void ampOffFreeBlocks(void) {
     PM_SetAmp(PM_AMP_OFF);
-    GFL_HeapFree(sSndMic->buffer);
-    GFL_HeapFree(sSndMic);
+    GFL_HeapFree(sSoundMicrophone->buffer);
+    GFL_HeapFree(sSoundMicrophone);
 }
 
 void SndMic_AddCount(u32 count) {
-    SndMic *mic = sSndMic;
+    SoundMicrophone *mic = sSoundMicrophone;
 
     if (mic->enabled && !SndMic_IsOverLimit()) {
         mic->count += count;
@@ -66,14 +66,14 @@ void SndMic_AddCount(u32 count) {
 }
 
 BOOL SndMic_IsOverLimit(void) {
-    return sSndMic->count > SND_MIC_COUNT_MAX;
+    return sSoundMicrophone->count > SND_MIC_COUNT_MAX;
 }
 
-static MICResult SndMic_StartSampling(MICAutoParam *param) {
+static MICResult SoundMicrophone_StartSampling(MICAutoParam *param) {
     MICResult result = MIC_StartLimitedSampling(param);
 
-    sSndMic->sampling = TRUE;
-    sSndMic->param = *param;
+    sSoundMicrophone->sampling = TRUE;
+    sSoundMicrophone->param = *param;
     return result;
 }
 
@@ -81,7 +81,7 @@ u32 SndMic_StartRecording(void (*callback)(u32 result, u32 *done), u32 *done) {
     MICAutoParam param;
 
     param.type = 2;
-    param.buffer = SndMic_GetAlignedBuffer();
+    param.buffer = SoundMicrophone_GetAlignedBuffer();
     param.size = SND_MIC_SAMPLES;
     if (param.size & 0x1f) {
         param.size &= ~0x1f;
@@ -90,14 +90,14 @@ u32 SndMic_StartRecording(void (*callback)(u32 result, u32 *done), u32 *done) {
     param.loop_enable = FALSE;
     param.full_callback = (MICCallback)callback;
     param.full_arg = done;
-    return SndMic_StartSampling(&param);
+    return SoundMicrophone_StartSampling(&param);
 }
 
 void SndMic_EncodeChatter(PerapVoice *chatter) {
-    PerapVoice_Encode(chatter, SndMic_GetAlignedBuffer());
+    PerapVoice_Encode(chatter, SoundMicrophone_GetAlignedBuffer());
 }
 
 // The buffer from its first 32-byte boundary
-static void *SndMic_GetAlignedBuffer(void) {
-    return (void *)(((u32)sSndMic->buffer + 0x1f) & ~0x1f);
+static void *SoundMicrophone_GetAlignedBuffer(void) {
+    return (void *)(((u32)sSoundMicrophone->buffer + 0x1f) & ~0x1f);
 }

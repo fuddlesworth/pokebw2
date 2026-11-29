@@ -133,8 +133,8 @@ BOOL GSYS_FeedEventsFromProvider(GameSystem *gsys, GameEventProvider provider, v
 
 // The proc event's steps: queue the proc, then wait for the proc manager to finish it
 enum {
-    EVENT_PROCESS_CALL_SEQ_QUEUE_PROC,
-    EVENT_PROCESS_CALL_SEQ_WAIT_PROC,
+    EVENT_PROCESS_CALL_SEQUENCE_QUEUE_PROC,
+    EVENT_PROCESS_CALL_SEQUENCE_WAIT_PROC,
 };
 
 static GameEventReturnCode EventProcessCall_Callback(GameEvent *event, u32 *state, void *data) {
@@ -142,11 +142,11 @@ static GameEventReturnCode EventProcessCall_Callback(GameEvent *event, u32 *stat
     GameSystem *gsys = GameEvent_GetGameSystem(event);
 
     switch (*state) {
-    case EVENT_PROCESS_CALL_SEQ_QUEUE_PROC:
+    case EVENT_PROCESS_CALL_SEQUENCE_QUEUE_PROC:
         GSYS_QueueProc(gsys, work->overlayId, work->functions, work->param);
         (*state)++;
         break;
-    case EVENT_PROCESS_CALL_SEQ_WAIT_PROC:
+    case EVENT_PROCESS_CALL_SEQUENCE_WAIT_PROC:
         if (!GSYS_GetProcMgrState(gsys)) {
             return GAMEEVENT_DONE;
         }
@@ -167,8 +167,8 @@ void GSYS_QueueProcAsEvent(GameEvent *event, s32 overlayId, const GameProcFuncti
 
 // The overlay delegate's steps: chain the overlay's event, then unload the overlay when it is done
 enum {
-    EVENT_CALL_OVERLAY_DELEGATE_SEQ_CHAIN_EVENT,
-    EVENT_CALL_OVERLAY_DELEGATE_SEQ_UNLOAD_OVERLAY,
+    EVENT_CALL_OVERLAY_DELEGATE_SEQUENCE_CHAIN_EVENT,
+    EVENT_CALL_OVERLAY_DELEGATE_SEQUENCE_UNLOAD_OVERLAY,
 };
 
 static GameEventReturnCode EventCallOverlayDelegateEvent_Callback(GameEvent *event, u32 *state, void *data) {
@@ -176,11 +176,11 @@ static GameEventReturnCode EventCallOverlayDelegateEvent_Callback(GameEvent *eve
     GameSystem *gsys = GameEvent_GetGameSystem(event);
 
     switch (*state) {
-    case EVENT_CALL_OVERLAY_DELEGATE_SEQ_CHAIN_EVENT:
+    case EVENT_CALL_OVERLAY_DELEGATE_SEQUENCE_CHAIN_EVENT:
         GameEvent_ChainNext(event, work->event);
         (*state)++;
         break;
-    case EVENT_CALL_OVERLAY_DELEGATE_SEQ_UNLOAD_OVERLAY:
+    case EVENT_CALL_OVERLAY_DELEGATE_SEQUENCE_UNLOAD_OVERLAY:
         GFL_OvlUnload(work->overlayId);
         return GAMEEVENT_DONE;
     }

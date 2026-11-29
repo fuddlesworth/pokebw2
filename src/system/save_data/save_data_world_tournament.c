@@ -6,12 +6,12 @@
 // The Pokémon World Tournament's part of the Trial House's save block: how often each tournament was won, the
 // Trainers beaten and three slots. The ROM has no string for the file, so the name is descriptive.
 
-void WbtSave_Init(WbtSave *wbt) {
+void WorldTournamentSave_Init(WbtSave *wbt) {
     int i;
 
     MI_CpuFill8(wbt, 0, sizeof(WbtSave));
-    for (i = 0; i < WBT_SLOT_COUNT; i++) {
-        wbt->slots[i] = WBT_SLOT_NONE;
+    for (i = 0; i < WORLD_TOURNAMENT_SLOT_COUNT; i++) {
+        wbt->slots[i] = WORLD_TOURNAMENT_SLOT_NONE;
     }
 }
 

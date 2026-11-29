@@ -23,8 +23,8 @@ enum {
 #define WBT_DOWNLOAD_TEXT_LENGTH 111
 #define WBT_DOWNLOAD_SPECIES_BYTES 82
 #define WBT_DOWNLOAD_ITEM_BYTES 76
-#define WBT_DOWNLOAD_ROUNDS 4
-#define WBT_DOWNLOAD_ENTRANT_SLOTS 7
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_ROUNDS 4
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_ENTRANT_SLOTS 7
 
 // A downloaded tournament's rules, which WbtSystem_GetRegulation copies
 typedef struct {
@@ -118,8 +118,8 @@ typedef struct {
     u16 text[WBT_DOWNLOAD_TEXT_LENGTH];
     WbtDownloadRules rules;
     // The Trainer of each round
-    WbtDownloadedTrainer trainers[WBT_DOWNLOAD_ROUNDS];
-    WbtDownloadEntrantSlot entrantSlots[WBT_DOWNLOAD_ENTRANT_SLOTS];
+    WbtDownloadedTrainer trainers[WORLD_TOURNAMENT_DOWNLOAD_NET_ROUNDS];
+    WbtDownloadEntrantSlot entrantSlots[WORLD_TOURNAMENT_DOWNLOAD_NET_ENTRANT_SLOTS];
     // getCRC16 of everything before it
     u32 crc;
 } WbtDownloadData; // size: 0x1214
@@ -128,7 +128,7 @@ typedef struct {
 u32 ExtraBlock20_GetSize(void);
 void ExtraBlock20_Clear(void *block);
 // The size of a downloaded tournament and its initial state
-u32 WbtDownloadData_GetSize(void);
-void WbtDownloadData_Clear(void *block);
+u32 WorldTournamentDownloadNetData_GetSize(void);
+void WorldTournamentDownloadNetData_Clear(void *block);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_EXTRA_BLOCK_H

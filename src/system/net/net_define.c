@@ -13,7 +13,7 @@
 // the file, so the name is a guess. getWifiIconNarcIdxNum is swan's name.
 
 // The field's overlays 12 and 27 make room for the Wi-Fi library's 11 and 29, and the GTS's 189
-#define OVERLAY_DWC_RAP OVERLAY_ID(11)
+#define OVERLAY_DWC_WRAPPER OVERLAY_ID(11)
 #define OVERLAY_NET_WIRELESS OVERLAY_ID(30)
 #define OVERLAY_NET_IRC OVERLAY_ID(31)
 
@@ -34,20 +34,20 @@ const GFLNetDevTable *NetDefine_LoadDevice(int type) {
     case GFL_NET_TYPE_WIFI_GTS:
         GFL_OvlUnload(OVERLAY_ID(12));
         GFL_OvlUnload(OVERLAY_ID(27));
-        GFL_OvlLoad(OVERLAY_DWC_RAP);
+        GFL_OvlLoad(OVERLAY_DWC_WRAPPER);
         GFL_OvlLoad(OVERLAY_ID(29));
         GFL_OvlLoad(OVERLAY_ID(189));
         return NetDevWifi_GetTable();
     case GFL_NET_TYPE_WIFI:
         GFL_OvlUnload(OVERLAY_ID(12));
         GFL_OvlUnload(OVERLAY_ID(27));
-        GFL_OvlLoad(OVERLAY_DWC_RAP);
+        GFL_OvlLoad(OVERLAY_DWC_WRAPPER);
         GFL_OvlLoad(OVERLAY_ID(29));
         return NetDevWifi_GetTable();
     case GFL_NET_TYPE_WIFI_LOBBY:
         GFL_OvlUnload(OVERLAY_ID(12));
         GFL_OvlUnload(OVERLAY_ID(27));
-        GFL_OvlLoad(OVERLAY_DWC_RAP);
+        GFL_OvlLoad(OVERLAY_DWC_WRAPPER);
         GFL_OvlLoad(OVERLAY_ID(29));
         return NetDevWifi_GetTable();
     case GFL_NET_TYPE_WIRELESS:
@@ -66,19 +66,19 @@ void NetDefine_UnloadDevice(int type) {
     switch (type) {
     case GFL_NET_TYPE_WIFI_GTS:
         GFL_OvlUnload(OVERLAY_ID(189));
-        GFL_OvlUnload(OVERLAY_DWC_RAP);
+        GFL_OvlUnload(OVERLAY_DWC_WRAPPER);
         GFL_OvlUnload(OVERLAY_ID(29));
         GFL_OvlLoad(OVERLAY_ID(12));
         GFL_OvlLoad(OVERLAY_ID(27));
         break;
     case GFL_NET_TYPE_WIFI:
-        GFL_OvlUnload(OVERLAY_DWC_RAP);
+        GFL_OvlUnload(OVERLAY_DWC_WRAPPER);
         GFL_OvlUnload(OVERLAY_ID(29));
         GFL_OvlLoad(OVERLAY_ID(12));
         GFL_OvlLoad(OVERLAY_ID(27));
         break;
     case GFL_NET_TYPE_WIFI_LOBBY:
-        GFL_OvlUnload(OVERLAY_DWC_RAP);
+        GFL_OvlUnload(OVERLAY_DWC_WRAPPER);
         GFL_OvlUnload(OVERLAY_ID(29));
         GFL_OvlLoad(OVERLAY_ID(12));
         GFL_OvlLoad(OVERLAY_ID(27));

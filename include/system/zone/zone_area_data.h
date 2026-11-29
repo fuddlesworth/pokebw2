@@ -10,7 +10,7 @@
 // their getters
 
 // No animation of that kind
-#define AREA_ANM_NONE 0xff
+#define AREA_ANIM_NONE 0xff
 
 // One record of ARCID_AREADATA
 struct AreaData {

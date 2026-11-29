@@ -9,7 +9,7 @@ void VM_Reset(VM *vm) {
     vm->cmpResult = 0;
     vm->state = VM_STATE_STOPPED;
     vm->native = NULL;
-    vm->stackPos = 0;
+    vm->stackPosition = 0;
     MI_CpuFill8(vm->stack, 0, vm->param.stackSize * sizeof(u32));
     MI_CpuFill8(vm->work, 0, vm->param.workSize * sizeof(u32));
     vm->verifier = NULL;
@@ -132,17 +132,17 @@ u32 VM_Read32(VM *vm) {
 }
 
 void VM_StackPush(VM *vm, u32 value) {
-    if (vm->stackPos + 1 < vm->param.stackSize) {
-        vm->stack[vm->stackPos] = value;
-        vm->stackPos++;
+    if (vm->stackPosition + 1 < vm->param.stackSize) {
+        vm->stack[vm->stackPosition] = value;
+        vm->stackPosition++;
     }
 }
 
 u32 VM_StackPop(VM *vm) {
-    if (vm->stackPos == 0) {
+    if (vm->stackPosition == 0) {
         return 0;
     }
-    return vm->stack[--vm->stackPos];
+    return vm->stack[--vm->stackPosition];
 }
 
 void VM_Jump(VM *vm, const u8 *pc) {

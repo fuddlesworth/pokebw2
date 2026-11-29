@@ -41,8 +41,8 @@ struct FunfestSave {
 }; // size: 0xfc
 
 // The block's size and its initial state, with every mission new
-u32 FestRecords_GetSize(void);
-void FestRecords_Init(FunfestSave *save);
+u32 FunfestRecords_GetSize(void);
+void FunfestRecords_Init(FunfestSave *save);
 // Count one more mission completed, up to 9999
 void FestRecords_AddCompleted(FunfestSave *save);
 // Keeps the most participants, up to 100

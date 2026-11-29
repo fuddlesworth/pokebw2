@@ -39,8 +39,8 @@ static GameEventReturnCode EventBGMFadeWait_Callback(GameEvent *event, u32 *stat
 
 // The BGM fade-in event's steps: send the fade, then finish
 enum {
-    EVENT_BGM_FADE_IN_SEQ_SEND_FADE,
-    EVENT_BGM_FADE_IN_SEQ_DONE,
+    EVENT_BGM_FADE_IN_SEQUENCE_SEND_FADE,
+    EVENT_BGM_FADE_IN_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMFadeIn_Callback(GameEvent *event, u32 *state, void *data) {
@@ -48,11 +48,11 @@ static GameEventReturnCode EventBGMFadeIn_Callback(GameEvent *event, u32 *state,
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_FADE_IN_SEQ_SEND_FADE:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_IN, 0, 0, work->fadeInFrames);
+    case EVENT_BGM_FADE_IN_SEQUENCE_SEND_FADE:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_IN, 0, 0, work->fadeInFrames);
         (*state)++;
         break;
-    case EVENT_BGM_FADE_IN_SEQ_DONE:
+    case EVENT_BGM_FADE_IN_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -69,8 +69,8 @@ GameEvent *EventBGMFadeIn_Create(GameSystem *gsys, u32 fadeInFrames) {
 
 // The BGM fade-out event's steps: send the fade, then finish
 enum {
-    EVENT_BGM_FADE_OUT_SEQ_SEND_FADE,
-    EVENT_BGM_FADE_OUT_SEQ_DONE,
+    EVENT_BGM_FADE_OUT_SEQUENCE_SEND_FADE,
+    EVENT_BGM_FADE_OUT_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMFadeOut_Callback(GameEvent *event, u32 *state, void *data) {
@@ -78,11 +78,11 @@ static GameEventReturnCode EventBGMFadeOut_Callback(GameEvent *event, u32 *state
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_FADE_OUT_SEQ_SEND_FADE:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_OUT, 0, work->fadeOutFrames, 0);
+    case EVENT_BGM_FADE_OUT_SEQUENCE_SEND_FADE:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, work->fadeOutFrames, 0);
         (*state)++;
         break;
-    case EVENT_BGM_FADE_OUT_SEQ_DONE:
+    case EVENT_BGM_FADE_OUT_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -99,9 +99,9 @@ GameEvent *EventBGMFadeOut_Create(GameSystem *gsys, u32 fadeOutFrames) {
 
 // The BGM push event's steps: push the BGM, wait for it to fade, then finish
 enum {
-    EVENT_BGM_PUSH_WAIT_SEQ_PUSH,
-    EVENT_BGM_PUSH_WAIT_SEQ_WAIT,
-    EVENT_BGM_PUSH_WAIT_SEQ_DONE,
+    EVENT_BGM_PUSH_WAIT_SEQUENCE_PUSH,
+    EVENT_BGM_PUSH_WAIT_SEQUENCE_WAIT,
+    EVENT_BGM_PUSH_WAIT_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMPushWait_Callback(GameEvent *event, u32 *state, void *data) {
@@ -109,16 +109,16 @@ static GameEventReturnCode EventBGMPushWait_Callback(GameEvent *event, u32 *stat
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_PUSH_WAIT_SEQ_PUSH:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PUSH, 0, work->fadeOutFrames, 0);
+    case EVENT_BGM_PUSH_WAIT_SEQUENCE_PUSH:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PUSH, 0, work->fadeOutFrames, 0);
         (*state)++;
         break;
-    case EVENT_BGM_PUSH_WAIT_SEQ_WAIT:
+    case EVENT_BGM_PUSH_WAIT_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
-    case EVENT_BGM_PUSH_WAIT_SEQ_DONE:
+    case EVENT_BGM_PUSH_WAIT_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -135,9 +135,9 @@ GameEvent *EventBGMPushWait_Create(GameSystem *gsys, u32 fadeOutFrames) {
 
 // The pushed BGM's finish: pop it, wait for the fade, then finish
 enum {
-    EVENT_PUSH_BGM_FINISH_SEQ_POP,
-    EVENT_PUSH_BGM_FINISH_SEQ_WAIT,
-    EVENT_PUSH_BGM_FINISH_SEQ_DONE,
+    EVENT_PUSH_BGM_FINISH_SEQUENCE_POP,
+    EVENT_PUSH_BGM_FINISH_SEQUENCE_WAIT,
+    EVENT_PUSH_BGM_FINISH_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventPushBGMFinish_Callback(GameEvent *event, u32 *state, void *data) {
@@ -145,16 +145,16 @@ static GameEventReturnCode EventPushBGMFinish_Callback(GameEvent *event, u32 *st
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_PUSH_BGM_FINISH_SEQ_POP:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_POP, 0, work->fadeOutFrames, work->fadeInFrames);
+    case EVENT_PUSH_BGM_FINISH_SEQUENCE_POP:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_POP, 0, work->fadeOutFrames, work->fadeInFrames);
         (*state)++;
         break;
-    case EVENT_PUSH_BGM_FINISH_SEQ_WAIT:
+    case EVENT_PUSH_BGM_FINISH_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
-    case EVENT_PUSH_BGM_FINISH_SEQ_DONE:
+    case EVENT_PUSH_BGM_FINISH_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -172,8 +172,8 @@ GameEvent *EventPushBGMFinish_Create(GameSystem *gsys, u32 fadeOutFrames, u32 fa
 
 // The BGM pop event's steps: pop the BGM, then finish
 enum {
-    EVENT_BGM_POP_SEQ_POP,
-    EVENT_BGM_POP_SEQ_DONE,
+    EVENT_BGM_POP_SEQUENCE_POP,
+    EVENT_BGM_POP_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMPop_Callback(GameEvent *event, u32 *state, void *data) {
@@ -181,11 +181,11 @@ static GameEventReturnCode EventBGMPop_Callback(GameEvent *event, u32 *state, vo
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_POP_SEQ_POP:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_POP, 0, work->fadeOutFrames, work->fadeInFrames);
+    case EVENT_BGM_POP_SEQUENCE_POP:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_POP, 0, work->fadeOutFrames, work->fadeInFrames);
         (*state)++;
         break;
-    case EVENT_BGM_POP_SEQ_DONE:
+    case EVENT_BGM_POP_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -203,8 +203,8 @@ GameEvent *EventBGMPop_CreateEx(GameSystem *gsys, u32 fadeOutFrames, u32 fadeInF
 
 // The BGM pop-all event's steps: pop all but the last at once, fade in the BGM under them, then finish
 enum {
-    EVENT_BGM_POP_ALL_SEQ_POP_ALL,
-    EVENT_BGM_POP_ALL_SEQ_DONE,
+    EVENT_BGM_POP_ALL_SEQUENCE_POP_ALL,
+    EVENT_BGM_POP_ALL_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMPopAll_Callback(GameEvent *event, u32 *state, void *data) {
@@ -214,18 +214,18 @@ static GameEventReturnCode EventBGMPopAll_Callback(GameEvent *event, u32 *state,
     s32 i;
 
     switch (*state) {
-    case EVENT_BGM_POP_ALL_SEQ_POP_ALL:
+    case EVENT_BGM_POP_ALL_SEQUENCE_POP_ALL:
         depth = FieldSnd_BGMGetStackIndex(fieldSound);
         if (depth > 0) {
             // Pops all but the last at once, and fades in the BGM under them
             for (i = 0; i < depth - 1; i++) {
-                FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_POP, 0, 0, 0);
+                FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_POP, 0, 0, 0);
             }
-            FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_POP, 0, 0, work->fadeInFrames);
+            FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_POP, 0, 0, work->fadeInFrames);
         }
         (*state)++;
         break;
-    case EVENT_BGM_POP_ALL_SEQ_DONE:
+    case EVENT_BGM_POP_ALL_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -242,8 +242,8 @@ GameEvent *EventBGMPopAll_Create(GameSystem *gsys, u32 fadeInFrames) {
 
 // The BGM play event's steps: push the old BGM and change to the new one, then finish
 enum {
-    EVENT_BGM_PLAY_PUSH_EX_SEQ_PUSH_AND_CHANGE,
-    EVENT_BGM_PLAY_PUSH_EX_SEQ_DONE,
+    EVENT_BGM_PLAY_PUSH_EX_SEQUENCE_PUSH_AND_CHANGE,
+    EVENT_BGM_PLAY_PUSH_EX_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMPlayPushEx_Callback(GameEvent *event, u32 *state, void *data) {
@@ -251,12 +251,12 @@ static GameEventReturnCode EventBGMPlayPushEx_Callback(GameEvent *event, u32 *st
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_PLAY_PUSH_EX_SEQ_PUSH_AND_CHANGE:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PUSH, 0, work->fadeOutFrames, 0);
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_CHANGE, work->bgm, 0, work->fadeInFrames);
+    case EVENT_BGM_PLAY_PUSH_EX_SEQUENCE_PUSH_AND_CHANGE:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PUSH, 0, work->fadeOutFrames, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, work->bgm, 0, work->fadeInFrames);
         (*state)++;
         break;
-    case EVENT_BGM_PLAY_PUSH_EX_SEQ_DONE:
+    case EVENT_BGM_PLAY_PUSH_EX_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -275,8 +275,8 @@ GameEvent *EventBGMPlayPushEx_Create(GameSystem *gsys, u32 bgm, u32 fadeOutFrame
 
 // The music effect's steps: push the BGM and play the effect, then finish
 enum {
-    EVENT_ME_PLAY_SEQ_PLAY,
-    EVENT_ME_PLAY_SEQ_DONE,
+    EVENT_ME_PLAY_SEQUENCE_PLAY,
+    EVENT_ME_PLAY_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventMEPlay_Callback(GameEvent *event, u32 *state, void *data) {
@@ -284,12 +284,12 @@ static GameEventReturnCode EventMEPlay_Callback(GameEvent *event, u32 *state, vo
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_ME_PLAY_SEQ_PLAY:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PUSH, 0, 6, 0);
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PLAY, work->bgm, 0, 0);
+    case EVENT_ME_PLAY_SEQUENCE_PLAY:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PUSH, 0, 6, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PLAY, work->bgm, 0, 0);
         (*state)++;
         break;
-    case EVENT_ME_PLAY_SEQ_DONE:
+    case EVENT_ME_PLAY_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -307,8 +307,8 @@ GameEvent *EventMEPlay_Create(GameSystem *gsys, u32 meId) {
 
 // The BGM change event's steps: change the BGM, then finish
 enum {
-    EVENT_BGM_CHANGE_SEQ_CHANGE,
-    EVENT_BGM_CHANGE_SEQ_DONE,
+    EVENT_BGM_CHANGE_SEQUENCE_CHANGE,
+    EVENT_BGM_CHANGE_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMChange_Callback(GameEvent *event, u32 *state, void *data) {
@@ -316,11 +316,11 @@ static GameEventReturnCode EventBGMChange_Callback(GameEvent *event, u32 *state,
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_CHANGE_SEQ_CHANGE:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_CHANGE, work->bgm, work->fadeOutFrames, work->fadeInFrames);
+    case EVENT_BGM_CHANGE_SEQUENCE_CHANGE:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, work->bgm, work->fadeOutFrames, work->fadeInFrames);
         (*state)++;
         break;
-    case EVENT_BGM_CHANGE_SEQ_DONE:
+    case EVENT_BGM_CHANGE_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -339,10 +339,10 @@ GameEvent *EventBGMChange_Create(GameSystem *gsys, u32 bgm, u32 fadeOutFrames, u
 
 // The BGM fade-stop event's steps: fade out, wait for it, release the field's sound, then finish
 enum {
-    EVENT_BGM_FADE_STOP_SEQ_FADE_OUT,
-    EVENT_BGM_FADE_STOP_SEQ_WAIT,
-    EVENT_BGM_FADE_STOP_SEQ_RELEASE,
-    EVENT_BGM_FADE_STOP_SEQ_DONE,
+    EVENT_BGM_FADE_STOP_SEQUENCE_FADE_OUT,
+    EVENT_BGM_FADE_STOP_SEQUENCE_WAIT,
+    EVENT_BGM_FADE_STOP_SEQUENCE_RELEASE,
+    EVENT_BGM_FADE_STOP_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMFadeStop_Callback(GameEvent *event, u32 *state, void *data) {
@@ -351,20 +351,20 @@ static GameEventReturnCode EventBGMFadeStop_Callback(GameEvent *event, u32 *stat
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_FADE_STOP_SEQ_FADE_OUT:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_OUT, 0, work->fadeOutFrames, 0);
+    case EVENT_BGM_FADE_STOP_SEQUENCE_FADE_OUT:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, work->fadeOutFrames, 0);
         (*state)++;
         break;
-    case EVENT_BGM_FADE_STOP_SEQ_WAIT:
+    case EVENT_BGM_FADE_STOP_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
-    case EVENT_BGM_FADE_STOP_SEQ_RELEASE:
-        FieldSnd_Release(fieldSound, gameData);
+    case EVENT_BGM_FADE_STOP_SEQUENCE_RELEASE:
+        FieldSound_Release(fieldSound, gameData);
         (*state)++;
         break;
-    case EVENT_BGM_FADE_STOP_SEQ_DONE:
+    case EVENT_BGM_FADE_STOP_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -372,8 +372,8 @@ static GameEventReturnCode EventBGMFadeStop_Callback(GameEvent *event, u32 *stat
 
 // The BGM play event's steps: fade out and play the BGM, then wait for it to start
 enum {
-    EVENT_BGM_PLAY_SEQ_FADE_OUT_AND_PLAY,
-    EVENT_BGM_PLAY_SEQ_WAIT,
+    EVENT_BGM_PLAY_SEQUENCE_FADE_OUT_AND_PLAY,
+    EVENT_BGM_PLAY_SEQUENCE_WAIT,
 };
 
 static GameEventReturnCode EventBGMPlay_Callback(GameEvent *event, u32 *state, void *data) {
@@ -381,12 +381,12 @@ static GameEventReturnCode EventBGMPlay_Callback(GameEvent *event, u32 *state, v
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_PLAY_SEQ_FADE_OUT_AND_PLAY:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_OUT, 0, 6, 0);
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PLAY, work->bgm, 0, 0);
+    case EVENT_BGM_PLAY_SEQUENCE_FADE_OUT_AND_PLAY:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, 6, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PLAY, work->bgm, 0, 0);
         (*state)++;
         break;
-    case EVENT_BGM_PLAY_SEQ_WAIT:
+    case EVENT_BGM_PLAY_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             return GAMEEVENT_DONE;
         }
@@ -406,8 +406,8 @@ GameEvent *EventBGMPlay_Create(GameSystem *gsys, u32 bgm) {
 
 // The BGM play event's steps: fade out for the given frames and play the BGM, then wait for it
 enum {
-    EVENT_BGM_PLAY_EX_SEQ_FADE_OUT_AND_PLAY,
-    EVENT_BGM_PLAY_EX_SEQ_WAIT,
+    EVENT_BGM_PLAY_EX_SEQUENCE_FADE_OUT_AND_PLAY,
+    EVENT_BGM_PLAY_EX_SEQUENCE_WAIT,
 };
 
 static GameEventReturnCode EventBGMPlayEx_Callback(GameEvent *event, u32 *state, void *data) {
@@ -415,12 +415,12 @@ static GameEventReturnCode EventBGMPlayEx_Callback(GameEvent *event, u32 *state,
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_PLAY_EX_SEQ_FADE_OUT_AND_PLAY:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_OUT, 0, work->fadeOutFrames, 0);
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PLAY, work->bgm, 0, 0);
+    case EVENT_BGM_PLAY_EX_SEQUENCE_FADE_OUT_AND_PLAY:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, work->fadeOutFrames, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PLAY, work->bgm, 0, 0);
         (*state)++;
         break;
-    case EVENT_BGM_PLAY_EX_SEQ_WAIT:
+    case EVENT_BGM_PLAY_EX_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             return GAMEEVENT_DONE;
         }
@@ -444,8 +444,8 @@ static GameEventReturnCode ChangeBGMToFieldSilence_Callback(GameEvent *event, u3
     FieldSound *fieldSound = work->fieldSound;
 
     if (*state == 0) {
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_OUT, 0, work->fadeOutFrames, 0);
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PLAY, SEQ_BGM_SILENCE_FIELD, 0, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, work->fadeOutFrames, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PLAY, SEQ_BGM_SILENCE_FIELD, 0, 0);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -462,8 +462,8 @@ GameEvent *CreateBGMFadeOutEvent(GameSystem *gsys, u32 fadeOutFrames) {
 
 // The BGM play event's steps: push the old BGM and play the new one, then wait for it
 enum {
-    EVENT_BGM_PLAY_PUSH_SEQ_PUSH_AND_PLAY,
-    EVENT_BGM_PLAY_PUSH_SEQ_WAIT,
+    EVENT_BGM_PLAY_PUSH_SEQUENCE_PUSH_AND_PLAY,
+    EVENT_BGM_PLAY_PUSH_SEQUENCE_WAIT,
 };
 
 static GameEventReturnCode EventBGMPlayPush_Callback(GameEvent *event, u32 *state, void *data) {
@@ -471,12 +471,12 @@ static GameEventReturnCode EventBGMPlayPush_Callback(GameEvent *event, u32 *stat
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_PLAY_PUSH_SEQ_PUSH_AND_PLAY:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PUSH, 0, 6, 0);
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PLAY, work->bgm, 0, 0);
+    case EVENT_BGM_PLAY_PUSH_SEQUENCE_PUSH_AND_PLAY:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PUSH, 0, 6, 0);
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PLAY, work->bgm, 0, 0);
         (*state)++;
         break;
-    case EVENT_BGM_PLAY_PUSH_SEQ_WAIT:
+    case EVENT_BGM_PLAY_PUSH_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             return GAMEEVENT_DONE;
         }
@@ -506,10 +506,10 @@ GameEvent *EventBGMFadeStop_Create(GameSystem *gsys, u16 fadeOutFrames) {
 
 // The battle BGM's steps: keep or fade out the field's BGM, wait, play the battle's, then finish
 enum {
-    EVENT_BATTLE_BGM_PLAY_SEQ_PUSH_OR_FADE,
-    EVENT_BATTLE_BGM_PLAY_SEQ_WAIT,
-    EVENT_BATTLE_BGM_PLAY_SEQ_PLAY,
-    EVENT_BATTLE_BGM_PLAY_SEQ_DONE,
+    EVENT_BATTLE_BGM_PLAY_SEQUENCE_PUSH_OR_FADE,
+    EVENT_BATTLE_BGM_PLAY_SEQUENCE_WAIT,
+    EVENT_BATTLE_BGM_PLAY_SEQUENCE_PLAY,
+    EVENT_BATTLE_BGM_PLAY_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBattleBGMPlay_Callback(GameEvent *event, u32 *state, void *data) {
@@ -517,25 +517,25 @@ static GameEventReturnCode EventBattleBGMPlay_Callback(GameEvent *event, u32 *st
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BATTLE_BGM_PLAY_SEQ_PUSH_OR_FADE:
+    case EVENT_BATTLE_BGM_PLAY_SEQUENCE_PUSH_OR_FADE:
         // Keeps the field's BGM to come back to, unless one is already pushed
         if (FieldSnd_BGMGetStackIndex(fieldSound) == 0) {
-            FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PUSH, 0, 6, 0);
+            FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PUSH, 0, 6, 0);
         } else {
-            FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_OUT, 0, 6, 0);
+            FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_OUT, 0, 6, 0);
         }
         (*state)++;
         break;
-    case EVENT_BATTLE_BGM_PLAY_SEQ_WAIT:
+    case EVENT_BATTLE_BGM_PLAY_SEQUENCE_WAIT:
         if (FieldSnd_IsBusy(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
-    case EVENT_BATTLE_BGM_PLAY_SEQ_PLAY:
-        FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PLAY, work->bgm, 0, 0);
+    case EVENT_BATTLE_BGM_PLAY_SEQUENCE_PLAY:
+        FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PLAY, work->bgm, 0, 0);
         (*state)++;
         break;
-    case EVENT_BATTLE_BGM_PLAY_SEQ_DONE:
+    case EVENT_BATTLE_BGM_PLAY_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -562,8 +562,8 @@ GameEvent *EventBGMFadePop_Create(GameSystem *gsys) {
 
 // The field sound wait's steps: wait for the BGM to finish changing, then finish
 enum {
-    EVENT_WAIT_FIELD_SOUND_SEQ_WAIT,
-    EVENT_WAIT_FIELD_SOUND_SEQ_DONE,
+    EVENT_WAIT_FIELD_SOUND_SEQUENCE_WAIT,
+    EVENT_WAIT_FIELD_SOUND_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventWaitFieldSound_Callback(GameEvent *event, u32 *state, void *data) {
@@ -571,12 +571,12 @@ static GameEventReturnCode EventWaitFieldSound_Callback(GameEvent *event, u32 *s
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_WAIT_FIELD_SOUND_SEQ_WAIT:
-        if (FieldSnd_IsBGMChanging(fieldSound) == FALSE) {
+    case EVENT_WAIT_FIELD_SOUND_SEQUENCE_WAIT:
+        if (FieldSound_IsBGMChanging(fieldSound) == FALSE) {
             (*state)++;
         }
         break;
-    case EVENT_WAIT_FIELD_SOUND_SEQ_DONE:
+    case EVENT_WAIT_FIELD_SOUND_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -592,8 +592,8 @@ GameEvent *EventWaitFieldSound_Create(GameSystem *gsys) {
 
 // The BGM fade wait's steps: wait for the pop to finish, then finish
 enum {
-    EVENT_BGM_FADE_WAIT_SEQ_WAIT,
-    EVENT_BGM_FADE_WAIT_SEQ_DONE,
+    EVENT_BGM_FADE_WAIT_SEQUENCE_WAIT,
+    EVENT_BGM_FADE_WAIT_SEQUENCE_DONE,
 };
 
 static GameEventReturnCode EventBGMFadeWait_Callback(GameEvent *event, u32 *state, void *data) {
@@ -601,12 +601,12 @@ static GameEventReturnCode EventBGMFadeWait_Callback(GameEvent *event, u32 *stat
     FieldSound *fieldSound = work->fieldSound;
 
     switch (*state) {
-    case EVENT_BGM_FADE_WAIT_SEQ_WAIT:
-        if (FieldSnd_IsPopDone(fieldSound) == TRUE) {
+    case EVENT_BGM_FADE_WAIT_SEQUENCE_WAIT:
+        if (FieldSound_IsPopDone(fieldSound) == TRUE) {
             (*state)++;
         }
         break;
-    case EVENT_BGM_FADE_WAIT_SEQ_DONE:
+    case EVENT_BGM_FADE_WAIT_SEQUENCE_DONE:
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

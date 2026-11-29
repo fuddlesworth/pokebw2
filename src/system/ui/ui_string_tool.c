@@ -159,7 +159,7 @@ u16 GFL_StrCharToUpperCase(u16 c) {
     return c;
 }
 
-u16 GFL_StrCharRemoveAccents(u16 c) {
+u16 GFL_StringCharRemoveAccents(u16 c) {
     if (c >= 0xc0 && c <= 0xff) {
         u32 result = c;
         s8 base = Aaaaaa[c - 0xc0];
@@ -174,24 +174,24 @@ u16 GFL_StrCharRemoveAccents(u16 c) {
 
 BOOL GFL_StrBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
     u16 eom = GFL_StrBufGetTerminator();
-    const u16 *strA = GFL_StrBufGetStringPtr(a);
-    const u16 *strB = GFL_StrBufGetStringPtr(b);
+    const u16 *stringA = GFL_StrBufGetStringPtr(a);
+    const u16 *stringB = GFL_StrBufGetStringPtr(b);
 
-    while (*strA != eom) {
-        if (GFL_StrCharToUpperCase(GFL_StrCharRemoveAccents(*strA)) !=
-            GFL_StrCharToUpperCase(GFL_StrCharRemoveAccents(*strB))) {
+    while (*stringA != eom) {
+        if (GFL_StrCharToUpperCase(GFL_StringCharRemoveAccents(*stringA)) !=
+            GFL_StrCharToUpperCase(GFL_StringCharRemoveAccents(*stringB))) {
             return FALSE;
         }
-        strA++;
-        strB++;
+        stringA++;
+        stringB++;
     }
-    if (*strB != eom) {
+    if (*stringB != eom) {
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL GFL_StrBufIsCompressed(const StrBuf *stringBuffer) {
+BOOL GFL_StringBufIsCompressed(const StrBuf *stringBuffer) {
     if (GFL_StrBufGetCharCount(stringBuffer) != 0 && *GFL_StrBufGetStringPtr(stringBuffer) == COMPRESSED_STRING_MARK) {
         return TRUE;
     }
@@ -200,7 +200,7 @@ BOOL GFL_StrBufIsCompressed(const StrBuf *stringBuffer) {
 
 // A compressed string is its mark, then 9-bit characters, from the bottom bits of each character on
 void GFL_StrBufUncompress(StrBuf *dest, const StrBuf *src) {
-    if (GFL_StrBufIsCompressed(src)) {
+    if (GFL_StringBufIsCompressed(src)) {
         const u16 *str = GFL_StrBufGetStringPtr(src) + 1;
         int shift = 0;
 

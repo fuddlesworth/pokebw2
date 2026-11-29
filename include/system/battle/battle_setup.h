@@ -103,7 +103,7 @@ enum {
     BTL_SETUP_FLAG_FISHING = 1 << 0,
     // The player has met Amanita, from the event flag that picks whose PC a caught Pokémon is sent to
     // (event_battle_return.c)
-    BTL_SETUP_FLAG_MET_AMANITA = 1 << 1,
+    BATTLE_SETUP_FLAG_MET_AMANITA = 1 << 1,
     // A legendary Pokémon's encounter, as the scripts ask for: its message has no "wild"
     BTL_SETUP_FLAG_LEGENDARY = 1 << 2,
     // A roaming Pokémon's: its own message, and an AI that flees
@@ -174,7 +174,7 @@ struct BtlSetup {
     u8 padding99[3];
     // BtlSetup_SetFlag sets these
     u32 flags;
-    // The clients BtlNet_Init links in a battle over the network (BtlSetup_SetNetImpl sets 0xff)
+    // The clients BtlNet_Init links in a battle over the network (BattleSetup_SetNetImpl sets 0xff)
     u16 netClientMask;
     u16 resultCount;
     // The money the player wins, or negative loses

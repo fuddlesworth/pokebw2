@@ -20,7 +20,7 @@ void MusicalSave_Init(MusicalSave *musical) {
         musical->audienceGifts[i].topKind = 4;
     }
     musical->program = 0;
-    musical->hasDistProgram = 0;
+    musical->hasDistanceProgram = 0;
     MusicalSave_AddProp(musical, 0x30);
     MusicalSave_AddProp(musical, 0x46);
     MusicalSave_AddProp(musical, 0x53);
@@ -173,11 +173,11 @@ void MusicalSave_SetProgram(MusicalSave *musical, u8 value) {
 }
 
 u8 MusicalSave_HasDistProgram(MusicalSave *musical) {
-    return musical->hasDistProgram;
+    return musical->hasDistanceProgram;
 }
 
-void MusicalSave_SetHasDistProgram(MusicalSave *musical, u8 value) {
-    musical->hasDistProgram = value;
+void MusicalSave_SetHasDistanceProgram(MusicalSave *musical, u8 value) {
+    musical->hasDistanceProgram = value;
 }
 
 const u16 *MusicalSave_GetName(MusicalSave *musical) {

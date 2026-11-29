@@ -21,7 +21,7 @@ from tools.data.datajson import DataError, label, load, load_schema, name, value
 from tools.data.gen_constants import ordered_files  # noqa: E402
 
 RECORD = struct.Struct("<HHBBBBBB")
-NO_ANIMATION = 0xFF  # AREA_ANM_NONE
+NO_ANIMATION = 0xFF  # AREA_ANIM_NONE
 FIELDS = ["prop_bundle", "texture_set", "srt_animation", "pattern_animation", "exterior", "lights", "edge_color_table",
           "actor_material_color"]
 

@@ -39,7 +39,7 @@ struct PlayerSave {
     u8 followOriginActorId;
     u16 followObjCode : 15;
     u16 followIsPersistent : 1;
-    u16 followScrId;
+    u16 followScriptId;
     u16 followTrainerId;
     // 0xffff when no step counter is running
     u16 stepCounter;
@@ -63,8 +63,8 @@ void PlayerSave_SaveSeason(PlayerSave *playerSave, u8 season);
 void PlayerSave_LoadSeason(PlayerSave *playerSave, u8 *season);
 void PlayerSave_SaveWeather(PlayerSave *playerSave, u8 weather);
 void PlayerSave_LoadWeather(PlayerSave *playerSave, u8 *weather);
-void PlayerSave_SaveFollowWk(PlayerSave *playerSave, const FieldFollowWk *wk);
-void PlayerSave_LoadFollowWk(PlayerSave *playerSave, FieldFollowWk *wk);
+void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWk *wk);
+void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWk *wk);
 void PlayerSave_SetEggCycleSubsteps(PlayerSave *playerSave, u32 substeps);
 void PlayerSave_GetEggCycleSubsteps(PlayerSave *playerSave, u32 *substeps);
 u16 PlayerSave_GetHappinesStepCounter(PlayerSave *playerSave);

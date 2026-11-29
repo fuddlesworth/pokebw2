@@ -8,14 +8,14 @@
 // fades between the two. Names and layout from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 typedef enum {
-    ISS_SWITCH_ON,
-    ISS_SWITCH_MUTED,
-    ISS_SWITCH_FADE_IN,
-    ISS_SWITCH_FADE_OUT,
-} ISSSwitchState;
+    INTERACTIVE_SOUND_SWITCH_ON,
+    INTERACTIVE_SOUND_SWITCH_MUTED,
+    INTERACTIVE_SOUND_SWITCH_FADE_IN,
+    INTERACTIVE_SOUND_SWITCH_FADE_OUT,
+} InteractiveSoundSwitchState;
 
 struct ISSSwitch {
-    ISSSwitchState state;
+    InteractiveSoundSwitchState state;
     // The frames the fade has run, and its length
     u16 nowFrame;
     u16 endFrame;
@@ -23,216 +23,216 @@ struct ISSSwitch {
     u16 trackMask;
 };
 
-static ISSSwitch *ISSSwitch_Alloc(HeapID heapId);
-static void ISSSwitch_FreeCore(ISSSwitch *sw);
-static void ISSSwitch_Reset(ISSSwitch *sw);
-static void ISSSwitch_SetCore(ISSSwitch *sw, u16 fadeFrames, u16 trackMask);
-static void ISSSwitch_AdvanceFade(ISSSwitch *sw);
-static BOOL ISSSwitch_IsFadeOver(ISSSwitch *sw);
-static void ISSSwitch_UpdateCore(ISSSwitch *sw);
-static void ISSSwitch_Update_ON(ISSSwitch *sw);
-static void ISSSwitch_Update_OFF(ISSSwitch *sw);
-static void ISSSwitch_Update_FADE_IN(ISSSwitch *sw);
-static void ISSSwitch_Update_FADE_OUT(ISSSwitch *sw);
-static void ISSSwitch_ReqFadeInCore(ISSSwitch *sw);
-static void ISSSwitch_ReqFadeOutCore(ISSSwitch *sw);
-static void ISSSwitch_UnmuteCore(ISSSwitch *sw);
-static void ISSSwitch_MuteCore(ISSSwitch *sw);
-static ISSSwitchState ISSSwitch_GetState(ISSSwitch *sw);
-static void ISSSwitch_SetState(ISSSwitch *sw, ISSSwitchState state);
-static int ISSSwitch_CalcVolume(ISSSwitch *sw);
-static void ISSSwitch_CommitVolumeCore(ISSSwitch *sw, int masterVolume);
-static BOOL ISSSwitch_IsOnCore(ISSSwitch *sw);
-static BOOL ISSSwitch_IsOffCore(ISSSwitch *sw);
+static ISSSwitch *InteractiveSoundSwitch_Alloc(HeapID heapId);
+static void InteractiveSoundSwitch_FreeCore(ISSSwitch *sw);
+static void InteractiveSoundSwitch_Reset(ISSSwitch *sw);
+static void InteractiveSoundSwitch_SetCore(ISSSwitch *sw, u16 fadeFrames, u16 trackMask);
+static void InteractiveSoundSwitch_AdvanceFade(ISSSwitch *sw);
+static BOOL InteractiveSoundSwitch_IsFadeOver(ISSSwitch *sw);
+static void InteractiveSoundSwitch_UpdateCore(ISSSwitch *sw);
+static void InteractiveSoundSwitch_Update_ON(ISSSwitch *sw);
+static void InteractiveSoundSwitch_Update_OFF(ISSSwitch *sw);
+static void InteractiveSoundSwitch_Update_FADE_IN(ISSSwitch *sw);
+static void InteractiveSoundSwitch_Update_FADE_OUT(ISSSwitch *sw);
+static void InteractiveSoundSwitch_RequestFadeInCore(ISSSwitch *sw);
+static void InteractiveSoundSwitch_RequestFadeOutCore(ISSSwitch *sw);
+static void InteractiveSoundSwitch_UnmuteCore(ISSSwitch *sw);
+static void InteractiveSoundSwitch_MuteCore(ISSSwitch *sw);
+static InteractiveSoundSwitchState InteractiveSoundSwitch_GetState(ISSSwitch *sw);
+static void InteractiveSoundSwitch_SetState(ISSSwitch *sw, InteractiveSoundSwitchState state);
+static int InteractiveSoundSwitch_CalculationVolume(ISSSwitch *sw);
+static void InteractiveSoundSwitch_CommitVolumeCore(ISSSwitch *sw, int masterVolume);
+static BOOL InteractiveSoundSwitch_IsOnCore(ISSSwitch *sw);
+static BOOL InteractiveSoundSwitch_IsOffCore(ISSSwitch *sw);
 
-ISSSwitch *ISSSwitch_Create(HeapID heapId) {
-    ISSSwitch *sw = ISSSwitch_Alloc(heapId);
+ISSSwitch *InteractiveSoundSwitch_Create(HeapID heapId) {
+    ISSSwitch *sw = InteractiveSoundSwitch_Alloc(heapId);
 
-    ISSSwitch_Reset(sw);
+    InteractiveSoundSwitch_Reset(sw);
     return sw;
 }
 
-void ISSSwitch_Free(ISSSwitch *sw) {
-    ISSSwitch_FreeCore(sw);
+void InteractiveSoundSwitch_Free(ISSSwitch *sw) {
+    InteractiveSoundSwitch_FreeCore(sw);
 }
 
-void ISSSwitch_Set(ISSSwitch *sw, u16 fadeFrames, u16 trackMask) {
-    ISSSwitch_SetCore(sw, fadeFrames, trackMask);
+void InteractiveSoundSwitch_Set(ISSSwitch *sw, u16 fadeFrames, u16 trackMask) {
+    InteractiveSoundSwitch_SetCore(sw, fadeFrames, trackMask);
 }
 
-BOOL ISSSwitch_IsOn(ISSSwitch *sw) {
-    return ISSSwitch_IsOnCore(sw);
+BOOL InteractiveSoundSwitch_IsOn(ISSSwitch *sw) {
+    return InteractiveSoundSwitch_IsOnCore(sw);
 }
 
-void ISSSwitch_ReqFadeIn(ISSSwitch *sw) {
-    ISSSwitch_ReqFadeInCore(sw);
+void InteractiveSoundSwitch_RequestFadeIn(ISSSwitch *sw) {
+    InteractiveSoundSwitch_RequestFadeInCore(sw);
 }
 
-void ISSSwitch_ReqFadeOut(ISSSwitch *sw) {
-    ISSSwitch_ReqFadeOutCore(sw);
+void InteractiveSoundSwitch_RequestFadeOut(ISSSwitch *sw) {
+    InteractiveSoundSwitch_RequestFadeOutCore(sw);
 }
 
-void ISSSwitch_Unmute(ISSSwitch *sw) {
-    ISSSwitch_UnmuteCore(sw);
+void InteractiveSoundSwitch_Unmute(ISSSwitch *sw) {
+    InteractiveSoundSwitch_UnmuteCore(sw);
 }
 
-void ISSSwitch_Mute(ISSSwitch *sw) {
-    ISSSwitch_MuteCore(sw);
+void InteractiveSoundSwitch_Mute(ISSSwitch *sw) {
+    InteractiveSoundSwitch_MuteCore(sw);
 }
 
-void ISSSwitch_Update(ISSSwitch *sw) {
-    ISSSwitch_UpdateCore(sw);
+void InteractiveSoundSwitch_Update(ISSSwitch *sw) {
+    InteractiveSoundSwitch_UpdateCore(sw);
 }
 
-void ISSSwitch_CommitVolume(ISSSwitch *sw, int masterVolume) {
-    ISSSwitch_CommitVolumeCore(sw, masterVolume);
+void InteractiveSoundSwitch_CommitVolume(ISSSwitch *sw, int masterVolume) {
+    InteractiveSoundSwitch_CommitVolumeCore(sw, masterVolume);
 }
 
-static ISSSwitch *ISSSwitch_Alloc(HeapID heapId) {
+static ISSSwitch *InteractiveSoundSwitch_Alloc(HeapID heapId) {
     return GFL_HeapAllocate(heapId, sizeof(ISSSwitch), FALSE, "iss_switch.c", 278);
 }
 
-static void ISSSwitch_FreeCore(ISSSwitch *sw) {
+static void InteractiveSoundSwitch_FreeCore(ISSSwitch *sw) {
     GFL_HeapFree(sw);
 }
 
-static void ISSSwitch_Reset(ISSSwitch *sw) {
-    sw->state = ISS_SWITCH_MUTED;
+static void InteractiveSoundSwitch_Reset(ISSSwitch *sw) {
+    sw->state = INTERACTIVE_SOUND_SWITCH_MUTED;
     sw->nowFrame = 0;
     sw->endFrame = 0;
     sw->trackMask = 0;
 }
 
-static void ISSSwitch_SetCore(ISSSwitch *sw, u16 fadeFrames, u16 trackMask) {
+static void InteractiveSoundSwitch_SetCore(ISSSwitch *sw, u16 fadeFrames, u16 trackMask) {
     sw->endFrame = fadeFrames;
     sw->trackMask = trackMask;
 }
 
-static void ISSSwitch_AdvanceFade(ISSSwitch *sw) {
+static void InteractiveSoundSwitch_AdvanceFade(ISSSwitch *sw) {
     sw->nowFrame++;
     if (sw->endFrame < sw->nowFrame) {
         sw->nowFrame = sw->endFrame;
     }
 }
 
-static BOOL ISSSwitch_IsFadeOver(ISSSwitch *sw) {
+static BOOL InteractiveSoundSwitch_IsFadeOver(ISSSwitch *sw) {
     if (sw->endFrame <= sw->nowFrame) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void ISSSwitch_UpdateCore(ISSSwitch *sw) {
-    switch (ISSSwitch_GetState(sw)) {
-    case ISS_SWITCH_ON:
-        ISSSwitch_Update_ON(sw);
+static void InteractiveSoundSwitch_UpdateCore(ISSSwitch *sw) {
+    switch (InteractiveSoundSwitch_GetState(sw)) {
+    case INTERACTIVE_SOUND_SWITCH_ON:
+        InteractiveSoundSwitch_Update_ON(sw);
         break;
-    case ISS_SWITCH_MUTED:
-        ISSSwitch_Update_OFF(sw);
+    case INTERACTIVE_SOUND_SWITCH_MUTED:
+        InteractiveSoundSwitch_Update_OFF(sw);
         break;
-    case ISS_SWITCH_FADE_IN:
-        ISSSwitch_Update_FADE_IN(sw);
+    case INTERACTIVE_SOUND_SWITCH_FADE_IN:
+        InteractiveSoundSwitch_Update_FADE_IN(sw);
         break;
-    case ISS_SWITCH_FADE_OUT:
-        ISSSwitch_Update_FADE_OUT(sw);
+    case INTERACTIVE_SOUND_SWITCH_FADE_OUT:
+        InteractiveSoundSwitch_Update_FADE_OUT(sw);
         break;
     }
 }
 
-static void ISSSwitch_Update_ON(ISSSwitch *sw) {
+static void InteractiveSoundSwitch_Update_ON(ISSSwitch *sw) {
 }
 
-static void ISSSwitch_Update_OFF(ISSSwitch *sw) {
+static void InteractiveSoundSwitch_Update_OFF(ISSSwitch *sw) {
 }
 
-static void ISSSwitch_Update_FADE_IN(ISSSwitch *sw) {
-    ISSSwitch_AdvanceFade(sw);
-    if (ISSSwitch_IsFadeOver(sw) == TRUE) {
-        ISSSwitch_SetState(sw, ISS_SWITCH_ON);
+static void InteractiveSoundSwitch_Update_FADE_IN(ISSSwitch *sw) {
+    InteractiveSoundSwitch_AdvanceFade(sw);
+    if (InteractiveSoundSwitch_IsFadeOver(sw) == TRUE) {
+        InteractiveSoundSwitch_SetState(sw, INTERACTIVE_SOUND_SWITCH_ON);
     }
 }
 
-static void ISSSwitch_Update_FADE_OUT(ISSSwitch *sw) {
-    ISSSwitch_AdvanceFade(sw);
-    if (ISSSwitch_IsFadeOver(sw) == TRUE) {
-        ISSSwitch_SetState(sw, ISS_SWITCH_MUTED);
+static void InteractiveSoundSwitch_Update_FADE_OUT(ISSSwitch *sw) {
+    InteractiveSoundSwitch_AdvanceFade(sw);
+    if (InteractiveSoundSwitch_IsFadeOver(sw) == TRUE) {
+        InteractiveSoundSwitch_SetState(sw, INTERACTIVE_SOUND_SWITCH_MUTED);
     }
 }
 
-static void ISSSwitch_ReqFadeInCore(ISSSwitch *sw) {
-    if (ISSSwitch_IsOnCore(sw) != TRUE) {
-        ISSSwitch_SetState(sw, ISS_SWITCH_FADE_IN);
+static void InteractiveSoundSwitch_RequestFadeInCore(ISSSwitch *sw) {
+    if (InteractiveSoundSwitch_IsOnCore(sw) != TRUE) {
+        InteractiveSoundSwitch_SetState(sw, INTERACTIVE_SOUND_SWITCH_FADE_IN);
     }
 }
 
-static void ISSSwitch_ReqFadeOutCore(ISSSwitch *sw) {
-    if (ISSSwitch_IsOffCore(sw) != TRUE) {
-        ISSSwitch_SetState(sw, ISS_SWITCH_FADE_OUT);
+static void InteractiveSoundSwitch_RequestFadeOutCore(ISSSwitch *sw) {
+    if (InteractiveSoundSwitch_IsOffCore(sw) != TRUE) {
+        InteractiveSoundSwitch_SetState(sw, INTERACTIVE_SOUND_SWITCH_FADE_OUT);
     }
 }
 
-static void ISSSwitch_UnmuteCore(ISSSwitch *sw) {
-    ISSSwitch_SetState(sw, ISS_SWITCH_ON);
+static void InteractiveSoundSwitch_UnmuteCore(ISSSwitch *sw) {
+    InteractiveSoundSwitch_SetState(sw, INTERACTIVE_SOUND_SWITCH_ON);
 }
 
-static void ISSSwitch_MuteCore(ISSSwitch *sw) {
-    ISSSwitch_SetState(sw, ISS_SWITCH_MUTED);
+static void InteractiveSoundSwitch_MuteCore(ISSSwitch *sw) {
+    InteractiveSoundSwitch_SetState(sw, INTERACTIVE_SOUND_SWITCH_MUTED);
 }
 
-static ISSSwitchState ISSSwitch_GetState(ISSSwitch *sw) {
+static InteractiveSoundSwitchState InteractiveSoundSwitch_GetState(ISSSwitch *sw) {
     return sw->state;
 }
 
-static void ISSSwitch_SetState(ISSSwitch *sw, ISSSwitchState state) {
+static void InteractiveSoundSwitch_SetState(ISSSwitch *sw, InteractiveSoundSwitchState state) {
     sw->state = state;
     sw->nowFrame = 0;
 }
 
-static int ISSSwitch_CalcVolume(ISSSwitch *sw) {
+static int InteractiveSoundSwitch_CalculationVolume(ISSSwitch *sw) {
     int volume;
 
-    switch (ISSSwitch_GetState(sw)) {
-    case ISS_SWITCH_ON:
+    switch (InteractiveSoundSwitch_GetState(sw)) {
+    case INTERACTIVE_SOUND_SWITCH_ON:
         return SND_VOLUME_MAX;
-    case ISS_SWITCH_MUTED:
+    case INTERACTIVE_SOUND_SWITCH_MUTED:
         return 0;
-    case ISS_SWITCH_FADE_IN:
+    case INTERACTIVE_SOUND_SWITCH_FADE_IN:
         volume = SND_VOLUME_MAX * sw->nowFrame / sw->endFrame;
         break;
-    case ISS_SWITCH_FADE_OUT:
+    case INTERACTIVE_SOUND_SWITCH_FADE_OUT:
         volume = SND_VOLUME_MAX - SND_VOLUME_MAX * sw->nowFrame / sw->endFrame;
         break;
     }
     return volume;
 }
 
-static void ISSSwitch_CommitVolumeCore(ISSSwitch *sw, int masterVolume) {
-    GFL_SndBGMSetVolume(sw->trackMask, ISSSwitch_CalcVolume(sw) * masterVolume / SND_VOLUME_MAX);
+static void InteractiveSoundSwitch_CommitVolumeCore(ISSSwitch *sw, int masterVolume) {
+    GFL_SndBGMSetVolume(sw->trackMask, InteractiveSoundSwitch_CalculationVolume(sw) * masterVolume / SND_VOLUME_MAX);
 }
 
-static BOOL ISSSwitch_IsOnCore(ISSSwitch *sw) {
-    switch (ISSSwitch_GetState(sw)) {
-    case ISS_SWITCH_ON:
+static BOOL InteractiveSoundSwitch_IsOnCore(ISSSwitch *sw) {
+    switch (InteractiveSoundSwitch_GetState(sw)) {
+    case INTERACTIVE_SOUND_SWITCH_ON:
         return TRUE;
-    case ISS_SWITCH_MUTED:
+    case INTERACTIVE_SOUND_SWITCH_MUTED:
         return FALSE;
-    case ISS_SWITCH_FADE_IN:
+    case INTERACTIVE_SOUND_SWITCH_FADE_IN:
         return TRUE;
-    case ISS_SWITCH_FADE_OUT:
+    case INTERACTIVE_SOUND_SWITCH_FADE_OUT:
         return FALSE;
     }
     return FALSE;
 }
 
-static BOOL ISSSwitch_IsOffCore(ISSSwitch *sw) {
-    switch (ISSSwitch_GetState(sw)) {
-    case ISS_SWITCH_ON:
+static BOOL InteractiveSoundSwitch_IsOffCore(ISSSwitch *sw) {
+    switch (InteractiveSoundSwitch_GetState(sw)) {
+    case INTERACTIVE_SOUND_SWITCH_ON:
         return FALSE;
-    case ISS_SWITCH_MUTED:
+    case INTERACTIVE_SOUND_SWITCH_MUTED:
         return TRUE;
-    case ISS_SWITCH_FADE_IN:
+    case INTERACTIVE_SOUND_SWITCH_FADE_IN:
         return FALSE;
-    case ISS_SWITCH_FADE_OUT:
+    case INTERACTIVE_SOUND_SWITCH_FADE_OUT:
         return TRUE;
     }
     return FALSE;

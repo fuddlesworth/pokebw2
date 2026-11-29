@@ -12,7 +12,7 @@
 // The prizes of a raffle row: pairs of {weight, prize} from column 2
 #define RESORT_RAFFLE_PRIZE_COUNT 10
 // The goods a shop sells: the rows of the goods table that its columns 9 to 24 give
-#define RESORT_SHOP_GOODS_MAX 16
+#define JOIN_AVENUE_SHOP_GOODS_MAX 16
 
 struct ResortBinary {
     u32 columns;

@@ -22,9 +22,9 @@
 // Menus of options in columns, with a cursor, and the yes/no menu made from one
 
 // The yes/no menu's messages
-#define MSG_YESNO TEXT_BANK_YES_NO
-#define MSG_YESNO_YES 0
-#define MSG_YESNO_NO 1
+#define MESSAGE_YESNO TEXT_BANK_YES_NO
+#define MESSAGE_YESNO_YES 0
+#define MESSAGE_YESNO_NUMBER 1
 
 // Frames before the yes/no menu's cursor appears, halved when the game runs at 30 frames a second
 #define YESNO_WAIT 20
@@ -34,7 +34,7 @@ static BmpMenu *BmpMenu_Add(const BmpMenuHeader *header, u8 x, u8 y, u8 cursorPo
 static void BmpMenu_Exit(BmpMenu *menu, u8 *cursorPos);
 static s32 shopDecision(BmpMenu *menu);
 static BOOL BmpMenu_MoveCursor(BmpMenu *menu, u8 dir, u16 se);
-static BOOL BmpMenu_NextCursorPos(BmpMenu *menu, u8 dir);
+static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir);
 static u8 BmpMenu_GetMaxWidth(BmpMenu *menu);
 static void BmpMenu_PrintOptions(BmpMenu *menu);
 static void BmpMenu_DrawCursor(BmpMenu *menu);
@@ -114,7 +114,7 @@ static BOOL BmpMenu_MoveCursor(BmpMenu *menu, u8 dir, u16 se) {
     u8 oldPos = menu->cursorPos;
     u8 x, y;
 
-    if (BmpMenu_NextCursorPos(menu, dir) == FALSE) {
+    if (BmpMenu_NextCursorPosition(menu, dir) == FALSE) {
         return FALSE;
     }
     BmpMenu_GetCursorXY(menu, &x, &y, oldPos);
@@ -127,7 +127,7 @@ static BOOL BmpMenu_MoveCursor(BmpMenu *menu, u8 dir, u16 se) {
 
 // Moves the cursor's position a step in dir, wrapping around if the menu loops,
 // but never onto a BMPMENU_DUMMY option
-static BOOL BmpMenu_NextCursorPos(BmpMenu *menu, u8 dir) {
+static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir) {
     s8 pos;
 
     if (dir == BMPMENU_MOVE_UP) {
@@ -242,10 +242,10 @@ BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameCh
     BmpWin *window;
     BmpMenu *menu;
 
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_YESNO, heapId);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
     options = ListMenuCore_CreateOptionList(2, heapId);
-    ListMenuCore_AppendMsgOption(options, msgData, MSG_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
-    ListMenuCore_AppendMsgOption(options, msgData, MSG_YESNO_NO, BMPMENU_CANCEL, heapId);
+    ListMenuCore_AppendMsgOption(options, msgData, MESSAGE_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
+    ListMenuCore_AppendMsgOption(options, msgData, MESSAGE_YESNO_NUMBER, BMPMENU_CANCEL, heapId);
     GFL_MsgDataFree(msgData);
 
     MI_CpuFill8(&header, 0, sizeof(header));

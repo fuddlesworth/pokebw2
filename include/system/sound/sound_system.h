@@ -15,7 +15,7 @@ void GFL_SndBGMSetVolume(u16 trackMask, s32 volume);
 // not -1
 void GFL_SndBGMSetParams(u16 trackMask, s32 tempoRatio, s32 pitch, s32 pan);
 // The sound handle that plays the BGM
-NNSSndHandle *GFL_SndBGMGetHandle(void);
+NNSSndHandle *GFL_SoundBGMGetHandle(void);
 // The sound heap, which sounds loaded for a while are loaded into above a saved level
 NNSSndHeapHandle GFL_SndGetHeap(void);
 // The BGM about to play: the next one while the BGM changes with a fade, else the one playing
@@ -26,7 +26,7 @@ BOOL GFL_SndIsLoadThreadRunning(void);
 BOOL GFL_IRQCartDataTransferIsEnabled(void);
 // Sets the output to stereo or mono
 void GFL_SndSetStereo(BOOL stereo);
-void GFL_SndUpdate(void);
+void GFL_SoundUpdate(void);
 BOOL GFL_SndBGMIsFading(void);
 // The tick count of the BGM's sequence player
 u32 GFL_SndBGMGetTick(void);
@@ -65,14 +65,14 @@ void GFL_SEPlayKeepVol(u32 se, s32 player);
 BOOL GFL_SndBGMLoadStep(u32 seq, u32 *step, BOOL start);
 void GFL_SndBGMStopImmediate(void);
 // Sound the musical's stage plays: names unknown
-BOOL GFL_SndBGMSetLoadedData(void *seqData, void *bankData, u32 seq);
+BOOL GFL_SndBGMSetLoadedData(void *sequenceData, void *bankData, u32 seq);
 // Points wave index of the loaded wave archive waveArc at wave srcIndex of srcWaveArc
 BOOL GFL_SndReplaceWave(u16 waveArc, u16 index, const SNDWaveArc *srcWaveArc, u16 srcIndex);
 void GFL_SndBGMStartSeq(u16 seq);
 void GFL_SndBGMStopSeq(void);
 void GFL_SndBGMClearLoadedData(void);
 // Sets the callback that says whether a sequence may play while the sound thread is loading
-void GFL_SndSetSeqVerifyCallback(BOOL (*callback)(u32 seq));
+void GFL_SoundSetSequenceVerifyCallback(BOOL (*callback)(u32 seq));
 BOOL GFL_SndIsPlaying(u32 seq);
 void GFL_SndStop(void);
 void GFL_SndSetVolumeControlCallbacks(void);
@@ -80,23 +80,23 @@ BOOL GFL_SndIsVolumeControlCallbackSet(void);
 // Sets the players in playerMask to full volume when on, else silences them
 void GFL_SndPlayerSetMuteStateEx(BOOL on, u32 playerMask);
 // The BGM stack (snd_bgm_stack.c): the BGM player's handle and sequence at each level, with the sound heap's levels.
-// GFL_SndBGMStack_SetHeap gives it the sound heap, GFL_SndBGMStack_Init resets it for the BGM player.
-// GFL_SndGetLastResID is the sequence of the current level, or 0, and GFL_SndBGMStack_GetDepth the level.
-// GFL_SndBGMStack_LoadSeq loads a BGM's sequence, bank and waves; GFL_SndBGMStack_SaveSeqLevel and
-// GFL_SndBGMStack_SetLoadedSeq record the heap's level after a thread loaded the sequence and bank, and the waves of
-// seq. GFL_SndBGMStack_FreeSeq frees the current BGM's files. GFL_SndBGMStack_Push pushes a level, freeing the waves of
-// the BGM below, and GFL_SndBGMStack_Pop pops one, loading them again
-void GFL_SndBGMStack_SetHeap(NNSSndHeapHandle *heap);
-void GFL_SndBGMStack_Init(u16 player);
-u32 GFL_SndGetLastResID(void);
-s32 GFL_SndBGMStack_GetDepth(void);
-NNSSndHandle *GFL_SndBGMStack_GetHandle(void);
-BOOL GFL_SndBGMStack_LoadSeq(u32 seq);
-void GFL_SndBGMStack_SaveSeqLevel(void);
-BOOL GFL_SndBGMStack_SetLoadedSeq(u32 seq);
-void GFL_SndBGMStack_FreeSeq(void);
-BOOL GFL_SndBGMStack_Push(void);
-BOOL GFL_SndBGMStack_Pop(void);
+// GFL_SoundBGMStack_SetHeap gives it the sound heap, GFL_SoundBGMStack_Init resets it for the BGM player.
+// GFL_SoundGetLastResourceID is the sequence of the current level, or 0, and GFL_SoundBGMStack_GetDepth the level.
+// GFL_SoundBGMStack_LoadSequence loads a BGM's sequence, bank and waves; GFL_SoundBGMStack_SaveSequenceLevel and
+// GFL_SoundBGMStack_SetLoadedSequence record the heap's level after a thread loaded the sequence and bank, and the
+// waves of seq. GFL_SoundBGMStack_FreeSequence frees the current BGM's files. GFL_SoundBGMStack_Push pushes a level,
+// freeing the waves of the BGM below, and GFL_SoundBGMStack_Pop pops one, loading them again
+void GFL_SoundBGMStack_SetHeap(NNSSndHeapHandle *heap);
+void GFL_SoundBGMStack_Init(u16 player);
+u32 GFL_SoundGetLastResourceID(void);
+s32 GFL_SoundBGMStack_GetDepth(void);
+NNSSndHandle *GFL_SoundBGMStack_GetHandle(void);
+BOOL GFL_SoundBGMStack_LoadSequence(u32 seq);
+void GFL_SoundBGMStack_SaveSequenceLevel(void);
+BOOL GFL_SoundBGMStack_SetLoadedSequence(u32 seq);
+void GFL_SoundBGMStack_FreeSequence(void);
+BOOL GFL_SoundBGMStack_Push(void);
+BOOL GFL_SoundBGMStack_Pop(void);
 // Loads sound sequences ahead of time, and frees them
 u32 GFL_SndBGMStack_Preload(const u32 *seqs, u32 count);
 void GFL_SndBGMStack_Unload(u32 handle);
@@ -106,7 +106,7 @@ void GFL_SndStreamInit(HeapID heapId);
 void GFL_SndStreamFree(void);
 void GFL_SndStreamUpdate(void);
 // Whether GFL_SndStreamInit has run
-BOOL GFL_SndStreamCheckInit(void);
+BOOL GFL_SoundStreamCheckInit(void);
 void GFL_SndStreamPlay(u32 stream);
 void GFL_SndStreamStop(void);
 BOOL GFL_SndStreamIsPlaying(void);
@@ -171,6 +171,6 @@ void SndMic_EncodeChatter(PerapVoice *chatter);
 // The BGM info archive: which interactive sound subsystem each BGM uses (ISS_SUBSYSTEM_*), or 0 for none
 BGMInfo *BGMInfo_Create(HeapID heapId);
 void BGMInfo_Free(BGMInfo *info);
-u8 BGMInfo_GetISSSubsystem(BGMInfo *info, u16 bgm);
+u8 BGMInfo_GetInteractiveSoundSubsystem(BGMInfo *info, u16 bgm);
 
 #endif // POKEBW2_SYSTEM_SOUND_SOUND_SYSTEM_H

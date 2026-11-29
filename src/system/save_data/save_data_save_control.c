@@ -77,7 +77,7 @@ SaveControl *SaveControl_Create(HeapID heapId) {
                 case SAVE_LOAD_RESULT_OK:
                 case SAVE_LOAD_RESULT_OK_PARTIAL:
                     if (i == SAVE_EXTRA_ID_MUSICAL_DIST) {
-                        MusicalSave_SetHasDistProgram(getAddressOfMusicalDataInfo(ctrl), TRUE);
+                        MusicalSave_SetHasDistanceProgram(getAddressOfMusicalDataInfo(ctrl), TRUE);
                     }
                     break;
                 case SAVE_LOAD_RESULT_NONE:
@@ -85,12 +85,12 @@ SaveControl *SaveControl_Create(HeapID heapId) {
                 case SAVE_LOAD_RESULT_ERROR:
                     ctrl->errors |= SAVE_CONTROL_ERROR_EXTRA(i);
                     if (i == SAVE_EXTRA_ID_MUSICAL_DIST) {
-                        MusicalSave_SetHasDistProgram(getAddressOfMusicalDataInfo(ctrl), FALSE);
+                        MusicalSave_SetHasDistanceProgram(getAddressOfMusicalDataInfo(ctrl), FALSE);
                     }
                     break;
                 }
             } else if (i == SAVE_EXTRA_ID_MUSICAL_DIST) {
-                MusicalSave_SetHasDistProgram(getAddressOfMusicalDataInfo(ctrl), FALSE);
+                MusicalSave_SetHasDistanceProgram(getAddressOfMusicalDataInfo(ctrl), FALSE);
             }
         }
         break;
@@ -159,14 +159,14 @@ u32 SaveControl_Reload(SaveControl *save) {
     case SAVE_LOAD_RESULT_OK_PARTIAL:
         save->dataExists = TRUE;
         musical = getAddressOfMusicalDataInfo(save);
-        MusicalSave_SetHasDistProgram(musical, FALSE);
+        MusicalSave_SetHasDistanceProgram(musical, FALSE);
         if (TrainerDataSave_IsMarkerSet(save, SAVE_EXTRA_ID_MUSICAL_DIST) == TRUE) {
             extraResult = SaveControl_OpenExtraBlock(save, SAVE_EXTRA_ID_MUSICAL_DIST, HEAPID_USER);
             freeIntermediateSaveExtraBlksAfterLoad(save, SAVE_EXTRA_ID_MUSICAL_DIST);
             switch (extraResult) {
             case SAVE_LOAD_RESULT_OK:
             case SAVE_LOAD_RESULT_OK_PARTIAL:
-                MusicalSave_SetHasDistProgram(musical, TRUE);
+                MusicalSave_SetHasDistanceProgram(musical, TRUE);
                 break;
             }
         }

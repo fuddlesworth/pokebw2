@@ -31,7 +31,7 @@ typedef struct {
     u32 personality;
     u16 name[8];
     MusicalShotEquip equips[8];
-} MusicalShotPoke;
+} MusicalShotPokemon;
 
 // The photo of a musical's finale, which the musical event fills in and the save keeps. A month of 0 means no photo
 typedef struct {
@@ -46,7 +46,7 @@ typedef struct {
     u32 player : 2;
     // MusicalEvent_TakeShot clears these three bits; no code reads them
     u32 unk0_29 : 3;
-    MusicalShotPoke pokes[4];
+    MusicalShotPokemon pokes[4];
     u16 title[0x25];
     // MusicalEvent_TakeShot writes 23 and 1; no code reads them
     u8 unk1AE;
@@ -88,7 +88,7 @@ struct MusicalSave {
     u8 lastPoints;
     // The program to play, and whether a program was downloaded
     u8 program;
-    u8 hasDistProgram;
+    u8 hasDistanceProgram;
     // Whether the dressing room has been visited
     u8 dressingRoomVisited;
     // Whether the downloaded props were added
@@ -127,7 +127,7 @@ void MusicalSave_SetLastPoints(MusicalSave *musical, u8 value);
 u8 MusicalSave_GetProgram(MusicalSave *musical);
 void MusicalSave_SetProgram(MusicalSave *musical, u8 value);
 u8 MusicalSave_HasDistProgram(MusicalSave *musical);
-void MusicalSave_SetHasDistProgram(MusicalSave *musical, u8 value);
+void MusicalSave_SetHasDistanceProgram(MusicalSave *musical, u8 value);
 const u16 *MusicalSave_GetName(MusicalSave *musical);
 // The points of all the shows, and adding to them, up to 0xffff
 void MusicalSave_AddTotalPoints(MusicalSave *musical, u16 value);

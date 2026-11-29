@@ -11,21 +11,21 @@
 
 // A sound unit, by its index
 typedef enum {
-    ISS_3DS_UNIT_COUNT = 16,
-} ISS3DSoundUnitIndex;
+    INTERACTIVE_SOUND_3DS_UNIT_COUNT = 16,
+} InteractiveSound3DSoundUnitIndex;
 
-ISS3DSoundSys *ISS3DSoundSys_Create(HeapID heapId);
-void ISS3DSoundSys_Free(ISS3DSoundSys *sys);
-void ISS3DSoundSys_Update(ISS3DSoundSys *sys);
-void ISS3DSoundSys_Enable(ISS3DSoundSys *sys);
-void ISS3DSoundSys_Disable(ISS3DSoundSys *sys);
-void ISS3DSoundSys_ChangeZone(ISS3DSoundSys *sys, u16 zoneId);
+ISS3DSoundSys *InteractiveSound3DSoundSystem_Create(HeapID heapId);
+void InteractiveSound3DSoundSystem_Free(ISS3DSoundSys *sys);
+void InteractiveSound3DSoundSystem_Update(ISS3DSoundSys *sys);
+void InteractiveSound3DSoundSystem_Enable(ISS3DSoundSys *sys);
+void InteractiveSound3DSoundSystem_Disable(ISS3DSoundSys *sys);
+void InteractiveSound3DSoundSystem_ChangeZone(ISS3DSoundSys *sys, u16 zoneId);
 // The master volume moves toward volume, at most 127, a few steps each update
 void ISS3DSoundSys_ReqChangeMasterVolume(ISS3DSoundSys *sys, u8 volume);
 // A unit plays its tracks at volume where it is, fading to silence at range from it
-void ISS3DSoundSys_EnableUnit(ISS3DSoundSys *sys, ISS3DSoundUnitIndex unit, fx32 range, s32 volume);
-BOOL ISS3DSoundSys_IsUnitEnabled(ISS3DSoundSys *sys, ISS3DSoundUnitIndex unit);
-void ISS3DSoundSys_SetUnitLocation(ISS3DSoundSys *sys, ISS3DSoundUnitIndex unit, const VecFx32 *pos);
+void ISS3DSoundSys_EnableUnit(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit, fx32 range, s32 volume);
+BOOL ISS3DSoundSys_IsUnitEnabled(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit);
+void ISS3DSoundSys_SetUnitLocation(ISS3DSoundSys *sys, InteractiveSound3DSoundUnitIndex unit, const VecFx32 *pos);
 // The listener is at pos, facing target
 void ISS3DSoundSys_SetListener(ISS3DSoundSys *sys, const VecFx32 *pos, const VecFx32 *target);
 

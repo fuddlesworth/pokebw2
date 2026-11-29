@@ -10,28 +10,28 @@
 // The steps of a pattern, in its WipeScreen's seq: setting up, running, freeing its work (where GFL_WipeForceEnd sends
 // it) and done
 enum {
-    WIPE_SEQ_INIT,
-    WIPE_SEQ_MAIN,
-    WIPE_SEQ_EXIT,
-    WIPE_SEQ_DONE,
+    WIPE_SEQUENCE_INIT,
+    WIPE_SEQUENCE_MAIN,
+    WIPE_SEQUENCE_EXIT,
+    WIPE_SEQUENCE_DONE,
 };
 
 // Master brightness fades
-BOOL WipeFunc_BrightnessOut(WipeScreen *screen);
-BOOL WipeFunc_BrightnessIn(WipeScreen *screen);
+BOOL WipeFunction_BrightnessOut(WipeScreen *screen);
+BOOL WipeFunction_BrightnessIn(WipeScreen *screen);
 // Scanline wipes
-BOOL WipeFunc_LinesDownOut(WipeScreen *screen);
-BOOL WipeFunc_LinesDownIn(WipeScreen *screen);
-BOOL WipeFunc_LinesUpOut(WipeScreen *screen);
-BOOL WipeFunc_LinesUpIn(WipeScreen *screen);
+BOOL WipeFunction_LinesDownOut(WipeScreen *screen);
+BOOL WipeFunction_LinesDownIn(WipeScreen *screen);
+BOOL WipeFunction_LinesUpOut(WipeScreen *screen);
+BOOL WipeFunction_LinesUpIn(WipeScreen *screen);
 // Window rectangles
-BOOL WipeFunc_ShrinkLeftOut(WipeScreen *screen);
-BOOL WipeFunc_GrowRightIn(WipeScreen *screen);
+BOOL WipeFunction_ShrinkLeftOut(WipeScreen *screen);
+BOOL WipeFunction_GrowRightIn(WipeScreen *screen);
 // H-blank circles
-BOOL WipeFunc_CircleOut(WipeScreen *screen);
-BOOL WipeFunc_CircleIn(WipeScreen *screen);
+BOOL WipeFunction_CircleOut(WipeScreen *screen);
+BOOL WipeFunction_CircleIn(WipeScreen *screen);
 // Window rectangles
-BOOL WipeFunc_GrowRightOut(WipeScreen *screen);
-BOOL WipeFunc_ShrinkLeftIn(WipeScreen *screen);
+BOOL WipeFunction_GrowRightOut(WipeScreen *screen);
+BOOL WipeFunction_ShrinkLeftIn(WipeScreen *screen);
 
 #endif // POKEBW2_SYSTEM_UI_UI_WIPE_SUB_H

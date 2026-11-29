@@ -5,25 +5,25 @@
 #include "system/save_data/save_data_save_control.h"
 
 // The save block of the Reshiram or Zekrom fused with Kyurem. The ROM has no string for the file, so the name is a
-// guess (swan's getReshZekBlkAddress). Block 0x2b.
+// guess (swan's getReshiramZekromBlkAddress). Block 0x2b.
 
-u32 ReshZekSave_GetSize(void) {
+u32 ReshiramZekromSave_GetSize(void) {
     return sizeof(ReshZekSave);
 }
 
-void ReshZekSave_Init(ReshZekSave *reshZek) {
+void ReshiramZekromSave_Init(ReshZekSave *reshZek) {
     CityState_Init(&reshZek->cityState);
 }
 
-ReshZekSave *getReshZekBlkAddress(SaveControl *save) {
-    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_RESH_ZEK);
+ReshZekSave *getReshiramZekromBlkAddress(SaveControl *save) {
+    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_RESHIRAM_ZEKROM);
 }
 
-void ReshZekSave_SetCityState(ReshZekSave *reshZek, const CityState *src) {
+void ReshiramZekromSave_SetCityState(ReshZekSave *reshZek, const CityState *src) {
     MI_CpuCopy8(src, &reshZek->cityState, sizeof(reshZek->cityState));
 }
 
-void ReshZekSave_GetCityState(ReshZekSave *reshZek, CityState *dest) {
+void ReshiramZekromSave_GetCityState(ReshZekSave *reshZek, CityState *dest) {
     MI_CpuCopy8(&reshZek->cityState, dest, sizeof(reshZek->cityState));
 }
 

@@ -7,11 +7,11 @@
 // and their accessors. The ROM has no string for the file, so the name is a guess. Block 0x20.
 
 void CGearPhrases_Init(PMSData *phrases) {
-    PMSData_InitGreeting(&phrases[0]);
-    PMSData_InitPreset(&phrases[1], 0);
-    PMSData_InitPreset(&phrases[2], 1);
-    PMSData_InitPreset(&phrases[3], 2);
-    PMSData_InitPreset(&phrases[4], 3);
+    EasyChatData_InitGreeting(&phrases[0]);
+    EasyChatData_InitPreset(&phrases[1], 0);
+    EasyChatData_InitPreset(&phrases[2], 1);
+    EasyChatData_InitPreset(&phrases[3], 2);
+    EasyChatData_InitPreset(&phrases[4], 3);
 }
 
 CGearSave *CGearPhrases_GetBlock(SaveControl *save) {

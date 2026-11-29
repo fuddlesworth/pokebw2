@@ -47,12 +47,12 @@ struct WipeScreen {
     BOOL useBrightness;
 };
 
-typedef void (*WipeHBlankFunc)(void *work);
+typedef void (*WipeHBlankFunction)(void *work);
 
 // The H-blank functions of the wipes of both screens
 struct WipeHBlank {
     void *work[2];
-    WipeHBlankFunc func[2];
+    WipeHBlankFunction func[2];
     BOOL active[2];
 };
 
@@ -71,7 +71,7 @@ void Wipe_SetCovered(u16 color);
 void Wipe_SetBackdropColor(u16 color);
 void setBrightnessForEngine(int screen, int brightness);
 // Adds or removes a wipe's H-blank function at the next VBlank
-void WipeHBlank_AddAtVBlank(WipeHBlank *hblank, void *work, WipeHBlankFunc func, int slot, u32 heapId);
+void WipeHBlank_AddAtVBlank(WipeHBlank *hblank, void *work, WipeHBlankFunction func, int slot, u32 heapId);
 void WipeHBlank_RemoveAtVBlank(WipeHBlank *hblank, int slot, u32 heapId);
 
 #endif // POKEBW2_SYSTEM_UI_UI_WIPE_H

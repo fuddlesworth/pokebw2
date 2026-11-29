@@ -97,12 +97,12 @@ struct AppTaskMenuWin {
 static void AppTaskMenu_CreateWindows(AppTaskMenu *menu, AppTaskMenuRes *res);
 static void AppTaskMenu_SetWindowActive(BmpWin *window, AppTaskMenuRes *res, BOOL active);
 static void AppTaskMenu_PulseCursorColor(u16 *angle, GXRgb *color, u8 bg, u8 palette);
-static void AppTaskMenuWin_PulseColor(u16 *angle, GXRgb *color, u8 bg, u8 palette, GXRgb color1, GXRgb color2);
+static void AppTaskMenuWindow_PulseColor(u16 *angle, GXRgb *color, u8 bg, u8 palette, GXRgb color1, GXRgb color2);
 static void AppTaskMenu_UpdateKeys(AppTaskMenu *menu);
 static void AppTaskMenu_UpdateTouch(AppTaskMenu *menu);
-static AppTaskMenuWin *AppTaskMenuWin_CreateCore(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
-                                                 u8 height, u32 fastFlash, BOOL centered, HeapID heapId);
-static void AppTaskMenuWin_FreeCore(AppTaskMenuWin *win);
+static AppTaskMenuWin *AppTaskMenuWindow_CreateCore(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y,
+                                                    u8 width, u8 height, u32 fastFlash, BOOL centered, HeapID heapId);
+static void AppTaskMenuWindow_FreeCore(AppTaskMenuWin *win);
 static void AppTaskMenu_DrawFrame(BmpWin *window, AppTaskMenuRes *res, u32 type);
 
 AppTaskMenu *AppTaskMenu_Create(AppTaskMenuInit *init, AppTaskMenuRes *res) {
@@ -273,7 +273,7 @@ static void AppTaskMenu_PulseCursorColor(u16 *angle, GXRgb *color, u8 bg, u8 pal
     }
 }
 
-static void AppTaskMenuWin_PulseColor(u16 *angle, GXRgb *color, u8 bg, u8 palette, GXRgb color1, GXRgb color2) {
+static void AppTaskMenuWindow_PulseColor(u16 *angle, GXRgb *color, u8 bg, u8 palette, GXRgb color1, GXRgb color2) {
     fx16 t;
     u8 r1 = (color1 & GX_RGB_R_MASK) >> GX_RGB_R_SHIFT;
     u8 g1 = (color1 & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT;
@@ -450,21 +450,21 @@ AppTaskMenuWin *AppTaskMenuWin_Create(AppTaskMenuRes *res, const AppTaskMenuItem
 
 AppTaskMenuWin *AppTaskMenuWin_CreateEx(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
                                         u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
-    AppTaskMenuWin *win = AppTaskMenuWin_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
+    AppTaskMenuWin *win = AppTaskMenuWindow_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
     BmpWin_Transfer(win->window);
     return win;
 }
 
 AppTaskMenuWin *AppTaskMenuWin_CreateExNoChar(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
                                               u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
-    AppTaskMenuWin *win = AppTaskMenuWin_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
+    AppTaskMenuWin *win = AppTaskMenuWindow_CreateCore(res, item, x, y, width, height, fastFlash, centered, heapId);
     BmpWin_FlushMap(win->window);
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win->window));
     return win;
 }
 
-static AppTaskMenuWin *AppTaskMenuWin_CreateCore(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y, u8 width,
-                                                 u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
+static AppTaskMenuWin *AppTaskMenuWindow_CreateCore(AppTaskMenuRes *res, const AppTaskMenuItem *item, u8 x, u8 y,
+                                                    u8 width, u8 height, u32 fastFlash, BOOL centered, HeapID heapId) {
     u8 textX = 2;
     AppTaskMenuWin *win = GFL_HeapAllocate(heapId, sizeof(AppTaskMenuWin), FALSE, "app_taskmenu.c", 829);
 
@@ -486,14 +486,14 @@ static AppTaskMenuWin *AppTaskMenuWin_CreateCore(AppTaskMenuRes *res, const AppT
 
 void AppTaskMenuWin_Free(AppTaskMenuWin *win) {
     BmpWin_ClearScreen(win->window);
-    AppTaskMenuWin_FreeCore(win);
+    AppTaskMenuWindow_FreeCore(win);
 }
 
 void AppTaskMenuWin_FreeKeepScreen(AppTaskMenuWin *win) {
-    AppTaskMenuWin_FreeCore(win);
+    AppTaskMenuWindow_FreeCore(win);
 }
 
-static void AppTaskMenuWin_FreeCore(AppTaskMenuWin *win) {
+static void AppTaskMenuWindow_FreeCore(AppTaskMenuWin *win) {
     BmpWin_Free(win->window);
     GFL_HeapFree(win);
 }
@@ -513,8 +513,8 @@ void AppTaskMenuWin_Update(AppTaskMenuWin *win) {
         }
         win->flashCount++;
     }
-    AppTaskMenuWin_PulseColor(&win->pulseAngle, &win->pulseColor, win->res->bg, win->res->palette, win->color1,
-                              win->color2);
+    AppTaskMenuWindow_PulseColor(&win->pulseAngle, &win->pulseColor, win->res->bg, win->res->palette, win->color1,
+                                 win->color2);
 }
 
 void AppTaskMenuWin_SetActive(AppTaskMenuWin *win, BOOL active) {

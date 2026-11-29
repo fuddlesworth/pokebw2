@@ -94,7 +94,7 @@ struct GameData {
     MapMatrix *mapMatrix;
     FieldSound *fieldSound;
     FieldStatus *fieldStatus;
-    u32 lastBtlResult;
+    u32 lastBattleResult;
     // Set while the save is being written
     u8 saving;
     // Set by the battle input when the player uses the keys, kept from one battle to the next
@@ -119,21 +119,21 @@ struct GameData {
     PassPowerLevel levels[GAME_DATA_LEVELS_MAX];
     CityState cityStates[GAME_DATA_CITY_MAX];
     EncountState *encountState;
-    ShortcutMenuPos shortcutMenuPos;
+    ShortcutMenuPos shortcutMenuPosition;
     GimmickState gimmickState;
     PleasureBoat *pleasureBoat;
     CommPlayerSupport *commPlayerSupport;
-    BSubwayScrWork *bsubwayScrWork;
+    BSubwayScrWork *battleSubwayScriptWork;
     BeaconStatus *beaconStatus;
     Calendar *calendar;
     UnityTowerFloor unityTowerFloor;
     TrialHouseWork *trialHouseWork;
     MusicalCommWork *musicalCommWork;
-    WbtSystem *wbtSystem;
-    PokewoodSystem *pokewoodSystem;
+    WbtSystem *worldTournamentSystem;
+    PokewoodSystem *pokestarSystem;
     PlayTime *playTime;
-    FieldFollowWk *followWk;
-    u32 scrPluginNo;
+    FieldFollowWk *followWork;
+    u32 scriptPluginNumber;
     // Three different values of sPickValues, drawn when the game data is created
     u32 picks[GAME_DATA_PICK_MAX];
     u32 lensFlareEntryIdx;
@@ -200,7 +200,7 @@ GameData *GameData_Create(HeapID heapId) {
     gameData->mapMatrix = InitMapMatrix(heapId);
     gameData->mmSystem =
         FldActSys_Create(heapId, 64, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_STRENGTH_ROCKS));
-    gameData->fieldSound = FieldSnd_Create(gameData, heapId);
+    gameData->fieldSound = FieldSound_Create(gameData, heapId);
     gameData->fieldStatus = FieldStatus_Create(heapId);
 
     gameData->bagCursor = BagCursor_Create(heapId);
@@ -222,22 +222,22 @@ GameData *GameData_Create(HeapID heapId) {
     gameData->stepTotal = 0;
     SaveControl_GetStatus(gameData->saveControl);
     gameData->encountState = EncountState_Create(heapId);
-    ShortcutMenuPos_Init(&gameData->shortcutMenuPos);
-    gameData->followWk = InitFieldFollowWk(heapId);
+    ShortcutMenuPosition_Init(&gameData->shortcutMenuPosition);
+    gameData->followWork = InitFieldFollowWk(heapId);
 
     GameData_LoadBackup(gameData);
 
     gameData->pleasureBoat = NULL;
-    gameData->bsubwayScrWork = NULL;
+    gameData->battleSubwayScriptWork = NULL;
     gameData->commPlayerSupport = CommPlayerSupport_Create(heapId);
     gameData->beaconStatus = BeaconStatus_Create(heapId, HEAPID_USER | HEAPID_TAIL_BIT);
     gameData->calendar = Calendar_Create(gameData, heapId);
     gameData->trialHouseWork = NULL;
     gameData->musicalCommWork = NULL;
-    gameData->wbtSystem = NULL;
-    gameData->pokewoodSystem = NULL;
-    gameData->scrPluginNo = 0;
-    gameData->resortWork = ResortWork_Create(heapId, gameData->saveControl);
+    gameData->worldTournamentSystem = NULL;
+    gameData->pokestarSystem = NULL;
+    gameData->scriptPluginNumber = 0;
+    gameData->resortWork = JoinAvenueWork_Create(heapId, gameData->saveControl);
     gameData->medalBoxCursorMedal = 0xff;
     gameData->lensFlareEntryIdx = 67;
 
@@ -246,8 +246,8 @@ GameData *GameData_Create(HeapID heapId) {
 }
 
 void GameData_Free(GameData *gameData) {
-    ResortWork_Free(gameData->resortWork);
-    FreeFieldFollowWk(gameData->followWk);
+    JoinAvenueWork_Free(gameData->resortWork);
+    FreeFieldFollowWk(gameData->followWork);
     GFL_HeapFree(gameData->playTime);
     Calendar_Free(gameData->calendar);
     BeaconStatus_Free(gameData->beaconStatus);
@@ -261,7 +261,7 @@ void GameData_Free(GameData *gameData) {
     FreeMapMatrix(gameData->mapMatrix);
     EventData_Free(gameData->eventData);
     FieldStatus_Free(gameData->fieldStatus);
-    FieldSnd_Free(gameData->fieldSound);
+    FieldSound_Free(gameData->fieldSound);
     GFL_HeapFree(gameData);
 }
 
@@ -500,11 +500,11 @@ EncountState *GameData_GetEncountState(GameData *gameData) {
 }
 
 u32 GameData_GetLastBtlResult(GameData *gameData) {
-    return gameData->lastBtlResult;
+    return gameData->lastBattleResult;
 }
 
 void GameData_SetLastBtlResult(GameData *gameData, u32 result) {
-    gameData->lastBtlResult = result;
+    gameData->lastBattleResult = result;
 }
 
 void GameData_SetBattleKeyCursorFlag(GameData *gameData, u8 value) {
@@ -668,7 +668,7 @@ BOOL GameData_IsShortcutRegistered(GameData *gameData, u32 item) {
 }
 
 ShortcutMenuPos *GameData_GetShortcutMenuPos(GameData *gameData) {
-    return &gameData->shortcutMenuPos;
+    return &gameData->shortcutMenuPosition;
 }
 
 // Copies the save's blocks into the game data, unless the save is new
@@ -692,13 +692,13 @@ static void GameData_LoadBackup(GameData *gameData) {
 
     HighLinkSave_GetLevels(gameData->saveControl, GameData_GetMyPassPowerLevels(gameData));
     cityState = GameData_GetMyCityState(gameData);
-    ReshZekSave_GetCityState(getReshZekBlkAddress(gameData->saveControl), cityState);
+    ReshiramZekromSave_GetCityState(getReshiramZekromBlkAddress(gameData->saveControl), cityState);
     GimmickState_LoadSave(gameData->saveControl, &gameData->gimmickState);
 
     playerSave = gameData->playerSave;
     PlayerSave_LoadFieldStatus(playerSave, gameData->fieldStatus);
     PlayerSave_LoadSeason(playerSave, &gameData->season);
-    PlayerSave_LoadFollowWk(playerSave, gameData->followWk);
+    PlayerSave_LoadFollowWork(playerSave, gameData->followWork);
 
     wifiList = GameData_GetWifiList(gameData);
     copyWifilist(SaveControl_GetWifiList(gameData->saveControl), wifiList);
@@ -726,13 +726,13 @@ static void GameData_SaveBackup(GameData *gameData) {
 
     HighLinkSave_SetLevels(gameData->saveControl, GameData_GetMyPassPowerLevels(gameData));
     cityState = GameData_GetMyCityState(gameData);
-    ReshZekSave_SetCityState(getReshZekBlkAddress(gameData->saveControl), cityState);
+    ReshiramZekromSave_SetCityState(getReshiramZekromBlkAddress(gameData->saveControl), cityState);
     GimmickState_StoreSave(&gameData->gimmickState, gameData->saveControl);
 
     playerSave = gameData->playerSave;
     PlayerSave_SaveFieldStatus(playerSave, gameData->fieldStatus);
     PlayerSave_SaveSeason(playerSave, gameData->season);
-    PlayerSave_SaveFollowWk(playerSave, gameData->followWk);
+    PlayerSave_SaveFollowWork(playerSave, gameData->followWork);
 
     wifiList = GameData_GetWifiList(gameData);
     copyWifilist(wifiList, SaveControl_GetWifiList(gameData->saveControl));
@@ -747,7 +747,7 @@ static void GameData_SaveBackup(GameData *gameData) {
 
 void GameData_StartSave(GameData *gameData) {
     GameData_SaveBackup(gameData);
-    WihDwc_Pause();
+    WirelessScanDwc_Pause();
     gameData->saving = TRUE;
     GCTX_HIDBlockSoftReset(SOFT_RESET_BLOCK_SAVE);
     SaveControl_StartSave(gameData->saveControl);
@@ -763,7 +763,7 @@ int GameData_UpdateSave(GameData *gameData) {
     result = SaveControl_ContinueSave(gameData->saveControl);
     if (result == SAVE_RESULT_OK || result == SAVE_RESULT_NG) {
         GCTX_HIDUnblockSoftReset(SOFT_RESET_BLOCK_SAVE);
-        WihDwc_Resume();
+        WirelessScanDwc_Resume();
         gameData->saving = FALSE;
     }
     return result;
@@ -773,7 +773,7 @@ int GameData_UpdateSave(GameData *gameData) {
 void GameData_CancelSave(GameData *gameData) {
     if (gameData->saving == TRUE) {
         GCTX_HIDUnblockSoftReset(SOFT_RESET_BLOCK_SAVE);
-        WihDwc_Resume();
+        WirelessScanDwc_Resume();
         gameData->saving = FALSE;
         SaveControl_CancelSave(gameData->saveControl);
         if (GCTX_HIDIsSleepBlocked(SLEEP_BLOCK_SAVE) == TRUE) {
@@ -789,7 +789,7 @@ BOOL GameData_CheckEventsPaused(GameData *gameData) {
 void GameData_StartSaveBlock(GameData *gameData, u32 block) {
     GCTX_HIDBlockSleep(SLEEP_BLOCK_SAVE);
     GameData_SaveBackup(gameData);
-    WihDwc_Pause();
+    WirelessScanDwc_Pause();
     gameData->saving = TRUE;
     GCTX_HIDBlockSoftReset(SOFT_RESET_BLOCK_SAVE);
     SaveControl_StartExtraSave(gameData->saveControl, block);
@@ -805,7 +805,7 @@ u32 GameData_UpdateSaveBlock(GameData *gameData, u32 block) {
     result = SaveControl_ContinueExtraSave(gameData->saveControl, block);
     if (result == SAVE_RESULT_OK || result == SAVE_RESULT_NG) {
         GCTX_HIDUnblockSoftReset(SOFT_RESET_BLOCK_SAVE);
-        WihDwc_Resume();
+        WirelessScanDwc_Resume();
         gameData->saving = FALSE;
         GCTX_HIDUnblockSleep(SLEEP_BLOCK_SAVE);
     }
@@ -829,11 +829,11 @@ PleasureBoat **GameData_GetPleasureBoatPtr(GameData *gameData) {
 }
 
 BSubwayScrWork *GameData_GetBSubwayScrWork(GameData *gameData) {
-    return gameData->bsubwayScrWork;
+    return gameData->battleSubwayScriptWork;
 }
 
 void GameData_SetBSubwayScrWork(GameData *gameData, BSubwayScrWork *bsw) {
-    gameData->bsubwayScrWork = bsw;
+    gameData->battleSubwayScriptWork = bsw;
 }
 
 BSubwayScoreData *GameData_GetBSubwayScoreData(GameData *gameData) {
@@ -893,7 +893,7 @@ DreamWorldSave *GameData_GetDreamWorldSave(GameData *gameData) {
 }
 
 WbtSystem **GameData_GetWbtSystemPtr(GameData *gameData) {
-    return &gameData->wbtSystem;
+    return &gameData->worldTournamentSystem;
 }
 
 WbtSave *GameData_GetWbtSave(GameData *gameData) {
@@ -901,7 +901,7 @@ WbtSave *GameData_GetWbtSave(GameData *gameData) {
 }
 
 PokewoodSystem **GameData_GetPokewoodSystemPtr(GameData *gameData) {
-    return &gameData->pokewoodSystem;
+    return &gameData->pokestarSystem;
 }
 
 PerapVoice *getChatterDataAddress(GameData *gameData) {
@@ -925,7 +925,7 @@ PlayTime *GameData_GetPlayTime(GameData *gameData) {
 }
 
 FieldFollowWk *GetFieldFollowerCfg(GameData *gameData) {
-    return gameData->followWk;
+    return gameData->followWork;
 }
 
 TradedPokemonSave *GetTradedPokemonBlock(GameData *gameData) {
@@ -937,11 +937,11 @@ EventWork *getConstDataBlock(SaveControl *save) {
 }
 
 u32 GetScrPluginNo(GameData *gameData) {
-    return gameData->scrPluginNo;
+    return gameData->scriptPluginNumber;
 }
 
 void SetScrPluginNo(GameData *gameData, u32 pluginNo) {
-    gameData->scrPluginNo = pluginNo;
+    gameData->scriptPluginNumber = pluginNo;
 }
 
 // Draws the three picks, again while two of them are the same

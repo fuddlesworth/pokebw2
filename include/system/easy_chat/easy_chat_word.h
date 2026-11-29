@@ -20,7 +20,7 @@
 #define PMS_WORD_INDEX_MASK 0x7ff
 
 // The word categories, each with a message file
-#define PMS_WORD_CATEGORY_COUNT 13
+#define EASY_CHAT_WORD_CATEGORY_COUNT 13
 
 // The message files of the word categories, loaded for a while
 PMSWordBank *PMSWordBank_Create(u32 heapId);
@@ -31,11 +31,11 @@ void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId);
 // The word that message index of message file fileId is, or PMS_WORD_NULL
 u16 PMSWord_FromMessage(u16 fileId, u16 index);
 // The category and message index of a word, FALSE if it is past the last category
-BOOL PMSWord_GetMessage(u32 word, u32 *category, u32 *index);
+BOOL EasyChatWord_GetMessage(u32 word, u32 *category, u32 *index);
 PMSData *PMSWordSave_GetSentence(PMSWordSave *save, int index);
 void PMSWordSave_SetSentence(PMSWordSave *save, int index, const PMSData *sentence);
-u32 PMSWordSave_GetSize(void);
-void PMSWordSave_Init(PMSWordSave *save);
+u32 EasyChatWordSave_GetSize(void);
+void EasyChatWordSave_Init(PMSWordSave *save);
 PMSWordSave *getDexBlkAddress(SaveControl *save);
 // A flag for each of seven languages, by their order in the save's language table; a new save sets the game's own
 BOOL PMSWordSave_GetLanguageFlag(PMSWordSave *save, u32 bit);

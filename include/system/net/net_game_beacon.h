@@ -42,7 +42,7 @@ enum {
 // are ours from the message each type shows: BeaconView_GetTypeMessageId gives types 1 to 59 game_beacon.txt's
 // GameBeacon_Text_Nearby plus the type - 1, and a mission's GameBeacon_Text_Nearby itself. A type from
 // GAME_BEACON_TYPE_MISSION on is a Funfest mission's (GameBeacon_IsMissionType), and the mission's log takes the type
-// minus 0x3a as its kind (FestMissionLog_GetKind), whose message funfest_mission_view.txt has.
+// minus 0x3a as its kind (FunfestMissionLog_GetKind), whose message funfest_mission_view.txt has.
 enum {
     // No beacon, which GameBeacon_GetType reads as GAME_BEACON_TYPE_DEFAULT
     GAME_BEACON_TYPE_NONE = 0x0,
@@ -105,19 +105,19 @@ enum {
     GAME_BEACON_TYPE_BATTLE_INSTITUTE_CHALLENGE = 0x2b,
     GAME_BEACON_TYPE_BATTLE_INSTITUTE_RANK = 0x2c,
     GAME_BEACON_TYPE_FERRIS_WHEEL = 0x2d,
-    GAME_BEACON_TYPE_POKE_TRANSFER = 0x2e,
+    GAME_BEACON_TYPE_POKEMON_TRANSFER = 0x2e,
     GAME_BEACON_TYPE_MUSICAL = 0x2f,
     // The Pass Power that this game was given used
     GAME_BEACON_TYPE_GIFT_PASS_POWER_USED = 0x30,
     // A phrase that the player chose, and the Pass Power of a distribution
     GAME_BEACON_TYPE_PHRASE = 0x31,
     GAME_BEACON_TYPE_GIFT_PASS_POWER = 0x32,
-    GAME_BEACON_TYPE_POKEWOOD_SHOOTING = 0x33,
-    GAME_BEACON_TYPE_POKEWOOD_WATCHING = 0x34,
+    GAME_BEACON_TYPE_POKESTAR_SHOOTING = 0x33,
+    GAME_BEACON_TYPE_POKESTAR_WATCHING = 0x34,
     GAME_BEACON_TYPE_TOURNAMENT_CHALLENGE = 0x35,
-    GAME_BEACON_TYPE_TOURNAMENT_ROUND_WIN = 0x36,
+    GAME_BEACON_TYPE_TOURNAMENT_ROUND_WINDOW = 0x36,
     GAME_BEACON_TYPE_TOURNAMENT_ROUND_LOST = 0x37,
-    GAME_BEACON_TYPE_TOURNAMENT_WIN = 0x38,
+    GAME_BEACON_TYPE_TOURNAMENT_WINDOW = 0x38,
     GAME_BEACON_TYPE_JOIN_AVENUE_SHOPPING = 0x39,
     // An area of the Black Tower or the White Treehollow
     GAME_BEACON_TYPE_AREA_CHALLENGE = 0x3a,
@@ -323,31 +323,31 @@ struct GameBeaconSystem {
 
 extern GameBeaconSystem *GameBeaconSys;
 
-void GameBeaconSys_Create(HeapID heapId);
-void GameBeaconSys_SetGameSystem(GameSystem *gsys);
+void GameBeaconSystem_Create(HeapID heapId);
+void GameBeaconSystem_SetGameSystem(GameSystem *gsys);
 // Called once a frame
-void GameBeaconSys_Update(void);
+void GameBeaconSystem_Update(void);
 // Builds the game's beacon from the save
-void GameBeaconSys_SetGameData(GameData *gameData);
+void GameBeaconSystem_SetGameData(GameData *gameData);
 // Copies the game's beacon as it is sent
 void GameBeaconSys_GetSendBeacon(GameBeacon *dest);
 void GameBeaconSys_ToggleB2W2Only(void);
 void GameBeaconSys_SendIfUpdated(void);
-void GameBeaconSys_SetNotice(u32 bit);
+void GameBeaconSystem_SetNotice(u32 bit);
 void GameBeaconSys_ClearNotice(u32 bit);
 BOOL GameBeaconSys_CheckNotice(u32 bit);
 // Logs a received beacon; FALSE if it was rejected or already seen
 BOOL GameBeaconSys_Receive(const GameBeacon *beacon);
 // The log's entry at index, and when it was received
-GameBeacon *GameBeaconSys_GetLog(int index, GameBeaconTime *time);
+GameBeacon *GameBeaconSystem_GetLog(int index, GameBeaconTime *time);
 // The beacon received n-th, counting from the first
 GameBeacon *GameBeaconSys_GetRecent(u32 n);
 u32 GameBeaconSys_GetReceiveCount(void);
 // The first log entry at or after *index not yet shown, which it advances past that entry, or 30 when there is none
 int GameBeaconSys_GetNextNew(int *index);
-void GameBeaconSys_ClearNew(int index);
+void GameBeaconSystem_ClearNew(int index);
 // Marks the log's entry from beacon's sender as not yet shown
-BOOL GameBeaconSys_MarkNew(const GameBeacon *beacon);
+BOOL GameBeaconSystem_MarkNew(const GameBeacon *beacon);
 // The age of the logged beacon of a trainer, or 0xffff
 u16 GameBeaconSys_GetAge(u16 trainerId);
 // Refresh the beacon's header for a new type, sent to all versions or to Black 2 and White 2 only
@@ -382,9 +382,9 @@ void GameBeaconSys_UpdateGreeting(void);
 void GameBeaconSys_SetMedalCount(u8 count);
 void GameBeaconSys_SetFavoriteMedal(u32 value);
 // Sends that the player caught species, of an effect encounter or a disguised Pokémon
-void GameBeaconSys_SendCapture(u16 species, BOOL effectEncount, BOOL disguised);
+void GameBeaconSys_SendCapture(u16 species, BOOL effectEncounter, BOOL disguised);
 // Sends a Funfest mission beacon for a defeated species, of an effect encounter or a disguised Pokémon
-void GameBeaconSys_SendDefeatMission(u16 species, BOOL effectEncount, BOOL disguised);
+void GameBeaconSys_SendDefeatMission(u16 species, BOOL effectEncounter, BOOL disguised);
 // Sends a beacon of type 0x10 with a battle Pokémon's nickname
 void GameBeaconSys_SendNickname(const StrBuf *nickname);
 void GameBeaconSys_SendEvolution(u16 species, const StrBuf *nickname);
@@ -399,7 +399,7 @@ void GameBeacon_SetRecentKind3(GameBeacon *beacon, u16 trainerId);
 void GameBeacon_SetRecentKind4(GameBeacon *beacon, u16 trainerId);
 void GameBeacon_ClearRecent(GameBeacon *beacon);
 // Sends the Funfest mission beacon of type 0x3c
-void GameBeaconSys_SendMission(void);
+void GameBeaconSystem_SendMission(void);
 void GameBeaconSys_SetAvenuePeople(JoinAvenuePersonList *list);
 // Checks overlay 338; when the check fails, the received beacons are hidden every HBlank
 void GameBeaconSys_CheckGenuineCard(void);

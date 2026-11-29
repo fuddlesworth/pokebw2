@@ -10,18 +10,19 @@
 
 #define WBT_TOURNAMENT_COUNT 29
 #define WBT_COUNT_MAX 9999
-#define WBT_SLOT_COUNT 3
-#define WBT_SLOT_NONE 0xff
+#define WORLD_TOURNAMENT_SLOT_COUNT 3
+#define WORLD_TOURNAMENT_SLOT_NONE 0xff
 
 struct WbtSave {
     u16 counts[WBT_TOURNAMENT_COUNT];
     // A bit for each Trainer beaten
     u8 beaten[8];
-    u16 slots[WBT_SLOT_COUNT];
+    u16 slots[WORLD_TOURNAMENT_SLOT_COUNT];
     u8 padding48[4];
 };
 
-// WbtSave_Init, which clears it, is declared in system/battle/battle_examination.h, whose block it is part of
+// WorldTournamentSave_Init, which clears it, is declared in system/battle/battle_examination.h, whose block it is part
+// of
 WbtSave *TrialHouseSave_GetWbtSave(SaveControl *save);
 u16 WbtSave_GetCount(WbtSave *save, u32 tournament);
 void WbtSave_IncrementCount(WbtSave *save, u32 tournament);

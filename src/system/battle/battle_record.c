@@ -13,17 +13,17 @@
 // battle_rec.c (the name its allocation passes): the battle video that is loaded, and loading it from and saving it
 // to the extra save blocks of the four slots. Its body is encrypted with its CRC as the key.
 
-static BattleRecVideo *BattleRec_AllocVideo(HeapID heapId);
-static BOOL BattleRec_LoadSlot(SaveControl *save, BattleRecVideo *video, HeapID heapId, u32 *result, u32 slot);
-static void BattleRec_MakeHeader(SaveControl *save, BattleRecHeader *header, BattleRecBody *body, u32 modeIndex,
-                                 u32 counter);
-static BOOL BattleRec_IsEmpty(SaveControl *save, BattleRecVideo *video);
-static BOOL BattleRec_IsValid(SaveControl *save, BattleRecVideo *video);
+static BattleRecVideo *BattleRecord_AllocVideo(HeapID heapId);
+static BOOL BattleRecord_LoadSlot(SaveControl *save, BattleRecVideo *video, HeapID heapId, u32 *result, u32 slot);
+static void BattleRecord_MakeHeader(SaveControl *save, BattleRecHeader *header, BattleRecBody *body, u32 modeIndex,
+                                    u32 counter);
+static BOOL BattleRecord_IsEmpty(SaveControl *save, BattleRecVideo *video);
+static BOOL BattleRecord_IsValid(SaveControl *save, BattleRecVideo *video);
 static void __decryptData(void *data, u32 size, u32 seed);
-static u32 BattleRec_GetExtraBlock(u32 slot);
+static u32 BattleRecord_GetExtraBlock(u32 slot);
 
 // The battle modes that a header's mode can be. A video's mode is given as an index into them
-static const u16 sBattleRecModes[BATTLE_REC_MODE_MAX] = {
+static const u16 sBattleRecordModes[BATTLE_RECORD_MODE_MAX] = {
     0x018, 0x218, 0x098, 0x298, 0x019, 0x219, 0x099, 0x299, 0x01a, 0x21a, 0x09a, 0x29a, 0x01b, 0x21b,
     0x09b, 0x29b, 0x01c, 0x21c, 0x09c, 0x29c, 0x000, 0x001, 0x004, 0x028, 0x029, 0x02a, 0x02b, 0x0aa,
     0x068, 0x069, 0x06a, 0x06b, 0x0ea, 0x038, 0x0b8, 0x039, 0x0b9, 0x03a, 0x0ba, 0x03b, 0x0bb,
@@ -35,8 +35,8 @@ BattleRecVideo *gBattleRecVideo;
 // The key that a body is encrypted with, of its CRC
 #define BATTLE_REC_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
 
-static BattleRecVideo *BattleRec_AllocVideo(HeapID heapId) {
-    BattleRecVideo *video = GFL_HeapAllocate(heapId, BATTLE_REC_BLOCK_SIZE, TRUE, "battle_rec.c", 104);
+static BattleRecVideo *BattleRecord_AllocVideo(HeapID heapId) {
+    BattleRecVideo *video = GFL_HeapAllocate(heapId, BATTLE_RECORD_BLOCK_SIZE, TRUE, "battle_rec.c", 104);
 
     clearVSPlayerBlk(video);
     return video;
@@ -47,7 +47,7 @@ void BattleRec_Init(HeapID heapId) {
         GFL_HeapFree(gBattleRecVideo);
         gBattleRecVideo = NULL;
     }
-    gBattleRecVideo = BattleRec_AllocVideo(heapId);
+    gBattleRecVideo = BattleRecord_AllocVideo(heapId);
 }
 
 void freeVSPlayerBlkClearPtr(void) {
@@ -86,28 +86,29 @@ void BattleRec_EncryptBody(void) {
     decryptVSPlayer(&gBattleRecVideo->body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(&gBattleRecVideo->body));
 }
 
-static BOOL BattleRec_LoadSlot(SaveControl *save, BattleRecVideo *video, HeapID heapId, u32 *result, u32 slot) {
+static BOOL BattleRecord_LoadSlot(SaveControl *save, BattleRecVideo *video, HeapID heapId, u32 *result, u32 slot) {
     BattleRecBody *body;
 
-    *result = SaveControl_LoadExtraBlock(save, BattleRec_GetExtraBlock(slot), heapId, video, BATTLE_REC_BLOCK_SIZE);
-    freeIntermediateSaveExtraBlksAfterLoad(save, BattleRec_GetExtraBlock(slot));
+    *result =
+        SaveControl_LoadExtraBlock(save, BattleRecord_GetExtraBlock(slot), heapId, video, BATTLE_RECORD_BLOCK_SIZE);
+    freeIntermediateSaveExtraBlksAfterLoad(save, BattleRecord_GetExtraBlock(slot));
     if (*result == SAVE_LOAD_RESULT_NONE) {
-        *result = BATTLE_REC_LOAD_RESULT_EMPTY;
+        *result = BATTLE_RECORD_LOAD_RESULT_EMPTY;
         return TRUE;
     }
     if (*result != SAVE_LOAD_RESULT_OK) {
-        *result = BATTLE_REC_LOAD_RESULT_LOAD_FAILED;
+        *result = BATTLE_RECORD_LOAD_RESULT_LOAD_FAILED;
         return TRUE;
     }
 
     body = &video->body;
     __decryptData(body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(body));
-    if (BattleRec_IsEmpty(save, video) == TRUE) {
-        *result = BATTLE_REC_LOAD_RESULT_EMPTY;
+    if (BattleRecord_IsEmpty(save, video) == TRUE) {
+        *result = BATTLE_RECORD_LOAD_RESULT_EMPTY;
         return TRUE;
     }
-    if (!BattleRec_IsValid(save, video)) {
-        *result = BATTLE_REC_LOAD_RESULT_INVALID;
+    if (!BattleRecord_IsValid(save, video)) {
+        *result = BATTLE_RECORD_LOAD_RESULT_INVALID;
         return TRUE;
     }
     *result = BATTLE_REC_LOAD_RESULT_VALID;
@@ -120,13 +121,13 @@ void BattleRec_LoadToCurrent(SaveControl *save, HeapID heapId, u32 *result, u32 
     } else {
         BattleRec_Init(heapId);
     }
-    BattleRec_LoadSlot(save, gBattleRecVideo, heapId, result, slot);
+    BattleRecord_LoadSlot(save, gBattleRecVideo, heapId, result, slot);
 }
 
 BattleRecVideo *BattleRec_LoadVideo(SaveControl *save, HeapID heapId, u32 *result, u32 slot) {
-    BattleRecVideo *video = BattleRec_AllocVideo(heapId);
+    BattleRecVideo *video = BattleRecord_AllocVideo(heapId);
 
-    BattleRec_LoadSlot(save, video, heapId, result, slot);
+    BattleRecord_LoadSlot(save, video, heapId, result, slot);
     return video;
 }
 
@@ -135,33 +136,33 @@ u32 BattleRec_IsSlotValid(SaveControl *save, HeapID heapId, u32 *result, u32 slo
     BattleRecVideo *video;
     BattleRecBody *body;
 
-    *result = SaveControl_OpenExtraBlock(save, BattleRec_GetExtraBlock(slot), heapId);
-    video = getAddressOfExtraSaveBlk(save, BattleRec_GetExtraBlock(slot), 0);
+    *result = SaveControl_OpenExtraBlock(save, BattleRecord_GetExtraBlock(slot), heapId);
+    video = getAddressOfExtraSaveBlk(save, BattleRecord_GetExtraBlock(slot), 0);
     if (*result == SAVE_LOAD_RESULT_NONE) {
-        *result = BATTLE_REC_LOAD_RESULT_EMPTY;
-        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRec_GetExtraBlock(slot));
+        *result = BATTLE_RECORD_LOAD_RESULT_EMPTY;
+        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRecord_GetExtraBlock(slot));
         return FALSE;
     }
     if (*result != SAVE_LOAD_RESULT_OK) {
-        *result = BATTLE_REC_LOAD_RESULT_LOAD_FAILED;
-        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRec_GetExtraBlock(slot));
+        *result = BATTLE_RECORD_LOAD_RESULT_LOAD_FAILED;
+        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRecord_GetExtraBlock(slot));
         return FALSE;
     }
 
     body = &video->body;
     __decryptData(body, BATTLE_REC_BODY_CRC_SIZE, BATTLE_REC_KEY(body));
-    if (BattleRec_IsEmpty(save, video) == TRUE) {
-        *result = BATTLE_REC_LOAD_RESULT_EMPTY;
-        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRec_GetExtraBlock(slot));
+    if (BattleRecord_IsEmpty(save, video) == TRUE) {
+        *result = BATTLE_RECORD_LOAD_RESULT_EMPTY;
+        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRecord_GetExtraBlock(slot));
         return FALSE;
     }
-    if (!BattleRec_IsValid(save, video)) {
-        *result = BATTLE_REC_LOAD_RESULT_INVALID;
-        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRec_GetExtraBlock(slot));
+    if (!BattleRecord_IsValid(save, video)) {
+        *result = BATTLE_RECORD_LOAD_RESULT_INVALID;
+        freeIntermediateSaveExtraBlksAfterLoad(save, BattleRecord_GetExtraBlock(slot));
         return FALSE;
     }
     *result = BATTLE_REC_LOAD_RESULT_VALID;
-    freeIntermediateSaveExtraBlksAfterLoad(save, BattleRec_GetExtraBlock(slot));
+    freeIntermediateSaveExtraBlksAfterLoad(save, BattleRecord_GetExtraBlock(slot));
     return TRUE;
 }
 
@@ -171,14 +172,15 @@ u32 BattleRec_SaveSlot(GameData *gameData, BattleRecVideo *video, u32 slot, u16 
 
     switch (*seq) {
     case 0:
-        SaveControl_InitExtraBlock(save, BattleRec_GetExtraBlock(slot), heapId, gBattleRecVideo, BATTLE_REC_BLOCK_SIZE);
-        GameData_StartSaveBlock(gameData, BattleRec_GetExtraBlock(slot));
+        SaveControl_InitExtraBlock(save, BattleRecord_GetExtraBlock(slot), heapId, gBattleRecVideo,
+                                   BATTLE_RECORD_BLOCK_SIZE);
+        GameData_StartSaveBlock(gameData, BattleRecord_GetExtraBlock(slot));
         (*seq)++;
         break;
     case 1:
-        result = GameData_UpdateSaveBlock(gameData, BattleRec_GetExtraBlock(slot));
+        result = GameData_UpdateSaveBlock(gameData, BattleRecord_GetExtraBlock(slot));
         if (result == 2 || result == 3) {
-            freeIntermediateSaveExtraBlksAfterLoad2(save, BattleRec_GetExtraBlock(slot));
+            freeIntermediateSaveExtraBlksAfterLoad2(save, BattleRecord_GetExtraBlock(slot));
             return result;
         }
         break;
@@ -201,7 +203,7 @@ u32 BattleRec_FinishAndSaveSlot(GameData *gameData, HeapID heapId, u32 modeIndex
         }
         header = &gBattleRecVideo->header;
         body = &gBattleRecVideo->body;
-        BattleRec_MakeHeader(save, header, body, modeIndex, counter);
+        BattleRecord_MakeHeader(save, header, body, modeIndex, counter);
         header->magic = BATTLE_REC_MAGIC;
         header->crc = getCRC16(header, BATTLE_REC_HEADER_CRC_SIZE);
         body->magic = BATTLE_REC_MAGIC;
@@ -219,8 +221,8 @@ u32 BattleRec_FinishAndSaveSlot(GameData *gameData, HeapID heapId, u32 modeIndex
 void BattleRec_GetModeCounts(u16 mode, s32 *clientCount, s32 *pkmCount) {
     s32 i;
 
-    for (i = 0; i < BATTLE_REC_MODE_MAX; i++) {
-        if (mode == sBattleRecModes[i]) {
+    for (i = 0; i < BATTLE_RECORD_MODE_MAX; i++) {
+        if (mode == sBattleRecordModes[i]) {
             switch (i) {
             case BATTLE_REC_MODE_COLOSSEUM_MULTI_NO_RESTRICTIONS:
             case BATTLE_REC_MODE_COLOSSEUM_MULTI_FLAT:
@@ -237,8 +239,8 @@ void BattleRec_GetModeCounts(u16 mode, s32 *clientCount, s32 *pkmCount) {
     *pkmCount = 6;
 }
 
-static void BattleRec_MakeHeader(SaveControl *save, BattleRecHeader *header, BattleRecBody *body, u32 modeIndex,
-                                 u32 counter) {
+static void BattleRecord_MakeHeader(SaveControl *save, BattleRecHeader *header, BattleRecBody *body, u32 modeIndex,
+                                    u32 counter) {
     s32 client;
     s32 i;
     s32 n = 0;
@@ -247,7 +249,7 @@ static void BattleRec_MakeHeader(SaveControl *save, BattleRecHeader *header, Bat
     u16 mode;
 
     MI_CpuFill8(header, 0, sizeof(BattleRecHeader));
-    mode = sBattleRecModes[modeIndex];
+    mode = sBattleRecordModes[modeIndex];
     BattleRec_GetModeCounts(mode, &clientCount, &pkmCount);
     for (client = 0; client < clientCount; client++) {
         for (i = 0; i < pkmCount; i++) {
@@ -266,7 +268,7 @@ static void BattleRec_MakeHeader(SaveControl *save, BattleRecHeader *header, Bat
 }
 
 // Whether a video is not one: a slot that was never saved to
-static BOOL BattleRec_IsEmpty(SaveControl *save, BattleRecVideo *video) {
+static BOOL BattleRecord_IsEmpty(SaveControl *save, BattleRecVideo *video) {
     BattleRecHeader *header = &video->header;
 
     if (video->body.magic != BATTLE_REC_MAGIC || header->magic != BATTLE_REC_MAGIC) {
@@ -276,7 +278,7 @@ static BOOL BattleRec_IsEmpty(SaveControl *save, BattleRecVideo *video) {
 }
 
 // Whether a video's magic numbers and CRCs are right
-static BOOL BattleRec_IsValid(SaveControl *save, BattleRecVideo *video) {
+static BOOL BattleRecord_IsValid(SaveControl *save, BattleRecVideo *video) {
     BattleRecBody *body = &video->body;
     BattleRecHeader *header = &video->header;
     u16 crc;
@@ -300,7 +302,7 @@ static void __decryptData(void *data, u32 size, u32 seed) {
 }
 
 // The extra save block of a slot
-static u32 BattleRec_GetExtraBlock(u32 slot) {
+static u32 BattleRecord_GetExtraBlock(u32 slot) {
     switch (slot) {
     default:
     case 0:
@@ -359,8 +361,8 @@ u64 BattleRec_GetHeaderValue(BattleRecHeader *header, u32 id, u32 index) {
         }
         return header->counter;
     case BATTLE_REC_HEADER_MODE:
-        for (i = 0; i < BATTLE_REC_MODE_MAX; i++) {
-            if (header->mode == sBattleRecModes[i]) {
+        for (i = 0; i < BATTLE_RECORD_MODE_MAX; i++) {
+            if (header->mode == sBattleRecordModes[i]) {
                 return i;
             }
         }
@@ -371,7 +373,7 @@ u64 BattleRec_GetHeaderValue(BattleRecHeader *header, u32 id, u32 index) {
         return header->secure;
     case BATTLE_REC_HEADER_GENDER:
         return (header->formGender[index] & 0x80) >> 7;
-    case BATTLE_REC_HEADER_VERSION:
+    case BATTLE_RECORD_HEADER_VERSION:
         return header->version;
     }
     return 0;

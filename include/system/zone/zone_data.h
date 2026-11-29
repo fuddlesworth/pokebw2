@@ -381,8 +381,8 @@ BOOL IsZoneBlackCityOrWhiteForestLobby(u16 zoneId);
 u32 GetZoneStaticLightDataIndex(u16 zoneId);
 u16 GetCameraIDForZone(u16 zoneId);
 // The position Fly lands at
-void LoadZoneFlyPosToVecFx32(u16 zoneId, VecFx32 *position);
-void LoadZoneFlyPosRailCoords(u16 zoneId, VecFx32 *position);
+void LoadZoneFlyPositionToVecFx32(u16 zoneId, VecFx32 *position);
+void LoadZoneFlyPositionRailCoords(u16 zoneId, VecFx32 *position);
 // Whether Fly lands on a rail in the zone
 BOOL IsZonesWithRailsArrayHasZoneID(u16 zoneId);
 // Whether the zone is one of the Battle Subway's two

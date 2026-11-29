@@ -7,7 +7,7 @@
 // What the main module reads of an Xtransceiver's beacon, as it finds the machines calling this one. The file's
 // name is a guess
 
-BOOL CtvtBeacon_IsFriendInvite(CtvtCommBeacon *beacon, WifiList *wifiList, const u8 *mac) {
+BOOL XtransceiverCommBeacon_IsFriendInvite(CtvtCommBeacon *beacon, WifiList *wifiList, const u8 *mac) {
     u8 i;
     u8 j;
 

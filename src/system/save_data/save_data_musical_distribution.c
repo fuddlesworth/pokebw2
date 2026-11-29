@@ -14,13 +14,13 @@
 // The downloaded musical, extra save block 6: reading it for the musical, and writing the one Game Sync downloaded.
 // The name is the ROM's string, from GFL_HeapAllocate's calls. The function names are ours
 
-#define SAVE_EXTRA_BLOCK_MUSICAL_DIST 6
+#define SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION 6
 
-u32 MusicalDist_GetSaveSize(void) {
-    return MUSICAL_DIST_SAVE_SIZE;
+u32 MusicalDistribution_GetSaveSize(void) {
+    return MUSICAL_DISTRIBUTION_SAVE_SIZE;
 }
 
-void MusicalDist_InitBlock(void *block) {
+void MusicalDistribution_InitBlock(void *block) {
 }
 
 MusicalDistWork *MusicalDist_Load(GameData *gameData, HeapID heapId) {
@@ -28,28 +28,29 @@ MusicalDistWork *MusicalDist_Load(GameData *gameData, HeapID heapId) {
     MusicalDistWork *wk = GFL_HeapAllocate(heapId, sizeof(MusicalDistWork), TRUE, "musical_dist_save.c", 82);
     u32 result;
 
-    wk->block = GFL_HeapAllocate(heapId, MUSICAL_DIST_BUFFER_SIZE, TRUE, "musical_dist_save.c", 84);
-    result =
-        SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_MUSICAL_DIST, heapId, wk->block, MUSICAL_DIST_BUFFER_SIZE);
+    wk->block = GFL_HeapAllocate(heapId, MUSICAL_DISTRIBUTION_BUFFER_SIZE, TRUE, "musical_dist_save.c", 84);
+    result = SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, heapId, wk->block,
+                                        MUSICAL_DISTRIBUTION_BUFFER_SIZE);
     wk->heapId = heapId;
     wk->gameData = gameData;
     wk->seq = 0;
     if (result == 1) {
         wk->loaded = TRUE;
-        wk->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DIST, 0);
+        wk->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, 0);
         wk->blockHeader = wk->block;
-        wk->data = (u8 *)wk->block + sizeof(MusicalDistHeader);
+        wk->data = (u8 *)wk->block + sizeof(MusicalDistributionHeader);
     } else {
         wk->loaded = FALSE;
-        wk->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DIST, 0);
+        wk->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, 0);
         wk->blockHeader = wk->block;
-        wk->data = (u8 *)wk->block + sizeof(MusicalDistHeader);
+        wk->data = (u8 *)wk->block + sizeof(MusicalDistributionHeader);
     }
     return wk;
 }
 
 void MusicalDist_Free(MusicalDistWork *wk) {
-    freeIntermediateSaveExtraBlksAfterLoad(GameData_GetSaveControl(wk->gameData), SAVE_EXTRA_BLOCK_MUSICAL_DIST);
+    freeIntermediateSaveExtraBlksAfterLoad(GameData_GetSaveControl(wk->gameData),
+                                           SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
     if (wk->block != NULL) {
         GFL_HeapFree(wk->block);
     }
@@ -61,7 +62,7 @@ MusicalDistWork *MusicalDist_StartWrite(GameData *gameData, void *data, u32 size
 
     if (wk->block != NULL) {
         wk->header.size = size;
-        MI_CpuCopy8(&wk->header, wk->block, sizeof(MusicalDistHeader));
+        MI_CpuCopy8(&wk->header, wk->block, sizeof(MusicalDistributionHeader));
         MI_CpuCopy8(data, wk->data, size);
     }
     return wk;
@@ -82,7 +83,7 @@ BOOL MusicalDist_WriteStep(MusicalDistWork *wk) {
             StrBuf *title;
             u32 size;
 
-            MusicalSave_SetHasDistProgram(musical, 1);
+            MusicalSave_SetHasDistanceProgram(musical, 1);
             arc = GFL_ArcSysCreateMemoryHandle(wk->data, wk->header.size, HEAPID_TAIL(wk->heapId));
             file = GFL_ArcToolReadHeapNewLZGetLen(arc, 1, FALSE, HEAPID_TAIL(wk->heapId), &size);
             msgData = GFL_MsgDataCreateFromHandle(file, HEAPID_TAIL(wk->heapId));
@@ -92,12 +93,12 @@ BOOL MusicalDist_WriteStep(MusicalDistWork *wk) {
             GFL_MsgDataFree(msgData);
             GFL_HeapFree(file);
             GFL_ArcToolFree(arc);
-            GameData_StartSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DIST);
+            GameData_StartSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
             wk->seq++;
         }
         break;
     case 1:
-        if (GameData_UpdateSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DIST) == 2) {
+        if (GameData_UpdateSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION) == 2) {
             MusicalDist_Free(wk);
             return TRUE;
         }

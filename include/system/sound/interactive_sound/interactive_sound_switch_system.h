@@ -11,20 +11,21 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except ISSSwitchSys_ResetSwitches,
 // ISSSwitchSys_ResetMuteStateChangeRequests and ISSSwitchSys_ResetMasterVolumeChangeRequest
 
-ISSSwitchSys *ISSSwitchSys_Create(HeapID heapId);
-void ISSSwitchSys_Free(ISSSwitchSys *switchSys);
-void ISSSwitchSys_Update(ISSSwitchSys *switchSys);
-void ISSSwitchSys_Enable(ISSSwitchSys *switchSys);
-void ISSSwitchSys_Disable(ISSSwitchSys *switchSys);
+ISSSwitchSys *InteractiveSoundSwitchSystem_Create(HeapID heapId);
+void InteractiveSoundSwitchSystem_Free(ISSSwitchSys *switchSys);
+void InteractiveSoundSwitchSystem_Update(ISSSwitchSys *switchSys);
+void InteractiveSoundSwitchSystem_Enable(ISSSwitchSys *switchSys);
+void InteractiveSoundSwitchSystem_Disable(ISSSwitchSys *switchSys);
 // Disables the system when the BGM's switch set does not play in the zone
-void ISSSwitchSys_ChangeZone(ISSSwitchSys *switchSys, u16 zoneId);
+void InteractiveSoundSwitchSystem_ChangeZone(ISSSwitchSys *switchSys, u16 zoneId);
 void ISSSwitchSys_SeqMasterVolumeFade(ISSSwitchSys *switchSys, int volume, u16 frames);
-void ISSSwitchSys_ReqSwitchFadeIn(ISSSwitchSys *switchSys, ISSSwitchIndex switchIndex);
-void ISSSwitchSys_ReqSwitchFadeOut(ISSSwitchSys *switchSys, ISSSwitchIndex switchIndex);
-BOOL ISSSwitchSys_IsSwitchOn(ISSSwitchSys *switchSys, ISSSwitchIndex switchIndex);
+void ISSSwitchSys_ReqSwitchFadeIn(ISSSwitchSys *switchSys, InteractiveSoundSwitchIndex switchIndex);
+void ISSSwitchSys_ReqSwitchFadeOut(ISSSwitchSys *switchSys, InteractiveSoundSwitchIndex switchIndex);
+BOOL ISSSwitchSys_IsSwitchOn(ISSSwitchSys *switchSys, InteractiveSoundSwitchIndex switchIndex);
 void ISSSwitchSys_ResetSwitches(ISSSwitchSys *switchSys);
 // Mutes or unmutes a switch's tracks when the BGM is playing, or else when it next plays
-void ISSSwitch_ReqSwitchMuteStateChange(ISSSwitchSys *switchSys, ISSSwitchIndex switchIndex, BOOL unmute, u32 bgm);
+void ISSSwitch_ReqSwitchMuteStateChange(ISSSwitchSys *switchSys, InteractiveSoundSwitchIndex switchIndex, BOOL unmute,
+                                        u32 bgm);
 void ISSSwitchSys_ResetMuteStateChangeRequests(ISSSwitchSys *switchSys);
 // Fades the master volume when the BGM is playing, or else when it next plays
 void ISSSwitchSys_ReqMasterVolumeChange(ISSSwitchSys *switchSys, int volume, u16 frames, u32 bgm);

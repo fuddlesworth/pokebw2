@@ -34,15 +34,15 @@ struct WaitIcon {
 };
 
 static void WaitIcon_Init(WaitIcon *icon, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId);
-static void WaitIcon_TCBFunc(TCB *tcb, void *data);
-static void WaitIcon_TCBExFunc(TCBEx *tcbEx, void *data);
+static void WaitIcon_TCBFunction(TCB *tcb, void *data);
+static void WaitIcon_TCBExFunction(TCBEx *tcbEx, void *data);
 
 WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId) {
     WaitIcon *icon = GFL_HeapAllocate(heapId, sizeof(WaitIcon), FALSE, "time_icon.c", 73);
 
     WaitIcon_Init(icon, window, clearColor, interval, heapId);
     if (tcbManager != NULL) {
-        icon->tcb = GFL_TCBMgrAddTask(tcbManager, WaitIcon_TCBFunc, icon, 0);
+        icon->tcb = GFL_TCBMgrAddTask(tcbManager, WaitIcon_TCBFunction, icon, 0);
     } else {
         icon->tcb = NULL;
     }
@@ -52,7 +52,7 @@ WaitIcon *WaitIcon_Create(TCBManager *tcbManager, BmpWin *window, u8 clearColor,
 }
 
 WaitIcon *WaitIcon_CreateTCBEx(TCBExManager *tcbManager, BmpWin *window, u8 clearColor, u8 interval, HeapID heapId) {
-    TCBEx *tcbEx = GFL_TCBExMgrAddTask(tcbManager, WaitIcon_TCBExFunc, sizeof(WaitIcon), 0);
+    TCBEx *tcbEx = GFL_TCBExMgrAddTask(tcbManager, WaitIcon_TCBExFunction, sizeof(WaitIcon), 0);
     WaitIcon *icon = GFL_TCBExGetData(tcbEx);
 
     WaitIcon_Init(icon, window, clearColor, interval, heapId);
@@ -98,7 +98,7 @@ void WaitIcon_Start(WaitIcon *icon, TCBManager *tcbManager, BmpWin *window, u8 c
     BmpWin_FlushMap(icon->window);
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(icon->window));
     icon->tcbEx = NULL;
-    icon->tcb = GFL_TCBMgrAddTask(tcbManager, WaitIcon_TCBFunc, icon, 0);
+    icon->tcb = GFL_TCBMgrAddTask(tcbManager, WaitIcon_TCBFunction, icon, 0);
     icon->active = TRUE;
 }
 
@@ -123,11 +123,11 @@ void WaitIcon_Free(WaitIcon *icon) {
     }
 }
 
-static void WaitIcon_TCBFunc(TCB *tcb, void *data) {
+static void WaitIcon_TCBFunction(TCB *tcb, void *data) {
     WaitIcon_Main(data);
 }
 
-static void WaitIcon_TCBExFunc(TCBEx *tcbEx, void *data) {
+static void WaitIcon_TCBExFunction(TCBEx *tcbEx, void *data) {
     WaitIcon_Main(data);
 }
 

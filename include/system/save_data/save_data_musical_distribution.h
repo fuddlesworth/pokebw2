@@ -7,14 +7,14 @@
 // The downloaded musical, extra save block 6: a header with the size of its archive, then the archive.
 // musical_dist_save.c is the ROM's string. The work's functions are declared in save/save_control.h
 
-#define MUSICAL_DIST_SAVE_SIZE 0x17c00
-#define MUSICAL_DIST_BUFFER_SIZE 0x18000
+#define MUSICAL_DISTRIBUTION_SAVE_SIZE 0x17c00
+#define MUSICAL_DISTRIBUTION_BUFFER_SIZE 0x18000
 
 typedef struct {
     // The size of the archive
     u32 size;
     u8 padding4[0xc];
-} MusicalDistHeader;
+} MusicalDistributionHeader;
 
 // The work that reads the block, or that writes a downloaded musical to it
 struct MusicalDistWork {
@@ -22,16 +22,16 @@ struct MusicalDistWork {
     // Whether the block was read
     BOOL loaded;
     u32 seq;
-    MusicalDistHeader header;
+    MusicalDistributionHeader header;
     // The block, its header and the archive after it
     void *block;
-    MusicalDistHeader *blockHeader;
+    MusicalDistributionHeader *blockHeader;
     void *data;
     GameData *gameData;
 }; // size: 0x2c
 
 // The size of the block and its init
-u32 MusicalDist_GetSaveSize(void);
-void MusicalDist_InitBlock(void *block);
+u32 MusicalDistribution_GetSaveSize(void);
+void MusicalDistribution_InitBlock(void *block);
 
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_MUSICAL_DISTRIBUTION_H

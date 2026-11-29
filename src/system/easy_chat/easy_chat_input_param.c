@@ -147,7 +147,7 @@ static BOOL IsSameAsStart(const PMSIParam *param, const u16 *words, const PMSDat
         return FALSE;
     case PMSI_MODE_SENTENCE:
     default:
-        return PMSData_Equals(&param->sentence, sentence);
+        return EasyChatData_Equals(&param->sentence, sentence);
     }
 }
 

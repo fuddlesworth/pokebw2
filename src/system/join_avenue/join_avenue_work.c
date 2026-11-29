@@ -8,14 +8,14 @@
 
 // The Join Avenue's values that GameData keeps. Our names
 
-ResortWork *ResortWork_Create(HeapID heapId, SaveControl *save) {
+ResortWork *JoinAvenueWork_Create(HeapID heapId, SaveControl *save) {
     ResortWork *work = GFL_HeapAllocate(heapId, sizeof(ResortWork), TRUE, "resort_work.c", 50);
 
     ResortWork_UpdateRecords(work, save);
     return work;
 }
 
-void ResortWork_Free(ResortWork *work) {
+void JoinAvenueWork_Free(ResortWork *work) {
     GFL_HeapFree(work);
 }
 
@@ -28,8 +28,8 @@ void ResortWork_UpdateRecords(ResortWork *work, SaveControl *save) {
     sum += RecordGet(records, 0xc);
     sum += RecordGet(records, 0x10);
     sum += RecordGet(records, 0x24);
-    if (sum > RESORT_WORK_RECORD_MAX) {
-        sum = RESORT_WORK_RECORD_MAX;
+    if (sum > JOIN_AVENUE_WORK_RECORD_MAX) {
+        sum = JOIN_AVENUE_WORK_RECORD_MAX;
     }
     work->values[0] = sum;
     work->values[1] = RecordGet(records, 0x1e);
@@ -41,8 +41,8 @@ void ResortWork_UpdateRecords(ResortWork *work, SaveControl *save) {
     sum += RecordGet(records, GAME_RECORD_UNION_BATTLES);
     sum += RecordGet(records, GAME_RECORD_WIFI_BATTLES);
     sum += RecordGet(records, GAME_RECORD_IR_BATTLES);
-    if (sum > RESORT_WORK_RECORD_MAX) {
-        sum = RESORT_WORK_RECORD_MAX;
+    if (sum > JOIN_AVENUE_WORK_RECORD_MAX) {
+        sum = JOIN_AVENUE_WORK_RECORD_MAX;
     }
     work->values[5] = sum;
     work->values[6] = RecordGet(records, 7);

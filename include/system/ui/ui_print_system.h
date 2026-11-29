@@ -152,9 +152,9 @@ enum {
     STRCMD_LAYOUT_SET_X,
 };
 
-u16 GFL_StrCmdGetWordSetCommandCount(const StrBuf *stringBuffer);
-u8 GFL_StrCmdCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index);
-u8 GFL_StrCmdGetStrWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing);
+u16 GFL_StringCommandGetWordSetCommandCount(const StrBuf *stringBuffer);
+u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index);
+u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing);
 u16 GFL_StrCmdGetIdentChar(void);
 BOOL GFL_StrCmdIsWordSet(const u16 *cmd);
 u32 GFL_StrCmdGetCommandCategory(const u16 *cmd);

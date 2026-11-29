@@ -3,7 +3,7 @@
 
 // The field's sound system (src/system/sound/sound_field_sound_system.c) and the zone BGM choice
 // (src/system/sound/sound_field_sound.c). Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
-// FieldSnd_IsBGMChanging, FieldSnd_IsPopDone, FieldSnd_RingRingtone, FieldSnd_StopRingtone, FieldSnd_DuckVolume and
+// FieldSound_IsBGMChanging, FieldSound_IsPopDone, FieldSnd_RingRingtone, FieldSnd_StopRingtone, FieldSnd_DuckVolume and
 // FieldSnd_RestoreVolume
 
 #include "types.h"
@@ -12,40 +12,40 @@
 
 // A request to the field's sound system
 typedef enum {
-    FIELD_SND_CMD_NULL = 0x0,
-    FIELD_SND_FADE_IN = 0x1,
-    FIELD_SND_FADE_OUT = 0x2,
-    FIELD_SND_BGM_PUSH = 0x3,
-    FIELD_SND_BGM_POP = 0x4,
-    FIELD_SND_BGM_CHANGE = 0x5,
-    FIELD_SND_BGM_PREPARE = 0x6,
-    FIELD_SND_BGM_PLAY = 0x7,
+    FIELD_SOUND_COMMAND_NULL = 0x0,
+    FIELD_SOUND_FADE_IN = 0x1,
+    FIELD_SOUND_FADE_OUT = 0x2,
+    FIELD_SOUND_BGM_PUSH = 0x3,
+    FIELD_SOUND_BGM_POP = 0x4,
+    FIELD_SOUND_BGM_CHANGE = 0x5,
+    FIELD_SOUND_BGM_PREPARE = 0x6,
+    FIELD_SOUND_BGM_PLAY = 0x7,
 } FieldSoundCommand;
 
 // src/system/sound/sound_field_sound_system.c
-FieldSound *FieldSnd_Create(GameData *gameData, HeapID heapId);
-void FieldSnd_Free(FieldSound *fieldSound);
+FieldSound *FieldSound_Create(GameData *gameData, HeapID heapId);
+void FieldSound_Free(FieldSound *fieldSound);
 u32 FieldSnd_BGMGetStackIndex(FieldSound *fieldSound);
-u32 FieldSnd_GetNowBGM(const FieldSound *fieldSound);
+u32 FieldSound_GetNowBGM(const FieldSound *fieldSound);
 // Whether the BGM is changing, fading, being pushed or popped
-BOOL FieldSnd_IsBGMChanging(FieldSound *fieldSound);
+BOOL FieldSound_IsBGMChanging(FieldSound *fieldSound);
 BOOL FieldSnd_IsBusy(FieldSound *fieldSound);
 // Whether no pop is still running or queued
-BOOL FieldSnd_IsPopDone(FieldSound *fieldSound);
-void FieldSnd_SendRequest(FieldSound *fieldSound, FieldSoundCommand command, u32 bgm, u16 fadeOutFrames,
-                          u16 fadeInFrames);
+BOOL FieldSound_IsPopDone(FieldSound *fieldSound);
+void FieldSound_SendRequest(FieldSound *fieldSound, FieldSoundCommand command, u32 bgm, u16 fadeOutFrames,
+                            u16 fadeInFrames);
 // Called every frame
-void FieldSnd_Update(FieldSound *fieldSound);
-void FieldSnd_Release(FieldSound *fieldSound, GameData *gameData);
+void FieldSound_Update(FieldSound *fieldSound);
+void FieldSound_Release(FieldSound *fieldSound, GameData *gameData);
 void FieldSnd_SetPlayerVolumeFade(FieldSound *fieldSound, u8 volume, u8 duration);
 // Ring and stop the ringtone
 void FieldSnd_RingRingtone(FieldSound *fieldSound);
 void FieldSnd_StopRingtone(FieldSound *fieldSound);
 // Ambient sound effects: a looped one is played again after a stop by any of the flags is lifted. volume is 0 to 127,
-// or FIELD_SND_AMBIENCE_VOLUME_DEFAULT for the sequence's own
-#define FIELD_SND_AMBIENCE_VOLUME_DEFAULT 0xffff
+// or FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT for the sequence's own
+#define FIELD_SOUND_AMBIENCE_VOLUME_DEFAULT 0xffff
 // The stop flag that the BGM push sets
-#define FIELD_SND_AMBIENCE_STOP_BGM_PUSH 0x1
+#define FIELD_SOUND_AMBIENCE_STOP_BGM_PUSH 0x1
 // The stop flag of the BGM that a script plays, which the script's map BGM and the end of its sub event lift
 #define FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM 0x2
 void FieldSnd_PlayAmbience(FieldSound *fieldSound, u32 se);

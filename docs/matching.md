@@ -488,7 +488,7 @@ Same instructions, registers swapped.
 - A pointer an inline advances in two statements and returns from its `if`, `const u16 *end = cmd + 3; end +=
   cmd[2]; return end;` with `return cmd;` after the `if`, compiles to the instructions of `return cmd + 3 + cmd[2];`
   but colors its caller's registers in another order. `system/ui/ui_print_system.c`'s `GFL_FontCopyLine` copies a command with
-  `end = StrCmd_Skip(str)` and needs that body: with it the string stays in `r5` and `end` takes `r4`, and the
+  `end = StringCommand_Skip(str)` and needs that body: with it the string stays in `r5` and `end` takes `r4`, and the
   caller's `end = str` copy lands in the `else` arm, where the inline's test reuses the outer test's flags; with the
   one expression, `str` takes `r4`, and without the return in the `if`, the copy is made before the test. The
   helper's ten other uses in the file match with either body.
@@ -1232,7 +1232,7 @@ Same code, other `sp` offsets or frame size.
   swipe's frame count store and loads the circle's start x and y one at a time, as the original does.
 
 - Block-scoped arrays set both the stack order and where their initializers are copied: infowin.c's
-  `InfoWin_VBlankTask` matches only with each table declared in the `if` block that uses it.
+  `InfoWindow_VBlankTask` matches only with each table declared in the `if` block that uses it.
 - A local pointer to a struct member, `PrintWindow *window = &work->priceWindow;`, is kept as the member's offset in a
   callee-saved register, added to the struct's base at each use, and where the pointer is assigned decides when that
   register is loaded. When the original loads a member's offset into `r6` or `r7` early and indexes from it, the
@@ -2339,9 +2339,9 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   a loop that indexes `wk->buttons[i].rect[0]` keeps `wk + i * size` and adds each field's offset, where a
   `LanguageButton *button` local gives other registers, as the Pokédex info page's language buttons show.
   Reads through such a pointer in an inline add the element's base first as well: `wipe_sub.c`'s
-  `WipeLineWnd_SetLine` takes `WipeLineBuf *buf = &lines->buf[index];` and adds the array's offset to `lines` before
+  `WipeLineWindow_SetLine` takes `WipeLineBuf *buf = &lines->buf[index];` and adds the array's offset to `lines` before
   the index and the field's offset, where `lines->buf[index].lines[line]` folds both offsets into one constant. That
-  changed the registers of all of `WipeLineWnd_HBlank`, down to a parameter's copy at entry, and its size by 4.
+  changed the registers of all of `WipeLineWindow_HBlank`, down to a parameter's copy at entry, and its size by 4.
 - A local array or struct initialized in its declaration is stored through a base register, `add r0, sp, #0x4c;
   str r4, [r0]; str r4, [r0, #4]`, where assignments to its elements store at `sp` offsets. A `u8` array initialized
   so, `u8 kinds[3] = { FALSE, FALSE, FALSE };`, also makes MWCC load memory again after each store to the array, where
@@ -2405,12 +2405,12 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `research_list.c`'s `ResearchList_DrawYesButton` and `DrawNoButton` load their bitmap's file, colors and text from
   the table; written as `sListBitmaps[BMP_YES].arcId`, the same function is 0x38 bytes shorter.
 - A struct assignment, `u->pos = *pos`, copies with `ldm`/`stm`. Separate `ldr`/`str` pairs for each field are the
-  NitroSDK's `VEC_Set(&u->pos, pos->x, pos->y, pos->z)`, as `system/sound/interactive_sound/interactive_sound_3d_sound_system.c`'s `ISS3DSoundSys_SetListenerCore` writes it.
+  NitroSDK's `VEC_Set(&u->pos, pos->x, pos->y, pos->z)`, as `system/sound/interactive_sound/interactive_sound_3d_sound_system.c`'s `InteractiveSound3DSoundSystem_SetListenerCore` writes it.
   More exactly: each field's load followed by its store is three assignments, `v.x = p->x; v.y = p->y; ...`; the loads
   of z, y and x first and then the three stores is `VEC_Set`, and branches that each end in a `VEC_Set` into the same
   vector share one store tail (`field/script/script_command_field_actor.c`).
 - Two locals initialized to 0 in their declarations share one zero register, so a later `offset += 4` compiles as
-  `adds r5, r4, #4` from the counter's zero: `system/sound/interactive_sound/interactive_sound_switch_set.c`'s `ISSSwitchSet_LoadArcDataCore` declares `int i = 0;
+  `adds r5, r4, #4` from the counter's zero: `system/sound/interactive_sound/interactive_sound_switch_set.c`'s `InteractiveSoundSwitchSet_LoadArcDataCore` declares `int i = 0;
   u32 offset = 0;`, where `offset = 4` shares the `movs #4` of another argument instead.
 - A float local initialized with a constant at its declaration has that constant built in a saved register at the
   function's entry, even when the initializer is dead, and a later float literal of the same value is copied from it
@@ -2511,9 +2511,9 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   (`item -= ITEM_TM93 - TM_INDEX_TM93;` in `PML_ItemGetTMMoveID`); `item = item - X` or a new local computes into r0.
 
 - A parameter masked in place (`word &= 0x7ff`) with no narrowing after is wider than the callers' `u16`: pms_word.c's
-  `PMSWord_GetMessage` takes a `u32`.
+  `EasyChatWord_GetMessage` takes a `u32`.
 - A store of a loaded value back into an address-taken out-variable's slot is a reassignment in the source:
-  `fileId = sCategoryMsgFiles[fileId];` after the call that filled it (`loadSayingToString`).
+  `fileId = sCategoryMessageFiles[fileId];` after the call that filled it (`loadSayingToString`).
 - An address-taken local read inside a nested loop is copied to a stack slot of its own before the outer loop, and
   a field read through it is hoisted only out of the loop it sits in: `CygnusAppear_GetSpriteBottom` reads
   `((u32 *)charData->rawData)[...]` in its middle loop, and the original keeps a second slot holding `charData` with
@@ -2526,7 +2526,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - Clearing a bit of a `u16` field with a pool literal of 0x0000efff is `& (0xffff ^ bit)`; `& ~bit` gives 0xffffefff,
   which only shows in the pool bytes (`InfoWin_Update`).
 - An index masked with `lsl #24; lsr #22` at its use is a `BOOL` passed through a `u8` parameter of an inline
-  (`InfoWin_GetSignalColors(u8 on)`).
+  (`InfoWindow_GetSignalColors(u8 on)`).
 - An `and` before an inline's table load in some inlined copies and not in others is a mask written in those calls'
   arguments, sunk to the load. DWC's `vct_decode_adpcm_24` (`vct_adpcm.c`) passes `b0 >> 5`, `(b0 >> 2) & 7` and
   `((b0 << 1) & 7) | (b1 >> 7)` to `DecodeAdpcm3bit`, and the original has an `and #7` before reading `sIndexAdjust3`
@@ -2536,7 +2536,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A constant choice passed to a `u16` parameter without narrowing is `u16 v; if (...) v = A; else v = B;`; a ternary
   keeps the `lsl`/`lsr` (actor_tool.c's `ActorTool_LoadPalettesFade`).
 - A loop that copies its index each pass (`adds r3, r2, #0`) has a `u32` index against an `int` bound
-  (`ActorPalSlots_Free`).
+  (`ActorPaletteSlots_Free`).
 - A switch whose result moves to r0 once at the end assigns a result variable initialized to the input
   (`u8 next = pos; switch ...` in cursor_move.c's `CursorMoveData_GetLink`).
 
@@ -2546,17 +2546,17 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   ahead of the insert's own `and`: `d->a = s[0] & 0xf;` keeps it, 2 bytes, where `d->a = s[0];` doesn't. For a field
   higher up, whose value is shifted into place (`lsl #0x1c; lsr #0x18`), the mask folds into the shifts. A doubled
   `and` with the field's width before an insert is a mask in the source.
-- Loads still move above stores to other known offsets of the same pointer: in `GameCommSys_Main`,
+- Loads still move above stores to other known offsets of the same pointer: in `GameCommSystem_Main`,
   `comm->work = NULL; comm->commNo = 0; cb = comm->exitCallback;` reads the callback first, and only that source order
   gives the original's registers.
 - A struct is copied by its type's alignment: one of `u8` fields bytewise, a union with a `u16` by `ldrh`/`strh`
   while its fields stay byte-accessed (game_beacon.c's `GameBeaconTime`).
 - One load of a global serving a store and a following address comes from taking the address into a local before the
-  store (`GameBeacon *beacon = &GameBeaconSys->mine.beacon;` in `GameBeaconSys_SetGameData`).
+  store (`GameBeacon *beacon = &GameBeaconSys->mine.beacon;` in `GameBeaconSystem_SetGameData`).
 - `x == n` compiled as `sub; bne` is `x - n == 0`; `return (*p)++` and an increment followed by `return *p - 1`
-  differ (`GameBeaconSys_GetRecentEntry`, `GameBeaconSys_GetNextNew`).
+  differ (`GameBeaconSystem_GetRecentEntry`, `GameBeaconSys_GetNextNew`).
 - A `u16` parameter is spilled at entry before the other parameters are moved, a `u32` one after them. A caller's
-  `u16` narrowing can come from its own `u16` local rather than the parameter type (`GameCommSys_LogPlayers`).
+  `u16` narrowing can come from its own `u16` local rather than the parameter type (`GameCommSystem_LogPlayers`).
   The width of a spilled index parameter also schedules its multiply, with no narrowing anywhere to show it:
   `field/event/event_battle_subway.c`'s `EventBSubwayTrainerMsg_Create` builds the size of `bsw->trainers[index]`
   (`movs r1, #0xe8; adds r1, #0x38`) after its event data's field stores with `u16 index`, under every order of the
@@ -2940,7 +2940,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - When comparing a call's result, `v = f(); if (v == x)` and `if (f() == x)` put the operands of `cmp` in opposite
   orders.
 - `if (!f())` and `if (f() == FALSE)` lay the two blocks out in opposite orders. `field_sound_system.c`'s
-  `FieldSnd_GetLastQueuedCommand` puts the `then` block first behind `bne` only with `== FALSE`; `!` put the `else`
+  `FieldSound_GetLastQueuedCommand` puts the `then` block first behind `bne` only with `== FALSE`; `!` put the `else`
   block first behind `beq`.
   A ternary is the same: `field/map/map.c`'s `FieldActorSystem_VRAMUploadFunction` branches with `bne` and puts the `a` value first
   only as `!type ? a : b`; `type == 0 ? a : b` branches with `beq` and puts `b` first.
@@ -2950,7 +2950,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `checksum` parameter; comparing the call directly swaps the `cmp` operands, even when the expression is reversed.
 - The left operand of a comparison is loaded first, even before a store just above it: `sw->nowFrame++; if
   (sw->endFrame < sw->nowFrame)` loads `endFrame` before the increment's store, as `system/sound/interactive_sound/interactive_sound_switch.c`'s
-  `ISSSwitch_AdvanceFade` does, where `sw->nowFrame > sw->endFrame` is 2 bytes off.
+  `InteractiveSoundSwitch_AdvanceFade` does, where `sw->nowFrame > sw->endFrame` is 2 bytes off.
 - A store picked by a test, `if (pos < 30) syswk->pos = pos; else syswk->pos = 0;`, branches past the second value with
   `bhs` and `b`, while clamping a local first, `if (pos >= 30) pos = 0; syswk->pos = pos;`, uses one `blo`. The PC box's
   `Box2Seq_ItemMain` is the first.
@@ -3488,7 +3488,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   Subway's command switch only splits its values as the game does with an empty `case 102:` inside its first jump
   table, and empty cases that sit between others still get a comparison.
 - Listing the empty cases also keeps a jump table where identical case bodies would otherwise be merged into
-  comparisons: `system/sound/sound_ringtone_system.c`'s `RingtoneSys_UpdateState` matches only with all four states written, two of them
+  comparisons: `system/sound/sound_ringtone_system.c`'s `RingtoneSystem_UpdateState` matches only with all four states written, two of them
   empty.
 - A switch case that ends in the same code as another case is merged into it, so its end moves.
 - A state machine whose cases `break` to one `return FALSE;` after the switch lets MWCC merge the cases' identical
@@ -3502,7 +3502,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   differently.
 - A `switch` on a few small values tests them all first (`cmp; beq` for each, then `b` to the default), while an
   `if`/`else if` chain tests each one before its body (`cmp; bne` to the next test), as bmp_menu.c's
-  `BmpMenu_NextCursorPos` does.
+  `BmpMenu_NextCursorPosition` does.
 
 - A case that ends in the same code as the next (`seq++; done = TRUE; break;` before `case 3: done = TRUE; break;`)
   is merged into it, leaving a `b` to the next case. The original's code is that `b`, so write each case out in full

@@ -59,7 +59,7 @@ void loadTrainerNamesToStrbuf(WordSet *wordSet, u32 index, u32 trainerId);
 void loadStatNameToStrbuf(WordSet *wordSet, u32 index, u8 stat);
 void loadBoxNameForDisplay(WordSet *wordSet, u32 index, BoxSaveAccessor *boxData, u32 box);
 void loadQuestionnaireAnswerToStrbuf(WordSet *wordSet, u32 index, u8 answer);
-void loadBattleInstituteMsgForDisplay(WordSet *wordSet, u32 index, u32 rank);
+void loadBattleInstituteMessageForDisplay(WordSet *wordSet, u32 index, u32 rank);
 void loadMedalNameToStrbuf(WordSet *wordSet, u32 index, u8 medal);
 void loadMedalRankToStrbuf(WordSet *wordSet, u32 index, u8 rank, u32 medalType);
 void loadFromEmptyFile(WordSet *wordSet, u32 index, u8 messageId);

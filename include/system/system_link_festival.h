@@ -68,7 +68,7 @@ struct LinkFestival {
     u8 recordCount;
     // Where the next seen mission goes in records
     u8 recordIndex;
-    // The frames between two calls of GameBeaconSys_SendMission, and those left until the next
+    // The frames between two calls of GameBeaconSystem_SendMission, and those left until the next
     u16 beaconInterval;
     u16 beaconTimer;
     // The total and the player's score that the field's mission panel shows, and the seconds gained that it has not
@@ -99,7 +99,7 @@ struct LinkFestival {
     FestMissionWork missionWork;
 };
 
-// A mission taken from a beacon (FestMissionEntry_Clear, FestMissionConfig_FromBeacon, LinkFestival_UpdateMember)
+// A mission taken from a beacon (FunfestMissionEntry_Clear, FunfestMissionConfig_FromBeacon, LinkFestival_UpdateMember)
 struct FestMissionEntry {
     FestMissionConfig config;
     // The sender, as a member
@@ -143,7 +143,7 @@ FestMissionLog *LinkFestival_GetLog(LinkFestival *festival);
 FestMissionLog *LinkFestival_GetViewLog(LinkFestival *festival);
 FestMissionPassPowers *LinkFestival_GetPassPowers(LinkFestival *festival);
 // Copies a mission's FestMissionHeader to dest
-void FetchFestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionHeader *dest);
+void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionHeader *dest);
 void LinkFestival_StartMission(LinkFestival *festival, const FestMissionConfig *mission, u8 joined);
 void LinkFestival_SetState(LinkFestival *festival, u32 state);
 int LinkFestival_GetState(LinkFestival *festival);
@@ -171,7 +171,7 @@ BOOL LinkFestival_IsBestMine(LinkFestival *festival);
 void LinkFestival_GetBest(LinkFestival *festival, LinkFestivalBest *dest);
 LinkFestivalBest *LinkFestivalBest_Create(HeapID heapId);
 void LinkFestivalBest_Free(LinkFestivalBest *best);
-void FestMissionEntry_Clear(FestMissionEntry *entry);
+void FunfestMissionEntry_Clear(FestMissionEntry *entry);
 int LinkFestival_UpdateMember(LinkFestival *festival, FestMissionEntry *entry, u32 *out);
 void LinkFestival_StartTimer(LinkFestival *festival, u32 unused);
 u32 Survey_GetRankMessageID(u32 rank);

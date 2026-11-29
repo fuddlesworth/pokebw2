@@ -33,7 +33,7 @@ struct RivalDataSave {
     // What getHollow_RivalBlk gives
     HollowRivalSave hollowRival;
     HiddenHollow hollows[HIDDEN_HOLLOW_COUNT];
-    u8 hollowNum;
+    u8 hollowNumber;
     u8 paddingF5[3];
     // Never accessed: the block is cleared and saved whole
     u32 paddingF8;

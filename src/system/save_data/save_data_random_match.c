@@ -14,8 +14,8 @@ u16 RndMatchData_GetParam(RndMatchData *data, u32 index, u32 field) {
 }
 
 void RndMatchData_SetParam(RndMatchData *data, u32 index, u32 field, s32 value) {
-    if (value > RNDMATCH_VALUE_MAX) {
-        value = RNDMATCH_VALUE_MAX;
+    if (value > RANDOM_MATCH_VALUE_MAX) {
+        value = RANDOM_MATCH_VALUE_MAX;
     } else if (value < 0) {
         value = 0;
     }
@@ -23,7 +23,7 @@ void RndMatchData_SetParam(RndMatchData *data, u32 index, u32 field, s32 value) 
 }
 
 void RndMatchData_IncParam(RndMatchData *data, u32 index, u32 field) {
-    if (data->values[index][field] < RNDMATCH_VALUE_MAX) {
+    if (data->values[index][field] < RANDOM_MATCH_VALUE_MAX) {
         data->values[index][field]++;
     }
 }

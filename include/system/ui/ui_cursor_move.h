@@ -19,7 +19,7 @@ enum {
 
 // A link with this bit goes back to the position the cursor came from, if it came along the opposite link
 #define CURSOR_MOVE_LINK_RETURN 0x80
-#define CURSOR_MOVE_LINK_POS 0x7f
+#define CURSOR_MOVE_LINK_POSITION 0x7f
 #define CURSOR_MOVE_NO_LINK 0xff
 
 // What the update functions return, besides the position chosen with A or by touch

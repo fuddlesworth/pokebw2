@@ -102,13 +102,13 @@ void WihDwc_Destroy(WihDwcWork *wk) {
     GFL_OvlUnload(OVERLAY_ID(31));
 }
 
-void WihDwc_Pause(void) {
+void WirelessScanDwc_Pause(void) {
     if (_localWork != NULL) {
         _localWork->paused = TRUE;
     }
 }
 
-void WihDwc_Resume(void) {
+void WirelessScanDwc_Resume(void) {
     if (_localWork != NULL) {
         _localWork->paused = FALSE;
     }
@@ -303,7 +303,7 @@ int WihDwc_FindFriendInvite(WifiList *wifiList) {
         OS_GetMacAddress(mac);
         for (i = 0; i < 16; i++) {
             if (NetWhpipe_GetBeaconService(i) == 0x20 &&
-                CtvtBeacon_IsFriendInvite(GFL_NetGetBeaconData(i), wifiList, mac)) {
+                XtransceiverCommBeacon_IsFriendInvite(GFL_NetGetBeaconData(i), wifiList, mac)) {
                 return i;
             }
         }

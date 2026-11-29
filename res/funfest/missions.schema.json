@@ -22,7 +22,7 @@
                     "reward_item": { "type": [ "string", "integer" ], "x-constant": "ITEM_", "description": "The item of the mission's reward (FestMissionInfo.unk4_0)" },
                     "second_item": { "type": [ "string", "integer" ], "x-constant": "ITEM_", "description": "A second item, or ITEM_NONE (FunfestMissionParams.rewardItem2)" },
                     "required_flag": { "type": [ "string", "integer" ], "x-constant": "EVENT_FLAG_", "description": "An event flag that must be set to join the mission, or 0 (FestMissionInfo.requiredFlag)" },
-                    "extra_seconds_index": { "type": "integer", "minimum": 0, "maximum": 3, "description": "Which of FestMission_ExtraSeconds a gain of time counts (FestMissionInfo.extraSecondsIndex)" },
+                    "extra_seconds_index": { "type": "integer", "minimum": 0, "maximum": 3, "description": "Which of FunfestMission_ExtraSeconds a gain of time counts (FestMissionInfo.extraSecondsIndex)" },
                     "levels": {
                         "type": "array", "minItems": 4, "maxItems": 4,
                         "description": "By the mission's level",

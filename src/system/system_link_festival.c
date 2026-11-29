@@ -22,15 +22,15 @@
 
 // The Funfest's work: the current mission, the players in it and the missions seen. The file's name is the ROM's.
 
-static void SetFesGimmickResidentEnable(const FestMissionConfig *config, BOOL enable);
+static void SetFunfestGimmickResidentEnable(const FestMissionConfig *config, BOOL enable);
 static void LinkFestival_TickMissionBeacon(LinkFestival *festival);
 static void LinkFestivalBest_InitMine(LinkFestival *festival, LinkFestivalBest *best);
 static void ClearLinkFestivalData(LinkFestival *festival);
 static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FestMissionConfig *config);
 static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *config);
-static void FestMissionRecord_Set(FestMissionRecord *record, const FestMissionConfig *config);
-static BOOL FestMissionRecord_Matches(const FestMissionRecord *record, const FestMissionConfig *config);
-static void FestMissionRecord_Clear(FestMissionRecord *record);
+static void FunfestMissionRecord_Set(FestMissionRecord *record, const FestMissionConfig *config);
+static BOOL FunfestMissionRecord_Matches(const FestMissionRecord *record, const FestMissionConfig *config);
+static void FunfestMissionRecord_Clear(FestMissionRecord *record);
 
 LinkFestival *CreateLinkFestival(HeapID heapId, GameSystem *gsys) {
     LinkFestival *festival = GFL_HeapAllocate(heapId, sizeof(LinkFestival), TRUE, "link_festival.c", 56);
@@ -57,14 +57,14 @@ void FreeLinkFestival(LinkFestival *festival) {
 }
 
 void LinkFestival_Update(LinkFestival *festival) {
-    FestMissionOffers_DropExpired(festival);
+    FunfestMissionOffers_DropExpired(festival);
     if (isFesMissionAvailable(&festival->config)) {
         if (festival->state == 2) {
             int total = LinkFestival_GetTotalScore(festival);
             int gain = total - festival->lastTotal;
 
             if (gain != 0) {
-                u32 added = FestMissionConfig_AddSeconds(&festival->config, gain);
+                u32 added = FunfestMissionConfig_AddSeconds(&festival->config, gain);
 
                 festival->lastTotal = total;
                 festival->secondsGained += (u16)added;
@@ -159,7 +159,7 @@ FestMissionPassPowers *LinkFestival_GetPassPowers(LinkFestival *festival) {
     return &festival->passPowers;
 }
 
-void FetchFestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionHeader *dest) {
+void FetchFunfestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionHeader *dest) {
     FestMissionHeader *headers = festival->headers;
     FestMissionHeader *header = dest;
 
@@ -168,18 +168,18 @@ void FetchFestMissionCfgGimmickID(LinkFestival *festival, u8 index, FestMissionH
 
 void LinkFestival_StartMission(LinkFestival *festival, const FestMissionConfig *mission, u8 joined) {
     ClearLinkFestivalData(festival);
-    FestMissionConfig_Start(&festival->config, mission, joined);
+    FunfestMissionConfig_Start(&festival->config, mission, joined);
     LinkFestival_SetState(festival, 1);
-    GameCommSys_SetInFunfestMission(GSYS_GetGameCommSystem(festival->gsys), TRUE);
+    GameCommSystem_SetInFunfestMission(GSYS_GetGameCommSystem(festival->gsys), TRUE);
     LinkFestival_SetCurrentRecord(festival, &festival->config);
-    SetFesGimmickResidentEnable(mission, TRUE);
+    SetFunfestGimmickResidentEnable(mission, TRUE);
     GameData_SetFunfestMission(festival->gameData, TRUE);
 }
 
 void LinkFestival_StartTimer(LinkFestival *festival, u32 unused) {
     if (isFesMissionAvailable(&festival->config)) {
         if (festival->config.startSeconds == -1) {
-            FestMissionConfig_StartTimer(&festival->config);
+            FunfestMissionConfig_StartTimer(&festival->config);
         }
         LinkFestival_SetState(festival, 2);
     }
@@ -198,9 +198,9 @@ u32 LinkFestival_GetNormalChangeBGMID(LinkFestival *festival) {
     u16 zoneId;
 
     GameData_SetFunfestMission(festival->gameData, FALSE);
-    SetFesGimmickResidentEnable(&festival->config, FALSE);
-    FestMissionConfig_Clear(&festival->config);
-    GameCommSys_SetInFunfestMission(GSYS_GetGameCommSystem(festival->gsys), FALSE);
+    SetFunfestGimmickResidentEnable(&festival->config, FALSE);
+    FunfestMissionConfig_Clear(&festival->config);
+    GameCommSystem_SetInFunfestMission(GSYS_GetGameCommSystem(festival->gsys), FALSE);
     ClearLinkFestivalData(festival);
     if (GameData_GetNowBGM(festival->gameData) != SEQ_BGM_FES) {
         return LINK_FESTIVAL_BGM_NO_CHANGE;
@@ -301,7 +301,7 @@ BOOL LinkFestival_IsMissionOver(LinkFestival *festival) {
 
 u32 LinkFestival_AddMissionScore(GameSystem *gsys, u32 kind, u32 value) {
     LinkFestival *festival = GSYS_GetLinkFestival(gsys);
-    BOOL result = FestMissionConfig_AddScore(&festival->config, kind, value, 1);
+    BOOL result = FunfestMissionConfig_AddScore(&festival->config, kind, value, 1);
 
     if (result) {
         LinkFestival_UpdateBest(festival, 0, festival->config.missionId, NULL);
@@ -323,7 +323,7 @@ void LinkFestival_AddRecord(LinkFestival *festival, FestMissionConfig *config) {
     if (LinkFestival_HasRecord(festival, config)) {
         return;
     }
-    FestMissionRecord_Set(&festival->records[festival->recordIndex], config);
+    FunfestMissionRecord_Set(&festival->records[festival->recordIndex], config);
     festival->recordIndex = (festival->recordIndex + 1) % LINK_FESTIVAL_RECORD_COUNT;
     if (festival->recordCount < LINK_FESTIVAL_RECORD_COUNT) {
         festival->recordCount++;
@@ -337,7 +337,8 @@ BOOL LinkFestival_ShouldSkipOffer(LinkFestival *festival, FestMissionConfig *con
     if (info->index == 0) {
         return TRUE;
     }
-    if (festival->current.header.index != FEST_MISSION_NONE && FestMissionRecord_Matches(&festival->current, config)) {
+    if (festival->current.header.index != FEST_MISSION_NONE &&
+        FunfestMissionRecord_Matches(&festival->current, config)) {
         return TRUE;
     }
     if (LinkFestival_HasRecord(festival, config)) {
@@ -407,7 +408,7 @@ void LinkFestivalBest_Free(LinkFestivalBest *best) {
 }
 
 // Loads or unloads the overlay of the mission's kind
-static void SetFesGimmickResidentEnable(const FestMissionConfig *config, BOOL enable) {
+static void SetFunfestGimmickResidentEnable(const FestMissionConfig *config, BOOL enable) {
     u32 overlayId;
 
     switch (config->header.kind) {
@@ -435,7 +436,7 @@ static void LinkFestival_TickMissionBeacon(LinkFestival *festival) {
         festival->beaconTimer--;
         return;
     }
-    GameBeaconSys_SendMission();
+    GameBeaconSystem_SendMission();
     festival->beaconTimer = festival->beaconInterval;
 }
 
@@ -452,7 +453,7 @@ static void ClearLinkFestivalData(LinkFestival *festival) {
 
     LinkFestivalBest_InitMine(festival, festival->best);
     for (i = 0; i < LINK_FESTIVAL_RECORD_COUNT; i++) {
-        FestMissionRecord_Clear(&festival->records[i]);
+        FunfestMissionRecord_Clear(&festival->records[i]);
     }
     festival->recordCount = 0;
     festival->recordIndex = 0;
@@ -464,15 +465,15 @@ static void ClearLinkFestivalData(LinkFestival *festival) {
     festival->zoneId = 0xffff;
     MI_CpuFill8(festival->missionWork.hollows, 0, sizeof(festival->missionWork.hollows));
     festival->bestChanged = FALSE;
-    FestMissionLog_Clear(&festival->log);
-    FestMissionLog_Clear(&festival->viewLog);
-    FestMissionPassPowers_Clear(&festival->passPowers);
+    FunfestMissionLog_Clear(&festival->log);
+    FunfestMissionLog_Clear(&festival->viewLog);
+    FunfestMissionPassPowers_Clear(&festival->passPowers);
     LinkFestival_SetState(festival, 0);
 }
 
 static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FestMissionConfig *config) {
-    FestMissionRecord_Clear(&festival->current);
-    FestMissionRecord_Set(&festival->current, config);
+    FunfestMissionRecord_Clear(&festival->current);
+    FunfestMissionRecord_Set(&festival->current, config);
 }
 
 // Whether the mission is among those seen, from the newest
@@ -481,7 +482,7 @@ static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *co
     int index = (festival->recordIndex + LINK_FESTIVAL_RECORD_COUNT - 1) % LINK_FESTIVAL_RECORD_COUNT;
 
     for (i = 0; i < festival->recordCount; i++) {
-        if (FestMissionRecord_Matches(&festival->records[index], config)) {
+        if (FunfestMissionRecord_Matches(&festival->records[index], config)) {
             return TRUE;
         }
         index = (index + LINK_FESTIVAL_RECORD_COUNT - 1) % LINK_FESTIVAL_RECORD_COUNT;
@@ -489,27 +490,27 @@ static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *co
     return FALSE;
 }
 
-static void FestMissionRecord_Set(FestMissionRecord *record, const FestMissionConfig *config) {
+static void FunfestMissionRecord_Set(FestMissionRecord *record, const FestMissionConfig *config) {
     record->mission.seed = config->seed;
     record->mission.word0 = config->words[0];
 }
 
-static BOOL FestMissionRecord_Matches(const FestMissionRecord *record, const FestMissionConfig *config) {
+static BOOL FunfestMissionRecord_Matches(const FestMissionRecord *record, const FestMissionConfig *config) {
     if (record->mission.seed != config->seed || record->mission.word0 != config->words[0]) {
         return FALSE;
     }
     return TRUE;
 }
 
-static void FestMissionRecord_Clear(FestMissionRecord *record) {
+static void FunfestMissionRecord_Clear(FestMissionRecord *record) {
     MI_CpuFill8(record, 0, sizeof(FestMissionRecord));
     record->header.index = FEST_MISSION_NONE;
 }
 
-void FestMissionEntry_Clear(FestMissionEntry *entry) {
+void FunfestMissionEntry_Clear(FestMissionEntry *entry) {
     MI_CpuFill8(entry, 0, sizeof(FestMissionEntry));
     ClearFesMissionCfg(&entry->config);
-    FestMissionRecord_Clear(&entry->record);
+    FunfestMissionRecord_Clear(&entry->record);
 }
 
 // Takes a beacon's mission as a member's: 0 when it isn't the current mission or there is no room, 1 for a new member
@@ -519,7 +520,7 @@ int LinkFestival_UpdateMember(LinkFestival *festival, FestMissionEntry *entry, u
     FestMissionRecord *record;
 
     *out = 0;
-    if (!FestMissionConfig_IsSame(&festival->config, &entry->config)) {
+    if (!FunfestMissionConfig_IsSame(&festival->config, &entry->config)) {
         return i;
     }
     for (; i < festival->recordCount; i++) {

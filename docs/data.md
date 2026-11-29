@@ -483,7 +483,7 @@ tables.
 
 Which of these a BGM uses is `res/sound/interactive/bgm_info.json` (`a/0/8/6`, `ARCID_BGM_INFO`), which
 `tools/data/bgm_info_data.py` packs: a list of BGMs by their `SEQ_*` constants, each with its subsystem of the
-`ISS_SUBSYSTEM_*` enum in `system/sound/interactive_sound/interactive_sound_system.h`, which `BGMInfo_GetISSSubsystem` (`bgm_info.c`) gives the
+`ISS_SUBSYSTEM_*` enum in `system/sound/interactive_sound/interactive_sound_system.h`, which `BGMInfo_GetInteractiveSoundSubsystem` (`bgm_info.c`) gives the
 interactive sound system for the BGM that plays; a BGM that isn't listed uses none. `bgm_info.schema.json` describes
 the fields, and both versions have the same list.
 

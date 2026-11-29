@@ -29,16 +29,16 @@
 // The setup of a battle: its kind, parties, trainers and surroundings. The file name is the ROM's string; the function
 // names are swan's where they have one.
 
-static void BtlFieldEnv_Init(BtlFieldEnv *env);
+static void BattleFieldEnv_Init(BtlFieldEnv *env);
 static void TrainerBattleSetup_Free(BtlSetupTrainer *trainer);
-static void BtlSetup_LoadTrainer(BtlSetup *setup, GameData *gameData, u32 client, PokeParty **party, int trainerId,
-                                 HeapID heapId);
-static void BtlSetup_LoadPlayerParty(BtlSetup *setup, GameData *gameData, HeapID heapId);
-static void BtlSetup_LoadGameData(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status);
-static void BtlSetup_LoadTrainerBase(BtlSetup *setup, GameData *gameData, u32 style, BtlFieldStatus *status,
-                                     HeapID heapId);
-static void BtlSetup_SetNetImpl(BtlSetup *setup, GameData *gameData, u32 style, u8 multiMode, NetHandle *handle,
-                                u8 commMode, u8 clientId, HeapID heapId);
+static void BattleSetup_LoadTrainer(BtlSetup *setup, GameData *gameData, u32 client, PokeParty **party, int trainerId,
+                                    HeapID heapId);
+static void BattleSetup_LoadPlayerParty(BtlSetup *setup, GameData *gameData, HeapID heapId);
+static void BattleSetup_LoadGameData(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status);
+static void BattleSetup_LoadTrainerBase(BtlSetup *setup, GameData *gameData, u32 style, BtlFieldStatus *status,
+                                        HeapID heapId);
+static void BattleSetup_SetNetImpl(BtlSetup *setup, GameData *gameData, u32 style, u8 multiMode, NetHandle *handle,
+                                   u8 commMode, u8 clientId, HeapID heapId);
 
 // The clients whose parties the difficulty changes the levels of
 static const u32 DIFFICULTY_ADJUST_PARTIES[] = { 1, 3 };
@@ -57,7 +57,7 @@ void BtlSetup_Free(BtlSetup *setup) {
 
 void BtlSetup_Reset(BtlSetup *setup) {
     MI_CpuFill8(setup, 0, sizeof(BtlSetup));
-    BtlFieldEnv_Init(&setup->fieldSituation.env);
+    BattleFieldEnv_Init(&setup->fieldSituation.env);
 }
 
 void BtlSetup_FreeContents(BtlSetup *setup) {
@@ -134,7 +134,7 @@ void ResetBtlFieldStatus(BtlFieldStatus *status) {
     status->season = 0;
 }
 
-static void BtlFieldEnv_Init(BtlFieldEnv *env) {
+static void BattleFieldEnv_Init(BtlFieldEnv *env) {
     env->bgType = 0;
     env->terrain = 0;
     env->season = 0;
@@ -160,8 +160,8 @@ static void TrainerBattleSetup_Free(BtlSetupTrainer *trainer) {
 }
 
 // Loads a trainer and its party for a client, and picks the music of a win by the trainer's class
-static void BtlSetup_LoadTrainer(BtlSetup *setup, GameData *gameData, u32 client, PokeParty **party, int trainerId,
-                                 HeapID heapId) {
+static void BattleSetup_LoadTrainer(BtlSetup *setup, GameData *gameData, u32 client, PokeParty **party, int trainerId,
+                                    HeapID heapId) {
     if (*party == NULL) {
         *party = PokeParty_Create(heapId);
     }
@@ -196,14 +196,14 @@ static void BtlSetup_LoadTrainer(BtlSetup *setup, GameData *gameData, u32 client
     }
 }
 
-static void BtlSetup_LoadPlayerParty(BtlSetup *setup, GameData *gameData, HeapID heapId) {
+static void BattleSetup_LoadPlayerParty(BtlSetup *setup, GameData *gameData, HeapID heapId) {
     GameData_GetPlayerState(gameData);
     setup->party[0] = PokeParty_Create(heapId);
     PokeParty_Copy(GameData_GetParty(gameData), setup->party[0]);
 }
 
 // What every battle takes from the game data, with the music of a wild battle
-static void BtlSetup_LoadGameData(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status) {
+static void BattleSetup_LoadGameData(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status) {
     u32 i;
     SaveControl *save;
     TrainerCardSave *card;
@@ -244,15 +244,15 @@ static void BtlSetup_LoadGameData(BtlSetup *setup, GameData *gameData, BtlFieldS
     setup->fieldSituation.winBgm = SEQ_BGM_WIN1;
     setup->result = BTL_RESULT_VICTORY;
     if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x096b)) {
-        BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_MET_AMANITA);
+        BtlSetup_SetFlag(setup, BATTLE_SETUP_FLAG_MET_AMANITA);
     }
 }
 
 void BtlSetup_SetWildNormal(BtlSetup *setup, GameData *gameData, PokeParty *party, BtlFieldStatus *status,
                             BOOL doubleBattle, HeapID heapId) {
     BtlSetup_Reset(setup);
-    BtlSetup_LoadGameData(setup, gameData, status);
-    BtlSetup_LoadPlayerParty(setup, gameData, heapId);
+    BattleSetup_LoadGameData(setup, gameData, status);
+    BattleSetup_LoadPlayerParty(setup, gameData, heapId);
     setup->party[1] = PokeParty_Create(heapId);
     if (party != NULL) {
         PokeParty_Copy(party, setup->party[1]);
@@ -274,9 +274,9 @@ void BtlSetup_SetWildNormal(BtlSetup *setup, GameData *gameData, PokeParty *part
 void BtlSetup_SetWildMulti(BtlSetup *setup, GameData *gameData, PokeParty *party, u32 trainerId, BtlFieldStatus *status,
                            HeapID heapId) {
     BtlSetup_Reset(setup);
-    BtlSetup_LoadGameData(setup, gameData, status);
-    BtlSetup_LoadPlayerParty(setup, gameData, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 2, &setup->party[2], trainerId, heapId);
+    BattleSetup_LoadGameData(setup, gameData, status);
+    BattleSetup_LoadPlayerParty(setup, gameData, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 2, &setup->party[2], trainerId, heapId);
     setup->party[1] = PokeParty_Create(heapId);
     if (party != NULL) {
         PokeParty_Copy(party, setup->party[1]);
@@ -296,19 +296,19 @@ void BtlSetup_SetWildMulti(BtlSetup *setup, GameData *gameData, PokeParty *party
 }
 
 // What every battle against trainers starts from
-static void BtlSetup_LoadTrainerBase(BtlSetup *setup, GameData *gameData, u32 style, BtlFieldStatus *status,
-                                     HeapID heapId) {
+static void BattleSetup_LoadTrainerBase(BtlSetup *setup, GameData *gameData, u32 style, BtlFieldStatus *status,
+                                        HeapID heapId) {
     BtlSetup_Reset(setup);
-    BtlSetup_LoadGameData(setup, gameData, status);
-    BtlSetup_LoadPlayerParty(setup, gameData, heapId);
+    BattleSetup_LoadGameData(setup, gameData, status);
+    BattleSetup_LoadPlayerParty(setup, gameData, heapId);
     setup->battleType = 1;
     setup->battleStyle = style;
     setup->fieldSituation.winBgm = SEQ_BGM_WIN2;
 }
 
 // What every link battle starts from, with a party and a player's info for each other client
-static void BtlSetup_SetNetImpl(BtlSetup *setup, GameData *gameData, u32 style, u8 multiMode, NetHandle *handle,
-                                u8 commMode, u8 clientId, HeapID heapId) {
+static void BattleSetup_SetNetImpl(BtlSetup *setup, GameData *gameData, u32 style, u8 multiMode, NetHandle *handle,
+                                   u8 commMode, u8 clientId, HeapID heapId) {
     BtlFieldStatus status;
     u32 i;
 
@@ -316,8 +316,8 @@ static void BtlSetup_SetNetImpl(BtlSetup *setup, GameData *gameData, u32 style, 
     ResetBtlFieldStatus(&status);
     status.bgId = 9;
     status.terrain = 1;
-    BtlSetup_LoadGameData(setup, gameData, &status);
-    BtlSetup_LoadPlayerParty(setup, gameData, heapId);
+    BattleSetup_LoadGameData(setup, gameData, &status);
+    BattleSetup_LoadPlayerParty(setup, gameData, heapId);
     setup->battleType = 3;
     setup->battleStyle = style;
     setup->fieldSituation.netHandle = handle;
@@ -341,8 +341,8 @@ static void BtlSetup_SetNetImpl(BtlSetup *setup, GameData *gameData, u32 style, 
 void BtlSetup_SetCaptureDemo(BtlSetup *setup, GameData *gameData, PokeParty *party, PokeParty *enemyParty,
                              BtlFieldStatus *status, HeapID heapId) {
     BtlSetup_Reset(setup);
-    BtlSetup_LoadGameData(setup, gameData, status);
-    BtlSetup_LoadPlayerParty(setup, gameData, heapId);
+    BattleSetup_LoadGameData(setup, gameData, status);
+    BattleSetup_LoadPlayerParty(setup, gameData, heapId);
     if (party != NULL) {
         PokeParty_Copy(party, setup->party[0]);
     }
@@ -356,76 +356,76 @@ void BtlSetup_SetCaptureDemo(BtlSetup *setup, GameData *gameData, PokeParty *par
 
 void BtlSetup_SetTrainer1v1Single(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
                                   HeapID heapId) {
-    BtlSetup_LoadTrainerBase(setup, gameData, 0, status, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainerBase(setup, gameData, 0, status, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
 }
 
 void BtlSetup_SetTrainer1v1Double(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
                                   HeapID heapId) {
-    BtlSetup_LoadTrainerBase(setup, gameData, 1, status, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainerBase(setup, gameData, 1, status, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
 }
 
 void BtlSetup_SetTrainer3v3(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId, HeapID heapId) {
-    BtlSetup_LoadTrainerBase(setup, gameData, 2, status, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainerBase(setup, gameData, 2, status, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
 }
 
 void BtlSetup_SetTrainerRotation(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId,
                                  HeapID heapId) {
-    BtlSetup_LoadTrainerBase(setup, gameData, 3, status, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainerBase(setup, gameData, 3, status, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
 }
 
 void BtlSetup_SetTrainer1v2(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 trainerId, u32 trainerId2,
                             HeapID heapId) {
-    BtlSetup_LoadTrainerBase(setup, gameData, 1, status, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 3, &setup->party[3], trainerId2, heapId);
+    BattleSetup_LoadTrainerBase(setup, gameData, 1, status, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 3, &setup->party[3], trainerId2, heapId);
     setup->fieldSituation.multiMode = BTL_MULTI_MODE_TRAINER_1V2;
 }
 
 // The partner's trainer and the two opponents'
 void BtlSetup_SetTrainer2v2(BtlSetup *setup, GameData *gameData, BtlFieldStatus *status, u32 partnerId, u32 trainerId,
                             u32 trainerId2, HeapID heapId) {
-    BtlSetup_LoadTrainerBase(setup, gameData, 1, status, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 2, &setup->party[2], partnerId, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 3, &setup->party[3], trainerId2, heapId);
+    BattleSetup_LoadTrainerBase(setup, gameData, 1, status, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 2, &setup->party[2], partnerId, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 3, &setup->party[3], trainerId2, heapId);
     setup->fieldSituation.multiMode = BTL_MULTI_MODE_TRAINER_2V2;
 }
 
 void BtlSetup_SetNet1v1Single(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId) {
-    BtlSetup_SetNetImpl(setup, gameData, 0, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
-                        heapId);
+    BattleSetup_SetNetImpl(setup, gameData, 0, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
+                           heapId);
 }
 
 void BtlSetup_SetNet1v1Double(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId) {
-    BtlSetup_SetNetImpl(setup, gameData, 1, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
-                        heapId);
+    BattleSetup_SetNetImpl(setup, gameData, 1, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
+                           heapId);
 }
 
 void BtlSetup_SetNetMultiVsNet(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, u8 clientId,
                                HeapID heapId) {
-    BtlSetup_SetNetImpl(setup, gameData, 1, BTL_MULTI_MODE_NET_VS_NET, handle, commMode, clientId, heapId);
+    BattleSetup_SetNetImpl(setup, gameData, 1, BTL_MULTI_MODE_NET_VS_NET, handle, commMode, clientId, heapId);
 }
 
 void BtlSetup_SetNetMultiVsAI(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, u8 clientId,
                               u32 trainerId, u32 trainerId2, HeapID heapId) {
-    BtlSetup_SetNetImpl(setup, gameData, 1, BTL_MULTI_MODE_NET_VS_AI, handle, commMode, clientId, heapId);
+    BattleSetup_SetNetImpl(setup, gameData, 1, BTL_MULTI_MODE_NET_VS_AI, handle, commMode, clientId, heapId);
     setup->battleType = 1;
-    BtlSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
-    BtlSetup_LoadTrainer(setup, gameData, 3, &setup->party[3], trainerId2, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 1, &setup->party[1], trainerId, heapId);
+    BattleSetup_LoadTrainer(setup, gameData, 3, &setup->party[3], trainerId2, heapId);
 }
 
 void BtlSetup_SetNetTriple(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId) {
-    BtlSetup_SetNetImpl(setup, gameData, 2, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
-                        heapId);
+    BattleSetup_SetNetImpl(setup, gameData, 2, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
+                           heapId);
 }
 
 void BtlSetup_SetNetRotation(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId) {
-    BtlSetup_SetNetImpl(setup, gameData, 3, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
-                        heapId);
+    BattleSetup_SetNetImpl(setup, gameData, 3, BTL_MULTI_MODE_NONE, handle, commMode, GFL_NetGetHandleNetId(handle),
+                           heapId);
 }
 
 // A setup with a party, a player's info and a trainer for every client, and its own copy of the options

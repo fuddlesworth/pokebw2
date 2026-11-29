@@ -27,7 +27,7 @@ static const ItemShortcut sItemShortcuts[] = {
     { ITEM_REVEAL_GLASS, SHORTCUT_REVEAL_GLASS },
 };
 
-void ShortcutMenuPos_Init(ShortcutMenuPos *pos) {
+void ShortcutMenuPosition_Init(ShortcutMenuPos *pos) {
     MI_CpuFill8(pos, 0, sizeof(ShortcutMenuPos));
 }
 

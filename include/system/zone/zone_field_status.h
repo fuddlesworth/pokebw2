@@ -14,7 +14,7 @@ enum {
     FLD_STATUS_BUSY_LOADING,
 };
 
-#define FLD_FLASH_NONE 0x0
+#define FIELD_FLASH_NONE 0x0
 #define FLD_FLASH_ALLOW 0x1
 #define FLD_FLASH_ACTIVE 0x2
 

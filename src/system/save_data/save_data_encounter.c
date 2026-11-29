@@ -7,15 +7,15 @@
 // The wild encounters' save: the roaming Pokémon, the swarm's location, the repel and the special Pokémon that were
 // caught. The ROM has no string for the file, so the name is a guess. Block 0x37.
 
-u32 EncountSave_GetBlockSize(void) {
+u32 EncounterSave_GetBlockSize(void) {
     return sizeof(EncountSave);
 }
 
 EncountSave *SaveControl_GetEncountSave(SaveControl *save) {
-    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_ENCOUNT);
+    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_ENCOUNTER);
 }
 
-void EncountSave_Init(EncountSave *save) {
+void EncounterSave_Init(EncountSave *save) {
     MI_CpuFill8(save, 0, sizeof(EncountSave));
     save->swarmLocation = 0;
     save->repelSteps = 0;

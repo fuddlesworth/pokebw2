@@ -16,12 +16,12 @@ void ExtraBlock20_Clear(void *block) {
     MI_CpuFill8(block, 0, ExtraBlock20_GetSize());
 }
 
-u32 WbtDownloadData_GetSize(void) {
+u32 WorldTournamentDownloadNetData_GetSize(void) {
     return sizeof(WbtDownloadData);
 }
 
-void WbtDownloadData_Clear(void *block) {
-    MI_CpuFill8(block, 0, WbtDownloadData_GetSize());
+void WorldTournamentDownloadNetData_Clear(void *block) {
+    MI_CpuFill8(block, 0, WorldTournamentDownloadNetData_GetSize());
 }
 
 BOOL WbtDownloadData_IsCRCValid(WbtDownloadData *download) {

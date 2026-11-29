@@ -60,7 +60,7 @@ typedef struct {
     u16 cursorRow;
 } ShortcutMenuPos;
 
-void ShortcutMenuPos_Init(ShortcutMenuPos *pos);
+void ShortcutMenuPosition_Init(ShortcutMenuPos *pos);
 // The shortcut that registers the key item to Y, or SHORTCUT_NONE
 u32 ShortcutUtil_GetItemShortcut(u16 item);
 

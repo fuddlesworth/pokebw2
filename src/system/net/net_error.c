@@ -95,15 +95,15 @@ typedef union {
         u32 bg0_2d3d : 1;
         u32 objMapChar : 1;
         u32 objMapBmp : 2;
-        u32 blankScr : 1;
+        u32 blankScript : 1;
         u32 visiblePlane : 5;
-        u32 visibleWnd : 3;
+        u32 visibleWindow : 3;
         u32 dispMode : 4;
         u32 extObjMapChar : 2;
         u32 extObjMapBmp : 1;
         u32 hBlankObjProc : 1;
         u32 bgCharOffset : 3;
-        u32 bgScrOffset : 3;
+        u32 bgScreenOffset : 3;
         u32 bgExtPltt : 1;
         u32 objExtPltt : 1;
     };
@@ -148,7 +148,7 @@ typedef struct {
     void *charBuf;
     void *screenBuf;
     void *plttBuf;
-    GXDispCnt dispCnt;
+    GXDispCnt displayCount;
     GXBg01Control bg1Control;
     s32 brightness;
     s32 subBrightness;
@@ -162,7 +162,7 @@ typedef struct {
     u16 blend;
     u16 subBlend;
     u32 subEnabledBGs;
-    int subVisibleWnd;
+    int subVisibleWindow;
     u16 subBackdrop;
     // Whether the screens stay dark after the error screen, for GFL_NetErrShowScreen
     BOOL keepDark;
@@ -189,12 +189,12 @@ typedef struct {
 static void GFL_NetErrWaitVBlank(void);
 static void GFL_NetErrAbortCore(void);
 static BOOL GFL_NetErrShowCore(u32 fatal);
-static void GFL_NetErrDispInit(u32 fatal, BOOL disconnecting);
+static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting);
 static void GFL_NetErrRestore(BOOL keepDark);
 static BOOL GFL_NetErrIsReady(void);
 static void loadErrorBackground(int window);
 static u32 GFL_NetErrGetWifiMessage(GFLNetErrorInfo *info, u32 message);
-static void GFL_NetErrDispMessage(u32 fatal, BOOL disconnecting);
+static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting);
 static void GFL_NetErrGameUpdate(void);
 
 static const ErrorWindowGraphics FATAL_ERROR_G2D_RESIDS[ERROR_WINDOW_COUNT] = {
@@ -339,7 +339,7 @@ static void GFL_NetErrWaitVBlank(void) {
 // Shows the error screen while the network goes on, on the screen that has the wireless icon, with a window that
 // leaves the icon's OBJ visible
 void GFL_NetErrShowScreen(void) {
-    GXDispCnt subDispCnt = GXS_GetDispCnt();
+    GXDispCnt subDisplayCount = GXS_GetDispCnt();
     GXWndPlane outside = G2_GetWndOutsidePlane();
     GXWndPlane subOutside = G2S_GetWndOutsidePlane();
     GXWndPlane objInside = G2_GetWndOBJInsidePlane();
@@ -349,7 +349,7 @@ void GFL_NetErrShowScreen(void) {
         return;
     }
     GFL_SndStop();
-    GFL_NetErrDispInit(FALSE, FALSE);
+    GFL_NetErrDisplayInit(FALSE, FALSE);
     GX_VBlankIntr(TRUE);
     WmIcon_Show();
     if (WmIcon_GetEngine() == 1) {
@@ -375,9 +375,9 @@ void GFL_NetErrShowScreen(void) {
     GFL_NetErrRestore(g_GflNetErr.keepDark == TRUE ? TRUE : FALSE);
     WmIcon_Hide();
     if (WmIcon_GetEngine() == 2) {
-        GXS_SetGraphicsMode(subDispCnt.bgMode);
-        GXS_SetVisiblePlane(subDispCnt.visiblePlane);
-        GXS_SetVisibleWnd(subDispCnt.visibleWnd);
+        GXS_SetGraphicsMode(subDisplayCount.bgMode);
+        GXS_SetVisiblePlane(subDisplayCount.visiblePlane);
+        GXS_SetVisibleWnd(subDisplayCount.visibleWindow);
         G2S_SetWndOutsidePlane(subOutside.planeMask, subOutside.effect);
         G2S_SetWndOBJInsidePlane(subObjInside.planeMask, subObjInside.effect);
     } else {
@@ -394,7 +394,7 @@ void GFL_NetErrAbort(void) {
 
 // Shows the fatal error and stops the game there
 static void GFL_NetErrAbortCore(void) {
-    GFL_NetErrDispInit(TRUE, FALSE);
+    GFL_NetErrDisplayInit(TRUE, FALSE);
     GCTX_HIDUnblockSoftReset(2);
     while (TRUE) {
         Machine_ProcessExitRequest();
@@ -506,7 +506,7 @@ static BOOL GFL_NetErrShowCore(u32 fatal) {
             wifi = TRUE;
         }
         if (wifi == TRUE) {
-            GFL_NetErrDispInit(fatal, TRUE);
+            GFL_NetErrDisplayInit(fatal, TRUE);
         }
         if (!GFL_NetErrShutdown()) {
             GFL_NetErrAbortCore();
@@ -514,9 +514,9 @@ static BOOL GFL_NetErrShowCore(u32 fatal) {
         if (wifi == TRUE) {
             work->hBlankIrq = GX_HBlankIntr(FALSE);
             work->vBlankIrq = GX_VBlankIntr(FALSE);
-            GFL_NetErrDispMessage(fatal, FALSE);
+            GFL_NetErrDisplayMessage(fatal, FALSE);
         } else {
-            GFL_NetErrDispInit(fatal, FALSE);
+            GFL_NetErrDisplayInit(fatal, FALSE);
         }
         // Wait for the keys to be released, then pressed, with the lid open
         while (PAD_DetectFold() == TRUE || (ReadKeys() & CLOSE_KEYS)) {
@@ -534,7 +534,7 @@ static BOOL GFL_NetErrShowCore(u32 fatal) {
 }
 
 // Saves what the screens show and shows the error window, with its message unless an assertion failed
-static void GFL_NetErrDispInit(u32 fatal, BOOL disconnecting) {
+static void GFL_NetErrDisplayInit(u32 fatal, BOOL disconnecting) {
     GFLNetErrWork *work = &g_GflNetErr;
 
     if (!GFL_NetErrIsReady()) {
@@ -551,11 +551,11 @@ static void GFL_NetErrDispInit(u32 fatal, BOOL disconnecting) {
     work->bgBanks = GX_ResetBankForBG();
     work->subBgBanks = GX_ResetBankForSubBG();
     GX_SetBankForBG(GX_VRAM_BG_128_C);
-    work->dispCnt = GX_GetDispCnt();
+    work->displayCount = GX_GetDispCnt();
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GX_SetVisiblePlane(GX_PLANEMASK_BG1);
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    work->subVisibleWnd = GXS_GetVisibleWnd();
+    work->subVisibleWindow = GXS_GetVisibleWnd();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     work->bg1Control = G2_GetBG1Control();
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x04000,
@@ -585,7 +585,7 @@ static void GFL_NetErrDispInit(u32 fatal, BOOL disconnecting) {
         loadErrorBackground(ERROR_WINDOW_ASSERT);
     } else {
         loadErrorBackground(ERROR_WINDOW_NET);
-        GFL_NetErrDispMessage(fatal, disconnecting);
+        GFL_NetErrDisplayMessage(fatal, disconnecting);
     }
     GX_SetMasterBrightness(0);
     GXS_SetMasterBrightness(0);
@@ -614,10 +614,10 @@ static void GFL_NetErrRestore(BOOL keepDark) {
     G2_BG1Mosaic(work->bg1Control.mosaic);
     GFL_NetGetBG1Offset(&x, &y);
     G2_SetBG1Offset(x, y);
-    GX_SetGraphicsMode(work->dispCnt.dispMode, work->dispCnt.bgMode, work->dispCnt.bg0_2d3d);
-    GX_SetVisiblePlane(work->dispCnt.visiblePlane);
-    GX_SetVisibleWnd(work->dispCnt.visibleWnd);
-    GXS_SetVisibleWnd(work->subVisibleWnd);
+    GX_SetGraphicsMode(work->displayCount.dispMode, work->displayCount.bgMode, work->displayCount.bg0_2d3d);
+    GX_SetVisiblePlane(work->displayCount.visiblePlane);
+    GX_SetVisibleWnd(work->displayCount.visibleWindow);
+    GXS_SetVisibleWnd(work->subVisibleWindow);
     GX_ResetBankForSubBG();
     GX_ResetBankForBG();
     GX_SetBankForBG(work->bgBanks);
@@ -703,7 +703,7 @@ static u32 GFL_NetErrGetWifiMessage(GFLNetErrorInfo *info, u32 message) {
 }
 
 // Lays the text area's tiles out on the screen, and prints the error's message in them
-static void GFL_NetErrDispMessage(u32 fatal, BOOL disconnecting) {
+static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
     GFLNetErrWork *work = &g_GflNetErr;
     int x;
     int y;
@@ -769,6 +769,6 @@ static void GFL_NetErrDispMessage(u32 fatal, BOOL disconnecting) {
 static void GFL_NetErrGameUpdate(void) {
     Machine_ProcessExitRequest();
     GCTX_HIDUpdate();
-    GFL_SndUpdate();
+    GFL_SoundUpdate();
     PokeVoice_Update();
 }

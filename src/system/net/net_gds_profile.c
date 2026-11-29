@@ -28,11 +28,11 @@
 #define GDS_PROFILE_SPECIES_END 686
 #define GDS_PROFILE_UNION_VIEW_MAX 15
 // The sentences an introduction can be: the first five types and their first twenty sentences
-#define GDS_PROFILE_PMS_TYPE_END 5
-#define GDS_PROFILE_PMS_ID_MAX 19
+#define GDS_PROFILE_EASY_CHAT_TYPE_END 5
+#define GDS_PROFILE_EASY_CHAT_ID_MAX 19
 // The introduction that replaces a broken one
-#define GDS_PROFILE_DEFAULT_PMS_TYPE 4
-#define GDS_PROFILE_DEFAULT_PMS_WORD 29
+#define GDS_PROFILE_DEFAULT_EASY_CHAT_TYPE 4
+#define GDS_PROFILE_DEFAULT_EASY_CHAT_WORD 29
 
 static u8 getValidLanguage(GdsProfile *profile);
 
@@ -141,18 +141,18 @@ StrBuf *GdsProfile_GetIntroduction(GdsProfile *profile, PMSData *pms, u32 heapId
         u32 index;
 
         *pms = profile->introduction.pms;
-        if (pms->type >= GDS_PROFILE_PMS_TYPE_END) {
+        if (pms->type >= GDS_PROFILE_EASY_CHAT_TYPE_END) {
             errors++;
-        } else if (pms->id > GDS_PROFILE_PMS_ID_MAX) {
+        } else if (pms->id > GDS_PROFILE_EASY_CHAT_ID_MAX) {
             errors++;
-        } else if ((pms->words[0] != PMS_WORD_NULL && !PMSWord_GetMessage(pms->words[0], &category, &index)) ||
-                   (pms->words[1] != PMS_WORD_NULL && !PMSWord_GetMessage(pms->words[1], &category, &index))) {
+        } else if ((pms->words[0] != PMS_WORD_NULL && !EasyChatWord_GetMessage(pms->words[0], &category, &index)) ||
+                   (pms->words[1] != PMS_WORD_NULL && !EasyChatWord_GetMessage(pms->words[1], &category, &index))) {
             errors++;
         }
         if (errors > 0) {
-            PMSData_Init(pms, GDS_PROFILE_DEFAULT_PMS_TYPE);
+            PMSData_Init(pms, GDS_PROFILE_DEFAULT_EASY_CHAT_TYPE);
             pms->id = 0;
-            pms->words[0] = PMSWord_FromMessage(TEXT_BANK_PMS_WORDS_TRAINER, GDS_PROFILE_DEFAULT_PMS_WORD);
+            pms->words[0] = PMSWord_FromMessage(TEXT_BANK_PMS_WORDS_TRAINER, GDS_PROFILE_DEFAULT_EASY_CHAT_WORD);
             pms->words[1] = PMS_WORD_NULL;
         }
         return NULL;

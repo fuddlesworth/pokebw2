@@ -46,7 +46,7 @@ u32 TrialHouseSave_GetSize(void);
 void TrialHouseSave_Init(TrialHouseSave *save);
 TrialHouseSave *TrialHouseSave_Get(SaveControl *save);
 // Of wbt_savedata.c: clears the Pokémon World Tournament's part
-void WbtSave_Init(WbtSave *wbt);
+void WorldTournamentSave_Init(WbtSave *wbt);
 void BattleExamination_SetUsed(BattleExaminationSave *extraSave);
 
 // Extra save block 5, a downloaded battle examination, which the Trial House plays

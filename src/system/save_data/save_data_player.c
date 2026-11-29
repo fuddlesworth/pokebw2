@@ -94,21 +94,21 @@ void PlayerSave_LoadWeather(PlayerSave *playerSave, u8 *weather) {
     *weather = playerSave->weather;
 }
 
-void PlayerSave_SaveFollowWk(PlayerSave *playerSave, const FieldFollowWk *wk) {
+void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWk *wk) {
     playerSave->followIndex = wk->index;
     playerSave->followIsPersistent = wk->isPersistent;
     playerSave->followOriginActorId = wk->originActorId;
     playerSave->followObjCode = wk->objCode;
-    playerSave->followScrId = wk->scrId;
+    playerSave->followScriptId = wk->scrId;
     playerSave->followTrainerId = wk->trainerId;
 }
 
-void PlayerSave_LoadFollowWk(PlayerSave *playerSave, FieldFollowWk *wk) {
+void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWk *wk) {
     wk->index = playerSave->followIndex;
     wk->isPersistent = playerSave->followIsPersistent;
     wk->originActorId = playerSave->followOriginActorId;
     wk->objCode = playerSave->followObjCode;
-    wk->scrId = playerSave->followScrId;
+    wk->scrId = playerSave->followScriptId;
     wk->trainerId = playerSave->followTrainerId;
 }
 

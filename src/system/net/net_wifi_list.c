@@ -16,7 +16,7 @@
 // wifi_list.h, and moveFriend is ours.
 
 // initWifi unloads the field's overlays 12 and 27 to make room for 29 and dwc_rap's 11 while the user data is made
-#define OVERLAY_DWC_RAP OVERLAY_ID(11)
+#define OVERLAY_DWC_WRAPPER OVERLAY_ID(11)
 
 static void moveFriend(WifiList *wifiList, u32 dest, u32 src);
 
@@ -39,9 +39,9 @@ void initWifi(WifiList *wifiList) {
     GFL_OvlUnload(OVERLAY_ID(12));
     GFL_OvlUnload(OVERLAY_ID(27));
     GFL_OvlLoad(OVERLAY_ID(29));
-    GFL_OvlLoad(OVERLAY_DWC_RAP);
+    GFL_OvlLoad(OVERLAY_DWC_WRAPPER);
     DWCRapCommon_ResetUserData(&wifiList->myUserData);
-    GFL_OvlUnload(OVERLAY_DWC_RAP);
+    GFL_OvlUnload(OVERLAY_DWC_WRAPPER);
     GFL_OvlUnload(OVERLAY_ID(29));
     GFL_OvlLoad(OVERLAY_ID(12));
     GFL_OvlLoad(OVERLAY_ID(27));
@@ -311,14 +311,14 @@ u32 PalPadFriendList_GetSize(void) {
     return sizeof(PalPadFriendList);
 }
 
-void PalPadFriendList_Init(PalPadFriendList *list) {
+void PalettePadFriendList_Init(PalPadFriendList *list) {
     MI_CpuFill8(list, 0, PalPadFriendList_GetSize());
 }
 
-s32 PalPadFriendList_FindPlayer(PalPadFriendList *list, u32 id) {
+s32 PalettePadFriendList_FindPlayer(PalPadFriendList *list, u32 id) {
     s32 i;
 
-    for (i = 0; i < PAL_PAD_PLAYER_MAX; i++) {
+    for (i = 0; i < PALETTE_PAD_PLAYER_MAX; i++) {
         if (PlayerInfo_GetVersion(&list->players[i]) != 0 && id == getIDAsUInt(&list->players[i])) {
             return i;
         }
@@ -334,34 +334,34 @@ void PalPadFriendList_AddPlayer(PalPadFriendList *list, PlayerInfo *info) {
     if (id == 0) {
         return;
     }
-    index = PalPadFriendList_FindPlayer(list, id);
+    index = PalettePadFriendList_FindPlayer(list, id);
     if (index != -1) {
         PlayerInfo_SetUnionView(&list->players[index], PlayerInfo_GetUnionView(info));
         return;
     }
-    MI_CpuMove(list, &list->players[1], (PAL_PAD_PLAYER_MAX - 1) * size);
+    MI_CpuMove(list, &list->players[1], (PALETTE_PAD_PLAYER_MAX - 1) * size);
     MI_CpuCopy8(info, list, size);
 }
 
-u32 PalPadFriendList_GetPlayerId(PalPadFriendList *list, u32 index) {
-    if (index >= PAL_PAD_PLAYER_MAX) {
+u32 PalettePadFriendList_GetPlayerId(PalPadFriendList *list, u32 index) {
+    if (index >= PALETTE_PAD_PLAYER_MAX) {
         index = 0;
     }
     return getIDAsUInt(&list->players[index]);
 }
 
 PlayerInfo *PalPadFriendList_GetPlayer(PalPadFriendList *list, u32 index) {
-    if (index >= PAL_PAD_PLAYER_MAX) {
+    if (index >= PALETTE_PAD_PLAYER_MAX) {
         return NULL;
     }
-    if (PalPadFriendList_GetPlayerId(list, index) == 0) {
+    if (PalettePadFriendList_GetPlayerId(list, index) == 0) {
         return NULL;
     }
     return &list->players[index];
 }
 
 BOOL PalPadFriendList_HasPlayer(PalPadFriendList *list, u32 id) {
-    if (PalPadFriendList_FindPlayer(list, id) != -1) {
+    if (PalettePadFriendList_FindPlayer(list, id) != -1) {
         return TRUE;
     }
     return FALSE;
@@ -370,7 +370,7 @@ BOOL PalPadFriendList_HasPlayer(PalPadFriendList *list, u32 id) {
 u32 PalPadFriendList_CountPlayers(PalPadFriendList *list) {
     s32 i;
 
-    for (i = 0; i < PAL_PAD_PLAYER_MAX; i++) {
+    for (i = 0; i < PALETTE_PAD_PLAYER_MAX; i++) {
         if (PlayerInfo_GetVersion(&list->players[i]) == 0) {
             break;
         }
@@ -384,11 +384,11 @@ u32 PalPadFriendList_GetTradeCount(PalPadFriendList *list) {
 
 void PalPadFriendList_IncrementTradeCount(PalPadFriendList *list) {
     list->tradeCount++;
-    if (list->tradeCount > PAL_PAD_TRADE_COUNT_MAX) {
-        list->tradeCount = PAL_PAD_TRADE_COUNT_MAX;
+    if (list->tradeCount > PALETTE_PAD_TRADE_COUNT_MAX) {
+        list->tradeCount = PALETTE_PAD_TRADE_COUNT_MAX;
     }
 }
 
 PalPadFriendList *getPalPadFriendListAddress(SaveControl *save) {
-    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_PAL_PAD);
+    return SaveControl_GetBlockPtr(save, SAVE_BLOCK_PALETTE_PAD);
 }

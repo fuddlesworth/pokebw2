@@ -20,7 +20,7 @@ typedef struct {
     u8 firstBit;
 } SurveyQuestion;
 
-static const u8 sAnswerMsgIdCounts[SURVEY_QUESTION_COUNT] = {
+static const u8 sAnswerMessageIdCounts[SURVEY_QUESTION_COUNT] = {
     2, 2, 2, 2, 2, 2, 2, 3, 3, 2, 3, 3, 4, 2, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 5, 8, 8, 8, 17, 11,
 };
 
@@ -60,7 +60,7 @@ static const SurveyQuestion sQuestions[SURVEY_QUESTION_COUNT] = {
 
 // clang-format on
 
-static const u8 sAnswerMsgIds[SURVEY_QUESTION_COUNT][SURVEY_ANSWER_MAX] = {
+static const u8 sAnswerMessageIds[SURVEY_QUESTION_COUNT][SURVEY_ANSWER_MAX] = {
     { 1, 2 },
     { 3, 4 },
     { 5, 6 },
@@ -94,14 +94,14 @@ static const u8 sAnswerMsgIds[SURVEY_QUESTION_COUNT][SURVEY_ANSWER_MAX] = {
 };
 
 u16 GetSurveyAnswerMsgID(int question, int answer) {
-    return sAnswerMsgIds[question][answer];
+    return sAnswerMessageIds[question][answer];
 }
 
 int GetSurveyAnswerMsgIDCount(int question) {
     if (question > SURVEY_QUESTION_COUNT - 1) {
         return 0;
     }
-    return sAnswerMsgIdCounts[question];
+    return sAnswerMessageIdCounts[question];
 }
 
 u8 SurveyQuestion_GetBitCount(u8 question) {

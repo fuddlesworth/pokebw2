@@ -15,17 +15,17 @@
 // Sentences with words filled in. The file's name is a guess: the ROM has no string for it
 
 // The word a word that isn't valid is replaced with
-#define PMS_WORD_DEFAULT PMS_WORD_TERM_POKEMON
-// The numbers a number word can be, from PMS_NUMBER_MIN to below PMS_NUMBER_END
-#define PMS_NUMBER_MIN 1
-#define PMS_NUMBER_END 11
+#define EASY_CHAT_WORD_DEFAULT PMS_WORD_TERM_POKEMON
+// The numbers a number word can be, from EASY_CHAT_NUMBER_MIN to below EASY_CHAT_NUMBER_END
+#define EASY_CHAT_NUMBER_MIN 1
+#define EASY_CHAT_NUMBER_END 11
 
 static u32 GetSentenceWordCount(u16 type, u16 id, HeapID heapId);
 static BOOL IsExcludedWord(u16 word);
 
-static const u8 sSentenceCounts[PMS_SENTENCE_TYPE_COUNT] = { 20, 20, 20, 20, 20, 21, 2 };
+static const u8 sSentenceCounts[EASY_CHAT_SENTENCE_TYPE_COUNT] = { 20, 20, 20, 20, 20, 21, 2 };
 
-static const u16 sSentenceMsgFiles[PMS_SENTENCE_TYPE_COUNT] = {
+static const u16 sSentenceMessageFiles[EASY_CHAT_SENTENCE_TYPE_COUNT] = {
     TEXT_BANK_PMS_SENTENCE_TYPE_0, TEXT_BANK_PMS_SENTENCE_TYPE_1, TEXT_BANK_PMS_SENTENCE_TYPE_2,
     TEXT_BANK_PMS_SENTENCE_TYPE_3, TEXT_BANK_PMS_SENTENCE_TYPE_4, TEXT_BANK_PMS_SENTENCE_TYPE_5,
     TEXT_BANK_PMS_SENTENCE_TYPE_6,
@@ -55,7 +55,7 @@ void PMSData_InitWithSentence(PMSData *data, u16 type, u16 id) {
     PMSData_SetSentence(data, type, id);
 }
 
-void PMSData_InitPreset(PMSData *data, u32 preset) {
+void EasyChatData_InitPreset(PMSData *data, u32 preset) {
     switch (preset) {
     case 0:
         PMSData_Init(data, 1);
@@ -80,17 +80,17 @@ void PMSData_InitPreset(PMSData *data, u32 preset) {
     }
 }
 
-void PMSData_InitGreeting(PMSData *data) {
+void EasyChatData_InitGreeting(PMSData *data) {
     PMSData_Init(data, 0);
     data->id = 1;
     data->words[0] = PMS_WORD_TRAINER_TRAINER;
 }
 
 StrBuf *PMSData_ToString(const PMSData *data, u32 heapId) {
-    return PMSData_ToStringWithWords(data, heapId, PMS_SENTENCE_WORD_MAX);
+    return EasyChatData_ToStringWithWords(data, heapId, PMS_SENTENCE_WORD_MAX);
 }
 
-StrBuf *PMSData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount) {
+StrBuf *EasyChatData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     int i;
     MsgData *msgData;
@@ -108,7 +108,7 @@ StrBuf *PMSData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount
             WordSet_SetSlotMarkerFlag(wordSet, i, 1);
         }
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMsgFiles[data->type], heapId);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[data->type], heapId);
     stringBuffer = GFL_StrBufCreate(0x100, heapId);
     sentence = GFL_MsgDataLoadStrbufNew(msgData, data->id);
     GFL_WordSetFormatStrbuf(wordSet, stringBuffer, sentence);
@@ -119,7 +119,7 @@ StrBuf *PMSData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount
 }
 
 StrBuf *PMSData_GetSentenceString(const PMSData *data, u32 heapId) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMsgFiles[data->type], heapId);
+    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[data->type], heapId);
     StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, data->id);
 
     GFL_MsgDataFree(msgData);
@@ -143,17 +143,17 @@ BOOL PMSData_IsComplete(const PMSData *data, HeapID heapId) {
 }
 
 static u32 GetSentenceWordCount(u16 type, u16 id, HeapID heapId) {
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMsgFiles[type], heapId);
+    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[type], heapId);
     StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, id);
     u32 count;
 
     GFL_MsgDataFree(msgData);
-    count = GFL_StrCmdGetWordSetCommandCount(stringBuffer);
+    count = GFL_StringCommandGetWordSetCommandCount(stringBuffer);
     GFL_StrBufFree(stringBuffer);
     return count;
 }
 
-u16 PMSData_GetWordIndex(const PMSData *data, u32 index) {
+u16 EasyChatData_GetWordIndex(const PMSData *data, u32 index) {
     u16 word = data->words[index];
 
     if (word == PMS_WORD_NULL) {
@@ -166,7 +166,7 @@ u16 PMSData_GetWord(const PMSData *data, u32 index) {
     return data->words[index];
 }
 
-BOOL PMSData_IsWordNumber(const PMSData *data, u32 index) {
+BOOL EasyChatData_IsWordNumber(const PMSData *data, u32 index) {
     return PMSWord_IsNumber(data->words[index]);
 }
 
@@ -189,7 +189,7 @@ u16 PMSData_GetID(const PMSData *data) {
     return data->id;
 }
 
-BOOL PMSData_Equals(const PMSData *data, const PMSData *other) {
+BOOL EasyChatData_Equals(const PMSData *data, const PMSData *other) {
     int i;
 
     if (data->type != other->type || data->id != other->id) {
@@ -208,7 +208,7 @@ void PMSData_Copy(PMSData *dest, const PMSData *src) {
 }
 
 u32 PMSData_GetSentenceCount(u32 type) {
-    if (type < PMS_SENTENCE_TYPE_COUNT) {
+    if (type < EASY_CHAT_SENTENCE_TYPE_COUNT) {
         return sSentenceCounts[type];
     }
     return 0;
@@ -241,7 +241,7 @@ BOOL PMSData_IsValid(const PMSData *data, u32 heapId) {
     u32 index;
     u32 category;
 
-    if (data->type < PMS_SENTENCE_TYPE_COUNT) {
+    if (data->type < EASY_CHAT_SENTENCE_TYPE_COUNT) {
         id = data->id;
         if (id < PMSData_GetSentenceCount(data->type)) {
             count = GetSentenceWordCount(data->type, id, HEAPID_TAIL(heapId));
@@ -250,11 +250,11 @@ BOOL PMSData_IsValid(const PMSData *data, u32 heapId) {
                 if (PMSWord_IsNumber(data->words[i])) {
                     int number = PMSWord_GetNumber(data->words[i]);
 
-                    if (number < PMS_NUMBER_MIN || number >= PMS_NUMBER_END) {
+                    if (number < EASY_CHAT_NUMBER_MIN || number >= EASY_CHAT_NUMBER_END) {
                         valid = FALSE;
                         break;
                     }
-                } else if (!PMSWord_GetMessage(data->words[i], &category, &index)) {
+                } else if (!EasyChatWord_GetMessage(data->words[i], &category, &index)) {
                     valid = FALSE;
                     break;
                 }
@@ -265,12 +265,12 @@ BOOL PMSData_IsValid(const PMSData *data, u32 heapId) {
     return FALSE;
 }
 
-BOOL PMSData_Validate(PMSData *data, BOOL allowEmpty, HeapID heapId) {
+BOOL EasyChatData_Validate(PMSData *data, BOOL allowEmpty, HeapID heapId) {
     BOOL valid = TRUE;
     u32 count;
     u32 i;
 
-    if (data->type >= PMS_SENTENCE_TYPE_COUNT || data->id >= PMSData_GetSentenceCount(data->type)) {
+    if (data->type >= EASY_CHAT_SENTENCE_TYPE_COUNT || data->id >= PMSData_GetSentenceCount(data->type)) {
         valid = FALSE;
         data->type = 0;
         data->id = 0;
@@ -280,14 +280,14 @@ BOOL PMSData_Validate(PMSData *data, BOOL allowEmpty, HeapID heapId) {
         count = PMS_SENTENCE_WORD_MAX;
     }
     for (i = 0; i < count; i++) {
-        if (!PMSWord_Validate(&data->words[i], allowEmpty, TRUE)) {
+        if (!EasyChatWord_Validate(&data->words[i], allowEmpty, TRUE)) {
             valid = FALSE;
         }
     }
     return valid;
 }
 
-BOOL PMSWord_Validate(u16 *word, BOOL allowEmpty, BOOL allowNumber) {
+BOOL EasyChatWord_Validate(u16 *word, BOOL allowEmpty, BOOL allowNumber) {
     BOOL valid = TRUE;
     u32 index;
     u32 category;
@@ -297,29 +297,29 @@ BOOL PMSWord_Validate(u16 *word, BOOL allowEmpty, BOOL allowNumber) {
             return valid;
         }
     } else if (*word == PMS_WORD_NULL) {
-        *word = PMS_WORD_DEFAULT;
+        *word = EASY_CHAT_WORD_DEFAULT;
         return FALSE;
     }
     if (PMSWord_IsNumber(*word)) {
         if (allowNumber) {
             int number = PMSWord_GetNumber(*word);
 
-            if (number < PMS_NUMBER_MIN || number >= PMS_NUMBER_END) {
-                *word = PMS_WORD_DEFAULT;
+            if (number < EASY_CHAT_NUMBER_MIN || number >= EASY_CHAT_NUMBER_END) {
+                *word = EASY_CHAT_WORD_DEFAULT;
                 valid = FALSE;
             }
         } else {
-            *word = PMS_WORD_DEFAULT;
+            *word = EASY_CHAT_WORD_DEFAULT;
             valid = FALSE;
         }
-    } else if (IsExcludedWord(*word) || !PMSWord_GetMessage(*word, &category, &index)) {
-        *word = PMS_WORD_DEFAULT;
+    } else if (IsExcludedWord(*word) || !EasyChatWord_GetMessage(*word, &category, &index)) {
+        *word = EASY_CHAT_WORD_DEFAULT;
         valid = FALSE;
     }
     return valid;
 }
 
-BOOL PMSNumber_Validate(int *number, BOOL allowZero) {
+BOOL EasyChatNumber_Validate(int *number, BOOL allowZero) {
     BOOL valid = TRUE;
 
     if (allowZero) {
@@ -327,11 +327,11 @@ BOOL PMSNumber_Validate(int *number, BOOL allowZero) {
             return valid;
         }
     } else if (*number == 0) {
-        *number = PMS_NUMBER_MIN;
+        *number = EASY_CHAT_NUMBER_MIN;
         return FALSE;
     }
-    if (*number < PMS_NUMBER_MIN || *number >= PMS_NUMBER_END) {
-        *number = PMS_NUMBER_MIN;
+    if (*number < EASY_CHAT_NUMBER_MIN || *number >= EASY_CHAT_NUMBER_END) {
+        *number = EASY_CHAT_NUMBER_MIN;
         valid = FALSE;
     }
     return valid;

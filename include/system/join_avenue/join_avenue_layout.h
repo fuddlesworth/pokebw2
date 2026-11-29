@@ -7,7 +7,7 @@
 // stand. Our names
 
 // The avenue's zones
-#define RESORT_ZONE_COUNT 3
+#define JOIN_AVENUE_ZONE_COUNT 3
 
 // The zone of an index, and the index of a zone (0 if it is none of them)
 u16 ResortLayout_GetZoneId(u32 index);

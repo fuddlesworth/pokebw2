@@ -10,8 +10,8 @@
 // Reading a whole archive file as it is, without its NARC structure (file_util.c)
 
 // Opens an archive's file
-void GFL_ArcSysInitRawHandle(FSFile *file, u32 arcId);
+void GFL_ArcSystemInitRawHandle(FSFile *file, u32 arcId);
 // Reads size bytes from offset of an archive's file into a new allocation, or all of the file for a size of 0
-void *GFL_ArcSysReadRawResource(u32 arcId, HeapID heapId, u32 offset, u32 size);
+void *GFL_ArcSystemReadRawResource(u32 arcId, HeapID heapId, u32 offset, u32 size);
 
 #endif // POKEBW2_SYSTEM_GAME_GAME_FILE_UTIL_H

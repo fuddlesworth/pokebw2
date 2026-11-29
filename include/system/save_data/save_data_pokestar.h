@@ -56,11 +56,11 @@ typedef struct {
 } PokewoodBlock; // size: 0x4b4
 
 // The size that the block's CRC covers
-#define POKEWOOD_BLOCK_CRC_SIZE offsetof(PokewoodBlock, crc)
+#define POKESTAR_BLOCK_CRC_SIZE offsetof(PokewoodBlock, crc)
 // The size of the extra save block that holds a movie, and of the buffer the block is loaded into
-#define POKEWOOD_EXTRA_BLOCK_SIZE 0x600
+#define POKESTAR_EXTRA_BLOCK_SIZE 0x600
 // The downloaded movies the save has room for
-#define POKEWOOD_DOWNLOAD_SLOT_COUNT 8
+#define POKESTAR_DOWNLOAD_SLOT_COUNT 8
 
 // The fields of the loaded movie that Pokewood_GetLoadedMovieField gives
 enum {
@@ -68,8 +68,8 @@ enum {
     POKEWOOD_BLOCK_FIELD_ENDING,
     // Makes the party Pokémon that the second argument points to of a Pokémon of the cast, and gives 1
     POKEWOOD_BLOCK_FIELD_PKM_0,
-    POKEWOOD_BLOCK_FIELD_PKM_5 = POKEWOOD_BLOCK_FIELD_PKM_0 + 5,
-    POKEWOOD_BLOCK_FIELD_AUDIENCE_COUNT,
+    POKESTAR_BLOCK_FIELD_PKM_5 = POKEWOOD_BLOCK_FIELD_PKM_0 + 5,
+    POKESTAR_BLOCK_FIELD_AUDIENCE_COUNT,
     POKEWOOD_BLOCK_FIELD_STUDIO_CAST,
     POKEWOOD_BLOCK_FIELD_DATE,
     POKEWOOD_BLOCK_FIELD_TIME,
@@ -87,38 +87,38 @@ enum {
     POKEWOOD_FLAG_LIST_FLOP_ENDING = 6,
 };
 
-#define POKEWOOD_FLAG_LIST_COUNT 7
-#define POKEWOOD_FLAG_WORDS ((POKEWOOD_MOVIE_COUNT + 31) / 32)
-#define POKEWOOD_SLOT_COUNT 8
-#define POKEWOOD_LAST_SERIES_COUNT 4
+#define POKESTAR_FLAG_LIST_COUNT 7
+#define POKESTAR_FLAG_WORDS ((POKEWOOD_MOVIE_COUNT + 31) / 32)
+#define POKESTAR_SLOT_COUNT 8
+#define POKESTAR_LAST_SERIES_COUNT 4
 
 // Block 0x47 (pokewood_savedata.c, a descriptive name)
 struct PokewoodSave {
     // Flag list 0, the movies that can be filmed
-    u32 unlockedMovies[POKEWOOD_FLAG_WORDS];
+    u32 unlockedMovies[POKESTAR_FLAG_WORDS];
     // Flag list 1, the movies that have been filmed
-    u32 filmedMovies[POKEWOOD_FLAG_WORDS];
-    u32 hitEndings[POKEWOOD_FLAG_WORDS];
+    u32 filmedMovies[POKESTAR_FLAG_WORDS];
+    u32 hitEndings[POKESTAR_FLAG_WORDS];
     // Flag list 3, the unlocked movies that the scripts have announced
-    u32 announcedMovies[POKEWOOD_FLAG_WORDS];
+    u32 announcedMovies[POKESTAR_FLAG_WORDS];
     // Whether the movie of each slot has been watched, cleared when a new one is filmed into it
-    u8 slotWatched[POKEWOOD_SLOT_COUNT];
+    u8 slotWatched[POKESTAR_SLOT_COUNT];
     PokewoodRecord records[POKEWOOD_MOVIE_COUNT];
     // The points, 0 to 99, that give the level from 0 to 4
     s16 levelPoints;
     // A bit for each of those levels
     s16 levelBits;
     // The series (plus 1, 0 for none) of the last movies filmed, from the newest
-    u8 lastSeries[POKEWOOD_LAST_SERIES_COUNT];
-    u32 strangeEndings[POKEWOOD_FLAG_WORDS];
-    u32 watchedMovies[POKEWOOD_FLAG_WORDS];
-    u32 flopEndings[POKEWOOD_FLAG_WORDS];
+    u8 lastSeries[POKESTAR_LAST_SERIES_COUNT];
+    u32 strangeEndings[POKESTAR_FLAG_WORDS];
+    u32 watchedMovies[POKESTAR_FLAG_WORDS];
+    u32 flopEndings[POKESTAR_FLAG_WORDS];
     u8 padding368[0x7c];
 }; // size: 0x3e4
 
 // The block's size and its initial state
-u32 PokewoodSave_GetSize(void);
-void PokewoodSave_Init(PokewoodSave *save);
+u32 PokestarSave_GetSize(void);
+void PokestarSave_Init(PokewoodSave *save);
 PokewoodSave *PokewoodSave_Get(GameData *gameData);
 // Flag lists 0 to 6 of the save, with a flag for each movie
 BOOL PokewoodSave_CheckFlag(PokewoodSave *save, u32 list, u32 movie);
@@ -152,7 +152,7 @@ u32 PokewoodSave_CountFlags(PokewoodSave *save, u32 list);
 
 // The Pokewood block is the buffer that a downloaded movie is loaded into (pokewood_rec.c). The size of the block
 // and its initial state, as an extra save block
-void clearPokewoodBlock(PokewoodBlock *block);
+void clearPokestarBlock(PokewoodBlock *block);
 u32 getSizeOfPokewoodBlock(void);
 void allocatePokewoodBlk(HeapID heapId);
 void freeAndClearPokewoodBlk(void);

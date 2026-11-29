@@ -143,7 +143,7 @@ unsigned ones, while the game has one copy of it, so `_ll_mul` is a label on `_u
 again once its function takes the name, as the runtime's functions did when they took its names over swan's. A delinked
 object defines the label, but a compiled C file defines one name per function, so a label that code calls at a C
 function's start makes the link fail with the label undefined once the file is complete: the label is either a wrong
-target (`ReshZekSave_Init`'s call was such a label until its overlay 12 target, `CityState_Init`, was found) or a
+target (`ReshiramZekromSave_Init`'s call was such a label until its overlay 12 target, `CityState_Init`, was found) or a
 routine of a library written in assembly, whose `.s` file defines both (`docs/matching.md`). `add-data`
 adds an object that nothing references, such as a global constant that the compiler folds into the code but still emits,
 so that the object before it does not seem to run on over it.

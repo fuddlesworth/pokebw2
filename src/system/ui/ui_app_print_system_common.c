@@ -11,8 +11,8 @@
 // The menus' handling of a message printed a character at a time. The file's name is a guess: the ROM has no string
 // for it
 
-static BOOL AppPrintsysCommon_IsHeld(u32 flags);
-static BOOL AppPrintsysCommon_IsReleased(u32 flags);
+static BOOL AppPrintSystemCommon_IsHeld(u32 flags);
+static BOOL AppPrintSystemCommon_IsReleased(u32 flags);
 
 void AppPrintsysCommon_Init(AppPrintsysCommon *work, u32 flags) {
     MI_CpuFill8(work, 0, sizeof(AppPrintsysCommon));
@@ -34,10 +34,10 @@ BOOL AppPrintsysCommon_Update(AppPrintsysCommon *work, PrintStream *stream) {
             if ((work->flags & APP_PRINTSYS_COMMON_NO_SKIP) == 0) {
                 // Only a press after everything was released speeds the message up
                 if (work->released == FALSE) {
-                    if (AppPrintsysCommon_IsReleased(work->flags)) {
+                    if (AppPrintSystemCommon_IsReleased(work->flags)) {
                         work->released = TRUE;
                     }
-                } else if (AppPrintsysCommon_IsHeld(work->flags)) {
+                } else if (AppPrintSystemCommon_IsHeld(work->flags)) {
                     PrintStream_SkipWait(stream, 0);
                 }
             }
@@ -69,7 +69,7 @@ BOOL AppPrintsysCommon_IsPressed(u32 flags) {
     return pressed;
 }
 
-static BOOL AppPrintsysCommon_IsHeld(u32 flags) {
+static BOOL AppPrintSystemCommon_IsHeld(u32 flags) {
     BOOL held = FALSE;
 
     if (flags == 0) {
@@ -88,7 +88,7 @@ static BOOL AppPrintsysCommon_IsHeld(u32 flags) {
     return held;
 }
 
-static BOOL AppPrintsysCommon_IsReleased(u32 flags) {
+static BOOL AppPrintSystemCommon_IsReleased(u32 flags) {
     BOOL released = FALSE;
 
     if (flags == 0) {

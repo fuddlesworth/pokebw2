@@ -10,27 +10,27 @@ typedef struct {
     u16 x;
     u16 z;
     u32 dir;
-} ResortPlace;
+} JoinAvenuePlace;
 
 typedef struct {
     u16 x;
     u16 y;
-} ResortOffset;
+} JoinAvenueOffset;
 
 // Zone 0 and the avenue's two zones
-static const u16 sZones[RESORT_ZONE_COUNT] = { 0, 490, 491 };
+static const u16 sZones[JOIN_AVENUE_ZONE_COUNT] = { 0, 490, 491 };
 
 // The grid row of each of the avenue's shop kinds
 static const u32 sSlotRows[4] = { 1, 1, 1, 2 };
 
-static const ResortPlace sPlaces2[4] = {
+static const JoinAvenuePlace sPlaces2[4] = {
     { 13, 5, 1 },
     { 13, 7, 0 },
     { 11, 11, 2 },
     { 10, 10, 1 },
 };
 
-static const ResortOffset sShopOffsets[48] = {
+static const JoinAvenueOffset sShopOffsets[48] = {
     { 0, 2 }, { 5, 2 }, { 0, 3 }, { 5, 1 }, { 0, 2 }, { 5, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 5, 2 },
     { 5, 2 }, { 5, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 5, 2 }, { 5, 2 }, { 5, 2 }, { 0, 2 }, { 0, 2 },
     { 0, 2 }, { 5, 2 }, { 5, 2 }, { 5, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 5, 2 }, { 5, 2 }, { 5, 2 },
@@ -38,7 +38,7 @@ static const ResortOffset sShopOffsets[48] = {
     { 5, 2 }, { 5, 2 }, { 0, 2 }, { 0, 2 }, { 0, 3 }, { 5, 2 }, { 5, 2 }, { 5, 1 },
 };
 
-static const ResortPlace sPlaces[48] = {
+static const JoinAvenuePlace sPlaces[48] = {
     { 2, 3, 2 }, { 3, 3, 3 }, { 2, 4, 2 }, { 3, 2, 3 }, { 1, 3, 2 }, { 4, 3, 3 }, { 2, 3, 2 }, { 2, 3, 2 },
     { 1, 3, 2 }, { 3, 3, 3 }, { 3, 3, 3 }, { 4, 3, 3 }, { 2, 3, 2 }, { 2, 3, 2 }, { 1, 3, 2 }, { 3, 3, 3 },
     { 3, 3, 3 }, { 4, 3, 3 }, { 2, 3, 2 }, { 2, 3, 2 }, { 1, 3, 2 }, { 3, 3, 3 }, { 3, 3, 3 }, { 4, 3, 3 },
@@ -54,7 +54,7 @@ u16 ResortLayout_GetZoneId(u32 index) {
 u32 ResortLayout_GetZoneIndex(u16 zoneId) {
     int i;
 
-    for (i = 0; i < RESORT_ZONE_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_ZONE_COUNT; i++) {
         if (zoneId == sZones[i]) {
             return i;
         }

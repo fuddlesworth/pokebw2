@@ -51,12 +51,12 @@ typedef struct {
     u32 charSize;
     u32 cellFileId;
     u32 animFileId;
-} BmpOamCellRes;
+} BmpOamCellResource;
 
 static u32 BmpOam_LoadCellAnim(BmpOamSys *sys, u32 vramType, ArcTool *arc);
 static void BmpOam_FreeCellAnims(BmpOamSys *sys);
 
-static const BmpOamCellRes sCellRes[CELL_MAPPING_COUNT] = {
+static const BmpOamCellResource sCellResource[CELL_MAPPING_COUNT] = {
     [CELL_MAPPING_1D_128K] = { CELL_CHAR_SIZE, 0, 1 },
     [CELL_MAPPING_1D_64K] = { CELL_CHAR_SIZE, 3, 4 },
     [CELL_MAPPING_1D_32K] = { CELL_CHAR_SIZE, 6, 7 },
@@ -107,7 +107,8 @@ BmpOamActor *BmpOam_ActorAdd(BmpOamSys *sys, const BmpOamActorSetup *setup) {
     for (y = 0; y < height; y++) {
         for (x = 0; x < width; x++) {
             mapping = BmpOam_LoadCellAnim(sys, setup->vramType, arc);
-            actor->chars[y * width + x] = ClActSys_AllocChars(sCellRes[mapping].charSize, setup->vramType, sys->heapId);
+            actor->chars[y * width + x] =
+                ClActSys_AllocChars(sCellResource[mapping].charSize, setup->vramType, sys->heapId);
             clSetup.x = setup->x + x * 32;
             clSetup.y = setup->y + y * 16;
             clSetup.priority = setup->priority;
@@ -286,7 +287,7 @@ static u32 BmpOam_LoadCellAnim(BmpOamSys *sys, u32 vramType, ArcTool *arc) {
         return mapping;
     }
     sys->cellAnims[mapping] =
-        ClActSys_LoadCellAnims(arc, sCellRes[mapping].cellFileId, sCellRes[mapping].animFileId, sys->heapId);
+        ClActSys_LoadCellAnims(arc, sCellResource[mapping].cellFileId, sCellResource[mapping].animFileId, sys->heapId);
     return mapping;
 }
 

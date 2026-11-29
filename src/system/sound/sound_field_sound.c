@@ -34,7 +34,7 @@ static const u16 sFunfestBGMExcludedParentZones[] = { 0x108, 0x228 };
 // The zones where the Funfest's BGM doesn't play
 static const u16 sFunfestBGMExcludedZones[] = { 0x1c7, 0x1f6, 0xea, 0x25c, 0xd5, 0x3f };
 
-static const ZoneBGMOverride ZONE_WK_BGM_MAP[] = {
+static const ZoneBGMOverride ZONE_WORK_BGM_MAP[] = {
     { 0x97d, 0x3f, SEQ_BGM_ERECTRIC_GYM_02 },
     { 0x97e, 0x1b3, SEQ_BGM_E_TSURETEKE2 },
     { 0x9f1, 0x1ea, SEQ_BGM_JAPARADE },
@@ -67,7 +67,7 @@ void FieldSnd_ChangeZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zone
         fadeOutFrames = 60;
         fadeInFrames = 0;
     }
-    FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_CHANGE, bgm, fadeOutFrames, fadeInFrames);
+    FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, bgm, fadeOutFrames, fadeInFrames);
 }
 
 void FieldSnd_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId, u8 season) {
@@ -76,18 +76,18 @@ void FieldSnd_SetZoneBGM(FieldSound *fieldSound, GameData *gameData, u16 zoneId,
     if (bgm == NO_BGM_OVERRIDE) {
         bgm = GetRegularZoneBGMID(gameData, zoneId, season);
     }
-    FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_PREPARE, bgm, 60, 0);
+    FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_PREPARE, bgm, 60, 0);
 }
 
 void FieldSnd_FadeInImmediate(FieldSound *fieldSound, GameData *gameData) {
-    FieldSnd_SendRequest(fieldSound, FIELD_SND_FADE_IN, 0, 0, 0);
+    FieldSound_SendRequest(fieldSound, FIELD_SOUND_FADE_IN, 0, 0, 0);
 }
 
 void FieldSnd_SetBGMOnPlayerExStateChange(FieldSound *fieldSound, GameData *gameData, u16 zoneId) {
     u8 season = GameData_GetSeason(gameData);
     u32 bgm = GetMapBGMIDByPlayerState(gameData, zoneId, season);
 
-    FieldSnd_SendRequest(fieldSound, FIELD_SND_BGM_CHANGE, bgm, 30, 0);
+    FieldSound_SendRequest(fieldSound, FIELD_SOUND_BGM_CHANGE, bgm, 30, 0);
 }
 
 void FieldSnd_DuckVolume(FieldSound *fieldSound, ISS *iss) {
@@ -105,7 +105,7 @@ u32 GetMapBGMIDByPlayerState2(GameData *gameData, s32 zoneId, u8 season) {
 }
 
 u32 GameData_GetNowBGM(GameData *gameData) {
-    return FieldSnd_GetNowBGM(GameData_GetFieldSoundSystem(gameData));
+    return FieldSound_GetNowBGM(GameData_GetFieldSoundSystem(gameData));
 }
 
 BOOL GameData_IsZoneBGMOverriden(GameData *gameData, s32 zoneId) {
@@ -128,9 +128,9 @@ static u32 GetZoneBGMOverrideID(GameData *gameData, s32 zoneId) {
     u32 i;
     u16 parentZone;
 
-    for (i = 0; i < NELEMS(ZONE_WK_BGM_MAP); i++) {
-        if (zoneId == ZONE_WK_BGM_MAP[i].zoneId && EventWork_FlagGet(eventWork, ZONE_WK_BGM_MAP[i].flag) == TRUE) {
-            return ZONE_WK_BGM_MAP[i].bgm;
+    for (i = 0; i < NELEMS(ZONE_WORK_BGM_MAP); i++) {
+        if (zoneId == ZONE_WORK_BGM_MAP[i].zoneId && EventWork_FlagGet(eventWork, ZONE_WORK_BGM_MAP[i].flag) == TRUE) {
+            return ZONE_WORK_BGM_MAP[i].bgm;
         }
     }
 

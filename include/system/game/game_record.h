@@ -70,16 +70,16 @@ struct LiveMatchData {
 }; // size: 0x5a
 
 // The battle types that the random matches keep results for: single, double, triple, rotation and shooter
-#define RNDMATCH_BTL_TYPE_MAX 5
-#define RNDMATCH_VALUE_MAX 0xffff
+#define RANDOM_MATCH_BATTLE_TYPE_MAX 5
+#define RANDOM_MATCH_VALUE_MAX 0xffff
 
 // The results that the random matches and the Wi-Fi competition keep, for the index of RndMatchData_GetParam: the
 // Free mode's of each battle type, then the Rating mode's, then the Wi-Fi competition's
 enum {
-    RNDMATCH_RECORD_FREE,
-    RNDMATCH_RECORD_RATING = RNDMATCH_RECORD_FREE + RNDMATCH_BTL_TYPE_MAX,
-    RNDMATCH_RECORD_COMPETITION = RNDMATCH_RECORD_RATING + RNDMATCH_BTL_TYPE_MAX,
-    RNDMATCH_RECORD_MAX,
+    RANDOM_MATCH_RECORD_FREE,
+    RNDMATCH_RECORD_RATING = RANDOM_MATCH_RECORD_FREE + RANDOM_MATCH_BATTLE_TYPE_MAX,
+    RNDMATCH_RECORD_COMPETITION = RNDMATCH_RECORD_RATING + RANDOM_MATCH_BATTLE_TYPE_MAX,
+    RANDOM_MATCH_RECORD_MAX,
 };
 
 // The fields of a result, for the field of RndMatchData_GetParam
@@ -87,12 +87,12 @@ enum {
     RNDMATCH_FIELD_RATING,
     RNDMATCH_FIELD_WIN,
     RNDMATCH_FIELD_LOSE,
-    RNDMATCH_FIELD_MAX,
+    RANDOM_MATCH_FIELD_MAX,
 };
 
 // The results of the random matches and the Wi-Fi competition (rndmatch_savedata.c)
 struct RndMatchData {
-    u16 values[RNDMATCH_RECORD_MAX][RNDMATCH_FIELD_MAX];
+    u16 values[RANDOM_MATCH_RECORD_MAX][RANDOM_MATCH_FIELD_MAX];
 };
 
 // Block 0x3b (battlematch_savedata.c)

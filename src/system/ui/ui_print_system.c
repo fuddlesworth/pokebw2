@@ -138,15 +138,15 @@ TextRenderer g_TextRenderer;
 static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, const StrBuf *stringBuffer);
 static void GFL_TextRndBind(TextRenderer *renderer, Font *font, GFLBitmap *bitmap, s16 x, s16 y);
 static void GFL_TextRndSetDefaultColor(TextRenderer *renderer, u16 color);
-static void GFL_TextRndDrawStrBuf(TextRenderer *renderer, const StrBuf *stringBuffer);
+static void GFL_TextRndDrawStringBuf(TextRenderer *renderer, const StrBuf *stringBuffer);
 static const u16 *GFL_TextRndDrawString(TextRenderer *renderer, const u16 *str, BOOL skipStreamCmds);
 static void GFL_TextRndDrawCharProc_IDX4(GFLBitmap *bitmap, int x, int y, Font *font, u16 c, GlyphInfo *info);
 static void GFL_TextRndDrawCharProc_IDX8(GFLBitmap *bitmap, int x, int y, Font *font, u16 c, GlyphInfo *info);
-static const u16 *GFL_TextRndExecLayoutCmd(TextRenderer *renderer, const u16 *cmd);
-static const u16 *GFL_TextRndExecColorCmd(TextRenderer *renderer, const u16 *cmd);
+static const u16 *GFL_TextRndExecLayoutCommand(TextRenderer *renderer, const u16 *cmd);
+static const u16 *GFL_TextRndExecColorCommand(TextRenderer *renderer, const u16 *cmd);
 static void PrintStream_GetWaitSteps(s32 wait, u8 *steps);
 static void PrintStream_Task(TCBEx *task, void *data);
-static void PrintStream_ExecStreamCmd(PrintStream *stream);
+static void PrintStream_ExecStreamCommand(PrintStream *stream);
 static u32 PrintQueue_GetStringSize(const StrBuf *stringBuffer);
 static u32 PrintQueue_GetJobSize(const StrBuf *stringBuffer);
 static u32 PrintQueue_GetFreeSize(PrintQueue *queue);
@@ -154,18 +154,18 @@ static void PrintQueue_Enqueue(PrintQueue *queue, TextRenderer *renderer, const 
 static void *PrintQueue_Write(PrintQueue *queue, const void *src, u16 size, u16 chunk);
 static TextRenderer *PrintQueue_GetNextJob(PrintQueue *queue, TextRenderer *job);
 
-static inline u32 StrCmd_Category(const u16 *cmd) {
+static inline u32 StringCommand_Category(const u16 *cmd) {
     return *cmd == STRCMD_CHAR ? (u8)(cmd[1] >> 8) : 0xff;
 }
 
-static inline u16 StrCmd_Index(const u16 *cmd) {
+static inline u16 StringCommand_Index(const u16 *cmd) {
     if (*cmd == STRCMD_CHAR) {
         return cmd[1] & 0xff;
     }
     return 0xffff;
 }
 
-static inline u32 StrCmd_Param(const u16 *cmd, int index) {
+static inline u32 StringCommand_Param(const u16 *cmd, int index) {
     return *cmd == STRCMD_CHAR ? (cmd + index)[3] : 0;
 }
 
@@ -177,7 +177,7 @@ static inline u16 PrintQueue_Advance(PrintQueue *queue, u16 pos, u16 n) {
     return pos;
 }
 
-static inline const u16 *StrCmd_Skip(const u16 *cmd) {
+static inline const u16 *StringCommand_Skip(const u16 *cmd) {
     if (*cmd == STRCMD_CHAR) {
         const u16 *end = cmd + 3;
 
@@ -351,7 +351,7 @@ static inline BOOL PrintQueue_IsConnected(void) {
 // Prints at once, unless connected, when the string goes in the queue if it fits
 static void PrintQueue_PrintOrDraw(PrintQueue *queue, TextRenderer *renderer, const StrBuf *stringBuffer) {
     if (!PrintQueue_IsConnected() && queue->queueAlways == 0) {
-        GFL_TextRndDrawStrBuf(renderer, stringBuffer);
+        GFL_TextRndDrawStringBuf(renderer, stringBuffer);
         return;
     }
     if (PrintQueue_GetJobSize(stringBuffer) <= PrintQueue_GetFreeSize(queue)) {
@@ -366,7 +366,7 @@ void GFL_TextRendererDrawToBitmap(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf 
     GFL_StrBufGetStringPtr(stringBuffer);
     rendererAddress = (uptr)&g_TextRenderer;
     GFL_TextRndBind((TextRenderer *)rendererAddress, font, bitmap, x, y);
-    GFL_TextRndDrawStrBuf((TextRenderer *)rendererAddress, stringBuffer);
+    GFL_TextRndDrawStringBuf((TextRenderer *)rendererAddress, stringBuffer);
 }
 
 void GFL_TextRendererDrawToBitmapEx(GFLBitmap *bitmap, s16 x, s16 y, const StrBuf *stringBuffer, Font *font,
@@ -377,7 +377,7 @@ void GFL_TextRendererDrawToBitmapEx(GFLBitmap *bitmap, s16 x, s16 y, const StrBu
     rendererAddress = (uptr)&g_TextRenderer;
     GFL_TextRndBind((TextRenderer *)rendererAddress, font, bitmap, x, y);
     GFL_TextRndSetDefaultColor((TextRenderer *)rendererAddress, color);
-    GFL_TextRndDrawStrBuf((TextRenderer *)rendererAddress, stringBuffer);
+    GFL_TextRndDrawStringBuf((TextRenderer *)rendererAddress, stringBuffer);
 }
 
 static void GFL_TextRndBind(TextRenderer *renderer, Font *font, GFLBitmap *bitmap, s16 x, s16 y) {
@@ -409,7 +409,7 @@ static void GFL_TextRndSetDefaultColor(TextRenderer *renderer, u16 color) {
     renderer->colorState = TEXT_RND_COLOR_PENDING;
 }
 
-static void GFL_TextRndDrawStrBuf(TextRenderer *renderer, const StrBuf *stringBuffer) {
+static void GFL_TextRndDrawStringBuf(TextRenderer *renderer, const StrBuf *stringBuffer) {
     const u16 *str = GFL_StrBufGetStringPtr(stringBuffer);
     u8 restore;
     u8 savedLetter, savedShadow, savedBackground;
@@ -450,21 +450,21 @@ static const u16 *GFL_TextRndDrawString(TextRenderer *renderer, const u16 *str, 
             renderer->y += 16;
             break;
         case STRCMD_CHAR:
-            switch (StrCmd_Category(str)) {
+            switch (StringCommand_Category(str)) {
             case STRCMD_CATEGORY_LAYOUT:
-                str = GFL_TextRndExecLayoutCmd(renderer, str);
+                str = GFL_TextRndExecLayoutCommand(renderer, str);
                 break;
             case STRCMD_CATEGORY_COLOR:
-                str = GFL_TextRndExecColorCmd(renderer, str);
+                str = GFL_TextRndExecColorCommand(renderer, str);
                 break;
             case STRCMD_CATEGORY_STREAM:
                 if (skipStreamCmds) {
-                    str = StrCmd_Skip(str);
+                    str = StringCommand_Skip(str);
                     break;
                 }
                 return str;
             default:
-                str = StrCmd_Skip(str);
+                str = StringCommand_Skip(str);
                 break;
             }
             break;
@@ -487,12 +487,12 @@ static void GFL_TextRndDrawCharProc_IDX8(GFLBitmap *bitmap, int x, int y, Font *
                               0);
 }
 
-static const u16 *GFL_TextRndExecLayoutCmd(TextRenderer *renderer, const u16 *cmd) {
-    switch (StrCmd_Index(cmd)) {
+static const u16 *GFL_TextRndExecLayoutCommand(TextRenderer *renderer, const u16 *cmd) {
+    switch (StringCommand_Index(cmd)) {
     case STRCMD_LAYOUT_COLOR: {
-        u8 letter = StrCmd_Param(cmd, 0);
-        u8 shadow = StrCmd_Param(cmd, 1);
-        u8 background = StrCmd_Param(cmd, 2);
+        u8 letter = StringCommand_Param(cmd, 0);
+        u8 shadow = StringCommand_Param(cmd, 1);
+        u8 background = StringCommand_Param(cmd, 2);
 
         GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
         renderer->defaultColor = PRINT_COLOR(letter, shadow, background);
@@ -506,7 +506,7 @@ static const u16 *GFL_TextRndExecLayoutCmd(TextRenderer *renderer, const u16 *cm
         // Aligns the line to the right, less a margin
         int width = GFL_BitmapGetWidth(renderer->bitmap) - renderer->startX;
         int lineWidth = GFL_FontGetLineWidth(cmd, renderer->font, 0, NULL);
-        u32 margin = StrCmd_Param(cmd, 0);
+        u32 margin = StringCommand_Param(cmd, 0);
 
         renderer->x = renderer->startX + (width - lineWidth) - 1 - margin;
         break;
@@ -524,18 +524,18 @@ static const u16 *GFL_TextRndExecLayoutCmd(TextRenderer *renderer, const u16 *cm
         break;
     }
     case STRCMD_LAYOUT_MOVE_X:
-        renderer->x = renderer->x + (s16)StrCmd_Param(cmd, 0);
+        renderer->x = renderer->x + (s16)StringCommand_Param(cmd, 0);
         break;
     case STRCMD_LAYOUT_SET_X:
-        renderer->x = StrCmd_Param(cmd, 0);
+        renderer->x = StringCommand_Param(cmd, 0);
         break;
     }
-    return StrCmd_Skip(cmd);
+    return StringCommand_Skip(cmd);
 }
 
-static const u16 *GFL_TextRndExecColorCmd(TextRenderer *renderer, const u16 *cmd) {
-    if (StrCmd_Index(cmd) == STRCMD_COLOR_SET) {
-        u8 color = StrCmd_Param(cmd, 0);
+static const u16 *GFL_TextRndExecColorCommand(TextRenderer *renderer, const u16 *cmd) {
+    if (StringCommand_Index(cmd) == STRCMD_COLOR_SET) {
+        u8 color = StringCommand_Param(cmd, 0);
 
         if (color == STRCMD_COLOR_DEFAULT) {
             GFL_TextRndUpdateColorIndexLUT(TEXT_COLOR_LETTER(renderer->defaultColor),
@@ -549,7 +549,7 @@ static const u16 *GFL_TextRndExecColorCmd(TextRenderer *renderer, const u16 *cmd
             renderer->defaultColor = PRINT_COLOR((u8)(color * 2 + 1), (u8)(color * 2 + 2), background);
         }
     }
-    return StrCmd_Skip(cmd);
+    return StringCommand_Skip(cmd);
 }
 
 PrintStream *PrintStream_Create(BmpWin *window, s16 x, s16 y, const StrBuf *stringBuffer, Font *font, s32 wait,
@@ -715,8 +715,8 @@ static void PrintStream_Task(TCBEx *task, void *data) {
                     stream->state = PRINT_STREAM_DONE;
                     break;
                 case STRCMD_CHAR:
-                    if (StrCmd_Category(str) == STRCMD_CATEGORY_STREAM) {
-                        PrintStream_ExecStreamCmd(stream);
+                    if (StringCommand_Category(str) == STRCMD_CATEGORY_STREAM) {
+                        PrintStream_ExecStreamCommand(stream);
                         if (stream->callback != NULL) {
                             stream->callbackWait = stream->callback(stream->event);
                             if (stream->callbackWait) {
@@ -773,10 +773,10 @@ static void PrintStream_Task(TCBEx *task, void *data) {
 }
 
 // Carries out a stream command: page breaks, waits, speeds and the callback's events
-static void PrintStream_ExecStreamCmd(PrintStream *stream) {
+static void PrintStream_ExecStreamCommand(PrintStream *stream) {
     BOOL pageBreak = FALSE;
 
-    switch (StrCmd_Index(stream->cursor)) {
+    switch (StringCommand_Index(stream->cursor)) {
     case STRCMD_STREAM_PAGE_SCROLL:
         pageBreak = TRUE;
         stream->state = PRINT_STREAM_PAUSED;
@@ -796,10 +796,10 @@ static void PrintStream_ExecStreamCmd(PrintStream *stream) {
         stream->renderer.y = 0;
         break;
     case STRCMD_STREAM_WAIT:
-        stream->waitTimer = StrCmd_Param(stream->cursor, 0);
+        stream->waitTimer = StringCommand_Param(stream->cursor, 0);
         break;
     case STRCMD_STREAM_SET_WAIT:
-        stream->wait = StrCmd_Param(stream->cursor, 0);
+        stream->wait = StringCommand_Param(stream->cursor, 0);
         break;
     case STRCMD_STREAM_RESET_WAIT:
         stream->wait = stream->baseWait;
@@ -807,7 +807,7 @@ static void PrintStream_ExecStreamCmd(PrintStream *stream) {
     case STRCMD_STREAM_SPEED: {
         u8 steps[2];
 
-        switch ((u8)StrCmd_Param(stream->cursor, 0)) {
+        switch ((u8)StringCommand_Param(stream->cursor, 0)) {
         case STRCMD_SPEED_DEFAULT:
         default:
             steps[0] = stream->baseWait;
@@ -825,11 +825,11 @@ static void PrintStream_ExecStreamCmd(PrintStream *stream) {
         break;
     }
     case STRCMD_STREAM_EVENT:
-        stream->event = StrCmd_Param(stream->cursor, 0);
+        stream->event = StringCommand_Param(stream->cursor, 0);
         break;
     case STRCMD_STREAM_SET_EVENT:
-        stream->nextEvent = StrCmd_Param(stream->cursor, 0);
-        stream->event = StrCmd_Param(stream->cursor, 0);
+        stream->nextEvent = StringCommand_Param(stream->cursor, 0);
+        stream->event = StringCommand_Param(stream->cursor, 0);
         break;
     case STRCMD_STREAM_RESET_EVENT:
         stream->nextEvent = stream->defaultEvent;
@@ -839,7 +839,7 @@ static void PrintStream_ExecStreamCmd(PrintStream *stream) {
         GFL_BitmapFill(stream->bitmap, stream->backgroundColor);
         break;
     }
-    stream->cursor = StrCmd_Skip(stream->cursor);
+    stream->cursor = StringCommand_Skip(stream->cursor);
     if (pageBreak && *stream->cursor == CHAR_NEWLINE) {
         stream->cursor++;
     }
@@ -854,7 +854,7 @@ u32 GFL_FontGetLineWidth(const u16 *str, Font *font, u32 spacing, const u16 **en
             width += GFL_FontGetCharWidth(font, *str) + spacing;
             str++;
         } else {
-            str = StrCmd_Skip(str);
+            str = StringCommand_Skip(str);
         }
     }
     if (end != NULL) {
@@ -877,7 +877,7 @@ u32 GFL_FontGetLineCount(const StrBuf *stringBuffer) {
             }
             str++;
         } else {
-            str = StrCmd_Skip(str);
+            str = StringCommand_Skip(str);
         }
     }
     return lines;
@@ -921,7 +921,7 @@ BOOL GFL_FontCopyLine(const StrBuf *stringBuffer, StrBuf *dest, u32 line) {
             if (*str != STRCMD_CHAR) {
                 str++;
             } else {
-                str = StrCmd_Skip(str);
+                str = StringCommand_Skip(str);
             }
         }
         line--;
@@ -935,7 +935,7 @@ BOOL GFL_FontCopyLine(const StrBuf *stringBuffer, StrBuf *dest, u32 line) {
             if (*str != STRCMD_CHAR) {
                 GFL_StrBufAppend(dest, *str++);
             } else {
-                const u16 *end = StrCmd_Skip(str);
+                const u16 *end = StringCommand_Skip(str);
 
                 while (str < end) {
                     GFL_StrBufAppend(dest, *str++);
@@ -957,7 +957,7 @@ u32 GFL_FontGetBlockHeight(const StrBuf *stringBuffer, Font *font) {
             lines++;
         }
         if (*str == STRCMD_CHAR) {
-            str = StrCmd_Skip(str);
+            str = StringCommand_Skip(str);
         } else {
             str++;
         }
@@ -965,7 +965,7 @@ u32 GFL_FontGetBlockHeight(const StrBuf *stringBuffer, Font *font) {
     return GFL_FontGetCharHeight(font) * (lines + 1);
 }
 
-u16 GFL_StrCmdGetWordSetCommandCount(const StrBuf *stringBuffer) {
+u16 GFL_StringCommandGetWordSetCommandCount(const StrBuf *stringBuffer) {
     const u16 *str;
     u16 count = 0;
 
@@ -984,7 +984,7 @@ u16 GFL_StrCmdGetWordSetCommandCount(const StrBuf *stringBuffer) {
     return count;
 }
 
-u8 GFL_StrCmdCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index) {
+u8 GFL_StringCommandCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index) {
     const u16 *str;
     u16 lines = 0;
 
@@ -995,7 +995,7 @@ u8 GFL_StrCmdCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index) {
             lines++;
         }
         if (*str == STRCMD_CHAR) {
-            if (GFL_StrCmdIsWordSet(str) && index == StrCmd_Param(str, 0)) {
+            if (GFL_StrCmdIsWordSet(str) && index == StringCommand_Param(str, 0)) {
                 return lines;
             }
             str = GFL_StrCmdSkipCommand(str);
@@ -1006,7 +1006,7 @@ u8 GFL_StrCmdCountLinesUntilWordSetIndex(const StrBuf *stringBuffer, u8 index) {
     return 0;
 }
 
-u8 GFL_StrCmdGetStrWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing) {
+u8 GFL_StringCommandGetStringWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, Font *font, u32 spacing) {
     u32 width = 0;
     const u16 *str = GFL_StrBufGetStringPtr(stringBuffer);
 
@@ -1018,10 +1018,10 @@ u8 GFL_StrCmdGetStrWidthUntilWordSetIndex(const StrBuf *stringBuffer, u8 index, 
             width += GFL_FontGetCharWidth(font, *str) + spacing;
             str++;
         } else {
-            if (GFL_StrCmdIsWordSet(str) && index == StrCmd_Param(str, 0)) {
+            if (GFL_StrCmdIsWordSet(str) && index == StringCommand_Param(str, 0)) {
                 return width;
             }
-            str = StrCmd_Skip(str);
+            str = StringCommand_Skip(str);
         }
     }
     return 0;
@@ -1032,7 +1032,7 @@ u16 GFL_StrCmdGetIdentChar(void) {
 }
 
 BOOL GFL_StrCmdIsWordSet(const u16 *cmd) {
-    switch (StrCmd_Category(cmd)) {
+    switch (StringCommand_Category(cmd)) {
     case STRCMD_CATEGORY_WORD:
     case STRCMD_CATEGORY_NUMBER:
         return TRUE;

@@ -28,7 +28,7 @@ void BGMInfo_Free(BGMInfo *info) {
     GFL_HeapFree(info);
 }
 
-u8 BGMInfo_GetISSSubsystem(BGMInfo *info, u16 bgm) {
+u8 BGMInfo_GetInteractiveSoundSubsystem(BGMInfo *info, u16 bgm) {
     int i;
 
     for (i = 0; i < info->count; i++) {

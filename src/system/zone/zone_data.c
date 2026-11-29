@@ -28,7 +28,7 @@
 #define VERSION_SPECIFIC_COUNT 3
 
 // The area the Desert Resort has in White 2
-#define AREA_DESERT_RESORT_WHITE2 250
+#define AREA_DESERT_JOIN_AVENUE_WHITE2 250
 
 // The name of the gates of Black City and White Forest in this version
 #ifdef BLACK2
@@ -44,19 +44,19 @@ typedef struct {
     u8 npcInfoCacheIdx;
     u16 areaId;
     u16 matrixId;
-    u16 scriptDatId;
+    u16 scriptDataId;
     u16 padding08;
-    u16 textDatId;
+    u16 textDataId;
     u16 bgmSpring;
     u16 bgmSummer;
     u16 bgmAutumn;
     u16 bgmWinter;
-    u16 encId : 13;
-    u16 encIdHighest3Bits : 3;
+    u16 encounterId : 13;
+    u16 encounterIdHighest3Bits : 3;
     u16 entitiesId;
     u16 parentZone;
     u16 placeNameId : 10;
-    u16 locNameDispType : 6;
+    u16 locNameDisplayType : 6;
     u16 weather : 6;
     u16 objectProjectionMatrixType : 3;
     u16 defaultCameraIndex : 7;
@@ -68,7 +68,7 @@ typedef struct {
     u16 enableFlyFrom : 1;
     u16 enableCycleSurfBGM : 1;
     u16 enableEntralinkWarp : 1;
-    u16 matrixCamBoundIdx;
+    u16 matrixCameraBoundIdx;
     u16 nameIcon : 13;
     u16 easyChallengeModeLevelAdjust : 3;
     s32 flyX;
@@ -108,7 +108,7 @@ typedef struct {
     u16 id : 5;
 } ZoneAssignment;
 
-static u16 GetVersionedMapChangeZoneNum(u16 zoneId);
+static u16 GetVersionedMapChangeZoneNumber(u16 zoneId);
 static ZoneHeader *ZoneData_GetHeaderCore(u16 zoneId, BOOL versioned);
 static ZoneHeader *ZoneData_GetHeader(u16 zoneId);
 static BOOL IsZoneIDArrayContainsZoneID(u16 zoneId, const u16 *zones, int count);
@@ -258,7 +258,7 @@ void SetAllowVersionSpecificArea(u32 area, BOOL allow) {
     g_ZoneDataSystem->allowVersionSpecificArea[area] = allow;
 }
 
-static u16 GetVersionedMapChangeZoneNum(u16 zoneId) {
+static u16 GetVersionedMapChangeZoneNumber(u16 zoneId) {
     int i;
 
     for (i = 0; i < VERSION_SPECIFIC_COUNT; i++) {
@@ -270,7 +270,7 @@ static u16 GetVersionedMapChangeZoneNum(u16 zoneId) {
 }
 
 u16 GetVersionedMapChangeZoneNum2(u16 zoneId) {
-    return GetVersionedMapChangeZoneNum(zoneId);
+    return GetVersionedMapChangeZoneNumber(zoneId);
 }
 
 static ZoneHeader *ZoneData_GetHeaderCore(u16 zoneId, BOOL versioned) {
@@ -278,7 +278,7 @@ static ZoneHeader *ZoneData_GetHeaderCore(u16 zoneId, BOOL versioned) {
         return NULL;
     }
     if (versioned) {
-        zoneId = GetVersionedMapChangeZoneNum(zoneId);
+        zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     }
     if (zoneId == g_ZoneDataSystem->headerZoneId) {
         return &g_ZoneDataSystem->header;
@@ -297,7 +297,7 @@ static ZoneHeader *ZoneData_GetHeader(u16 zoneId) {
 static BOOL IsZoneIDArrayContainsZoneID(u16 zoneId, const u16 *zones, int count) {
     int i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < count; i++) {
         if (zoneId == zones[i]) {
             return TRUE;
@@ -320,7 +320,7 @@ u16 ZoneData_GetAreaID(u16 zoneId) {
 
 #ifdef WHITE2
     if (zoneId == ZONE_DESERT_RESORT) {
-        areaId = AREA_DESERT_RESORT_WHITE2;
+        areaId = AREA_DESERT_JOIN_AVENUE_WHITE2;
     }
 #endif
     return areaId;
@@ -341,17 +341,17 @@ u32 GetZoneMapType(u16 zoneId) {
 u16 ZoneData_GetScriptDatID(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
-    return header->scriptDatId;
+    return header->scriptDataId;
 }
 
 u16 ZoneData_GetTextDatID(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
-    return header->textDatId;
+    return header->textDataId;
 }
 
 // The position Fly lands at, which the header holds in units of 16
-void LoadZoneFlyPosToVecFx32(u16 zoneId, VecFx32 *position) {
+void LoadZoneFlyPositionToVecFx32(u16 zoneId, VecFx32 *position) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     position->x = header->flyX << (FX32_SHIFT + 4);
@@ -359,7 +359,7 @@ void LoadZoneFlyPosToVecFx32(u16 zoneId, VecFx32 *position) {
     position->z = header->flyZ << (FX32_SHIFT + 4);
 }
 
-void LoadZoneFlyPosRailCoords(u16 zoneId, VecFx32 *position) {
+void LoadZoneFlyPositionRailCoords(u16 zoneId, VecFx32 *position) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
     position->x = header->flyX;
@@ -382,7 +382,7 @@ u32 GetZoneDefaultCameraIndex(u16 zoneId) {
 u16 GetZoneMatrixCamBoundIdx(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
-    return header->matrixCamBoundIdx;
+    return header->matrixCameraBoundIdx;
 }
 
 u16 DecideZoneHeaderBGMID(u16 zoneId, u8 season) {
@@ -453,7 +453,7 @@ BOOL IsZonesWithRailsArrayHasZoneID(u16 zoneId) {
 }
 
 BOOL GetZoneHasRailSystem(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (GetRailIDForZone(zoneId) != ZONE_RAIL_NONE) {
         return TRUE;
     }
@@ -463,7 +463,7 @@ BOOL GetZoneHasRailSystem(u16 zoneId) {
 u32 GetRailIDForZone(u16 zoneId) {
     u32 i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < NELEMS(ZONE_RAIL_ASSIGNMENTS); i++) {
         if (zoneId == ZONE_RAIL_ASSIGNMENTS[i].zoneId) {
             return ZONE_RAIL_ASSIGNMENTS[i].id;
@@ -473,7 +473,7 @@ u32 GetRailIDForZone(u16 zoneId) {
 }
 
 BOOL GetZoneIsUnionRoom(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_UNION_ROOM) {
         return TRUE;
     }
@@ -481,7 +481,7 @@ BOOL GetZoneIsUnionRoom(u16 zoneId) {
 }
 
 BOOL IsZone150Or151(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_UNION_ROOM_COLOSSEUM || zoneId == ZONE_UNION_ROOM_COLOSSEUM_2) {
         return TRUE;
     }
@@ -490,7 +490,7 @@ BOOL IsZone150Or151(u16 zoneId) {
 
 // Whether the zone is one of the Battle Subway's two
 BOOL IsZoneLEQ76(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_BATTLE_SUBWAY || zoneId == ZONE_BATTLE_SUBWAY_2) {
         return TRUE;
     }
@@ -498,7 +498,7 @@ BOOL IsZoneLEQ76(u16 zoneId) {
 }
 
 BOOL GetZoneIsPWTBattleStage(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_PWT_3) {
         return TRUE;
     }
@@ -506,7 +506,7 @@ BOOL GetZoneIsPWTBattleStage(u16 zoneId) {
 }
 
 BOOL IsZoneRoyalUnova(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_ROYAL_UNOVA) {
         return TRUE;
     }
@@ -516,7 +516,7 @@ BOOL IsZoneRoyalUnova(u16 zoneId) {
 BOOL IsZoneBlackTowerOrWhiteTreehollow(u16 zoneId) {
     u32 i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < NELEMS(WT_BT_ZONES); i++) {
         if (zoneId == WT_BT_ZONES[i]) {
             return TRUE;
@@ -526,7 +526,7 @@ BOOL IsZoneBlackTowerOrWhiteTreehollow(u16 zoneId) {
 }
 
 BOOL GetZoneIsHiddenGroto(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_HIDDEN_GROTTO) {
         return TRUE;
     }
@@ -541,7 +541,7 @@ BOOL IsZoneGameCommDisabled(u16 zoneId) {
 }
 
 BOOL IsZoneEntralinkHub(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_ENTRALINK) {
         return TRUE;
     }
@@ -549,7 +549,7 @@ BOOL IsZoneEntralinkHub(u16 zoneId) {
 }
 
 BOOL GetZoneIsEntralinkAny(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if ((zoneId >= ZONE_NIMBASA_CITY_GATE && zoneId <= ZONE_UNDELLA_TOWN_GATE) ||
         GetZoneIsEntreeForest(zoneId) == TRUE) {
         return TRUE;
@@ -558,7 +558,7 @@ BOOL GetZoneIsEntralinkAny(u16 zoneId) {
 }
 
 BOOL GetZoneIsEntreeForest(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId >= ZONE_ENTREE_FOREST && zoneId <= ZONE_ENTREE_FOREST_9) {
         return TRUE;
     }
@@ -604,7 +604,7 @@ BOOL IsZoneJoinAvenueSubZone(u16 zoneId) {
 }
 
 BOOL GetZoneIsMusicalTheater(u16 zoneId) {
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     if (zoneId == ZONE_MUSICAL_THEATER_2) {
         return TRUE;
     }
@@ -654,7 +654,7 @@ u16 GetZoneLocationNameIdx(u16 zoneId, u32 version) {
 u32 GetZoneLocNameDispType(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
-    return header->locNameDispType;
+    return header->locNameDisplayType;
 }
 
 u32 GetZoneEasyChallengeModeLevelAdjust(u16 zoneId) {
@@ -681,13 +681,13 @@ BOOL GetIsZoneMatrix0(u16 zoneId) {
 u16 GetZoneEncID(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
-    return header->encId;
+    return header->encounterId;
 }
 
 int GetZoneEncIDHighest3Bits(u16 zoneId) {
     ZoneHeader *header = ZoneData_GetHeader(zoneId);
 
-    return header->encIdHighest3Bits;
+    return header->encounterIdHighest3Bits;
 }
 
 u16 GetZoneEntitiesID(u16 zoneId) {
@@ -706,7 +706,7 @@ u32 GetZoneFogIndex(u16 zoneId) {
     u32 index = ZONE_FOG_NONE;
     int i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < g_ZoneDataSystem->fogCount; i++) {
         if (zoneId == g_ZoneDataSystem->fogTable[i].zoneId) {
             index = g_ZoneDataSystem->fogTable[i].value;
@@ -720,7 +720,7 @@ u32 GetZoneStaticLightDataIndex(u16 zoneId) {
     u32 index = ZONE_LIGHT_NONE;
     int i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < g_ZoneDataSystem->lightCount; i++) {
         if (zoneId == g_ZoneDataSystem->lightTable[i].zoneId) {
             index = g_ZoneDataSystem->lightTable[i].value;
@@ -734,7 +734,7 @@ u32 GetZoneFlashFlags(u16 zoneId) {
     u32 flags = 0;
     int i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < g_ZoneDataSystem->flashCount; i++) {
         if (zoneId == g_ZoneDataSystem->flashTable[i].zoneId) {
             flags = g_ZoneDataSystem->flashTable[i].value;
@@ -747,7 +747,7 @@ u32 GetZoneFlashFlags(u16 zoneId) {
 u16 GetCameraIDForZone(u16 zoneId) {
     u32 i;
 
-    zoneId = GetVersionedMapChangeZoneNum(zoneId);
+    zoneId = GetVersionedMapChangeZoneNumber(zoneId);
     for (i = 0; i < NELEMS(ZONE_CAMERA_ASSIGNMENTS); i++) {
         if (zoneId == ZONE_CAMERA_ASSIGNMENTS[i].zoneId) {
             return ZONE_CAMERA_ASSIGNMENTS[i].id;

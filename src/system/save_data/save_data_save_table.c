@@ -94,7 +94,7 @@ static const SaveBlockDef SAVEDATA_INIT[SAVE_BLOCK_MAX] = {
     { SAVE_BLOCK_PLAYER, PlayerSave_GetBlockSize, (SaveBlockInit)PlayerSave_Init },
     { SAVE_BLOCK_UNITY_TOWER_SURVEY, UnityTower_GetSurveySaveSize, (SaveBlockInit)UnityTower_InitSurveySave },
     { SAVE_BLOCK_WIFI_LIST, getSizeofWifiData, (SaveBlockInit)initWifi },
-    { SAVE_BLOCK_PAL_PAD, PalPadFriendList_GetSize, (SaveBlockInit)PalPadFriendList_Init },
+    { SAVE_BLOCK_PALETTE_PAD, PalPadFriendList_GetSize, (SaveBlockInit)PalettePadFriendList_Init },
     { SAVE_BLOCK_CGEAR, CGearSave_GetSize, (SaveBlockInit)CGearSave_Init },
     { SAVE_BLOCK_TIMESIG, TimeSigSave_GetSize, (SaveBlockInit)TimeSigSave_Init },
     { SAVE_BLOCK_MYSTERY_GIFT, MysteryGiftSaveData_GetSize, (SaveBlockInit)MysteryGiftSaveData_Init },
@@ -102,11 +102,11 @@ static const SaveBlockDef SAVEDATA_INIT[SAVE_BLOCK_MAX] = {
     { SAVE_BLOCK_CHATTER, PerapVoice_GetSize, (SaveBlockInit)initChatotChatter },
     { SAVE_BLOCK_ADVENTURE, getSizeofAdventureDataBlk, (SaveBlockInit)initAdventureDataBlk },
     { SAVE_BLOCK_RECORDS, GameRecords_GetSize, (SaveBlockInit)initTrainerCardInfoBlk },
-    { SAVE_BLOCK_PMS, PMSWordSave_GetSize, (SaveBlockInit)PMSWordSave_Init },
+    { SAVE_BLOCK_EASY_CHAT, EasyChatWordSave_GetSize, (SaveBlockInit)EasyChatWordSave_Init },
     { SAVE_BLOCK_MAIL, MailBox_GetSize, (SaveBlockInit)MailBox_Clear },
     { SAVE_BLOCK_FIELD_ACTORS, ActorSave_GetBlockSize, (SaveBlockInit)ActorSave_Init },
     { SAVE_BLOCK_MUSICAL, MusicalSave_GetSize, (SaveBlockInit)MusicalSave_Init },
-    { SAVE_BLOCK_RESH_ZEK, ReshZekSave_GetSize, (SaveBlockInit)ReshZekSave_Init },
+    { SAVE_BLOCK_RESHIRAM_ZEKROM, ReshiramZekromSave_GetSize, (SaveBlockInit)ReshiramZekromSave_Init },
     { SAVE_BLOCK_TRAINER_LOG, TrainerLogSave_GetSize, (SaveBlockInit)TrainerLogSave_Init },
     { SAVE_BLOCK_EVENT_WORK, EventWork_GetBlockSize, (SaveBlockInit)EventWork_Init },
     { SAVE_BLOCK_WORLDTRADE, WorldTradeData_GetBlockSize, (SaveBlockInit)WorldTradeData_Init },
@@ -119,7 +119,7 @@ static const SaveBlockDef SAVEDATA_INIT[SAVE_BLOCK_MAX] = {
     { SAVE_BLOCK_TRAINER_GAME_INFO, TrainerGameInfo_GetSize, (SaveBlockInit)TrainerGameInfo_Init },
     { SAVE_BLOCK_HIGH_LINK, getSizeofProbabilityTable, (SaveBlockInit)probability },
     { SAVE_BLOCK_POKEDEX, getSizeofPokedexData, (SaveBlockInit)initPokedex },
-    { SAVE_BLOCK_ENCOUNT, EncountSave_GetBlockSize, (SaveBlockInit)EncountSave_Init },
+    { SAVE_BLOCK_ENCOUNTER, EncounterSave_GetBlockSize, (SaveBlockInit)EncounterSave_Init },
     { SAVE_BLOCK_BSUBWAY_PLAY, BSubwayPlayData_GetSize, (SaveBlockInit)BSubwayPlayData_Init },
     { SAVE_BLOCK_BSUBWAY_SCORE, BSubwayScoreData_GetSize, (SaveBlockInit)BSubwayScoreData_Init },
     { SAVE_BLOCK_BSUBWAY_3A, BSubwayWifiData_GetSize, (SaveBlockInit)BSubwayWifiData_Init },
@@ -134,25 +134,25 @@ static const SaveBlockDef SAVEDATA_INIT[SAVE_BLOCK_MAX] = {
     { SAVE_BLOCK_JOIN_AVENUE, JoinAvenueSave_GetSize, (SaveBlockInit)JoinAvenueSave_Init },
     { SAVE_BLOCK_MEDAL_BOX, MedalBox_GetBlockSize, (SaveBlockInit)MedalBox_Init },
     { SAVE_BLOCK_KEY_DATA, KeyDataSave_GetSize, (SaveBlockInit)KeyDataSave_Init },
-    { SAVE_BLOCK_FUNFEST, FestRecords_GetSize, (SaveBlockInit)FestRecords_Init },
-    { SAVE_BLOCK_POKEWOOD, PokewoodSave_GetSize, (SaveBlockInit)PokewoodSave_Init },
+    { SAVE_BLOCK_FUNFEST, FunfestRecords_GetSize, (SaveBlockInit)FunfestRecords_Init },
+    { SAVE_BLOCK_POKESTAR, PokestarSave_GetSize, (SaveBlockInit)PokestarSave_Init },
     { SAVE_BLOCK_DREAM_RADAR, getDreamRadarSaveSize, (SaveBlockInit)initDreamRadarSave },
 };
 
 // The one block of each extra save
-static const SaveBlockDef sExtraBattleRec0[] = {
+static const SaveBlockDef sExtraBattleRecord0[] = {
     { 0, getSizeOfVSPlayer, (SaveBlockInit)clearVSPlayerBlk },
 };
 
-static const SaveBlockDef sExtraBattleRec1[] = {
+static const SaveBlockDef sExtraBattleRecord1[] = {
     { 0, getSizeOfVSPlayer, (SaveBlockInit)clearVSPlayerBlk },
 };
 
-static const SaveBlockDef sExtraBattleRec2[] = {
+static const SaveBlockDef sExtraBattleRecord2[] = {
     { 0, getSizeOfVSPlayer, (SaveBlockInit)clearVSPlayerBlk },
 };
 
-static const SaveBlockDef sExtraBattleRec3[] = {
+static const SaveBlockDef sExtraBattleRecord3[] = {
     { 0, getSizeOfVSPlayer, (SaveBlockInit)clearVSPlayerBlk },
 };
 
@@ -164,8 +164,8 @@ static const SaveBlockDef sExtraBattleExamination[] = {
     { 0, BattleExamination_GetSize, (SaveBlockInit)BattleExamination_Init },
 };
 
-static const SaveBlockDef sExtraMusicalDist[] = {
-    { 0, MusicalDist_GetSaveSize, MusicalDist_InitBlock },
+static const SaveBlockDef sExtraMusicalDistribution[] = {
+    { 0, MusicalDistribution_GetSaveSize, MusicalDistribution_InitBlock },
 };
 
 static const SaveBlockDef sExtraPokedexSkin[] = {
@@ -176,20 +176,20 @@ static const SaveBlockDef sExtraHallOfFame[] = {
     { 0, HallOfFameSave_GetSize, (SaveBlockInit)HallOfFameSave_Init },
 };
 
-static const SaveBlockDef sExtraPokewood[] = {
-    { 0, getSizeOfPokewoodBlock, (SaveBlockInit)clearPokewoodBlock },
+static const SaveBlockDef sExtraPokestar[] = {
+    { 0, getSizeOfPokewoodBlock, (SaveBlockInit)clearPokestarBlock },
 };
 
 static const SaveBlockDef sExtraTournament0[] = {
-    { 0, WbtDownloadData_GetSize, WbtDownloadData_Clear },
+    { 0, WorldTournamentDownloadNetData_GetSize, WorldTournamentDownloadNetData_Clear },
 };
 
 static const SaveBlockDef sExtraTournament1[] = {
-    { 0, WbtDownloadData_GetSize, WbtDownloadData_Clear },
+    { 0, WorldTournamentDownloadNetData_GetSize, WorldTournamentDownloadNetData_Clear },
 };
 
 static const SaveBlockDef sExtraTournament2[] = {
-    { 0, WbtDownloadData_GetSize, WbtDownloadData_Clear },
+    { 0, WorldTournamentDownloadNetData_GetSize, WorldTournamentDownloadNetData_Clear },
 };
 
 static const SaveBlockDef sExtraBlock20[] = {
@@ -202,23 +202,23 @@ const SaveDataParams save_block_data = {
 
 // The extra saves follow the main save's two copies. Only the Hall of Fame has a backup copy
 const SaveDataParams sv_extra_blk_data[SAVE_EXTRA_ID_MAX] = {
-    { sExtraBattleRec0, 1, 0x4c000, 0x4c000, 0x1a00, SAVE_MAGIC },
-    { sExtraBattleRec1, 1, 0x4da00, 0x4da00, 0x1a00, SAVE_MAGIC },
-    { sExtraBattleRec2, 1, 0x4f400, 0x4f400, 0x1a00, SAVE_MAGIC },
-    { sExtraBattleRec3, 1, 0x50e00, 0x50e00, 0x1a00, SAVE_MAGIC },
+    { sExtraBattleRecord0, 1, 0x4c000, 0x4c000, 0x1a00, SAVE_MAGIC },
+    { sExtraBattleRecord1, 1, 0x4da00, 0x4da00, 0x1a00, SAVE_MAGIC },
+    { sExtraBattleRecord2, 1, 0x4f400, 0x4f400, 0x1a00, SAVE_MAGIC },
+    { sExtraBattleRecord3, 1, 0x50e00, 0x50e00, 0x1a00, SAVE_MAGIC },
     { sExtraCGearPicture, 1, 0x52800, 0x52800, 0x2800, SAVE_MAGIC },
     { sExtraBattleExamination, 1, 0x55000, 0x55000, 0x800, SAVE_MAGIC },
-    { sExtraMusicalDist, 1, 0x55800, 0x55800, 0x18000, SAVE_MAGIC },
+    { sExtraMusicalDistribution, 1, 0x55800, 0x55800, 0x18000, SAVE_MAGIC },
     { sExtraPokedexSkin, 1, 0x6d800, 0x6d800, 0x6800, SAVE_MAGIC },
     { sExtraHallOfFame, 1, 0x74000, 0x75800, 0x1800, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x77000, 0x77000, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x77600, 0x77600, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x77c00, 0x77c00, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x78200, 0x78200, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x78800, 0x78800, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x78e00, 0x78e00, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x79400, 0x79400, 0x600, SAVE_MAGIC },
-    { sExtraPokewood, 1, 0x79a00, 0x79a00, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x77000, 0x77000, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x77600, 0x77600, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x77c00, 0x77c00, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x78200, 0x78200, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x78800, 0x78800, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x78e00, 0x78e00, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x79400, 0x79400, 0x600, SAVE_MAGIC },
+    { sExtraPokestar, 1, 0x79a00, 0x79a00, 0x600, SAVE_MAGIC },
     { sExtraTournament0, 1, 0x7a000, 0x7a000, 0x1400, SAVE_MAGIC },
     { sExtraTournament1, 1, 0x7b400, 0x7b400, 0x1400, SAVE_MAGIC },
     { sExtraTournament2, 1, 0x7c800, 0x7c800, 0x1400, SAVE_MAGIC },

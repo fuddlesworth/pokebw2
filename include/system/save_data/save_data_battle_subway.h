@@ -12,10 +12,10 @@
 // include the Battle Points, and block 0x3a
 
 #define BSUBWAY_WIFI_RANK_MAX 10
-#define BSUBWAY_WIFI_ROOM_MAX 200
-#define BSUBWAY_WIFI_PLAYER_MAX 7
-#define BSUBWAY_WIFI_LEADER_MAX 30
-#define BSUBWAY_BATTLE_POINTS_MAX 9999
+#define BATTLE_SUBWAY_WIFI_ROOM_MAX 200
+#define BATTLE_SUBWAY_WIFI_PLAYER_MAX 7
+#define BATTLE_SUBWAY_WIFI_LEADER_MAX 30
+#define BATTLE_SUBWAY_BATTLE_POINTS_MAX 9999
 // The play modes the scores are kept for
 #define BSUBWAY_SCORE_MODE_MAX 9
 
@@ -38,9 +38,9 @@ enum {
 enum {
     BSUBWAY_PLAY_MODE,
     BSUBWAY_PLAY_ROUND,
-    BSUBWAY_PLAY_WIFI_DOWN,
-    BSUBWAY_PLAY_WIFI_TURN,
-    BSUBWAY_PLAY_WIFI_DAMAGE,
+    BATTLE_SUBWAY_PLAY_WIFI_DOWN,
+    BATTLE_SUBWAY_PLAY_WIFI_TURN,
+    BATTLE_SUBWAY_PLAY_WIFI_DAMAGE,
     BSUBWAY_PLAY_MEMBER_SLOTS,
     BSUBWAY_PLAY_PARTNER_CONFIG,
     BSUBWAY_PLAY_PARTNER_RENTAL_ITEM,
@@ -159,15 +159,15 @@ typedef struct {
     // The day the rooms were cleared on, packed as year, month, day and week bytes
     u32 date;
     // A bit for each room of each rank that was cleared on that day
-    u8 roomFlags[BSUBWAY_WIFI_RANK_MAX * BSUBWAY_WIFI_ROOM_MAX / 8];
+    u8 roomFlags[BSUBWAY_WIFI_RANK_MAX * BATTLE_SUBWAY_WIFI_ROOM_MAX / 8];
     u8 hasPlayers;
     u8 hasLeaders;
     u8 playerRoom;
     u8 playerRank;
     u8 leaderRoom;
     u8 leaderRank;
-    BSubwayWifiPlayer players[BSUBWAY_WIFI_PLAYER_MAX];
-    BSubwayWifiLeader leaders[BSUBWAY_WIFI_LEADER_MAX];
+    BSubwayWifiPlayer players[BATTLE_SUBWAY_WIFI_PLAYER_MAX];
+    BSubwayWifiLeader leaders[BATTLE_SUBWAY_WIFI_LEADER_MAX];
 } BSubwayWifiData;
 
 // Block 0x38

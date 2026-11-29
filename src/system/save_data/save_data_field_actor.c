@@ -68,25 +68,25 @@ static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry) {
     entry->userParam2 = actor->userParam2;
     entry->areaW = actor->areaW;
     entry->areaH = actor->areaH;
-    entry->defaultGPosX = actor->defaultGPos.x;
-    entry->defaultGPosY = actor->defaultGPos.y;
-    entry->defaultGPosZ = actor->defaultGPos.z;
-    entry->gPosX = actor->gPos.x;
-    entry->gPosY = actor->gPos.y;
-    entry->gPosZ = actor->gPos.z;
-    entry->wPosY = actor->wPos.y;
+    entry->defaultGPositionX = actor->defaultGPos.x;
+    entry->defaultGPositionY = actor->defaultGPos.y;
+    entry->defaultGPositionZ = actor->defaultGPos.z;
+    entry->gPositionX = actor->gPos.x;
+    entry->gPositionY = actor->gPos.y;
+    entry->gPositionZ = actor->gPos.z;
+    entry->wPositionY = actor->wPos.y;
     MI_CpuCopy8(&actor->defaultRailPos, entry->railPos, sizeof(entry->railPos));
     MI_CpuCopy8(actor->moveSubProcWork, entry->moveSubProcWork, sizeof(entry->moveSubProcWork));
 }
 
 // Puts the actor at the center of its tile, at the saved height
-static inline void ActorSave_SetActorPos(FieldActor *actor, const FieldActorSaveEntry *entry) {
+static inline void ActorSave_SetActorPosition(FieldActor *actor, const FieldActorSaveEntry *entry) {
     VecFx32 pos = { 0, 0, 0 };
 
     actor->initGPos.x = actor->gPos.x;
     pos.x = GRID_CENTER(actor->gPos.x);
     actor->initGPos.y = actor->gPos.y;
-    pos.y = entry->wPosY;
+    pos.y = entry->wPositionY;
     actor->initGPos.z = actor->gPos.z;
     pos.z = GRID_CENTER(actor->gPos.z);
     actor->wPos = pos;
@@ -114,17 +114,17 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
     actor->userParam2 = entry->userParam2;
     actor->areaW = entry->areaW;
     actor->areaH = entry->areaH;
-    actor->defaultGPos.x = entry->defaultGPosX;
-    actor->defaultGPos.y = entry->defaultGPosY;
-    actor->defaultGPos.z = entry->defaultGPosZ;
-    actor->gPos.x = entry->gPosX;
-    actor->gPos.y = entry->gPosY;
-    actor->gPos.z = entry->gPosZ;
+    actor->defaultGPos.x = entry->defaultGPositionX;
+    actor->defaultGPos.y = entry->defaultGPositionY;
+    actor->defaultGPos.z = entry->defaultGPositionZ;
+    actor->gPos.x = entry->gPositionX;
+    actor->gPos.y = entry->gPositionY;
+    actor->gPos.z = entry->gPositionZ;
     MI_CpuCopy8(entry->railPos, &actor->defaultRailPos, sizeof(entry->railPos));
     MI_CpuCopy8(entry->moveSubProcWork, actor->moveSubProcWork, sizeof(entry->moveSubProcWork));
     actor->actorSystem = system;
 
-    ActorSave_SetActorPos(actor, entry);
+    ActorSave_SetActorPosition(actor, entry);
 
     actor->flags &= ~1;
     GetNPCMdlInfoForOBJCODE(system, actor->modelId, &actor->config);

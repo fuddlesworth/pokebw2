@@ -8,8 +8,8 @@
 // functions are in gfl/net/net_gfl_net.h and app/comm_tvt_field.h
 
 // Stop and start the beacon timers' countdown, as the save does while it writes
-void WihDwc_Pause(void);
-void WihDwc_Resume(void);
+void WirelessScanDwc_Pause(void);
+void WirelessScanDwc_Resume(void);
 // Allocates the copy of the console's Wi-Fi connection settings, and reads them
 void setupDownloadPlayConfig(HeapID heapId);
 void downloadPlayConfigForWifi(void);

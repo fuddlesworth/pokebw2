@@ -14,20 +14,20 @@
 // in an extra block for each of the eight downloaded movies.
 
 // The file of ARCID_POKEWOOD_MOVIE that loadPokewoodAndCheck loads
-#define POKEWOOD_DEFAULT_MOVIE_FILE 41
+#define POKESTAR_DEFAULT_MOVIE_FILE 41
 
 static void setBlockField(u32 field, u32 value);
 static u32 getSlotExtraBlock(int slot);
 
 // The extra save block of each slot
-static const u32 sSlotExtraBlocks[POKEWOOD_DOWNLOAD_SLOT_COUNT] = {
+static const u32 sSlotExtraBlocks[POKESTAR_DOWNLOAD_SLOT_COUNT] = {
     9, 10, 11, 12, 13, 14, 15, 16,
 };
 
 // The movie that is loaded
 static PokewoodBlock *sBlock;
 
-void clearPokewoodBlock(PokewoodBlock *block) {
+void clearPokestarBlock(PokewoodBlock *block) {
     MI_CpuFill8(block, 0, sizeof(PokewoodBlock));
 }
 
@@ -36,7 +36,7 @@ u32 getSizeOfPokewoodBlock(void) {
 }
 
 void allocatePokewoodBlk(HeapID heapId) {
-    sBlock = GFL_HeapAllocate(heapId, POKEWOOD_EXTRA_BLOCK_SIZE, TRUE, "pokewood_rec.c", 102);
+    sBlock = GFL_HeapAllocate(heapId, POKESTAR_EXTRA_BLOCK_SIZE, TRUE, "pokewood_rec.c", 102);
 }
 
 void freeAndClearPokewoodBlk(void) {
@@ -56,8 +56,8 @@ u32 Pokewood_LoadDownloadedMovie(SaveControl *save, HeapID heapId, u32 slot) {
     u32 block = getSlotExtraBlock(slot);
     u32 result;
 
-    MI_CpuFill8(sBlock, 0, POKEWOOD_EXTRA_BLOCK_SIZE);
-    result = SaveControl_LoadExtraBlock(save, block, heapId, sBlock, POKEWOOD_EXTRA_BLOCK_SIZE);
+    MI_CpuFill8(sBlock, 0, POKESTAR_EXTRA_BLOCK_SIZE);
+    result = SaveControl_LoadExtraBlock(save, block, heapId, sBlock, POKESTAR_EXTRA_BLOCK_SIZE);
     freeIntermediateSaveExtraBlksAfterLoad(save, block);
     if (result == 0) {
         return 0;
@@ -65,16 +65,16 @@ u32 Pokewood_LoadDownloadedMovie(SaveControl *save, HeapID heapId, u32 slot) {
     if (result != 1) {
         return 4;
     }
-    if (sBlock->crc == getCRC16(sBlock, POKEWOOD_BLOCK_CRC_SIZE)) {
+    if (sBlock->crc == getCRC16(sBlock, POKESTAR_BLOCK_CRC_SIZE)) {
         return 1;
     }
     return 2;
 }
 
 u32 loadPokewoodAndCheck(SaveControl *save, HeapID heapId, u32 slot) {
-    MI_CpuFill8(sBlock, 0, POKEWOOD_EXTRA_BLOCK_SIZE);
-    GFL_ArcSysRead(sBlock, ARCID_POKEWOOD_MOVIE, POKEWOOD_DEFAULT_MOVIE_FILE);
-    if (sBlock->crc == getCRC16(sBlock, POKEWOOD_BLOCK_CRC_SIZE)) {
+    MI_CpuFill8(sBlock, 0, POKESTAR_EXTRA_BLOCK_SIZE);
+    GFL_ArcSysRead(sBlock, ARCID_POKEWOOD_MOVIE, POKESTAR_DEFAULT_MOVIE_FILE);
+    if (sBlock->crc == getCRC16(sBlock, POKESTAR_BLOCK_CRC_SIZE)) {
         return 1;
     }
     return 2;
@@ -97,8 +97,8 @@ u32 Pokewood_SaveDownloadedMovie(GameData *gameData, HeapID heapId, u32 slot, u1
         dateValue = (date.year << 24) | ((date.month & 0xff) << 16) | ((date.day & 0xff) << 8) | date.week;
         setBlockField(POKEWOOD_BLOCK_FIELD_DATE, dateValue);
         setBlockField(POKEWOOD_BLOCK_FIELD_TIME, timeValue);
-        sBlock->crc = getCRC16(sBlock, POKEWOOD_BLOCK_CRC_SIZE);
-        SaveControl_InitExtraBlock(save, block, heapId, sBlock, POKEWOOD_EXTRA_BLOCK_SIZE);
+        sBlock->crc = getCRC16(sBlock, POKESTAR_BLOCK_CRC_SIZE);
+        SaveControl_InitExtraBlock(save, block, heapId, sBlock, POKESTAR_EXTRA_BLOCK_SIZE);
         GameData_StartSaveBlock(gameData, block);
         (*state)++;
         break;
@@ -115,8 +115,8 @@ u32 Pokewood_SaveDownloadedMovie(GameData *gameData, HeapID heapId, u32 slot, u1
 }
 
 BOOL Pokewood_IsLoadedMovieValid(void) {
-    if (addUpDataStream((const u8 *)sBlock, POKEWOOD_EXTRA_BLOCK_SIZE) != 0 &&
-        sBlock->crc == getCRC16(sBlock, POKEWOOD_BLOCK_CRC_SIZE)) {
+    if (addUpDataStream((const u8 *)sBlock, POKESTAR_EXTRA_BLOCK_SIZE) != 0 &&
+        sBlock->crc == getCRC16(sBlock, POKESTAR_BLOCK_CRC_SIZE)) {
         return TRUE;
     }
     return FALSE;
@@ -137,10 +137,10 @@ u32 Pokewood_GetLoadedMovieField(u32 field, PartyPkm *pkm) {
     case POKEWOOD_BLOCK_FIELD_PKM_0 + 2:
     case POKEWOOD_BLOCK_FIELD_PKM_0 + 3:
     case POKEWOOD_BLOCK_FIELD_PKM_0 + 4:
-    case POKEWOOD_BLOCK_FIELD_PKM_5:
+    case POKESTAR_BLOCK_FIELD_PKM_5:
         BattleRecTool_LoadPkm(&sBlock->party.pkm[field - POKEWOOD_BLOCK_FIELD_PKM_0], pkm);
         return 1;
-    case POKEWOOD_BLOCK_FIELD_AUDIENCE_COUNT:
+    case POKESTAR_BLOCK_FIELD_AUDIENCE_COUNT:
         return sBlock->audienceCount;
     case POKEWOOD_BLOCK_FIELD_STUDIO_CAST:
         return sBlock->studioCast;

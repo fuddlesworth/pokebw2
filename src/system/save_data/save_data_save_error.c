@@ -24,7 +24,7 @@
 // The screen of a save data error: a window on BG1 of the main screen with the error's message, which stops the game
 // until it is reset. The file's name is a guess, from swan's names: the ROM has no string for it
 
-// The messages of the errors, in MSG_FILE_SAVE_ERROR
+// The messages of the errors, in MESSAGE_FILE_SAVE_ERROR
 enum {
     SAVE_ERROR_READ,
     SAVE_ERROR_NO_RESPONSE,
@@ -32,7 +32,7 @@ enum {
 };
 
 // The message file of the errors in ARCID_SYSTEM_MESSAGE
-#define MSG_FILE_SAVE_ERROR TEXT_BANK_SAVE_ERROR
+#define MESSAGE_FILE_SAVE_ERROR TEXT_BANK_SAVE_ERROR
 
 // The text area: the tiles from FIRST_TEXT_TILE, laid out in rows of the screen from TEXT_TOP, TEXT_LEFT
 #define TILE_SIZE 0x20
@@ -155,7 +155,7 @@ static void loadDisplayPositionFont(u32 message) {
     bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
                                 TILE_SIZE, HEAPID_SAVEDATA);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SAVEDATA);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_FILE_SAVE_ERROR, HEAPID_SAVEDATA);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_SAVE_ERROR, HEAPID_SAVEDATA);
     str = GFL_MsgDataLoadStrbufNew(msgData, message);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
     GFL_StrBufFree(str);

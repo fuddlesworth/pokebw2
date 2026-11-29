@@ -57,37 +57,37 @@ typedef struct {
 } GameBeaconTypeInfo;
 
 static BOOL GameBeaconSendSlot_UpdateTimer(GameBeaconSendSlot *slot);
-static BOOL GameBeaconSys_CountSurveyAnswers(GameBeaconSystem *sys, const GameBeacon *beacon);
-static void GameBeaconSys_AddLog(GameBeaconSystem *sys, const GameBeacon *beacon);
+static BOOL GameBeaconSystem_CountSurveyAnswers(GameBeaconSystem *sys, const GameBeacon *beacon);
+static void GameBeaconSystem_AddLog(GameBeaconSystem *sys, const GameBeacon *beacon);
 static BOOL GameBeacon_IsBW1Incompatible(const GameBeacon *beacon, BOOL b2w2Only);
 static void GameBeacon_PrepareSend(GameBeacon *beacon, BOOL b2w2Only);
 static void GameBeacon_FilterRecent(GameBeacon *beacon, BOOL received);
-static void GameBeaconSys_CheckMission(GameBeaconSystem *sys, const GameBeacon *beacon);
-static void GameBeaconSys_UpdateNotices(GameBeaconSystem *sys, const GameBeacon *beacon, BOOL isNew);
-static GameBeacon *GameBeaconSys_GetLogEntry(GameBeaconSystem *sys, int index, GameBeaconTime *time);
-static GameBeacon *GameBeaconSys_GetRecentEntry(GameBeaconSystem *sys, u32 n);
+static void GameBeaconSystem_CheckMission(GameBeaconSystem *sys, const GameBeacon *beacon);
+static void GameBeaconSystem_UpdateNotices(GameBeaconSystem *sys, const GameBeacon *beacon, BOOL isNew);
+static GameBeacon *GameBeaconSystem_GetLogEntry(GameBeaconSystem *sys, int index, GameBeaconTime *time);
+static GameBeacon *GameBeaconSystem_GetRecentEntry(GameBeaconSystem *sys, u32 n);
 static void GameBeacon_Init(GameBeacon *beacon, GameData *gameData);
-static BOOL GameBeaconSys_AddAvenueVisitor(GameBeaconSystem *sys, const GameBeacon *beacon, u32 arrivalMethod);
-static BOOL GameBeaconSys_UpdateAvenueVisitor(GameBeaconSystem *sys);
+static BOOL GameBeaconSystem_AddAvenueVisitor(GameBeaconSystem *sys, const GameBeacon *beacon, u32 arrivalMethod);
+static BOOL GameBeaconSystem_UpdateAvenueVisitor(GameBeaconSystem *sys);
 static void GameBeaconSendSlot_ResetHeader(GameBeaconSendSlot *slot, u8 targetVersions);
 static void GameBeacon_StoreTextN(const StrBuf *str, u16 *dest, u32 length);
-static void GameBeaconSys_SendCaptureWild(u16 species);
+static void GameBeaconSystem_SendCaptureWild(u16 species);
 static void GameBeacon_SetCaptureWild(GameBeacon *beacon, u16 species);
-static void GameBeaconSys_SendCaptureSpecial(u16 species);
+static void GameBeaconSystem_SendCaptureSpecial(u16 species);
 static void GameBeacon_SetCaptureSpecial(GameBeacon *beacon, u16 species);
-static BOOL GameBeaconSys_SendCaptureMission(u16 species, BOOL effectEncount, BOOL disguised);
+static BOOL GameBeaconSystem_SendCaptureMission(u16 species, BOOL effectEncounter, BOOL disguised);
 static void GameBeacon_SetType10(GameBeacon *beacon, const StrBuf *nickname);
 static void GameBeacon_SetEvolution(GameBeacon *beacon, u16 species, const StrBuf *nickname);
-static void GameBeaconSys_SendPlayTime(u16 hours);
+static void GameBeaconSystem_SendPlayTime(u16 hours);
 static void GameBeacon_SetPlayTime(GameBeacon *beacon, u16 hours);
 static void GameBeacon_SetItem(GameBeacon *beacon, u16 item);
 static void GameBeacon_UpdateZone(GameBeacon *beacon, u16 zoneId, GameData *gameData);
 static void GameBeacon_SetCGearRecordFields(GameBeacon *beacon, const PMSData *record);
 static void GameBeacon_SetMyCGearRecord(const PMSData *record);
-static void GameBeaconSys_SetEnabled(u8 enabled);
-static void GameBeaconSys_SendAvenueAd(GameBeaconSystem *sys);
-static BOOL GameBeaconSys_UpdateAvenueAdTimer(GameBeaconSystem *sys);
-static void GameBeaconSys_HideNewHBlank(TCB *tcb, void *data);
+static void GameBeaconSystem_SetEnabled(u8 enabled);
+static void GameBeaconSystem_SendAvenueAd(GameBeaconSystem *sys);
+static BOOL GameBeaconSystem_UpdateAvenueAdTimer(GameBeaconSystem *sys);
+static void GameBeaconSystem_HideNewHBlank(TCB *tcb, void *data);
 
 // The frames between Join Avenue advertisements, by advertisement
 static const u16 sAvenueAdIntervals[7] = { 30, 30, 30, 30, 30, 30, 30 };
@@ -209,22 +209,22 @@ static const GameBeaconTypeInfo sGameBeaconTypeInfo[GAME_BEACON_TYPE_MAX] = {
 
 GameBeaconSystem *GameBeaconSys;
 
-void GameBeaconSys_Create(HeapID heapId) {
+void GameBeaconSystem_Create(HeapID heapId) {
     GFL_ASSERT(GameBeaconSys == NULL);
     GameBeaconSys = GFL_HeapAllocate(heapId, sizeof(GameBeaconSystem), TRUE, "game_beacon.c", 169);
     GameBeaconSys->logNewest = -1;
     GameBeaconSys->b2w2Only = FALSE;
     GameBeaconSys->nameBuf = GFL_StrBufCreate(16, heapId);
     GameBeaconSys->avenueWork = JoinAvenueVisitor_Create(heapId);
-    GameBeaconSys_SetEnabled(TRUE);
+    GameBeaconSystem_SetEnabled(TRUE);
 }
 
-void GameBeaconSys_SetGameSystem(GameSystem *gsys) {
+void GameBeaconSystem_SetGameSystem(GameSystem *gsys) {
     GFL_ASSERT(GameBeaconSys != NULL);
     GameBeaconSys->gsys = gsys;
 }
 
-void GameBeaconSys_Update(void) {
+void GameBeaconSystem_Update(void) {
     GameBeaconSystem *sys = GameBeaconSys;
     u16 hours;
     int i;
@@ -240,7 +240,7 @@ void GameBeaconSys_Update(void) {
             case 30:
             case 50:
             case 100:
-                GameBeaconSys_SendPlayTime(hours);
+                GameBeaconSystem_SendPlayTime(hours);
                 break;
             }
         }
@@ -249,7 +249,7 @@ void GameBeaconSys_Update(void) {
     if (GameBeaconSendSlot_UpdateTimer(&sys->mine)) {
         sys->avenueAdRequest = TRUE;
     }
-    if (GFL_NetGetGameCommandBase() == 3 && !NetWhpipe_IsScanning() && GameBeaconSys_UpdateAvenueAdTimer(sys) &&
+    if (GFL_NetGetGameCommandBase() == 3 && !NetWhpipe_IsScanning() && GameBeaconSystem_UpdateAvenueAdTimer(sys) &&
         sys->mine.beacon.type <= GAME_BEACON_TYPE_DEFAULT) {
         sys->avenueAdRequest = TRUE;
     }
@@ -257,10 +257,10 @@ void GameBeaconSys_Update(void) {
         GFL_NetGetGameCommandBase() == 3) {
         if (!NetWhpipe_IsScanning()) {
             if (sys->mine.beacon.type <= GAME_BEACON_TYPE_DEFAULT && sys->avenueAdRequest == TRUE) {
-                GameBeaconSys_SendAvenueAd(sys);
+                GameBeaconSystem_SendAvenueAd(sys);
                 sys->avenueAdRequest = FALSE;
             }
-        } else if (sys->avenueVisitorPending == TRUE && GameBeaconSys_UpdateAvenueVisitor(sys)) {
+        } else if (sys->avenueVisitorPending == TRUE && GameBeaconSystem_UpdateAvenueVisitor(sys)) {
             sys->avenueVisitorPending = FALSE;
         }
     }
@@ -271,7 +271,7 @@ void GameBeaconSys_Update(void) {
     }
 }
 
-void GameBeaconSys_SetGameData(GameData *gameData) {
+void GameBeaconSystem_SetGameData(GameData *gameData) {
     GameBeacon *beacon = &GameBeaconSys->mine.beacon;
 
     GameBeaconSys->gameData = gameData;
@@ -305,7 +305,7 @@ void GameBeaconSys_SendIfUpdated(void) {
     }
 }
 
-void GameBeaconSys_SetNotice(u32 bit) {
+void GameBeaconSystem_SetNotice(u32 bit) {
     GameBeaconSystem *sys = GameBeaconSys;
 
     if (sys != NULL) {
@@ -344,7 +344,7 @@ static BOOL GameBeaconSendSlot_UpdateTimer(GameBeaconSendSlot *slot) {
     return FALSE;
 }
 
-static BOOL GameBeaconSys_CountSurveyAnswers(GameBeaconSystem *sys, const GameBeacon *beacon) {
+static BOOL GameBeaconSystem_CountSurveyAnswers(GameBeaconSystem *sys, const GameBeacon *beacon) {
     SaveControl *save = GameData_GetSaveControl(sys->gameData);
     void *survey = SurveySave_Get(save);
     TrainerGameInfoSave *info = getTrainerGameInfoAddress(save);
@@ -397,7 +397,7 @@ static BOOL GameBeaconSys_CountSurveyAnswers(GameBeaconSystem *sys, const GameBe
     return TRUE;
 }
 
-static void GameBeaconSys_AddLog(GameBeaconSystem *sys, const GameBeacon *beacon) {
+static void GameBeaconSystem_AddLog(GameBeaconSystem *sys, const GameBeacon *beacon) {
     RTCTime time;
     GameBeaconLogEntry *entry;
 
@@ -418,7 +418,7 @@ static void GameBeaconSys_AddLog(GameBeaconSystem *sys, const GameBeacon *beacon
     entry->age = 0;
     entry->time.hour = time.hour;
     entry->time.minute = time.minute;
-    entry->time.surveyCounted = GameBeaconSys_CountSurveyAnswers(sys, beacon);
+    entry->time.surveyCounted = GameBeaconSystem_CountSurveyAnswers(sys, beacon);
     GameBeacon_FilterRecent(&entry->beacon, TRUE);
     sys->newMask |= 1 << sys->logNewest;
     if (sys->logCount < GAME_BEACON_LOG_MAX) {
@@ -465,7 +465,7 @@ static void GameBeacon_FilterRecent(GameBeacon *beacon, BOOL received) {
     }
 }
 
-static void GameBeaconSys_CheckMission(GameBeaconSystem *sys, const GameBeacon *beacon) {
+static void GameBeaconSystem_CheckMission(GameBeaconSystem *sys, const GameBeacon *beacon) {
     LinkFestival *festival;
     u32 status;
     int result;
@@ -478,15 +478,15 @@ static void GameBeaconSys_CheckMission(GameBeaconSystem *sys, const GameBeacon *
     festival = GSYS_GetLinkFestival(sys->gsys);
     status = getStatusOfFesMission(festival);
     if (status != 0) {
-        FestMissionPassPowers_AddBeacon(LinkFestival_GetPassPowers(festival), beacon);
+        FunfestMissionPassPowers_AddBeacon(LinkFestival_GetPassPowers(festival), beacon);
     }
     if (!GameBeacon_IsMissionType(beacon)) {
         return;
     }
-    if (FestMission_IsBeaconInvalid(festival, beacon)) {
+    if (FunfestMission_IsBeaconInvalid(festival, beacon)) {
         return;
     }
-    FestMissionOffers_AddBeacon(festival, beacon);
+    FunfestMissionOffers_AddBeacon(festival, beacon);
     if (status == 0 || beacon->type == GAME_BEACON_TYPE_MISSION_OFFER) {
         return;
     }
@@ -494,41 +494,41 @@ static void GameBeaconSys_CheckMission(GameBeaconSystem *sys, const GameBeacon *
     if (result < 1 || result > 3) {
         return;
     }
-    FestMissionEntry_Clear(&entry);
+    FunfestMissionEntry_Clear(&entry);
     entry.record.member.trainerId = beacon->trainerId;
     entry.record.member.zoneId = beacon->parentZoneId;
     entry.record.member.score = beacon->arg.mission.missionId;
-    FestMissionConfig_FromBeacon(&entry.config, beacon);
+    FunfestMissionConfig_FromBeacon(&entry.config, beacon);
     result = LinkFestival_UpdateMember(festival, &entry, &value);
     if (result == 0) {
         return;
     }
     if (result < 4) {
         if (result == 1) {
-            FestMissionLog_AddBeacon(festival, beacon, value, 0, 0);
+            FunfestMissionLog_AddBeacon(festival, beacon, value, 0, 0);
         }
-        FestMissionLog_AddBeacon(festival, beacon, value, 1, 0);
+        FunfestMissionLog_AddBeacon(festival, beacon, value, 1, 0);
     }
     if (result == 3 || result == 5) {
-        FestMissionLog_AddBeacon(festival, beacon, value, 3, 0);
+        FunfestMissionLog_AddBeacon(festival, beacon, value, 3, 0);
     } else {
-        FestMissionLog_AddBeacon(festival, beacon, value, 2, 0);
+        FunfestMissionLog_AddBeacon(festival, beacon, value, 2, 0);
     }
     GFL_StrBufLoadFixedString(sys->nameBuf, beacon->name, 8);
     LinkFestival_UpdateBest(festival, beacon->trainerId, value, sys->nameBuf);
 }
 
-static void GameBeaconSys_UpdateNotices(GameBeaconSystem *sys, const GameBeacon *beacon, BOOL isNew) {
+static void GameBeaconSystem_UpdateNotices(GameBeaconSystem *sys, const GameBeacon *beacon, BOOL isNew) {
     if (sys->gsys == NULL) {
         return;
     }
     if (Survey_IsCurrentDone(sys->gameData)) {
-        GameBeaconSys_SetNotice(0);
+        GameBeaconSystem_SetNotice(0);
     }
     if (isNew) {
-        GameBeaconSys_SetNotice(1);
+        GameBeaconSystem_SetNotice(1);
     } else if (beacon->type == GAME_BEACON_TYPE_PASS_POWER || beacon->type == GAME_BEACON_TYPE_GIFT_PASS_POWER) {
-        GameBeaconSys_SetNotice(1);
+        GameBeaconSystem_SetNotice(1);
     }
 }
 
@@ -577,18 +577,18 @@ BOOL GameBeaconSys_Receive(const GameBeacon *beacon) {
 
     if (beacon->type == GAME_BEACON_TYPE_DEFAULT) {
         if (sys->avenueVisitorPending == FALSE &&
-            GameBeaconSys_AddAvenueVisitor(sys, beacon, JOIN_AVE_ARRIVAL_PASSERBY)) {
+            GameBeaconSystem_AddAvenueVisitor(sys, beacon, JOIN_AVE_ARRIVAL_PASSERBY)) {
             sys->avenueVisitorPending = TRUE;
         }
     } else if (GameBeacon_IsMissionType(beacon) && beacon->type != GAME_BEACON_TYPE_MISSION_OFFER &&
                sys->avenueVisitorPending == FALSE &&
-               GameBeaconSys_AddAvenueVisitor(sys, beacon, JOIN_AVE_ARRIVAL_FUNFEST)) {
+               GameBeaconSystem_AddAvenueVisitor(sys, beacon, JOIN_AVE_ARRIVAL_FUNFEST)) {
         sys->avenueVisitorPending = TRUE;
     }
 
     if (isAvenueUpdate) {
         if (!sys->log[index].time.surveyCounted) {
-            sys->log[index].time.surveyCounted = GameBeaconSys_CountSurveyAnswers(sys, beacon);
+            sys->log[index].time.surveyCounted = GameBeaconSystem_CountSurveyAnswers(sys, beacon);
         }
         return FALSE;
     }
@@ -611,8 +611,8 @@ BOOL GameBeaconSys_Receive(const GameBeacon *beacon) {
         }
     }
 
-    GameBeaconSys_CheckMission(sys, beacon);
-    GameBeaconSys_UpdateNotices(sys, beacon, isUpdate ? FALSE : TRUE);
+    GameBeaconSystem_CheckMission(sys, beacon);
+    GameBeaconSystem_UpdateNotices(sys, beacon, isUpdate ? FALSE : TRUE);
     if (isUpdate == TRUE) {
         RTC_GetCachedTime(&time);
         sys->log[index].beacon = *beacon;
@@ -621,17 +621,17 @@ BOOL GameBeaconSys_Receive(const GameBeacon *beacon) {
         sys->log[index].time.minute = time.minute;
         GameBeacon_FilterRecent(&sys->log[index].beacon, TRUE);
         if (!sys->log[index].time.surveyCounted) {
-            sys->log[index].time.surveyCounted = GameBeaconSys_CountSurveyAnswers(sys, beacon);
+            sys->log[index].time.surveyCounted = GameBeaconSystem_CountSurveyAnswers(sys, beacon);
         }
         sys->newMask |= 1 << index;
     } else {
-        GameBeaconSys_AddLog(sys, beacon);
+        GameBeaconSystem_AddLog(sys, beacon);
         sys->recvCount++;
     }
     return TRUE;
 }
 
-static GameBeacon *GameBeaconSys_GetLogEntry(GameBeaconSystem *sys, int index, GameBeaconTime *time) {
+static GameBeacon *GameBeaconSystem_GetLogEntry(GameBeaconSystem *sys, int index, GameBeaconTime *time) {
     if (sys->logCount == 0 || sys->logCount - index <= 0) {
         time->hour = 0;
         time->minute = 0;
@@ -641,11 +641,11 @@ static GameBeacon *GameBeaconSys_GetLogEntry(GameBeaconSystem *sys, int index, G
     return &sys->log[index].beacon;
 }
 
-GameBeacon *GameBeaconSys_GetLog(int index, GameBeaconTime *time) {
-    return GameBeaconSys_GetLogEntry(GameBeaconSys, index, time);
+GameBeacon *GameBeaconSystem_GetLog(int index, GameBeaconTime *time) {
+    return GameBeaconSystem_GetLogEntry(GameBeaconSys, index, time);
 }
 
-static GameBeacon *GameBeaconSys_GetRecentEntry(GameBeaconSystem *sys, u32 n) {
+static GameBeacon *GameBeaconSystem_GetRecentEntry(GameBeaconSystem *sys, u32 n) {
     int index;
 
     if (sys->recvCount == 0 || sys->recvCount - n == 0) {
@@ -662,7 +662,7 @@ static GameBeacon *GameBeaconSys_GetRecentEntry(GameBeaconSystem *sys, u32 n) {
 }
 
 GameBeacon *GameBeaconSys_GetRecent(u32 n) {
-    return GameBeaconSys_GetRecentEntry(GameBeaconSys, n);
+    return GameBeaconSystem_GetRecentEntry(GameBeaconSys, n);
 }
 
 u32 GameBeaconSys_GetReceiveCount(void) {
@@ -679,11 +679,11 @@ int GameBeaconSys_GetNextNew(int *index) {
     return GAME_BEACON_LOG_MAX;
 }
 
-void GameBeaconSys_ClearNew(int index) {
+void GameBeaconSystem_ClearNew(int index) {
     GameBeaconSys->newMask &= 0xffffffff ^ (1 << index);
 }
 
-BOOL GameBeaconSys_MarkNew(const GameBeacon *beacon) {
+BOOL GameBeaconSystem_MarkNew(const GameBeacon *beacon) {
     GameBeaconSystem *sys = GameBeaconSys;
     int i;
 
@@ -775,7 +775,7 @@ static void GameBeacon_Init(GameBeacon *beacon, GameData *gameData) {
     beacon->type = GAME_BEACON_TYPE_NONE;
 }
 
-static BOOL GameBeaconSys_AddAvenueVisitor(GameBeaconSystem *sys, const GameBeacon *beacon, u32 arrivalMethod) {
+static BOOL GameBeaconSystem_AddAvenueVisitor(GameBeaconSystem *sys, const GameBeacon *beacon, u32 arrivalMethod) {
     JoinAvenueSave *joinAvenue;
 
     if (!GameData_CheckEventsPaused(sys->gameData)) {
@@ -787,7 +787,7 @@ static BOOL GameBeaconSys_AddAvenueVisitor(GameBeaconSystem *sys, const GameBeac
     return FALSE;
 }
 
-static BOOL GameBeaconSys_UpdateAvenueVisitor(GameBeaconSystem *sys) {
+static BOOL GameBeaconSystem_UpdateAvenueVisitor(GameBeaconSystem *sys) {
     JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(sys->gameData));
     u32 result;
 
@@ -848,7 +848,7 @@ void GameBeaconSendSlot_SetMissionEx(GameBeaconSendSlot *slot, u16 type, u32 val
     beacon->missionWord = config->seed;
     GameBeacon_ClearRecent(beacon);
     if (type != GAME_BEACON_TYPE_MISSION) {
-        FestMissionLog_AddBeacon(festival, &newSlot.beacon, LinkFestival_GetScore(festival), 2, 1);
+        FunfestMissionLog_AddBeacon(festival, &newSlot.beacon, LinkFestival_GetScore(festival), 2, 1);
     }
     if (GameBeaconSys_CanSendType(type) == TRUE) {
         *slot = newSlot;
@@ -994,17 +994,17 @@ void GameBeaconSys_SetFavoriteMedal(u32 value) {
     slot->updated = TRUE;
 }
 
-void GameBeaconSys_SendCapture(u16 species, BOOL effectEncount, BOOL disguised) {
+void GameBeaconSys_SendCapture(u16 species, BOOL effectEncounter, BOOL disguised) {
     if (GameBeacon_IsSpecialSpecies(species)) {
-        GameBeaconSys_SendCaptureSpecial(species);
+        GameBeaconSystem_SendCaptureSpecial(species);
         return;
     }
-    if (!GameBeaconSys_SendCaptureMission(species, effectEncount, disguised)) {
-        GameBeaconSys_SendCaptureWild(species);
+    if (!GameBeaconSystem_SendCaptureMission(species, effectEncounter, disguised)) {
+        GameBeaconSystem_SendCaptureWild(species);
     }
 }
 
-static void GameBeaconSys_SendCaptureWild(u16 species) {
+static void GameBeaconSystem_SendCaptureWild(u16 species) {
     if (GameBeaconSys_CanSendType(GAME_BEACON_TYPE_WILD_CAPTURE)) {
         GameBeaconSendSlot_Reset(&GameBeaconSys->mine);
         GameBeacon_SetCaptureWild(&GameBeaconSys->mine.beacon, species);
@@ -1017,7 +1017,7 @@ static void GameBeacon_SetCaptureWild(GameBeacon *beacon, u16 species) {
     GameBeacon_ClearRecent(beacon);
 }
 
-static void GameBeaconSys_SendCaptureSpecial(u16 species) {
+static void GameBeaconSystem_SendCaptureSpecial(u16 species) {
     if (GameBeaconSys_CanSendType(GAME_BEACON_TYPE_SPECIAL_CAPTURE)) {
         GameBeaconSendSlot_Reset(&GameBeaconSys->mine);
         GameBeacon_SetCaptureSpecial(&GameBeaconSys->mine.beacon, species);
@@ -1030,11 +1030,11 @@ static void GameBeacon_SetCaptureSpecial(GameBeacon *beacon, u16 species) {
     GameBeacon_ClearRecent(beacon);
 }
 
-static BOOL GameBeaconSys_SendCaptureMission(u16 species, BOOL effectEncount, BOOL disguised) {
+static BOOL GameBeaconSystem_SendCaptureMission(u16 species, BOOL effectEncounter, BOOL disguised) {
     u16 type;
     u32 mission;
 
-    if (effectEncount) {
+    if (effectEncounter) {
         type = GAME_BEACON_TYPE_MISSION_KIND1_CAUGHT;
         mission = LOG_KIND_KIND1_CAUGHT;
     } else if (disguised) {
@@ -1051,11 +1051,11 @@ static BOOL GameBeaconSys_SendCaptureMission(u16 species, BOOL effectEncount, BO
     return FALSE;
 }
 
-void GameBeaconSys_SendDefeatMission(u16 species, BOOL effectEncount, BOOL disguised) {
+void GameBeaconSys_SendDefeatMission(u16 species, BOOL effectEncounter, BOOL disguised) {
     u16 type;
     u32 mission;
 
-    if (effectEncount) {
+    if (effectEncounter) {
         type = GAME_BEACON_TYPE_MISSION_KIND1_DEFEATED;
         mission = LOG_KIND_KIND1_DEFEATED;
     } else if (disguised) {
@@ -1096,7 +1096,7 @@ static void GameBeacon_SetEvolution(GameBeacon *beacon, u16 species, const StrBu
     GameBeacon_ClearRecent(beacon);
 }
 
-static void GameBeaconSys_SendPlayTime(u16 hours) {
+static void GameBeaconSystem_SendPlayTime(u16 hours) {
     if (GameBeaconSys_CanSendType(GAME_BEACON_TYPE_PLAY_TIME)) {
         GameBeaconSendSlot_Reset(&GameBeaconSys->mine);
         GameBeacon_SetPlayTime(&GameBeaconSys->mine.beacon, hours);
@@ -1150,7 +1150,7 @@ static void GameBeacon_UpdateZone(GameBeacon *beacon, u16 zoneId, GameData *game
     GameBeacon_ClearRecent(beacon);
     festival = GSYS_GetLinkFestival(GameBeaconSys->gsys);
     if (getStatusOfFesMission(festival) && LinkFestival_IsNewZoneFromOutside(festival, beacon->parentZoneId)) {
-        FestMissionLog_AddBeacon(festival, beacon, LinkFestival_GetScore(festival), 1, 1);
+        FunfestMissionLog_AddBeacon(festival, beacon, LinkFestival_GetScore(festival), 1, 1);
     }
 }
 
@@ -1197,7 +1197,7 @@ static void GameBeacon_SetMyCGearRecord(const PMSData *record) {
     GameBeacon_SetCGearRecordFields(&GameBeaconSys->mine.beacon, record);
 }
 
-void GameBeaconSys_SendMission(void) {
+void GameBeaconSystem_SendMission(void) {
     u16 type = GAME_BEACON_TYPE_MISSION;
 
     if (GameBeaconSys_CanSendType(type)) {
@@ -1205,7 +1205,7 @@ void GameBeaconSys_SendMission(void) {
     }
 }
 
-static void GameBeaconSys_SetEnabled(u8 enabled) {
+static void GameBeaconSystem_SetEnabled(u8 enabled) {
     GameBeaconSystem *sys = GameBeaconSys;
 
     if (sys != NULL) {
@@ -1221,7 +1221,7 @@ void GameBeaconSys_SetAvenuePeople(JoinAvenuePersonList *list) {
     }
 }
 
-static void GameBeaconSys_SendAvenueAd(GameBeaconSystem *sys) {
+static void GameBeaconSystem_SendAvenueAd(GameBeaconSystem *sys) {
     void *work = JoinAvenueVisitor_Create(HEAPID_TAIL(HEAPID_USER));
 
     JoinAvenueVisitor_InitPlayer(work, sys->avenueAdIndex, sys->gameData);
@@ -1233,7 +1233,7 @@ static void GameBeaconSys_SendAvenueAd(GameBeaconSystem *sys) {
     }
 }
 
-static BOOL GameBeaconSys_UpdateAvenueAdTimer(GameBeaconSystem *sys) {
+static BOOL GameBeaconSystem_UpdateAvenueAdTimer(GameBeaconSystem *sys) {
     if (sys->avenueAdTimer++ > sAvenueAdIntervals[sys->avenueAdIndex]) {
         sys->avenueAdTimer = 0;
         sys->avenueAdIndex++;
@@ -1250,11 +1250,11 @@ void GameBeaconSys_CheckGenuineCard(void) {
     ok = IrCheck_IsGenuineCard();
     GFL_OvlUnload(OVERLAY_ID(338));
     if (!ok) {
-        GFL_HBlankTCBAdd(GameBeaconSys_HideNewHBlank, NULL, 3);
+        GFL_HBlankTCBAdd(GameBeaconSystem_HideNewHBlank, NULL, 3);
     }
 }
 
-static void GameBeaconSys_HideNewHBlank(TCB *tcb, void *data) {
+static void GameBeaconSystem_HideNewHBlank(TCB *tcb, void *data) {
     if (GameBeaconSys != NULL) {
         GameBeaconSys->newMask = 0;
         GameBeaconSys->mine.updated = FALSE;

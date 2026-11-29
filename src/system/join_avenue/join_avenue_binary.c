@@ -9,8 +9,8 @@
 // The Join Avenue's tables of u16 rows. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0):
 // join_ave_raffle_shop. The rest are ours
 
-static const u16 *ResortBinary_GetRow(ResortBinary *table, u32 row);
-static u32 ResortShopData_GetShopCount(ResortShopData *data);
+static const u16 *JoinAvenueBinary_GetRow(ResortBinary *table, u32 row);
+static u32 JoinAvenueShopData_GetShopCount(ResortShopData *data);
 
 ResortBinary *ResortBinary_Load(u32 fileId, u32 columns, HeapID heapId) {
     ResortBinary *table = GFL_HeapAllocate(heapId, sizeof(ResortBinary), TRUE, "resort_binary.c", 58);
@@ -33,7 +33,7 @@ u32 ResortBinary_GetRowCount(ResortBinary *table) {
     return table->size / (table->columns * sizeof(u16));
 }
 
-static const u16 *ResortBinary_GetRow(ResortBinary *table, u32 row) {
+static const u16 *JoinAvenueBinary_GetRow(ResortBinary *table, u32 row) {
     return &table->data[table->columns * row];
 }
 
@@ -45,7 +45,7 @@ const u16 *ResortBinary_FindRow(ResortBinary *table, u32 key0, u32 key1, u16 key
     u32 i;
 
     for (i = 0; i < ResortBinary_GetRowCount(table); i++) {
-        const u16 *row = ResortBinary_GetRow(table, i);
+        const u16 *row = JoinAvenueBinary_GetRow(table, i);
 
         if (key0 == ResortBinary_Get(table, i, 0) && key1 == ResortBinary_Get(table, i, 1) &&
             key2 == ResortBinary_Get(table, i, 2)) {
@@ -90,8 +90,8 @@ void ResortShopData_Free(ResortShopData *data) {
 u32 ResortShopData_FindShop(ResortShopData *data, u16 key0, u16 key2, u16 key1) {
     u32 i;
 
-    for (i = 1; i < ResortShopData_GetShopCount(data); i++) {
-        const u16 *shop = ResortBinary_GetRow(data->shops, i);
+    for (i = 1; i < JoinAvenueShopData_GetShopCount(data); i++) {
+        const u16 *shop = JoinAvenueBinary_GetRow(data->shops, i);
 
         if (key0 == ResortShopData_GetShopParam(shop, 0) && key1 == ResortShopData_GetShopParam(shop, 1) &&
             key2 == ResortShopData_GetShopParam(shop, 2)) {
@@ -104,14 +104,14 @@ u32 ResortShopData_FindShop(ResortShopData *data, u16 key0, u16 key2, u16 key1) 
 const u16 *ResortShopData_GetPersonShop(ResortShopData *data, JoinAvenuePerson *person) {
     u16 id = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(person), 0);
 
-    return ResortBinary_GetRow(data->shops, id);
+    return JoinAvenueBinary_GetRow(data->shops, id);
 }
 
 const u16 *ResortShopData_GetShop(ResortShopData *data, u32 id) {
-    return ResortBinary_GetRow(data->shops, id);
+    return JoinAvenueBinary_GetRow(data->shops, id);
 }
 
-static u32 ResortShopData_GetShopCount(ResortShopData *data) {
+static u32 JoinAvenueShopData_GetShopCount(ResortShopData *data) {
     return ResortBinary_GetRowCount(data->shops);
 }
 
@@ -123,7 +123,7 @@ const u16 *ResortShopData_GetGoods(ResortShopData *data, const u16 *shop, u16 in
     u16 row = shop[9 + index];
 
     if (row < ResortBinary_GetRowCount(data->goods)) {
-        return ResortBinary_GetRow(data->goods, row);
+        return JoinAvenueBinary_GetRow(data->goods, row);
     }
     return NULL;
 }
@@ -131,7 +131,7 @@ const u16 *ResortShopData_GetGoods(ResortShopData *data, const u16 *shop, u16 in
 u32 ResortShopData_GetGoodsCount(ResortShopData *data, const u16 *shop) {
     int i;
 
-    for (i = 0; i < RESORT_SHOP_GOODS_MAX; i++) {
+    for (i = 0; i < JOIN_AVENUE_SHOP_GOODS_MAX; i++) {
         if (ResortShopData_GetGoods(data, shop, i) == NULL) {
             break;
         }

@@ -19,7 +19,7 @@ void GFL_VBlankExecCallback(void);
 // Runs the VBlank tasks and the library's VBlank updates, from the main loop after the VBlank
 void GFL_VBlankUpdate(void);
 // Silences the sound and restores it, as the callbacks of closing and opening the lid
-void GFL_SndMute(void *work);
-void GFL_SndSetMaxVol(void *work);
+void GFL_SoundMute(void *work);
+void GFL_SoundSetMaxVol(void *work);
 
 #endif // POKEBW2_SYSTEM_GAME_GAME_GFL_USE_H

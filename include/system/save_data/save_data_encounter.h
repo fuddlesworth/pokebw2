@@ -63,8 +63,8 @@ struct EncountSave {
 };
 
 // The size of the block
-u32 EncountSave_GetBlockSize(void);
-void EncountSave_Init(EncountSave *save);
+u32 EncounterSave_GetBlockSize(void);
+void EncounterSave_Init(EncountSave *save);
 void EncountSave_RerollSwarmLocation(SaveControl *save);
 // The swarm's location, an index of overlay 36's swarm table
 u8 EncountSave_GetSwarmLocation(EncountSave *save);

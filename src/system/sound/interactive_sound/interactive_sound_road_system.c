@@ -7,12 +7,12 @@
 #include "system/sound/sound_system.h"
 
 // The interactive sound system's routes. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
-// ISSRoadSys_Free, ISSRoadSys_Disable and ISSRoadSys_DisableCore
+// InteractiveSoundRoadSystem_Free, InteractiveSoundRoadSystem_Disable and InteractiveSoundRoadSystem_DisableCore
 
 // The BGM's tracks that the route sets the volume of
-#define ISS_ROAD_TRACK_MASK ((1 << 8) | (1 << 9))
+#define INTERACTIVE_SOUND_ROAD_TRACK_MASK ((1 << 8) | (1 << 9))
 // The volume's change per frame
-#define ISS_ROAD_FADE_STEP 8
+#define INTERACTIVE_SOUND_ROAD_FADE_STEP 8
 
 struct ISSRoadSys {
     BOOL enabled;
@@ -22,15 +22,15 @@ struct ISSRoadSys {
     VecFx32 lastPos;
 };
 
-static void ISSRoadSys_EnableCore(ISSRoadSys *sys);
-static void ISSRoadSys_DisableCore(ISSRoadSys *sys);
-static void ISSRoadSys_UpdateCore(ISSRoadSys *sys);
-static BOOL ISSRoadSys_SyncPlayerPosIsChange(ISSRoadSys *sys);
-static void ISSRoadSys_RaiseVolume(ISSRoadSys *sys);
-static void ISSRoadSys_LowerVolume(ISSRoadSys *sys);
-static void ISSRoadSys_CommitVolume(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_EnableCore(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_DisableCore(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_UpdateCore(ISSRoadSys *sys);
+static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_RaiseVolume(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_LowerVolume(ISSRoadSys *sys);
+static void InteractiveSoundRoadSystem_CommitVolume(ISSRoadSys *sys);
 
-ISSRoadSys *ISSRoadSys_Create(PlayerState *player, HeapID heapId) {
+ISSRoadSys *InteractiveSoundRoadSystem_Create(PlayerState *player, HeapID heapId) {
     ISSRoadSys *sys = GFL_HeapAllocate(heapId, sizeof(ISSRoadSys), FALSE, "iss_road_sys.c", 75);
 
     sys->enabled = FALSE;
@@ -40,49 +40,49 @@ ISSRoadSys *ISSRoadSys_Create(PlayerState *player, HeapID heapId) {
     return sys;
 }
 
-void ISSRoadSys_Free(ISSRoadSys *sys) {
+void InteractiveSoundRoadSystem_Free(ISSRoadSys *sys) {
     GFL_HeapFree(sys);
 }
 
-void ISSRoadSys_Update(ISSRoadSys *sys) {
-    ISSRoadSys_UpdateCore(sys);
+void InteractiveSoundRoadSystem_Update(ISSRoadSys *sys) {
+    InteractiveSoundRoadSystem_UpdateCore(sys);
 }
 
-void ISSRoadSys_Enable(ISSRoadSys *sys) {
-    ISSRoadSys_EnableCore(sys);
+void InteractiveSoundRoadSystem_Enable(ISSRoadSys *sys) {
+    InteractiveSoundRoadSystem_EnableCore(sys);
 }
 
-void ISSRoadSys_Disable(ISSRoadSys *sys) {
-    ISSRoadSys_DisableCore(sys);
+void InteractiveSoundRoadSystem_Disable(ISSRoadSys *sys) {
+    InteractiveSoundRoadSystem_DisableCore(sys);
 }
 
-static void ISSRoadSys_EnableCore(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_EnableCore(ISSRoadSys *sys) {
     if (sys->enabled == FALSE) {
         sys->enabled = TRUE;
         sys->volume = 0;
-        ISSRoadSys_CommitVolume(sys);
+        InteractiveSoundRoadSystem_CommitVolume(sys);
     }
 }
 
-static void ISSRoadSys_DisableCore(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_DisableCore(ISSRoadSys *sys) {
     if (sys->enabled) {
         sys->enabled = FALSE;
     }
 }
 
-static void ISSRoadSys_UpdateCore(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_UpdateCore(ISSRoadSys *sys) {
     if (sys->enabled == FALSE) {
         return;
     }
-    if (ISSRoadSys_SyncPlayerPosIsChange(sys)) {
-        ISSRoadSys_RaiseVolume(sys);
+    if (InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(sys)) {
+        InteractiveSoundRoadSystem_RaiseVolume(sys);
     } else {
-        ISSRoadSys_LowerVolume(sys);
+        InteractiveSoundRoadSystem_LowerVolume(sys);
     }
 }
 
 // Whether the player moved since the last update
-static BOOL ISSRoadSys_SyncPlayerPosIsChange(ISSRoadSys *sys) {
+static BOOL InteractiveSoundRoadSystem_SyncPlayerPositionIsChange(ISSRoadSys *sys) {
     VecFx32 *pos = PlayerState_GetWPos(sys->player);
     BOOL changed;
 
@@ -95,28 +95,28 @@ static BOOL ISSRoadSys_SyncPlayerPosIsChange(ISSRoadSys *sys) {
     return changed;
 }
 
-static void ISSRoadSys_RaiseVolume(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_RaiseVolume(ISSRoadSys *sys) {
     if (sys->volume < SND_VOLUME_MAX) {
-        int volume = sys->volume + ISS_ROAD_FADE_STEP;
+        int volume = sys->volume + INTERACTIVE_SOUND_ROAD_FADE_STEP;
         if (volume > SND_VOLUME_MAX) {
             volume = SND_VOLUME_MAX;
         }
         sys->volume = volume;
-        ISSRoadSys_CommitVolume(sys);
+        InteractiveSoundRoadSystem_CommitVolume(sys);
     }
 }
 
-static void ISSRoadSys_LowerVolume(ISSRoadSys *sys) {
+static void InteractiveSoundRoadSystem_LowerVolume(ISSRoadSys *sys) {
     if (sys->volume > 0) {
-        int volume = sys->volume - ISS_ROAD_FADE_STEP;
+        int volume = sys->volume - INTERACTIVE_SOUND_ROAD_FADE_STEP;
         if (volume < 0) {
             volume = 0;
         }
         sys->volume = volume;
-        ISSRoadSys_CommitVolume(sys);
+        InteractiveSoundRoadSystem_CommitVolume(sys);
     }
 }
 
-static void ISSRoadSys_CommitVolume(ISSRoadSys *sys) {
-    GFL_SndBGMSetVolume(ISS_ROAD_TRACK_MASK, sys->volume);
+static void InteractiveSoundRoadSystem_CommitVolume(ISSRoadSys *sys) {
+    GFL_SndBGMSetVolume(INTERACTIVE_SOUND_ROAD_TRACK_MASK, sys->volume);
 }

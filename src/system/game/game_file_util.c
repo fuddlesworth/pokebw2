@@ -7,18 +7,18 @@
 
 // Reading archive files without their NARC structure
 
-void GFL_ArcSysInitRawHandle(FSFile *file, u32 arcId) {
+void GFL_ArcSystemInitRawHandle(FSFile *file, u32 arcId) {
     const char *path = GFL_ArcSysGetResourcePath(arcId);
 
     FS_InitFile(file);
     FS_OpenFile(file, path);
 }
 
-void *GFL_ArcSysReadRawResource(u32 arcId, HeapID heapId, u32 offset, u32 size) {
+void *GFL_ArcSystemReadRawResource(u32 arcId, HeapID heapId, u32 offset, u32 size) {
     FSFile file;
     void *data;
 
-    GFL_ArcSysInitRawHandle(&file, arcId);
+    GFL_ArcSystemInitRawHandle(&file, arcId);
     if (size == 0) {
         size = FS_GetLength(&file);
     }

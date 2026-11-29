@@ -15,67 +15,67 @@ typedef struct {
     // Whether stream has been prepared, and only has to start
     BOOL prepared;
     u32 stream;
-} SndStream;
+} SoundStream;
 
-static void GFL_SndStreamReset(void);
+static void GFL_SoundStreamReset(void);
 
-static SndStream *sSndStream;
+static SoundStream *sSoundStream;
 
 void GFL_SndStreamInit(HeapID heapId) {
-    sSndStream = GFL_HeapAllocate(heapId, sizeof(SndStream), FALSE, "snd_strm.c", 65);
-    MI_CpuFill8(sSndStream, 0, sizeof(SndStream));
+    sSoundStream = GFL_HeapAllocate(heapId, sizeof(SoundStream), FALSE, "snd_strm.c", 65);
+    MI_CpuFill8(sSoundStream, 0, sizeof(SoundStream));
     NNS_SndArcStrmInit(SND_STREAM_THREAD_PRIORITY, GFL_SndGetHeap());
-    NNS_SndStrmHandleInit(&sSndStream->handle);
+    NNS_SndStrmHandleInit(&sSoundStream->handle);
     NNS_SndArcStrmAllocChannel(SND_STREAM_PLAYER);
 }
 
 void GFL_SndStreamFree(void) {
-    if (sSndStream != NULL) {
+    if (sSoundStream != NULL) {
         NNS_SndArcStrmFreeChannel(SND_STREAM_PLAYER);
-        if (sSndStream->handle.player == NULL) {
-            NNS_SndStrmHandleRelease(&sSndStream->handle);
+        if (sSoundStream->handle.player == NULL) {
+            NNS_SndStrmHandleRelease(&sSoundStream->handle);
         }
-        GFL_HeapFree(sSndStream);
-        sSndStream = NULL;
+        GFL_HeapFree(sSoundStream);
+        sSoundStream = NULL;
     }
 }
 
 void GFL_SndStreamUpdate(void) {
 }
 
-BOOL GFL_SndStreamCheckInit(void) {
-    return sSndStream != NULL;
+BOOL GFL_SoundStreamCheckInit(void) {
+    return sSoundStream != NULL;
 }
 
 void GFL_SndStreamPlay(u32 stream) {
-    if (sSndStream->prepared && sSndStream->stream == stream) {
-        NNS_SndArcStrmStartPrepared(&sSndStream->handle);
+    if (sSoundStream->prepared && sSoundStream->stream == stream) {
+        NNS_SndArcStrmStartPrepared(&sSoundStream->handle);
         return;
     }
-    GFL_SndStreamReset();
-    NNS_SndArcStrmStart(&sSndStream->handle, stream, 0);
-    sSndStream->prepared = FALSE;
-    sSndStream->stream = stream;
+    GFL_SoundStreamReset();
+    NNS_SndArcStrmStart(&sSoundStream->handle, stream, 0);
+    sSoundStream->prepared = FALSE;
+    sSoundStream->stream = stream;
 }
 
 void GFL_SndStreamStop(void) {
-    NNS_SndArcStrmStop(&sSndStream->handle, 0);
+    NNS_SndArcStrmStop(&sSoundStream->handle, 0);
 }
 
 BOOL GFL_SndStreamIsPlaying(void) {
-    if (NNS_SndArcStrmGetCurrentPlayingPos(&sSndStream->handle) != 0) {
+    if (NNS_SndArcStrmGetCurrentPlayingPos(&sSoundStream->handle) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 void GFL_SndStreamFadeStop(u32 frames) {
-    NNS_SndArcStrmStop(&sSndStream->handle, frames);
+    NNS_SndArcStrmStop(&sSoundStream->handle, frames);
 }
 
-static void GFL_SndStreamReset(void) {
-    if (sSndStream->handle.player == NULL) {
-        NNS_SndStrmHandleRelease(&sSndStream->handle);
-        NNS_SndStrmHandleInit(&sSndStream->handle);
+static void GFL_SoundStreamReset(void) {
+    if (sSoundStream->handle.player == NULL) {
+        NNS_SndStrmHandleRelease(&sSoundStream->handle);
+        NNS_SndStrmHandleInit(&sSoundStream->handle);
     }
 }

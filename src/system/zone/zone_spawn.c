@@ -7,7 +7,7 @@
 // The spawn info of a zone change: where the player arrives, by warp or by position, on the grid or on a rail.
 // The file's name is a guess, from what it does: the ROM has no string for it. The functions' names are swan's
 
-static u16 ConvWarpDirToDir(s16 warpDir);
+static u16 ConvWarpDirectionToDirection(s16 warpDir);
 
 void InitZoneSpawnInfo(ZoneSpawnInfo *spawn) {
     spawn->changeType = ZONE_SPAWN_CHANGE_TYPE_WARP;
@@ -44,7 +44,7 @@ void SetupZoneWarpArrivalRail(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpId, s16 
     spawn->pos.rail.componentId = componentId;
     spawn->pos.rail.posFront = posFront;
     spawn->pos.rail.posSide = posSide;
-    spawn->pos.rail.railDirection = ConvDirToRailDir(ConvWarpDirToDir(warpDir));
+    spawn->pos.rail.railDirection = ConvDirToRailDir(ConvWarpDirectionToDirection(warpDir));
 }
 
 void SetupZoneSpawnInfoWarp(ZoneSpawnInfo *spawn, u16 zoneId, u16 warpId, u32 posWeightBits) {
@@ -76,7 +76,7 @@ void CreateZoneChangeDataRail(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpDir, u16
     spawn->pos.rail.componentId = componentId;
     spawn->pos.rail.posFront = posFront;
     spawn->pos.rail.posSide = posSide;
-    spawn->pos.rail.railDirection = ConvDirToRailDir(ConvWarpDirToDir(warpDir));
+    spawn->pos.rail.railDirection = ConvDirToRailDir(ConvWarpDirectionToDirection(warpDir));
 }
 
 BOOL GetZoneSpawnInfoIsRail(ZoneSpawnInfo *spawn) {
@@ -103,14 +103,14 @@ void LoadZoneSpawnInfoCheckRail(ZoneSpawnInfo *spawn, u16 zoneId) {
     spawn->warpDir = WARP_DIR_DOWN;
     spawn->posWeightBits = 0;
     if (IsZonesWithRailsArrayHasZoneID(zoneId)) {
-        LoadZoneFlyPosRailCoords(zoneId, &position);
+        LoadZoneFlyPositionRailCoords(zoneId, &position);
         spawn->isRail = TRUE;
         spawn->pos.rail.componentIsLine = TRUE;
         spawn->pos.rail.componentId = position.x;
         spawn->pos.rail.posFront = position.y;
         spawn->pos.rail.posSide = position.z;
     } else {
-        LoadZoneFlyPosToVecFx32(zoneId, &position);
+        LoadZoneFlyPositionToVecFx32(zoneId, &position);
         spawn->isRail = FALSE;
         spawn->pos.vec = position;
     }
@@ -121,7 +121,7 @@ void LoadAspertiaCitySpawnInfo(ZoneSpawnInfo *spawn) {
     LoadZoneSpawnInfoCheckRail(spawn, ZONE_ASPERTIA_CITY);
 }
 
-static u16 ConvWarpDirToDir(s16 warpDir) {
+static u16 ConvWarpDirectionToDirection(s16 warpDir) {
     switch (warpDir) {
     case WARP_DIR_UP:
         return DIR_UP;

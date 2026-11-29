@@ -13,8 +13,8 @@
 
 #define WIFI_LIST_FRIEND_MAX 32
 #define WIFI_LIST_RECORD_MAX 9999
-#define PAL_PAD_PLAYER_MAX 100
-#define PAL_PAD_TRADE_COUNT_MAX 99999
+#define PALETTE_PAD_PLAYER_MAX 100
+#define PALETTE_PAD_TRADE_COUNT_MAX 99999
 
 // What WifiList_GetFriendParam gives and WifiList_SetFriendParam sets of a friend
 enum {
@@ -64,7 +64,7 @@ struct WifiList {
 
 // Block 0x1f (swan's getPalPadFriendListAddress): the players traded with, the latest first, and how many trades
 struct PalPadFriendList {
-    PlayerInfo players[PAL_PAD_PLAYER_MAX];
+    PlayerInfo players[PALETTE_PAD_PLAYER_MAX];
     // Never read or written; the block is cleared, saved whole and copied to a backup
     u8 paddingC80[0xd0];
     u32 tradeCount;
@@ -113,12 +113,12 @@ BOOL WifiList_FindFriendByPlayerInfo(WifiList *wifiList, PlayerInfo *info, u32 *
 BOOL WifiList_FindFriend(WifiList *wifiList, const u16 *name, u32 id, u32 gender, u32 *friendIndex);
 
 u32 PalPadFriendList_GetSize(void);
-void PalPadFriendList_Init(PalPadFriendList *list);
+void PalettePadFriendList_Init(PalPadFriendList *list);
 // The slot of the player with the ID, or -1
-s32 PalPadFriendList_FindPlayer(PalPadFriendList *list, u32 id);
+s32 PalettePadFriendList_FindPlayer(PalPadFriendList *list, u32 id);
 // Records a trainer the player traded with
 void PalPadFriendList_AddPlayer(PalPadFriendList *list, PlayerInfo *info);
-u32 PalPadFriendList_GetPlayerId(PalPadFriendList *list, u32 index);
+u32 PalettePadFriendList_GetPlayerId(PalPadFriendList *list, u32 index);
 PlayerInfo *PalPadFriendList_GetPlayer(PalPadFriendList *list, u32 index);
 BOOL PalPadFriendList_HasPlayer(PalPadFriendList *list, u32 id);
 u32 PalPadFriendList_CountPlayers(PalPadFriendList *list);

@@ -19,7 +19,7 @@ struct FieldSoundEmitter {
     Field *field;
     // NULL for an emitter without a sound
     ISS3DSoundSys *soundSystem;
-    ISS3DSoundUnitIndex unit;
+    InteractiveSound3DSoundUnitIndex unit;
     G3DCurve *curve;
     SRTMatrix *matrix;
 };
@@ -27,8 +27,8 @@ struct FieldSoundEmitter {
 static void FieldSoundEmitter_ApplyCurveLocation(FieldSoundEmitter *emitter);
 static void FieldSoundEmitter_ApplyCurveRotation(FieldSoundEmitter *emitter);
 
-FieldSoundEmitter *FieldSoundEmitter_CreateAndSet(Field *field, SRTMatrix *matrix, ISS3DSoundUnitIndex unit, fx32 range,
-                                                  s32 volume) {
+FieldSoundEmitter *FieldSoundEmitter_CreateAndSet(Field *field, SRTMatrix *matrix,
+                                                  InteractiveSound3DSoundUnitIndex unit, fx32 range, s32 volume) {
     HeapID heapId = Field_GetHeapID(field);
     ISS3DSoundSys *soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
     FieldSoundEmitter *emitter = GFL_HeapAllocate(heapId, sizeof(FieldSoundEmitter), FALSE, "sound_obj.c", 60);

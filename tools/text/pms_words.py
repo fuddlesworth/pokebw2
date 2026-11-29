@@ -4,7 +4,7 @@
     pms_words.py build/include/generated/constants/pms_words.h
 
 A word is a message of one of the categories' files, numbered across the categories in the order of pms_word.c's
-sCategoryMsgFiles, which CATEGORIES gives too. The header gives each category its index, its first word and its count
+sCategoryMessageFiles, which CATEGORIES gives too. The header gives each category its index, its first word and its count
 (PMS_WORD_CATEGORY_GREETINGS, PMS_WORD_FIRST_GREETINGS, PMS_WORD_COUNT_GREETINGS), a word of a species, move, type or
 ability by its constant (PMS_WORD_SPECIES(SPECIES_PIKACHU)), and every other word by its category and message ID
 (PMS_WORD_GREETINGS_HELLO for PmsWordsGreetings_Text_Hello). Adding a word to a category's file renumbers the words

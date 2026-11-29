@@ -53,7 +53,7 @@ static BOOL BmpMenuList_CycleCursor(BmpMenuList *list, u8 redraw, u8 count, u8 m
 static void BmpMenuList_CallCursorCallback(BmpMenuList *list, u8 init);
 static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 size);
 static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 size);
-static void BmpWin_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles);
+static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles);
 
 // The y of a row of the window
 static inline u16 RowY(BmpMenuList *list, u16 row) {
@@ -332,9 +332,9 @@ static void BmpMenuList_PrintOptions(BmpMenuList *list, u16 index, u16 row, u16 
         }
         BmpMenuList_PrintOption(list, list->header.options[index - 1].text, x, y, FALSE);
         fill = list->header.bgColor;
-        BmpWin_ScrollChars(list->header.printWindow->window, SCROLL_UP, rowHeight, (fill << 4) | fill,
-                           GFL_BitmapGetWidth(BmpWin_GetBitmap(list->header.printWindow->window)) / 8 *
-                               (rowHeight * 2 / 8));
+        BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_UP, rowHeight, (fill << 4) | fill,
+                              GFL_BitmapGetWidth(BmpWin_GetBitmap(list->header.printWindow->window)) / 8 *
+                                  (rowHeight * 2 / 8));
     }
     count++;
     for (i = 0; i < count; i++) {
@@ -462,11 +462,11 @@ static void BmpMenuList_ScrollOptions(BmpMenuList *list, u8 count, BOOL movingDo
     rowHeight = list->header.fontSizeY + list->header.lineSpacing;
     if (!movingDown) {
         fill = list->header.bgColor;
-        BmpWin_ScrollChars(list->header.printWindow->window, SCROLL_DOWN, count * rowHeight, (fill << 4) | fill, 0);
+        BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_DOWN, count * rowHeight, (fill << 4) | fill, 0);
         BmpMenuList_PrintOptions(list, list->listTop, 0, count, TRUE);
     } else {
         fill = list->header.bgColor;
-        BmpWin_ScrollChars(list->header.printWindow->window, SCROLL_UP, count * rowHeight, (fill << 4) | fill, 0);
+        BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_UP, count * rowHeight, (fill << 4) | fill, 0);
         BmpMenuList_PrintOptions(list, list->listTop + (list->header.maxShown - count), list->header.maxShown - count,
                                  count, FALSE);
     }
@@ -644,7 +644,7 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 si
 }
 
 // Scrolls the window's characters, tiles of them or all for 0
-static void BmpWin_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles) {
+static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles) {
     u8 bg = BmpWin_GetBGIndex(window);
     GFLBitmap *bitmap = BmpWin_GetBitmap(window);
 

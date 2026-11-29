@@ -6,7 +6,7 @@ from the ROM once, and pack builds ARCID_BGM_INFO (a/0/8/6) from it, which the b
     bgm_info_data.py pack res/sound/interactive ARCHIVE
 
 The archive's one file is a count, a byte, and that many entries of a u16 BGM and a byte of its subsystem, unaligned,
-which BGMInfo_LoadArcData reads (bgm_info.c) and BGMInfo_GetISSSubsystem searches for the BGM that plays: the
+which BGMInfo_LoadArcData reads (bgm_info.c) and BGMInfo_GetInteractiveSoundSubsystem searches for the BGM that plays: the
 interactive sound system (iss_sys.c) runs that subsystem, and none for a BGM that isn't listed. BGMs are their SEQ_*
 constants and subsystems the names of the ISS_SUBSYSTEM_* enum of include/system/iss_sys.h.
 
@@ -24,9 +24,9 @@ from tools.data.narc import read_narc, write_narc  # noqa: E402
 ARCHIVE = "a/0/8/6"
 ENTRY = struct.Struct("<HB")
 # The ISS_SUBSYSTEM_* enum, in its order
-SUBSYSTEMS = ["ISS_SUBSYSTEM_NONE", "ISS_SUBSYSTEM_UNUSED_1", "ISS_SUBSYSTEM_ROAD", "ISS_SUBSYSTEM_CITY",
-              "ISS_SUBSYSTEM_3D_SOUND", "ISS_SUBSYSTEM_DUNGEON", "ISS_SUBSYSTEM_UNUSED_6", "ISS_SUBSYSTEM_SWITCH",
-              "ISS_SUBSYSTEM_ZONE"]
+SUBSYSTEMS = ["INTERACTIVE_SOUND_SUBSYSTEM_NONE", "INTERACTIVE_SOUND_SUBSYSTEM_UNUSED_1", "INTERACTIVE_SOUND_SUBSYSTEM_ROAD", "INTERACTIVE_SOUND_SUBSYSTEM_CITY",
+              "INTERACTIVE_SOUND_SUBSYSTEM_3D_SOUND", "INTERACTIVE_SOUND_SUBSYSTEM_DUNGEON", "INTERACTIVE_SOUND_SUBSYSTEM_UNUSED_6", "INTERACTIVE_SOUND_SUBSYSTEM_SWITCH",
+              "INTERACTIVE_SOUND_SUBSYSTEM_ZONE"]
 
 
 def dump(files: Path, output: Path):

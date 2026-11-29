@@ -19,7 +19,7 @@ void PokeListParam_Setup(PokeListParam *param, GameData *gameData, u32 mode, Pok
     param->bag = GameData_GetBag(gameData);
     param->mailbox = MailBox_GetFromGameData(gameData);
     param->trainerData = getTrainerDataBlkAddress(save);
-    param->reshZek = getReshZekBlkAddress(save);
+    param->reshZek = getReshiramZekromBlkAddress(save);
     param->pokedex = GameData_GetPokedex(gameData);
     param->shortcut = SaveControl_GetShortcutSaveCore(save);
     param->trainerCard = getTrainerCardDataBlkAddress(gameData);

@@ -39,7 +39,7 @@ static void GFLAppIRQVBlank(void);
 static void GameUpdateVBlank(void);
 static void GameInit(void);
 static void GameUpdate(void);
-static void setMonoSnd(const Config *config);
+static void setMonoSound(const Config *config);
 
 // Not static: it is the first object of .bss, and the boot code's parameter block (0x02004fb8), which is not
 // decompiled, points at the start of .bss through this symbol
@@ -71,13 +71,13 @@ void main(void) {
         if (priority) {
             MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
         }
-        if (!OS_IsThreadTerminated(&g_GFLSndThread)) {
-            OS_SleepThreadDirect(&g_GFLSndThread, NULL);
+        if (!OS_IsThreadTerminated(&g_GFLSoundThread)) {
+            OS_SleepThreadDirect(&g_GFLSoundThread, NULL);
         }
         OS_WaitIrq(TRUE, OS_IE_V_BLANK);
         GameUpdateVBlank();
-        if (!OS_IsThreadTerminated(&g_GFLSndThread)) {
-            OS_WakeupThreadDirect(&g_GFLSndThread);
+        if (!OS_IsThreadTerminated(&g_GFLSoundThread)) {
+            OS_WakeupThreadDirect(&g_GFLSoundThread);
         }
         if (priority) {
             MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);
@@ -100,7 +100,7 @@ static BOOL IsMainMemoryPriorityFree(void) {
     if (GFL_NetIsWifi()) {
         return FALSE;
     }
-    if (GFL_SndStreamCheckInit()) {
+    if (GFL_SoundStreamCheckInit()) {
         return FALSE;
     }
     if (g_MainMemoryPriorityBlocked == FALSE) {
@@ -146,9 +146,9 @@ static void GameInit(void) {
     PML_PersonalInit(0);
     GFL_SndInit();
     PokeVoice_Init(1, getResIDFunc, getWaveInfoFunc);
-    setMonoSnd(&getTrainerDataBlkAddress(SaveControl_GetInstance())->config);
+    setMonoSound(&getTrainerDataBlkAddress(SaveControl_GetInstance())->config);
     initKeyBlk();
-    GameBeaconSys_Create(1);
+    GameBeaconSystem_Create(1);
     PassPower_Init();
 }
 
@@ -156,14 +156,14 @@ static void GameUpdate(void) {
     BrightnessController_Update();
     GFL_WipeMain();
     GFL_NetErrUpdate();
-    GFL_SndUpdate();
+    GFL_SoundUpdate();
     PokeVoice_Update();
-    GameBeaconSys_Update();
+    GameBeaconSystem_Update();
     PassPower_Update();
 }
 
 // Sets the sound's output from the options
-static void setMonoSnd(const Config *config) {
+static void setMonoSound(const Config *config) {
     if (getSoundFlags(config) == 0) {
         GFL_SndSetStereo(TRUE);
     } else {

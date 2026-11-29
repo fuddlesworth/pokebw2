@@ -8,7 +8,7 @@
 // name and the functions' are ours
 
 // Whether the beacon invites the machine of the MAC address and its player is among the friends
-BOOL CtvtBeacon_IsFriendInvite(CtvtCommBeacon *beacon, WifiList *wifiList, const u8 *mac);
+BOOL XtransceiverCommBeacon_IsFriendInvite(CtvtCommBeacon *beacon, WifiList *wifiList, const u8 *mac);
 u16 *CtvtBeacon_GetPlayerName(CtvtCommBeacon *beacon);
 u16 CtvtBeacon_GetTrainerID(CtvtCommBeacon *beacon);
 

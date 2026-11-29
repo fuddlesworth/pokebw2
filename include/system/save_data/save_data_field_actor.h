@@ -32,13 +32,13 @@ typedef struct {
     u16 userParam0;
     u16 userParam1;
     u16 userParam2;
-    s16 defaultGPosX;
-    s16 defaultGPosY;
-    s16 defaultGPosZ;
-    s16 gPosX;
-    s16 gPosY;
-    s16 gPosZ;
-    fx32 wPosY;
+    s16 defaultGPositionX;
+    s16 defaultGPositionY;
+    s16 defaultGPositionZ;
+    s16 gPositionX;
+    s16 gPositionY;
+    s16 gPositionZ;
+    fx32 wPositionY;
     // The actor's rail position and the word after it
     u8 railPos[0x10];
     // The actor's move sub-proc work, as FieldActor.moveSubProcWork

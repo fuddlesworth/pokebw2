@@ -7,12 +7,12 @@
 #include "struct_decls.h"
 
 // A Funfest mission's config (fest_mission.c, named by the ROM's string). ClearFesMissionCfg, isFesMissionAvailable,
-// allocateForFestMission and UpdateFesMissionConfigSecondsTime are swan's names
+// allocateForFunfestMission and UpdateFunfestMissionConfigSecondsTime are swan's names
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #define FEST_MISSION_NONE 0x7f
-#define FEST_MISSION_SCORE_MAX 9999
-#define FEST_MISSION_SECONDS_MAX 3599
+#define FUNFEST_MISSION_SCORE_MAX 9999
+#define FUNFEST_MISSION_SECONDS_MAX 3599
 
 // The part of a Funfest mission that its beacons send, the first 0x14 bytes of a FestMissionConfig, packed
 typedef struct {
@@ -48,7 +48,7 @@ typedef struct {
     u16 rewardItem2Count : 6;
     // What the mission's target counts, which picks its goal's message, its "Target:" line and its icon
     u16 targetKind : 3;
-    // Which of FestMission_ExtraSeconds a gain of time counts
+    // Which of FunfestMission_ExtraSeconds a gain of time counts
     u16 extraSecondsIndex : 2;
     u16 padding10_11 : 5;
     u8 messageId;
@@ -66,7 +66,7 @@ struct FestMissionConfig {
     };
     // header.kind is the kind of mission, which picks the overlay that runs it on the field
     FestMissionHeader header;
-    // The player's score in the mission, at most FEST_MISSION_SCORE_MAX
+    // The player's score in the mission, at most FUNFEST_MISSION_SCORE_MAX
     u16 missionId;
     // The phrase's preset index, from the mission beacon's argument
     u8 presetIndex;
@@ -74,18 +74,18 @@ struct FestMissionConfig {
     u32 seed;
     // The mission's seconds left when it ended
     u32 secondsLeftAtEnd;
-    // When the mission's time started, in the RTC's seconds, or -1 until it starts (FestMissionConfig_StartTimer)
+    // When the mission's time started, in the RTC's seconds, or -1 until it starts (FunfestMissionConfig_StartTimer)
     s64 startSeconds;
 }; // size: 0x2c
 
-FestMissionConfig *allocateForFestMission(HeapID heapId);
+FestMissionConfig *allocateForFunfestMission(HeapID heapId);
 void ClearFesMissionCfg(FestMissionConfig *config);
 // Copies a mission to start it, or to join it when joined is set
-void FestMissionConfig_Start(FestMissionConfig *config, const FestMissionConfig *src, u8 joined);
+void FunfestMissionConfig_Start(FestMissionConfig *config, const FestMissionConfig *src, u8 joined);
 // Starts the mission's time
-void FestMissionConfig_StartTimer(FestMissionConfig *config);
-void FestMissionConfig_Clear(FestMissionConfig *config);
-void UpdateFesMissionConfigSecondsTime(FestMissionConfig *config);
+void FunfestMissionConfig_StartTimer(FestMissionConfig *config);
+void FunfestMissionConfig_Clear(FestMissionConfig *config);
+void UpdateFunfestMissionConfigSecondsTime(FestMissionConfig *config);
 // The mission's seconds left
 u32 FestMissionConfig_GetSecondsLeft(FestMissionConfig *config);
 // Whether the mission has 30 seconds left
@@ -94,12 +94,12 @@ BOOL isFesMissionAvailable(FestMissionConfig *config);
 // Whether a log entry of this kind and value is of the mission's target
 BOOL FestMissionConfig_IsTarget(FestMissionConfig *config, u32 kind, u32 value);
 // Adds count to the score when the entry is of the mission's target
-BOOL FestMissionConfig_AddScore(FestMissionConfig *config, u32 kind, u32 value, int count);
+BOOL FunfestMissionConfig_AddScore(FestMissionConfig *config, u32 kind, u32 value, int count);
 // Gives the mission more time, gain times, and returns the seconds given
-u32 FestMissionConfig_AddSeconds(FestMissionConfig *config, u16 gain);
+u32 FunfestMissionConfig_AddSeconds(FestMissionConfig *config, u16 gain);
 // Whether the two are the same mission
-BOOL FestMissionConfig_IsSame(const FestMissionConfig *config, const FestMissionConfig *other);
+BOOL FunfestMissionConfig_IsSame(const FestMissionConfig *config, const FestMissionConfig *other);
 // The mission of a beacon; FALSE when the beacon's type has none
-BOOL FestMissionConfig_FromBeacon(FestMissionConfig *config, const GameBeacon *beacon);
+BOOL FunfestMissionConfig_FromBeacon(FestMissionConfig *config, const GameBeacon *beacon);
 
 #endif // POKEBW2_SYSTEM_SYSTEM_FUNFEST_MISSION_H

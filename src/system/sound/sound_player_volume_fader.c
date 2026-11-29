@@ -22,7 +22,7 @@ static void PlayerVolumeFader_Init(PlayerVolumeFader *fader);
 static void PlayerVolumeFader_SetTargetVolume(PlayerVolumeFader *fader, u8 volume, u16 duration);
 static void PlayerVolumeFader_SetVolume(PlayerVolumeFader *fader, u8 volume);
 static void PlayerVolumeFader_StepFrame(PlayerVolumeFader *fader);
-static int PlayerVolumeFader_CalcVolume(PlayerVolumeFader *fader);
+static int PlayerVolumeFader_CalculationVolume(PlayerVolumeFader *fader);
 static void PlayerVolumeFader_Commit(PlayerVolumeFader *fader);
 
 PlayerVolumeFader *PlayerVolumeFader_Create(HeapID heapId, u8 player) {
@@ -65,7 +65,7 @@ static void PlayerVolumeFader_Init(PlayerVolumeFader *fader) {
 }
 
 static void PlayerVolumeFader_SetTargetVolume(PlayerVolumeFader *fader, u8 volume, u16 duration) {
-    fader->startVolume = PlayerVolumeFader_CalcVolume(fader);
+    fader->startVolume = PlayerVolumeFader_CalculationVolume(fader);
     fader->targetVolume = volume;
     fader->duration = duration;
     fader->frame = 0;
@@ -86,7 +86,7 @@ static void PlayerVolumeFader_StepFrame(PlayerVolumeFader *fader) {
     }
 }
 
-static int PlayerVolumeFader_CalcVolume(PlayerVolumeFader *fader) {
+static int PlayerVolumeFader_CalculationVolume(PlayerVolumeFader *fader) {
     int volume = fader->startVolume;
     u8 target = fader->targetVolume;
     u16 duration = fader->duration;
@@ -99,7 +99,7 @@ static int PlayerVolumeFader_CalcVolume(PlayerVolumeFader *fader) {
 }
 
 static void PlayerVolumeFader_Commit(PlayerVolumeFader *fader) {
-    int volume = PlayerVolumeFader_CalcVolume(fader);
+    int volume = PlayerVolumeFader_CalculationVolume(fader);
 
     if (fader->muted) {
         volume = 0;

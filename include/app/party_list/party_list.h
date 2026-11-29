@@ -33,7 +33,7 @@ typedef struct {
     BagSave *bag;
     MailData *mailbox;
     TrainerDataSave *trainerData;
-    // The Pokémon fused with Kyurem (getReshZekBlkAddress)
+    // The Pokémon fused with Kyurem (getReshiramZekromBlkAddress)
     ReshZekSave *reshZek;
     Regulation *regulation;
     void *extraRule;

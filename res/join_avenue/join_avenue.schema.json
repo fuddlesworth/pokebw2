@@ -125,7 +125,7 @@
                             "minimum": 0,
                             "maximum": 65535
                         },
-                        "description": "The rows of goods.json the shop sells, up to RESORT_SHOP_GOODS_MAX; the packer ends them with 65535s"
+                        "description": "The rows of goods.json the shop sells, up to JOIN_AVENUE_SHOP_GOODS_MAX; the packer ends them with 65535s"
                     }
                 }
             }

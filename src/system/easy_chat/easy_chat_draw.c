@@ -20,21 +20,21 @@
 // window. Our names
 
 // The files of ARCID_PMSI the icons use
-#define PMSI_PALETTE_FILE 1
-#define PMSI_ICON_PALETTE_COUNT 5
-#define PMSI_ICON_CELL_FILE_1D_128K 0x20
-#define PMSI_ICON_CELL_FILE_1D_32K 0x21
-#define PMSI_ICON_CELL_FILE_1D_64K 0x22
-#define PMSI_ICON_ANIM_FILE_1D_128K 0x26
-#define PMSI_ICON_ANIM_FILE_1D_32K 0x27
-#define PMSI_ICON_ANIM_FILE_1D_64K 0x28
-#define PMSI_ICON_CHAR_FILE_1D_128K 0x2c
-#define PMSI_ICON_CHAR_FILE_1D_32K 0x2d
-#define PMSI_ICON_CHAR_FILE_1D_64K 0x2e
+#define EASY_CHAT_INPUT_PALETTE_FILE 1
+#define EASY_CHAT_INPUT_ICON_PALETTE_COUNT 5
+#define EASY_CHAT_INPUT_ICON_CELL_FILE_1D_128K 0x20
+#define EASY_CHAT_INPUT_ICON_CELL_FILE_1D_32K 0x21
+#define EASY_CHAT_INPUT_ICON_CELL_FILE_1D_64K 0x22
+#define EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_128K 0x26
+#define EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_32K 0x27
+#define EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_64K 0x28
+#define EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_128K 0x2c
+#define EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_32K 0x2d
+#define EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_64K 0x2e
 
 // The space a word that is left empty takes, in pixels
-#define PMS_DRAW_EMPTY_WORD_WIDTH 84
-#define PMS_DRAW_LINE_HEIGHT 16
+#define EASY_CHAT_DRAW_EMPTY_WORD_WIDTH 84
+#define EASY_CHAT_DRAW_LINE_HEIGHT 16
 
 // The icons' resources and the unit their actors are on
 typedef struct {
@@ -43,7 +43,7 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-} PMSDrawRes;
+} EasyChatDrawResource;
 
 // One sentence, with an actor for each word that may be an icon
 typedef struct {
@@ -59,14 +59,14 @@ typedef struct {
     u32 showIcons : 1;
     u32 padding1C;
     BOOL isIcon[PMS_SENTENCE_WORD_MAX];
-} PMSDrawSlot;
+} EasyChatDrawSlot;
 
 struct PMSDraw {
     u16 heapId;
     Font *font;
     PrintQueue *queue;
-    PMSDrawSlot *slots;
-    PMSDrawRes res;
+    EasyChatDrawSlot *slots;
+    EasyChatDrawResource res;
     u16 color;
     BOOL printEnd;
     BOOL followScroll;
@@ -74,22 +74,25 @@ struct PMSDraw {
     u8 backColor;
 };
 
-static void PMSDraw_GetIconPos(BmpWin *window, u32 width, u32 lines, const PMSDrawPos *offset, PMSDrawPos *pos);
-static u32 PMSDraw_GetIconCellFile(u32 vramType);
-static u32 PMSDraw_GetIconAnimFile(u32 vramType);
-static u32 PMSDraw_GetIconCharFile(u32 vramType);
-static void PMSDrawRes_Load(PMSDrawRes *res, u8 palette, HeapID heapId);
-static void PMSDrawRes_Free(PMSDrawRes *res);
-static CellActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId);
-static void PMSDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word, const PMSDrawPos *offset);
-static void PMSDrawSlot_Init(PMSDrawSlot *slot, PMSDrawRes *res, HeapID heapId);
-static void PMSDrawSlot_Delete(PMSDrawSlot *slot);
-static BOOL PMSDrawSlot_Main(PMSDrawSlot *slot, PrintQueue *queue, BOOL followScroll);
-static void PMSDrawSlot_Print(PMSDrawSlot *slot, PrintQueue *queue, Font *font, BmpWin *window, const PMSData *sentence,
-                              const PMSDrawPos *offset, u16 color, u8 backColor, HeapID heapId);
-static void PMSDrawSlot_Clear(PMSDrawSlot *slot, BOOL clearScreen);
-static void PMSDrawSlot_SetVisible(PMSDrawSlot *slot, BOOL visible);
-static u32 PMSDraw_GetSurface(u32 bg);
+static void EasyChatDraw_GetIconPosition(BmpWin *window, u32 width, u32 lines, const PMSDrawPos *offset,
+                                         PMSDrawPos *pos);
+static u32 EasyChatDraw_GetIconCellFile(u32 vramType);
+static u32 EasyChatDraw_GetIconAnimFile(u32 vramType);
+static u32 EasyChatDraw_GetIconCharFile(u32 vramType);
+static void EasyChatDrawResource_Load(EasyChatDrawResource *res, u8 palette, HeapID heapId);
+static void EasyChatDrawResource_Free(EasyChatDrawResource *res);
+static CellActor *EasyChatDrawResource_CreateIcon(EasyChatDrawResource *res, HeapID heapId);
+static void EasyChatDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word,
+                                 const PMSDrawPos *offset);
+static void EasyChatDrawSlot_Init(EasyChatDrawSlot *slot, EasyChatDrawResource *res, HeapID heapId);
+static void EasyChatDrawSlot_Delete(EasyChatDrawSlot *slot);
+static BOOL EasyChatDrawSlot_Main(EasyChatDrawSlot *slot, PrintQueue *queue, BOOL followScroll);
+static void EasyChatDrawSlot_Print(EasyChatDrawSlot *slot, PrintQueue *queue, Font *font, BmpWin *window,
+                                   const PMSData *sentence, const PMSDrawPos *offset, u16 color, u8 backColor,
+                                   HeapID heapId);
+static void EasyChatDrawSlot_Clear(EasyChatDrawSlot *slot, BOOL clearScreen);
+static void EasyChatDrawSlot_SetVisible(EasyChatDrawSlot *slot, BOOL visible);
+static u32 EasyChatDraw_GetSurface(u32 bg);
 
 PMSDraw *PMSDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
                         HeapID heapId) {
@@ -103,14 +106,14 @@ PMSDraw *PMSDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Fo
     draw->count = count;
     draw->backColor = 15;
     draw->followScroll = FALSE;
-    draw->slots = GFL_HeapAllocate(heapId, count * sizeof(PMSDrawSlot), TRUE, "pms_draw.c", 141);
-    MI_CpuFill8(draw->slots, 0, count * sizeof(PMSDrawSlot));
+    draw->slots = GFL_HeapAllocate(heapId, count * sizeof(EasyChatDrawSlot), TRUE, "pms_draw.c", 141);
+    MI_CpuFill8(draw->slots, 0, count * sizeof(EasyChatDrawSlot));
     draw->res.unit = unit;
     draw->res.vramType = vramType;
     draw->color = PRINT_COLOR(1, 2, 0);
-    PMSDrawRes_Load(&draw->res, palette, draw->heapId);
+    EasyChatDrawResource_Load(&draw->res, palette, draw->heapId);
     for (i = 0; i < draw->count; i++) {
-        PMSDrawSlot_Init(&draw->slots[i], &draw->res, draw->heapId);
+        EasyChatDrawSlot_Init(&draw->slots[i], &draw->res, draw->heapId);
     }
     return draw;
 }
@@ -120,7 +123,7 @@ void PMSDraw_Main(PMSDraw *draw) {
 
     draw->printEnd = TRUE;
     for (i = 0; i < draw->count; i++) {
-        if (draw->slots[i].drawn && PMSDrawSlot_Main(&draw->slots[i], draw->queue, draw->followScroll)) {
+        if (draw->slots[i].drawn && EasyChatDrawSlot_Main(&draw->slots[i], draw->queue, draw->followScroll)) {
             draw->printEnd = FALSE;
         }
     }
@@ -130,10 +133,10 @@ void PMSDraw_Delete(PMSDraw *draw) {
     int i;
 
     for (i = 0; i < draw->count; i++) {
-        PMSDrawSlot_Delete(&draw->slots[i]);
+        EasyChatDrawSlot_Delete(&draw->slots[i]);
     }
     GFL_HeapFree(draw->slots);
-    PMSDrawRes_Free(&draw->res);
+    EasyChatDrawResource_Free(&draw->res);
     GFL_HeapFree(draw);
 }
 
@@ -144,8 +147,8 @@ void PMSDraw_Print(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 sl
 }
 
 void PMSDraw_PrintEx(PMSDraw *draw, BmpWin *window, const PMSData *sentence, u8 slot, const PMSDrawPos *pos) {
-    PMSDrawSlot_Print(&draw->slots[slot], draw->queue, draw->font, window, sentence, pos, draw->color, draw->backColor,
-                      draw->heapId);
+    EasyChatDrawSlot_Print(&draw->slots[slot], draw->queue, draw->font, window, sentence, pos, draw->color,
+                           draw->backColor, draw->heapId);
     draw->printEnd = FALSE;
 }
 
@@ -154,11 +157,11 @@ BOOL PMSDraw_IsPrintEnd(PMSDraw *draw) {
 }
 
 void PMSDraw_Clear(PMSDraw *draw, u8 slot, BOOL clearScreen) {
-    PMSDrawSlot_Clear(&draw->slots[slot], clearScreen);
+    EasyChatDrawSlot_Clear(&draw->slots[slot], clearScreen);
 }
 
 void PMSDraw_SetVisible(PMSDraw *draw, u8 slot, BOOL visible) {
-    PMSDrawSlot_SetVisible(&draw->slots[slot], visible);
+    EasyChatDrawSlot_SetVisible(&draw->slots[slot], visible);
 }
 
 BOOL PMSDraw_IsDrawn(PMSDraw *draw, u8 slot) {
@@ -182,15 +185,15 @@ void PMSDraw_SetObjMode(PMSDraw *draw, u8 slot, u32 mode) {
 void PMSDraw_Copy(PMSDraw *draw, u8 src, u8 dest) {
     int i;
     ClActorPos pos;
-    PMSDrawSlot *srcSlot = &draw->slots[src];
-    PMSDrawSlot *destSlot = &draw->slots[dest];
+    EasyChatDrawSlot *srcSlot = &draw->slots[src];
+    EasyChatDrawSlot *destSlot = &draw->slots[dest];
     int moveX = BmpWin_GetPosX(destSlot->window) - BmpWin_GetPosX(srcSlot->window);
     int moveY = BmpWin_GetPosY(destSlot->window) - BmpWin_GetPosY(srcSlot->window);
 
     GFL_BitmapCopy(BmpWin_GetBitmap(srcSlot->window), BmpWin_GetBitmap(destSlot->window));
     BmpWin_Transfer(destSlot->window);
     for (i = 0; i < PMS_SENTENCE_WORD_MAX; i++) {
-        u32 surface = PMSDraw_GetSurface(BmpWin_GetBGIndex(srcSlot->window));
+        u32 surface = EasyChatDraw_GetSurface(BmpWin_GetBGIndex(srcSlot->window));
 
         ClActor_GetSurfacePos(srcSlot->icons[i], &pos, surface);
         pos.x += moveX * 8;
@@ -220,12 +223,13 @@ void PMSDraw_SetFollowScroll(PMSDraw *draw, BOOL follow) {
 }
 
 // Where an icon goes on the screen: after width pixels of text on line lines of the sentence
-static void PMSDraw_GetIconPos(BmpWin *window, u32 width, u32 lines, const PMSDrawPos *offset, PMSDrawPos *pos) {
+static void EasyChatDraw_GetIconPosition(BmpWin *window, u32 width, u32 lines, const PMSDrawPos *offset,
+                                         PMSDrawPos *pos) {
     pos->x = offset->x + (width + BmpWin_GetPosX(window) * 8);
-    pos->y = offset->y + (lines * PMS_DRAW_LINE_HEIGHT + BmpWin_GetPosY(window) * 8);
+    pos->y = offset->y + (lines * EASY_CHAT_DRAW_LINE_HEIGHT + BmpWin_GetPosY(window) * 8);
 }
 
-static u32 PMSDraw_GetIconCellFile(u32 vramType) {
+static u32 EasyChatDraw_GetIconCellFile(u32 vramType) {
     GXOBJVRamModeChar mode;
 
     if (vramType == CLACT_VRAM_MAIN) {
@@ -235,17 +239,17 @@ static u32 PMSDraw_GetIconCellFile(u32 vramType) {
     }
     switch (mode) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return PMSI_ICON_CELL_FILE_1D_32K;
+        return EASY_CHAT_INPUT_ICON_CELL_FILE_1D_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return PMSI_ICON_CELL_FILE_1D_64K;
+        return EASY_CHAT_INPUT_ICON_CELL_FILE_1D_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return PMSI_ICON_CELL_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_CELL_FILE_1D_128K;
     default:
-        return PMSI_ICON_CELL_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_CELL_FILE_1D_128K;
     }
 }
 
-static u32 PMSDraw_GetIconAnimFile(u32 vramType) {
+static u32 EasyChatDraw_GetIconAnimFile(u32 vramType) {
     GXOBJVRamModeChar mode;
 
     if (vramType == CLACT_VRAM_MAIN) {
@@ -255,17 +259,17 @@ static u32 PMSDraw_GetIconAnimFile(u32 vramType) {
     }
     switch (mode) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return PMSI_ICON_ANIM_FILE_1D_32K;
+        return EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return PMSI_ICON_ANIM_FILE_1D_64K;
+        return EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return PMSI_ICON_ANIM_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_128K;
     default:
-        return PMSI_ICON_ANIM_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_128K;
     }
 }
 
-static u32 PMSDraw_GetIconCharFile(u32 vramType) {
+static u32 EasyChatDraw_GetIconCharFile(u32 vramType) {
     GXOBJVRamModeChar mode;
 
     if (vramType == CLACT_VRAM_MAIN) {
@@ -275,42 +279,42 @@ static u32 PMSDraw_GetIconCharFile(u32 vramType) {
     }
     switch (mode) {
     case GX_OBJVRAMMODE_CHAR_1D_32K:
-        return PMSI_ICON_CHAR_FILE_1D_32K;
+        return EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_32K;
     case GX_OBJVRAMMODE_CHAR_1D_64K:
-        return PMSI_ICON_CHAR_FILE_1D_64K;
+        return EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_64K;
     case GX_OBJVRAMMODE_CHAR_1D_128K:
-        return PMSI_ICON_CHAR_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_128K;
     default:
         // BUG: The default is the 128K animation file, not the characters. No screen uses another OBJ mapping, so it
         // is never reached
 #ifdef BUGFIX
-        return PMSI_ICON_CHAR_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_CHAR_FILE_1D_128K;
 #else
-        return PMSI_ICON_ANIM_FILE_1D_128K;
+        return EASY_CHAT_INPUT_ICON_ANIM_FILE_1D_128K;
 #endif
     }
 }
 
-static void PMSDrawRes_Load(PMSDrawRes *res, u8 palette, HeapID heapId) {
-    u32 cellFile = PMSDraw_GetIconCellFile(res->vramType);
-    u32 animFile = PMSDraw_GetIconAnimFile(res->vramType);
-    u32 charFile = PMSDraw_GetIconCharFile(res->vramType);
+static void EasyChatDrawResource_Load(EasyChatDrawResource *res, u8 palette, HeapID heapId) {
+    u32 cellFile = EasyChatDraw_GetIconCellFile(res->vramType);
+    u32 animFile = EasyChatDraw_GetIconAnimFile(res->vramType);
+    u32 charFile = EasyChatDraw_GetIconCharFile(res->vramType);
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, heapId);
 
-    res->palette = ClActSys_LoadPlttRange(arc, PMSI_PALETTE_FILE, res->vramType, palette * 0x20, 0,
-                                          PMSI_ICON_PALETTE_COUNT, heapId);
+    res->palette = ClActSys_LoadPlttRange(arc, EASY_CHAT_INPUT_PALETTE_FILE, res->vramType, palette * 0x20, 0,
+                                          EASY_CHAT_INPUT_ICON_PALETTE_COUNT, heapId);
     res->chars = ClActSys_LoadChars(arc, charFile, FALSE, res->vramType, heapId);
     res->cellAnims = ClActSys_LoadCellAnims(arc, cellFile, animFile, heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void PMSDrawRes_Free(PMSDrawRes *res) {
+static void EasyChatDrawResource_Free(EasyChatDrawResource *res) {
     ClActSys_FreePltt(res->palette);
     ClActSys_FreeChars(res->chars);
     ClActSys_FreeCellAnims(res->cellAnims);
 }
 
-static CellActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId) {
+static CellActor *EasyChatDrawResource_CreateIcon(EasyChatDrawResource *res, HeapID heapId) {
     ClActorSetup setup = { 0 };
     CellActor *icon =
         ClActor_Create(res->unit, res->chars, res->palette, res->cellAnims, &setup, res->vramType, heapId);
@@ -323,31 +327,32 @@ static CellActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId) {
     return icon;
 }
 
-static void PMSDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word, const PMSDrawPos *offset) {
+static void EasyChatDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word,
+                                 const PMSDrawPos *offset) {
     PMSDrawPos pos;
     ClActorPos actorPos;
     u8 bg;
 
-    PMSDraw_GetIconPos(window, width, lines, offset, &pos);
+    EasyChatDraw_GetIconPosition(window, width, lines, offset, &pos);
     actorPos.x = pos.x;
     actorPos.y = pos.y;
     bg = BmpWin_GetBGIndex(window);
-    ClActor_SetSurfacePos(icon, &actorPos, PMSDraw_GetSurface(bg));
+    ClActor_SetSurfacePos(icon, &actorPos, EasyChatDraw_GetSurface(bg));
     ClActor_SetBgPriority(icon, GFL_BGSysGetBGPriority(bg));
     ClActor_SetSequence(icon, word - 1);
 }
 
-static void PMSDrawSlot_Init(PMSDrawSlot *slot, PMSDrawRes *res, HeapID heapId) {
+static void EasyChatDrawSlot_Init(EasyChatDrawSlot *slot, EasyChatDrawResource *res, HeapID heapId) {
     int i;
 
     for (i = 0; i < PMS_SENTENCE_WORD_MAX; i++) {
-        slot->icons[i] = PMSDrawRes_CreateIcon(res, heapId);
+        slot->icons[i] = EasyChatDrawResource_CreateIcon(res, heapId);
     }
     slot->drawn = FALSE;
     slot->showIcons = TRUE;
 }
 
-static void PMSDrawSlot_Delete(PMSDrawSlot *slot) {
+static void EasyChatDrawSlot_Delete(EasyChatDrawSlot *slot) {
     int i;
 
     for (i = 0; i < PMS_SENTENCE_WORD_MAX; i++) {
@@ -356,7 +361,7 @@ static void PMSDrawSlot_Delete(PMSDrawSlot *slot) {
 }
 
 // Returns whether the text is still printing
-static BOOL PMSDrawSlot_Main(PMSDrawSlot *slot, PrintQueue *queue, BOOL followScroll) {
+static BOOL EasyChatDrawSlot_Main(EasyChatDrawSlot *slot, PrintQueue *queue, BOOL followScroll) {
     int i;
     BOOL printing;
 
@@ -401,8 +406,9 @@ static BOOL PMSDrawSlot_Main(PMSDrawSlot *slot, PrintQueue *queue, BOOL followSc
     return printing;
 }
 
-static void PMSDrawSlot_Print(PMSDrawSlot *slot, PrintQueue *queue, Font *font, BmpWin *window, const PMSData *sentence,
-                              const PMSDrawPos *offset, u16 color, u8 backColor, HeapID heapId) {
+static void EasyChatDrawSlot_Print(EasyChatDrawSlot *slot, PrintQueue *queue, Font *font, BmpWin *window,
+                                   const PMSData *sentence, const PMSDrawPos *offset, u16 color, u8 backColor,
+                                   HeapID heapId) {
     int wordCount;
     int i;
     StrBuf *format;
@@ -413,35 +419,35 @@ static void PMSDrawSlot_Print(PMSDrawSlot *slot, PrintQueue *queue, Font *font, 
     // Draws a valid copy of the sentence, leaving the caller's as it is
     PMSData_Copy(&data, sentence);
     sentence = &data;
-    PMSData_Validate(&data, TRUE, heapId);
+    EasyChatData_Validate(&data, TRUE, heapId);
     slot->window = window;
     slot->printing = FALSE;
     format = PMSData_GetSentenceString(sentence, heapId);
-    wordCount = (u8)GFL_StrCmdGetWordSetCommandCount(format);
+    wordCount = (u8)GFL_StringCommandGetWordSetCommandCount(format);
     for (i = 0; i < wordCount; i++) {
-        if (PMSData_IsWordNumber(sentence, i)) {
+        if (EasyChatData_IsWordNumber(sentence, i)) {
             slot->isIcon[i] = TRUE;
-        } else if (PMSData_GetWordIndex(sentence, i) == PMS_WORD_NULL) {
+        } else if (EasyChatData_GetWordIndex(sentence, i) == PMS_WORD_NULL) {
             isEmpty[i] = TRUE;
         }
     }
-    str = PMSData_ToStringWithWords(sentence, heapId, wordCount);
+    str = EasyChatData_ToStringWithWords(sentence, heapId, wordCount);
     GFL_BitmapFill(BmpWin_GetBitmap(slot->window), backColor);
     PrintQueue_PrintColor(queue, BmpWin_GetBitmap(slot->window), offset->x, offset->y, str, font, color);
     slot->printing = TRUE;
     GFL_StrBufFree(str);
     for (i = 0; i < wordCount; i++) {
         if (slot->isIcon[i] == TRUE) {
-            u8 width = GFL_StrCmdGetStrWidthUntilWordSetIndex(format, i, font, 0);
-            u8 lines = GFL_StrCmdCountLinesUntilWordSetIndex(format, i);
+            u8 width = GFL_StringCommandGetStringWidthUntilWordSetIndex(format, i, font, 0);
+            u8 lines = GFL_StringCommandCountLinesUntilWordSetIndex(format, i);
 
-            PMSDraw_SetIcon(slot->icons[i], window, width, lines, PMSData_GetWordIndex(sentence, i), offset);
+            EasyChatDraw_SetIcon(slot->icons[i], window, width, lines, EasyChatData_GetWordIndex(sentence, i), offset);
         } else if (isEmpty[i] == TRUE) {
-            u8 width = GFL_StrCmdGetStrWidthUntilWordSetIndex(format, i, font, 0);
-            u8 lines = GFL_StrCmdCountLinesUntilWordSetIndex(format, i);
+            u8 width = GFL_StringCommandGetStringWidthUntilWordSetIndex(format, i, font, 0);
+            u8 lines = GFL_StringCommandCountLinesUntilWordSetIndex(format, i);
 
-            GFL_BitmapFillArea(BmpWin_GetBitmap(window), width, lines * PMS_DRAW_LINE_HEIGHT, PMS_DRAW_EMPTY_WORD_WIDTH,
-                               PMS_DRAW_LINE_HEIGHT, backColor);
+            GFL_BitmapFillArea(BmpWin_GetBitmap(window), width, lines * EASY_CHAT_DRAW_LINE_HEIGHT,
+                               EASY_CHAT_DRAW_EMPTY_WORD_WIDTH, EASY_CHAT_DRAW_LINE_HEIGHT, backColor);
         }
     }
     GFL_StrBufFree(format);
@@ -451,7 +457,7 @@ static void PMSDrawSlot_Print(PMSDrawSlot *slot, PrintQueue *queue, Font *font, 
     slot->visible = TRUE;
 }
 
-static void PMSDrawSlot_Clear(PMSDrawSlot *slot, BOOL clearScreen) {
+static void EasyChatDrawSlot_Clear(EasyChatDrawSlot *slot, BOOL clearScreen) {
     int i;
 
     GFL_BitmapFill(BmpWin_GetBitmap(slot->window), 0);
@@ -469,7 +475,7 @@ static void PMSDrawSlot_Clear(PMSDrawSlot *slot, BOOL clearScreen) {
     slot->visible = FALSE;
 }
 
-static void PMSDrawSlot_SetVisible(PMSDrawSlot *slot, BOOL visible) {
+static void EasyChatDrawSlot_SetVisible(EasyChatDrawSlot *slot, BOOL visible) {
     int i;
 
     slot->visible = visible;
@@ -487,6 +493,6 @@ static void PMSDrawSlot_SetVisible(PMSDrawSlot *slot, BOOL visible) {
 }
 
 // The surface of the default renderer that a BG's screen is
-static u32 PMSDraw_GetSurface(u32 bg) {
+static u32 EasyChatDraw_GetSurface(u32 bg) {
     return bg >= BGSYS_BG_SUB ? CLACT_SURFACE_SUB : CLACT_SURFACE_MAIN;
 }

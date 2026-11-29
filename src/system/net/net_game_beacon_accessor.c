@@ -39,7 +39,7 @@ enum {
     BEACON_FORMAT_PASS_POWER,
     BEACON_FORMAT_TEXT,
     BEACON_FORMAT_GIFT_PASS_POWER,
-    BEACON_FORMAT_POKEWOOD,
+    BEACON_FORMAT_POKESTAR,
     BEACON_FORMAT_TOURNAMENT,
     BEACON_FORMAT_ZONE,
     BEACON_FORMAT_COUNT
@@ -67,7 +67,7 @@ static u16 GameBeacon_GetNumber3(const GameBeacon *beacon);
 static u32 GameBeacon_GetNumber1(const GameBeacon *beacon);
 static u8 GameBeacon_GetBattleInstitute(const GameBeacon *beacon);
 static u16 GameBeacon_GetPassPowerArg(const GameBeacon *beacon);
-static u8 GameBeacon_GetPokewoodLine(const GameBeacon *beacon);
+static u8 GameBeacon_GetPokestarLine(const GameBeacon *beacon);
 static void GameBeacon_GetTournamentRound(const GameBeacon *beacon, u8 *tournament, u8 *round);
 static u8 GameBeacon_GetZoneAndNumber(const GameBeacon *beacon, u16 *zoneId);
 static u8 GameBeacon_GetTypeFormat(int type);
@@ -86,7 +86,7 @@ static BOOL GameBeacon_IsNumber1Invalid(const GameBeacon *beacon);
 static BOOL GameBeacon_IsBattleInstituteInvalid(const GameBeacon *beacon);
 static BOOL GameBeacon_IsPassPowerInvalid(const GameBeacon *beacon);
 static BOOL GameBeacon_IsGiftPassPowerInvalid(const GameBeacon *beacon);
-static BOOL GameBeacon_IsPokewoodInvalid(const GameBeacon *beacon);
+static BOOL GameBeacon_IsPokestarInvalid(const GameBeacon *beacon);
 static BOOL GameBeacon_IsTournamentInvalid(const GameBeacon *beacon);
 static BOOL GameBeacon_IsZoneInvalid(const GameBeacon *beacon);
 
@@ -108,7 +108,7 @@ static BOOL (*const sFormatChecks[BEACON_FORMAT_COUNT])(const GameBeacon *beacon
     GameBeacon_IsPassPowerInvalid,
     GameBeacon_NeverInvalid,
     GameBeacon_IsGiftPassPowerInvalid,
-    GameBeacon_IsPokewoodInvalid,
+    GameBeacon_IsPokestarInvalid,
     GameBeacon_IsTournamentInvalid,
     GameBeacon_IsZoneInvalid,
 };
@@ -147,11 +147,11 @@ int GameBeaconInfoTable_TakeNew(GameBeaconInfoTable *table) {
         if (found == GAME_BEACON_LOG_MAX) {
             break;
         }
-        beacon = GameBeaconSys_GetLog(found, &time);
+        beacon = GameBeaconSystem_GetLog(found, &time);
         if (GameBeaconInfoTable_Add(table, beacon, &time, FALSE) == GAME_BEACON_LOG_MAX) {
             break;
         }
-        GameBeaconSys_ClearNew(found);
+        GameBeaconSystem_ClearNew(found);
         count++;
     }
     return count;
@@ -180,7 +180,7 @@ void GameBeaconInfoTable_MarkAllNew(GameBeaconInfoTable *table) {
         if (table->beacons[i].targetVersions == 0) {
             break;
         }
-        GameBeaconSys_MarkNew(&table->beacons[i]);
+        GameBeaconSystem_MarkNew(&table->beacons[i]);
     }
 }
 
@@ -616,10 +616,10 @@ static u16 GameBeacon_GetPassPowerArg(const GameBeacon *beacon) {
     return 0;
 }
 
-static u8 GameBeacon_GetPokewoodLine(const GameBeacon *beacon) {
+static u8 GameBeacon_GetPokestarLine(const GameBeacon *beacon) {
     switch (beacon->type) {
-    case GAME_BEACON_TYPE_POKEWOOD_SHOOTING:
-    case GAME_BEACON_TYPE_POKEWOOD_WATCHING:
+    case GAME_BEACON_TYPE_POKESTAR_SHOOTING:
+    case GAME_BEACON_TYPE_POKESTAR_WATCHING:
         return beacon->payload.value8;
     }
     return 0;
@@ -628,8 +628,8 @@ static u8 GameBeacon_GetPokewoodLine(const GameBeacon *beacon) {
 static void GameBeacon_GetTournamentRound(const GameBeacon *beacon, u8 *tournament, u8 *round) {
     switch (beacon->type) {
     case GAME_BEACON_TYPE_TOURNAMENT_CHALLENGE:
-    case GAME_BEACON_TYPE_TOURNAMENT_ROUND_WIN:
-    case GAME_BEACON_TYPE_TOURNAMENT_WIN:
+    case GAME_BEACON_TYPE_TOURNAMENT_ROUND_WINDOW:
+    case GAME_BEACON_TYPE_TOURNAMENT_WINDOW:
         *tournament = beacon->payload.pair.a;
         *round = beacon->payload.pair.b;
         break;
@@ -725,7 +725,7 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
         WordSetNumber(wordSet, 1, GameBeacon_GetNumber1(beacon), 1, 0, TRUE);
         break;
     case BEACON_FORMAT_BATTLE_INSTITUTE:
-        loadBattleInstituteMsgForDisplay(wordSet, 1, GameBeacon_GetBattleInstitute(beacon));
+        loadBattleInstituteMessageForDisplay(wordSet, 1, GameBeacon_GetBattleInstitute(beacon));
         break;
     case BEACON_FORMAT_PASS_POWER:
         loadPassPowerToStrbuf(wordSet, 1, GameBeacon_GetPassPowerArg(beacon));
@@ -734,8 +734,8 @@ void GameBeacon_SetMessageWords(const GameBeacon *beacon, WordSet *wordSet, Heap
         GameBeacon_GetTextMessage(beacon, str);
         GFL_WordSetSetStrbuf(wordSet, 1, str, GameBeacon_GetGender(beacon), 1, 2);
         break;
-    case BEACON_FORMAT_POKEWOOD:
-        loadPokewoodLineToStrbuf(wordSet, 1, GameBeacon_GetPokewoodLine(beacon));
+    case BEACON_FORMAT_POKESTAR:
+        loadPokewoodLineToStrbuf(wordSet, 1, GameBeacon_GetPokestarLine(beacon));
         break;
     case BEACON_FORMAT_TOURNAMENT:
         GameBeacon_GetTournamentRound(beacon, &tournament, &round);
@@ -858,7 +858,7 @@ static BOOL GameBeacon_IsGiftPassPowerInvalid(const GameBeacon *beacon) {
     return FALSE;
 }
 
-static BOOL GameBeacon_IsPokewoodInvalid(const GameBeacon *beacon) {
+static BOOL GameBeacon_IsPokestarInvalid(const GameBeacon *beacon) {
     if (beacon->payload.value8 >= 0x29) {
         return TRUE;
     }

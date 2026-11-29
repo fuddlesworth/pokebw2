@@ -9,7 +9,7 @@
 // BGMStack_FreeEntry. The data's names, types, constants and fields are ours
 
 #define BGM_STACK_SIZE 6
-#define BGM_STACK_NO_SEQ 0xffff
+#define BGM_STACK_NO_SEQUENCE 0xffff
 
 typedef struct {
     BOOL active;
@@ -19,7 +19,7 @@ typedef struct {
     // waves
     s32 baseLevel;
     s32 bgmLevel;
-    s32 seqLevel;
+    s32 sequenceLevel;
     s32 waveLevel;
 } BGMStackEntry;
 
@@ -42,17 +42,17 @@ static void BGMStack_FreeEntry(void);
 static BGMStack sBGMStack;
 static BGMStackEntry sBGMStackEntries[BGM_STACK_SIZE];
 
-void GFL_SndBGMStack_SetHeap(NNSSndHeapHandle *heap) {
+void GFL_SoundBGMStack_SetHeap(NNSSndHeapHandle *heap) {
     sBGMStack.heap = heap;
 }
 
 static void BGMStack_ResetEntry(s32 depth) {
     sBGMStackEntries[depth].active = FALSE;
-    sBGMStackEntries[depth].seq = BGM_STACK_NO_SEQ;
+    sBGMStackEntries[depth].seq = BGM_STACK_NO_SEQUENCE;
     NNS_SndHandleReleaseSeq(&sBGMStackEntries[depth].handle);
     sBGMStackEntries[depth].baseLevel = -1;
     sBGMStackEntries[depth].bgmLevel = -1;
-    sBGMStackEntries[depth].seqLevel = -1;
+    sBGMStackEntries[depth].sequenceLevel = -1;
     sBGMStackEntries[depth].waveLevel = -1;
 }
 
@@ -61,7 +61,7 @@ static void BGMStack_InitEntry(s32 level) {
 
     entry->baseLevel = level;
     entry->bgmLevel = level;
-    entry->seqLevel = level;
+    entry->sequenceLevel = level;
     entry->waveLevel = level;
     sBGMStackEntries[sBGMStack.depth].active = TRUE;
 }
@@ -74,7 +74,7 @@ static void BGMStack_FreeEntry(void) {
     BGMStack_ResetEntry(sBGMStack.depth);
 }
 
-void GFL_SndBGMStack_Init(u16 player) {
+void GFL_SoundBGMStack_Init(u16 player) {
     s32 i;
 
     sBGMStack.player = player;
@@ -87,34 +87,34 @@ void GFL_SndBGMStack_Init(u16 player) {
     BGMStack_InitEntry(NNS_SndHeapSaveState(*sBGMStack.heap));
 }
 
-u32 GFL_SndGetLastResID(void) {
+u32 GFL_SoundGetLastResourceID(void) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
 
     if (sBGMStackEntries[sBGMStack.depth].active == FALSE) {
         return 0;
     }
-    if (entry->seq == BGM_STACK_NO_SEQ) {
+    if (entry->seq == BGM_STACK_NO_SEQUENCE) {
         return 0;
     }
     return entry->seq;
 }
 
-s32 GFL_SndBGMStack_GetDepth(void) {
+s32 GFL_SoundBGMStack_GetDepth(void) {
     return sBGMStack.depth;
 }
 
-NNSSndHandle *GFL_SndBGMStack_GetHandle(void) {
+NNSSndHandle *GFL_SoundBGMStack_GetHandle(void) {
     return &sBGMStackEntries[sBGMStack.depth].handle;
 }
 
-BOOL GFL_SndBGMStack_LoadSeq(u32 seq) {
+BOOL GFL_SoundBGMStack_LoadSequence(u32 seq) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
     BOOL result;
 
     if (NNS_SndArcLoadSeqEx(seq, NNS_SND_ARC_LOAD_SEQ | NNS_SND_ARC_LOAD_BANK, *sBGMStack.heap) == FALSE) {
         return FALSE;
     }
-    entry->seqLevel = NNS_SndHeapSaveState(*sBGMStack.heap);
+    entry->sequenceLevel = NNS_SndHeapSaveState(*sBGMStack.heap);
     result = NNS_SndArcLoadSeqEx(seq, NNS_SND_ARC_LOAD_WAVE, *sBGMStack.heap);
     if (result == FALSE) {
         return FALSE;
@@ -124,13 +124,13 @@ BOOL GFL_SndBGMStack_LoadSeq(u32 seq) {
     return result;
 }
 
-void GFL_SndBGMStack_SaveSeqLevel(void) {
+void GFL_SoundBGMStack_SaveSequenceLevel(void) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
 
-    entry->seqLevel = NNS_SndHeapSaveState(*sBGMStack.heap);
+    entry->sequenceLevel = NNS_SndHeapSaveState(*sBGMStack.heap);
 }
 
-BOOL GFL_SndBGMStack_SetLoadedSeq(u32 seq) {
+BOOL GFL_SoundBGMStack_SetLoadedSequence(u32 seq) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
 
     entry->waveLevel = NNS_SndHeapSaveState(*sBGMStack.heap);
@@ -138,28 +138,28 @@ BOOL GFL_SndBGMStack_SetLoadedSeq(u32 seq) {
     return TRUE;
 }
 
-void GFL_SndBGMStack_FreeSeq(void) {
+void GFL_SoundBGMStack_FreeSequence(void) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
 
     if (sBGMStackEntries[sBGMStack.depth].active) {
-        entry->seq = BGM_STACK_NO_SEQ;
+        entry->seq = BGM_STACK_NO_SEQUENCE;
         NNS_SndHeapLoadState(*sBGMStack.heap, entry->bgmLevel);
-        entry->seqLevel = entry->bgmLevel;
+        entry->sequenceLevel = entry->bgmLevel;
         entry->waveLevel = entry->bgmLevel;
     }
 }
 
-BOOL GFL_SndBGMStack_Push(void) {
+BOOL GFL_SoundBGMStack_Push(void) {
     BGMStackEntry *entry = &sBGMStackEntries[sBGMStack.depth];
     s32 level;
 
     if (sBGMStack.depth >= BGM_STACK_SIZE - 1) {
         return FALSE;
     }
-    if (entry->seqLevel != -1) {
-        NNS_SndHeapLoadState(*sBGMStack.heap, entry->seqLevel);
+    if (entry->sequenceLevel != -1) {
+        NNS_SndHeapLoadState(*sBGMStack.heap, entry->sequenceLevel);
         entry->waveLevel = -1;
-        level = entry->seqLevel;
+        level = entry->sequenceLevel;
     } else {
         level = entry->bgmLevel;
     }
@@ -168,7 +168,7 @@ BOOL GFL_SndBGMStack_Push(void) {
     return TRUE;
 }
 
-BOOL GFL_SndBGMStack_Pop(void) {
+BOOL GFL_SoundBGMStack_Pop(void) {
     BGMStackEntry *entry;
 
     if (sBGMStack.depth <= 0) {
@@ -177,7 +177,7 @@ BOOL GFL_SndBGMStack_Pop(void) {
     BGMStack_FreeEntry();
     sBGMStack.depth--;
     entry = &sBGMStackEntries[sBGMStack.depth];
-    if (entry->seq != BGM_STACK_NO_SEQ) {
+    if (entry->seq != BGM_STACK_NO_SEQUENCE) {
         NNS_SndArcLoadSeqEx(entry->seq, NNS_SND_ARC_LOAD_BANK | NNS_SND_ARC_LOAD_WAVE, *sBGMStack.heap);
         entry->waveLevel = NNS_SndHeapSaveState(*sBGMStack.heap);
     }

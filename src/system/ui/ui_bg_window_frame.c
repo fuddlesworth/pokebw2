@@ -33,10 +33,10 @@ typedef struct {
     s8 right;
     s8 top;
     s8 bottom;
-} BGWinFrameEntry;
+} BGWindowFrameEntry;
 
 struct BGWinFrame {
-    BGWinFrameEntry *entries;
+    BGWindowFrameEntry *entries;
     u16 count;
     u16 transferMode : 15;
     // Set while any frame moves
@@ -44,10 +44,10 @@ struct BGWinFrame {
     u16 heapId;
 };
 
-static void BGWinFrame_NoTransfer(u8 bg);
+static void BGWindowFrame_NoTransfer(u8 bg);
 
-static void (*const sBGWinFrameTransferFuncs[])(u8 bg) = {
-    [BGWINFRAME_TRANSFER_NONE] = BGWinFrame_NoTransfer,
+static void (*const sBGWindowFrameTransferFuncs[])(u8 bg) = {
+    [BGWINFRAME_TRANSFER_NONE] = BGWindowFrame_NoTransfer,
     [BGWINFRAME_TRANSFER_NOW] = GFL_BGSysLoadScr,
     [BGWINFRAME_TRANSFER_VBLANK] = GFL_BGSysQueueScrLoad,
 };
@@ -59,7 +59,7 @@ BGWinFrame *BGWinFrame_Create(u32 transferMode, u32 count, HeapID heapId) {
     frames->heapId = heapId;
     frames->transferMode = transferMode;
     frames->moving = FALSE;
-    frames->entries = GFL_HeapAllocate(heapId, count * sizeof(BGWinFrameEntry), TRUE, "bgwinfrm.c", 93);
+    frames->entries = GFL_HeapAllocate(heapId, count * sizeof(BGWindowFrameEntry), TRUE, "bgwinfrm.c", 93);
     return frames;
 }
 
@@ -76,7 +76,7 @@ void BGWinFrame_Delete(BGWinFrame *frames) {
 }
 
 void BGWinFrame_InitFrame(BGWinFrame *frames, u32 index, u32 bg, u32 width, u32 height) {
-    BGWinFrameEntry *frame = &frames->entries[index];
+    BGWindowFrameEntry *frame = &frames->entries[index];
 
     frame->screen = GFL_HeapAllocate(frames->heapId, width * height * sizeof(u16), TRUE, "bgwinfrm.c", 138);
     frame->width = width;
@@ -93,7 +93,7 @@ void BGWinFrame_InitFrame(BGWinFrame *frames, u32 index, u32 bg, u32 width, u32 
 }
 
 void BGWinFrame_SetScreen(BGWinFrame *frames, u32 index, u16 *screen) {
-    BGWinFrameEntry *frame = &frames->entries[index];
+    BGWindowFrameEntry *frame = &frames->entries[index];
 
     MIi_CpuCopy16(screen, frame->screen, frame->width * frame->height * sizeof(u16));
 }
@@ -115,7 +115,7 @@ void BGWinFrame_LoadScreenArc(BGWinFrame *frames, u32 index, ArcTool *arc, u32 f
 }
 
 void BGWinFrame_Put(BGWinFrame *frames, u32 index, s8 x, s8 y) {
-    BGWinFrameEntry *frame = &frames->entries[index];
+    BGWindowFrameEntry *frame = &frames->entries[index];
     u8 putX, putY, sizeX, sizeY, srcX, srcY;
 
     frame->x = x;
@@ -149,7 +149,7 @@ void BGWinFrame_Put(BGWinFrame *frames, u32 index, s8 x, s8 y) {
     }
 
     GFL_BGSysLoadScrArea(frame->bg, putX, putY, sizeX, sizeY, frame->screen, srcX, srcY, frame->width, frame->height);
-    sBGWinFrameTransferFuncs[frames->transferMode](frame->bg);
+    sBGWindowFrameTransferFuncs[frames->transferMode](frame->bg);
     frame->hidden = FALSE;
 }
 
@@ -158,7 +158,7 @@ void BGWinFrame_Show(BGWinFrame *frames, u32 index) {
 }
 
 void BGWinFrame_Hide(BGWinFrame *frames, u32 index) {
-    BGWinFrameEntry *frame = &frames->entries[index];
+    BGWindowFrameEntry *frame = &frames->entries[index];
     s8 x, y, sizeX, sizeY;
 
     frame->hidden = TRUE;
@@ -188,11 +188,11 @@ void BGWinFrame_Hide(BGWinFrame *frames, u32 index) {
     }
 
     GFL_BGSysFillScrArea(frame->bg, 0, x, y, sizeX, sizeY, BGSYS_FILL_KEEP_PALETTE);
-    sBGWinFrameTransferFuncs[frames->transferMode](frame->bg);
+    sBGWindowFrameTransferFuncs[frames->transferMode](frame->bg);
 }
 
 void BGWinFrame_StartMove(BGWinFrame *frames, u32 index, s8 moveX, s8 moveY, u8 count) {
-    BGWinFrameEntry *frame = &frames->entries[index];
+    BGWindowFrameEntry *frame = &frames->entries[index];
 
     frame->moveX = moveX;
     frame->moveY = moveY;
@@ -305,5 +305,5 @@ void BGWinFrame_SetArea(BGWinFrame *frames, u32 index, s8 left, s8 right, s8 top
     frames->entries[index].bottom = bottom;
 }
 
-static void BGWinFrame_NoTransfer(u8 bg) {
+static void BGWindowFrame_NoTransfer(u8 bg) {
 }

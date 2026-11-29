@@ -14,8 +14,10 @@
 // Shows a texture of a model file (NSBTX), such as an overworld sprite, on an actor: the texture's bitmap is cut
 // into the 8x8 tiles of OBJ characters
 
-static void NsbtxToClwk_ConvertTiles(const u8 *src, int width, int x, int y, int tilesX, int tilesY, void *dest);
-static void NsbtxToClwk_CopyTile(const u8 *src, u8 *dest, int *srcOffset, int *destOffset, int size, int stride);
+static void NsbtxToCellActorWork_ConvertTiles(const u8 *src, int width, int x, int y, int tilesX, int tilesY,
+                                              void *dest);
+static void NsbtxToCellActorWork_CopyTile(const u8 *src, u8 *dest, int *srcOffset, int *destOffset, int size,
+                                          int stride);
 
 // NitroSystem's, which g3d.h does not have yet
 static inline const NNSG3dResDictTexData *NNS_G3dGetTexDataByIdx(const NNSG3dResTex *tex, u32 idx) {
@@ -26,7 +28,8 @@ static inline const NNSG3dResDictTexData *NNS_G3dGetTexDataByIdx(const NNSG3dRes
 }
 
 // Cuts tilesX by tilesY tiles out of a 16-color bitmap that is width tiles wide, starting at the tile (x, y)
-static void NsbtxToClwk_ConvertTiles(const u8 *src, int width, int x, int y, int tilesX, int tilesY, void *dest) {
+static void NsbtxToCellActorWork_ConvertTiles(const u8 *src, int width, int x, int y, int tilesX, int tilesY,
+                                              void *dest) {
     u8 *out = dest;
     int i, j;
     int srcOffset;
@@ -36,13 +39,14 @@ static void NsbtxToClwk_ConvertTiles(const u8 *src, int width, int x, int y, int
     for (i = y; i < y + tilesY; i++) {
         for (j = x; j < x + tilesX; j++) {
             srcOffset = j * 4 + i * stride * 8;
-            NsbtxToClwk_CopyTile(src, out, &srcOffset, &destOffset, 4, stride);
+            NsbtxToCellActorWork_CopyTile(src, out, &srcOffset, &destOffset, 4, stride);
         }
     }
 }
 
 // Copies the 8 rows of a tile
-static void NsbtxToClwk_CopyTile(const u8 *src, u8 *dest, int *srcOffset, int *destOffset, int size, int stride) {
+static void NsbtxToCellActorWork_CopyTile(const u8 *src, u8 *dest, int *srcOffset, int *destOffset, int size,
+                                          int stride) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -72,7 +76,7 @@ void NsbtxToClwk_LoadTextureEx(CellActor *actor, u32 arcId, u32 fileId, u8 textu
     texOffset = (NNS_G3dGetTexDataByIdx(tex, texture)->texImageParam & 0xffff) << 3;
     bitmap = (u8 *)tex + tex->texInfo.ofsTex;
     chars = GFL_HeapAllocate(HEAPID_TAIL(heapId), size, FALSE, "nsbtx_to_clwk.c", 119);
-    NsbtxToClwk_ConvertTiles(bitmap + texOffset, width, 0, 0, width, height, chars);
+    NsbtxToCellActorWork_ConvertTiles(bitmap + texOffset, width, 0, 0, width, height, chars);
     ClActSys_WriteCharData(ClActor_GetCharIdx(actor), chars, size, offset, vramType);
     GFL_HeapFree(chars);
 

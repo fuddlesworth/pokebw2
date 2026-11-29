@@ -12,8 +12,8 @@
 // The game's beacon status, kept in GameData: among others, the greeting that the player's beacons send
 
 // The game beacon's messages, and its default greeting ("Hiya!")
-#define MSG_GAME_BEACON TEXT_BANK_GAME_BEACON
-#define MSG_GAME_BEACON_DEFAULT_GREETING 21
+#define MESSAGE_GAME_BEACON TEXT_BANK_GAME_BEACON
+#define MESSAGE_GAME_BEACON_DEFAULT_GREETING 21
 
 #define BEACON_STATUS_GREETING_SIZE 9
 
@@ -26,8 +26,8 @@ BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID msgHeapId) {
     status->greeting = GFL_StrBufCreate(BEACON_STATUS_GREETING_SIZE, heapId);
     status->givenName = GFL_StrBufCreate(0x10, heapId);
     status->givenPassPower = PASS_POWER_NONE;
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_GAME_BEACON, msgHeapId);
-    greeting = GFL_MsgDataLoadStrbufNew(msgData, MSG_GAME_BEACON_DEFAULT_GREETING);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_GAME_BEACON, msgHeapId);
+    greeting = GFL_MsgDataLoadStrbufNew(msgData, MESSAGE_GAME_BEACON_DEFAULT_GREETING);
     GFL_StrBufStoreString(greeting, buf, BEACON_STATUS_GREETING_SIZE);
     GFL_StrBufLoadString(status->greeting, buf);
     GFL_StrBufFree(greeting);
