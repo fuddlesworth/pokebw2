@@ -10,21 +10,21 @@
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
-#define OVERLAY_PKWD_BOOK OVERLAY_ID(322)
+#define OVERLAY_POKESTAR_BOOK OVERLAY_ID(322)
 
 // The heap of the screen (ours, not from swan)
-#define HEAPID_PKWD_BOOK 0x9f
+#define HEAPID_POKESTAR_BOOK 0x9f
 
 // What the screen leaves in the result when the player backs out, rather than a movie
-#define PKWD_BOOK_CANCEL (-1)
+#define POKESTAR_BOOK_CANCEL (-1)
 
 typedef struct {
     PlayerInfo *playerInfo;
     PokewoodSave *save;
-    // The movie that was picked, or PKWD_BOOK_CANCEL. May be NULL
+    // The movie that was picked, or POKESTAR_BOOK_CANCEL. May be NULL
     s16 *result;
-} PkwdBookParam;
+} PokestarBookParam;
 
-extern const GameProcFunctions PKWD_BOOK_PROC_FUNCTIONS;
+extern const GameProcFunctions POKESTAR_BOOK_PROC_FUNCTIONS;
 
 #endif // POKEBW2_POKESTAR_POKESTAR_BOOK_H

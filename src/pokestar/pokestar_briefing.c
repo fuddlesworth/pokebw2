@@ -52,7 +52,7 @@
 // The movies from here on credit an actor rather than the player
 #define MOVIE_NO_PLAYER 40
 
-#define SEAT_COUNT PKWD_BRIEFING_SEAT_COUNT
+#define SEAT_COUNT POKESTAR_BRIEFING_SEAT_COUNT
 #define PARTY_SIZE 6
 
 // The lines of a briefing, which each bank has for a boy and then for a girl, and the message that ends them
@@ -207,7 +207,7 @@ enum {
 typedef struct {
     TCBExManager *tcbManager;
     TCB *vblankTask;
-} PkwdBriefingSystem;
+} PokestarBriefingSystem;
 
 typedef struct {
     BmpWin *windows[WINDOW_COUNT];
@@ -243,7 +243,7 @@ typedef struct {
     u8 lineHeights[LINE_COUNT];
     // Whether the player's role and the actor's swapped places in the credits
     BOOL swapped;
-} PkwdBriefingText;
+} PokestarBriefingText;
 
 typedef struct {
     G3DManager *manager;
@@ -251,12 +251,12 @@ typedef struct {
     G3DLight *light;
     G3DCurve *curve;
     G3DCamera *camera;
-} PkwdBriefingSet;
+} PokestarBriefingSet;
 
 typedef struct {
     CellActorUnit *unit;
     u32 unk4[13];
-} PkwdBriefingClAct;
+} PokestarBriefingCellActor;
 
 typedef struct {
     u32 chars;
@@ -275,17 +275,17 @@ typedef struct {
     s32 pattern;
     // How many more times the pattern plays
     s32 repeat;
-} PkwdBriefingAudience;
+} PokestarBriefingAudience;
 
 typedef struct {
-    PkwdBriefingParam *param;
+    PokestarBriefingParam *param;
     u16 state;
     u16 heapId;
-    PkwdBriefingSystem system;
-    PkwdBriefingText text;
-    PkwdBriefingSet set;
-    PkwdBriefingClAct clact;
-    PkwdBriefingAudience audience;
+    PokestarBriefingSystem system;
+    PokestarBriefingText text;
+    PokestarBriefingSet set;
+    PokestarBriefingCellActor clact;
+    PokestarBriefingAudience audience;
     u32 unk3B4;
     u32 voice;
     u32 unk3BC;
@@ -296,7 +296,7 @@ typedef struct {
     u32 layout;
     // How long a line of the briefing stays, in frames
     s32 lineWait;
-} PkwdBriefingWork;
+} PokestarBriefingWork;
 
 // A seat of the audience: where it is, and its palette
 typedef struct {
@@ -304,7 +304,7 @@ typedef struct {
     u8 y;
     u8 palette;
     u8 padding;
-} PkwdBriefingSeat;
+} PokestarBriefingSeat;
 
 // A line of the credits: its entry in the table of sources or CREDITS_SPACE, the column of its window, how many tiles
 // the credits go down after it, and whether it ends at the middle of the screen
@@ -313,13 +313,13 @@ typedef struct {
     u8 x;
     u8 height;
     u8 rightAligned;
-} PkwdBriefingCreditsLine;
+} PokestarBriefingCreditsLine;
 
 // A pattern of the audience's palette animation: how many frames it has, and how many times it may repeat
 typedef struct {
     s16 length;
     s16 repeatMax;
-} PkwdBriefingPattern;
+} PokestarBriefingPattern;
 
 // The fields of a movie's data that the credits read
 typedef struct {
@@ -328,102 +328,105 @@ typedef struct {
     u8 unkA[0x24];
     // The level of the studio above which the star is the player
     s16 starLevel;
-} PkwdBriefingMovieFile;
+} PokestarBriefingMovieFile;
 
-static BOOL PkwdBriefing_Init(GameProc *proc, u32 *state, void *param, void *work);
-static void PkwdBriefing_CheckSkip(PkwdBriefingWork *wk);
-static BOOL PkwdBriefing_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void PkwdBriefing_GetParties(PkwdBriefingWork *wk);
-static void PkwdBriefing_FreeParties(PkwdBriefingWork *wk);
-static BOOL PkwdBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PkwdBriefing_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void PkwdBriefing_ResetDisplay(void);
-static void PkwdBriefing_SetVRAM(void);
-static void PkwdBriefing_Update(PkwdBriefingWork *wk);
-static void PkwdBriefing_VBlank(TCB *tcb, void *data);
-static void PkwdBriefing_CreditsVBlank(TCB *tcb, void *data);
-static void PkwdBriefingSystem_Init(PkwdBriefingSystem *system, PkwdBriefingWork *wk, HeapID heapId);
-static void PkwdBriefingSystem_InitCredits(PkwdBriefingSystem *system, PkwdBriefingWork *wk, HeapID heapId);
-static void PkwdBriefingSystem_Update(PkwdBriefingSystem *system, HeapID heapId);
-static void PkwdBriefingSystem_Free(PkwdBriefingSystem *system);
-static void PkwdBriefingText_InitBG(PkwdBriefingText *text, s32 movie, HeapID heapId);
-static void PkwdBriefingText_LoadCreditsBG(PkwdBriefingText *text, HeapID heapId, u32 layout);
-static void PkwdBriefingText_LoadCreditsScreen(PkwdBriefingText *text, HeapID heapId, u32 layout);
-static void PkwdBriefingText_LoadCreditsEndScreen(PkwdBriefingText *text, HeapID heapId);
-static void PkwdBriefingText_FreeBG(PkwdBriefingText *text);
-static void PkwdBriefingText_LoadBriefing(PkwdBriefingText *text, s32 movie, PlayerInfo *playerInfo, HeapID heapId);
-static void PkwdBriefingText_FreeBriefing(PkwdBriefingText *text);
-static void PkwdBriefingText_SwapCredits(PkwdBriefingText *text, s32 a, s32 b);
-static void PkwdBriefingText_SetStar(PkwdBriefingText *text, s32 level, s32 starLevel);
-static StrBuf *PkwdBriefing_CreatePlayerName(PkwdBriefingParam *param, HeapID heapId);
-static void PkwdBriefing_LoadCredits(PkwdBriefingParam *param, PkwdBriefingText *text, s32 movie, HeapID heapId);
-static void PkwdBriefingText_FreeCredits(PkwdBriefingText *text);
-static void PkwdBriefingText_CreateBriefingWindows(PkwdBriefingText *text, HeapID heapId);
-static void PkwdBriefingText_FreeBriefingWindows(PkwdBriefingText *text);
-static void PkwdBriefingText_Print(PkwdBriefingText *text, s32 window, StrBuf *strbuf, u32 rightAligned);
-static StrBuf *PkwdBriefingText_GetCredit(PkwdBriefingText *text, u32 line);
-static void PkwdBriefingText_PrintCredit(PkwdBriefingText *text, s32 window, u32 line, u32 rightAligned, HeapID heapId);
-static void PkwdBriefingText_CreateCreditsWindows(PkwdBriefingText *text, HeapID heapId, u32 layout);
-static void PkwdBriefingText_FreeCreditsWindows(PkwdBriefingText *text);
-static void PkwdBriefingSet_Init(PkwdBriefingSet *set, HeapID heapId, s32 movie);
-static void PkwdBriefingSet_StepCamera(PkwdBriefingSet *set, HeapID heapId);
-static void PkwdBriefingSet_Draw(PkwdBriefingSet *set, HeapID heapId, int movie);
-static void PkwdBriefingSet_Free(PkwdBriefingSet *set);
-static void PkwdBriefingClAct_Init(PkwdBriefingClAct *clact, HeapID heapId);
-static void PkwdBriefingClAct_Update(PkwdBriefingClAct *clact, HeapID heapId);
-static void PkwdBriefingClAct_Free(PkwdBriefingClAct *clact);
-static void PkwdBriefing_RunBriefing(PkwdBriefingWork *wk);
-static void PkwdBriefing_InitWindow(void);
-static void PkwdBriefing_SetCreditsWindow(u32 side);
-static void PkwdBriefingText_PrintLine(PkwdBriefingText *text, s32 line, u32 sex);
-static void PkwdBriefingText_CountLines(PkwdBriefingText *text, u32 sex);
-static BOOL PkwdBriefing_IsLastLine(PkwdBriefingWork *wk);
-static void PkwdBriefingAudience_Init(PkwdBriefingAudience *audience, HeapID heapId);
-static void PkwdBriefingAudience_Free(PkwdBriefingAudience *audience);
-static u32 PkwdBriefingAudience_IsSeatTaken(u32 seats, u32 seat);
-static void PkwdBriefingAudience_TakeSeat(u32 *seats, u32 seat);
-static void PkwdBriefingAudience_HideEmptySeats(PkwdBriefingAudience *audience, u32 seats);
-static u32 PkwdBriefingAudience_PickSeats(PkwdBriefingAudience *audience, s32 count);
-static void PkwdBriefingAudience_SetDelays(PkwdBriefingAudience *audience, u32 seats);
-static void PkwdBriefing_InitAudience(PkwdBriefingWork *wk, BOOL pickSeats, HeapID heapId);
-static void PkwdBriefingAudience_SetVisible(PkwdBriefingAudience *audience, s32 seat, BOOL visible);
-static void PkwdBriefingAudience_SetSequence(PkwdBriefingAudience *audience, s32 seat, u32 sequence);
-static void PkwdBriefingAudience_SetAllSequences(PkwdBriefingAudience *audience, u32 sequence, u32 seats);
-static void PkwdBriefingAudience_PlaySE(u32 count, s32 sequence);
-static void PkwdBriefingAudience_LoadPalettes(PkwdBriefingAudience *audience, HeapID heapId);
-static void PkwdBriefingAudience_FreePalettes(PkwdBriefingAudience *audience);
-static void PkwdBriefingAudience_SetPalettes(PkwdBriefingAudience *audience, s32 frame);
-static void PkwdBriefingAudience_UpdatePalettes(PkwdBriefingAudience *audience);
-static void PkwdBriefingAudience_SetPattern(PkwdBriefingAudience *audience, s32 pattern);
-static s32 PkwdBriefingAudience_PickPattern(PkwdBriefingAudience *audience, s32 pattern);
-static u32 PkwdBriefingAudience_Random(PkwdBriefingAudience *audience, u32 max);
-static void PkwdBriefing_UpdateAudience(PkwdBriefingWork *wk);
-static void PkwdBriefing_RunCredits(PkwdBriefingWork *wk);
-static void PkwdBriefing_React(PkwdBriefingWork *wk, BtlSetup *setup);
-static void PkwdBriefing_CheckCreditsEnd(PkwdBriefingWork *wk);
-static void PkwdBriefingText_ShowCreditsWindows(PkwdBriefingText *text);
-static void PkwdBriefing_ScrollCredits(PkwdBriefingWork *wk, s32 scroll, u32 layout, HeapID heapId);
-static s32 PkwdBriefing_GetLineWait(PkwdBriefingWork *wk);
+static BOOL PokestarBriefing_Init(GameProc *proc, u32 *state, void *param, void *work);
+static void PokestarBriefing_CheckSkip(PokestarBriefingWork *wk);
+static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void PokestarBriefing_GetParties(PokestarBriefingWork *wk);
+static void PokestarBriefing_FreeParties(PokestarBriefingWork *wk);
+static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL PokestarBriefing_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static void PokestarBriefing_ResetDisplay(void);
+static void PokestarBriefing_SetVRAM(void);
+static void PokestarBriefing_Update(PokestarBriefingWork *wk);
+static void PokestarBriefing_VBlank(TCB *tcb, void *data);
+static void PokestarBriefing_CreditsVBlank(TCB *tcb, void *data);
+static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId);
+static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId);
+static void PokestarBriefingSystem_Update(PokestarBriefingSystem *system, HeapID heapId);
+static void PokestarBriefingSystem_Free(PokestarBriefingSystem *system);
+static void PokestarBriefingText_InitBG(PokestarBriefingText *text, s32 movie, HeapID heapId);
+static void PokestarBriefingText_LoadCreditsBG(PokestarBriefingText *text, HeapID heapId, u32 layout);
+static void PokestarBriefingText_LoadCreditsScreen(PokestarBriefingText *text, HeapID heapId, u32 layout);
+static void PokestarBriefingText_LoadCreditsEndScreen(PokestarBriefingText *text, HeapID heapId);
+static void PokestarBriefingText_FreeBG(PokestarBriefingText *text);
+static void PokestarBriefingText_LoadBriefing(PokestarBriefingText *text, s32 movie, PlayerInfo *playerInfo,
+                                              HeapID heapId);
+static void PokestarBriefingText_FreeBriefing(PokestarBriefingText *text);
+static void PokestarBriefingText_SwapCredits(PokestarBriefingText *text, s32 a, s32 b);
+static void PokestarBriefingText_SetStar(PokestarBriefingText *text, s32 level, s32 starLevel);
+static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, HeapID heapId);
+static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarBriefingText *text, s32 movie,
+                                         HeapID heapId);
+static void PokestarBriefingText_FreeCredits(PokestarBriefingText *text);
+static void PokestarBriefingText_CreateBriefingWindows(PokestarBriefingText *text, HeapID heapId);
+static void PokestarBriefingText_FreeBriefingWindows(PokestarBriefingText *text);
+static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, StrBuf *strbuf, u32 rightAligned);
+static StrBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 line);
+static void PokestarBriefingText_PrintCredit(PokestarBriefingText *text, s32 window, u32 line, u32 rightAligned,
+                                             HeapID heapId);
+static void PokestarBriefingText_CreateCreditsWindows(PokestarBriefingText *text, HeapID heapId, u32 layout);
+static void PokestarBriefingText_FreeCreditsWindows(PokestarBriefingText *text);
+static void PokestarBriefingSet_Init(PokestarBriefingSet *set, HeapID heapId, s32 movie);
+static void PokestarBriefingSet_StepCamera(PokestarBriefingSet *set, HeapID heapId);
+static void PokestarBriefingSet_Draw(PokestarBriefingSet *set, HeapID heapId, int movie);
+static void PokestarBriefingSet_Free(PokestarBriefingSet *set);
+static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *clact, HeapID heapId);
+static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *clact, HeapID heapId);
+static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *clact);
+static void PokestarBriefing_RunBriefing(PokestarBriefingWork *wk);
+static void PokestarBriefing_InitWindow(void);
+static void PokestarBriefing_SetCreditsWindow(u32 side);
+static void PokestarBriefingText_PrintLine(PokestarBriefingText *text, s32 line, u32 sex);
+static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex);
+static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *wk);
+static void PokestarBriefingAudience_Init(PokestarBriefingAudience *audience, HeapID heapId);
+static void PokestarBriefingAudience_Free(PokestarBriefingAudience *audience);
+static u32 PokestarBriefingAudience_IsSeatTaken(u32 seats, u32 seat);
+static void PokestarBriefingAudience_TakeSeat(u32 *seats, u32 seat);
+static void PokestarBriefingAudience_HideEmptySeats(PokestarBriefingAudience *audience, u32 seats);
+static u32 PokestarBriefingAudience_PickSeats(PokestarBriefingAudience *audience, s32 count);
+static void PokestarBriefingAudience_SetDelays(PokestarBriefingAudience *audience, u32 seats);
+static void PokestarBriefing_InitAudience(PokestarBriefingWork *wk, BOOL pickSeats, HeapID heapId);
+static void PokestarBriefingAudience_SetVisible(PokestarBriefingAudience *audience, s32 seat, BOOL visible);
+static void PokestarBriefingAudience_SetSequence(PokestarBriefingAudience *audience, s32 seat, u32 sequence);
+static void PokestarBriefingAudience_SetAllSequences(PokestarBriefingAudience *audience, u32 sequence, u32 seats);
+static void PokestarBriefingAudience_PlaySE(u32 count, s32 sequence);
+static void PokestarBriefingAudience_LoadPalettes(PokestarBriefingAudience *audience, HeapID heapId);
+static void PokestarBriefingAudience_FreePalettes(PokestarBriefingAudience *audience);
+static void PokestarBriefingAudience_SetPalettes(PokestarBriefingAudience *audience, s32 frame);
+static void PokestarBriefingAudience_UpdatePalettes(PokestarBriefingAudience *audience);
+static void PokestarBriefingAudience_SetPattern(PokestarBriefingAudience *audience, s32 pattern);
+static s32 PokestarBriefingAudience_PickPattern(PokestarBriefingAudience *audience, s32 pattern);
+static u32 PokestarBriefingAudience_Random(PokestarBriefingAudience *audience, u32 max);
+static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *wk);
+static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk);
+static void PokestarBriefing_React(PokestarBriefingWork *wk, BtlSetup *setup);
+static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *wk);
+static void PokestarBriefingText_ShowCreditsWindows(PokestarBriefingText *text);
+static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *wk, s32 scroll, u32 layout, HeapID heapId);
+static s32 PokestarBriefing_GetLineWait(PokestarBriefingWork *wk);
 
 // MWCC sorts a file's data by size with a heapsort, which leaves objects of one size in an order that depends on
 // where every object is declared. The declarations below are in an order that gives the ROM's layout, found by
 // search: the sets' resources, animations and actors each together and in the movies' order, and the other tables
 // around them where the sort needs them
-const GameProcFunctions PKWD_BRIEFING_PROC_FUNCTIONS = {
-    PkwdBriefing_Init,
-    PkwdBriefing_Main,
-    PkwdBriefing_Exit,
+const GameProcFunctions POKESTAR_BRIEFING_PROC_FUNCTIONS = {
+    PokestarBriefing_Init,
+    PokestarBriefing_Main,
+    PokestarBriefing_Exit,
 };
 
-const GameProcFunctions PKWD_BRIEFING_CREDITS_PROC_FUNCTIONS = {
-    PkwdBriefing_Init,
-    PkwdBriefing_CreditsMain,
-    PkwdBriefing_Exit,
+const GameProcFunctions POKESTAR_BRIEFING_CREDITS_PROC_FUNCTIONS = {
+    PokestarBriefing_Init,
+    PokestarBriefing_CreditsMain,
+    PokestarBriefing_Exit,
 };
 
 // The lines of the credits for each layout. The windows are 15 tiles wide
 // clang-format off
-static const PkwdBriefingCreditsLine sPkwdBriefingCreditsBoth[] = {
+static const PokestarBriefingCreditsLine sPokestarBriefingCreditsBoth[] = {
     { 0, 1, 0, TRUE },
     { 12, 17, 3, FALSE },
     { 1, 1, 0, TRUE },
@@ -467,10 +470,10 @@ static const PkwdBriefingCreditsLine sPkwdBriefingCreditsBoth[] = {
 // clang-format on
 
 // The frames of the palettes that the steps of each pattern show
-static const s16 sPkwdBriefingPatternFrames0[] = { 1, 2, 1, 0 };
+static const s16 sPokestarBriefingPatternFrames0[] = { 1, 2, 1, 0 };
 
 // clang-format off
-static const PkwdBriefingCreditsLine sPkwdBriefingCreditsRight[] = {
+static const PokestarBriefingCreditsLine sPokestarBriefingCreditsRight[] = {
     { 0, 1, 2, FALSE },
     { 12, 2, 3, FALSE },
     { 1, 1, 2, FALSE },
@@ -514,7 +517,7 @@ static const PkwdBriefingCreditsLine sPkwdBriefingCreditsRight[] = {
 // clang-format on
 
 // clang-format off
-static const PkwdBriefingCreditsLine sPkwdBriefingCreditsLeft[] = {
+static const PokestarBriefingCreditsLine sPokestarBriefingCreditsLeft[] = {
     { 0, 16, 2, FALSE },
     { 12, 17, 3, FALSE },
     { 1, 16, 2, FALSE },
@@ -557,50 +560,53 @@ static const PkwdBriefingCreditsLine sPkwdBriefingCreditsLeft[] = {
 
 // clang-format on
 
-static const BGSysLCDConfig sPkwdBriefingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const BGSysLCDConfig sPokestarBriefingLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                           GX_BG0_AS_3D };
 
 // BGs 2 and 3: the second BG of the text, and the frame around the set
-static const BGSetup sPkwdBriefingText2BGSetup = { 0,
-                                                   0,
-                                                   0x1000,
-                                                   0,
-                                                   BGRES_256x512,
-                                                   GX_BG_COLORMODE_16,
-                                                   GX_BG_SCRBASE(0x1000),
-                                                   GX_BG_CHARBASE(0x18000),
-                                                   0x8000,
-                                                   GX_BG_EXTPLTT_01,
-                                                   1,
-                                                   GX_BG_AREAOVER_XLU,
-                                                   0 };
+static const BGSetup sPokestarBriefingText2BGSetup = { 0,
+                                                       0,
+                                                       0x1000,
+                                                       0,
+                                                       BGRES_256x512,
+                                                       GX_BG_COLORMODE_16,
+                                                       GX_BG_SCRBASE(0x1000),
+                                                       GX_BG_CHARBASE(0x18000),
+                                                       0x8000,
+                                                       GX_BG_EXTPLTT_01,
+                                                       1,
+                                                       GX_BG_AREAOVER_XLU,
+                                                       0 };
 
-static const BGSetup sPkwdBriefingFrameBGSetup = { 0,
-                                                   0,
-                                                   0x800,
-                                                   0,
-                                                   BGRES_256x256,
-                                                   GX_BG_COLORMODE_16,
-                                                   GX_BG_SCRBASE(0x2000),
-                                                   GX_BG_CHARBASE(0x8000),
-                                                   0x8000,
-                                                   GX_BG_EXTPLTT_01,
-                                                   2,
-                                                   GX_BG_AREAOVER_XLU,
-                                                   0 };
+static const BGSetup sPokestarBriefingFrameBGSetup = { 0,
+                                                       0,
+                                                       0x800,
+                                                       0,
+                                                       BGRES_256x256,
+                                                       GX_BG_COLORMODE_16,
+                                                       GX_BG_SCRBASE(0x2000),
+                                                       GX_BG_CHARBASE(0x8000),
+                                                       0x8000,
+                                                       GX_BG_EXTPLTT_01,
+                                                       2,
+                                                       GX_BG_AREAOVER_XLU,
+                                                       0 };
 
 // The screen of the credits' frame for each layout
-static const u32 sPkwdBriefingCreditsScreens[CREDITS_LAYOUT_COUNT] = { 25, 26, 27 };
+static const u32 sPokestarBriefingCreditsScreens[CREDITS_LAYOUT_COUNT] = { 25, 26, 27 };
 
 // The screen that a layout with the credits on one side changes to at their end
-static const u32 sPkwdBriefingCreditsSideScreens[CREDITS_LAYOUT_COUNT] = { 0, 23, 24 };
+static const u32 sPokestarBriefingCreditsSideScreens[CREDITS_LAYOUT_COUNT] = { 0, 23, 24 };
 
-static const s16 sPkwdBriefingPatternFrames2[] = { 1, 0 };
+static const s16 sPokestarBriefingPatternFrames2[] = { 1, 0 };
 
 // The patterns of the audience's palette animation
-static const PkwdBriefingPattern sPkwdBriefingPatterns[AUDIENCE_PATTERN_COUNT] = { { 4, 4 }, { 4, 4 }, { 2, 2 } };
+static const PokestarBriefingPattern sPokestarBriefingPatterns[AUDIENCE_PATTERN_COUNT] = { { 4, 4 },
+                                                                                           { 4, 4 },
+                                                                                           { 2, 2 } };
 
 // The sounds of the audience's reactions, by animation, for a small audience and a large one
-static const u32 sPkwdBriefingAudienceSE[][2] = {
+static const u32 sPokestarBriefingAudienceSE[][2] = {
     { 0, 0 },
     { SEQ_SE_SW_PKWOOD_AUD_03, SEQ_SE_SW_PKWOOD_AUD_03 },
     { SEQ_SE_SW_PKWOOD_AUD_07, SEQ_SE_SW_PKWOOD_AUD_08 },
@@ -614,7 +620,7 @@ static const u32 sPkwdBriefingAudienceSE[][2] = {
 
 // What each line of the credits reads
 // clang-format off
-static const u32 sPkwdBriefingCreditSources[] = {
+static const u32 sPokestarBriefingCreditSources[] = {
     SOURCE_PLAYER_ROLE,       CREDIT_MOVIE + 1,         SOURCE_ACTOR_NAME,        CREDIT_MOVIE + 0,
     CREDIT_MOVIE + 4,         CREDIT_MOVIE + 6,         CREDIT_MOVIE + 8,         CREDIT_MOVIE + 10,
     CREDIT_MOVIE + 12,        CREDIT_VFX,               CREDIT_SCREENPLAY,        CREDIT_DIRECTOR,
@@ -629,350 +635,350 @@ static const u32 sPkwdBriefingCreditSources[] = {
 // clang-format on
 
 // BG 5, the seats
-static const BGSetup sPkwdBriefingSeatsBGSetup = { 0,
-                                                   0,
-                                                   0x800,
-                                                   0,
-                                                   BGRES_256x256,
-                                                   GX_BG_COLORMODE_16,
-                                                   GX_BG_SCRBASE(0x0000),
-                                                   GX_BG_CHARBASE(0x4000),
-                                                   0x4000,
-                                                   GX_BG_EXTPLTT_01,
-                                                   1,
-                                                   GX_BG_AREAOVER_XLU,
-                                                   0 };
+static const BGSetup sPokestarBriefingSeatsBGSetup = { 0,
+                                                       0,
+                                                       0x800,
+                                                       0,
+                                                       BGRES_256x256,
+                                                       GX_BG_COLORMODE_16,
+                                                       GX_BG_SCRBASE(0x0000),
+                                                       GX_BG_CHARBASE(0x4000),
+                                                       0x4000,
+                                                       GX_BG_EXTPLTT_01,
+                                                       1,
+                                                       GX_BG_AREAOVER_XLU,
+                                                       0 };
 
 // What every member of the audience starts from
-static const ClActorSetup sPkwdBriefingAudienceSetup = { 0, 0, AUDIENCE_SIT, 2, 0 };
+static const ClActorSetup sPokestarBriefingAudienceSetup = { 0, 0, AUDIENCE_SIT, 2, 0 };
 
-static const BGSysVRAMConfig sPkwdBriefingVRAMConfig = {
+static const BGSysVRAMConfig sPokestarBriefingVRAMConfig = {
     GX_VRAM_BG_128_D,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_NONE,  GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_0123_E,  GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
 // The sets: the model and the animation of each, the animation of its actor, and the actor
-static const G3DSceneResourceSetup sPkwdBriefingSet00Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet00Resources[] = {
     { ARCID_BTLV, 141, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 146, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet01Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet01Resources[] = {
     { ARCID_BTLV, 205, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 209, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet02Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet02Resources[] = {
     { ARCID_BTLV, 313, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 316, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet03Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet03Resources[] = {
     { ARCID_BTLV, 273, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 278, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet04Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet04Resources[] = {
     { ARCID_BTLV, 189, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 193, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet05Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet05Resources[] = {
     { ARCID_BTLV, 293, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 298, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet06Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet06Resources[] = {
     { ARCID_BTLV, 314, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 317, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet07Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet07Resources[] = {
     { ARCID_BTLV, 161, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 166, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet08Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet08Resources[] = {
     { ARCID_BTLV, 189, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 193, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet09Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet09Resources[] = {
     { ARCID_BTLV, 122, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 127, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet10Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet10Resources[] = {
     { ARCID_BTLV, 207, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 211, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet11Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet11Resources[] = {
     { ARCID_BTLV, 181, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 183, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet12Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet12Resources[] = {
     { ARCID_BTLV, 191, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 195, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet13Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet13Resources[] = {
     { ARCID_BTLV, 163, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 168, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet14Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet14Resources[] = {
     { ARCID_BTLV, 142, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 147, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet15Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet15Resources[] = {
     { ARCID_BTLV, 141, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 146, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet16Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet16Resources[] = {
     { ARCID_BTLV, 253, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 258, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet17Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet17Resources[] = {
     { ARCID_BTLV, 237, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 241, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet18Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet18Resources[] = {
     { ARCID_BTLV, 239, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 243, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet19Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet19Resources[] = {
     { ARCID_BTLV, 294, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 299, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet20Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet20Resources[] = {
     { ARCID_BTLV, 295, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 300, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet21Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet21Resources[] = {
     { ARCID_BTLV, 223, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 227, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet22Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet22Resources[] = {
     { ARCID_BTLV, 257, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 262, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet23Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet23Resources[] = {
     { ARCID_BTLV, 276, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 281, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet24Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet24Resources[] = {
     { ARCID_BTLV, 273, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 278, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet25Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet25Resources[] = {
     { ARCID_BTLV, 274, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 279, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet26Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet26Resources[] = {
     { ARCID_BTLV, 255, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 260, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet27Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet27Resources[] = {
     { ARCID_BTLV, 296, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 301, 0, G3D_SCENE_RES_ARCSYS },
 };
-static const G3DSceneResourceSetup sPkwdBriefingSet28Resources[] = {
+static const G3DSceneResourceSetup sPokestarBriefingSet28Resources[] = {
     { ARCID_BTLV, 125, 0, G3D_SCENE_RES_ARCSYS },
     { ARCID_BTLV, 130, 0, G3D_SCENE_RES_ARCSYS },
 };
 
-static const G3DSceneAnimationSetup sPkwdBriefingSet00Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet01Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet02Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet03Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet04Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet05Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet06Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet07Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet08Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet09Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet10Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet11Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet12Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet13Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet14Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet15Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet16Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet17Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet18Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet19Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet20Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet21Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet22Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet23Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet24Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet25Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet26Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet27Anims[] = { { 1, 0 } };
-static const G3DSceneAnimationSetup sPkwdBriefingSet28Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet00Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet01Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet02Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet03Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet04Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet05Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet06Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet07Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet08Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet09Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet10Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet11Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet12Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet13Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet14Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet15Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet16Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet17Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet18Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet19Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet20Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet21Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet22Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet23Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet24Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet25Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet26Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet27Anims[] = { { 1, 0 } };
+static const G3DSceneAnimationSetup sPokestarBriefingSet28Anims[] = { { 1, 0 } };
 
-static const G3DSceneActorSetup sPkwdBriefingSet00Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet00Anims, NELEMS(sPkwdBriefingSet00Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet00Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet00Anims, NELEMS(sPokestarBriefingSet00Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet01Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet01Anims, NELEMS(sPkwdBriefingSet01Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet01Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet01Anims, NELEMS(sPokestarBriefingSet01Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet02Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet02Anims, NELEMS(sPkwdBriefingSet02Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet02Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet02Anims, NELEMS(sPokestarBriefingSet02Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet03Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet03Anims, NELEMS(sPkwdBriefingSet03Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet03Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet03Anims, NELEMS(sPokestarBriefingSet03Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet04Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet04Anims, NELEMS(sPkwdBriefingSet04Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet04Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet04Anims, NELEMS(sPokestarBriefingSet04Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet05Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet05Anims, NELEMS(sPkwdBriefingSet05Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet05Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet05Anims, NELEMS(sPokestarBriefingSet05Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet06Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet06Anims, NELEMS(sPkwdBriefingSet06Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet06Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet06Anims, NELEMS(sPokestarBriefingSet06Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet07Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet07Anims, NELEMS(sPkwdBriefingSet07Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet07Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet07Anims, NELEMS(sPokestarBriefingSet07Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet08Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet08Anims, NELEMS(sPkwdBriefingSet08Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet08Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet08Anims, NELEMS(sPokestarBriefingSet08Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet09Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet09Anims, NELEMS(sPkwdBriefingSet09Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet09Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet09Anims, NELEMS(sPokestarBriefingSet09Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet10Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet10Anims, NELEMS(sPkwdBriefingSet10Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet10Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet10Anims, NELEMS(sPokestarBriefingSet10Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet11Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet11Anims, NELEMS(sPkwdBriefingSet11Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet11Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet11Anims, NELEMS(sPokestarBriefingSet11Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet12Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet12Anims, NELEMS(sPkwdBriefingSet12Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet12Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet12Anims, NELEMS(sPokestarBriefingSet12Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet13Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet13Anims, NELEMS(sPkwdBriefingSet13Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet13Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet13Anims, NELEMS(sPokestarBriefingSet13Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet14Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet14Anims, NELEMS(sPkwdBriefingSet14Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet14Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet14Anims, NELEMS(sPokestarBriefingSet14Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet15Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet15Anims, NELEMS(sPkwdBriefingSet15Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet15Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet15Anims, NELEMS(sPokestarBriefingSet15Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet16Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet16Anims, NELEMS(sPkwdBriefingSet16Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet16Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet16Anims, NELEMS(sPokestarBriefingSet16Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet17Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet17Anims, NELEMS(sPkwdBriefingSet17Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet17Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet17Anims, NELEMS(sPokestarBriefingSet17Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet18Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet18Anims, NELEMS(sPkwdBriefingSet18Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet18Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet18Anims, NELEMS(sPokestarBriefingSet18Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet19Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet19Anims, NELEMS(sPkwdBriefingSet19Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet19Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet19Anims, NELEMS(sPokestarBriefingSet19Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet20Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet20Anims, NELEMS(sPkwdBriefingSet20Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet20Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet20Anims, NELEMS(sPokestarBriefingSet20Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet21Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet21Anims, NELEMS(sPkwdBriefingSet21Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet21Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet21Anims, NELEMS(sPokestarBriefingSet21Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet22Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet22Anims, NELEMS(sPkwdBriefingSet22Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet22Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet22Anims, NELEMS(sPokestarBriefingSet22Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet23Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet23Anims, NELEMS(sPkwdBriefingSet23Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet23Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet23Anims, NELEMS(sPokestarBriefingSet23Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet24Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet24Anims, NELEMS(sPkwdBriefingSet24Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet24Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet24Anims, NELEMS(sPokestarBriefingSet24Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet25Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet25Anims, NELEMS(sPkwdBriefingSet25Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet25Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet25Anims, NELEMS(sPokestarBriefingSet25Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet26Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet26Anims, NELEMS(sPkwdBriefingSet26Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet26Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet26Anims, NELEMS(sPokestarBriefingSet26Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet27Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet27Anims, NELEMS(sPkwdBriefingSet27Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet27Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet27Anims, NELEMS(sPokestarBriefingSet27Anims)
 };
-static const G3DSceneActorSetup sPkwdBriefingSet28Actor = {
-    0, 0, 0, 0, sPkwdBriefingSet28Anims, NELEMS(sPkwdBriefingSet28Anims)
+static const G3DSceneActorSetup sPokestarBriefingSet28Actor = {
+    0, 0, 0, 0, sPokestarBriefingSet28Anims, NELEMS(sPokestarBriefingSet28Anims)
 };
 
 // The set of each movie
-static const G3DSceneSetup sPkwdBriefingScenes[MOVIE_COUNT] = {
-    { sPkwdBriefingSet00Resources, NELEMS(sPkwdBriefingSet00Resources), &sPkwdBriefingSet00Actor, 1 },
-    { sPkwdBriefingSet01Resources, NELEMS(sPkwdBriefingSet01Resources), &sPkwdBriefingSet01Actor, 1 },
-    { sPkwdBriefingSet02Resources, NELEMS(sPkwdBriefingSet02Resources), &sPkwdBriefingSet02Actor, 1 },
-    { sPkwdBriefingSet03Resources, NELEMS(sPkwdBriefingSet03Resources), &sPkwdBriefingSet03Actor, 1 },
-    { sPkwdBriefingSet04Resources, NELEMS(sPkwdBriefingSet04Resources), &sPkwdBriefingSet04Actor, 1 },
-    { sPkwdBriefingSet05Resources, NELEMS(sPkwdBriefingSet05Resources), &sPkwdBriefingSet05Actor, 1 },
-    { sPkwdBriefingSet06Resources, NELEMS(sPkwdBriefingSet06Resources), &sPkwdBriefingSet06Actor, 1 },
-    { sPkwdBriefingSet07Resources, NELEMS(sPkwdBriefingSet07Resources), &sPkwdBriefingSet07Actor, 1 },
-    { sPkwdBriefingSet08Resources, NELEMS(sPkwdBriefingSet08Resources), &sPkwdBriefingSet08Actor, 1 },
-    { sPkwdBriefingSet07Resources, NELEMS(sPkwdBriefingSet07Resources), &sPkwdBriefingSet07Actor, 1 },
-    { sPkwdBriefingSet09Resources, NELEMS(sPkwdBriefingSet09Resources), &sPkwdBriefingSet09Actor, 1 },
-    { sPkwdBriefingSet08Resources, NELEMS(sPkwdBriefingSet08Resources), &sPkwdBriefingSet08Actor, 1 },
-    { sPkwdBriefingSet10Resources, NELEMS(sPkwdBriefingSet10Resources), &sPkwdBriefingSet10Actor, 1 },
-    { sPkwdBriefingSet08Resources, NELEMS(sPkwdBriefingSet08Resources), &sPkwdBriefingSet08Actor, 1 },
-    { sPkwdBriefingSet10Resources, NELEMS(sPkwdBriefingSet10Resources), &sPkwdBriefingSet10Actor, 1 },
-    { sPkwdBriefingSet03Resources, NELEMS(sPkwdBriefingSet03Resources), &sPkwdBriefingSet03Actor, 1 },
-    { sPkwdBriefingSet11Resources, NELEMS(sPkwdBriefingSet11Resources), &sPkwdBriefingSet11Actor, 1 },
-    { sPkwdBriefingSet12Resources, NELEMS(sPkwdBriefingSet12Resources), &sPkwdBriefingSet12Actor, 1 },
-    { sPkwdBriefingSet13Resources, NELEMS(sPkwdBriefingSet13Resources), &sPkwdBriefingSet13Actor, 1 },
-    { sPkwdBriefingSet14Resources, NELEMS(sPkwdBriefingSet14Resources), &sPkwdBriefingSet14Actor, 1 },
-    { sPkwdBriefingSet15Resources, NELEMS(sPkwdBriefingSet15Resources), &sPkwdBriefingSet15Actor, 1 },
-    { sPkwdBriefingSet16Resources, NELEMS(sPkwdBriefingSet16Resources), &sPkwdBriefingSet16Actor, 1 },
-    { sPkwdBriefingSet17Resources, NELEMS(sPkwdBriefingSet17Resources), &sPkwdBriefingSet17Actor, 1 },
-    { sPkwdBriefingSet18Resources, NELEMS(sPkwdBriefingSet18Resources), &sPkwdBriefingSet18Actor, 1 },
-    { sPkwdBriefingSet05Resources, NELEMS(sPkwdBriefingSet05Resources), &sPkwdBriefingSet05Actor, 1 },
-    { sPkwdBriefingSet19Resources, NELEMS(sPkwdBriefingSet19Resources), &sPkwdBriefingSet19Actor, 1 },
-    { sPkwdBriefingSet02Resources, NELEMS(sPkwdBriefingSet02Resources), &sPkwdBriefingSet02Actor, 1 },
-    { sPkwdBriefingSet08Resources, NELEMS(sPkwdBriefingSet08Resources), &sPkwdBriefingSet08Actor, 1 },
-    { sPkwdBriefingSet20Resources, NELEMS(sPkwdBriefingSet20Resources), &sPkwdBriefingSet20Actor, 1 },
-    { sPkwdBriefingSet21Resources, NELEMS(sPkwdBriefingSet21Resources), &sPkwdBriefingSet21Actor, 1 },
-    { sPkwdBriefingSet22Resources, NELEMS(sPkwdBriefingSet22Resources), &sPkwdBriefingSet22Actor, 1 },
-    { sPkwdBriefingSet23Resources, NELEMS(sPkwdBriefingSet23Resources), &sPkwdBriefingSet23Actor, 1 },
-    { sPkwdBriefingSet03Resources, NELEMS(sPkwdBriefingSet03Resources), &sPkwdBriefingSet03Actor, 1 },
-    { sPkwdBriefingSet24Resources, NELEMS(sPkwdBriefingSet24Resources), &sPkwdBriefingSet24Actor, 1 },
-    { sPkwdBriefingSet25Resources, NELEMS(sPkwdBriefingSet25Resources), &sPkwdBriefingSet25Actor, 1 },
-    { sPkwdBriefingSet26Resources, NELEMS(sPkwdBriefingSet26Resources), &sPkwdBriefingSet26Actor, 1 },
-    { sPkwdBriefingSet27Resources, NELEMS(sPkwdBriefingSet27Resources), &sPkwdBriefingSet27Actor, 1 },
-    { sPkwdBriefingSet27Resources, NELEMS(sPkwdBriefingSet27Resources), &sPkwdBriefingSet27Actor, 1 },
-    { sPkwdBriefingSet28Resources, NELEMS(sPkwdBriefingSet28Resources), &sPkwdBriefingSet28Actor, 1 },
-    { sPkwdBriefingSet07Resources, NELEMS(sPkwdBriefingSet07Resources), &sPkwdBriefingSet07Actor, 1 },
-    { sPkwdBriefingSet00Resources, NELEMS(sPkwdBriefingSet00Resources), &sPkwdBriefingSet00Actor, 1 },
+static const G3DSceneSetup sPokestarBriefingScenes[MOVIE_COUNT] = {
+    { sPokestarBriefingSet00Resources, NELEMS(sPokestarBriefingSet00Resources), &sPokestarBriefingSet00Actor, 1 },
+    { sPokestarBriefingSet01Resources, NELEMS(sPokestarBriefingSet01Resources), &sPokestarBriefingSet01Actor, 1 },
+    { sPokestarBriefingSet02Resources, NELEMS(sPokestarBriefingSet02Resources), &sPokestarBriefingSet02Actor, 1 },
+    { sPokestarBriefingSet03Resources, NELEMS(sPokestarBriefingSet03Resources), &sPokestarBriefingSet03Actor, 1 },
+    { sPokestarBriefingSet04Resources, NELEMS(sPokestarBriefingSet04Resources), &sPokestarBriefingSet04Actor, 1 },
+    { sPokestarBriefingSet05Resources, NELEMS(sPokestarBriefingSet05Resources), &sPokestarBriefingSet05Actor, 1 },
+    { sPokestarBriefingSet06Resources, NELEMS(sPokestarBriefingSet06Resources), &sPokestarBriefingSet06Actor, 1 },
+    { sPokestarBriefingSet07Resources, NELEMS(sPokestarBriefingSet07Resources), &sPokestarBriefingSet07Actor, 1 },
+    { sPokestarBriefingSet08Resources, NELEMS(sPokestarBriefingSet08Resources), &sPokestarBriefingSet08Actor, 1 },
+    { sPokestarBriefingSet07Resources, NELEMS(sPokestarBriefingSet07Resources), &sPokestarBriefingSet07Actor, 1 },
+    { sPokestarBriefingSet09Resources, NELEMS(sPokestarBriefingSet09Resources), &sPokestarBriefingSet09Actor, 1 },
+    { sPokestarBriefingSet08Resources, NELEMS(sPokestarBriefingSet08Resources), &sPokestarBriefingSet08Actor, 1 },
+    { sPokestarBriefingSet10Resources, NELEMS(sPokestarBriefingSet10Resources), &sPokestarBriefingSet10Actor, 1 },
+    { sPokestarBriefingSet08Resources, NELEMS(sPokestarBriefingSet08Resources), &sPokestarBriefingSet08Actor, 1 },
+    { sPokestarBriefingSet10Resources, NELEMS(sPokestarBriefingSet10Resources), &sPokestarBriefingSet10Actor, 1 },
+    { sPokestarBriefingSet03Resources, NELEMS(sPokestarBriefingSet03Resources), &sPokestarBriefingSet03Actor, 1 },
+    { sPokestarBriefingSet11Resources, NELEMS(sPokestarBriefingSet11Resources), &sPokestarBriefingSet11Actor, 1 },
+    { sPokestarBriefingSet12Resources, NELEMS(sPokestarBriefingSet12Resources), &sPokestarBriefingSet12Actor, 1 },
+    { sPokestarBriefingSet13Resources, NELEMS(sPokestarBriefingSet13Resources), &sPokestarBriefingSet13Actor, 1 },
+    { sPokestarBriefingSet14Resources, NELEMS(sPokestarBriefingSet14Resources), &sPokestarBriefingSet14Actor, 1 },
+    { sPokestarBriefingSet15Resources, NELEMS(sPokestarBriefingSet15Resources), &sPokestarBriefingSet15Actor, 1 },
+    { sPokestarBriefingSet16Resources, NELEMS(sPokestarBriefingSet16Resources), &sPokestarBriefingSet16Actor, 1 },
+    { sPokestarBriefingSet17Resources, NELEMS(sPokestarBriefingSet17Resources), &sPokestarBriefingSet17Actor, 1 },
+    { sPokestarBriefingSet18Resources, NELEMS(sPokestarBriefingSet18Resources), &sPokestarBriefingSet18Actor, 1 },
+    { sPokestarBriefingSet05Resources, NELEMS(sPokestarBriefingSet05Resources), &sPokestarBriefingSet05Actor, 1 },
+    { sPokestarBriefingSet19Resources, NELEMS(sPokestarBriefingSet19Resources), &sPokestarBriefingSet19Actor, 1 },
+    { sPokestarBriefingSet02Resources, NELEMS(sPokestarBriefingSet02Resources), &sPokestarBriefingSet02Actor, 1 },
+    { sPokestarBriefingSet08Resources, NELEMS(sPokestarBriefingSet08Resources), &sPokestarBriefingSet08Actor, 1 },
+    { sPokestarBriefingSet20Resources, NELEMS(sPokestarBriefingSet20Resources), &sPokestarBriefingSet20Actor, 1 },
+    { sPokestarBriefingSet21Resources, NELEMS(sPokestarBriefingSet21Resources), &sPokestarBriefingSet21Actor, 1 },
+    { sPokestarBriefingSet22Resources, NELEMS(sPokestarBriefingSet22Resources), &sPokestarBriefingSet22Actor, 1 },
+    { sPokestarBriefingSet23Resources, NELEMS(sPokestarBriefingSet23Resources), &sPokestarBriefingSet23Actor, 1 },
+    { sPokestarBriefingSet03Resources, NELEMS(sPokestarBriefingSet03Resources), &sPokestarBriefingSet03Actor, 1 },
+    { sPokestarBriefingSet24Resources, NELEMS(sPokestarBriefingSet24Resources), &sPokestarBriefingSet24Actor, 1 },
+    { sPokestarBriefingSet25Resources, NELEMS(sPokestarBriefingSet25Resources), &sPokestarBriefingSet25Actor, 1 },
+    { sPokestarBriefingSet26Resources, NELEMS(sPokestarBriefingSet26Resources), &sPokestarBriefingSet26Actor, 1 },
+    { sPokestarBriefingSet27Resources, NELEMS(sPokestarBriefingSet27Resources), &sPokestarBriefingSet27Actor, 1 },
+    { sPokestarBriefingSet27Resources, NELEMS(sPokestarBriefingSet27Resources), &sPokestarBriefingSet27Actor, 1 },
+    { sPokestarBriefingSet28Resources, NELEMS(sPokestarBriefingSet28Resources), &sPokestarBriefingSet28Actor, 1 },
+    { sPokestarBriefingSet07Resources, NELEMS(sPokestarBriefingSet07Resources), &sPokestarBriefingSet07Actor, 1 },
+    { sPokestarBriefingSet00Resources, NELEMS(sPokestarBriefingSet00Resources), &sPokestarBriefingSet00Actor, 1 },
 };
 
 // BG 6, the info window
-static const BGSetup sPkwdBriefingInfoBGSetup = { 0,
-                                                  0,
-                                                  0x800,
-                                                  0,
-                                                  BGRES_256x256,
-                                                  GX_BG_COLORMODE_16,
-                                                  GX_BG_SCRBASE(0x1000),
-                                                  GX_BG_CHARBASE(0x4000),
-                                                  0x4000,
-                                                  GX_BG_EXTPLTT_01,
-                                                  0,
-                                                  GX_BG_AREAOVER_XLU,
-                                                  0 };
+static const BGSetup sPokestarBriefingInfoBGSetup = { 0,
+                                                      0,
+                                                      0x800,
+                                                      0,
+                                                      BGRES_256x256,
+                                                      GX_BG_COLORMODE_16,
+                                                      GX_BG_SCRBASE(0x1000),
+                                                      GX_BG_CHARBASE(0x4000),
+                                                      0x4000,
+                                                      GX_BG_EXTPLTT_01,
+                                                      0,
+                                                      GX_BG_AREAOVER_XLU,
+                                                      0 };
 
-static const SRTMatrix sPkwdBriefingSetMatrix = {
+static const SRTMatrix sPokestarBriefingSetMatrix = {
     { 0, 0, 0 },
     { FX32_ONE, FX32_ONE, FX32_ONE },
     { FX32_ONE, 0, 0, 0, FX32_ONE, 0, 0, 0, FX32_ONE },
 };
 
-static const VecFx32 sPkwdBriefingCameraTarget = { 0, 0x299a, 0 };
+static const VecFx32 sPokestarBriefingCameraTarget = { 0, 0x299a, 0 };
 
-static const s16 sPkwdBriefingPatternFrames1[] = { 0, 0, 0, 0 };
+static const s16 sPokestarBriefingPatternFrames1[] = { 0, 0, 0, 0 };
 
-static const LightSetup sPkwdBriefingLights[] = {
+static const LightSetup sPokestarBriefingLights[] = {
     { 0, { { 4095, -2047, -4095 }, GX_RGB(31, 31, 31) } },
     { 1, { { -4095, -4095, -4095 }, GX_RGB(31, 31, 31) } },
     { 2, { { -4095, -4095, -4095 }, GX_RGB(31, 31, 31) } },
     { 3, { { -4095, -4095, -4095 }, GX_RGB(31, 31, 31) } },
 };
 
-static const LightSetupList sPkwdBriefingLightList = { sPkwdBriefingLights, NELEMS(sPkwdBriefingLights) };
+static const LightSetupList sPokestarBriefingLightList = { sPokestarBriefingLights, NELEMS(sPokestarBriefingLights) };
 
-static const VecFx32 sPkwdBriefingCameraPos = { 0x6b33, 0x6b33, 0xc4cd };
+static const VecFx32 sPokestarBriefingCameraPosition = { 0x6b33, 0x6b33, 0xc4cd };
 
-static const VecFx32 sPkwdBriefingCameraUp = { 0, FX32_ONE, 0 };
+static const VecFx32 sPokestarBriefingCameraUp = { 0, FX32_ONE, 0 };
 
 // clang-format off
-static const PkwdBriefingSeat sPkwdBriefingSeats[SEAT_COUNT] = {
+static const PokestarBriefingSeat sPokestarBriefingSeats[SEAT_COUNT] = {
     { 32, 104, 3 },
     { 80, 104, 3 },
     { 128, 104, 3 },
@@ -999,45 +1005,45 @@ static const PkwdBriefingSeat sPkwdBriefingSeats[SEAT_COUNT] = {
 
 // clang-format on
 
-static const s16 *sPkwdBriefingPatternFrames[AUDIENCE_PATTERN_COUNT] = {
-    sPkwdBriefingPatternFrames0,
-    sPkwdBriefingPatternFrames1,
-    sPkwdBriefingPatternFrames2,
+static const s16 *sPokestarBriefingPatternFrames[AUDIENCE_PATTERN_COUNT] = {
+    sPokestarBriefingPatternFrames0,
+    sPokestarBriefingPatternFrames1,
+    sPokestarBriefingPatternFrames2,
 };
 
 // BG 1, the text
-static const BGSetup sPkwdBriefingTextBGSetup = { 0,
-                                                  0,
-                                                  0x1000,
-                                                  0,
-                                                  BGRES_256x512,
-                                                  GX_BG_COLORMODE_16,
-                                                  GX_BG_SCRBASE(0x0000),
-                                                  GX_BG_CHARBASE(0x10000),
-                                                  0x8000,
-                                                  GX_BG_EXTPLTT_01,
-                                                  0,
-                                                  GX_BG_AREAOVER_XLU,
-                                                  0 };
+static const BGSetup sPokestarBriefingTextBGSetup = { 0,
+                                                      0,
+                                                      0x1000,
+                                                      0,
+                                                      BGRES_256x512,
+                                                      GX_BG_COLORMODE_16,
+                                                      GX_BG_SCRBASE(0x0000),
+                                                      GX_BG_CHARBASE(0x10000),
+                                                      0x8000,
+                                                      GX_BG_EXTPLTT_01,
+                                                      0,
+                                                      GX_BG_AREAOVER_XLU,
+                                                      0 };
 
-static BOOL PkwdBriefing_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdBriefingParam *briefingParam = param;
-    PkwdBriefingWork *wk;
+static BOOL PokestarBriefing_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarBriefingParam *briefingParam = param;
+    PokestarBriefingWork *wk;
 
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_PKWD_BRIEFING, 0x120000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PkwdBriefingWork), HEAPID_PKWD_BRIEFING);
-    MI_CpuFill8(wk, 0, sizeof(PkwdBriefingWork));
-    wk->heapId = HEAPID_PKWD_BRIEFING;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKESTAR_BRIEFING, 0x120000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(PokestarBriefingWork), HEAPID_POKESTAR_BRIEFING);
+    MI_CpuFill8(wk, 0, sizeof(PokestarBriefingWork));
+    wk->heapId = HEAPID_POKESTAR_BRIEFING;
     wk->param = briefingParam;
     briefingParam->skip = FALSE;
     wk->sex = getTrainerGender(wk->param->playerInfo);
-    wk->lineWait = PkwdBriefing_GetLineWait(wk);
+    wk->lineWait = PokestarBriefing_GetLineWait(wk);
     GFL_OvlLoad(OVERLAY_ID(168));
     return TRUE;
 }
 
 // Ends the screen when the B Button is pressed
-static void PkwdBriefing_CheckSkip(PkwdBriefingWork *wk) {
+static void PokestarBriefing_CheckSkip(PokestarBriefingWork *wk) {
     if (wk->param->noSkip == FALSE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
         wk->state = STATE_WAIT_VOICE;
         wk->param->skip = TRUE;
@@ -1045,27 +1051,27 @@ static void PkwdBriefing_CheckSkip(PkwdBriefingWork *wk) {
     }
 }
 
-static BOOL PkwdBriefing_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdBriefingWork *wk = work;
+static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarBriefingWork *wk = work;
 
     switch (wk->state) {
     case STATE_INIT:
-        PkwdBriefing_ResetDisplay();
-        PkwdBriefing_SetVRAM();
-        PkwdBriefing_InitWindow();
+        PokestarBriefing_ResetDisplay();
+        PokestarBriefing_SetVRAM();
+        PokestarBriefing_InitWindow();
         wk->state = STATE_LOAD;
         break;
     case STATE_LOAD:
-        PkwdBriefing_GetParties(wk);
-        PkwdBriefingSystem_Init(&wk->system, wk, wk->heapId);
-        PkwdBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
-        PkwdBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
-        PkwdBriefingClAct_Init(&wk->clact, wk->heapId);
-        PkwdBriefing_InitAudience(wk, TRUE, wk->heapId);
-        PkwdBriefingText_LoadBriefing(&wk->text, wk->param->movie, wk->param->playerInfo, wk->heapId);
-        PkwdBriefingText_CreateBriefingWindows(&wk->text, wk->heapId);
-        PkwdBriefingText_CountLines(&wk->text, wk->sex);
-        PkwdBriefingText_PrintLine(&wk->text, 0, wk->sex);
+        PokestarBriefing_GetParties(wk);
+        PokestarBriefingSystem_Init(&wk->system, wk, wk->heapId);
+        PokestarBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
+        PokestarBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
+        PokestarBriefingCellActor_Init(&wk->clact, wk->heapId);
+        PokestarBriefing_InitAudience(wk, TRUE, wk->heapId);
+        PokestarBriefingText_LoadBriefing(&wk->text, wk->param->movie, wk->param->playerInfo, wk->heapId);
+        PokestarBriefingText_CreateBriefingWindows(&wk->text, wk->heapId);
+        PokestarBriefingText_CountLines(&wk->text, wk->sex);
+        PokestarBriefingText_PrintLine(&wk->text, 0, wk->sex);
         InfoWin_Init(6, 15, wk->param->gameData, wk->heapId);
         GFL_NetSetIconScreen(FALSE, wk->heapId);
         GFL_FadeSet(3, 16, 0, 2);
@@ -1076,40 +1082,40 @@ static BOOL PkwdBriefing_Main(GameProc *proc, u32 *state, void *param, void *wor
         if (!GFL_FadeIsRunning()) {
             wk->state = STATE_RUN;
         }
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_RUN:
-        PkwdBriefing_Update(wk);
-        PkwdBriefing_CheckSkip(wk);
-        PkwdBriefing_RunBriefing(wk);
+        PokestarBriefing_Update(wk);
+        PokestarBriefing_CheckSkip(wk);
+        PokestarBriefing_RunBriefing(wk);
         break;
     case STATE_WAIT_VOICE:
         if (!PokeVoice_IsPlaying(wk->voice)) {
             wk->state = STATE_FADE_OUT;
         }
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 2);
         wk->state = STATE_WAIT_FADE_OUT;
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning() && !GFL_SndBGMIsFading()) {
             wk->state = STATE_FREE;
         }
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_FREE:
-        PkwdBriefingText_FreeBriefingWindows(&wk->text);
-        PkwdBriefingText_FreeBriefing(&wk->text);
-        PkwdBriefing_FreeParties(wk);
+        PokestarBriefingText_FreeBriefingWindows(&wk->text);
+        PokestarBriefingText_FreeBriefing(&wk->text);
+        PokestarBriefing_FreeParties(wk);
         InfoWin_Exit();
-        PkwdBriefingAudience_Free(&wk->audience);
-        PkwdBriefingClAct_Free(&wk->clact);
-        PkwdBriefingSet_Free(&wk->set);
-        PkwdBriefingText_FreeBG(&wk->text);
-        PkwdBriefingSystem_Free(&wk->system);
+        PokestarBriefingAudience_Free(&wk->audience);
+        PokestarBriefingCellActor_Free(&wk->clact);
+        PokestarBriefingSet_Free(&wk->set);
+        PokestarBriefingText_FreeBG(&wk->text);
+        PokestarBriefingSystem_Free(&wk->system);
         return TRUE;
     case STATE_DONE:
         return TRUE;
@@ -1118,44 +1124,44 @@ static BOOL PkwdBriefing_Main(GameProc *proc, u32 *state, void *param, void *wor
 }
 
 // Takes the parties of the movie's battle
-static void PkwdBriefing_GetParties(PkwdBriefingWork *wk) {
+static void PokestarBriefing_GetParties(PokestarBriefingWork *wk) {
     if (wk->param->setup != NULL) {
         wk->text.playerParty = wk->param->setup->party[0];
         wk->text.enemyParty = wk->param->setup->party[1];
     }
 }
 
-static void PkwdBriefing_FreeParties(PkwdBriefingWork *wk) {
+static void PokestarBriefing_FreeParties(PokestarBriefingWork *wk) {
 }
 
-static BOOL PkwdBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdBriefingWork *wk = work;
+static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarBriefingWork *wk = work;
     s32 i;
 
     switch (wk->state) {
     case STATE_INIT:
-        PkwdBriefing_ResetDisplay();
-        PkwdBriefing_SetVRAM();
-        PkwdBriefing_InitWindow();
+        PokestarBriefing_ResetDisplay();
+        PokestarBriefing_SetVRAM();
+        PokestarBriefing_InitWindow();
         wk->state = STATE_LOAD;
         wk->layout = GFL_RandomLC(CREDITS_LAYOUT_COUNT);
         break;
     case STATE_LOAD:
-        PkwdBriefing_GetParties(wk);
-        PkwdBriefingSystem_InitCredits(&wk->system, wk, wk->heapId);
-        PkwdBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
-        PkwdBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
-        PkwdBriefingClAct_Init(&wk->clact, wk->heapId);
-        PkwdBriefingText_LoadCreditsBG(&wk->text, wk->heapId, wk->layout);
-        PkwdBriefing_InitAudience(wk, FALSE, wk->heapId);
-        PkwdBriefing_LoadCredits(wk->param, &wk->text, wk->param->movie, wk->heapId);
-        PkwdBriefingText_CreateCreditsWindows(&wk->text, wk->heapId, wk->layout);
+        PokestarBriefing_GetParties(wk);
+        PokestarBriefingSystem_InitCredits(&wk->system, wk, wk->heapId);
+        PokestarBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
+        PokestarBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
+        PokestarBriefingCellActor_Init(&wk->clact, wk->heapId);
+        PokestarBriefingText_LoadCreditsBG(&wk->text, wk->heapId, wk->layout);
+        PokestarBriefing_InitAudience(wk, FALSE, wk->heapId);
+        PokestarBriefing_LoadCredits(wk->param, &wk->text, wk->param->movie, wk->heapId);
+        PokestarBriefingText_CreateCreditsWindows(&wk->text, wk->heapId, wk->layout);
         InfoWin_Init(6, 15, wk->param->gameData, wk->heapId);
         GFL_NetSetIconScreen(FALSE, wk->heapId);
         wk->state = STATE_WAIT_PRINT;
         wk->lastVBlank = OS_GetVBlankCount();
         wk->text.scroll = -192;
-        PkwdBriefingText_ShowCreditsWindows(&wk->text);
+        PokestarBriefingText_ShowCreditsWindows(&wk->text);
         if ((wk->text.line & 1) == 0) {
             GFL_BGSysSetBGEnabled(1, TRUE);
             GFL_BGSysSetBGEnabled(2, FALSE);
@@ -1179,16 +1185,16 @@ static BOOL PkwdBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, vo
         if (!GFL_FadeIsRunning()) {
             wk->state = STATE_RUN;
         }
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         PrintQueue_Main(wk->text.printQueue);
         for (i = 0; i < wk->text.windowCount; i++) {
             PrintWindow_Flush(&wk->text.printWindows[i], wk->text.printQueue);
         }
         break;
     case STATE_RUN:
-        PkwdBriefing_Update(wk);
-        PkwdBriefing_CheckSkip(wk);
-        PkwdBriefing_RunCredits(wk);
+        PokestarBriefing_Update(wk);
+        PokestarBriefing_CheckSkip(wk);
+        PokestarBriefing_RunCredits(wk);
         PrintQueue_Main(wk->text.printQueue);
         for (i = 0; i < wk->text.windowCount; i++) {
             PrintWindow_Flush(&wk->text.printWindows[i], wk->text.printQueue);
@@ -1198,29 +1204,29 @@ static BOOL PkwdBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, vo
         if (!PokeVoice_IsPlaying(wk->voice)) {
             wk->state = STATE_FADE_OUT;
         }
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 2);
         wk->state = STATE_WAIT_FADE_OUT;
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning() && !GFL_SndBGMIsFading()) {
             wk->state = STATE_FREE;
         }
-        PkwdBriefing_Update(wk);
+        PokestarBriefing_Update(wk);
         break;
     case STATE_FREE:
-        PkwdBriefingText_FreeCreditsWindows(&wk->text);
-        PkwdBriefingText_FreeCredits(&wk->text);
-        PkwdBriefing_FreeParties(wk);
+        PokestarBriefingText_FreeCreditsWindows(&wk->text);
+        PokestarBriefingText_FreeCredits(&wk->text);
+        PokestarBriefing_FreeParties(wk);
         InfoWin_Exit();
-        PkwdBriefingAudience_Free(&wk->audience);
-        PkwdBriefingClAct_Free(&wk->clact);
-        PkwdBriefingSet_Free(&wk->set);
-        PkwdBriefingText_FreeBG(&wk->text);
-        PkwdBriefingSystem_Free(&wk->system);
+        PokestarBriefingAudience_Free(&wk->audience);
+        PokestarBriefingCellActor_Free(&wk->clact);
+        PokestarBriefingSet_Free(&wk->set);
+        PokestarBriefingText_FreeBG(&wk->text);
+        PokestarBriefingSystem_Free(&wk->system);
         return TRUE;
     case STATE_DONE:
         return TRUE;
@@ -1228,14 +1234,14 @@ static BOOL PkwdBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, vo
     return FALSE;
 }
 
-static BOOL PkwdBriefing_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PokestarBriefing_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_PKWD_BRIEFING);
+    GFL_HeapDelete(HEAPID_POKESTAR_BRIEFING);
     GFL_OvlUnload(OVERLAY_ID(168));
     return TRUE;
 }
 
-static void PkwdBriefing_ResetDisplay(void) {
+static void PokestarBriefing_ResetDisplay(void) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     GFL_BGSysSetEnabledBGsA(0);
@@ -1246,29 +1252,29 @@ static void PkwdBriefing_ResetDisplay(void) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
 }
 
-static void PkwdBriefing_SetVRAM(void) {
-    GFL_BGSysSetVRAMBanks(&sPkwdBriefingVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sPkwdBriefingLCDConfig);
+static void PokestarBriefing_SetVRAM(void) {
+    GFL_BGSysSetVRAMBanks(&sPokestarBriefingVRAMConfig);
+    GFL_BGSysSetLCDConfig(&sPokestarBriefingLCDConfig);
 }
 
 // Runs what does not depend on the state, with the camera catching up on the frames that were dropped
-static void PkwdBriefing_Update(PkwdBriefingWork *wk) {
+static void PokestarBriefing_Update(PokestarBriefingWork *wk) {
     u32 vblank = OS_GetVBlankCount();
     s32 frames = vblank - wk->lastVBlank;
 
     wk->lastVBlank = vblank;
-    PkwdBriefingSystem_Update(&wk->system, wk->heapId);
+    PokestarBriefingSystem_Update(&wk->system, wk->heapId);
     do {
-        PkwdBriefingSet_StepCamera(&wk->set, wk->heapId);
+        PokestarBriefingSet_StepCamera(&wk->set, wk->heapId);
     } while (--frames != 0);
-    PkwdBriefingSet_Draw(&wk->set, wk->heapId, wk->param->movie);
-    PkwdBriefingClAct_Update(&wk->clact, wk->heapId);
-    PkwdBriefing_UpdateAudience(wk);
+    PokestarBriefingSet_Draw(&wk->set, wk->heapId, wk->param->movie);
+    PokestarBriefingCellActor_Update(&wk->clact, wk->heapId);
+    PokestarBriefing_UpdateAudience(wk);
     InfoWin_Update();
 }
 
-static void PkwdBriefing_VBlank(TCB *tcb, void *data) {
-    PkwdBriefingWork *wk = data;
+static void PokestarBriefing_VBlank(TCB *tcb, void *data) {
+    PokestarBriefingWork *wk = data;
 
     PrintQueue_Main(wk->text.printQueue);
     PrintWindow_Flush(&wk->text.printWindows[0], wk->text.printQueue);
@@ -1277,8 +1283,8 @@ static void PkwdBriefing_VBlank(TCB *tcb, void *data) {
     GFL_BGSysUpdate();
 }
 
-static void PkwdBriefing_CreditsVBlank(TCB *tcb, void *data) {
-    PkwdBriefingWork *wk = data;
+static void PokestarBriefing_CreditsVBlank(TCB *tcb, void *data) {
+    PokestarBriefingWork *wk = data;
 
     if (wk->text.endScroll != 0) {
         G2_SetBG3Offset(0, wk->text.endScroll);
@@ -1289,33 +1295,34 @@ static void PkwdBriefing_CreditsVBlank(TCB *tcb, void *data) {
     GFL_BGSysUpdate();
 }
 
-static void PkwdBriefingSystem_Init(PkwdBriefingSystem *system, PkwdBriefingWork *wk, HeapID heapId) {
+static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId) {
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
     GFL_G3DSysCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
     system->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 4, 32);
-    system->vblankTask = GFL_VBlankTCBAdd(PkwdBriefing_VBlank, wk, 5);
+    system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_VBlank, wk, 5);
     GFL_BGSysSetDisplayLayout(1);
     GFL_BGSysEnableEngines();
 }
 
-static void PkwdBriefingSystem_InitCredits(PkwdBriefingSystem *system, PkwdBriefingWork *wk, HeapID heapId) {
+static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *wk,
+                                               HeapID heapId) {
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
     GFL_G3DSysCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
     system->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 4, 32);
-    system->vblankTask = GFL_VBlankTCBAdd(PkwdBriefing_CreditsVBlank, wk, 5);
+    system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_CreditsVBlank, wk, 5);
     GFL_BGSysSetDisplayLayout(1);
     GFL_BGSysEnableEngines();
 }
 
-static void PkwdBriefingSystem_Update(PkwdBriefingSystem *system, HeapID heapId) {
+static void PokestarBriefingSystem_Update(PokestarBriefingSystem *system, HeapID heapId) {
     GFL_TCBExMgrUpdate(system->tcbManager);
 }
 
-static void PkwdBriefingSystem_Free(PkwdBriefingSystem *system) {
+static void PokestarBriefingSystem_Free(PokestarBriefingSystem *system) {
     GFL_BGSysSetDisplayLayout(1);
     GFL_BGSysEnableEngines();
     GFL_TCBRemove(system->vblankTask);
@@ -1325,12 +1332,12 @@ static void PkwdBriefingSystem_Free(PkwdBriefingSystem *system) {
     GFL_BGSysFree();
 }
 
-static void PkwdBriefingText_InitBG(PkwdBriefingText *text, s32 movie, HeapID heapId) {
-    GFL_BGSysCreateBG(1, &sPkwdBriefingTextBGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(2, &sPkwdBriefingText2BGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(3, &sPkwdBriefingFrameBGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(5, &sPkwdBriefingSeatsBGSetup, BGMODE_TEXT);
-    GFL_BGSysCreateBG(6, &sPkwdBriefingInfoBGSetup, BGMODE_TEXT);
+static void PokestarBriefingText_InitBG(PokestarBriefingText *text, s32 movie, HeapID heapId) {
+    GFL_BGSysCreateBG(1, &sPokestarBriefingTextBGSetup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(2, &sPokestarBriefingText2BGSetup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(3, &sPokestarBriefingFrameBGSetup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(5, &sPokestarBriefingSeatsBGSetup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(6, &sPokestarBriefingInfoBGSetup, BGMODE_TEXT);
     GFL_BGSysLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_TEXT_CHARS, 1, 0, 0, FALSE, heapId);
     loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_TEXT_SCREEN, 1, 0, 0, FALSE, heapId);
     GFL_BGSysLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_TEXT_CHARS, 2, 0, 0, FALSE, heapId);
@@ -1345,35 +1352,36 @@ static void PkwdBriefingText_InitBG(PkwdBriefingText *text, s32 movie, HeapID he
     text->unk1B4 = 1;
 }
 
-static void PkwdBriefingText_LoadCreditsBG(PkwdBriefingText *text, HeapID heapId, u32 layout) {
+static void PokestarBriefingText_LoadCreditsBG(PokestarBriefingText *text, HeapID heapId, u32 layout) {
     GFL_BGSysClearCharCore(1, 0x20, 0, heapId);
     GFL_BGSysClearCharCore(2, 0x20, 0, heapId);
     GFL_BGSysClearScr(1);
     GFL_BGSysClearScr(2);
     GFL_BGSysLoadNCLRDefault(ARCID_PKWD_COUNT, FILE_CREDITS_PALETTE, 0, 0, 0, heapId);
     GFL_BGSysLoadNCGRStatic(ARCID_PKWD_COUNT, FILE_CREDITS_CHARS, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPkwdBriefingCreditsScreens[layout], 3, 0, 0, FALSE,
+    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPokestarBriefingCreditsScreens[layout], 3, 0, 0, FALSE,
                                            heapId);
     GFL_BGSysLoadScr(3);
     GFL_BGSysSetBGEnabled(3, TRUE);
 }
 
-static void PkwdBriefingText_LoadCreditsScreen(PkwdBriefingText *text, HeapID heapId, u32 layout) {
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPkwdBriefingCreditsSideScreens[layout], 3, 0, 0, FALSE,
-                                           heapId);
+static void PokestarBriefingText_LoadCreditsScreen(PokestarBriefingText *text, HeapID heapId, u32 layout) {
+    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, sPokestarBriefingCreditsSideScreens[layout], 3, 0, 0,
+                                           FALSE, heapId);
     GFL_BGSysLoadScr(3);
 }
 
-static void PkwdBriefingText_LoadCreditsEndScreen(PkwdBriefingText *text, HeapID heapId) {
+static void PokestarBriefingText_LoadCreditsEndScreen(PokestarBriefingText *text, HeapID heapId) {
     loadBGScrToVramByNarcNoReserveNegAlign(ARCID_PKWD_COUNT, FILE_CREDITS_END_SCREEN, 3, 0, 0, FALSE, heapId);
 }
 
-static void PkwdBriefingText_FreeBG(PkwdBriefingText *text) {
+static void PokestarBriefingText_FreeBG(PokestarBriefingText *text) {
     PrintQueue_Free(text->printQueue);
     GFL_FontFree(text->font);
 }
 
-static void PkwdBriefingText_LoadBriefing(PkwdBriefingText *text, s32 movie, PlayerInfo *playerInfo, HeapID heapId) {
+static void PokestarBriefingText_LoadBriefing(PokestarBriefingText *text, s32 movie, PlayerInfo *playerInfo,
+                                              HeapID heapId) {
     text->msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00 + movie, heapId);
     text->lines[0] = GFL_StrBufCreate(304, heapId);
@@ -1385,7 +1393,7 @@ static void PkwdBriefingText_LoadBriefing(PkwdBriefingText *text, s32 movie, Pla
     copyVarForText(text->wordSet, 1, playerInfo);
 }
 
-static void PkwdBriefingText_FreeBriefing(PkwdBriefingText *text) {
+static void PokestarBriefingText_FreeBriefing(PokestarBriefingText *text) {
     GFL_StrBufFree(text->empty);
     GFL_StrBufFree(text->lines[1]);
     GFL_StrBufFree(text->lines[0]);
@@ -1393,7 +1401,7 @@ static void PkwdBriefingText_FreeBriefing(PkwdBriefingText *text) {
     GFL_MsgDataFree(text->msgData);
 }
 
-static void PkwdBriefingText_SwapCredits(PkwdBriefingText *text, s32 a, s32 b) {
+static void PokestarBriefingText_SwapCredits(PokestarBriefingText *text, s32 a, s32 b) {
     StrBuf *strbuf = text->credits[a];
 
     text->credits[a] = text->credits[b];
@@ -1402,17 +1410,17 @@ static void PkwdBriefingText_SwapCredits(PkwdBriefingText *text, s32 a, s32 b) {
 
 // Makes the actor the star, with the player's role and Pokémon in the actor's place, unless the studio's level is
 // above the one that the movie asks for
-static void PkwdBriefingText_SetStar(PkwdBriefingText *text, s32 level, s32 starLevel) {
+static void PokestarBriefingText_SetStar(PokestarBriefingText *text, s32 level, s32 starLevel) {
     if (level <= starLevel) {
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_ROLE, CREDIT_ACTOR_NAME);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_NAME, CREDIT_ACTOR_NAME_2);
-        PkwdBriefingText_SwapCredits(text, CREDIT_MOVIE + 1, CREDIT_MOVIE + 0);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 0, CREDIT_ENEMY_POKEMON + 0);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 1, CREDIT_ENEMY_POKEMON + 1);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 2, CREDIT_ENEMY_POKEMON + 2);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 3, CREDIT_ENEMY_POKEMON + 3);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 4, CREDIT_ENEMY_POKEMON + 4);
-        PkwdBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 5, CREDIT_ENEMY_POKEMON + 5);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_ROLE, CREDIT_ACTOR_NAME);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_NAME, CREDIT_ACTOR_NAME_2);
+        PokestarBriefingText_SwapCredits(text, CREDIT_MOVIE + 1, CREDIT_MOVIE + 0);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 0, CREDIT_ENEMY_POKEMON + 0);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 1, CREDIT_ENEMY_POKEMON + 1);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 2, CREDIT_ENEMY_POKEMON + 2);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 3, CREDIT_ENEMY_POKEMON + 3);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 4, CREDIT_ENEMY_POKEMON + 4);
+        PokestarBriefingText_SwapCredits(text, CREDIT_PLAYER_POKEMON + 5, CREDIT_ENEMY_POKEMON + 5);
         text->swapped = TRUE;
     } else {
         text->swapped = FALSE;
@@ -1420,7 +1428,7 @@ static void PkwdBriefingText_SetStar(PkwdBriefingText *text, s32 level, s32 star
 }
 
 // The name that the credits give the player: the player's own, or an actor's in the last movie
-static StrBuf *PkwdBriefing_CreatePlayerName(PkwdBriefingParam *param, HeapID heapId) {
+static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, HeapID heapId) {
     StrBuf *name;
 
     if (param->movie < MOVIE_NO_PLAYER) {
@@ -1439,7 +1447,8 @@ static StrBuf *PkwdBriefing_CreatePlayerName(PkwdBriefingParam *param, HeapID he
     return name;
 }
 
-static void PkwdBriefing_LoadCredits(PkwdBriefingParam *param, PkwdBriefingText *text, s32 movie, HeapID heapId) {
+static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarBriefingText *text, s32 movie,
+                                         HeapID heapId) {
     u32 sex = getTrainerGender(param->playerInfo);
     PokewoodSave *save = PokewoodSave_Get(param->gameData);
     s32 i;
@@ -1448,7 +1457,7 @@ static void PkwdBriefing_LoadCredits(PkwdBriefingParam *param, PkwdBriefingText 
     s32 actorName2;
     s32 actorName;
     StrBuf *strbuf;
-    PkwdBriefingMovieFile *file;
+    PokestarBriefingMovieFile *file;
 
     text->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_COMMON, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
@@ -1463,7 +1472,7 @@ static void PkwdBriefing_LoadCredits(PkwdBriefingParam *param, PkwdBriefingText 
     text->credits[CREDIT_DIRECTOR] = GFL_MsgDataLoadStrbufNew(text->msgData, PokewoodBriefingCommon_Text_Director);
     text->credits[CREDIT_PLAYER_ROLE] =
         GFL_MsgDataLoadStrbufNew(text->msgData, movie * 15 + PokewoodBriefingCommon_Text_Kid + sex);
-    text->credits[CREDIT_PLAYER_NAME] = PkwdBriefing_CreatePlayerName(param, heapId);
+    text->credits[CREDIT_PLAYER_NAME] = PokestarBriefing_CreatePlayerName(param, heapId);
 
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
     actorName2 = 0;
@@ -1507,10 +1516,10 @@ static void PkwdBriefing_LoadCredits(PkwdBriefingParam *param, PkwdBriefingText 
     GFL_WordSetFormatStrbuf(text->wordSet, strbuf, text->credits[CREDIT_PLAYER_ROLE]);
     GFL_StrBufFree(text->credits[CREDIT_PLAYER_ROLE]);
     text->credits[CREDIT_PLAYER_ROLE] = strbuf;
-    PkwdBriefingText_SetStar(text, PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save)), starLevel);
+    PokestarBriefingText_SetStar(text, PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save)), starLevel);
 }
 
-static void PkwdBriefingText_FreeCredits(PkwdBriefingText *text) {
+static void PokestarBriefingText_FreeCredits(PokestarBriefingText *text) {
     s32 i;
 
     for (i = 0; i < CREDIT_COUNT; i++) {
@@ -1524,7 +1533,7 @@ static void PkwdBriefingText_FreeCredits(PkwdBriefingText *text) {
     GFL_MsgDataFree(text->msgData);
 }
 
-static void PkwdBriefingText_CreateBriefingWindows(PkwdBriefingText *text, HeapID heapId) {
+static void PokestarBriefingText_CreateBriefingWindows(PokestarBriefingText *text, HeapID heapId) {
     s32 i;
 
     text->windows[0] = BmpWin_CreateDynamic(1, 2, 4, 28, 16, 0, TRUE);
@@ -1539,13 +1548,13 @@ static void PkwdBriefingText_CreateBriefingWindows(PkwdBriefingText *text, HeapI
     GFL_BGSysLoadScr(2);
 }
 
-static void PkwdBriefingText_FreeBriefingWindows(PkwdBriefingText *text) {
+static void PokestarBriefingText_FreeBriefingWindows(PokestarBriefingText *text) {
     BmpWin_Free(text->windows[1]);
     BmpWin_Free(text->windows[0]);
 }
 
 // Prints a string in a window, from its left or ending at the middle of the screen
-static void PkwdBriefingText_Print(PkwdBriefingText *text, s32 window, StrBuf *strbuf, u32 rightAligned) {
+static void PokestarBriefingText_Print(PokestarBriefingText *text, s32 window, StrBuf *strbuf, u32 rightAligned) {
     s32 x = 0;
 
     if (rightAligned == TRUE) {
@@ -1555,8 +1564,8 @@ static void PkwdBriefingText_Print(PkwdBriefingText *text, s32 window, StrBuf *s
 }
 
 // The string of a line of the credits, or NULL if it has none
-static StrBuf *PkwdBriefingText_GetCredit(PkwdBriefingText *text, u32 line) {
-    u32 source = sPkwdBriefingCreditSources[line];
+static StrBuf *PokestarBriefingText_GetCredit(PokestarBriefingText *text, u32 line) {
+    u32 source = sPokestarBriefingCreditSources[line];
     StrBuf *strbuf;
     int slot;
 
@@ -1608,33 +1617,33 @@ static StrBuf *PkwdBriefingText_GetCredit(PkwdBriefingText *text, u32 line) {
     return strbuf;
 }
 
-static void PkwdBriefingText_PrintCredit(PkwdBriefingText *text, s32 window, u32 line, u32 rightAligned,
-                                         HeapID heapId) {
-    StrBuf *strbuf = PkwdBriefingText_GetCredit(text, line);
+static void PokestarBriefingText_PrintCredit(PokestarBriefingText *text, s32 window, u32 line, u32 rightAligned,
+                                             HeapID heapId) {
+    StrBuf *strbuf = PokestarBriefingText_GetCredit(text, line);
 
     if (strbuf != NULL) {
-        PkwdBriefingText_Print(text, window, strbuf, rightAligned);
+        PokestarBriefingText_Print(text, window, strbuf, rightAligned);
     }
 }
 
 // Makes a window for each line of the credits that has text and prints it: the first 62 tiles on BG 1, the rest on
 // BG 2
-static void PkwdBriefingText_CreateCreditsWindows(PkwdBriefingText *text, HeapID heapId, u32 layout) {
+static void PokestarBriefingText_CreateCreditsWindows(PokestarBriefingText *text, HeapID heapId, u32 layout) {
     int count = 0;
     s32 y = 5;
     s32 i;
-    const PkwdBriefingCreditsLine *lines = sPkwdBriefingCreditsBoth;
+    const PokestarBriefingCreditsLine *lines = sPokestarBriefingCreditsBoth;
 
     if (layout == CREDITS_RIGHT) {
-        lines = sPkwdBriefingCreditsRight;
-        PkwdBriefing_SetCreditsWindow(CREDITS_WINDOW_RIGHT);
+        lines = sPokestarBriefingCreditsRight;
+        PokestarBriefing_SetCreditsWindow(CREDITS_WINDOW_RIGHT);
     } else if (layout == CREDITS_LEFT) {
-        lines = sPkwdBriefingCreditsLeft;
-        PkwdBriefing_SetCreditsWindow(CREDITS_WINDOW_LEFT);
+        lines = sPokestarBriefingCreditsLeft;
+        PokestarBriefing_SetCreditsWindow(CREDITS_WINDOW_LEFT);
     }
     for (i = 0; lines[i].line != CREDITS_END; i++) {
         if (lines[i].line < CREDITS_SPACE) {
-            if (PkwdBriefingText_GetCredit(text, lines[i].line) != NULL) {
+            if (PokestarBriefingText_GetCredit(text, lines[i].line) != NULL) {
                 if (y <= 62) {
                     text->windows[count] = BmpWin_CreateDynamic(1, lines[i].x, y, 15, 2, 0, TRUE);
                 } else {
@@ -1642,7 +1651,7 @@ static void PkwdBriefingText_CreateCreditsWindows(PkwdBriefingText *text, HeapID
                 }
                 PrintWindow_Init(&text->printWindows[count], text->windows[count]);
                 GFL_BitmapFill(BmpWin_GetBitmap(text->windows[count]), 0);
-                PkwdBriefingText_PrintCredit(text, count, lines[i].line, lines[i].rightAligned, heapId);
+                PokestarBriefingText_PrintCredit(text, count, lines[i].line, lines[i].rightAligned, heapId);
                 count++;
                 y += lines[i].height;
             }
@@ -1656,7 +1665,7 @@ static void PkwdBriefingText_CreateCreditsWindows(PkwdBriefingText *text, HeapID
     GFL_BGSysLoadScr(2);
 }
 
-static void PkwdBriefingText_FreeCreditsWindows(PkwdBriefingText *text) {
+static void PokestarBriefingText_FreeCreditsWindows(PokestarBriefingText *text) {
     s32 i;
 
     for (i = 0; i < text->windowCount; i++) {
@@ -1664,19 +1673,19 @@ static void PkwdBriefingText_FreeCreditsWindows(PkwdBriefingText *text) {
     }
 }
 
-static void PkwdBriefingSet_Init(PkwdBriefingSet *set, HeapID heapId, s32 movie) {
+static void PokestarBriefingSet_Init(PokestarBriefingSet *set, HeapID heapId, s32 movie) {
     s32 first;
 
-    set->manager =
-        GFL_G3DMgrCreate(sPkwdBriefingScenes[movie].resourceCount, sPkwdBriefingScenes[movie].actorCount, heapId);
-    set->scene = GFL_G3DMgrNewScene(set->manager, &sPkwdBriefingScenes[movie]);
+    set->manager = GFL_G3DMgrCreate(sPokestarBriefingScenes[movie].resourceCount,
+                                    sPokestarBriefingScenes[movie].actorCount, heapId);
+    set->scene = GFL_G3DMgrNewScene(set->manager, &sPokestarBriefingScenes[movie]);
     first = GFL_G3DMgrGetSceneFirstActorIdx(set->manager, set->scene);
     GFL_G3DActorBindAnm(GFL_G3DMgrGetActor(set->manager, first), 0);
-    set->camera =
-        GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, 0x399, 0xf97, 0x159a, 0, FX32_ONE, 512 * FX32_ONE, 0,
-                            &sPkwdBriefingCameraPos, &sPkwdBriefingCameraUp, &sPkwdBriefingCameraTarget, heapId);
+    set->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, 0x399, 0xf97, 0x159a, 0, FX32_ONE, 512 * FX32_ONE,
+                                      0, &sPokestarBriefingCameraPosition, &sPokestarBriefingCameraUp,
+                                      &sPokestarBriefingCameraTarget, heapId);
     set->curve = GFL_G3DCurveLoadFileAll(heapId, ARCID_PKWD_COUNT, FILE_CAMERA);
-    set->light = GFL_G3DLightCreate(&sPkwdBriefingLightList, heapId);
+    set->light = GFL_G3DLightCreate(&sPokestarBriefingLightList, heapId);
     GFL_G3DLightFlush(set->light);
     GFL_BGSysSet3DBGPriority(3);
     G3X_AntiAlias(TRUE);
@@ -1684,11 +1693,11 @@ static void PkwdBriefingSet_Init(PkwdBriefingSet *set, HeapID heapId, s32 movie)
     G3X_AlphaBlend(TRUE);
 }
 
-static void PkwdBriefingSet_StepCamera(PkwdBriefingSet *set, HeapID heapId) {
+static void PokestarBriefingSet_StepCamera(PokestarBriefingSet *set, HeapID heapId) {
     GFL_G3DCurveFrameStep(set->curve, FX32_ONE);
 }
 
-static void PkwdBriefingSet_Draw(PkwdBriefingSet *set, HeapID heapId, int movie) {
+static void PokestarBriefingSet_Draw(PokestarBriefingSet *set, HeapID heapId, int movie) {
     s32 first = GFL_G3DMgrGetSceneFirstActorIdx(set->manager, set->scene);
     s32 i;
 
@@ -1696,16 +1705,16 @@ static void PkwdBriefingSet_Draw(PkwdBriefingSet *set, HeapID heapId, int movie)
     GFL_G3DCameraFlush(set->camera);
     GFL_G3DSysReset();
     GFL_G3DSysMtxViewFlush();
-    for (i = 0; i < sPkwdBriefingScenes[movie].actorCount; i++) {
-        GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(set->manager, first + i), &sPkwdBriefingSetMatrix);
+    for (i = 0; i < sPokestarBriefingScenes[movie].actorCount; i++) {
+        GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(set->manager, first + i), &sPokestarBriefingSetMatrix);
     }
     GFL_G3DSysReqSwapBuffers();
-    for (i = 0; i < sPkwdBriefingScenes[movie].actorCount; i++) {
+    for (i = 0; i < sPokestarBriefingScenes[movie].actorCount; i++) {
         GFL_G3DActorStepAnmFrameLoop(GFL_G3DMgrGetActor(set->manager, first + i), 0, FX32_ONE);
     }
 }
 
-static void PkwdBriefingSet_Free(PkwdBriefingSet *set) {
+static void PokestarBriefingSet_Free(PokestarBriefingSet *set) {
     GFL_G3DCurveFree(set->curve);
     GFL_G3DCameraFree(set->camera);
     GFL_G3DLightFree(set->light);
@@ -1713,25 +1722,25 @@ static void PkwdBriefingSet_Free(PkwdBriefingSet *set) {
     GFL_G3DMgrFree(set->manager);
 }
 
-static void PkwdBriefingClAct_Init(PkwdBriefingClAct *clact, HeapID heapId) {
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sPkwdBriefingVRAMConfig, heapId);
+static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *clact, HeapID heapId) {
+    ClActSys_Create(&gClActSysSetupSplitScreens, &sPokestarBriefingVRAMConfig, heapId);
     clact->unit = ClActUnit_Create(64, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 
-static void PkwdBriefingClAct_Update(PkwdBriefingClAct *clact, HeapID heapId) {
+static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *clact, HeapID heapId) {
     ClActSys_Draw();
 }
 
-static void PkwdBriefingClAct_Free(PkwdBriefingClAct *clact) {
+static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
 }
 
 // Shows the lines of the briefing one after the other. A line slides in as it fades in and waits for the A Button
 // or for the text speed's time
-static void PkwdBriefing_RunBriefing(PkwdBriefingWork *wk) {
+static void PokestarBriefing_RunBriefing(PokestarBriefingWork *wk) {
     switch (wk->step) {
     case BRIEFING_START:
         GFL_BGSysSetBGEnabled(1, TRUE);
@@ -1787,11 +1796,11 @@ static void PkwdBriefing_RunBriefing(PkwdBriefingWork *wk) {
         break;
     case BRIEFING_NEXT_LINE:
         wk->text.line++;
-        if (PkwdBriefing_IsLastLine(wk)) {
+        if (PokestarBriefing_IsLastLine(wk)) {
             wk->state = STATE_WAIT_VOICE;
         } else {
             wk->step = BRIEFING_WAIT_PRINT;
-            PkwdBriefingText_PrintLine(&wk->text, wk->text.line, wk->sex);
+            PokestarBriefingText_PrintLine(&wk->text, wk->text.line, wk->sex);
         }
         break;
     case BRIEFING_WAIT_PRINT:
@@ -1803,7 +1812,7 @@ static void PkwdBriefing_RunBriefing(PkwdBriefingWork *wk) {
 }
 
 // Has window 1 cover the screen between the letterbox bars, with every plane and the blending in it
-static void PkwdBriefing_InitWindow(void) {
+static void PokestarBriefing_InitWindow(void) {
     G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 |
                               GX_WND_PLANEMASK_OBJ,
                           TRUE);
@@ -1814,7 +1823,7 @@ static void PkwdBriefing_InitWindow(void) {
 }
 
 // Has window 0 cover the half of the screen where the credits are, without BG 3 in it
-static void PkwdBriefing_SetCreditsWindow(u32 side) {
+static void PokestarBriefing_SetCreditsWindow(u32 side) {
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ,
                           TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
@@ -1826,7 +1835,7 @@ static void PkwdBriefing_SetCreditsWindow(u32 side) {
 }
 
 // Prints a line of the briefing in the middle of its window
-static void PkwdBriefingText_PrintLine(PkwdBriefingText *text, s32 line, u32 sex) {
+static void PokestarBriefingText_PrintLine(PokestarBriefingText *text, s32 line, u32 sex) {
     StrBuf *strbuf;
     u8 height;
 
@@ -1843,7 +1852,7 @@ static void PkwdBriefingText_PrintLine(PkwdBriefingText *text, s32 line, u32 sex
                       PRINT_COLOR(1, 2, 14));
 }
 
-static void PkwdBriefingText_CountLines(PkwdBriefingText *text, u32 sex) {
+static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex) {
     s32 i;
 
     for (i = 0; i < LINE_COUNT; i++) {
@@ -1860,7 +1869,7 @@ static void PkwdBriefingText_CountLines(PkwdBriefingText *text, u32 sex) {
 }
 
 // Whether the briefing has no line left, which the message that ends it shows
-static BOOL PkwdBriefing_IsLastLine(PkwdBriefingWork *wk) {
+static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *wk) {
     s32 line = wk->text.line;
     s32 buffer = line % 2;
 
@@ -1872,7 +1881,7 @@ static BOOL PkwdBriefing_IsLastLine(PkwdBriefingWork *wk) {
     return GFL_StrBufCmp(wk->text.lines[buffer], wk->text.empty);
 }
 
-static void PkwdBriefingAudience_Init(PkwdBriefingAudience *audience, HeapID heapId) {
+static void PokestarBriefingAudience_Init(PokestarBriefingAudience *audience, HeapID heapId) {
     s32 i;
 
     audience->arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, heapId);
@@ -1881,26 +1890,26 @@ static void PkwdBriefingAudience_Init(PkwdBriefingAudience *audience, HeapID hea
     audience->cellAnims = ClActSys_LoadCellAnims(audience->arc, FILE_AUDIENCE_CELLS, FILE_AUDIENCE_ANIMS, heapId);
     audience->palette = ClActSys_LoadPlttRange(audience->arc, FILE_AUDIENCE_PALETTE, 1, 0, 0, 4, heapId);
     for (i = 0; i < SEAT_COUNT; i++) {
-        ClActorSetup base = sPkwdBriefingAudienceSetup;
+        ClActorSetup base = sPokestarBriefingAudienceSetup;
         ClActorSetup setup = base;
 
-        setup.x = sPkwdBriefingSeats[i].x;
-        setup.y = sPkwdBriefingSeats[i].y;
+        setup.x = sPokestarBriefingSeats[i].x;
+        setup.y = sPokestarBriefingSeats[i].y;
         setup.priority = 128 - i;
         audience->actors[i] = ClActor_Create(audience->unit, audience->chars, audience->palette, audience->cellAnims,
                                              &setup, CLACT_SURFACE_SUB, heapId);
         ClActor_SetAutoAnim(audience->actors[i], FALSE);
         ClActor_SetVisible(audience->actors[i], TRUE);
-        ClActor_SetPalette(audience->actors[i], sPkwdBriefingSeats[i].palette, 1);
+        ClActor_SetPalette(audience->actors[i], sPokestarBriefingSeats[i].palette, 1);
     }
-    PkwdBriefingAudience_LoadPalettes(audience, heapId);
+    PokestarBriefingAudience_LoadPalettes(audience, heapId);
 }
 
-static void PkwdBriefingAudience_Free(PkwdBriefingAudience *audience) {
+static void PokestarBriefingAudience_Free(PokestarBriefingAudience *audience) {
     s32 i;
 
     // The characters are left to CellActorSystem's own teardown
-    PkwdBriefingAudience_FreePalettes(audience);
+    PokestarBriefingAudience_FreePalettes(audience);
     for (i = 0; i < SEAT_COUNT; i++) {
         if (audience->actors[i] != NULL) {
             ClActor_Delete(audience->actors[i]);
@@ -1915,45 +1924,45 @@ static void PkwdBriefingAudience_Free(PkwdBriefingAudience *audience) {
     GFL_ArcToolFree(audience->arc);
 }
 
-static u32 PkwdBriefingAudience_IsSeatTaken(u32 seats, u32 seat) {
+static u32 PokestarBriefingAudience_IsSeatTaken(u32 seats, u32 seat) {
     return (seats >> seat) & 1;
 }
 
-static void PkwdBriefingAudience_TakeSeat(u32 *seats, u32 seat) {
+static void PokestarBriefingAudience_TakeSeat(u32 *seats, u32 seat) {
     *seats |= 1 << seat;
 }
 
-static void PkwdBriefingAudience_HideEmptySeats(PkwdBriefingAudience *audience, u32 seats) {
+static void PokestarBriefingAudience_HideEmptySeats(PokestarBriefingAudience *audience, u32 seats) {
     s32 i;
 
     for (i = 0; i < SEAT_COUNT; i++) {
-        if (!PkwdBriefingAudience_IsSeatTaken(seats, i)) {
-            PkwdBriefingAudience_SetVisible(audience, i, FALSE);
-            PkwdBriefingAudience_SetSequence(audience, i, AUDIENCE_SIT);
+        if (!PokestarBriefingAudience_IsSeatTaken(seats, i)) {
+            PokestarBriefingAudience_SetVisible(audience, i, FALSE);
+            PokestarBriefingAudience_SetSequence(audience, i, AUDIENCE_SIT);
         }
     }
 }
 
 // Seats an audience of count at random, and returns its seats
-static u32 PkwdBriefingAudience_PickSeats(PkwdBriefingAudience *audience, s32 count) {
+static u32 PokestarBriefingAudience_PickSeats(PokestarBriefingAudience *audience, s32 count) {
     u32 seats = 0;
     s32 taken = 0;
 
     while (taken != count) {
         u32 seat = GFL_RandomLC(SEAT_COUNT);
 
-        if (!PkwdBriefingAudience_IsSeatTaken(seats, seat)) {
-            PkwdBriefingAudience_SetVisible(audience, seat, TRUE);
-            PkwdBriefingAudience_SetSequence(audience, seat, AUDIENCE_SIT);
-            PkwdBriefingAudience_TakeSeat(&seats, seat);
+        if (!PokestarBriefingAudience_IsSeatTaken(seats, seat)) {
+            PokestarBriefingAudience_SetVisible(audience, seat, TRUE);
+            PokestarBriefingAudience_SetSequence(audience, seat, AUDIENCE_SIT);
+            PokestarBriefingAudience_TakeSeat(&seats, seat);
             taken++;
         }
     }
-    PkwdBriefingAudience_HideEmptySeats(audience, seats);
+    PokestarBriefingAudience_HideEmptySeats(audience, seats);
     return seats;
 }
 
-static void PkwdBriefingAudience_SetDelays(PkwdBriefingAudience *audience, u32 seats) {
+static void PokestarBriefingAudience_SetDelays(PokestarBriefingAudience *audience, u32 seats) {
     s32 i;
 
     for (i = 0; i < SEAT_COUNT; i++) {
@@ -1963,14 +1972,14 @@ static void PkwdBriefingAudience_SetDelays(PkwdBriefingAudience *audience, u32 s
     }
 }
 
-static void PkwdBriefing_InitAudience(PkwdBriefingWork *wk, BOOL pickSeats, HeapID heapId) {
-    PkwdBriefingAudience_Init(&wk->audience, heapId);
+static void PokestarBriefing_InitAudience(PokestarBriefingWork *wk, BOOL pickSeats, HeapID heapId) {
+    PokestarBriefingAudience_Init(&wk->audience, heapId);
     if (pickSeats == TRUE) {
-        wk->param->audience = PkwdBriefingAudience_PickSeats(&wk->audience, wk->param->audienceCount);
+        wk->param->audience = PokestarBriefingAudience_PickSeats(&wk->audience, wk->param->audienceCount);
     } else {
-        PkwdBriefingAudience_HideEmptySeats(&wk->audience, wk->param->audience);
+        PokestarBriefingAudience_HideEmptySeats(&wk->audience, wk->param->audience);
     }
-    PkwdBriefingAudience_SetDelays(&wk->audience, wk->param->audience);
+    PokestarBriefingAudience_SetDelays(&wk->audience, wk->param->audience);
     GFL_BGSysSetBGEnabled(4, FALSE);
     GFL_BGSysSetBGEnabled(5, TRUE);
     GFL_BGSysSetBGEnabled(6, TRUE);
@@ -1981,39 +1990,39 @@ static void PkwdBriefing_InitAudience(PkwdBriefingWork *wk, BOOL pickSeats, Heap
     GFL_G2DIOLoadArcNCLRDefault(wk->audience.arc, FILE_AUDIENCE_BG_PALETTE, 4, 0, 0xe0, heapId);
 }
 
-static void PkwdBriefingAudience_SetVisible(PkwdBriefingAudience *audience, s32 seat, BOOL visible) {
+static void PokestarBriefingAudience_SetVisible(PokestarBriefingAudience *audience, s32 seat, BOOL visible) {
     ClActor_SetVisible(audience->actors[seat], visible);
 }
 
-static void PkwdBriefingAudience_SetSequence(PkwdBriefingAudience *audience, s32 seat, u32 sequence) {
+static void PokestarBriefingAudience_SetSequence(PokestarBriefingAudience *audience, s32 seat, u32 sequence) {
     ClActor_SetSequence(audience->actors[seat], sequence);
-    ClActor_SetPalette(audience->actors[seat], sPkwdBriefingSeats[seat].palette, 1);
+    ClActor_SetPalette(audience->actors[seat], sPokestarBriefingSeats[seat].palette, 1);
 }
 
-static void PkwdBriefingAudience_SetAllSequences(PkwdBriefingAudience *audience, u32 sequence, u32 seats) {
+static void PokestarBriefingAudience_SetAllSequences(PokestarBriefingAudience *audience, u32 sequence, u32 seats) {
     s32 i;
 
     for (i = 0; i < SEAT_COUNT; i++) {
-        if (PkwdBriefingAudience_IsSeatTaken(seats, i)) {
-            PkwdBriefingAudience_SetSequence(audience, i, sequence);
+        if (PokestarBriefingAudience_IsSeatTaken(seats, i)) {
+            PokestarBriefingAudience_SetSequence(audience, i, sequence);
         }
     }
 }
 
 // Plays the sound of a reaction, which depends on whether more than half of the seats are taken
-static void PkwdBriefingAudience_PlaySE(u32 count, s32 sequence) {
+static void PokestarBriefingAudience_PlaySE(u32 count, s32 sequence) {
     if (count < 12) {
-        if (sPkwdBriefingAudienceSE[sequence][0] != 0) {
-            GFL_SndSEPlay(sPkwdBriefingAudienceSE[sequence][0]);
+        if (sPokestarBriefingAudienceSE[sequence][0] != 0) {
+            GFL_SndSEPlay(sPokestarBriefingAudienceSE[sequence][0]);
         }
     } else {
-        if (sPkwdBriefingAudienceSE[sequence][1] != 0) {
-            GFL_SndSEPlay(sPkwdBriefingAudienceSE[sequence][1]);
+        if (sPokestarBriefingAudienceSE[sequence][1] != 0) {
+            GFL_SndSEPlay(sPokestarBriefingAudienceSE[sequence][1]);
         }
     }
 }
 
-static void PkwdBriefingAudience_LoadPalettes(PkwdBriefingAudience *audience, HeapID heapId) {
+static void PokestarBriefingAudience_LoadPalettes(PokestarBriefingAudience *audience, HeapID heapId) {
     NNSG2dPaletteData *objPalette;
     NNSG2dPaletteData *bgPalette;
     void *file;
@@ -2033,7 +2042,7 @@ static void PkwdBriefingAudience_LoadPalettes(PkwdBriefingAudience *audience, He
     GFL_HeapFree(file);
 }
 
-static void PkwdBriefingAudience_FreePalettes(PkwdBriefingAudience *audience) {
+static void PokestarBriefingAudience_FreePalettes(PokestarBriefingAudience *audience) {
     if (audience->objPalettes != NULL) {
         GFL_HeapFree(audience->objPalettes);
         audience->objPalettes = NULL;
@@ -2044,45 +2053,47 @@ static void PkwdBriefingAudience_FreePalettes(PkwdBriefingAudience *audience) {
     }
 }
 
-static void PkwdBriefingAudience_SetPalettes(PkwdBriefingAudience *audience, s32 frame) {
+static void PokestarBriefingAudience_SetPalettes(PokestarBriefingAudience *audience, s32 frame) {
     GXS_LoadOBJPltt(&audience->objPalettes[frame * AUDIENCE_OBJ_PALETTE_SIZE], 0, AUDIENCE_OBJ_PALETTE_SIZE);
     GXS_LoadBGPltt(&audience->bgPalettes[frame * AUDIENCE_BG_PALETTE_SIZE], 0, AUDIENCE_BG_PALETTE_SIZE);
 }
 
 // Steps the palettes' animation every 5 frames. A pattern plays a random number of times, then another is picked
-static void PkwdBriefingAudience_UpdatePalettes(PkwdBriefingAudience *audience) {
+static void PokestarBriefingAudience_UpdatePalettes(PokestarBriefingAudience *audience) {
     audience->timer++;
     if (audience->timer > 4) {
         audience->timer = 0;
         audience->frame++;
-        if (audience->frame >= sPkwdBriefingPatterns[audience->pattern].length) {
+        if (audience->frame >= sPokestarBriefingPatterns[audience->pattern].length) {
             audience->frame = 0;
             audience->repeat--;
             if (audience->repeat <= 0) {
-                PkwdBriefingAudience_SetPattern(audience,
-                                                PkwdBriefingAudience_PickPattern(audience, audience->pattern));
+                PokestarBriefingAudience_SetPattern(audience,
+                                                    PokestarBriefingAudience_PickPattern(audience, audience->pattern));
                 audience->repeat =
-                    PkwdBriefingAudience_Random(audience, sPkwdBriefingPatterns[audience->pattern].repeatMax) + 1;
+                    PokestarBriefingAudience_Random(audience, sPokestarBriefingPatterns[audience->pattern].repeatMax) +
+                    1;
             }
         }
-        PkwdBriefingAudience_SetPalettes(audience, sPkwdBriefingPatternFrames[audience->pattern][audience->frame]);
+        PokestarBriefingAudience_SetPalettes(audience,
+                                             sPokestarBriefingPatternFrames[audience->pattern][audience->frame]);
     }
 }
 
-static void PkwdBriefingAudience_SetPattern(PkwdBriefingAudience *audience, s32 pattern) {
+static void PokestarBriefingAudience_SetPattern(PokestarBriefingAudience *audience, s32 pattern) {
     audience->pattern = pattern;
     audience->timer = 0;
     audience->frame = 0;
 }
 
 // A pattern other than the given one: a random one, or after ten tries the next one
-static s32 PkwdBriefingAudience_PickPattern(PkwdBriefingAudience *audience, s32 pattern) {
+static s32 PokestarBriefingAudience_PickPattern(PokestarBriefingAudience *audience, s32 pattern) {
     BOOL found = FALSE;
     s32 i;
     s32 next;
 
     for (i = 0; i < 10; i++) {
-        next = PkwdBriefingAudience_Random(audience, AUDIENCE_PATTERN_COUNT);
+        next = PokestarBriefingAudience_Random(audience, AUDIENCE_PATTERN_COUNT);
         if (next != pattern) {
             found = TRUE;
             break;
@@ -2097,16 +2108,16 @@ static s32 PkwdBriefingAudience_PickPattern(PkwdBriefingAudience *audience, s32 
     return next;
 }
 
-static u32 PkwdBriefingAudience_Random(PkwdBriefingAudience *audience, u32 max) {
+static u32 PokestarBriefingAudience_Random(PokestarBriefingAudience *audience, u32 max) {
     return GFL_RandomLC(max);
 }
 
 // Starts each member of the audience moving once its delay is over
-static void PkwdBriefing_UpdateAudience(PkwdBriefingWork *wk) {
+static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *wk) {
     s32 i;
 
     for (i = 0; i < SEAT_COUNT; i++) {
-        if (PkwdBriefingAudience_IsSeatTaken(wk->param->audience, i)) {
+        if (PokestarBriefingAudience_IsSeatTaken(wk->param->audience, i)) {
             if (wk->audience.delays[i] != 0) {
                 wk->audience.delays[i]--;
             } else {
@@ -2114,11 +2125,11 @@ static void PkwdBriefing_UpdateAudience(PkwdBriefingWork *wk) {
             }
         }
     }
-    PkwdBriefingAudience_UpdatePalettes(&wk->audience);
+    PokestarBriefingAudience_UpdatePalettes(&wk->audience);
 }
 
 // Scrolls the credits by, then has the audience react to the movie
-static void PkwdBriefing_RunCredits(PkwdBriefingWork *wk) {
+static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk) {
     switch (wk->step) {
     case CREDITS_START:
         wk->step = CREDITS_START_2;
@@ -2161,12 +2172,12 @@ static void PkwdBriefing_RunCredits(PkwdBriefingWork *wk) {
         }
         break;
     case CREDITS_SCROLL:
-        PkwdBriefingText_ShowCreditsWindows(&wk->text);
+        PokestarBriefingText_ShowCreditsWindows(&wk->text);
         wk->text.scroll++;
-        PkwdBriefing_ScrollCredits(wk, wk->text.scroll, wk->layout, wk->heapId);
+        PokestarBriefing_ScrollCredits(wk, wk->text.scroll, wk->layout, wk->heapId);
         GFL_BGSysSetBGEnabled(2, TRUE);
         GFL_BGSysSetBGEnabled(1, TRUE);
-        PkwdBriefing_CheckCreditsEnd(wk);
+        PokestarBriefing_CheckCreditsEnd(wk);
         break;
     case CREDITS_STOP_MUSIC:
         if (wk->text.timer == 0) {
@@ -2180,8 +2191,8 @@ static void PkwdBriefing_RunCredits(PkwdBriefingWork *wk) {
         }
         break;
     case CREDITS_REACT:
-        PkwdBriefing_React(wk, wk->param->setup);
-        PkwdBriefingText_LoadCreditsEndScreen(&wk->text, wk->heapId);
+        PokestarBriefing_React(wk, wk->param->setup);
+        PokestarBriefingText_LoadCreditsEndScreen(&wk->text, wk->heapId);
         GX_SetVisibleWnd(GX_WNDMASK_W1);
         G2_SetBG3Offset(0, 0);
         wk->step = CREDITS_WAIT_REACTION;
@@ -2199,7 +2210,7 @@ static void PkwdBriefing_RunCredits(PkwdBriefingWork *wk) {
 }
 
 // Has the audience react to how the movie's battle went
-static void PkwdBriefing_React(PkwdBriefingWork *wk, BtlSetup *setup) {
+static void PokestarBriefing_React(PokestarBriefingWork *wk, BtlSetup *setup) {
     u32 result = STUDIO_ENDING_FLOP;
 
     if (setup != NULL) {
@@ -2207,23 +2218,23 @@ static void PkwdBriefing_React(PkwdBriefingWork *wk, BtlSetup *setup) {
     }
     switch (result) {
     case STUDIO_ENDING_FLOP:
-        PkwdBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_FLOP, wk->param->audience);
-        PkwdBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_FLOP);
+        PokestarBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_FLOP, wk->param->audience);
+        PokestarBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_FLOP);
         break;
     case STUDIO_ENDING_HIT:
-        PkwdBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_HIT, wk->param->audience);
-        PkwdBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_HIT);
+        PokestarBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_HIT, wk->param->audience);
+        PokestarBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_HIT);
         break;
     case STUDIO_ENDING_STRANGE:
-        PkwdBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_STRANGE, wk->param->audience);
-        PkwdBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_STRANGE);
+        PokestarBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_STRANGE, wk->param->audience);
+        PokestarBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_STRANGE);
         break;
     }
 }
 
 // Ends the scroll once the credits are past: at once when they are on one side, where the audience has reacted by
 // then
-static void PkwdBriefing_CheckCreditsEnd(PkwdBriefingWork *wk) {
+static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *wk) {
     if (wk->layout == CREDITS_BOTH) {
         if (wk->text.scroll >= wk->text.height * 8 + 128) {
             wk->step = CREDITS_STOP_MUSIC;
@@ -2239,7 +2250,7 @@ static void PkwdBriefing_CheckCreditsEnd(PkwdBriefingWork *wk) {
 
 // Puts the windows of the credits that the scroll is coming to on their BGs' screens, which are two screens high
 // and are filled anew at the points where the scroll wraps around
-static void PkwdBriefingText_ShowCreditsWindows(PkwdBriefingText *text) {
+static void PokestarBriefingText_ShowCreditsWindows(PokestarBriefingText *text) {
     s32 clearMode = CREDITS_CLEAR_NONE;
     s32 i;
 
@@ -2295,23 +2306,23 @@ static void PkwdBriefingText_ShowCreditsWindows(PkwdBriefingText *text) {
 
 // What the scroll of the credits sets off near their end: the picture of BG 3 scrolls along with them, and when
 // the credits are on one side, the frame changes and the music stops, and then the audience reacts
-static void PkwdBriefing_ScrollCredits(PkwdBriefingWork *wk, s32 scroll, u32 layout, HeapID heapId) {
+static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *wk, s32 scroll, u32 layout, HeapID heapId) {
     s32 end = wk->text.height * 8 - 128;
 
     if (scroll > end) {
         wk->text.endScroll = wk->text.scroll - end;
     }
     if (scroll == end + 234 && layout != CREDITS_BOTH) {
-        PkwdBriefingText_LoadCreditsScreen(&wk->text, heapId, layout);
+        PokestarBriefingText_LoadCreditsScreen(&wk->text, heapId, layout);
         GFL_SndBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
     }
     if (scroll == end + 298 && layout != CREDITS_BOTH) {
-        PkwdBriefing_React(wk, wk->param->setup);
+        PokestarBriefing_React(wk, wk->param->setup);
     }
 }
 
 // How long a line of the briefing stays for the text speed: 12 seconds when it is slow, 8 for normal, 4 for fast
-static s32 PkwdBriefing_GetLineWait(PkwdBriefingWork *wk) {
+static s32 PokestarBriefing_GetLineWait(PokestarBriefingWork *wk) {
     s32 wait = TextSpeed_GetCurrentWait();
 
     if (wait >= TextSpeed_GetWait(0)) {

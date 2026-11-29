@@ -8,14 +8,14 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct PkwdRecordMonitorGraphic PkwdRecordMonitorGraphic;
+typedef struct PokestarRecordMonitorGraphic PokestarRecordMonitorGraphic;
 
-PkwdRecordMonitorGraphic *PkwdRecordMonitorGraphic_Create(u32 layout, HeapID heapId);
-void PkwdRecordMonitorGraphic_Free(PkwdRecordMonitorGraphic *graphic);
-void PkwdRecordMonitorGraphic_Update(PkwdRecordMonitorGraphic *graphic);
+PokestarRecordMonitorGraphic *PokestarRecordMonitorGraphic_Create(u32 layout, HeapID heapId);
+void PokestarRecordMonitorGraphic_Free(PokestarRecordMonitorGraphic *graphic);
+void PokestarRecordMonitorGraphic_Update(PokestarRecordMonitorGraphic *graphic);
 // Empty: the template's screens with a 3D system draw between them
-void PkwdRecordMonitorGraphic_Begin3D(PkwdRecordMonitorGraphic *graphic);
-void PkwdRecordMonitorGraphic_End3D(PkwdRecordMonitorGraphic *graphic);
-CellActorUnit *PkwdRecordMonitorGraphic_GetClActUnit(PkwdRecordMonitorGraphic *graphic);
+void PokestarRecordMonitorGraphic_Begin3D(PokestarRecordMonitorGraphic *graphic);
+void PokestarRecordMonitorGraphic_End3D(PokestarRecordMonitorGraphic *graphic);
+CellActorUnit *PokestarRecordMonitorGraphic_GetCellActorUnit(PokestarRecordMonitorGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_RECORD_MONITOR_GRAPHIC_H

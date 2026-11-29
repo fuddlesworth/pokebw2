@@ -123,13 +123,13 @@ enum {
 enum {
     RES_COMMON_PALETTE,
     RES_COMMON_CHARS,
-    RES_COMMON_CELL,
-    RES_ICON_PALETTE,
-    RES_ICON_CHARS,
-    RES_ICON_CELL = RES_ICON_CHARS + CAST_COUNT,
-    RES_MARK_PALETTE,
-    RES_MARK_CHARS,
-    RES_MARK_CELL,
+    RESOURCE_COMMON_CELL,
+    RESOURCE_ICON_PALETTE,
+    RESOURCE_ICON_CHARS,
+    RESOURCE_ICON_CELL = RESOURCE_ICON_CHARS + CAST_COUNT,
+    RESOURCE_MARK_PALETTE,
+    RESOURCE_MARK_CHARS,
+    RESOURCE_MARK_CELL,
     RES_COUNT,
 };
 
@@ -282,7 +282,7 @@ typedef struct {
     u8 series;
     u8 flags;
     u8 padding;
-} PkwdRecordMonitorEntry;
+} PokestarRecordMonitorEntry;
 
 // The resources of the cell actors, which the tables give by number
 typedef union {
@@ -298,17 +298,17 @@ typedef union {
         u32 markChars;
         u32 markCell;
     } of;
-} PkwdRecordMonitorRes;
+} PokestarRecordMonitorResource;
 
 typedef struct {
     u16 heapId;
-    PkwdRecordMonitorRes res;
+    PokestarRecordMonitorResource res;
     CellActor *buttons[BUTTON_COUNT];
     CellActor *icons[CAST_COUNT];
     CellActor *listActors[LIST_ACTOR_COUNT];
     CellActor *marks[MARK_COUNT];
-    PkwdRecordMonitorGraphic *graphic;
-    PkwdRecordMonitorParam *param;
+    PokestarRecordMonitorGraphic *graphic;
+    PokestarRecordMonitorParam *param;
     Font *font;
     PrintQueue *printQueue;
     PrintWindow subWindows[WINDOW_MAX];
@@ -334,12 +334,12 @@ typedef struct {
     // The list's scroll that the marks of its rows were last put for
     s32 markScroll;
     s16 *positions;
-    PkwdRecordMonitorEntry entries[POKEWOOD_MOVIE_COUNT];
+    PokestarRecordMonitorEntry entries[POKEWOOD_MOVIE_COUNT];
     // Whether each movie is the highest grossing one
     u8 best[POKEWOOD_MOVIE_COUNT];
     // Whether the keys have been used, which puts up the details of the movie under the cursor
     BOOL keyMode;
-} PkwdRecordMonitorWork;
+} PokestarRecordMonitorWork;
 
 // A file of the BGs: where it goes, the file, and as in pkwd_count.c the offset and the size
 typedef struct {
@@ -347,7 +347,7 @@ typedef struct {
     u8 fileId;
     u8 offset;
     u8 size;
-} PkwdRecordMonitorLoad;
+} PokestarRecordMonitorLoad;
 
 typedef struct {
     u8 bg;
@@ -356,18 +356,18 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} PkwdRecordMonitorWindowSetup;
+} PokestarRecordMonitorWindowSetup;
 
 // A message of a page's labels and the window it goes in
 typedef struct {
     u16 message;
     u16 window;
-} PkwdRecordMonitorLabel;
+} PokestarRecordMonitorLabel;
 
 typedef struct {
     s16 x;
     s16 y;
-} PkwdRecordMonitorBGPos;
+} PokestarRecordMonitorBGPosition;
 
 // A file of the cell actors' resources and where the work keeps it
 typedef struct {
@@ -375,14 +375,14 @@ typedef struct {
     s16 res;
     u16 offset;
     u16 count;
-} PkwdRecordMonitorResFile;
+} PokestarRecordMonitorResourceFile;
 
 typedef struct {
-    PkwdRecordMonitorResFile palette;
-    PkwdRecordMonitorResFile chars;
-    PkwdRecordMonitorResFile cell;
-    PkwdRecordMonitorResFile anim;
-} PkwdRecordMonitorResSetup;
+    PokestarRecordMonitorResourceFile palette;
+    PokestarRecordMonitorResourceFile chars;
+    PokestarRecordMonitorResourceFile cell;
+    PokestarRecordMonitorResourceFile anim;
+} PokestarRecordMonitorResourceSetup;
 
 #define ACTOR_ANIMATE 0x1
 #define ACTOR_FLIP_H 0x2
@@ -398,220 +398,229 @@ typedef struct {
     u8 unk4;
     u8 flags;
     u8 position;
-    u8 charsRes;
-} PkwdRecordMonitorActorSetup;
+    u8 charsResource;
+} PokestarRecordMonitorActorSetup;
 
 // A group of cell actors: its resources, how many it has and which of the work's groups it is
 typedef struct {
     s16 paletteRes;
-    s16 charsRes;
+    s16 charsResource;
     s16 cellRes;
     s16 count;
     s16 group;
-} PkwdRecordMonitorActorGroup;
+} PokestarRecordMonitorActorGroup;
 
-typedef void (*PkwdRecordMonitorModeFunc)(PkwdRecordMonitorWork *wk);
+typedef void (*PokestarRecordMonitorModeFunction)(PokestarRecordMonitorWork *wk);
 
-static BOOL PkwdRecordMonitor_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PkwdRecordMonitor_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PkwdRecordMonitor_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void PkwdRecordMonitor_Setup(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_Update(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_Cleanup(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_RunState(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_RunStateCore(PkwdRecordMonitorWork *wk);
-static s16 PkwdRecordMonitor_GetPosition(PkwdRecordMonitorWork *wk, u32 index);
-static void PkwdRecordMonitor_LoadBG(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_LoadTouchBarBG(PkwdRecordMonitorWork *wk, u32 bg, u32 palette);
-static void PkwdRecordMonitor_LoadCommonRes(PkwdRecordMonitorWork *wk, u32 vramType);
-static void PkwdRecordMonitor_LoadIconRes(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_SetIcon(PkwdRecordMonitorWork *wk, u32 index, u32 species, u32 sex, const u32 form);
-static void PkwdRecordMonitor_LoadRes(PkwdRecordMonitorWork *wk, u32 vramType, const PkwdRecordMonitorResSetup *setup);
-static void PkwdRecordMonitor_CreateActors(PkwdRecordMonitorWork *wk, u32 surface,
-                                           const PkwdRecordMonitorActorSetup *setup,
-                                           const PkwdRecordMonitorActorGroup *group);
-static void PkwdRecordMonitor_InitActors(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_FreeActors(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_SetActorSequence(PkwdRecordMonitorWork *wk, u32 group, s32 index, u32 sequence);
-static void PkwdRecordMonitor_SetActorVisible(PkwdRecordMonitorWork *wk, u32 group, s32 index, BOOL visible);
-static BOOL PkwdRecordMonitor_IsActorAnimating(PkwdRecordMonitorWork *wk, u32 group, s32 index);
-static void PkwdRecordMonitor_CreateWindows(PkwdRecordMonitorWork *wk, u32 screen, u32 page);
-static void PkwdRecordMonitor_FreeWindows(PkwdRecordMonitorWork *wk, u32 screen);
-static void PkwdRecordMonitor_FlushWindows(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_Print(PkwdRecordMonitorWork *wk, u32 screen, u32 window, s32 x, s32 y, StrBuf *strbuf,
-                                    u32 align, u16 color);
-static u16 PkwdRecordMonitor_GetAlignedX(PkwdRecordMonitorWork *wk, StrBuf *strbuf, Font *font, u32 align, u32 window);
-static void PkwdRecordMonitor_FillWindow(PkwdRecordMonitorWork *wk, u32 screen, u32 window, u32 color);
-static void PkwdRecordMonitor_SetBGPos(PkwdRecordMonitorWork *wk, u32 page);
-static void PkwdRecordMonitor_PrintLabels(PkwdRecordMonitorWork *wk, u32 screen, u32 page);
-static void PkwdRecordMonitor_UpdateBGPos(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_InitMode(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_MainMode(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_ExitMode(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_PrintMovie(PkwdRecordMonitorWork *wk, BOOL movieOnly);
-static void PkwdRecordMonitor_SetArrows(PkwdRecordMonitorWork *wk, s32 first, s32 last, s32 selected);
-static void PkwdRecordMonitor_ShowMovie(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_HideActors(PkwdRecordMonitorWork *wk, u32 unused);
-static BOOL PkwdRecordMonitor_RunMode(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_ChangeMode(PkwdRecordMonitorWork *wk);
-static s32 PkwdRecordMonitor_ReadTouch(PkwdRecordMonitorWork *wk, u32 page);
-static void PkwdRecordMonitor_LoadMovies(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_MarkRecordsSeen(PkwdRecordMonitorWork *wk);
-static s32 PkwdRecordMonitor_GetMovie(PkwdRecordMonitorWork *wk, s32 index);
-static void PkwdRecordMonitor_ShowDetails(PkwdRecordMonitorWork *wk, BOOL show);
-static BOOL PkwdRecordMonitor_CheckKeyMode(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_CreateList(PkwdRecordMonitorWork *wk);
-static u32 PkwdRecordMonitor_UpdateList(PkwdRecordMonitorWork *wk);
-static u32 PkwdRecordMonitor_HandleListResult(PkwdRecordMonitorWork *wk, u32 result);
-static void PkwdRecordMonitor_FreeList(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_ClearList(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_StoreListPos(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_PrintListItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
-static void PkwdRecordMonitor_OnListSelect(void *work, u32 index, BOOL moved);
-static void PkwdRecordMonitor_OnListScroll(void *work, s16 delta);
-static void PkwdRecordMonitor_PrintItem(PkwdRecordMonitorWork *wk, u32 index, PrintWindow *window, MsgData *msgData);
-static void PkwdRecordMonitor_PrintCentered(PkwdRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
-                                            MsgData *msgData, u32 message, u16 color, s32 y);
-static void PkwdRecordMonitor_PrintTitle(PkwdRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
-                                         MsgData *msgData, u32 message);
-static void PkwdRecordMonitor_ShowScrollBar(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_UpdateScrollBar(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_UpdateListMarks(PkwdRecordMonitorWork *wk, BOOL reset);
-static void PkwdRecordMonitor_MoveListMarks(PkwdRecordMonitorWork *wk, s16 delta);
-static void PkwdRecordMonitor_SetStar(PkwdRecordMonitorWork *wk, BOOL visible, s32 sequence, s32 star);
-static void PkwdRecordMonitor_HideDetails(PkwdRecordMonitorWork *wk);
-static void PkwdRecordMonitor_Dummy(PkwdRecordMonitorWork *wk);
+static BOOL PokestarRecordMonitor_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL PokestarRecordMonitor_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL PokestarRecordMonitor_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void PokestarRecordMonitor_Setup(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_Update(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_Cleanup(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_RunState(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_RunStateCore(PokestarRecordMonitorWork *wk);
+static s16 PokestarRecordMonitor_GetPosition(PokestarRecordMonitorWork *wk, u32 index);
+static void PokestarRecordMonitor_LoadBG(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_LoadTouchBarBG(PokestarRecordMonitorWork *wk, u32 bg, u32 palette);
+static void PokestarRecordMonitor_LoadCommonResource(PokestarRecordMonitorWork *wk, u32 vramType);
+static void PokestarRecordMonitor_LoadIconResource(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_SetIcon(PokestarRecordMonitorWork *wk, u32 index, u32 species, u32 sex,
+                                          const u32 form);
+static void PokestarRecordMonitor_LoadResource(PokestarRecordMonitorWork *wk, u32 vramType,
+                                               const PokestarRecordMonitorResourceSetup *setup);
+static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *wk, u32 surface,
+                                               const PokestarRecordMonitorActorSetup *setup,
+                                               const PokestarRecordMonitorActorGroup *group);
+static void PokestarRecordMonitor_InitActors(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_FreeActors(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_SetActorSequence(PokestarRecordMonitorWork *wk, u32 group, s32 index, u32 sequence);
+static void PokestarRecordMonitor_SetActorVisible(PokestarRecordMonitorWork *wk, u32 group, s32 index, BOOL visible);
+static BOOL PokestarRecordMonitor_IsActorAnimating(PokestarRecordMonitorWork *wk, u32 group, s32 index);
+static void PokestarRecordMonitor_CreateWindows(PokestarRecordMonitorWork *wk, u32 screen, u32 page);
+static void PokestarRecordMonitor_FreeWindows(PokestarRecordMonitorWork *wk, u32 screen);
+static void PokestarRecordMonitor_FlushWindows(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *wk, u32 screen, u32 window, s32 x, s32 y,
+                                        StrBuf *strbuf, u32 align, u16 color);
+static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *wk, StrBuf *strbuf, Font *font, u32 align,
+                                             u32 window);
+static void PokestarRecordMonitor_FillWindow(PokestarRecordMonitorWork *wk, u32 screen, u32 window, u32 color);
+static void PokestarRecordMonitor_SetBGPosition(PokestarRecordMonitorWork *wk, u32 page);
+static void PokestarRecordMonitor_PrintLabels(PokestarRecordMonitorWork *wk, u32 screen, u32 page);
+static void PokestarRecordMonitor_UpdateBGPosition(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_InitMode(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_MainMode(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_ExitMode(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_Input(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *wk, BOOL movieOnly);
+static void PokestarRecordMonitor_SetArrows(PokestarRecordMonitorWork *wk, s32 first, s32 last, s32 selected);
+static void PokestarRecordMonitor_ShowMovie(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_HideActors(PokestarRecordMonitorWork *wk, u32 unused);
+static BOOL PokestarRecordMonitor_RunMode(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_ChangeMode(PokestarRecordMonitorWork *wk);
+static s32 PokestarRecordMonitor_ReadTouch(PokestarRecordMonitorWork *wk, u32 page);
+static void PokestarRecordMonitor_LoadMovies(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_MarkRecordsSeen(PokestarRecordMonitorWork *wk);
+static s32 PokestarRecordMonitor_GetMovie(PokestarRecordMonitorWork *wk, s32 index);
+static void PokestarRecordMonitor_ShowDetails(PokestarRecordMonitorWork *wk, BOOL show);
+static BOOL PokestarRecordMonitor_CheckKeyMode(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_CreateList(PokestarRecordMonitorWork *wk);
+static u32 PokestarRecordMonitor_UpdateList(PokestarRecordMonitorWork *wk);
+static u32 PokestarRecordMonitor_HandleListResult(PokestarRecordMonitorWork *wk, u32 result);
+static void PokestarRecordMonitor_FreeList(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_ClearList(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_StoreListPosition(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_PrintListItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
+static void PokestarRecordMonitor_OnListSelect(void *work, u32 index, BOOL moved);
+static void PokestarRecordMonitor_OnListScroll(void *work, s16 delta);
+static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *wk, u32 index, PrintWindow *window,
+                                            MsgData *msgData);
+static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
+                                                MsgData *msgData, u32 message, u16 color, s32 y);
+static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
+                                             MsgData *msgData, u32 message);
+static void PokestarRecordMonitor_ShowScrollBar(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_UpdateScrollBar(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_UpdateListMarks(PokestarRecordMonitorWork *wk, BOOL reset);
+static void PokestarRecordMonitor_MoveListMarks(PokestarRecordMonitorWork *wk, s16 delta);
+static void PokestarRecordMonitor_SetStar(PokestarRecordMonitorWork *wk, BOOL visible, s32 sequence, s32 star);
+static void PokestarRecordMonitor_HideDetails(PokestarRecordMonitorWork *wk);
+static void PokestarRecordMonitor_Dummy(PokestarRecordMonitorWork *wk);
 
-static const s16 sPkwdRecordMonitorLabelMessages[] = {
+static const s16 sPokestarRecordMonitorLabelMessages[] = {
     PokewoodLines_Text_HighestGrossingFilm,
     PokewoodLines_Text_RecordBoxOfficeGross,
     PokewoodLines_Text_Featuring_2,
     PokewoodLines_Text_Empty_3,
 };
 
-static const PkwdRecordMonitorActorGroup sPkwdRecordMonitorButtonGroup = {
-    RES_COMMON_PALETTE, RES_COMMON_CHARS, RES_COMMON_CELL, BUTTON_COUNT, ACTOR_GROUP_BUTTON,
+static const PokestarRecordMonitorActorGroup sPokestarRecordMonitorButtonGroup = {
+    RES_COMMON_PALETTE, RES_COMMON_CHARS, RESOURCE_COMMON_CELL, BUTTON_COUNT, ACTOR_GROUP_BUTTON,
 };
 
-static const PkwdRecordMonitorActorGroup sPkwdRecordMonitorListGroup = {
-    RES_MARK_PALETTE, RES_MARK_CHARS, RES_MARK_CELL, LIST_ACTOR_COUNT, ACTOR_GROUP_LIST,
+static const PokestarRecordMonitorActorGroup sPokestarRecordMonitorListGroup = {
+    RESOURCE_MARK_PALETTE, RESOURCE_MARK_CHARS, RESOURCE_MARK_CELL, LIST_ACTOR_COUNT, ACTOR_GROUP_LIST,
 };
 
 // The messages of the upper screen: the first of the titles, of the taglines for a boy and for a girl, the gross and
 // the player's name. The reads are folded, so the table is only in the ROM's data, as in pkwd_selectscreen.c
-static const u16 sPkwdRecordMonitorMovieMessages[MOVIE_MESSAGE_COUNT] = {
+static const u16 sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_COUNT] = {
     PokewoodLines_Text_BrycenMan, PokewoodLines_Text_KidVsBrycenMan, PokewoodLines_Text_GirlVsBrycenMan,
     PokewoodLines_Text_Billion,   PokewoodLines_Text_Empty_13,
 };
 
-static const PkwdRecordMonitorActorGroup sPkwdRecordMonitorIconGroup = {
-    RES_ICON_PALETTE, 0, RES_ICON_CELL, CAST_COUNT, ACTOR_GROUP_ICON,
+static const PokestarRecordMonitorActorGroup sPokestarRecordMonitorIconGroup = {
+    RESOURCE_ICON_PALETTE, 0, RESOURCE_ICON_CELL, CAST_COUNT, ACTOR_GROUP_ICON,
 };
 
-static const PkwdRecordMonitorActorGroup sPkwdRecordMonitorMarkGroup = {
-    RES_MARK_PALETTE, RES_MARK_CHARS, RES_MARK_CELL, MARK_COUNT, ACTOR_GROUP_MARK,
+static const PokestarRecordMonitorActorGroup sPokestarRecordMonitorMarkGroup = {
+    RESOURCE_MARK_PALETTE, RESOURCE_MARK_CHARS, RESOURCE_MARK_CELL, MARK_COUNT, ACTOR_GROUP_MARK,
 };
 
 // The return button
-static const TouchRect sPkwdRecordMonitorTouchRects[] = {
+static const TouchRect sPokestarRecordMonitorTouchRects[] = {
     { 168, 184, 232, 248 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
 // Where the BG of the upper screen's frame is for each page
-static const PkwdRecordMonitorBGPos sPkwdRecordMonitorBGPos[] = {
+static const PokestarRecordMonitorBGPosition sPokestarRecordMonitorBGPosition[] = {
     { 0, 192 },
     { 256, 0 },
     { 0, 0 },
 };
 
-static const PkwdRecordMonitorLoad sPkwdRecordMonitorChars[] = {
+static const PokestarRecordMonitorLoad sPokestarRecordMonitorChars[] = {
     { 1, 22, 0, 0 },
     { 7, 24, 0, 0 },
     { LOAD_END, 0, 0, 0 },
 };
 
-static const PkwdRecordMonitorLoad sPkwdRecordMonitorPalettes[] = {
+static const PokestarRecordMonitorLoad sPokestarRecordMonitorPalettes[] = {
     { 0, 3, 0, 0 },
     { 4, 5, 6, 2 },
     { LOAD_END, 0, 0, 0 },
 };
 
-static const PkwdRecordMonitorWindowSetup sPkwdRecordMonitorSubWindows[] = {
+static const PokestarRecordMonitorWindowSetup sPokestarRecordMonitorSubWindows[] = {
     { 4, 2, 1, 28, 4, 10 },
     { WINDOW_END, 0, 0, 0, 0, 0 },
 };
 
 // The windows of the upper screen's pages
-static const PkwdRecordMonitorWindowSetup *sPkwdRecordMonitorSubWindowPages[] = { sPkwdRecordMonitorSubWindows };
-
-static const TouchRect *sPkwdRecordMonitorTouchRectPages[] = { sPkwdRecordMonitorTouchRects };
-
-static const FrameListCallbacks sPkwdRecordMonitorListCallbacks = {
-    PkwdRecordMonitor_PrintListItem,
-    PkwdRecordMonitor_OnListSelect,
-    PkwdRecordMonitor_OnListScroll,
+static const PokestarRecordMonitorWindowSetup *sPokestarRecordMonitorSubWindowPages[] = {
+    sPokestarRecordMonitorSubWindows
 };
 
-static const PkwdRecordMonitorLabel sPkwdRecordMonitorLabels[] = {
+static const TouchRect *sPokestarRecordMonitorTouchRectPages[] = { sPokestarRecordMonitorTouchRects };
+
+static const FrameListCallbacks sPokestarRecordMonitorListCallbacks = {
+    PokestarRecordMonitor_PrintListItem,
+    PokestarRecordMonitor_OnListSelect,
+    PokestarRecordMonitor_OnListScroll,
+};
+
+static const PokestarRecordMonitorLabel sPokestarRecordMonitorLabels[] = {
     { LABEL_HEADING, WINDOW_HEADING },
     { LABEL_GROSS, WINDOW_GROSS_LABEL },
     { LABEL_CAST, WINDOW_CAST_LABEL },
     { LABEL_END, 0 },
 };
 
-static const PkwdRecordMonitorLabel *sPkwdRecordMonitorLabelPages[] = { sPkwdRecordMonitorLabels };
+static const PokestarRecordMonitorLabel *sPokestarRecordMonitorLabelPages[] = { sPokestarRecordMonitorLabels };
 
-static PkwdRecordMonitorModeFunc sPkwdRecordMonitorModes[MODE_COUNT] = {
-    PkwdRecordMonitor_InitMode,
-    PkwdRecordMonitor_MainMode,
-    PkwdRecordMonitor_ExitMode,
+static PokestarRecordMonitorModeFunction sPokestarRecordMonitorModes[MODE_COUNT] = {
+    PokestarRecordMonitor_InitMode,
+    PokestarRecordMonitor_MainMode,
+    PokestarRecordMonitor_ExitMode,
 };
 
-static const PkwdRecordMonitorLoad sPkwdRecordMonitorScreens[] = {
+static const PokestarRecordMonitorLoad sPokestarRecordMonitorScreens[] = {
     { 1, 33, 0, 0 }, { 2, 34, 0, 0 }, { 3, 35, 0, 0 }, { 7, 37, 0, 0 }, { LOAD_END, 0, 0, 0 },
 };
 
-static const PkwdRecordMonitorActorSetup sPkwdRecordMonitorButtonActors[] = {
+static const PokestarRecordMonitorActorSetup sPokestarRecordMonitorButtonActors[] = {
     { BUTTON_ANIM_RETURN, 48, 1, 1, 0, ACTOR_ANIMATE, 3, RES_COMMON_CHARS },
     { BUTTON_ANIM_UP, 48, 1, 1, 0, ACTOR_ANIMATE, 0, RES_COMMON_CHARS },
     { BUTTON_ANIM_DOWN, 48, 1, 1, 0, ACTOR_ANIMATE, 1, RES_COMMON_CHARS },
     { ACTOR_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static const PkwdRecordMonitorResSetup sPkwdRecordMonitorMarkRes = {
-    { 2, RES_MARK_PALETTE, 0x100, 6 },
-    { 21, RES_MARK_CHARS, 0, 0 },
-    { 27, RES_MARK_CELL, 0, 0 },
+static const PokestarRecordMonitorResourceSetup sPokestarRecordMonitorMarkResource = {
+    { 2, RESOURCE_MARK_PALETTE, 0x100, 6 },
+    { 21, RESOURCE_MARK_CHARS, 0, 0 },
+    { 27, RESOURCE_MARK_CELL, 0, 0 },
     { 39, -1, 0, 0 },
 };
 
-static const u8 sPkwdRecordMonitorSeries[MOVIE_COUNT] = {
+static const u8 sPokestarRecordMonitorSeries[MOVIE_COUNT] = {
     0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2,
     2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0,
 };
 
-static const PkwdRecordMonitorWindowSetup sPkwdRecordMonitorWindows[] = {
+static const PokestarRecordMonitorWindowSetup sPokestarRecordMonitorWindows[] = {
     { 0, 2, 1, 27, 2, 1 },  { 0, 2, 11, 28, 2, 2 },  { 0, 2, 17, 18, 2, 3 },   { 0, 3, 4, 27, 2, 10 },
     { 0, 3, 6, 27, 4, 10 }, { 0, 9, 14, 21, 2, 10 }, { 0, 20, 17, 10, 2, 10 }, { WINDOW_END, 0, 0, 0, 0, 0 },
 };
 
-static const PkwdRecordMonitorActorSetup sPkwdRecordMonitorIconActors[] = {
-    { 1, 40, 1, 0, 0, 0, 4, RES_ICON_CHARS + 0 }, { 1, 40, 1, 0, 0, 0, 5, RES_ICON_CHARS + 1 },
-    { 1, 40, 1, 0, 0, 0, 6, RES_ICON_CHARS + 2 }, { 1, 40, 1, 0, 0, 0, 7, RES_ICON_CHARS + 3 },
-    { 1, 40, 1, 0, 0, 0, 8, RES_ICON_CHARS + 4 }, { 1, 40, 1, 0, 0, 0, 9, RES_ICON_CHARS + 5 },
+static const PokestarRecordMonitorActorSetup sPokestarRecordMonitorIconActors[] = {
+    { 1, 40, 1, 0, 0, 0, 4, RESOURCE_ICON_CHARS + 0 },
+    { 1, 40, 1, 0, 0, 0, 5, RESOURCE_ICON_CHARS + 1 },
+    { 1, 40, 1, 0, 0, 0, 6, RESOURCE_ICON_CHARS + 2 },
+    { 1, 40, 1, 0, 0, 0, 7, RESOURCE_ICON_CHARS + 3 },
+    { 1, 40, 1, 0, 0, 0, 8, RESOURCE_ICON_CHARS + 4 },
+    { 1, 40, 1, 0, 0, 0, 9, RESOURCE_ICON_CHARS + 5 },
     { ACTOR_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-const GameProcFunctions PKWD_RECORD_MONITOR_PROC_FUNCTIONS = {
-    PkwdRecordMonitor_Init,
-    PkwdRecordMonitor_Main,
-    PkwdRecordMonitor_Exit,
+const GameProcFunctions POKESTAR_RECORD_MONITOR_PROC_FUNCTIONS = {
+    PokestarRecordMonitor_Init,
+    PokestarRecordMonitor_Main,
+    PokestarRecordMonitor_Exit,
 };
 
 // The list's rows and buttons when it has no more movies than rows, and so no scroll bar
-static const FrameListTouch sPkwdRecordMonitorListTouchShort[] = {
+static const FrameListTouch sPokestarRecordMonitorListTouchShort[] = {
     { { 0, 23, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },    { { 24, 47, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 48, 71, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },   { { 72, 95, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 96, 119, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },  { { 120, 143, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
@@ -619,7 +628,7 @@ static const FrameListTouch sPkwdRecordMonitorListTouchShort[] = {
     { { 168, 192, 168, 192 }, FRAMELIST_TOUCH_PAGE_DOWN },  { { TOUCH_RECT_END, 0, 0, 0 }, 0 },
 };
 
-static const FrameListTouch sPkwdRecordMonitorListTouch[] = {
+static const FrameListTouch sPokestarRecordMonitorListTouch[] = {
     { { 0, 23, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 24, 47, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 48, 71, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
@@ -634,77 +643,77 @@ static const FrameListTouch sPkwdRecordMonitorListTouch[] = {
 };
 
 // The list, which is given its callbacks, the work and the movies when it is created
-static const FrameListSetup sPkwdRecordMonitorListSetup = {
+static const FrameListSetup sPokestarRecordMonitorListSetup = {
     { 6, FRAMELIST_BG_NONE, 2, 0, 28, LIST_ROW_HEIGHT / 8, 2, 0, 26, 3, 0, { 24, 12, 8, 6, 4, 3 }, 1, 8, 0 },
     LIST_ROWS,
     4,
     0,
     LIST_ROWS,
     0,
-    sPkwdRecordMonitorListTouch,
+    sPokestarRecordMonitorListTouch,
     NULL,
     NULL,
 };
 
-static const PkwdRecordMonitorActorSetup sPkwdRecordMonitorListActors[] = {
-    { LIST_ANIM_BAR, 48, 1, 0, 0, ACTOR_ANIMATE, 16, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 17, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 18, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 19, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 20, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 21, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 22, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 23, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 24, RES_MARK_CHARS },
-    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 25, RES_MARK_CHARS },
+static const PokestarRecordMonitorActorSetup sPokestarRecordMonitorListActors[] = {
+    { LIST_ANIM_BAR, 48, 1, 0, 0, ACTOR_ANIMATE, 16, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 17, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 18, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 19, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 20, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 21, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 22, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 23, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 24, RESOURCE_MARK_CHARS },
+    { LIST_ANIM_NEW, 48, 2, 0, 0, ACTOR_ANIMATE, 25, RESOURCE_MARK_CHARS },
     { ACTOR_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static const PkwdRecordMonitorActorSetup sPkwdRecordMonitorMarkActors[] = {
-    { MARK_ANIM_BEST_FIRST, 48, 1, 0, 0, ACTOR_ANIMATE, 26, RES_MARK_CHARS },
-    { MARK_ANIM_BEST_SECOND, 48, 0, 0, 0, ACTOR_ANIMATE, 26, RES_MARK_CHARS },
-    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 10, RES_MARK_CHARS },
-    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 11, RES_MARK_CHARS },
-    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 12, RES_MARK_CHARS },
-    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 13, RES_MARK_CHARS },
-    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 14, RES_MARK_CHARS },
-    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 15, RES_MARK_CHARS },
-    { MARK_ANIM_COVER_FIRST, 48, 2, 0, 0, 0, 27, RES_MARK_CHARS },
-    { MARK_ANIM_COVER_SECOND, 48, 2, 0, 0, 0, 28, RES_MARK_CHARS },
-    { MARK_ANIM_COVER_THIRD, 48, 2, 0, 0, 0, 29, RES_MARK_CHARS },
-    { MARK_ANIM_HIT_ENDING, 48, 0, 0, 0, ACTOR_ANIMATE, 30, RES_MARK_CHARS },
-    { MARK_ANIM_FLOP_ENDING, 48, 0, 0, 0, ACTOR_ANIMATE, 31, RES_MARK_CHARS },
-    { MARK_ANIM_STRANGE_ENDING, 48, 0, 0, 0, ACTOR_ANIMATE, 32, RES_MARK_CHARS },
+static const PokestarRecordMonitorActorSetup sPokestarRecordMonitorMarkActors[] = {
+    { MARK_ANIM_BEST_FIRST, 48, 1, 0, 0, ACTOR_ANIMATE, 26, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_BEST_SECOND, 48, 0, 0, 0, ACTOR_ANIMATE, 26, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 10, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 11, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 12, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 13, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 14, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_CAST, 48, 0, 0, 0, ACTOR_ANIMATE, 15, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_COVER_FIRST, 48, 2, 0, 0, 0, 27, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_COVER_SECOND, 48, 2, 0, 0, 0, 28, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_COVER_THIRD, 48, 2, 0, 0, 0, 29, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_HIT_ENDING, 48, 0, 0, 0, ACTOR_ANIMATE, 30, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_FLOP_ENDING, 48, 0, 0, 0, ACTOR_ANIMATE, 31, RESOURCE_MARK_CHARS },
+    { MARK_ANIM_STRANGE_ENDING, 48, 0, 0, 0, ACTOR_ANIMATE, 32, RESOURCE_MARK_CHARS },
     { ACTOR_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static BOOL PkwdRecordMonitor_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdRecordMonitorWork *wk;
+static BOOL PokestarRecordMonitor_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarRecordMonitorWork *wk;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_PKWD_RECORD_MONITOR, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PkwdRecordMonitorWork), HEAPID_PKWD_RECORD_MONITOR);
-    MI_CpuFill8(wk, 0, sizeof(PkwdRecordMonitorWork));
-    wk->heapId = HEAPID_PKWD_RECORD_MONITOR;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKESTAR_RECORD_MONITOR, 0x30000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(PokestarRecordMonitorWork), HEAPID_POKESTAR_RECORD_MONITOR);
+    MI_CpuFill8(wk, 0, sizeof(PokestarRecordMonitorWork));
+    wk->heapId = HEAPID_POKESTAR_RECORD_MONITOR;
     wk->param = param;
-    wk->graphic = PkwdRecordMonitorGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
+    wk->graphic = PokestarRecordMonitorGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
     wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    PkwdRecordMonitor_Setup(wk);
+    PokestarRecordMonitor_Setup(wk);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
     return TRUE;
 }
 
-static BOOL PkwdRecordMonitor_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdRecordMonitorWork *wk = work;
+static BOOL PokestarRecordMonitor_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarRecordMonitorWork *wk = work;
     HeapID heapId;
 
-    PkwdRecordMonitor_Cleanup(wk);
+    PokestarRecordMonitor_Cleanup(wk);
     GFL_WordSetSystemFree(wk->wordSet);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
-    PkwdRecordMonitorGraphic_Free(wk->graphic);
+    PokestarRecordMonitorGraphic_Free(wk->graphic);
     heapId = wk->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
@@ -712,8 +721,8 @@ static BOOL PkwdRecordMonitor_Exit(GameProc *proc, u32 *state, void *param, void
     return TRUE;
 }
 
-static BOOL PkwdRecordMonitor_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdRecordMonitorWork *wk = work;
+static BOOL PokestarRecordMonitor_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarRecordMonitorWork *wk = work;
 
     switch (*state) {
     case MAIN_STEP_WAIT_FADE_IN:
@@ -737,15 +746,15 @@ static BOOL PkwdRecordMonitor_Main(GameProc *proc, u32 *state, void *param, void
         }
         break;
     }
-    PkwdRecordMonitor_Update(wk);
-    PkwdRecordMonitor_FlushWindows(wk);
-    PkwdRecordMonitorGraphic_Update(wk->graphic);
-    PkwdRecordMonitorGraphic_Begin3D(wk->graphic);
-    PkwdRecordMonitorGraphic_End3D(wk->graphic);
+    PokestarRecordMonitor_Update(wk);
+    PokestarRecordMonitor_FlushWindows(wk);
+    PokestarRecordMonitorGraphic_Update(wk->graphic);
+    PokestarRecordMonitorGraphic_Begin3D(wk->graphic);
+    PokestarRecordMonitorGraphic_End3D(wk->graphic);
     return FALSE;
 }
 
-static void PkwdRecordMonitor_Setup(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_Setup(PokestarRecordMonitorWork *wk) {
     s32 i;
     ArcTool *arc;
 
@@ -777,50 +786,50 @@ static void PkwdRecordMonitor_Setup(PkwdRecordMonitorWork *wk) {
     }
     wk->positions = GFL_ArcSysReadHeapNew(ARCID_PKWD, POSITIONS_FILE, wk->heapId);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
-    PkwdRecordMonitor_LoadMovies(wk);
-    PkwdRecordMonitor_GetMovie(wk, wk->selected);
-    PkwdRecordMonitor_LoadBG(wk);
-    PkwdRecordMonitor_LoadTouchBarBG(wk, 5, 8);
+    PokestarRecordMonitor_LoadMovies(wk);
+    PokestarRecordMonitor_GetMovie(wk, wk->selected);
+    PokestarRecordMonitor_LoadBG(wk);
+    PokestarRecordMonitor_LoadTouchBarBG(wk, 5, 8);
     arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 10 * 0x20, 0x20, wk->heapId);
     GFL_ArcToolFree(arc);
     arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 10 * 0x20, 0x20, wk->heapId);
     GFL_ArcToolFree(arc);
-    PkwdRecordMonitor_InitActors(wk);
-    PkwdRecordMonitor_CreateWindows(wk, SCREEN_MAIN, 0);
-    PkwdRecordMonitor_CreateWindows(wk, SCREEN_SUB, 0);
-    PkwdRecordMonitor_PrintLabels(wk, SCREEN_MAIN, 0);
-    PkwdRecordMonitor_PrintMovie(wk, FALSE);
-    PkwdRecordMonitor_CreateList(wk);
-    PkwdRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
-    PkwdRecordMonitor_SetBGPos(wk, 0);
+    PokestarRecordMonitor_InitActors(wk);
+    PokestarRecordMonitor_CreateWindows(wk, SCREEN_MAIN, 0);
+    PokestarRecordMonitor_CreateWindows(wk, SCREEN_SUB, 0);
+    PokestarRecordMonitor_PrintLabels(wk, SCREEN_MAIN, 0);
+    PokestarRecordMonitor_PrintMovie(wk, FALSE);
+    PokestarRecordMonitor_CreateList(wk);
+    PokestarRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
+    PokestarRecordMonitor_SetBGPosition(wk, 0);
     GFL_BGSysSetBGEnabled(0, FALSE);
 }
 
-static void PkwdRecordMonitor_Update(PkwdRecordMonitorWork *wk) {
-    PkwdRecordMonitor_RunState(wk);
-    PkwdRecordMonitor_Dummy(wk);
+static void PokestarRecordMonitor_Update(PokestarRecordMonitorWork *wk) {
+    PokestarRecordMonitor_RunState(wk);
+    PokestarRecordMonitor_Dummy(wk);
 }
 
-static void PkwdRecordMonitor_Cleanup(PkwdRecordMonitorWork *wk) {
-    PkwdRecordMonitor_MarkRecordsSeen(wk);
+static void PokestarRecordMonitor_Cleanup(PokestarRecordMonitorWork *wk) {
+    PokestarRecordMonitor_MarkRecordsSeen(wk);
     GFL_HeapFree(wk->positions);
-    PkwdRecordMonitor_FreeWindows(wk, SCREEN_MAIN);
-    PkwdRecordMonitor_FreeWindows(wk, SCREEN_SUB);
+    PokestarRecordMonitor_FreeWindows(wk, SCREEN_MAIN);
+    PokestarRecordMonitor_FreeWindows(wk, SCREEN_SUB);
     if (wk->msgData != NULL) {
         GFL_MsgDataFree(wk->msgData);
         wk->msgData = NULL;
     }
-    PkwdRecordMonitor_FreeList(wk);
-    PkwdRecordMonitor_FreeActors(wk);
+    PokestarRecordMonitor_FreeList(wk);
+    PokestarRecordMonitor_FreeActors(wk);
 }
 
-static void PkwdRecordMonitor_RunState(PkwdRecordMonitorWork *wk) {
-    PkwdRecordMonitor_RunStateCore(wk);
+static void PokestarRecordMonitor_RunState(PokestarRecordMonitorWork *wk) {
+    PokestarRecordMonitor_RunStateCore(wk);
 }
 
-static void PkwdRecordMonitor_RunStateCore(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_RunStateCore(PokestarRecordMonitorWork *wk) {
     switch (wk->state) {
     case STATE_START:
         wk->state = STATE_WAIT_FADE_IN;
@@ -831,7 +840,7 @@ static void PkwdRecordMonitor_RunStateCore(PkwdRecordMonitorWork *wk) {
         }
         break;
     case STATE_RUN:
-        if (!PkwdRecordMonitor_RunMode(wk)) {
+        if (!PokestarRecordMonitor_RunMode(wk)) {
             wk->state = STATE_END;
         }
         break;
@@ -841,17 +850,17 @@ static void PkwdRecordMonitor_RunStateCore(PkwdRecordMonitorWork *wk) {
 }
 
 // A coordinate from the file of the actors' positions
-static s16 PkwdRecordMonitor_GetPosition(PkwdRecordMonitorWork *wk, u32 index) {
+static s16 PokestarRecordMonitor_GetPosition(PokestarRecordMonitorWork *wk, u32 index) {
     if (index >= POSITION_COUNT * 2) {
         return 0;
     }
     return wk->positions[index];
 }
 
-static void PkwdRecordMonitor_LoadBG(PkwdRecordMonitorWork *wk) {
-    const PkwdRecordMonitorLoad *palette = sPkwdRecordMonitorPalettes;
-    const PkwdRecordMonitorLoad *chars = sPkwdRecordMonitorChars;
-    const PkwdRecordMonitorLoad *screen = sPkwdRecordMonitorScreens;
+static void PokestarRecordMonitor_LoadBG(PokestarRecordMonitorWork *wk) {
+    const PokestarRecordMonitorLoad *palette = sPokestarRecordMonitorPalettes;
+    const PokestarRecordMonitorLoad *chars = sPokestarRecordMonitorChars;
+    const PokestarRecordMonitorLoad *screen = sPokestarRecordMonitorScreens;
     u16 *buffer;
     s32 i;
     s32 page;
@@ -895,7 +904,7 @@ static void PkwdRecordMonitor_LoadBG(PkwdRecordMonitorWork *wk) {
 }
 
 // Loads the touch bar of the lower screen and gives it its palette
-static void PkwdRecordMonitor_LoadTouchBarBG(PkwdRecordMonitorWork *wk, u32 bg, u32 palette) {
+static void PokestarRecordMonitor_LoadTouchBarBG(PokestarRecordMonitorWork *wk, u32 bg, u32 palette) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
     u16 *buffer;
     u32 tiles;
@@ -917,14 +926,14 @@ static void PkwdRecordMonitor_LoadTouchBarBG(PkwdRecordMonitorWork *wk, u32 bg, 
 }
 
 // Loads the touch bar's buttons
-static void PkwdRecordMonitor_LoadCommonRes(PkwdRecordMonitorWork *wk, u32 vramType) {
+static void PokestarRecordMonitor_LoadCommonResource(PokestarRecordMonitorWork *wk, u32 vramType) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
     u32 paletteFile;
     u32 charsFile;
     u32 cellFile;
     u32 animFile;
 
-    PkwdRecordMonitorGraphic_GetClActUnit(wk->graphic);
+    PokestarRecordMonitorGraphic_GetCellActorUnit(wk->graphic);
     paletteFile = AppMenuCommon_GetTouchBarPaletteFile();
     charsFile = AppMenuCommon_GetTouchBarCharFile();
     cellFile = AppMenuCommon_GetTouchBarCellFile(2);
@@ -936,7 +945,7 @@ static void PkwdRecordMonitor_LoadCommonRes(PkwdRecordMonitorWork *wk, u32 vramT
 }
 
 // Loads what the icons of the cast share, and a first icon for each to have its characters replaced
-static void PkwdRecordMonitor_LoadIconRes(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_LoadIconResource(PokestarRecordMonitorWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(wk->heapId));
     u32 i;
 
@@ -951,7 +960,8 @@ static void PkwdRecordMonitor_LoadIconRes(PkwdRecordMonitorWork *wk) {
 }
 
 // Gives an icon of the cast the characters and the palette of a Pokémon
-static void PkwdRecordMonitor_SetIcon(PkwdRecordMonitorWork *wk, u32 index, u32 species, u32 sex, const u32 form) {
+static void PokestarRecordMonitor_SetIcon(PokestarRecordMonitorWork *wk, u32 index, u32 species, u32 sex,
+                                          const u32 form) {
     u32 palette = PokeIcon_GetPalette(species, form, sex, FALSE);
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(wk->heapId));
     NNSG2dCharacterData *character;
@@ -964,10 +974,11 @@ static void PkwdRecordMonitor_SetIcon(PkwdRecordMonitorWork *wk, u32 index, u32 
     ClActor_SetPalette(wk->icons[index], palette, 1);
 }
 
-static void PkwdRecordMonitor_LoadRes(PkwdRecordMonitorWork *wk, u32 vramType, const PkwdRecordMonitorResSetup *setup) {
+static void PokestarRecordMonitor_LoadResource(PokestarRecordMonitorWork *wk, u32 vramType,
+                                               const PokestarRecordMonitorResourceSetup *setup) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
 
-    PkwdRecordMonitorGraphic_GetClActUnit(wk->graphic);
+    PokestarRecordMonitorGraphic_GetCellActorUnit(wk->graphic);
     wk->res.all[setup->palette.res] = ClActSys_LoadPlttRange(
         arc, setup->palette.fileId, vramType, setup->palette.offset, 0, setup->palette.count, wk->heapId);
     wk->res.all[setup->chars.res] = ClActSys_LoadChars(arc, setup->chars.fileId, FALSE, vramType, wk->heapId);
@@ -976,11 +987,11 @@ static void PkwdRecordMonitor_LoadRes(PkwdRecordMonitorWork *wk, u32 vramType, c
 }
 
 // Creates a group's actors at their positions from the file
-static void PkwdRecordMonitor_CreateActors(PkwdRecordMonitorWork *wk, u32 surface,
-                                           const PkwdRecordMonitorActorSetup *setup,
-                                           const PkwdRecordMonitorActorGroup *group) {
+static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *wk, u32 surface,
+                                               const PokestarRecordMonitorActorSetup *setup,
+                                               const PokestarRecordMonitorActorGroup *group) {
     s32 i;
-    CellActorUnit *unit = PkwdRecordMonitorGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = PokestarRecordMonitorGraphic_GetCellActorUnit(wk->graphic);
     ClActorSetup actorSetup;
     CellActor **actors;
     s16 paletteRes;
@@ -1011,15 +1022,15 @@ static void PkwdRecordMonitor_CreateActors(PkwdRecordMonitorWork *wk, u32 surfac
             break;
         }
         position = setup->position * 2;
-        x = PkwdRecordMonitor_GetPosition(wk, position);
-        y = PkwdRecordMonitor_GetPosition(wk, position + 1);
+        x = PokestarRecordMonitor_GetPosition(wk, position);
+        y = PokestarRecordMonitor_GetPosition(wk, position + 1);
         actorSetup.x = x;
         actorSetup.y = y;
         actorSetup.sequence = setup->sequence;
         actorSetup.priority = setup->priority;
         actorSetup.bgPriority = setup->bgPriority;
-        actors[i] = ClActor_Create(unit, wk->res.all[setup->charsRes], wk->res.all[paletteRes], wk->res.all[cellRes],
-                                   &actorSetup, surface, wk->heapId);
+        actors[i] = ClActor_Create(unit, wk->res.all[setup->charsResource], wk->res.all[paletteRes],
+                                   wk->res.all[cellRes], &actorSetup, surface, wk->heapId);
         flag = FALSE;
         if (setup->visible == TRUE) {
             flag = TRUE;
@@ -1040,16 +1051,19 @@ static void PkwdRecordMonitor_CreateActors(PkwdRecordMonitorWork *wk, u32 surfac
     }
 }
 
-static void PkwdRecordMonitor_InitActors(PkwdRecordMonitorWork *wk) {
-    PkwdRecordMonitorGraphic_GetClActUnit(wk->graphic);
-    PkwdRecordMonitor_LoadCommonRes(wk, CLACT_VRAM_SUB);
-    PkwdRecordMonitor_LoadIconRes(wk);
-    PkwdRecordMonitor_LoadRes(wk, CLACT_VRAM_BOTH, &sPkwdRecordMonitorMarkRes);
-    PkwdRecordMonitor_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdRecordMonitorButtonActors,
-                                   &sPkwdRecordMonitorButtonGroup);
-    PkwdRecordMonitor_CreateActors(wk, CLACT_SURFACE_MAIN, sPkwdRecordMonitorIconActors, &sPkwdRecordMonitorIconGroup);
-    PkwdRecordMonitor_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdRecordMonitorListActors, &sPkwdRecordMonitorListGroup);
-    PkwdRecordMonitor_CreateActors(wk, CLACT_SURFACE_MAIN, sPkwdRecordMonitorMarkActors, &sPkwdRecordMonitorMarkGroup);
+static void PokestarRecordMonitor_InitActors(PokestarRecordMonitorWork *wk) {
+    PokestarRecordMonitorGraphic_GetCellActorUnit(wk->graphic);
+    PokestarRecordMonitor_LoadCommonResource(wk, CLACT_VRAM_SUB);
+    PokestarRecordMonitor_LoadIconResource(wk);
+    PokestarRecordMonitor_LoadResource(wk, CLACT_VRAM_BOTH, &sPokestarRecordMonitorMarkResource);
+    PokestarRecordMonitor_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarRecordMonitorButtonActors,
+                                       &sPokestarRecordMonitorButtonGroup);
+    PokestarRecordMonitor_CreateActors(wk, CLACT_SURFACE_MAIN, sPokestarRecordMonitorIconActors,
+                                       &sPokestarRecordMonitorIconGroup);
+    PokestarRecordMonitor_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarRecordMonitorListActors,
+                                       &sPokestarRecordMonitorListGroup);
+    PokestarRecordMonitor_CreateActors(wk, CLACT_SURFACE_MAIN, sPokestarRecordMonitorMarkActors,
+                                       &sPokestarRecordMonitorMarkGroup);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     ClActor_SetObjMode(wk->marks[MARK_COVER + 0], GX_OAM_MODE_XLU);
     ClActor_SetObjMode(wk->marks[MARK_COVER + 1], GX_OAM_MODE_XLU);
@@ -1060,7 +1074,7 @@ static void PkwdRecordMonitor_InitActors(PkwdRecordMonitorWork *wk) {
                        8, 8);
 }
 
-static void PkwdRecordMonitor_FreeActors(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_FreeActors(PokestarRecordMonitorWork *wk) {
     s32 i;
 
     for (i = 0; i < BUTTON_COUNT; i++) {
@@ -1089,7 +1103,7 @@ static void PkwdRecordMonitor_FreeActors(PkwdRecordMonitorWork *wk) {
 }
 
 // Plays an animation of an actor
-static void PkwdRecordMonitor_SetActorSequence(PkwdRecordMonitorWork *wk, u32 group, s32 index, u32 sequence) {
+static void PokestarRecordMonitor_SetActorSequence(PokestarRecordMonitorWork *wk, u32 group, s32 index, u32 sequence) {
     CellActor **actors;
 
     if (group == ACTOR_GROUP_BUTTON) {
@@ -1120,7 +1134,7 @@ static void PkwdRecordMonitor_SetActorSequence(PkwdRecordMonitorWork *wk, u32 gr
     }
 }
 
-static void PkwdRecordMonitor_SetActorVisible(PkwdRecordMonitorWork *wk, u32 group, s32 index, BOOL visible) {
+static void PokestarRecordMonitor_SetActorVisible(PokestarRecordMonitorWork *wk, u32 group, s32 index, BOOL visible) {
     if (group == ACTOR_GROUP_BUTTON) {
         if (index < BUTTON_COUNT) {
             ClActor_SetVisible(wk->buttons[index], visible);
@@ -1140,7 +1154,7 @@ static void PkwdRecordMonitor_SetActorVisible(PkwdRecordMonitorWork *wk, u32 gro
     }
 }
 
-static BOOL PkwdRecordMonitor_IsActorAnimating(PkwdRecordMonitorWork *wk, u32 group, s32 index) {
+static BOOL PokestarRecordMonitor_IsActorAnimating(PokestarRecordMonitorWork *wk, u32 group, s32 index) {
     BOOL animating = TRUE;
 
     if (group == ACTOR_GROUP_BUTTON) {
@@ -1176,17 +1190,17 @@ static BOOL PkwdRecordMonitor_IsActorAnimating(PkwdRecordMonitorWork *wk, u32 gr
 }
 
 // Creates the windows of a screen, for the upper one those of a page
-static void PkwdRecordMonitor_CreateWindows(PkwdRecordMonitorWork *wk, u32 screen, u32 page) {
+static void PokestarRecordMonitor_CreateWindows(PokestarRecordMonitorWork *wk, u32 screen, u32 page) {
     s32 i;
-    const PkwdRecordMonitorWindowSetup *setup;
+    const PokestarRecordMonitorWindowSetup *setup;
 
     if (screen == SCREEN_MAIN) {
-        setup = sPkwdRecordMonitorWindows;
+        setup = sPokestarRecordMonitorWindows;
         wk->windowsShown = 0;
     } else {
-        setup = sPkwdRecordMonitorSubWindowPages[page];
+        setup = sPokestarRecordMonitorSubWindowPages[page];
         wk->subWindowsShown = 0;
-        PkwdRecordMonitor_FreeWindows(wk, SCREEN_SUB);
+        PokestarRecordMonitor_FreeWindows(wk, SCREEN_SUB);
     }
     for (i = 0; i < WINDOW_MAX; i++) {
         if (setup->bg == WINDOW_END) {
@@ -1199,12 +1213,12 @@ static void PkwdRecordMonitor_CreateWindows(PkwdRecordMonitorWork *wk, u32 scree
             wk->subWindows[i].window =
                 BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, 1);
         }
-        PkwdRecordMonitor_FillWindow(wk, screen, i, 0);
+        PokestarRecordMonitor_FillWindow(wk, screen, i, 0);
         setup++;
     }
 }
 
-static void PkwdRecordMonitor_FreeWindows(PkwdRecordMonitorWork *wk, u32 screen) {
+static void PokestarRecordMonitor_FreeWindows(PokestarRecordMonitorWork *wk, u32 screen) {
     s32 i;
 
     if (screen == SCREEN_MAIN) {
@@ -1229,7 +1243,7 @@ static void PkwdRecordMonitor_FreeWindows(PkwdRecordMonitorWork *wk, u32 screen)
 }
 
 // Sends the windows whose text is printed to VRAM, and their screens the first time
-static void PkwdRecordMonitor_FlushWindows(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_FlushWindows(PokestarRecordMonitorWork *wk) {
     s32 i;
 
     PrintQueue_Main(wk->printQueue);
@@ -1255,16 +1269,16 @@ static void PkwdRecordMonitor_FlushWindows(PkwdRecordMonitorWork *wk) {
             }
         }
     }
-    PkwdRecordMonitor_UpdateBGPos(wk);
+    PokestarRecordMonitor_UpdateBGPosition(wk);
 }
 
 // Prints a string into a window of a screen, aligned in it
-static void PkwdRecordMonitor_Print(PkwdRecordMonitorWork *wk, u32 screen, u32 window, s32 x, s32 y, StrBuf *strbuf,
-                                    u32 align, u16 color) {
+static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *wk, u32 screen, u32 window, s32 x, s32 y,
+                                        StrBuf *strbuf, u32 align, u16 color) {
     u16 offset;
 
-    PkwdRecordMonitor_FillWindow(wk, screen, window, 0);
-    offset = PkwdRecordMonitor_GetAlignedX(wk, strbuf, wk->font, align, window);
+    PokestarRecordMonitor_FillWindow(wk, screen, window, 0);
+    offset = PokestarRecordMonitor_GetAlignedX(wk, strbuf, wk->font, align, window);
     if (screen == SCREEN_MAIN) {
         PrintWindow_Print(&wk->windows[window], wk->printQueue, x + offset, y, strbuf, wk->font, color);
     } else {
@@ -1274,7 +1288,8 @@ static void PkwdRecordMonitor_Print(PkwdRecordMonitorWork *wk, u32 screen, u32 w
 
 // Where a string starts in a window for an alignment. It measures the lower screen's window for either screen, and
 // the upper screen's strings are never aligned
-static u16 PkwdRecordMonitor_GetAlignedX(PkwdRecordMonitorWork *wk, StrBuf *strbuf, Font *font, u32 align, u32 window) {
+static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *wk, StrBuf *strbuf, Font *font, u32 align,
+                                             u32 window) {
     u32 spacing = 0;
     u32 x = 0;
 
@@ -1288,7 +1303,7 @@ static u16 PkwdRecordMonitor_GetAlignedX(PkwdRecordMonitorWork *wk, StrBuf *strb
     return x;
 }
 
-static void PkwdRecordMonitor_FillWindow(PkwdRecordMonitorWork *wk, u32 screen, u32 window, u32 color) {
+static void PokestarRecordMonitor_FillWindow(PokestarRecordMonitorWork *wk, u32 screen, u32 window, u32 color) {
     if (screen == SCREEN_MAIN) {
         if (wk->windows[window].window != NULL) {
             GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[window].window), color);
@@ -1303,14 +1318,14 @@ static void PkwdRecordMonitor_FillWindow(PkwdRecordMonitorWork *wk, u32 screen, 
 }
 
 // Moves the BG of the upper screen's frame to a page
-static void PkwdRecordMonitor_SetBGPos(PkwdRecordMonitorWork *wk, u32 page) {
-    GFL_BGSysMoveBG(7, BG_MOVE_SET_X, sPkwdRecordMonitorBGPos[page].x);
-    GFL_BGSysMoveBG(7, BG_MOVE_SET_Y, sPkwdRecordMonitorBGPos[page].y);
+static void PokestarRecordMonitor_SetBGPosition(PokestarRecordMonitorWork *wk, u32 page) {
+    GFL_BGSysMoveBG(7, BG_MOVE_SET_X, sPokestarRecordMonitorBGPosition[page].x);
+    GFL_BGSysMoveBG(7, BG_MOVE_SET_Y, sPokestarRecordMonitorBGPosition[page].y);
 }
 
 // Prints the labels of a screen's page
-static void PkwdRecordMonitor_PrintLabels(PkwdRecordMonitorWork *wk, u32 screen, u32 page) {
-    const PkwdRecordMonitorLabel *labels = sPkwdRecordMonitorLabelPages[screen + page];
+static void PokestarRecordMonitor_PrintLabels(PokestarRecordMonitorWork *wk, u32 screen, u32 page) {
+    const PokestarRecordMonitorLabel *labels = sPokestarRecordMonitorLabelPages[screen + page];
     s32 i;
 
     for (i = 0; i < WINDOW_MAX; i++) {
@@ -1323,37 +1338,37 @@ static void PkwdRecordMonitor_PrintLabels(PkwdRecordMonitorWork *wk, u32 screen,
         }
         message = labels[i].message;
         window = labels[i].window;
-        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, sPkwdRecordMonitorLabelMessages[message]);
+        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorLabelMessages[message]);
         if (message == LABEL_HEADING) {
-            PkwdRecordMonitor_Print(wk, screen, window, 0, 0, strbuf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+            PokestarRecordMonitor_Print(wk, screen, window, 0, 0, strbuf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
         } else {
-            PkwdRecordMonitor_Print(wk, screen, window, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0));
+            PokestarRecordMonitor_Print(wk, screen, window, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0));
         }
         GFL_StrBufFree(strbuf);
     }
 }
 
-static void PkwdRecordMonitor_UpdateBGPos(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_UpdateBGPosition(PokestarRecordMonitorWork *wk) {
     if (wk->flags & FLAG_MOVE_BG) {
         if (PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
-            PkwdRecordMonitor_SetBGPos(wk, wk->page);
+            PokestarRecordMonitor_SetBGPosition(wk, wk->page);
             wk->flags &= ~FLAG_MOVE_BG;
         }
     }
 }
 
-static void PkwdRecordMonitor_InitMode(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_InitMode(PokestarRecordMonitorWork *wk) {
     wk->mode = MODE_MAIN;
     wk->page = 0;
-    PkwdRecordMonitor_HideActors(wk, 0);
-    PkwdRecordMonitor_ShowScrollBar(wk);
-    PkwdRecordMonitor_UpdateListMarks(wk, TRUE);
-    PkwdRecordMonitor_MoveListMarks(wk, 0);
+    PokestarRecordMonitor_HideActors(wk, 0);
+    PokestarRecordMonitor_ShowScrollBar(wk);
+    PokestarRecordMonitor_UpdateListMarks(wk, TRUE);
+    PokestarRecordMonitor_MoveListMarks(wk, 0);
     wk->flags |= FLAG_LIST_READY;
     wk->flags |= FLAG_CURSOR_MOVED;
 }
 
-static void PkwdRecordMonitor_MainMode(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_MainMode(PokestarRecordMonitorWork *wk) {
     switch (wk->listState) {
     case LIST_STATE_DRAW:
         if (!(wk->flags & FLAG_LIST_DRAWN)) {
@@ -1366,7 +1381,7 @@ static void PkwdRecordMonitor_MainMode(PkwdRecordMonitorWork *wk) {
         }
         break;
     case LIST_STATE_CHECK_KEYS:
-        if (PkwdRecordMonitor_CheckKeyMode(wk) == TRUE) {
+        if (PokestarRecordMonitor_CheckKeyMode(wk) == TRUE) {
             wk->listState = LIST_STATE_OPEN_DETAILS;
         } else {
             wk->listState = LIST_STATE_INPUT;
@@ -1377,23 +1392,23 @@ static void PkwdRecordMonitor_MainMode(PkwdRecordMonitorWork *wk) {
         GFL_BGSysSetBGEnabled(1, TRUE);
         GFL_BGSysSetBGEnabled(2, FALSE);
         GFL_BGSysSetBGEnabled(3, FALSE);
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_COVER + 0, TRUE);
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_COVER + 1, TRUE);
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_COVER + 2, TRUE);
-        PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_COVER + 0, MARK_ANIM_COVER_FIRST);
-        PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_COVER + 1, MARK_ANIM_COVER_SECOND);
-        PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_COVER + 2, MARK_ANIM_COVER_THIRD);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_COVER + 0, TRUE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_COVER + 1, TRUE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_COVER + 2, TRUE);
+        PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_COVER + 0, MARK_ANIM_COVER_FIRST);
+        PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_COVER + 1, MARK_ANIM_COVER_SECOND);
+        PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_COVER + 2, MARK_ANIM_COVER_THIRD);
         wk->listState = LIST_STATE_WAIT_COVER;
         break;
     case LIST_STATE_WAIT_COVER:
-        if (!PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_MARK, MARK_COVER + 0) &&
-            !PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_MARK, MARK_COVER + 1) &&
-            !PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_MARK, MARK_COVER + 2)) {
+        if (!PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_MARK, MARK_COVER + 0) &&
+            !PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_MARK, MARK_COVER + 1) &&
+            !PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_MARK, MARK_COVER + 2)) {
             GFL_BGSysSetBGEnabled(1, FALSE);
             GFL_BGSysSetBGEnabled(2, TRUE);
             GFL_BGSysSetBGEnabled(3, TRUE);
-            PkwdRecordMonitor_PrintMovie(wk, TRUE);
-            PkwdRecordMonitor_ShowMovie(wk);
+            PokestarRecordMonitor_PrintMovie(wk, TRUE);
+            PokestarRecordMonitor_ShowMovie(wk);
             wk->entries[wk->selected].flags |= ENTRY_SEEN;
             wk->listState = LIST_STATE_WAIT_PRINT;
             wk->flags |= FLAG_SHOW_DETAILS;
@@ -1401,55 +1416,55 @@ static void PkwdRecordMonitor_MainMode(PkwdRecordMonitorWork *wk) {
         }
         break;
     case LIST_STATE_INPUT:
-        PkwdRecordMonitor_Input(wk);
+        PokestarRecordMonitor_Input(wk);
         break;
     case LIST_STATE_WAIT_RETURN:
-        if (!PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_RETURN)) {
+        if (!PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_RETURN)) {
             wk->mode++;
             wk->nextMode = MODE_END;
         }
         break;
     case LIST_STATE_WAIT_DOWN:
-        if (!PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN)) {
+        if (!PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN)) {
             wk->listState = LIST_STATE_INPUT;
             wk->mode++;
         }
         break;
     case LIST_STATE_WAIT_UP:
-        if (!PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_UP)) {
+        if (!PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_UP)) {
             wk->listState = LIST_STATE_INPUT;
             wk->mode++;
         }
         break;
     case LIST_STATE_WAIT_LIST:
-        if (PkwdRecordMonitor_UpdateList(wk) == FRAMELIST_NONE) {
-            PkwdRecordMonitor_StoreListPos(wk);
+        if (PokestarRecordMonitor_UpdateList(wk) == FRAMELIST_NONE) {
+            PokestarRecordMonitor_StoreListPosition(wk);
             wk->flags |= FLAG_CURSOR_MOVED;
             wk->listState = LIST_STATE_WAIT_ARROW;
         }
         break;
     case LIST_STATE_WAIT_ARROW:
         if (wk->flags & FLAG_PAGE_UP) {
-            if (!PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_UP)) {
+            if (!PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_UP)) {
                 wk->listState = LIST_STATE_INPUT;
                 wk->flags &= ~(FLAG_PAGE_UP | FLAG_PAGE_DOWN);
-                PkwdRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
+                PokestarRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
             }
         } else if (wk->flags & FLAG_PAGE_DOWN) {
-            if (!PkwdRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN)) {
+            if (!PokestarRecordMonitor_IsActorAnimating(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN)) {
                 wk->listState = LIST_STATE_INPUT;
                 wk->flags &= ~(FLAG_PAGE_UP | FLAG_PAGE_DOWN);
-                PkwdRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
+                PokestarRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
             }
         } else {
             wk->listState = LIST_STATE_INPUT;
-            PkwdRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
+            PokestarRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
         }
         break;
     case LIST_STATE_WAIT_PRINT:
         if (PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
             if (wk->flags & FLAG_SHOW_DETAILS) {
-                PkwdRecordMonitor_ShowDetails(wk, TRUE);
+                PokestarRecordMonitor_ShowDetails(wk, TRUE);
                 wk->flags &= ~FLAG_SHOW_DETAILS;
             }
             wk->listState = LIST_STATE_INPUT;
@@ -1460,13 +1475,13 @@ static void PkwdRecordMonitor_MainMode(PkwdRecordMonitorWork *wk) {
     }
 }
 
-static void PkwdRecordMonitor_ExitMode(PkwdRecordMonitorWork *wk) {
-    PkwdRecordMonitor_ChangeMode(wk);
-    PkwdRecordMonitor_ClearList(wk);
+static void PokestarRecordMonitor_ExitMode(PokestarRecordMonitorWork *wk) {
+    PokestarRecordMonitor_ChangeMode(wk);
+    PokestarRecordMonitor_ClearList(wk);
 }
 
 // Runs the list and the return button
-static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_Input(PokestarRecordMonitorWork *wk) {
     u32 redraw = REDRAW_NONE;
     BOOL cancel = FALSE;
     u32 input = INPUT_NONE;
@@ -1476,7 +1491,7 @@ static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk) {
     if (!PrintQueue_IsEmpty(wk->printQueue)) {
         return;
     }
-    action = PkwdRecordMonitor_HandleListResult(wk, PkwdRecordMonitor_UpdateList(wk));
+    action = PokestarRecordMonitor_HandleListResult(wk, PokestarRecordMonitor_UpdateList(wk));
     if (action == ACTION_MOVE) {
         redraw = REDRAW_MOVE;
         input = INPUT_MOVE;
@@ -1489,7 +1504,7 @@ static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk) {
         wk->flags &= ~FLAG_CURSOR_MOVED;
     }
     if (redraw == REDRAW_NONE) {
-        touch = PkwdRecordMonitor_ReadTouch(wk, wk->page);
+        touch = PokestarRecordMonitor_ReadTouch(wk, wk->page);
         if (touch == TOUCH_RETURN) {
             cancel = TRUE;
         }
@@ -1499,7 +1514,7 @@ static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk) {
             }
         }
         if (cancel == TRUE) {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_RETURN, BUTTON_ANIM_RETURN_PRESS);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_RETURN, BUTTON_ANIM_RETURN_PRESS);
             wk->listState = LIST_STATE_WAIT_RETURN;
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
             if (touch == TOUCH_RETURN) {
@@ -1529,8 +1544,8 @@ static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk) {
                 show = TRUE;
             }
             if (show == TRUE) {
-                PkwdRecordMonitor_PrintMovie(wk, TRUE);
-                PkwdRecordMonitor_ShowMovie(wk);
+                PokestarRecordMonitor_PrintMovie(wk, TRUE);
+                PokestarRecordMonitor_ShowMovie(wk);
                 wk->entries[wk->selected].flags |= ENTRY_SEEN;
                 wk->listState = LIST_STATE_WAIT_PRINT;
                 wk->flags |= FLAG_SHOW_DETAILS;
@@ -1543,12 +1558,12 @@ static void PkwdRecordMonitor_Input(PkwdRecordMonitorWork *wk) {
         FrameList_ShowCursor(wk->list);
         wk->flags |= FLAG_CURSOR_SHOWN;
     }
-    PkwdRecordMonitor_UpdateScrollBar(wk);
+    PokestarRecordMonitor_UpdateScrollBar(wk);
 }
 
 // Prints the title, the tagline and the record of the movie under the cursor, and with them the player's name
-static void PkwdRecordMonitor_PrintMovie(PkwdRecordMonitorWork *wk, BOOL movieOnly) {
-    s32 movie = PkwdRecordMonitor_GetMovie(wk, wk->selected);
+static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *wk, BOOL movieOnly) {
+    s32 movie = PokestarRecordMonitor_GetMovie(wk, wk->selected);
     PokewoodRecord *record;
     StrBuf *strbuf;
     StrBuf *format;
@@ -1560,23 +1575,23 @@ static void PkwdRecordMonitor_PrintMovie(PkwdRecordMonitorWork *wk, BOOL movieOn
     u32 sex;
 
     if (!movieOnly) {
-        format = GFL_MsgDataLoadStrbufNew(wk->msgData, sPkwdRecordMonitorMovieMessages[MOVIE_MESSAGE_PLAYER]);
+        format = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_PLAYER]);
         strbuf = GFL_StrBufCreate(8, wk->heapId);
         copyVarForText(wk->wordSet, 1, wk->param->playerInfo);
         GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
         GFL_StrBufFree(format);
-        PkwdRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_PLAYER, 0, 0, strbuf, PRINT_ALIGN_RIGHT,
-                                PRINT_COLOR(13, 10, 11));
+        PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_PLAYER, 0, 0, strbuf, PRINT_ALIGN_RIGHT,
+                                    PRINT_COLOR(13, 10, 11));
         GFL_StrBufFree(strbuf);
     }
     record = PokewoodSave_GetRecord(wk->param->save, movie);
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, movie + sPkwdRecordMonitorMovieMessages[MOVIE_MESSAGE_TITLE]);
-    PkwdRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TITLE, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(13, 10, 11));
+    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TITLE]);
+    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TITLE, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(13, 10, 11));
     GFL_StrBufFree(strbuf);
     if (getTrainerGender(wk->param->playerInfo) == GENDER_MALE) {
-        message = movie + sPkwdRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_BOY];
+        message = movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_BOY];
     } else {
-        message = movie + sPkwdRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_GIRL];
+        message = movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_GIRL];
     }
     strbuf = GFL_StrBufCreate(0x80, wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, message);
@@ -1585,9 +1600,10 @@ static void PkwdRecordMonitor_PrintMovie(PkwdRecordMonitorWork *wk, BOOL movieOn
     copyVarForText(wk->wordSet, 1, wk->param->playerInfo);
     GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
     GFL_StrBufFree(format);
-    PkwdRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TAGLINE, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(13, 10, 11));
+    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TAGLINE, 0, 0, strbuf, PRINT_ALIGN_LEFT,
+                                PRINT_COLOR(13, 10, 11));
     GFL_StrBufFree(strbuf);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData, sPkwdRecordMonitorMovieMessages[MOVIE_MESSAGE_GROSS]);
+    format = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_GROSS]);
     strbuf = GFL_StrBufCreate(0x80, wk->heapId);
     score = record->score;
     if (score > SCORE_MAX) {
@@ -1606,29 +1622,30 @@ static void PkwdRecordMonitor_PrintMovie(PkwdRecordMonitorWork *wk, BOOL movieOn
     WordSetNumber(wk->wordSet, 2, score, 4, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
     GFL_StrBufFree(format);
-    PkwdRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_GROSS, 0, 0, strbuf, PRINT_ALIGN_RIGHT, PRINT_COLOR(13, 10, 11));
+    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_GROSS, 0, 0, strbuf, PRINT_ALIGN_RIGHT,
+                                PRINT_COLOR(13, 10, 11));
     GFL_StrBufFree(strbuf);
 }
 
 // Lights the arrows of the list that have movies to go to
-static void PkwdRecordMonitor_SetArrows(PkwdRecordMonitorWork *wk, s32 first, s32 last, s32 selected) {
+static void PokestarRecordMonitor_SetArrows(PokestarRecordMonitorWork *wk, s32 first, s32 last, s32 selected) {
     if (last >= 0) {
         if (first >= selected) {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_UP, BUTTON_ANIM_UP_DISABLED);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_UP, BUTTON_ANIM_UP_DISABLED);
         } else {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_UP, BUTTON_ANIM_UP);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_UP, BUTTON_ANIM_UP);
         }
         if (selected >= last) {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN, BUTTON_ANIM_DOWN_DISABLED);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN, BUTTON_ANIM_DOWN_DISABLED);
         } else {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN, BUTTON_ANIM_DOWN);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN, BUTTON_ANIM_DOWN);
         }
     }
 }
 
 // Shows the cast of the movie under the cursor, with the marks of its famous Pokémon, and the movie's marks
-static void PkwdRecordMonitor_ShowMovie(PkwdRecordMonitorWork *wk) {
-    s32 movie = PkwdRecordMonitor_GetMovie(wk, wk->selected);
+static void PokestarRecordMonitor_ShowMovie(PokestarRecordMonitorWork *wk) {
+    s32 movie = PokestarRecordMonitor_GetMovie(wk, wk->selected);
     PokewoodRecord *record = PokewoodSave_GetRecord(wk->param->save, movie);
     s32 i;
     u32 species;
@@ -1638,24 +1655,24 @@ static void PkwdRecordMonitor_ShowMovie(PkwdRecordMonitorWork *wk) {
     for (i = 0; i < CAST_COUNT; i++) {
         PokeIcon_UnpackSpecies(record->cast[i], &species, &form, &sex);
         if (species != SPECIES_NONE) {
-            PkwdRecordMonitor_SetIcon(wk, i, species, sex, form);
-            PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, TRUE);
+            PokestarRecordMonitor_SetIcon(wk, i, species, sex, form);
+            PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, TRUE);
             if (record->famousCast & (1 << i)) {
-                PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, TRUE);
+                PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, TRUE);
             } else {
-                PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, FALSE);
+                PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, FALSE);
             }
         } else {
-            PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, FALSE);
-            PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, FALSE);
+            PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, FALSE);
+            PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, FALSE);
         }
     }
     if (wk->best[movie] == TRUE) {
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 0, TRUE);
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 1, TRUE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 0, TRUE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 1, TRUE);
     } else {
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 0, FALSE);
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 1, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 0, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 1, FALSE);
     }
     for (i = 0; i < STAR_COUNT; i++) {
         BOOL visible = FALSE;
@@ -1663,50 +1680,50 @@ static void PkwdRecordMonitor_ShowMovie(PkwdRecordMonitorWork *wk) {
         if (wk->entries[wk->selected].flags & (1 << i)) {
             visible = TRUE;
         }
-        PkwdRecordMonitor_SetStar(wk, visible, i, i);
+        PokestarRecordMonitor_SetStar(wk, visible, i, i);
     }
 }
 
-static void PkwdRecordMonitor_HideActors(PkwdRecordMonitorWork *wk, u32 unused) {
+static void PokestarRecordMonitor_HideActors(PokestarRecordMonitorWork *wk, u32 unused) {
     s32 i;
 
     for (i = 0; i < CAST_COUNT; i++) {
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, FALSE);
     }
     for (i = 0; i < LIST_ACTOR_COUNT; i++) {
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_LIST, i, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_LIST, i, FALSE);
     }
     for (i = 0; i < MARK_COUNT; i++) {
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, i, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, i, FALSE);
     }
 }
 
 // Runs the mode, and gives whether the screen goes on
-static BOOL PkwdRecordMonitor_RunMode(PkwdRecordMonitorWork *wk) {
+static BOOL PokestarRecordMonitor_RunMode(PokestarRecordMonitorWork *wk) {
     BOOL running = TRUE;
 
     if (wk->mode >= MODE_COUNT) {
         return FALSE;
     }
-    sPkwdRecordMonitorModes[wk->mode](wk);
+    sPokestarRecordMonitorModes[wk->mode](wk);
     if (wk->nextMode == MODE_END) {
         running = FALSE;
     }
     return running;
 }
 
-static void PkwdRecordMonitor_ChangeMode(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_ChangeMode(PokestarRecordMonitorWork *wk) {
     if (wk->nextMode != MODE_END) {
         wk->mode = wk->nextMode;
     }
 }
 
-static s32 PkwdRecordMonitor_ReadTouch(PkwdRecordMonitorWork *wk, u32 page) {
-    return GFL_HIDGetTouchPressedRect(sPkwdRecordMonitorTouchRectPages[page]);
+static s32 PokestarRecordMonitor_ReadTouch(PokestarRecordMonitorWork *wk, u32 page) {
+    return GFL_HIDGetTouchPressedRect(sPokestarRecordMonitorTouchRectPages[page]);
 }
 
 // Lists the movies that have been filmed, and finds the highest grossing ones
-static void PkwdRecordMonitor_LoadMovies(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_LoadMovies(PokestarRecordMonitorWork *wk) {
     u16 best[POKEWOOD_MOVIE_COUNT];
     s32 count;
     u16 bestScore = 0;
@@ -1744,7 +1761,7 @@ static void PkwdRecordMonitor_LoadMovies(PkwdRecordMonitorWork *wk) {
             if (PokewoodSave_CheckFlag(wk->param->save, POKEWOOD_FLAG_LIST_STRANGE_ENDING, movie) == TRUE) {
                 wk->entries[count].flags |= ENTRY_STRANGE_ENDING;
             }
-            wk->entries[count].series = sPkwdRecordMonitorSeries[movie] & 3;
+            wk->entries[count].series = sPokestarRecordMonitorSeries[movie] & 3;
             count++;
         }
     }
@@ -1755,7 +1772,7 @@ static void PkwdRecordMonitor_LoadMovies(PkwdRecordMonitorWork *wk) {
 }
 
 // Marks the records of the movies that were looked at as seen
-static void PkwdRecordMonitor_MarkRecordsSeen(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_MarkRecordsSeen(PokestarRecordMonitorWork *wk) {
     s32 i;
 
     for (i = 0; i < wk->count; i++) {
@@ -1766,7 +1783,7 @@ static void PkwdRecordMonitor_MarkRecordsSeen(PkwdRecordMonitorWork *wk) {
 }
 
 // The movie of an item of the list
-static s32 PkwdRecordMonitor_GetMovie(PkwdRecordMonitorWork *wk, s32 index) {
+static s32 PokestarRecordMonitor_GetMovie(PokestarRecordMonitorWork *wk, s32 index) {
     if (index >= wk->count) {
         return MOVIE_NONE;
     }
@@ -1774,7 +1791,7 @@ static s32 PkwdRecordMonitor_GetMovie(PkwdRecordMonitorWork *wk, s32 index) {
 }
 
 // Shows the text of the movie's details, or hides it and the actors when the cursor moves in touch mode
-static void PkwdRecordMonitor_ShowDetails(PkwdRecordMonitorWork *wk, BOOL show) {
+static void PokestarRecordMonitor_ShowDetails(PokestarRecordMonitorWork *wk, BOOL show) {
     u8 enabled = TRUE;
 
     if (!show) {
@@ -1786,12 +1803,12 @@ static void PkwdRecordMonitor_ShowDetails(PkwdRecordMonitorWork *wk, BOOL show) 
         GFL_BGSysSetBGEnabled(0, TRUE);
     }
     if (!enabled) {
-        PkwdRecordMonitor_HideDetails(wk);
+        PokestarRecordMonitor_HideDetails(wk);
     }
 }
 
 // Whether the screen starts with the keys in use, which it only checks once
-static BOOL PkwdRecordMonitor_CheckKeyMode(PkwdRecordMonitorWork *wk) {
+static BOOL PokestarRecordMonitor_CheckKeyMode(PokestarRecordMonitorWork *wk) {
     BOOL keyMode = FALSE;
 
     if (wk->keyMode == TRUE) {
@@ -1804,22 +1821,22 @@ static BOOL PkwdRecordMonitor_CheckKeyMode(PkwdRecordMonitorWork *wk) {
     return keyMode;
 }
 
-static void PkwdRecordMonitor_CreateList(PkwdRecordMonitorWork *wk) {
-    FrameListSetup setup = sPkwdRecordMonitorListSetup;
+static void PokestarRecordMonitor_CreateList(PokestarRecordMonitorWork *wk) {
+    FrameListSetup setup = sPokestarRecordMonitorListSetup;
     ArcTool *arc;
     s32 i;
 
     setup.work = wk;
-    PkwdRecordMonitor_FreeList(wk);
+    PokestarRecordMonitor_FreeList(wk);
     arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
     GFL_BGSysLoadArcNCGRStatic(arc, 20, 6, 0, 0, FALSE, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0, 0x20, wk->heapId);
-    setup.callbacks = &sPkwdRecordMonitorListCallbacks;
+    setup.callbacks = &sPokestarRecordMonitorListCallbacks;
     setup.count = wk->count;
     setup.cursorPos = wk->cursor;
     setup.scroll = wk->scroll;
     if (wk->count <= LIST_ROWS) {
-        setup.touch = sPkwdRecordMonitorListTouchShort;
+        setup.touch = sPokestarRecordMonitorListTouchShort;
     }
     wk->list = FrameList_Create(&setup, wk->heapId);
     FrameList_LoadScreen(wk->list, arc, 29, FALSE, 0);
@@ -1839,7 +1856,7 @@ static void PkwdRecordMonitor_CreateList(PkwdRecordMonitorWork *wk) {
     GFL_BGSysResetStdPalette(4, GX_RGB(29, 28, 25));
 }
 
-static u32 PkwdRecordMonitor_UpdateList(PkwdRecordMonitorWork *wk) {
+static u32 PokestarRecordMonitor_UpdateList(PokestarRecordMonitorWork *wk) {
     u32 result = FRAMELIST_NONE;
 
     if (wk->list != NULL) {
@@ -1849,7 +1866,7 @@ static u32 PkwdRecordMonitor_UpdateList(PkwdRecordMonitorWork *wk) {
 }
 
 // Acts on what the list did, and gives the ACTION_* of it
-static u32 PkwdRecordMonitor_HandleListResult(PkwdRecordMonitorWork *wk, u32 result) {
+static u32 PokestarRecordMonitor_HandleListResult(PokestarRecordMonitorWork *wk, u32 result) {
     s16 action = ACTION_NONE;
     BOOL jumped = FALSE;
 
@@ -1890,16 +1907,16 @@ static u32 PkwdRecordMonitor_HandleListResult(PkwdRecordMonitorWork *wk, u32 res
     if (action == ACTION_MOVE) {
         wk->listState = LIST_STATE_WAIT_LIST;
         if (wk->flags & FLAG_PAGE_UP) {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_UP, BUTTON_ANIM_UP_PRESS);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_UP, BUTTON_ANIM_UP_PRESS);
         } else if (wk->flags & FLAG_PAGE_DOWN) {
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN, BUTTON_ANIM_DOWN_PRESS);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_BUTTON, BUTTON_DOWN, BUTTON_ANIM_DOWN_PRESS);
         }
         if (jumped == TRUE) {
             FrameList_SetCursor(wk->list, FrameList_GetCursor(wk->list));
-            PkwdRecordMonitor_UpdateListMarks(wk, TRUE);
+            PokestarRecordMonitor_UpdateListMarks(wk, TRUE);
         }
     } else if (action == ACTION_DECIDE || action == ACTION_DECIDE_TOUCH) {
-        PkwdRecordMonitor_StoreListPos(wk);
+        PokestarRecordMonitor_StoreListPosition(wk);
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
         }
@@ -1910,28 +1927,28 @@ static u32 PkwdRecordMonitor_HandleListResult(PkwdRecordMonitorWork *wk, u32 res
         if (wk->keyMode == TRUE) {
             wk->flags |= FLAG_DECIDED;
         }
-        PkwdRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
+        PokestarRecordMonitor_SetArrows(wk, 0, wk->count - 1, wk->selected);
     }
     if (action == ACTION_MOVE) {
-        PkwdRecordMonitor_ShowDetails(wk, FALSE);
+        PokestarRecordMonitor_ShowDetails(wk, FALSE);
     }
     return action;
 }
 
-static void PkwdRecordMonitor_FreeList(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_FreeList(PokestarRecordMonitorWork *wk) {
     if (wk->list != NULL) {
         FrameList_Free(wk->list);
         wk->list = NULL;
     }
 }
 
-static void PkwdRecordMonitor_ClearList(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_ClearList(PokestarRecordMonitorWork *wk) {
     GFL_BGSysClearScr(6);
     GFL_BGSysQueueScrLoad(6);
-    PkwdRecordMonitor_StoreListPos(wk);
+    PokestarRecordMonitor_StoreListPosition(wk);
 }
 
-static void PkwdRecordMonitor_StoreListPos(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_StoreListPosition(PokestarRecordMonitorWork *wk) {
     if (wk->list != NULL) {
         wk->selected = FrameList_GetSelected(wk->list);
         wk->cursor = FrameList_GetCursor(wk->list);
@@ -1940,32 +1957,33 @@ static void PkwdRecordMonitor_StoreListPos(PkwdRecordMonitorWork *wk) {
 }
 
 // The list's callback that prints an item, the title of its movie
-static void PkwdRecordMonitor_PrintListItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PkwdRecordMonitorWork *wk = work;
+static void PokestarRecordMonitor_PrintListItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokestarRecordMonitorWork *wk = work;
 
-    PkwdRecordMonitor_PrintItem(wk, index, window, wk->msgData);
+    PokestarRecordMonitor_PrintItem(wk, index, window, wk->msgData);
 }
 
-static void PkwdRecordMonitor_OnListSelect(void *work, u32 index, BOOL moved) {
+static void PokestarRecordMonitor_OnListSelect(void *work, u32 index, BOOL moved) {
 }
 
 // The list's callback for its scrolling, which the marks of its rows follow
-static void PkwdRecordMonitor_OnListScroll(void *work, s16 delta) {
-    PkwdRecordMonitorWork *wk = work;
+static void PokestarRecordMonitor_OnListScroll(void *work, s16 delta) {
+    PokestarRecordMonitorWork *wk = work;
 
-    PkwdRecordMonitor_UpdateListMarks(wk, FALSE);
-    PkwdRecordMonitor_MoveListMarks(wk, delta);
+    PokestarRecordMonitor_UpdateListMarks(wk, FALSE);
+    PokestarRecordMonitor_MoveListMarks(wk, delta);
 }
 
-static void PkwdRecordMonitor_PrintItem(PkwdRecordMonitorWork *wk, u32 index, PrintWindow *window, MsgData *msgData) {
+static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *wk, u32 index, PrintWindow *window,
+                                            MsgData *msgData) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->list);
 
-    PkwdRecordMonitor_PrintTitle(wk, window, queue, msgData, FrameList_GetValue(wk->list, index));
+    PokestarRecordMonitor_PrintTitle(wk, window, queue, msgData, FrameList_GetValue(wk->list, index));
 }
 
 // Prints a message in the middle of a window
-static void PkwdRecordMonitor_PrintCentered(PkwdRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
-                                            MsgData *msgData, u32 message, u16 color, s32 y) {
+static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
+                                                MsgData *msgData, u32 message, u16 color, s32 y) {
     StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, message);
     s32 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
     s32 windowWidth = BmpWin_GetSizeX(window->window) * 8;
@@ -1974,22 +1992,22 @@ static void PkwdRecordMonitor_PrintCentered(PkwdRecordMonitorWork *wk, PrintWind
     GFL_StrBufFree(strbuf);
 }
 
-static void PkwdRecordMonitor_PrintTitle(PkwdRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
-                                         MsgData *msgData, u32 message) {
-    PkwdRecordMonitor_PrintCentered(wk, window, queue, msgData, message, PRINT_COLOR(15, 14, 0), 4);
+static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
+                                             MsgData *msgData, u32 message) {
+    PokestarRecordMonitor_PrintCentered(wk, window, queue, msgData, message, PRINT_COLOR(15, 14, 0), 4);
 }
 
 // Shows the scroll bar when the list has more movies than rows
-static void PkwdRecordMonitor_ShowScrollBar(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_ShowScrollBar(PokestarRecordMonitorWork *wk) {
     BOOL visible = TRUE;
 
     if (wk->count <= LIST_ROWS) {
         visible = FALSE;
     }
-    PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_LIST, LIST_ACTOR_BAR, visible);
+    PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_LIST, LIST_ACTOR_BAR, visible);
 }
 
-static void PkwdRecordMonitor_UpdateScrollBar(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_UpdateScrollBar(PokestarRecordMonitorWork *wk) {
     ClActorPos pos;
 
     if (wk->count > LIST_ROWS) {
@@ -2006,7 +2024,7 @@ static void PkwdRecordMonitor_UpdateScrollBar(PkwdRecordMonitorWork *wk) {
 
 // Puts the marks of the new movies and the new records by the list's rows after it scrolled, a row off when it is
 // still scrolling there
-static void PkwdRecordMonitor_UpdateListMarks(PkwdRecordMonitorWork *wk, BOOL reset) {
+static void PokestarRecordMonitor_UpdateListMarks(PokestarRecordMonitorWork *wk, BOOL reset) {
     BOOL visible;
     u32 newBits = 0;
     u32 recordBits = 0;
@@ -2063,27 +2081,27 @@ static void PkwdRecordMonitor_UpdateListMarks(PkwdRecordMonitorWork *wk, BOOL re
         visible = FALSE;
         if (newBits & (1 << i)) {
             visible = TRUE;
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_LIST, LIST_ACTOR_MARK + i, LIST_ANIM_NEW);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_LIST, LIST_ACTOR_MARK + i, LIST_ANIM_NEW);
         } else if (recordBits & (1 << i)) {
             visible = TRUE;
-            PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_LIST, LIST_ACTOR_MARK + i, LIST_ANIM_NEW_RECORD);
+            PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_LIST, LIST_ACTOR_MARK + i, LIST_ANIM_NEW_RECORD);
         }
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_LIST, LIST_ACTOR_MARK + i, visible);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_LIST, LIST_ACTOR_MARK + i, visible);
     }
     for (i = 0; i < LIST_MARK_COUNT; i++) {
         ClActorPos pos;
 
         ClActor_GetSurfacePos(wk->listActors[LIST_ACTOR_MARK + i], &pos, CLACT_SURFACE_SUB);
-        pos.x = PkwdRecordMonitor_GetPosition(wk, (POSITION_LIST_MARK + i) * 2);
+        pos.x = PokestarRecordMonitor_GetPosition(wk, (POSITION_LIST_MARK + i) * 2);
         // The two indexes differ in signedness: the original computes the product twice
-        pos.y = PkwdRecordMonitor_GetPosition(wk, (u32)(POSITION_LIST_MARK + i) * 2 + 1);
+        pos.y = PokestarRecordMonitor_GetPosition(wk, (u32)(POSITION_LIST_MARK + i) * 2 + 1);
         pos.y += (s16)(direction * LIST_ROW_HEIGHT);
         ClActor_SetSurfacePos(wk->listActors[LIST_ACTOR_MARK + i], &pos, CLACT_SURFACE_SUB);
     }
     wk->markScroll = scroll;
 }
 
-static void PkwdRecordMonitor_MoveListMarks(PkwdRecordMonitorWork *wk, s16 delta) {
+static void PokestarRecordMonitor_MoveListMarks(PokestarRecordMonitorWork *wk, s16 delta) {
     s32 i;
 
     for (i = 0; i < LIST_MARK_COUNT; i++) {
@@ -2096,26 +2114,26 @@ static void PkwdRecordMonitor_MoveListMarks(PkwdRecordMonitorWork *wk, s16 delta
 }
 
 // Shows a star of the movie in an animation, or hides it
-static void PkwdRecordMonitor_SetStar(PkwdRecordMonitorWork *wk, BOOL visible, s32 sequence, s32 star) {
-    PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_STAR + star, visible);
+static void PokestarRecordMonitor_SetStar(PokestarRecordMonitorWork *wk, BOOL visible, s32 sequence, s32 star) {
+    PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_STAR + star, visible);
     if (visible == TRUE) {
-        PkwdRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_STAR + star, sequence + MARK_ANIM_HIT_ENDING);
+        PokestarRecordMonitor_SetActorSequence(wk, ACTOR_GROUP_MARK, MARK_STAR + star, sequence + MARK_ANIM_HIT_ENDING);
     }
 }
 
-static void PkwdRecordMonitor_HideDetails(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_HideDetails(PokestarRecordMonitorWork *wk) {
     s32 i;
 
     for (i = 0; i < CAST_COUNT; i++) {
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, FALSE);
-        PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_ICON, i, FALSE);
+        PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_CAST + i, FALSE);
     }
-    PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 0, FALSE);
-    PkwdRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 1, FALSE);
+    PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 0, FALSE);
+    PokestarRecordMonitor_SetActorVisible(wk, ACTOR_GROUP_MARK, MARK_BEST + 1, FALSE);
     for (i = 0; i < STAR_COUNT; i++) {
-        PkwdRecordMonitor_SetStar(wk, FALSE, i, i);
+        PokestarRecordMonitor_SetStar(wk, FALSE, i, i);
     }
 }
 
-static void PkwdRecordMonitor_Dummy(PkwdRecordMonitorWork *wk) {
+static void PokestarRecordMonitor_Dummy(PokestarRecordMonitorWork *wk) {
 }

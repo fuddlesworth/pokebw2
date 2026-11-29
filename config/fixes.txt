@@ -4746,7 +4746,7 @@ overlays/ov320 0x0219edc3 remove_symbol
 overlays/ov320 0x0219ee96 remove_symbol
 overlays/ov320 0x0219eecc remove_symbol
 overlays/ov320 0x0219f0fc remove_symbol
-overlays/ov321 0x0219de5c add_data sPkwdCountTitleMessageBase
+overlays/ov321 0x0219de5c add_data sPokestarCountTitleMessageBase
 overlays/ov322 0x0219cf58 overlay_id 139
 overlays/ov322 0x0219cfe4 overlay_id 139
 overlays/ov322 0x0219e43c reloc_addend 2
@@ -4806,7 +4806,7 @@ overlays/ov325 0x0219ec5c reloc_module overlay(139)
 overlays/ov325 0x0219ecba reloc_module overlay(139)
 overlays/ov325 0x0219ecea reloc_module overlay(139)
 overlays/ov325 0x0219ecf6 reloc_module overlay(139)
-overlays/ov325 0x0219f300 add_data sPkwdRecordMonitorMovieMessages
+overlays/ov325 0x0219f300 add_data sPokestarRecordMonitorMovieMessages
 overlays/ov325 0x0219f320 remove_symbol
 overlays/ov325 0x0219f341 remove_symbol
 overlays/ov325 0x0219f418 remove_reloc

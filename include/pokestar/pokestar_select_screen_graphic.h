@@ -8,11 +8,11 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct PkwdSelectScreenGraphic PkwdSelectScreenGraphic;
+typedef struct PokestarSelectScreenGraphic PokestarSelectScreenGraphic;
 
-PkwdSelectScreenGraphic *PkwdSelectScreenGraphic_Create(u32 layout, HeapID heapId);
-void PkwdSelectScreenGraphic_Free(PkwdSelectScreenGraphic *graphic);
-void PkwdSelectScreenGraphic_Update(PkwdSelectScreenGraphic *graphic);
-CellActorUnit *PkwdSelectScreenGraphic_GetClActUnit(PkwdSelectScreenGraphic *graphic);
+PokestarSelectScreenGraphic *PokestarSelectScreenGraphic_Create(u32 layout, HeapID heapId);
+void PokestarSelectScreenGraphic_Free(PokestarSelectScreenGraphic *graphic);
+void PokestarSelectScreenGraphic_Update(PokestarSelectScreenGraphic *graphic);
+CellActorUnit *PokestarSelectScreenGraphic_GetCellActorUnit(PokestarSelectScreenGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_SELECT_SCREEN_GRAPHIC_H

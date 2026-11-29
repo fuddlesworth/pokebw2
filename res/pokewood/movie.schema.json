@@ -51,13 +51,13 @@
             "type": "integer",
             "minimum": -32768,
             "maximum": 32767,
-            "description": "What the scenes' scores add up to is multiplied by (the score's unk08); half of it less 1 is the difficulty column of Pokewood_GetMovieField"
+            "description": "What the scenes' scores add up to is multiplied by (the score's unk08); half of it less 1 is the difficulty column of Pokestar_GetMovieField"
         },
         "cast_count": {
             "type": "integer",
             "minimum": -32768,
             "maximum": 32767,
-            "description": "How many Pokémon each side has, the regulation's count (PokewoodSystem_SetupPokeList)"
+            "description": "How many Pokémon each side has, the regulation's count (PokestarSystem_SetupPokemonList)"
         },
         "director": {
             "type": "integer",
@@ -112,7 +112,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": [ "male", "female" ],
-            "description": "The trainers of the two sides for each sex of the player (EventPokewood_SetupMovieTrainer, pkwd_book.c)",
+            "description": "The trainers of the two sides for each sex of the player (EventPokestar_SetupMovieTrainer, pkwd_book.c)",
             "properties": {
                 "male": {
                     "type": "object",
@@ -169,7 +169,7 @@
             "x-constant": "TRAINER_CLASS_",
             "minimum": -1,
             "maximum": 32767,
-            "description": "The trainer class of a recorded movie's trainer (EventPokewood_SetupRecordTrainer)"
+            "description": "The trainer class of a recorded movie's trainer (EventPokestar_SetupRecordTrainer)"
         },
         "unk24": {
             "type": "integer",

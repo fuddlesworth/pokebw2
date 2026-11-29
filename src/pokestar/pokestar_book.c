@@ -79,35 +79,35 @@
 
 #define RESOURCE_COUNT 27
 #define BAR_ACTOR_COUNT 3
-#define POKE_ICON_COUNT 7
+#define POKEMON_ICON_COUNT 7
 #define TYPE_ICON_COUNT 6
 #define TRAINER_ACTOR_COUNT 1
 #define MARK_ACTOR_COUNT 11
 
 // The slots of the work's resources
 enum {
-    RES_BAR_PALETTE,
+    RESOURCE_BAR_PALETTE,
     RES_BAR_CHARS,
     RES_BAR_CELLS,
-    RES_POKE_ICON_PALETTE,
-    RES_POKE_ICON_CHARS,
-    RES_POKE_ICON_CELLS = RES_POKE_ICON_CHARS + POKE_ICON_COUNT,
-    RES_TYPE_ICON_PALETTE,
-    RES_TYPE_ICON_CHARS,
-    RES_TYPE_ICON_CELLS = RES_TYPE_ICON_CHARS + TYPE_ICON_COUNT,
-    RES_TRAINER_PALETTE,
-    RES_TRAINER_CHARS,
-    RES_TRAINER_CELLS,
-    RES_MARK_PALETTE,
-    RES_MARK_CHARS,
-    RES_MARK_CELLS,
+    RESOURCE_POKEMON_ICON_PALETTE,
+    RESOURCE_POKEMON_ICON_CHARS,
+    RESOURCE_POKEMON_ICON_CELLS = RESOURCE_POKEMON_ICON_CHARS + POKEMON_ICON_COUNT,
+    RESOURCE_TYPE_ICON_PALETTE,
+    RESOURCE_TYPE_ICON_CHARS,
+    RESOURCE_TYPE_ICON_CELLS = RESOURCE_TYPE_ICON_CHARS + TYPE_ICON_COUNT,
+    RESOURCE_TRAINER_PALETTE,
+    RESOURCE_TRAINER_CHARS,
+    RESOURCE_TRAINER_CELLS,
+    RESOURCE_MARK_PALETTE,
+    RESOURCE_MARK_CHARS,
+    RESOURCE_MARK_CELLS,
     RES_FONT_PALETTE,
 };
 
 // The groups of cell actors
 enum {
     GROUP_BAR,
-    GROUP_POKE_ICON,
+    GROUP_POKEMON_ICON,
     GROUP_TYPE_ICON,
     GROUP_TRAINER,
     GROUP_MARK,
@@ -130,11 +130,11 @@ enum {
 
 // The message files of the work
 enum {
-    MSG_LINES,
+    MESSAGE_LINES,
     // A movie's script, while its role name is read
-    MSG_SCRIPT,
-    MSG_TRAINER_CLASSES,
-    MSG_COSTARS,
+    MESSAGE_SCRIPT,
+    MESSAGE_TRAINER_CLASSES,
+    MESSAGE_COSTARS,
 };
 
 // The flags of the work
@@ -204,7 +204,7 @@ typedef enum {
     SERIES_2,
     SERIES_3,
     SERIES_COUNT,
-} PkwdBookSeries;
+} PokestarBookSeries;
 
 // What the menu of a movie returns
 enum {
@@ -270,7 +270,7 @@ enum {
 #define ACTOR_ENTRY_FLAG_AUTO_ANIM 0x1
 #define ACTOR_ENTRY_FLAG_FLIP_H 0x2
 #define ACTOR_ENTRY_FLAG_FLIP_V 0x4
-// The menu has not produced a selection yet, separate from PKWD_BOOK_CANCEL.
+// The menu has not produced a selection yet, separate from POKESTAR_BOOK_CANCEL.
 #define MENU_RESULT_PENDING (-1)
 
 // A file to load to a palette or BG: where, which file, the offset and, for the palettes, the size
@@ -279,7 +279,7 @@ typedef struct {
     u8 fileId;
     u8 offset;
     u8 extra;
-} PkwdBookLoad;
+} PokestarBookLoad;
 
 // A file of the cell actors' resources and where its load goes in the work
 typedef struct {
@@ -287,14 +287,14 @@ typedef struct {
     s16 slot;
     u16 offset;
     u16 count;
-} PkwdBookActorResFile;
+} PokestarBookActorResourceFile;
 
 typedef struct {
-    PkwdBookActorResFile palette;
-    PkwdBookActorResFile chars;
-    PkwdBookActorResFile cells;
-    PkwdBookActorResFile anims;
-} PkwdBookActorRes;
+    PokestarBookActorResourceFile palette;
+    PokestarBookActorResourceFile chars;
+    PokestarBookActorResourceFile cells;
+    PokestarBookActorResourceFile anims;
+} PokestarBookActorResource;
 
 // The resources that a group of cell actors share, and the group that holds them
 typedef struct {
@@ -303,7 +303,7 @@ typedef struct {
     s16 cellSlot;
     s16 count;
     s16 group;
-} PkwdBookActorGroup;
+} PokestarBookActorGroup;
 
 typedef struct {
     u8 sequence;
@@ -314,7 +314,7 @@ typedef struct {
     u8 flags;
     u8 positionIdx;
     u8 charsSlot;
-} PkwdBookActorEntry;
+} PokestarBookActorEntry;
 
 // A text that is drawn as cell actors
 typedef struct {
@@ -326,7 +326,7 @@ typedef struct {
     u8 paletteOffset;
     u8 positionIdx;
     u8 unk7;
-} PkwdBookTextActorEntry;
+} PokestarBookTextActorEntry;
 
 typedef struct {
     u8 bg;
@@ -335,22 +335,22 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} PkwdBookWindowSetup;
+} PokestarBookWindowSetup;
 
-// A heading of a page: its message in sPkwdBookLabelMessages, its window, whether it is dark and its message file
+// A heading of a page: its message in sPokestarBookLabelMessages, its window, whether it is dark and its message file
 typedef struct {
     u16 message;
     u16 window;
     u16 dark;
     u16 msgData;
-} PkwdBookLabel;
+} PokestarBookLabel;
 
 // A movie's data in arc 269, of which only the trainer classes matter here: those of the side that films and of the
 // one that watches, for each sex of the player
 typedef struct {
     u8 unk0[0x18];
     s16 trainerClass[2][MOVIE_TRAINER_CLASS_KIND_COUNT];
-} PkwdBookMovieFile;
+} PokestarBookMovieFile;
 
 // A movie of the list
 typedef struct {
@@ -358,7 +358,7 @@ typedef struct {
     u16 series : 7;
     // Not filmed yet
     u16 isNew : 1;
-} PkwdBookMovie;
+} PokestarBookMovie;
 
 // A Pokémon of a movie's cast
 typedef struct {
@@ -371,7 +371,7 @@ typedef struct {
     u32 type2;
     u32 moves[MOVE_COUNT];
     u32 moveTypes[MOVE_COUNT];
-} PkwdBookCastMember;
+} PokestarBookCastMember;
 
 // The resources of the cell actors, by name and by slot
 typedef union {
@@ -380,8 +380,8 @@ typedef union {
         u32 barChars;
         u32 barCells;
         u32 pokeIconPalette;
-        u32 pokeIconChars[POKE_ICON_COUNT];
-        u32 pokeIconCells;
+        u32 pokeIconChars[POKEMON_ICON_COUNT];
+        u32 pokemonIconCells;
         u32 typeIconPalette;
         u32 typeIconChars[TYPE_ICON_COUNT];
         u32 typeIconCells;
@@ -394,20 +394,20 @@ typedef union {
         u32 fontPalette;
     } named;
     u32 slots[RESOURCE_COUNT];
-} PkwdBookResources;
+} PokestarBookResources;
 
-typedef struct PkwdBookWork PkwdBookWork;
+typedef struct PokestarBookWork PokestarBookWork;
 
-struct PkwdBookWork {
+struct PokestarBookWork {
     u16 heapId;
-    PkwdBookResources resources;
+    PokestarBookResources resources;
     CellActor *barActors[BAR_ACTOR_COUNT];
-    CellActor *pokeIcons[POKE_ICON_COUNT];
+    CellActor *pokeIcons[POKEMON_ICON_COUNT];
     CellActor *typeIcons[TYPE_ICON_COUNT];
     CellActor *trainerActors[TRAINER_ACTOR_COUNT];
     CellActor *markActors[MARK_ACTOR_COUNT];
-    PkwdBookGraphic *graphic;
-    PkwdBookParam *param;
+    PokestarBookGraphic *graphic;
+    PokestarBookParam *param;
     Font *font;
     Font *smallFont;
     PrintQueue *printQueue;
@@ -449,8 +449,8 @@ struct PkwdBookWork {
     s32 castCount;
     s32 castIdx;
     PokeParty *party;
-    PkwdBookCastMember cast[CAST_COUNT];
-    PkwdBookMovie movies[LIST_MOVIE_COUNT];
+    PokestarBookCastMember cast[CAST_COUNT];
+    PokestarBookMovie movies[LIST_MOVIE_COUNT];
     // The name of the player's role in each movie
     StrBuf *roleNames[LIST_MOVIE_COUNT];
     // The palettes of each series of movies, for the upper screen
@@ -463,220 +463,220 @@ struct PkwdBookWork {
     u32 unk548;
 };
 
-typedef void (*PkwdBookPageFunc)(PkwdBookWork *wk);
+typedef void (*PokestarBookPageFunction)(PokestarBookWork *wk);
 
-static BOOL PkwdBook_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PkwdBook_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL PkwdBook_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void PkwdBook_InitScreen(PkwdBookWork *wk);
-static void PkwdBook_Step(PkwdBookWork *wk);
-static void PkwdBook_FreeScreen(PkwdBookWork *wk);
-static void PkwdBook_StepSequence(PkwdBookWork *wk);
-static void PkwdBook_RunSequence(PkwdBookWork *wk);
-static s16 PkwdBook_GetPosition(PkwdBookWork *wk, u32 index);
-static void PkwdBook_LoadGraphics(PkwdBookWork *wk);
-static void PkwdBook_LoadTouchBarBG(PkwdBookWork *wk, u32 bg, u32 palette);
-static void PkwdBook_LoadPoster(PkwdBookWork *wk, u32 graphicIdx, BOOL deferred);
-static void PkwdBook_LoadFontPalette(PkwdBookWork *wk, u32 surface);
-static void PkwdBook_LoadBarRes(PkwdBookWork *wk, u32 surface);
-static void PkwdBook_LoadPokeIconRes(PkwdBookWork *wk);
-static void PkwdBook_SetPokeIcon(PkwdBookWork *wk, u32 slot, u32 species, u32 sex);
-static void PkwdBook_LoadTypeIconRes(PkwdBookWork *wk);
-static void PkwdBook_SetTypeIcon(PkwdBookWork *wk, u32 slot, u32 unused, u32 type);
-static void PkwdBook_LoadTrainerRes(PkwdBookWork *wk, u32 surface, u32 trainerClass);
-static void PkwdBook_SetTrainer(PkwdBookWork *wk, u32 trainerClass);
-static void PkwdBook_LoadActorResources(PkwdBookWork *wk, u32 surface, const PkwdBookActorRes *res);
-static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookActorEntry *entries,
-                                  const PkwdBookActorGroup *group);
-static void PkwdBook_InitActors(PkwdBookWork *wk);
-static void PkwdBook_FreeActors(PkwdBookWork *wk);
-static void PkwdBook_PlayAnim(PkwdBookWork *wk, int group, int index, u32 sequence);
-static void PkwdBook_SetActorVisible(PkwdBookWork *wk, int group, int index, BOOL visible);
-static BOOL PkwdBook_IsActorAnimating(PkwdBookWork *wk, int group, int index);
-static void PkwdBook_CreateTextActors(PkwdBookWork *wk, u32 surface, const PkwdBookTextActorEntry *entries,
-                                      u32 paletteSlot);
-static void PkwdBook_PrintTextActor(PkwdBookWork *wk, int index, const StrBuf *strbuf, s32 x, s32 y);
-static void PkwdBook_SetTextActorVisible(PkwdBookWork *wk, int index, BOOL visible);
-static void PkwdBook_CreateWindows(PkwdBookWork *wk, BOOL isSub, u32 page);
-static void PkwdBook_FreeWindows(PkwdBookWork *wk, BOOL isSub);
-static void PkwdBook_UpdateText(PkwdBookWork *wk);
-static void PkwdBook_PrintText(PkwdBookWork *wk, BOOL isSub, u32 window, s32 x, s32 y, const StrBuf *strbuf, u32 align,
-                               u16 color, BOOL keep);
-static u16 PkwdBook_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align);
-static void PkwdBook_FillWindow(PkwdBookWork *wk, BOOL isSub, u32 window, u32 color);
-static void PkwdBook_ScrollBG(PkwdBookWork *wk, u32 page);
-static void PkwdBook_PrintLabels(PkwdBookWork *wk, BOOL isSub, u32 page);
-static void PkwdBook_UpdateScroll(PkwdBookWork *wk);
-static void PkwdBook_EnterList(PkwdBookWork *wk);
-static void PkwdBook_RunList(PkwdBookWork *wk);
-static void PkwdBook_LeaveList(PkwdBookWork *wk);
-static void PkwdBook_ListInput(PkwdBookWork *wk);
-static void PkwdBook_PrintMovie(PkwdBookWork *wk, BOOL keepLabels);
-static void PkwdBook_SetArrows(PkwdBookWork *wk, s32 first, s32 last, s32 current);
-static void PkwdBook_EnterCast(PkwdBookWork *wk);
-static void PkwdBook_RunCast(PkwdBookWork *wk);
-static void PkwdBook_LeaveCast(PkwdBookWork *wk);
-static void PkwdBook_CastInput(PkwdBookWork *wk);
-static void PkwdBook_PrintCast(PkwdBookWork *wk, BOOL keepLabels);
-static void PkwdBook_ShowCast(PkwdBookWork *wk, u32 unused);
-static void PkwdBook_EnterPokemon(PkwdBookWork *wk);
-static void PkwdBook_RunPokemon(PkwdBookWork *wk);
-static void PkwdBook_LeavePokemon(PkwdBookWork *wk);
-static void PkwdBook_PokemonInput(PkwdBookWork *wk);
-static void PkwdBook_PrintPokemon(PkwdBookWork *wk, BOOL keepLabels);
-static void PkwdBook_ShowPokemon(PkwdBookWork *wk, u32 unused);
-static void PkwdBook_HideActors(PkwdBookWork *wk, BOOL keepText);
-static BOOL PkwdBook_RunPage(PkwdBookWork *wk);
-static void PkwdBook_ChangePage(PkwdBookWork *wk);
-static void PkwdBook_TurnCastPage(PkwdBookWork *wk, BOOL back);
-static void PkwdBook_PrintPageNumber(PkwdBookWork *wk);
-static void PkwdBook_PlaceArrows(PkwdBookWork *wk, u32 page);
-static s32 PkwdBook_ReadTouch(PkwdBookWork *wk, u32 page);
-static void PkwdBook_LoadCast(PkwdBookWork *wk, u32 movie);
-static void PkwdBook_FreeCast(PkwdBookWork *wk);
-static void PkwdBook_ReadCast(PkwdBookWork *wk);
-static void PkwdBook_ListMovies(PkwdBookWork *wk);
-static s32 PkwdBook_GetMovie(PkwdBookWork *wk, s32 index);
-static void PkwdBook_TransferSeriesPalette(PkwdBookWork *wk, u32 series);
-static void PkwdBook_LoadSeriesPalettes(PkwdBookWork *wk);
-static void PkwdBook_FreeSeriesPalettes(PkwdBookWork *wk);
-static void PkwdBook_ShowMovie(PkwdBookWork *wk, BOOL force);
-static void PkwdBook_CreateList(PkwdBookWork *wk);
-static s32 PkwdBook_UpdateList(PkwdBookWork *wk);
-static s32 PkwdBook_HandleListResult(PkwdBookWork *wk, u32 result);
-static void PkwdBook_FreeList(PkwdBookWork *wk);
-static void PkwdBook_ClearList(PkwdBookWork *wk);
-static void PkwdBook_RecreateList(PkwdBookWork *wk);
-static void PkwdBook_SaveListPos(PkwdBookWork *wk);
-static void PkwdBookList_Print(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
-static void PkwdBookList_Select(void *work, u32 index, BOOL moved);
-static void PkwdBookList_Scroll(void *work, s16 delta);
-static void PkwdBook_PrintListItem(PkwdBookWork *wk, u32 index, PrintWindow *window, MsgData *msgData);
-static void PkwdBook_PrintCentered(PkwdBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                   u32 messageId, u16 color, s32 y);
-static void PkwdBook_PrintItemTitle(PkwdBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                    u32 messageId);
-static void PkwdBook_PrintQuestion(PkwdBookWork *wk);
-static void PkwdBook_ClearQuestion(PkwdBookWork *wk);
-static void PkwdBook_CreateMenu(PkwdBookWork *wk);
-static void PkwdBook_FreeMenu(PkwdBookWork *wk);
-static s32 PkwdBook_UpdateMenu(PkwdBookWork *wk);
-static void PkwdBook_LoadTrainerClass(PkwdBookWork *wk, u32 movie);
-static void PkwdBook_ShowScrollBar(PkwdBookWork *wk);
-static void PkwdBook_UpdateScrollBar(PkwdBookWork *wk);
-static void PkwdBook_UpdateNewMarks(PkwdBookWork *wk, BOOL reset);
-static void PkwdBook_ScrollNewMarks(PkwdBookWork *wk, s16 delta);
-static void PkwdBook_LoadRoleNames(PkwdBookWork *wk);
-static void PkwdBook_FreeRoleNames(PkwdBookWork *wk);
-static u32 PkwdBook_GetPosterGraphicIdx(PkwdBookWork *wk, u32 movie);
-static void PkwdBook_Unused1(PkwdBookWork *wk);
-static void PkwdBook_Unused2(PkwdBookWork *wk);
+static BOOL PokestarBook_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL PokestarBook_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL PokestarBook_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void PokestarBook_InitScreen(PokestarBookWork *wk);
+static void PokestarBook_Step(PokestarBookWork *wk);
+static void PokestarBook_FreeScreen(PokestarBookWork *wk);
+static void PokestarBook_StepSequence(PokestarBookWork *wk);
+static void PokestarBook_RunSequence(PokestarBookWork *wk);
+static s16 PokestarBook_GetPosition(PokestarBookWork *wk, u32 index);
+static void PokestarBook_LoadGraphics(PokestarBookWork *wk);
+static void PokestarBook_LoadTouchBarBG(PokestarBookWork *wk, u32 bg, u32 palette);
+static void PokestarBook_LoadPoster(PokestarBookWork *wk, u32 graphicIdx, BOOL deferred);
+static void PokestarBook_LoadFontPalette(PokestarBookWork *wk, u32 surface);
+static void PokestarBook_LoadBarResource(PokestarBookWork *wk, u32 surface);
+static void PokestarBook_LoadPokemonIconResource(PokestarBookWork *wk);
+static void PokestarBook_SetPokemonIcon(PokestarBookWork *wk, u32 slot, u32 species, u32 sex);
+static void PokestarBook_LoadTypeIconResource(PokestarBookWork *wk);
+static void PokestarBook_SetTypeIcon(PokestarBookWork *wk, u32 slot, u32 unused, u32 type);
+static void PokestarBook_LoadTrainerResource(PokestarBookWork *wk, u32 surface, u32 trainerClass);
+static void PokestarBook_SetTrainer(PokestarBookWork *wk, u32 trainerClass);
+static void PokestarBook_LoadActorResources(PokestarBookWork *wk, u32 surface, const PokestarBookActorResource *res);
+static void PokestarBook_CreateActors(PokestarBookWork *wk, u32 surface, const PokestarBookActorEntry *entries,
+                                      const PokestarBookActorGroup *group);
+static void PokestarBook_InitActors(PokestarBookWork *wk);
+static void PokestarBook_FreeActors(PokestarBookWork *wk);
+static void PokestarBook_PlayAnim(PokestarBookWork *wk, int group, int index, u32 sequence);
+static void PokestarBook_SetActorVisible(PokestarBookWork *wk, int group, int index, BOOL visible);
+static BOOL PokestarBook_IsActorAnimating(PokestarBookWork *wk, int group, int index);
+static void PokestarBook_CreateTextActors(PokestarBookWork *wk, u32 surface, const PokestarBookTextActorEntry *entries,
+                                          u32 paletteSlot);
+static void PokestarBook_PrintTextActor(PokestarBookWork *wk, int index, const StrBuf *strbuf, s32 x, s32 y);
+static void PokestarBook_SetTextActorVisible(PokestarBookWork *wk, int index, BOOL visible);
+static void PokestarBook_CreateWindows(PokestarBookWork *wk, BOOL isSub, u32 page);
+static void PokestarBook_FreeWindows(PokestarBookWork *wk, BOOL isSub);
+static void PokestarBook_UpdateText(PokestarBookWork *wk);
+static void PokestarBook_PrintText(PokestarBookWork *wk, BOOL isSub, u32 window, s32 x, s32 y, const StrBuf *strbuf,
+                                   u32 align, u16 color, BOOL keep);
+static u16 PokestarBook_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align);
+static void PokestarBook_FillWindow(PokestarBookWork *wk, BOOL isSub, u32 window, u32 color);
+static void PokestarBook_ScrollBG(PokestarBookWork *wk, u32 page);
+static void PokestarBook_PrintLabels(PokestarBookWork *wk, BOOL isSub, u32 page);
+static void PokestarBook_UpdateScroll(PokestarBookWork *wk);
+static void PokestarBook_EnterList(PokestarBookWork *wk);
+static void PokestarBook_RunList(PokestarBookWork *wk);
+static void PokestarBook_LeaveList(PokestarBookWork *wk);
+static void PokestarBook_ListInput(PokestarBookWork *wk);
+static void PokestarBook_PrintMovie(PokestarBookWork *wk, BOOL keepLabels);
+static void PokestarBook_SetArrows(PokestarBookWork *wk, s32 first, s32 last, s32 current);
+static void PokestarBook_EnterCast(PokestarBookWork *wk);
+static void PokestarBook_RunCast(PokestarBookWork *wk);
+static void PokestarBook_LeaveCast(PokestarBookWork *wk);
+static void PokestarBook_CastInput(PokestarBookWork *wk);
+static void PokestarBook_PrintCast(PokestarBookWork *wk, BOOL keepLabels);
+static void PokestarBook_ShowCast(PokestarBookWork *wk, u32 unused);
+static void PokestarBook_EnterPokemon(PokestarBookWork *wk);
+static void PokestarBook_RunPokemon(PokestarBookWork *wk);
+static void PokestarBook_LeavePokemon(PokestarBookWork *wk);
+static void PokestarBook_PokemonInput(PokestarBookWork *wk);
+static void PokestarBook_PrintPokemon(PokestarBookWork *wk, BOOL keepLabels);
+static void PokestarBook_ShowPokemon(PokestarBookWork *wk, u32 unused);
+static void PokestarBook_HideActors(PokestarBookWork *wk, BOOL keepText);
+static BOOL PokestarBook_RunPage(PokestarBookWork *wk);
+static void PokestarBook_ChangePage(PokestarBookWork *wk);
+static void PokestarBook_TurnCastPage(PokestarBookWork *wk, BOOL back);
+static void PokestarBook_PrintPageNumber(PokestarBookWork *wk);
+static void PokestarBook_PlaceArrows(PokestarBookWork *wk, u32 page);
+static s32 PokestarBook_ReadTouch(PokestarBookWork *wk, u32 page);
+static void PokestarBook_LoadCast(PokestarBookWork *wk, u32 movie);
+static void PokestarBook_FreeCast(PokestarBookWork *wk);
+static void PokestarBook_ReadCast(PokestarBookWork *wk);
+static void PokestarBook_ListMovies(PokestarBookWork *wk);
+static s32 PokestarBook_GetMovie(PokestarBookWork *wk, s32 index);
+static void PokestarBook_TransferSeriesPalette(PokestarBookWork *wk, u32 series);
+static void PokestarBook_LoadSeriesPalettes(PokestarBookWork *wk);
+static void PokestarBook_FreeSeriesPalettes(PokestarBookWork *wk);
+static void PokestarBook_ShowMovie(PokestarBookWork *wk, BOOL force);
+static void PokestarBook_CreateList(PokestarBookWork *wk);
+static s32 PokestarBook_UpdateList(PokestarBookWork *wk);
+static s32 PokestarBook_HandleListResult(PokestarBookWork *wk, u32 result);
+static void PokestarBook_FreeList(PokestarBookWork *wk);
+static void PokestarBook_ClearList(PokestarBookWork *wk);
+static void PokestarBook_RecreateList(PokestarBookWork *wk);
+static void PokestarBook_SaveListPosition(PokestarBookWork *wk);
+static void PokestarBookList_Print(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
+static void PokestarBookList_Select(void *work, u32 index, BOOL moved);
+static void PokestarBookList_Scroll(void *work, s16 delta);
+static void PokestarBook_PrintListItem(PokestarBookWork *wk, u32 index, PrintWindow *window, MsgData *msgData);
+static void PokestarBook_PrintCentered(PokestarBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+                                       u32 messageId, u16 color, s32 y);
+static void PokestarBook_PrintItemTitle(PokestarBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+                                        u32 messageId);
+static void PokestarBook_PrintQuestion(PokestarBookWork *wk);
+static void PokestarBook_ClearQuestion(PokestarBookWork *wk);
+static void PokestarBook_CreateMenu(PokestarBookWork *wk);
+static void PokestarBook_FreeMenu(PokestarBookWork *wk);
+static s32 PokestarBook_UpdateMenu(PokestarBookWork *wk);
+static void PokestarBook_LoadTrainerClass(PokestarBookWork *wk, u32 movie);
+static void PokestarBook_ShowScrollBar(PokestarBookWork *wk);
+static void PokestarBook_UpdateScrollBar(PokestarBookWork *wk);
+static void PokestarBook_UpdateNewMarks(PokestarBookWork *wk, BOOL reset);
+static void PokestarBook_ScrollNewMarks(PokestarBookWork *wk, s16 delta);
+static void PokestarBook_LoadRoleNames(PokestarBookWork *wk);
+static void PokestarBook_FreeRoleNames(PokestarBookWork *wk);
+static u32 PokestarBook_GetPosterGraphicIdx(PokestarBookWork *wk, u32 movie);
+static void PokestarBook_Unused1(PokestarBookWork *wk);
+static void PokestarBook_Unused2(PokestarBookWork *wk);
 
 // The list's setup names its touch table, which is defined after it
-static const FrameListTouch sPkwdBookListTouch[11];
+static const FrameListTouch sPokestarBookListTouch[11];
 
 // The message of a script that is the name of the player's role
-static const u32 sPkwdBookRoleNameMessage[1] = { 1 };
+static const u32 sPokestarBookRoleNameMessage[1] = { 1 };
 
 // The first movie's title, plot and mission, which the others follow
-static const s16 sPkwdBookMovieMessages[3] = {
+static const s16 sPokestarBookMovieMessages[3] = {
     PokewoodLines_Text_BrycenMan,
     PokewoodLines_Text_HeroBattlesMaskedMan,
     PokewoodLines_Text_KnockOutOpponentEvery,
 };
 
 // The positions of the touch bar's arrows on the list page and on the others
-static const s16 sPkwdBookArrowPositions[2][2] = { { 0, 1 }, { 18, 19 } };
+static const s16 sPokestarBookArrowPositions[2][2] = { { 0, 1 }, { 18, 19 } };
 
-static const TouchRect sPkwdBookListTouchRects[2] = { { 168, 184, 232, 248 }, { TOUCH_RECT_END, 0, 0, 0 } };
+static const TouchRect sPokestarBookListTouchRects[2] = { { 168, 184, 232, 248 }, { TOUCH_RECT_END, 0, 0, 0 } };
 
 // The question of the menu, then its items
-static const s16 sPkwdBookMenuMessages[1 + MENU_ITEM_COUNT] = {
+static const s16 sPokestarBookMenuMessages[1 + MENU_ITEM_COUNT] = {
     PokewoodLines_Text_FilmScript,
     PokewoodLines_Text_Film,
     PokewoodLines_Text_SeeDetails,
     PokewoodLines_Text_Quit,
 };
 
-static const PkwdBookActorGroup sPkwdBookPokeIconGroup = {
-    RES_POKE_ICON_PALETTE, 0, RES_POKE_ICON_CELLS, POKE_ICON_COUNT, GROUP_POKE_ICON,
+static const PokestarBookActorGroup sPokestarBookPokemonIconGroup = {
+    RESOURCE_POKEMON_ICON_PALETTE, 0, RESOURCE_POKEMON_ICON_CELLS, POKEMON_ICON_COUNT, GROUP_POKEMON_ICON,
 };
 
-static const PkwdBookActorGroup sPkwdBookTypeIconGroup = {
-    RES_TYPE_ICON_PALETTE, 0, RES_TYPE_ICON_CELLS, TYPE_ICON_COUNT, GROUP_TYPE_ICON,
+static const PokestarBookActorGroup sPokestarBookTypeIconGroup = {
+    RESOURCE_TYPE_ICON_PALETTE, 0, RESOURCE_TYPE_ICON_CELLS, TYPE_ICON_COUNT, GROUP_TYPE_ICON,
 };
 
-static const PkwdBookActorGroup sPkwdBookBarGroup = {
-    RES_BAR_PALETTE, RES_BAR_CHARS, RES_BAR_CELLS, BAR_ACTOR_COUNT, GROUP_BAR,
+static const PokestarBookActorGroup sPokestarBookBarGroup = {
+    RESOURCE_BAR_PALETTE, RES_BAR_CHARS, RES_BAR_CELLS, BAR_ACTOR_COUNT, GROUP_BAR,
 };
 
-static const PkwdBookActorGroup sPkwdBookMarkGroup = {
-    RES_MARK_PALETTE, RES_MARK_CHARS, RES_MARK_CELLS, MARK_ACTOR_COUNT, GROUP_MARK,
+static const PokestarBookActorGroup sPokestarBookMarkGroup = {
+    RESOURCE_MARK_PALETTE, RESOURCE_MARK_CHARS, RESOURCE_MARK_CELLS, MARK_ACTOR_COUNT, GROUP_MARK,
 };
 
-static const PkwdBookActorGroup sPkwdBookTrainerGroup = {
-    RES_TRAINER_PALETTE, 0, RES_TRAINER_CELLS, TRAINER_ACTOR_COUNT, GROUP_TRAINER,
+static const PokestarBookActorGroup sPokestarBookTrainerGroup = {
+    RESOURCE_TRAINER_PALETTE, 0, RESOURCE_TRAINER_CELLS, TRAINER_ACTOR_COUNT, GROUP_TRAINER,
 };
 
-static const PkwdBookWindowSetup sPkwdBookListWindows[2] = {
+static const PokestarBookWindowSetup sPokestarBookListWindows[2] = {
     { 4, 2, 1, 28, 4, 10 },
     { TABLE_END, 0, 0, 0, 0, 0 },
 };
 
 // Where the lower screen's BG 3 goes for each page
-static const ClActorPos sPkwdBookPageScrolls[3] = { { 0, 192 }, { 256, 0 }, { 0, 0 } };
+static const ClActorPos sPokestarBookPageScrolls[3] = { { 0, 192 }, { 256, 0 }, { 0, 0 } };
 
-static const PkwdBookLoad sPkwdBookScreenLoads[3] = {
+static const PokestarBookLoad sPokestarBookScreenLoads[3] = {
     { 3, 38, 0, 0 },
     { 7, 37, 0, 0 },
     { TABLE_END, 0, 0, 0 },
 };
 
-static const PkwdBookLoad sPkwdBookCharLoads[3] = {
+static const PokestarBookLoad sPokestarBookCharLoads[3] = {
     { 3, 25, 0, 0 },
     { 7, 24, 0, 0 },
     { TABLE_END, 0, 0, 0 },
 };
 
-static const FrameListCallbacks sPkwdBookListCallbacks = {
-    PkwdBookList_Print,
-    PkwdBookList_Select,
-    PkwdBookList_Scroll,
+static const FrameListCallbacks sPokestarBookListCallbacks = {
+    PokestarBookList_Print,
+    PokestarBookList_Select,
+    PokestarBookList_Scroll,
 };
 
 // The files of each series' palettes: the upper screen's, then its text's
-static const s16 sPkwdBookSeriesPalettes[SERIES_COUNT][2] = { { 6, 16 }, { 7, 17 }, { 8, 18 }, { 9, 19 } };
+static const s16 sPokestarBookSeriesPalettes[SERIES_COUNT][2] = { { 6, 16 }, { 7, 17 }, { 8, 18 }, { 9, 19 } };
 
-static const PkwdBookLabel sPkwdBookListLabels[2] = {
-    { LABEL_EMPTY, 0, FALSE, MSG_LINES },
+static const PokestarBookLabel sPokestarBookListLabels[2] = {
+    { LABEL_EMPTY, 0, FALSE, MESSAGE_LINES },
     { LABEL_END, 0, 0, 0 },
 };
 
-static const PkwdBookActorEntry sPkwdBookTrainerActors[2] = {
-    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 17, RES_TRAINER_CHARS },
+static const PokestarBookActorEntry sPokestarBookTrainerActors[2] = {
+    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 17, RESOURCE_TRAINER_CHARS },
     { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static const TouchRect sPkwdBookCastTouchRects[4] = {
+static const TouchRect sPokestarBookCastTouchRects[4] = {
     { 168, 184, 96, 112 },
     { 168, 184, 148, 164 },
     { 168, 184, 232, 248 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const TouchRect sPkwdBookPokemonTouchRects[4] = {
+static const TouchRect sPokestarBookPokemonTouchRects[4] = {
     { 168, 184, 96, 112 },
     { 168, 184, 148, 164 },
     { 168, 184, 232, 248 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const s16 sPkwdBookLabelMessages[LABEL_COUNT] = {
+static const s16 sPokestarBookLabelMessages[LABEL_COUNT] = {
     PokewoodLines_Text_Title,     PokewoodLines_Text_Plot,    PokewoodLines_Text_Mission, PokewoodLines_Text_Cast,
     PokewoodLines_Text_HeldItems, PokewoodLines_Text_Ability, PokewoodLines_Text_Role,    PokewoodLines_Text_Empty_3,
 };
 
-static const PkwdBookLoad sPkwdBookPaletteLoads[4] = {
+static const PokestarBookLoad sPokestarBookPaletteLoads[4] = {
     { PALTYPE_MAIN_BG, 9, 0, 0 },
     { PALTYPE_MAIN_BG, 44, 9, 1 },
     { PALTYPE_SUB_BG, 5, 6, 2 },
@@ -685,72 +685,72 @@ static const PkwdBookLoad sPkwdBookPaletteLoads[4] = {
 
 // The messages of a Pokémon's page: its name, the marks of its sex, its level, its item, its Ability, its moves and
 // the slash of the page number
-static const s16 sPkwdBookPokemonMessages[POKEMON_TEXT_COUNT] = {
+static const s16 sPokestarBookPokemonMessages[POKEMON_TEXT_COUNT] = {
     PokewoodLines_Text_Empty_3,  PokewoodLines_Text_Empty_4,  PokewoodLines_Text_Empty_5,  PokewoodLines_Text_Lv,
     PokewoodLines_Text_Empty_6,  PokewoodLines_Text_Empty_7,  PokewoodLines_Text_Empty_8,  PokewoodLines_Text_Empty_9,
     PokewoodLines_Text_Empty_10, PokewoodLines_Text_Empty_11, PokewoodLines_Text_Empty_12,
 };
 
-static const PkwdBookLabel sPkwdBookCastLabels[3] = {
-    { LABEL_CAST, 0, FALSE, MSG_LINES },
-    { LABEL_ROLE, 1, TRUE, MSG_LINES },
+static const PokestarBookLabel sPokestarBookCastLabels[3] = {
+    { LABEL_CAST, 0, FALSE, MESSAGE_LINES },
+    { LABEL_ROLE, 1, TRUE, MESSAGE_LINES },
     { LABEL_END, 0, 0, 0 },
 };
 
-static const PkwdBookWindowSetup sPkwdBookCastWindows[5] = {
+static const PokestarBookWindowSetup sPokestarBookCastWindows[5] = {
     { 4, 2, 1, 28, 2, 10 },  { 4, 1, 15, 15, 2, 13 },      { 4, 1, 17, 15, 2, 13 },
     { 4, 1, 19, 15, 2, 13 }, { TABLE_END, 0, 0, 0, 0, 0 },
 };
 
-static const PkwdBookLabel sPkwdBookMovieLabels[4] = {
-    { LABEL_TITLE, 0, FALSE, MSG_LINES },
-    { LABEL_PLOT, 1, FALSE, MSG_LINES },
-    { LABEL_MISSION, 2, FALSE, MSG_LINES },
+static const PokestarBookLabel sPokestarBookMovieLabels[4] = {
+    { LABEL_TITLE, 0, FALSE, MESSAGE_LINES },
+    { LABEL_PLOT, 1, FALSE, MESSAGE_LINES },
+    { LABEL_MISSION, 2, FALSE, MESSAGE_LINES },
     { LABEL_END, 0, 0, 0 },
 };
 
-static const PkwdBookLabel sPkwdBookPokemonLabels[4] = {
-    { LABEL_CAST, 0, FALSE, MSG_LINES },
-    { LABEL_HELD_ITEMS, 3, TRUE, MSG_LINES },
-    { LABEL_ABILITY, 9, TRUE, MSG_LINES },
+static const PokestarBookLabel sPokestarBookPokemonLabels[4] = {
+    { LABEL_CAST, 0, FALSE, MESSAGE_LINES },
+    { LABEL_HELD_ITEMS, 3, TRUE, MESSAGE_LINES },
+    { LABEL_ABILITY, 9, TRUE, MESSAGE_LINES },
     { LABEL_END, 0, 0, 0 },
 };
 
-static const PkwdBookActorEntry sPkwdBookBarActors[4] = {
+static const PokestarBookActorEntry sPokestarBookBarActors[4] = {
     { BAR_ANIM_RETURN, 0x30, 1, TRUE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 3, RES_BAR_CHARS },
     { BAR_ANIM_LEFT, 0x30, 1, TRUE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 0, RES_BAR_CHARS },
     { BAR_ANIM_RIGHT, 0x30, 1, TRUE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 1, RES_BAR_CHARS },
     { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static const PkwdBookActorRes sPkwdBookMarkRes = {
-    { 2, RES_MARK_PALETTE, 0x1a0, 2 },
-    { 21, RES_MARK_CHARS, 0, 0 },
-    { 27, RES_MARK_CELLS, 0, 0 },
+static const PokestarBookActorResource sPokestarBookMarkResource = {
+    { 2, RESOURCE_MARK_PALETTE, 0x1a0, 2 },
+    { 21, RESOURCE_MARK_CHARS, 0, 0 },
+    { 27, RESOURCE_MARK_CELLS, 0, 0 },
     { 39, -1, 0, 0 },
 };
 
-static const PkwdBookTextActorEntry sPkwdBookTextActors[TEXT_ACTOR_COUNT + 1] = {
+static const PokestarBookTextActorEntry sPokestarBookTextActors[TEXT_ACTOR_COUNT + 1] = {
     { 2, 2, 0x38, 1, TRUE, 0, 20, 0 },
     { 2, 2, 0x38, 1, TRUE, 0, 21, 0 },
     { 2, 2, 0x38, 1, TRUE, 0, 22, 0 },
     { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static const FrameListSetup sPkwdBookListSetup = {
+static const FrameListSetup sPokestarBookListSetup = {
     { 6, FRAMELIST_BG_NONE, 2, 0, 28, 3, 2, 0, 26, 3, 0, { 24, 12, 8, 6, 4, 3 }, 1, 8, 0 },
     LIST_ROWS,
     4,
     0,
     LIST_ROWS,
     0,
-    sPkwdBookListTouch,
+    sPokestarBookListTouch,
     NULL,
     NULL,
 };
 
 // The series of each movie, which gives the color of its row and of the upper screen
-static const u8 sPkwdBookSeries[MOVIE_COUNT] = {
+static const u8 sPokestarBookSeries[MOVIE_COUNT] = {
     SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_1, SERIES_1, SERIES_1, SERIES_1,
     SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_2, SERIES_2, SERIES_2, SERIES_2,
     SERIES_2, SERIES_2, SERIES_2, SERIES_2, SERIES_2, SERIES_2, SERIES_3, SERIES_3, SERIES_3, SERIES_3, SERIES_3,
@@ -758,49 +758,53 @@ static const u8 sPkwdBookSeries[MOVIE_COUNT] = {
 };
 
 // The graphics of each movie's poster
-static const u8 sPkwdBookPosterGraphics[MOVIE_COUNT] = {
+static const u8 sPokestarBookPosterGraphics[MOVIE_COUNT] = {
     0, 11, 11, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3,  4,  4,  4,  5,  5, 5,
     6, 6,  6,  7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 12, 0,
 };
 
-static const PkwdBookWindowSetup sPkwdBookMainWindows[7] = {
+static const PokestarBookWindowSetup sPokestarBookMainWindows[7] = {
     { 1, 2, 1, 28, 2, 5 }, { 1, 2, 5, 28, 2, 6 },  { 1, 2, 12, 28, 2, 6 },       { 1, 2, 3, 28, 2, 7 },
     { 1, 3, 7, 28, 4, 7 }, { 1, 3, 14, 28, 4, 7 }, { TABLE_END, 0, 0, 0, 0, 0 },
 };
 
-static const PkwdBookLoad sPkwdBookPosterChars[14] = {
+static const PokestarBookLoad sPokestarBookPosterChars[14] = {
     { 2, 0x2d, 0, 0 }, { 2, 0x2e, 0, 0 }, { 2, 0x2f, 0, 0 }, { 2, 0x30, 0, 0 },      { 2, 0x31, 0, 0 },
     { 2, 0x32, 0, 0 }, { 2, 0x33, 0, 0 }, { 2, 0x34, 0, 0 }, { 2, 0x35, 0, 0 },      { 2, 0x36, 0, 0 },
     { 2, 0x37, 0, 0 }, { 2, 0x38, 0, 0 }, { 2, 0x39, 0, 0 }, { TABLE_END, 0, 0, 0 },
 };
 
-static const PkwdBookLoad sPkwdBookPosterScreens[14] = {
+static const PokestarBookLoad sPokestarBookPosterScreens[14] = {
     { 2, 0x3a, 0, 0 }, { 2, 0x3b, 0, 0 }, { 2, 0x3c, 0, 0 }, { 2, 0x3d, 0, 0 },      { 2, 0x3e, 0, 0 },
     { 2, 0x3f, 0, 0 }, { 2, 0x40, 0, 0 }, { 2, 0x41, 0, 0 }, { 2, 0x42, 0, 0 },      { 2, 0x43, 0, 0 },
     { 2, 0x44, 0, 0 }, { 2, 0x45, 0, 0 }, { 2, 0x46, 0, 0 }, { TABLE_END, 0, 0, 0 },
 };
 
 // clang-format off
-static const PkwdBookActorEntry sPkwdBookTypeIconActors[TYPE_ICON_COUNT + 1] = {
-    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 11, RES_TYPE_ICON_CHARS },     { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 12, RES_TYPE_ICON_CHARS + 1 },
-    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 13, RES_TYPE_ICON_CHARS + 2 }, { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 14, RES_TYPE_ICON_CHARS + 3 },
-    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 15, RES_TYPE_ICON_CHARS + 4 }, { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 16, RES_TYPE_ICON_CHARS + 5 },
+static const PokestarBookActorEntry sPokestarBookTypeIconActors[TYPE_ICON_COUNT + 1] = {
+    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 11, RESOURCE_TYPE_ICON_CHARS },     { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 12, RESOURCE_TYPE_ICON_CHARS + 1 },
+    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 13, RESOURCE_TYPE_ICON_CHARS + 2 }, { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 14, RESOURCE_TYPE_ICON_CHARS + 3 },
+    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 15, RESOURCE_TYPE_ICON_CHARS + 4 }, { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 16, RESOURCE_TYPE_ICON_CHARS + 5 },
     { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
 // clang-format on
 
-const GameProcFunctions PKWD_BOOK_PROC_FUNCTIONS = { PkwdBook_Init, PkwdBook_Main, PkwdBook_Exit };
+const GameProcFunctions POKESTAR_BOOK_PROC_FUNCTIONS = { PokestarBook_Init, PokestarBook_Main, PokestarBook_Exit };
 
-static const PkwdBookActorEntry sPkwdBookPokeIconActors[POKE_ICON_COUNT + 1] = {
-    { 1, 0x28, 1, FALSE, 0, 0, 4, RES_POKE_ICON_CHARS },      { 1, 0x28, 1, FALSE, 0, 0, 5, RES_POKE_ICON_CHARS + 1 },
-    { 1, 0x28, 1, FALSE, 0, 0, 6, RES_POKE_ICON_CHARS + 2 },  { 1, 0x28, 1, FALSE, 0, 0, 7, RES_POKE_ICON_CHARS + 3 },
-    { 1, 0x28, 1, FALSE, 0, 0, 8, RES_POKE_ICON_CHARS + 4 },  { 1, 0x28, 1, FALSE, 0, 0, 9, RES_POKE_ICON_CHARS + 5 },
-    { 1, 0x28, 1, FALSE, 0, 0, 10, RES_POKE_ICON_CHARS + 6 }, { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
+static const PokestarBookActorEntry sPokestarBookPokemonIconActors[POKEMON_ICON_COUNT + 1] = {
+    { 1, 0x28, 1, FALSE, 0, 0, 4, RESOURCE_POKEMON_ICON_CHARS },
+    { 1, 0x28, 1, FALSE, 0, 0, 5, RESOURCE_POKEMON_ICON_CHARS + 1 },
+    { 1, 0x28, 1, FALSE, 0, 0, 6, RESOURCE_POKEMON_ICON_CHARS + 2 },
+    { 1, 0x28, 1, FALSE, 0, 0, 7, RESOURCE_POKEMON_ICON_CHARS + 3 },
+    { 1, 0x28, 1, FALSE, 0, 0, 8, RESOURCE_POKEMON_ICON_CHARS + 4 },
+    { 1, 0x28, 1, FALSE, 0, 0, 9, RESOURCE_POKEMON_ICON_CHARS + 5 },
+    { 1, 0x28, 1, FALSE, 0, 0, 10, RESOURCE_POKEMON_ICON_CHARS + 6 },
+    { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
 // clang-format off
-static const PkwdBookWindowSetup sPkwdBookPokemonWindows[12] = {
+static const PokestarBookWindowSetup sPokestarBookPokemonWindows[12] = {
     { 4, 2, 1, 28, 2, 10 },  { 4, 1, 6, 10, 2, 13 },  { 4, 2, 11, 10, 2, 13 }, { 4, 4, 15, 12, 2, 13 },
     { 4, 13, 15, 12, 2, 13 }, { 4, 16, 4, 12, 2, 13 }, { 4, 16, 7, 12, 2, 13 }, { 4, 16, 10, 12, 2, 13 },
     { 4, 16, 13, 12, 2, 13 }, { 4, 4, 17, 12, 2, 13 }, { 4, 13, 17, 12, 2, 13 }, { TABLE_END, 0, 0, 0, 0, 0 },
@@ -810,7 +814,7 @@ static const PkwdBookWindowSetup sPkwdBookPokemonWindows[12] = {
 
 // The list's touch table when all its movies fit, with no scroll bar
 // clang-format off
-static const FrameListTouch sPkwdBookShortListTouch[10] = {
+static const FrameListTouch sPokestarBookShortListTouch[10] = {
     { { 0, 23, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 24, 47, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 48, 71, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
@@ -825,7 +829,7 @@ static const FrameListTouch sPkwdBookShortListTouch[10] = {
 
 // clang-format on
 
-static const FrameListTouch sPkwdBookListTouch[11] = {
+static const FrameListTouch sPokestarBookListTouch[11] = {
     { { 0, 23, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 24, 47, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
     { { 48, 71, 16, 231 }, FRAMELIST_TOUCH_ITEM_DECIDE },
@@ -839,24 +843,24 @@ static const FrameListTouch sPkwdBookListTouch[11] = {
     { { TOUCH_RECT_END, 0, 0, 0 }, 0 },
 };
 
-static const PkwdBookActorEntry sPkwdBookMarkActors[MARK_ACTOR_COUNT + 1] = {
-    { 2, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 23, RES_MARK_CHARS },
-    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 24, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 25, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 26, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 27, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 28, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 29, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 30, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 31, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 32, RES_MARK_CHARS },
-    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 33, RES_MARK_CHARS },
+static const PokestarBookActorEntry sPokestarBookMarkActors[MARK_ACTOR_COUNT + 1] = {
+    { 2, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 23, RESOURCE_MARK_CHARS },
+    { 0, 0x30, 1, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 24, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 25, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 26, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 27, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 28, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 29, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 30, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 31, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 32, RESOURCE_MARK_CHARS },
+    { 1, 0x30, 2, FALSE, 0, ACTOR_ENTRY_FLAG_AUTO_ANIM, 33, RESOURCE_MARK_CHARS },
     { TABLE_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
 // The scripts of each movie, for a boy and then for a girl
 // clang-format off
-static const u16 sPkwdBookScriptBanks[MOVIE_COUNT * 2] = {
+static const u16 sPokestarBookScriptBanks[MOVIE_COUNT * 2] = {
     TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_BOY, TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL,
     TEXT_BANK_POKEWOOD_BOOK_MOVIE_01_BOY, TEXT_BANK_POKEWOOD_BOOK_MOVIE_01_GIRL,
     TEXT_BANK_POKEWOOD_BOOK_MOVIE_02_BOY, TEXT_BANK_POKEWOOD_BOOK_MOVIE_02_GIRL,
@@ -902,58 +906,58 @@ static const u16 sPkwdBookScriptBanks[MOVIE_COUNT * 2] = {
 
 // clang-format on
 
-static const PkwdBookWindowSetup *sPkwdBookSubWindows[3] = {
-    sPkwdBookListWindows,
-    sPkwdBookCastWindows,
-    sPkwdBookPokemonWindows,
+static const PokestarBookWindowSetup *sPokestarBookSubWindows[3] = {
+    sPokestarBookListWindows,
+    sPokestarBookCastWindows,
+    sPokestarBookPokemonWindows,
 };
 
-static const TouchRect *sPkwdBookTouchRects[3] = {
-    sPkwdBookListTouchRects,
-    sPkwdBookCastTouchRects,
-    sPkwdBookPokemonTouchRects,
+static const TouchRect *sPokestarBookTouchRects[3] = {
+    sPokestarBookListTouchRects,
+    sPokestarBookCastTouchRects,
+    sPokestarBookPokemonTouchRects,
 };
 
 // The headings of the upper screen, then those of each page of the lower screen
-static const PkwdBookLabel *sPkwdBookLabels[4] = {
-    sPkwdBookMovieLabels,
-    sPkwdBookListLabels,
-    sPkwdBookCastLabels,
-    sPkwdBookPokemonLabels,
+static const PokestarBookLabel *sPokestarBookLabels[4] = {
+    sPokestarBookMovieLabels,
+    sPokestarBookListLabels,
+    sPokestarBookCastLabels,
+    sPokestarBookPokemonLabels,
 };
 
 // clang-format off
-static PkwdBookPageFunc sPkwdBookPageFuncs[PAGE_STATE_COUNT] = {
-    PkwdBook_EnterList,    PkwdBook_RunList,    PkwdBook_LeaveList,
-    PkwdBook_EnterCast,    PkwdBook_RunCast,    PkwdBook_LeaveCast,
-    PkwdBook_EnterPokemon, PkwdBook_RunPokemon, PkwdBook_LeavePokemon,
+static PokestarBookPageFunction sPokestarBookPageFuncs[PAGE_STATE_COUNT] = {
+    PokestarBook_EnterList,    PokestarBook_RunList,    PokestarBook_LeaveList,
+    PokestarBook_EnterCast,    PokestarBook_RunCast,    PokestarBook_LeaveCast,
+    PokestarBook_EnterPokemon, PokestarBook_RunPokemon, PokestarBook_LeavePokemon,
 };
 
 // clang-format on
 
-static BOOL PkwdBook_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdBookWork *wk;
+static BOOL PokestarBook_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarBookWork *wk;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_PKWD_BOOK, 0x38000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PkwdBookWork), HEAPID_PKWD_BOOK);
-    MI_CpuFill8(wk, 0, sizeof(PkwdBookWork));
-    wk->heapId = HEAPID_PKWD_BOOK;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKESTAR_BOOK, 0x38000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(PokestarBookWork), HEAPID_POKESTAR_BOOK);
+    MI_CpuFill8(wk, 0, sizeof(PokestarBookWork));
+    wk->heapId = HEAPID_POKESTAR_BOOK;
     wk->param = param;
-    wk->graphic = PkwdBookGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
+    wk->graphic = PokestarBookGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
     wk->wordSet = GFL_WordSetSystemCreate(8, 64, wk->heapId);
     wk->menu = NULL;
     wk->menuRes = AppTaskMenuRes_Create(4, 11, wk->font, wk->printQueue, wk->heapId);
-    PkwdBook_InitScreen(wk);
+    PokestarBook_InitScreen(wk);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
     return TRUE;
 }
 
-static BOOL PkwdBook_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdBookWork *wk = work;
+static BOOL PokestarBook_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarBookWork *wk = work;
     HeapID heapId;
 
     if (!PrintQueue_IsEmpty(wk->printQueue)) {
@@ -962,13 +966,13 @@ static BOOL PkwdBook_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     if (wk->param->result != NULL) {
         *wk->param->result = wk->result;
     }
-    PkwdBook_FreeScreen(wk);
+    PokestarBook_FreeScreen(wk);
     AppTaskMenuRes_Free(wk->menuRes);
     GFL_WordSetSystemFree(wk->wordSet);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
     GFL_FontFree(wk->smallFont);
-    PkwdBookGraphic_Free(wk->graphic);
+    PokestarBookGraphic_Free(wk->graphic);
     heapId = wk->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
@@ -983,8 +987,8 @@ enum {
     MAIN_STATE_WIPE_OUT,
 };
 
-static BOOL PkwdBook_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PkwdBookWork *wk = work;
+static BOOL PokestarBook_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    PokestarBookWork *wk = work;
 
     switch (*state) {
     case MAIN_STATE_WIPE_IN:
@@ -1008,15 +1012,15 @@ static BOOL PkwdBook_Main(GameProc *proc, u32 *state, void *param, void *work) {
         }
         break;
     }
-    PkwdBook_Step(wk);
-    PkwdBook_UpdateText(wk);
-    PkwdBookGraphic_Update(wk->graphic);
-    PkwdBookGraphic_Begin3D(wk->graphic);
-    PkwdBookGraphic_End3D(wk->graphic);
+    PokestarBook_Step(wk);
+    PokestarBook_UpdateText(wk);
+    PokestarBookGraphic_Update(wk->graphic);
+    PokestarBookGraphic_Begin3D(wk->graphic);
+    PokestarBookGraphic_End3D(wk->graphic);
     return FALSE;
 }
 
-static void PkwdBook_InitScreen(PkwdBookWork *wk) {
+static void PokestarBook_InitScreen(PokestarBookWork *wk) {
     int i;
     ArcTool *arc;
 
@@ -1033,7 +1037,7 @@ static void PkwdBook_InitScreen(PkwdBookWork *wk) {
     wk->cursorPos = 0;
     wk->scroll = 0;
     wk->castPage = 0;
-    wk->result = PKWD_BOOK_CANCEL;
+    wk->result = POKESTAR_BOOK_CANCEL;
     wk->trainerClass = 0;
     wk->newMarks = 0;
     wk->lastScroll = -1;
@@ -1056,35 +1060,35 @@ static void PkwdBook_InitScreen(PkwdBookWork *wk) {
         wk->textPaletteFiles[i] = NULL;
     }
     wk->positions = GFL_ArcSysReadHeapNew(ARCID_PKWD, 42, wk->heapId);
-    wk->msgData[MSG_LINES] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
-    wk->msgData[MSG_SCRIPT] = NULL;
-    wk->msgData[MSG_TRAINER_CLASSES] =
+    wk->msgData[MESSAGE_LINES] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
+    wk->msgData[MESSAGE_SCRIPT] = NULL;
+    wk->msgData[MESSAGE_TRAINER_CLASSES] =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, wk->heapId);
-    wk->msgData[MSG_COSTARS] =
+    wk->msgData[MESSAGE_COSTARS] =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, wk->heapId);
-    PkwdBook_LoadRoleNames(wk);
-    PkwdBook_Unused2(wk);
-    PkwdBook_ListMovies(wk);
-    PkwdBook_LoadCast(wk, PkwdBook_GetMovie(wk, wk->selected));
-    PkwdBook_LoadGraphics(wk);
-    PkwdBook_LoadTouchBarBG(wk, 5, 8);
+    PokestarBook_LoadRoleNames(wk);
+    PokestarBook_Unused2(wk);
+    PokestarBook_ListMovies(wk);
+    PokestarBook_LoadCast(wk, PokestarBook_GetMovie(wk, wk->selected));
+    PokestarBook_LoadGraphics(wk);
+    PokestarBook_LoadTouchBarBG(wk, 5, 8);
     arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_SUB_BG, 10 * 0x20, 0x20, wk->heapId);
     GFL_ArcToolFree(arc);
     arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 15, PALTYPE_SUB_BG, 13 * 0x20, 0x20, wk->heapId);
     GFL_ArcToolFree(arc);
-    PkwdBook_CreateWindows(wk, FALSE, PAGE_LIST);
-    PkwdBook_CreateWindows(wk, TRUE, PAGE_LIST);
-    PkwdBook_PrintLabels(wk, FALSE, PAGE_LIST);
-    PkwdBook_PrintMovie(wk, FALSE);
-    PkwdBook_InitActors(wk);
-    PkwdBook_LoadSeriesPalettes(wk);
-    PkwdBook_TransferSeriesPalette(wk, wk->movies[wk->selected].series);
-    PkwdBook_CreateList(wk);
-    PkwdBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
-    PkwdBook_ScrollBG(wk, PAGE_LIST);
-    PkwdBook_ShowMovie(wk, FALSE);
+    PokestarBook_CreateWindows(wk, FALSE, PAGE_LIST);
+    PokestarBook_CreateWindows(wk, TRUE, PAGE_LIST);
+    PokestarBook_PrintLabels(wk, FALSE, PAGE_LIST);
+    PokestarBook_PrintMovie(wk, FALSE);
+    PokestarBook_InitActors(wk);
+    PokestarBook_LoadSeriesPalettes(wk);
+    PokestarBook_TransferSeriesPalette(wk, wk->movies[wk->selected].series);
+    PokestarBook_CreateList(wk);
+    PokestarBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
+    PokestarBook_ScrollBG(wk, PAGE_LIST);
+    PokestarBook_ShowMovie(wk, FALSE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_NONE,
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
                            GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD,
@@ -1096,39 +1100,39 @@ static void PkwdBook_InitScreen(PkwdBookWork *wk) {
                        wk->blendAlpha1, wk->blendAlpha2);
 }
 
-static void PkwdBook_Step(PkwdBookWork *wk) {
-    PkwdBook_StepSequence(wk);
-    PkwdBook_Unused1(wk);
+static void PokestarBook_Step(PokestarBookWork *wk) {
+    PokestarBook_StepSequence(wk);
+    PokestarBook_Unused1(wk);
 }
 
-static void PkwdBook_FreeScreen(PkwdBookWork *wk) {
+static void PokestarBook_FreeScreen(PokestarBookWork *wk) {
     int i;
 
-    PkwdBook_FreeSeriesPalettes(wk);
-    PkwdBook_FreeCast(wk);
-    PkwdBook_FreeRoleNames(wk);
+    PokestarBook_FreeSeriesPalettes(wk);
+    PokestarBook_FreeCast(wk);
+    PokestarBook_FreeRoleNames(wk);
     GFL_HeapFree(wk->positions);
-    PkwdBook_FreeWindows(wk, FALSE);
-    PkwdBook_FreeWindows(wk, TRUE);
+    PokestarBook_FreeWindows(wk, FALSE);
+    PokestarBook_FreeWindows(wk, TRUE);
     for (i = 0; i < MSG_DATA_COUNT; i++) {
         if (wk->msgData[i] != NULL) {
             GFL_MsgDataFree(wk->msgData[i]);
             wk->msgData[i] = NULL;
         }
     }
-    PkwdBook_FreeList(wk);
-    PkwdBook_FreeActors(wk);
+    PokestarBook_FreeList(wk);
+    PokestarBook_FreeActors(wk);
 }
 
-static void PkwdBook_StepSequence(PkwdBookWork *wk) {
-    PkwdBook_RunSequence(wk);
+static void PokestarBook_StepSequence(PokestarBookWork *wk) {
+    PokestarBook_RunSequence(wk);
 }
 
-static void PkwdBook_RunSequence(PkwdBookWork *wk) {
+static void PokestarBook_RunSequence(PokestarBookWork *wk) {
     switch (wk->step) {
     case STEP_START:
         wk->step = STEP_WAIT_WIPE;
-        PkwdBook_LoadPoster(wk, 0, TRUE);
+        PokestarBook_LoadPoster(wk, 0, TRUE);
         break;
     case STEP_WAIT_WIPE:
         if (wk->flags & FLAG_WIPE_IN_DONE) {
@@ -1136,7 +1140,7 @@ static void PkwdBook_RunSequence(PkwdBookWork *wk) {
         }
         break;
     case STEP_RUN:
-        if (!PkwdBook_RunPage(wk)) {
+        if (!PokestarBook_RunPage(wk)) {
             wk->step = STEP_END;
         }
         break;
@@ -1146,17 +1150,17 @@ static void PkwdBook_RunSequence(PkwdBookWork *wk) {
 }
 
 // The x or the y of a position that the screen's file holds, or 0 past its positions
-static s16 PkwdBook_GetPosition(PkwdBookWork *wk, u32 index) {
+static s16 PokestarBook_GetPosition(PokestarBookWork *wk, u32 index) {
     if (index >= POSITION_COUNT * 2) {
         return 0;
     }
     return wk->positions[index];
 }
 
-static void PkwdBook_LoadGraphics(PkwdBookWork *wk) {
-    const PkwdBookLoad *palette = sPkwdBookPaletteLoads;
-    const PkwdBookLoad *chars = sPkwdBookCharLoads;
-    const PkwdBookLoad *screen = sPkwdBookScreenLoads;
+static void PokestarBook_LoadGraphics(PokestarBookWork *wk) {
+    const PokestarBookLoad *palette = sPokestarBookPaletteLoads;
+    const PokestarBookLoad *chars = sPokestarBookCharLoads;
+    const PokestarBookLoad *screen = sPokestarBookScreenLoads;
     int col;
     u16 *rowBuf;
     int row;
@@ -1201,7 +1205,7 @@ static void PkwdBook_LoadGraphics(PkwdBookWork *wk) {
 }
 
 // Loads the touch bar's BG in a palette
-static void PkwdBook_LoadTouchBarBG(PkwdBookWork *wk, u32 bg, u32 palette) {
+static void PokestarBook_LoadTouchBarBG(PokestarBookWork *wk, u32 bg, u32 palette) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
     u16 *screenBuf;
     int row;
@@ -1222,9 +1226,9 @@ static void PkwdBook_LoadTouchBarBG(PkwdBookWork *wk, u32 bg, u32 palette) {
 }
 
 // Loads a poster to the upper screen, at once or in the next VBlank
-static void PkwdBook_LoadPoster(PkwdBookWork *wk, u32 graphicIdx, BOOL deferred) {
-    const PkwdBookLoad *chars = sPkwdBookPosterChars;
-    const PkwdBookLoad *screen = sPkwdBookPosterScreens;
+static void PokestarBook_LoadPoster(PokestarBookWork *wk, u32 graphicIdx, BOOL deferred) {
+    const PokestarBookLoad *chars = sPokestarBookPosterChars;
+    const PokestarBookLoad *screen = sPokestarBookPosterScreens;
     ArcTool *arc;
 
     if (deferred == TRUE) {
@@ -1259,7 +1263,7 @@ static void PkwdBook_LoadPoster(PkwdBookWork *wk, u32 graphicIdx, BOOL deferred)
 }
 
 // Loads the font's palette for the texts that are drawn as cell actors
-static void PkwdBook_LoadFontPalette(PkwdBookWork *wk, u32 surface) {
+static void PokestarBook_LoadFontPalette(PokestarBookWork *wk, u32 surface) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, wk->heapId);
 
     wk->resources.named.fontPalette = ClActSys_LoadPlttEx(arc, 6, surface, 12 * 0x20, wk->heapId);
@@ -1267,14 +1271,14 @@ static void PkwdBook_LoadFontPalette(PkwdBookWork *wk, u32 surface) {
 }
 
 // Loads the resources of the touch bar's buttons
-static void PkwdBook_LoadBarRes(PkwdBookWork *wk, u32 surface) {
+static void PokestarBook_LoadBarResource(PokestarBookWork *wk, u32 surface) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
     u32 paletteFile;
     u32 charsFile;
     u32 cellFile;
     u32 animFile;
 
-    PkwdBookGraphic_GetClActUnit(wk->graphic);
+    PokestarBookGraphic_GetCellActorUnit(wk->graphic);
     paletteFile = AppMenuCommon_GetTouchBarPaletteFile();
     charsFile = AppMenuCommon_GetTouchBarCharFile();
     cellFile = AppMenuCommon_GetTouchBarCellFile(2);
@@ -1285,15 +1289,15 @@ static void PkwdBook_LoadBarRes(PkwdBookWork *wk, u32 surface) {
     GFL_ArcToolFree(arc);
 }
 
-static void PkwdBook_LoadPokeIconRes(PkwdBookWork *wk) {
+static void PokestarBook_LoadPokemonIconResource(PokestarBookWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(wk->heapId));
     u32 i;
 
     wk->resources.named.pokeIconPalette =
         ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), CLACT_VRAM_SUB, 0, wk->heapId);
-    wk->resources.named.pokeIconCells =
+    wk->resources.named.pokemonIconCells =
         ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), wk->heapId);
-    for (i = 0; i < POKE_ICON_COUNT; i++) {
+    for (i = 0; i < POKEMON_ICON_COUNT; i++) {
         wk->resources.named.pokeIconChars[i] = ClActSys_LoadChars(
             arc, PokeParty_GetIconIndex(SPECIES_NONE, 0, GENDER_MALE, FALSE), FALSE, CLACT_VRAM_SUB, wk->heapId);
     }
@@ -1301,7 +1305,7 @@ static void PkwdBook_LoadPokeIconRes(PkwdBookWork *wk) {
 }
 
 // Gives an icon the graphics of a species
-static void PkwdBook_SetPokeIcon(PkwdBookWork *wk, u32 slot, u32 species, u32 sex) {
+static void PokestarBook_SetPokemonIcon(PokestarBookWork *wk, u32 slot, u32 species, u32 sex) {
     u32 palette = PokeIcon_GetPalette(species, 0, sex, FALSE);
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(wk->heapId));
     NNSG2dCharacterData *charData;
@@ -1314,7 +1318,7 @@ static void PkwdBook_SetPokeIcon(PkwdBookWork *wk, u32 slot, u32 species, u32 se
     ClActor_SetPalette(wk->pokeIcons[slot], palette, 1);
 }
 
-static void PkwdBook_LoadTypeIconRes(PkwdBookWork *wk) {
+static void PokestarBook_LoadTypeIconResource(PokestarBookWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->heapId));
     u32 i;
 
@@ -1328,7 +1332,7 @@ static void PkwdBook_LoadTypeIconRes(PkwdBookWork *wk) {
 }
 
 // Gives an icon the graphics of a type
-static void PkwdBook_SetTypeIcon(PkwdBookWork *wk, u32 slot, u32 unused, u32 type) {
+static void PokestarBook_SetTypeIcon(PokestarBookWork *wk, u32 slot, u32 unused, u32 type) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->heapId));
     NNSG2dCharacterData *charData;
     void *file = GFL_G2DIOReadOBJNCGRArc(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE, &charData,
@@ -1340,7 +1344,7 @@ static void PkwdBook_SetTypeIcon(PkwdBookWork *wk, u32 slot, u32 unused, u32 typ
     ClActor_SetPalette(wk->typeIcons[slot], AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
 }
 
-static void PkwdBook_LoadTrainerRes(PkwdBookWork *wk, u32 surface, u32 trainerClass) {
+static void PokestarBook_LoadTrainerResource(PokestarBookWork *wk, u32 surface, u32 trainerClass) {
     ArcTool *arc = MakeTrGraArcHandle(wk->heapId);
 
     wk->resources.named.trainerPalette = TrGra_LoadClActPalette(arc, trainerClass, surface, 11 * 0x20, wk->heapId);
@@ -1350,7 +1354,7 @@ static void PkwdBook_LoadTrainerRes(PkwdBookWork *wk, u32 surface, u32 trainerCl
 }
 
 // Gives the trainer's actor the graphics of a trainer class
-static void PkwdBook_SetTrainer(PkwdBookWork *wk, u32 trainerClass) {
+static void PokestarBook_SetTrainer(PokestarBookWork *wk, u32 trainerClass) {
     ArcTool *arc = MakeTrGraArcHandle(wk->heapId);
 
     TrGra_ReplaceClActCharsAndPalette(arc, trainerClass, wk->resources.named.trainerChars,
@@ -1358,10 +1362,10 @@ static void PkwdBook_SetTrainer(PkwdBookWork *wk, u32 trainerClass) {
     GFL_ArcToolFree(arc);
 }
 
-static void PkwdBook_LoadActorResources(PkwdBookWork *wk, u32 surface, const PkwdBookActorRes *res) {
+static void PokestarBook_LoadActorResources(PokestarBookWork *wk, u32 surface, const PokestarBookActorResource *res) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
 
-    PkwdBookGraphic_GetClActUnit(wk->graphic);
+    PokestarBookGraphic_GetCellActorUnit(wk->graphic);
     wk->resources.slots[res->palette.slot] = ClActSys_LoadPlttRange(
         arc, res->palette.fileId, surface, res->palette.offset, 0, res->palette.count, wk->heapId);
     wk->resources.slots[res->chars.slot] = ClActSys_LoadChars(arc, res->chars.fileId, FALSE, surface, wk->heapId);
@@ -1370,10 +1374,10 @@ static void PkwdBook_LoadActorResources(PkwdBookWork *wk, u32 surface, const Pkw
     GFL_ArcToolFree(arc);
 }
 
-static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookActorEntry *entries,
-                                  const PkwdBookActorGroup *group) {
+static void PokestarBook_CreateActors(PokestarBookWork *wk, u32 surface, const PokestarBookActorEntry *entries,
+                                      const PokestarBookActorGroup *group) {
     int i;
-    CellActorUnit *unit = PkwdBookGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = PokestarBookGraphic_GetCellActorUnit(wk->graphic);
     ClActorSetup setup;
     CellActor **actors;
     s16 count;
@@ -1390,7 +1394,7 @@ static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookA
         actors = wk->trainerActors;
     } else if (groupIdx == GROUP_BAR) {
         actors = wk->barActors;
-    } else if (groupIdx == GROUP_POKE_ICON) {
+    } else if (groupIdx == GROUP_POKEMON_ICON) {
         actors = wk->pokeIcons;
     } else if (groupIdx == GROUP_TYPE_ICON) {
         actors = wk->typeIcons;
@@ -1408,8 +1412,8 @@ static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookA
             break;
         }
         positionIdx = entries->positionIdx * 2;
-        x = PkwdBook_GetPosition(wk, positionIdx);
-        y = PkwdBook_GetPosition(wk, positionIdx + 1);
+        x = PokestarBook_GetPosition(wk, positionIdx);
+        y = PokestarBook_GetPosition(wk, positionIdx + 1);
         setup.x = x;
         setup.y = y;
         setup.sequence = entries->sequence;
@@ -1436,33 +1440,33 @@ static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookA
     }
 }
 
-static void PkwdBook_InitActors(PkwdBookWork *wk) {
-    CellActorUnit *unit = PkwdBookGraphic_GetClActUnit(wk->graphic);
+static void PokestarBook_InitActors(PokestarBookWork *wk) {
+    CellActorUnit *unit = PokestarBookGraphic_GetCellActorUnit(wk->graphic);
 
-    PkwdBook_LoadBarRes(wk, CLACT_VRAM_SUB);
-    PkwdBook_LoadPokeIconRes(wk);
-    PkwdBook_LoadTypeIconRes(wk);
-    PkwdBook_LoadTrainerRes(wk, CLACT_VRAM_SUB, 1);
-    PkwdBook_LoadFontPalette(wk, CLACT_VRAM_SUB);
-    PkwdBook_LoadActorResources(wk, CLACT_VRAM_SUB, &sPkwdBookMarkRes);
-    PkwdBook_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdBookBarActors, &sPkwdBookBarGroup);
-    PkwdBook_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdBookPokeIconActors, &sPkwdBookPokeIconGroup);
-    PkwdBook_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdBookTypeIconActors, &sPkwdBookTypeIconGroup);
-    PkwdBook_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdBookTrainerActors, &sPkwdBookTrainerGroup);
-    PkwdBook_CreateActors(wk, CLACT_SURFACE_SUB, sPkwdBookMarkActors, &sPkwdBookMarkGroup);
+    PokestarBook_LoadBarResource(wk, CLACT_VRAM_SUB);
+    PokestarBook_LoadPokemonIconResource(wk);
+    PokestarBook_LoadTypeIconResource(wk);
+    PokestarBook_LoadTrainerResource(wk, CLACT_VRAM_SUB, 1);
+    PokestarBook_LoadFontPalette(wk, CLACT_VRAM_SUB);
+    PokestarBook_LoadActorResources(wk, CLACT_VRAM_SUB, &sPokestarBookMarkResource);
+    PokestarBook_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarBookBarActors, &sPokestarBookBarGroup);
+    PokestarBook_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarBookPokemonIconActors, &sPokestarBookPokemonIconGroup);
+    PokestarBook_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarBookTypeIconActors, &sPokestarBookTypeIconGroup);
+    PokestarBook_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarBookTrainerActors, &sPokestarBookTrainerGroup);
+    PokestarBook_CreateActors(wk, CLACT_SURFACE_SUB, sPokestarBookMarkActors, &sPokestarBookMarkGroup);
     GFL_NetSetIconScreen(TRUE, wk->heapId);
     wk->bmpOam = BmpOam_Init(wk->heapId, unit);
-    PkwdBook_CreateTextActors(wk, CLACT_SURFACE_SUB, sPkwdBookTextActors, RES_FONT_PALETTE);
+    PokestarBook_CreateTextActors(wk, CLACT_SURFACE_SUB, sPokestarBookTextActors, RES_FONT_PALETTE);
     ClActor_SetObjMode(wk->markActors[MARK_PAGE], GX_OAM_MODE_XLU);
 }
 
-static void PkwdBook_FreeActors(PkwdBookWork *wk) {
+static void PokestarBook_FreeActors(PokestarBookWork *wk) {
     int i;
 
     for (i = 0; i < BAR_ACTOR_COUNT; i++) {
         ClActor_Delete(wk->barActors[i]);
     }
-    for (i = 0; i < POKE_ICON_COUNT; i++) {
+    for (i = 0; i < POKEMON_ICON_COUNT; i++) {
         ClActor_Delete(wk->pokeIcons[i]);
     }
     for (i = 0; i < TYPE_ICON_COUNT; i++) {
@@ -1476,10 +1480,10 @@ static void PkwdBook_FreeActors(PkwdBookWork *wk) {
     ClActSys_FreeChars(wk->resources.named.barChars);
     ClActSys_FreeCellAnims(wk->resources.named.barCells);
     ClActSys_FreePltt(wk->resources.named.pokeIconPalette);
-    for (i = 0; i < POKE_ICON_COUNT; i++) {
+    for (i = 0; i < POKEMON_ICON_COUNT; i++) {
         ClActSys_FreeChars(wk->resources.named.pokeIconChars[i]);
     }
-    ClActSys_FreeCellAnims(wk->resources.named.pokeIconCells);
+    ClActSys_FreeCellAnims(wk->resources.named.pokemonIconCells);
     ClActSys_FreePltt(wk->resources.named.typeIconPalette);
     for (i = 0; i < TYPE_ICON_COUNT; i++) {
         ClActSys_FreeChars(wk->resources.named.typeIconChars[i]);
@@ -1499,7 +1503,7 @@ static void PkwdBook_FreeActors(PkwdBookWork *wk) {
     BmpOam_Exit(wk->bmpOam);
 }
 
-static void PkwdBook_PlayAnim(PkwdBookWork *wk, int group, int index, u32 sequence) {
+static void PokestarBook_PlayAnim(PokestarBookWork *wk, int group, int index, u32 sequence) {
     if (group == GROUP_TRAINER) {
         if (index < TRAINER_ACTOR_COUNT) {
             ClActor_SetSequence(wk->trainerActors[index], (u16)sequence);
@@ -1510,8 +1514,8 @@ static void PkwdBook_PlayAnim(PkwdBookWork *wk, int group, int index, u32 sequen
             ClActor_SetSequence(wk->barActors[index], (u16)sequence);
             ClActor_SetAutoAnim(wk->barActors[index], TRUE);
         }
-    } else if (group == GROUP_POKE_ICON) {
-        if (index < POKE_ICON_COUNT) {
+    } else if (group == GROUP_POKEMON_ICON) {
+        if (index < POKEMON_ICON_COUNT) {
             ClActor_SetSequence(wk->pokeIcons[index], (u16)sequence);
             ClActor_SetAutoAnim(wk->pokeIcons[index], TRUE);
         }
@@ -1528,7 +1532,7 @@ static void PkwdBook_PlayAnim(PkwdBookWork *wk, int group, int index, u32 sequen
     }
 }
 
-static void PkwdBook_SetActorVisible(PkwdBookWork *wk, int group, int index, BOOL visible) {
+static void PokestarBook_SetActorVisible(PokestarBookWork *wk, int group, int index, BOOL visible) {
     if (group == GROUP_TRAINER) {
         if (index < TRAINER_ACTOR_COUNT) {
             ClActor_SetVisible(wk->trainerActors[index], visible);
@@ -1537,8 +1541,8 @@ static void PkwdBook_SetActorVisible(PkwdBookWork *wk, int group, int index, BOO
         if (index < BAR_ACTOR_COUNT) {
             ClActor_SetVisible(wk->barActors[index], visible);
         }
-    } else if (group == GROUP_POKE_ICON) {
-        if (index < POKE_ICON_COUNT) {
+    } else if (group == GROUP_POKEMON_ICON) {
+        if (index < POKEMON_ICON_COUNT) {
             ClActor_SetVisible(wk->pokeIcons[index], visible);
         }
     } else if (group == GROUP_TYPE_ICON) {
@@ -1552,7 +1556,7 @@ static void PkwdBook_SetActorVisible(PkwdBookWork *wk, int group, int index, BOO
     }
 }
 
-static BOOL PkwdBook_IsActorAnimating(PkwdBookWork *wk, int group, int index) {
+static BOOL PokestarBook_IsActorAnimating(PokestarBookWork *wk, int group, int index) {
     BOOL result = TRUE;
 
     if (group == GROUP_TRAINER) {
@@ -1569,8 +1573,8 @@ static BOOL PkwdBook_IsActorAnimating(PkwdBookWork *wk, int group, int index) {
         if (!ClActor_IsAnimActive(wk->barActors[index])) {
             result = FALSE;
         }
-    } else if (group == GROUP_POKE_ICON) {
-        if (index >= POKE_ICON_COUNT) {
+    } else if (group == GROUP_POKEMON_ICON) {
+        if (index >= POKEMON_ICON_COUNT) {
             return FALSE;
         }
         if (!ClActor_IsAnimActive(wk->pokeIcons[index])) {
@@ -1595,12 +1599,12 @@ static BOOL PkwdBook_IsActorAnimating(PkwdBookWork *wk, int group, int index) {
 }
 
 // Creates the texts that are drawn as cell actors, which are the page number's
-static void PkwdBook_CreateTextActors(PkwdBookWork *wk, u32 surface, const PkwdBookTextActorEntry *entries,
-                                      u32 paletteSlot) {
+static void PokestarBook_CreateTextActors(PokestarBookWork *wk, u32 surface, const PokestarBookTextActorEntry *entries,
+                                          u32 paletteSlot) {
     int i;
 
     // BUG: the entries are never stepped through, so the three texts are created from the first one. It only shows
-    // in where they are until PkwdBook_PrintTextActor places them
+    // in where they are until PokestarBook_PrintTextActor places them
     for (i = 0; i < TEXT_ACTOR_COUNT; i++) {
         BmpOamActorSetup setup;
         u32 positionIdx;
@@ -1612,8 +1616,8 @@ static void PkwdBook_CreateTextActors(PkwdBookWork *wk, u32 surface, const PkwdB
         }
         wk->textBitmaps[i] = GFL_BitmapCreate(entries->width, entries->height, 0x20, wk->heapId);
         positionIdx = entries->positionIdx;
-        x = PkwdBook_GetPosition(wk, positionIdx * 2);
-        y = PkwdBook_GetPosition(wk, positionIdx * 2 + 1);
+        x = PokestarBook_GetPosition(wk, positionIdx * 2);
+        y = PokestarBook_GetPosition(wk, positionIdx * 2 + 1);
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.bitmap = wk->textBitmaps[i];
         setup.x = x;
@@ -1635,9 +1639,9 @@ static void PkwdBook_CreateTextActors(PkwdBookWork *wk, u32 surface, const PkwdB
 }
 
 // Draws a text of the page number, off its position by x and y
-static void PkwdBook_PrintTextActor(PkwdBookWork *wk, int index, const StrBuf *strbuf, s32 x, s32 y) {
+static void PokestarBook_PrintTextActor(PokestarBookWork *wk, int index, const StrBuf *strbuf, s32 x, s32 y) {
     if (index < TEXT_ACTOR_COUNT) {
-        const PkwdBookTextActorEntry *entry;
+        const PokestarBookTextActorEntry *entry;
         u32 positionIdx;
         s16 baseX;
         s16 baseY;
@@ -1645,10 +1649,10 @@ static void PkwdBook_PrintTextActor(PkwdBookWork *wk, int index, const StrBuf *s
         GFL_BitmapFill(wk->textBitmaps[index], 0);
         GFL_TextRendererDrawToBitmapEx(wk->textBitmaps[index], 0, 0, strbuf, wk->smallFont, PRINT_COLOR(15, 2, 0));
         BmpOam_ActorBmpTrans(wk->textActors[index]);
-        entry = &sPkwdBookTextActors[index];
+        entry = &sPokestarBookTextActors[index];
         positionIdx = entry->positionIdx * 2;
-        baseX = PkwdBook_GetPosition(wk, positionIdx);
-        baseY = PkwdBook_GetPosition(wk, positionIdx + 1);
+        baseX = PokestarBook_GetPosition(wk, positionIdx);
+        baseY = PokestarBook_GetPosition(wk, positionIdx + 1);
         baseX += (s16)x;
         baseY += (s16)y;
         BmpOam_ActorSetPos(wk->textActors[index], baseX, baseY);
@@ -1656,22 +1660,22 @@ static void PkwdBook_PrintTextActor(PkwdBookWork *wk, int index, const StrBuf *s
     }
 }
 
-static void PkwdBook_SetTextActorVisible(PkwdBookWork *wk, int index, BOOL visible) {
+static void PokestarBook_SetTextActorVisible(PokestarBookWork *wk, int index, BOOL visible) {
     BmpOam_ActorSetDrawEnable(wk->textActors[index], visible);
 }
 
 // Creates the windows of the upper screen, or those of a page of the lower screen
-static void PkwdBook_CreateWindows(PkwdBookWork *wk, BOOL isSub, u32 page) {
+static void PokestarBook_CreateWindows(PokestarBookWork *wk, BOOL isSub, u32 page) {
     int i;
-    const PkwdBookWindowSetup *setup;
+    const PokestarBookWindowSetup *setup;
 
     if (!isSub) {
-        setup = sPkwdBookMainWindows;
+        setup = sPokestarBookMainWindows;
         wk->mainShown = 0;
     } else {
-        setup = sPkwdBookSubWindows[page];
+        setup = sPokestarBookSubWindows[page];
         wk->subShown = 0;
-        PkwdBook_FreeWindows(wk, TRUE);
+        PokestarBook_FreeWindows(wk, TRUE);
     }
     for (i = 0; i < WINDOW_COUNT; i++, setup++) {
         if (setup->bg == TABLE_END) {
@@ -1684,11 +1688,11 @@ static void PkwdBook_CreateWindows(PkwdBookWork *wk, BOOL isSub, u32 page) {
             wk->subWindows[i].window =
                 BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
         }
-        PkwdBook_FillWindow(wk, isSub, i, 0);
+        PokestarBook_FillWindow(wk, isSub, i, 0);
     }
 }
 
-static void PkwdBook_FreeWindows(PkwdBookWork *wk, BOOL isSub) {
+static void PokestarBook_FreeWindows(PokestarBookWork *wk, BOOL isSub) {
     int i;
 
     if (!isSub) {
@@ -1713,7 +1717,7 @@ static void PkwdBook_FreeWindows(PkwdBookWork *wk, BOOL isSub) {
 }
 
 // Sends the windows whose text is printed to VRAM, and puts them on their BG the first time
-static void PkwdBook_UpdateText(PkwdBookWork *wk) {
+static void PokestarBook_UpdateText(PokestarBookWork *wk) {
     int i;
 
     PrintQueue_Main(wk->printQueue);
@@ -1739,18 +1743,18 @@ static void PkwdBook_UpdateText(PkwdBookWork *wk) {
             }
         }
     }
-    PkwdBook_UpdateScroll(wk);
+    PokestarBook_UpdateScroll(wk);
 }
 
 // Prints a text so that its left, right or center is at x, after clearing the window unless keep is set
-static void PkwdBook_PrintText(PkwdBookWork *wk, BOOL isSub, u32 window, s32 x, s32 y, const StrBuf *strbuf, u32 align,
-                               u16 color, BOOL keep) {
+static void PokestarBook_PrintText(PokestarBookWork *wk, BOOL isSub, u32 window, s32 x, s32 y, const StrBuf *strbuf,
+                                   u32 align, u16 color, BOOL keep) {
     u16 offset;
 
     if (!keep) {
-        PkwdBook_FillWindow(wk, isSub, window, 0);
+        PokestarBook_FillWindow(wk, isSub, window, 0);
     }
-    offset = PkwdBook_GetAlignOffset(strbuf, wk->font, align);
+    offset = PokestarBook_GetAlignOffset(strbuf, wk->font, align);
     if (!isSub) {
         PrintWindow_Print(&wk->mainWindows[window], wk->printQueue, x - offset, y, strbuf, wk->font, color);
     } else {
@@ -1758,7 +1762,7 @@ static void PkwdBook_PrintText(PkwdBookWork *wk, BOOL isSub, u32 window, s32 x, 
     }
 }
 
-static u16 PkwdBook_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align) {
+static u16 PokestarBook_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(strbuf, font, 0);
     } else if (align == PRINT_ALIGN_CENTER) {
@@ -1767,7 +1771,7 @@ static u16 PkwdBook_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align) 
     return 0;
 }
 
-static void PkwdBook_FillWindow(PkwdBookWork *wk, BOOL isSub, u32 window, u32 color) {
+static void PokestarBook_FillWindow(PokestarBookWork *wk, BOOL isSub, u32 window, u32 color) {
     if (!isSub) {
         if (wk->mainWindows[window].window != NULL) {
             GFL_BitmapFill(BmpWin_GetBitmap(wk->mainWindows[window].window), color);
@@ -1782,14 +1786,14 @@ static void PkwdBook_FillWindow(PkwdBookWork *wk, BOOL isSub, u32 window, u32 co
 }
 
 // Scrolls the lower screen's BG 3 to a page
-static void PkwdBook_ScrollBG(PkwdBookWork *wk, u32 page) {
-    GFL_BGSysMoveBG(7, BG_MOVE_SET_X, sPkwdBookPageScrolls[page].x);
-    GFL_BGSysMoveBG(7, BG_MOVE_SET_Y, sPkwdBookPageScrolls[page].y);
+static void PokestarBook_ScrollBG(PokestarBookWork *wk, u32 page) {
+    GFL_BGSysMoveBG(7, BG_MOVE_SET_X, sPokestarBookPageScrolls[page].x);
+    GFL_BGSysMoveBG(7, BG_MOVE_SET_Y, sPokestarBookPageScrolls[page].y);
 }
 
 // Prints the headings of the upper screen, or those of a page of the lower screen
-static void PkwdBook_PrintLabels(PkwdBookWork *wk, BOOL isSub, u32 page) {
-    const PkwdBookLabel *labels = sPkwdBookLabels[isSub + page];
+static void PokestarBook_PrintLabels(PokestarBookWork *wk, BOOL isSub, u32 page) {
+    const PokestarBookLabel *labels = sPokestarBookLabels[isSub + page];
     u16 color;
     int i;
 
@@ -1822,46 +1826,46 @@ static void PkwdBook_PrintLabels(PkwdBookWork *wk, BOOL isSub, u32 page) {
         if (message == LABEL_ROLE) {
             x = 1;
         }
-        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[msgData], sPkwdBookLabelMessages[message]);
-        PkwdBook_PrintText(wk, isSub, window, x, 0, strbuf, align, color, FALSE);
+        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[msgData], sPokestarBookLabelMessages[message]);
+        PokestarBook_PrintText(wk, isSub, window, x, 0, strbuf, align, color, FALSE);
         GFL_StrBufFree(strbuf);
     }
 }
 
 // Scrolls the lower screen's BG to the page once its text is printed
-static void PkwdBook_UpdateScroll(PkwdBookWork *wk) {
+static void PokestarBook_UpdateScroll(PokestarBookWork *wk) {
     if (wk->flags & FLAG_SCROLL_PENDING) {
         if (PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
-            PkwdBook_ScrollBG(wk, wk->page);
+            PokestarBook_ScrollBG(wk, wk->page);
             wk->flags &= ~FLAG_SCROLL_PENDING;
         }
     }
 }
 
-static void PkwdBook_EnterList(PkwdBookWork *wk) {
+static void PokestarBook_EnterList(PokestarBookWork *wk) {
     wk->pageState = PAGE_STATE_LIST;
     wk->pageStep = PAGE_STEP_START;
     wk->page = PAGE_LIST;
     if (wk->flags & FLAG_LIST_LEFT) {
         GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG2, FALSE);
-        PkwdBook_CreateWindows(wk, TRUE, PAGE_LIST);
-        PkwdBook_PrintMovie(wk, FALSE);
+        PokestarBook_CreateWindows(wk, TRUE, PAGE_LIST);
+        PokestarBook_PrintMovie(wk, FALSE);
         wk->flags |= FLAG_SCROLL_PENDING;
-        PkwdBook_PlaceArrows(wk, PAGE_LIST);
-        PkwdBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
-        PkwdBook_RecreateList(wk);
-        PkwdBook_ScrollBG(wk, wk->page);
+        PokestarBook_PlaceArrows(wk, PAGE_LIST);
+        PokestarBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
+        PokestarBook_RecreateList(wk);
+        PokestarBook_ScrollBG(wk, wk->page);
         wk->flags &= ~FLAG_SCROLL_PENDING;
     }
-    PkwdBook_HideActors(wk, FALSE);
-    PkwdBook_ShowScrollBar(wk);
-    PkwdBook_UpdateNewMarks(wk, TRUE);
-    PkwdBook_ScrollNewMarks(wk, 0);
-    PkwdBook_ShowMovie(wk, FALSE);
+    PokestarBook_HideActors(wk, FALSE);
+    PokestarBook_ShowScrollBar(wk);
+    PokestarBook_UpdateNewMarks(wk, TRUE);
+    PokestarBook_ScrollNewMarks(wk, 0);
+    PokestarBook_ShowMovie(wk, FALSE);
     wk->flags = (wk->flags | FLAG_LIST_LEFT) & ~FLAG_CURSOR_SHOWN;
 }
 
-static void PkwdBook_RunList(PkwdBookWork *wk) {
+static void PokestarBook_RunList(PokestarBookWork *wk) {
     switch (wk->pageStep) {
     case PAGE_STEP_START:
         if (!(wk->flags & FLAG_LIST_DRAWN)) {
@@ -1876,55 +1880,55 @@ static void PkwdBook_RunList(PkwdBookWork *wk) {
         }
         break;
     case PAGE_STEP_INPUT:
-        PkwdBook_ListInput(wk);
+        PokestarBook_ListInput(wk);
         break;
     case PAGE_STEP_WAIT_RETURN:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RETURN)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RETURN)) {
             wk->pageState++;
             wk->nextPageState = PAGE_STATE_NONE;
         }
         break;
     case PAGE_STEP_WAIT_RIGHT:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
             wk->pageStep = PAGE_STEP_INPUT;
             wk->pageState++;
         }
         break;
     case PAGE_STEP_WAIT_LEFT:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
             wk->pageStep = PAGE_STEP_INPUT;
             wk->pageState++;
         }
         break;
     case PAGE_STEP_LIST_SCROLL:
-        if (PkwdBook_UpdateList(wk) == FRAMELIST_NONE) {
-            PkwdBook_SaveListPos(wk);
+        if (PokestarBook_UpdateList(wk) == FRAMELIST_NONE) {
+            PokestarBook_SaveListPosition(wk);
             wk->flags |= FLAG_MOVIE_CHANGED;
             wk->pageStep = PAGE_STEP_LIST_WAIT_ARROW;
         }
         break;
     case PAGE_STEP_LIST_WAIT_ARROW:
         if (wk->flags & FLAG_PAGE_UP) {
-            if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
+            if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
                 wk->pageStep = PAGE_STEP_INPUT;
                 wk->flags &= ~(FLAG_PAGE_UP | FLAG_PAGE_DOWN);
-                PkwdBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
+                PokestarBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
             }
         } else if (wk->flags & FLAG_PAGE_DOWN) {
-            if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
+            if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
                 wk->pageStep = PAGE_STEP_INPUT;
                 wk->flags &= ~(FLAG_PAGE_UP | FLAG_PAGE_DOWN);
-                PkwdBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
+                PokestarBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
             }
         } else {
             wk->pageStep = PAGE_STEP_INPUT;
-            PkwdBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
+            PokestarBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
         }
         break;
     case PAGE_STEP_LIST_WAIT_PRINT:
         if (PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
             if (wk->flags & FLAG_SHOW_MOVIE) {
-                PkwdBook_ShowMovie(wk, TRUE);
+                PokestarBook_ShowMovie(wk, TRUE);
                 wk->flags &= ~FLAG_SHOW_MOVIE;
             }
             wk->pageStep = PAGE_STEP_LIST_BLINK;
@@ -1936,39 +1940,39 @@ static void PkwdBook_RunList(PkwdBookWork *wk) {
         if (BlinkPalAnm_IsBlinkEnd(FrameList_GetBlinkAnm(wk->list)) == TRUE) {
             BlinkPalAnm_SetAnimeCount(FrameList_GetBlinkAnm(wk->list), 0);
             BlinkPalAnm_Main(FrameList_GetBlinkAnm(wk->list));
-            PkwdBook_PrintQuestion(wk);
-            PkwdBook_CreateMenu(wk);
+            PokestarBook_PrintQuestion(wk);
+            PokestarBook_CreateMenu(wk);
             wk->pageStep = PAGE_STEP_LIST_MENU;
         }
         break;
     case PAGE_STEP_LIST_MENU: {
-        s32 result = PkwdBook_UpdateMenu(wk);
+        s32 result = PokestarBook_UpdateMenu(wk);
 
         if (result != MENU_RESULT_PENDING) {
             if (result == MENU_FILM) {
                 wk->pageState++;
                 wk->nextPageState = PAGE_STATE_NONE;
-                wk->result = PkwdBook_GetMovie(wk, wk->selected);
+                wk->result = PokestarBook_GetMovie(wk, wk->selected);
             } else if (result == MENU_DETAILS) {
                 s32 movie;
 
                 wk->nextPageState = PAGE_STATE_ENTER_CAST;
                 wk->pageState++;
                 wk->flags |= FLAG_DETAILS;
-                movie = PkwdBook_GetMovie(wk, wk->selected);
-                PkwdBook_LoadCast(wk, movie);
+                movie = PokestarBook_GetMovie(wk, wk->selected);
+                PokestarBook_LoadCast(wk, movie);
                 wk->castPage = 0;
-                PkwdBook_LoadTrainerClass(wk, movie);
+                PokestarBook_LoadTrainerClass(wk, movie);
             } else {
                 wk->pageStep = PAGE_STEP_INPUT;
-                PkwdBook_ShowMovie(wk, FALSE);
+                PokestarBook_ShowMovie(wk, FALSE);
                 BlinkPalAnm_InitAnime(FrameList_GetBlinkAnm(wk->list));
                 if (GCTX_HIDIsUsingTouch() == TRUE) {
                     FrameList_SetRowPalette(wk->list, (u16)wk->cursorPos, 0);
                 }
             }
-            PkwdBook_ClearQuestion(wk);
-            PkwdBook_FreeMenu(wk);
+            PokestarBook_ClearQuestion(wk);
+            PokestarBook_FreeMenu(wk);
         }
         break;
     }
@@ -1977,12 +1981,12 @@ static void PkwdBook_RunList(PkwdBookWork *wk) {
     }
 }
 
-static void PkwdBook_LeaveList(PkwdBookWork *wk) {
-    PkwdBook_ChangePage(wk);
-    PkwdBook_ClearList(wk);
+static void PokestarBook_LeaveList(PokestarBookWork *wk) {
+    PokestarBook_ChangePage(wk);
+    PokestarBook_ClearList(wk);
 }
 
-// What PkwdBook_HandleListResult returns
+// What PokestarBook_HandleListResult returns
 enum {
     LIST_RESULT_NONE,
     LIST_RESULT_MOVED,
@@ -2007,7 +2011,7 @@ enum {
     PAGE_ACTION_RETURN,
 };
 
-static void PkwdBook_ListInput(PkwdBookWork *wk) {
+static void PokestarBook_ListInput(PokestarBookWork *wk) {
     s32 action = LIST_INPUT_NONE;
     BOOL cancel = FALSE;
     s32 result;
@@ -2015,7 +2019,7 @@ static void PkwdBook_ListInput(PkwdBookWork *wk) {
     if (!PrintQueue_IsEmpty(wk->printQueue)) {
         return;
     }
-    result = PkwdBook_HandleListResult(wk, PkwdBook_UpdateList(wk));
+    result = PokestarBook_HandleListResult(wk, PokestarBook_UpdateList(wk));
     if (result == LIST_RESULT_MOVED) {
         action = LIST_INPUT_MOVED;
     } else if (result == LIST_RESULT_PICKED) {
@@ -2026,7 +2030,7 @@ static void PkwdBook_ListInput(PkwdBookWork *wk) {
         wk->flags &= ~FLAG_MOVIE_CHANGED;
     }
     if (action == LIST_INPUT_NONE) {
-        s32 touch = PkwdBook_ReadTouch(wk, wk->page);
+        s32 touch = PokestarBook_ReadTouch(wk, wk->page);
 
         if (touch == LIST_TOUCH_RETURN) {
             cancel = TRUE;
@@ -2037,7 +2041,7 @@ static void PkwdBook_ListInput(PkwdBookWork *wk) {
             }
         }
         if (cancel == TRUE) {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RETURN, BAR_ANIM_RETURN_SELECTED);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RETURN, BAR_ANIM_RETURN_SELECTED);
             wk->pageStep = PAGE_STEP_WAIT_RETURN;
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
             if (touch == LIST_TOUCH_RETURN) {
@@ -2048,31 +2052,31 @@ static void PkwdBook_ListInput(PkwdBookWork *wk) {
         }
     }
     if (action == LIST_INPUT_SHOW_MOVIE) {
-        PkwdBookSeries series;
+        PokestarBookSeries series;
 
-        PkwdBook_PrintLabels(wk, FALSE, PAGE_LIST);
-        PkwdBook_PrintMovie(wk, TRUE);
+        PokestarBook_PrintLabels(wk, FALSE, PAGE_LIST);
+        PokestarBook_PrintMovie(wk, TRUE);
         series = wk->movies[wk->selected].series;
-        PkwdBook_TransferSeriesPalette(wk, series);
-        PkwdBook_LoadPoster(wk, PkwdBook_GetPosterGraphicIdx(wk, wk->movies[wk->selected].movie), TRUE);
+        PokestarBook_TransferSeriesPalette(wk, series);
+        PokestarBook_LoadPoster(wk, PokestarBook_GetPosterGraphicIdx(wk, wk->movies[wk->selected].movie), TRUE);
     }
     if (!(wk->flags & FLAG_CURSOR_SHOWN)) {
         FrameList_ShowCursor(wk->list);
         wk->flags |= FLAG_CURSOR_SHOWN;
     }
-    PkwdBook_UpdateScrollBar(wk);
+    PokestarBook_UpdateScrollBar(wk);
 }
 
 // Prints the title, the plot and the mission of the movie under the cursor on the upper screen
-static void PkwdBook_PrintMovie(PkwdBookWork *wk, BOOL keepLabels) {
-    s32 movie = PkwdBook_GetMovie(wk, wk->selected);
+static void PokestarBook_PrintMovie(PokestarBookWork *wk, BOOL keepLabels) {
+    s32 movie = PokestarBook_GetMovie(wk, wk->selected);
     int i;
 
     if (!keepLabels) {
-        PkwdBook_PrintLabels(wk, TRUE, PAGE_LIST);
+        PokestarBook_PrintLabels(wk, TRUE, PAGE_LIST);
     }
     for (i = 0; i < 3; i++) {
-        StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], movie + sPkwdBookMovieMessages[i]);
+        StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], movie + sPokestarBookMovieMessages[i]);
         u32 align;
         s32 x;
         u16 color;
@@ -2086,68 +2090,68 @@ static void PkwdBook_PrintMovie(PkwdBookWork *wk, BOOL keepLabels) {
             x = 0;
             color = PRINT_COLOR(1, 2, 0);
         }
-        PkwdBook_PrintText(wk, FALSE, i + 3, x, 0, strbuf, align, color, FALSE);
+        PokestarBook_PrintText(wk, FALSE, i + 3, x, 0, strbuf, align, color, FALSE);
         GFL_StrBufFree(strbuf);
     }
 }
 
 // Has the touch bar's arrows show whether the current item is the first or the last
-static void PkwdBook_SetArrows(PkwdBookWork *wk, s32 first, s32 last, s32 current) {
+static void PokestarBook_SetArrows(PokestarBookWork *wk, s32 first, s32 last, s32 current) {
     if (last >= 0) {
         if (first >= current) {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_AT_START);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_AT_START);
         } else {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT);
         }
         if (current >= last) {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_AT_END);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_AT_END);
         } else {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT);
         }
     }
 }
 
-static void PkwdBook_EnterCast(PkwdBookWork *wk) {
+static void PokestarBook_EnterCast(PokestarBookWork *wk) {
     wk->pageState = PAGE_STATE_CAST;
     wk->pageStep = PAGE_STEP_INPUT;
     wk->page = PAGE_CAST;
-    PkwdBook_CreateWindows(wk, TRUE, PAGE_CAST);
-    PkwdBook_PrintCast(wk, FALSE);
-    PkwdBook_HideActors(wk, TRUE);
-    PkwdBook_ShowCast(wk, 0);
-    PkwdBook_PlaceArrows(wk, PAGE_CAST);
-    PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT);
-    PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT);
+    PokestarBook_CreateWindows(wk, TRUE, PAGE_CAST);
+    PokestarBook_PrintCast(wk, FALSE);
+    PokestarBook_HideActors(wk, TRUE);
+    PokestarBook_ShowCast(wk, 0);
+    PokestarBook_PlaceArrows(wk, PAGE_CAST);
+    PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT);
+    PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT);
     wk->flags |= FLAG_SCROLL_PENDING;
 }
 
-static void PkwdBook_RunCast(PkwdBookWork *wk) {
+static void PokestarBook_RunCast(PokestarBookWork *wk) {
     switch (wk->pageStep) {
     case PAGE_STEP_START:
         wk->pageStep = PAGE_STEP_INPUT;
         // fallthrough
     case PAGE_STEP_INPUT:
-        PkwdBook_CastInput(wk);
+        PokestarBook_CastInput(wk);
         break;
     case PAGE_STEP_WAIT_RETURN:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RETURN)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RETURN)) {
             wk->pageState++;
             wk->pageStep = PAGE_STEP_INPUT;
             wk->flags &= ~FLAG_DETAILS;
         }
         break;
     case PAGE_STEP_WAIT_RIGHT:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
             wk->pageStep = PAGE_STEP_INPUT;
             wk->pageState++;
-            PkwdBook_TurnCastPage(wk, FALSE);
+            PokestarBook_TurnCastPage(wk, FALSE);
         }
         break;
     case PAGE_STEP_WAIT_LEFT:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
             wk->pageStep = PAGE_STEP_INPUT;
             wk->pageState++;
-            PkwdBook_TurnCastPage(wk, TRUE);
+            PokestarBook_TurnCastPage(wk, TRUE);
         }
         break;
     case PAGE_STEP_END:
@@ -2155,18 +2159,18 @@ static void PkwdBook_RunCast(PkwdBookWork *wk) {
     }
 }
 
-static void PkwdBook_LeaveCast(PkwdBookWork *wk) {
-    PkwdBook_ChangePage(wk);
+static void PokestarBook_LeaveCast(PokestarBookWork *wk) {
+    PokestarBook_ChangePage(wk);
 }
 
-static void PkwdBook_CastInput(PkwdBookWork *wk) {
+static void PokestarBook_CastInput(PokestarBookWork *wk) {
     s32 action = PAGE_ACTION_NONE;
     s32 touch;
 
     if (!PrintQueue_IsEmpty(wk->printQueue)) {
         return;
     }
-    touch = PkwdBook_ReadTouch(wk, wk->page);
+    touch = PokestarBook_ReadTouch(wk, wk->page);
     if (touch == PAGE_TOUCH_LEFT) {
         action = PAGE_ACTION_LEFT;
     } else if (touch == PAGE_TOUCH_RIGHT) {
@@ -2185,17 +2189,17 @@ static void PkwdBook_CastInput(PkwdBookWork *wk) {
     }
     if (action == PAGE_ACTION_LEFT) {
         wk->nextPageState = PAGE_STATE_ENTER_POKEMON;
-        PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_SELECTED);
+        PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_SELECTED);
         wk->pageStep = PAGE_STEP_WAIT_LEFT;
         GFL_SndSEPlay(SEQ_SE_SELECT1);
     } else if (action == PAGE_ACTION_RIGHT) {
         wk->nextPageState = PAGE_STATE_ENTER_POKEMON;
-        PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_SELECTED);
+        PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_SELECTED);
         wk->pageStep = PAGE_STEP_WAIT_RIGHT;
         GFL_SndSEPlay(SEQ_SE_SELECT1);
     } else if (action == PAGE_ACTION_RETURN) {
         wk->nextPageState = PAGE_STATE_ENTER_LIST;
-        PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RETURN, BAR_ANIM_RETURN_SELECTED);
+        PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RETURN, BAR_ANIM_RETURN_SELECTED);
         wk->pageStep = PAGE_STEP_WAIT_RETURN;
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         if (touch == PAGE_TOUCH_RETURN) {
@@ -2207,7 +2211,7 @@ static void PkwdBook_CastInput(PkwdBookWork *wk) {
 }
 
 // Prints the cast page's texts: the names of the player's role and of the costar
-static void PkwdBook_PrintCast(PkwdBookWork *wk, BOOL keepLabels) {
+static void PokestarBook_PrintCast(PokestarBookWork *wk, BOOL keepLabels) {
     u32 gender = getTrainerGender(wk->param->playerInfo);
 
     if (!keepLabels) {
@@ -2215,84 +2219,84 @@ static void PkwdBook_PrintCast(PkwdBookWork *wk, BOOL keepLabels) {
         StrBuf *costar;
         StrBuf *buf;
 
-        PkwdBook_PrintLabels(wk, TRUE, PAGE_CAST);
-        movie = PkwdBook_GetMovie(wk, wk->selected);
-        PkwdBook_PrintText(wk, TRUE, 2, 1, 0, wk->roleNames[movie], PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+        PokestarBook_PrintLabels(wk, TRUE, PAGE_CAST);
+        movie = PokestarBook_GetMovie(wk, wk->selected);
+        PokestarBook_PrintText(wk, TRUE, 2, 1, 0, wk->roleNames[movie], PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
         if (gender == GENDER_MALE) {
-            costar = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_COSTARS], movie + PokewoodCastNames_Text_BrycenMan);
+            costar = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_COSTARS], movie + PokewoodCastNames_Text_BrycenMan);
         } else {
-            costar = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_COSTARS], movie + PokewoodCastNames_Text_BrycenMan_5);
+            costar = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_COSTARS], movie + PokewoodCastNames_Text_BrycenMan_5);
         }
         buf = GFL_StrBufCreate(16, wk->heapId);
         GFL_StrBufUncompress(buf, costar);
-        PkwdBook_PrintText(wk, TRUE, 3, 1, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+        PokestarBook_PrintText(wk, TRUE, 3, 1, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
         GFL_StrBufFree(buf);
         GFL_StrBufFree(costar);
     }
 }
 
 // Shows the cast page's actors: the icons of the cast, the costar and the page number
-static void PkwdBook_ShowCast(PkwdBookWork *wk, u32 unused) {
+static void PokestarBook_ShowCast(PokestarBookWork *wk, u32 unused) {
     int i;
 
     for (i = 0; i < CAST_COUNT; i++) {
         BOOL visible;
 
         if (i < wk->castCount) {
-            PkwdBook_SetPokeIcon(wk, i, wk->cast[i].species, wk->cast[i].sex);
+            PokestarBook_SetPokemonIcon(wk, i, wk->cast[i].species, wk->cast[i].sex);
             visible = TRUE;
         } else {
             visible = FALSE;
         }
-        PkwdBook_SetActorVisible(wk, GROUP_POKE_ICON, i, visible);
+        PokestarBook_SetActorVisible(wk, GROUP_POKEMON_ICON, i, visible);
     }
-    PkwdBook_SetTrainer(wk, wk->trainerClass);
-    PkwdBook_SetActorVisible(wk, GROUP_TRAINER, 0, TRUE);
-    PkwdBook_PrintPageNumber(wk);
-    PkwdBook_SetActorVisible(wk, GROUP_MARK, MARK_PAGE, TRUE);
+    PokestarBook_SetTrainer(wk, wk->trainerClass);
+    PokestarBook_SetActorVisible(wk, GROUP_TRAINER, 0, TRUE);
+    PokestarBook_PrintPageNumber(wk);
+    PokestarBook_SetActorVisible(wk, GROUP_MARK, MARK_PAGE, TRUE);
 }
 
-static void PkwdBook_EnterPokemon(PkwdBookWork *wk) {
+static void PokestarBook_EnterPokemon(PokestarBookWork *wk) {
     wk->pageState = PAGE_STATE_POKEMON;
     wk->pageStep = PAGE_STEP_INPUT;
     wk->page = PAGE_POKEMON;
-    PkwdBook_CreateWindows(wk, TRUE, PAGE_POKEMON);
-    PkwdBook_PrintPokemon(wk, FALSE);
-    PkwdBook_HideActors(wk, TRUE);
-    PkwdBook_ShowPokemon(wk, 0);
+    PokestarBook_CreateWindows(wk, TRUE, PAGE_POKEMON);
+    PokestarBook_PrintPokemon(wk, FALSE);
+    PokestarBook_HideActors(wk, TRUE);
+    PokestarBook_ShowPokemon(wk, 0);
     wk->flags |= FLAG_SCROLL_PENDING;
 }
 
-static void PkwdBook_RunPokemon(PkwdBookWork *wk) {
+static void PokestarBook_RunPokemon(PokestarBookWork *wk) {
     switch (wk->pageStep) {
     case PAGE_STEP_START:
         wk->pageStep = PAGE_STEP_INPUT;
         // fallthrough
     case PAGE_STEP_INPUT:
-        PkwdBook_PokemonInput(wk);
+        PokestarBook_PokemonInput(wk);
         break;
     case PAGE_STEP_WAIT_RETURN:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RETURN)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RETURN)) {
             wk->pageState++;
             wk->pageStep = PAGE_STEP_INPUT;
             wk->flags &= ~FLAG_DETAILS;
         }
         break;
     case PAGE_STEP_WAIT_RIGHT:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_RIGHT)) {
             wk->pageStep = PAGE_STEP_INPUT;
             wk->pageState++;
-            PkwdBook_TurnCastPage(wk, FALSE);
+            PokestarBook_TurnCastPage(wk, FALSE);
             if (wk->castPage != 0) {
                 wk->nextPageState = PAGE_STATE_ENTER_POKEMON;
             }
         }
         break;
     case PAGE_STEP_WAIT_LEFT:
-        if (!PkwdBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
+        if (!PokestarBook_IsActorAnimating(wk, GROUP_BAR, BAR_LEFT)) {
             wk->pageStep = PAGE_STEP_INPUT;
             wk->pageState++;
-            PkwdBook_TurnCastPage(wk, TRUE);
+            PokestarBook_TurnCastPage(wk, TRUE);
             if (wk->castPage != 0) {
                 wk->nextPageState = PAGE_STATE_ENTER_POKEMON;
             }
@@ -2303,18 +2307,18 @@ static void PkwdBook_RunPokemon(PkwdBookWork *wk) {
     }
 }
 
-static void PkwdBook_LeavePokemon(PkwdBookWork *wk) {
-    PkwdBook_ChangePage(wk);
+static void PokestarBook_LeavePokemon(PokestarBookWork *wk) {
+    PokestarBook_ChangePage(wk);
 }
 
-static void PkwdBook_PokemonInput(PkwdBookWork *wk) {
+static void PokestarBook_PokemonInput(PokestarBookWork *wk) {
     s32 action = PAGE_ACTION_NONE;
     s32 touch;
 
     if (!PrintQueue_IsEmpty(wk->printQueue)) {
         return;
     }
-    touch = PkwdBook_ReadTouch(wk, wk->page);
+    touch = PokestarBook_ReadTouch(wk, wk->page);
     if (touch == PAGE_TOUCH_LEFT) {
         action = PAGE_ACTION_LEFT;
     } else if (touch == PAGE_TOUCH_RIGHT) {
@@ -2333,17 +2337,17 @@ static void PkwdBook_PokemonInput(PkwdBookWork *wk) {
     }
     if (action == PAGE_ACTION_LEFT) {
         wk->nextPageState = PAGE_STATE_ENTER_CAST;
-        PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_SELECTED);
+        PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_SELECTED);
         wk->pageStep = PAGE_STEP_WAIT_LEFT;
         GFL_SndSEPlay(SEQ_SE_SELECT1);
     } else if (action == PAGE_ACTION_RIGHT) {
         wk->nextPageState = PAGE_STATE_ENTER_CAST;
-        PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_SELECTED);
+        PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_SELECTED);
         wk->pageStep = PAGE_STEP_WAIT_RIGHT;
         GFL_SndSEPlay(SEQ_SE_SELECT1);
     } else if (action == PAGE_ACTION_RETURN) {
         wk->nextPageState = PAGE_STATE_ENTER_LIST;
-        PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RETURN, BAR_ANIM_RETURN_SELECTED);
+        PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RETURN, BAR_ANIM_RETURN_SELECTED);
         wk->pageStep = PAGE_STEP_WAIT_RETURN;
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         if (touch == PAGE_TOUCH_RETURN) {
@@ -2355,7 +2359,7 @@ static void PkwdBook_PokemonInput(PkwdBookWork *wk) {
 }
 
 // Prints the texts of the page of the cast's current Pokémon
-static void PkwdBook_PrintPokemon(PkwdBookWork *wk, BOOL keepLabels) {
+static void PokestarBook_PrintPokemon(PokestarBookWork *wk, BOOL keepLabels) {
     StrBuf *buf;
     u32 value;
     s32 sexMessage;
@@ -2367,15 +2371,15 @@ static void PkwdBook_PrintPokemon(PkwdBookWork *wk, BOOL keepLabels) {
     int i;
 
     if (!keepLabels) {
-        PkwdBook_PrintLabels(wk, TRUE, PAGE_POKEMON);
+        PokestarBook_PrintLabels(wk, TRUE, PAGE_POKEMON);
     }
     PokeParty_GetPkm(wk->party, wk->castIdx);
     buf = GFL_StrBufCreate(0x80, wk->heapId);
     value = wk->cast[wk->castIdx].species;
-    nameFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[POKEMON_TEXT_NAME]);
+    nameFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_NAME]);
     WordSet_LoadSpeciesName(wk->wordSet, 0, (u16)value);
     GFL_WordSetFormatStrbuf(wk->wordSet, buf, nameFormat);
-    PkwdBook_PrintText(wk, TRUE, 1, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+    PokestarBook_PrintText(wk, TRUE, 1, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
     GFL_StrBufFree(nameFormat);
     sexMessage = POKEMON_TEXT_MALE;
     color = PRINT_COLOR(6, 5, 0);
@@ -2384,125 +2388,127 @@ static void PkwdBook_PrintPokemon(PkwdBookWork *wk, BOOL keepLabels) {
         color = PRINT_COLOR(4, 3, 0);
     }
     if (wk->cast[wk->castIdx].sex != GENDER_UNKNOWN) {
-        StrBuf *mark = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[sexMessage]);
+        StrBuf *mark = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[sexMessage]);
 
-        PkwdBook_PrintText(wk, TRUE, 1, 62, 0, mark, PRINT_ALIGN_LEFT, (u16)color, TRUE);
+        PokestarBook_PrintText(wk, TRUE, 1, 62, 0, mark, PRINT_ALIGN_LEFT, (u16)color, TRUE);
         GFL_StrBufFree(mark);
     }
     value = wk->cast[wk->castIdx].level;
-    levelFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[POKEMON_TEXT_LEVEL]);
+    levelFormat =
+        GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_LEVEL]);
     WordSetNumber(wk->wordSet, 0, value, 3, 0, TRUE);
     GFL_WordSetFormatStrbuf(wk->wordSet, buf, levelFormat);
-    PkwdBook_PrintText(wk, TRUE, 2, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+    PokestarBook_PrintText(wk, TRUE, 2, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
     GFL_StrBufFree(levelFormat);
     value = wk->cast[wk->castIdx].item;
-    itemFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[POKEMON_TEXT_ITEM]);
+    itemFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_ITEM]);
     loadItemNameToStrbuf(wk->wordSet, 0, value);
     GFL_WordSetFormatStrbuf(wk->wordSet, buf, itemFormat);
-    PkwdBook_PrintText(wk, TRUE, 4, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+    PokestarBook_PrintText(wk, TRUE, 4, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
     GFL_StrBufFree(itemFormat);
     for (i = 0; i < MOVE_COUNT; i++) {
         u32 move = wk->cast[wk->castIdx].moves[i];
 
         if (move != MOVE_NONE) {
-            StrBuf *moveFormat =
-                GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[POKEMON_TEXT_MOVE_1 + i]);
+            StrBuf *moveFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES],
+                                                          sPokestarBookPokemonMessages[POKEMON_TEXT_MOVE_1 + i]);
 
             loadMoveNameToStrbuf(wk->wordSet, 0, move);
             GFL_WordSetFormatStrbuf(wk->wordSet, buf, moveFormat);
-            PkwdBook_PrintText(wk, TRUE, i + 5, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+            PokestarBook_PrintText(wk, TRUE, i + 5, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
             GFL_StrBufFree(moveFormat);
         } else {
-            PkwdBook_FillWindow(wk, TRUE, i + 5, 0);
+            PokestarBook_FillWindow(wk, TRUE, i + 5, 0);
         }
     }
     value = wk->cast[wk->castIdx].ability;
-    abilityFormat = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[POKEMON_TEXT_ABILITY]);
+    abilityFormat =
+        GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_ABILITY]);
     loadAbilityNameToStrbuf(wk->wordSet, 0, value);
     GFL_WordSetFormatStrbuf(wk->wordSet, buf, abilityFormat);
-    PkwdBook_PrintText(wk, TRUE, 10, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
+    PokestarBook_PrintText(wk, TRUE, 10, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
     GFL_StrBufFree(abilityFormat);
     GFL_StrBufFree(buf);
 }
 
 // Shows the actors of the page of the cast's current Pokémon: its icon, its types, those of its moves and the page
 // number
-static void PkwdBook_ShowPokemon(PkwdBookWork *wk, u32 unused) {
+static void PokestarBook_ShowPokemon(PokestarBookWork *wk, u32 unused) {
     u32 type1;
     u32 type2;
     BOOL visible;
     int i;
 
     PokeParty_GetPkm(wk->party, wk->castIdx);
-    PkwdBook_SetPokeIcon(wk, CAST_COUNT, wk->cast[wk->castIdx].species, wk->cast[wk->castIdx].sex);
-    PkwdBook_SetActorVisible(wk, GROUP_POKE_ICON, CAST_COUNT, TRUE);
+    PokestarBook_SetPokemonIcon(wk, CAST_COUNT, wk->cast[wk->castIdx].species, wk->cast[wk->castIdx].sex);
+    PokestarBook_SetActorVisible(wk, GROUP_POKEMON_ICON, CAST_COUNT, TRUE);
     type1 = wk->cast[wk->castIdx].type1;
-    PkwdBook_SetTypeIcon(wk, 0, 0, type1);
-    PkwdBook_SetActorVisible(wk, GROUP_TYPE_ICON, 0, TRUE);
+    PokestarBook_SetTypeIcon(wk, 0, 0, type1);
+    PokestarBook_SetActorVisible(wk, GROUP_TYPE_ICON, 0, TRUE);
     visible = TRUE;
     type2 = wk->cast[wk->castIdx].type2;
     if (type1 != type2) {
-        PkwdBook_SetTypeIcon(wk, 1, 0, type2);
+        PokestarBook_SetTypeIcon(wk, 1, 0, type2);
     } else {
         visible = FALSE;
     }
-    PkwdBook_SetActorVisible(wk, GROUP_TYPE_ICON, 1, visible);
+    PokestarBook_SetActorVisible(wk, GROUP_TYPE_ICON, 1, visible);
     for (i = 0; i < MOVE_COUNT; i++) {
         if (wk->cast[wk->castIdx].moves[i] != MOVE_NONE) {
-            PkwdBook_SetTypeIcon(wk, i + 2, 1, wk->cast[wk->castIdx].moveTypes[i]);
+            PokestarBook_SetTypeIcon(wk, i + 2, 1, wk->cast[wk->castIdx].moveTypes[i]);
             visible = TRUE;
         } else {
             visible = FALSE;
         }
-        PkwdBook_SetActorVisible(wk, GROUP_TYPE_ICON, i + 2, visible);
+        PokestarBook_SetActorVisible(wk, GROUP_TYPE_ICON, i + 2, visible);
     }
-    PkwdBook_PrintPageNumber(wk);
-    PkwdBook_SetActorVisible(wk, GROUP_MARK, MARK_PAGE, TRUE);
+    PokestarBook_PrintPageNumber(wk);
+    PokestarBook_SetActorVisible(wk, GROUP_MARK, MARK_PAGE, TRUE);
 }
 
 // Hides the actors of the pages, and the page number unless keepText is set
-static void PkwdBook_HideActors(PkwdBookWork *wk, BOOL keepText) {
+static void PokestarBook_HideActors(PokestarBookWork *wk, BOOL keepText) {
     int i;
 
-    for (i = 0; i < POKE_ICON_COUNT; i++) {
-        PkwdBook_SetActorVisible(wk, GROUP_POKE_ICON, i, FALSE);
+    for (i = 0; i < POKEMON_ICON_COUNT; i++) {
+        PokestarBook_SetActorVisible(wk, GROUP_POKEMON_ICON, i, FALSE);
     }
     for (i = 0; i < TYPE_ICON_COUNT; i++) {
-        PkwdBook_SetActorVisible(wk, GROUP_TYPE_ICON, i, FALSE);
+        PokestarBook_SetActorVisible(wk, GROUP_TYPE_ICON, i, FALSE);
     }
-    PkwdBook_SetActorVisible(wk, GROUP_TRAINER, 0, FALSE);
+    PokestarBook_SetActorVisible(wk, GROUP_TRAINER, 0, FALSE);
     for (i = 0; i < MARK_ACTOR_COUNT; i++) {
-        PkwdBook_SetActorVisible(wk, GROUP_MARK, i, FALSE);
+        PokestarBook_SetActorVisible(wk, GROUP_MARK, i, FALSE);
     }
     if (!keepText) {
         for (i = 0; i < TEXT_ACTOR_COUNT; i++) {
-            PkwdBook_SetTextActorVisible(wk, i, FALSE);
+            PokestarBook_SetTextActorVisible(wk, i, FALSE);
         }
     }
 }
 
 // Runs the page's state. Returns whether the book is still open
-static BOOL PkwdBook_RunPage(PkwdBookWork *wk) {
+static BOOL PokestarBook_RunPage(PokestarBookWork *wk) {
     BOOL running = TRUE;
 
     if (wk->pageState >= PAGE_STATE_COUNT) {
         return FALSE;
     }
-    sPkwdBookPageFuncs[wk->pageState](wk);
+    sPokestarBookPageFuncs[wk->pageState](wk);
     if (wk->nextPageState == PAGE_STATE_NONE) {
         running = FALSE;
     }
     return running;
 }
 
-static void PkwdBook_ChangePage(PkwdBookWork *wk) {
+static void PokestarBook_ChangePage(PokestarBookWork *wk) {
     if (wk->nextPageState != PAGE_STATE_NONE) {
         wk->pageState = wk->nextPageState;
     }
 }
 
 // Turns to the next page of the details, or to the one before
-static void PkwdBook_TurnCastPage(PkwdBookWork *wk, BOOL back) {
+static void PokestarBook_TurnCastPage(PokestarBookWork *wk, BOOL back) {
     if (!back) {
         wk->castPage++;
         if (wk->castPage >= wk->castCount + 1) {
@@ -2522,52 +2528,52 @@ static void PkwdBook_TurnCastPage(PkwdBookWork *wk, BOOL back) {
 }
 
 // Draws the page number of the details and the count of their pages, with a slash between
-static void PkwdBook_PrintPageNumber(PkwdBookWork *wk) {
+static void PokestarBook_PrintPageNumber(PokestarBookWork *wk) {
     StrBuf *buf = GFL_StrBufCreate(0x40, wk->heapId);
     StrBuf *slash;
 
     GFL_WordSetFormatNumber(buf, wk->castPage + 1, 1, 2, TRUE);
-    PkwdBook_PrintTextActor(wk, 0, buf, 0, 0);
+    PokestarBook_PrintTextActor(wk, 0, buf, 0, 0);
     GFL_WordSetFormatNumber(buf, wk->castCount + 1, 1, 2, TRUE);
-    PkwdBook_PrintTextActor(wk, 2, buf, 0, 0);
+    PokestarBook_PrintTextActor(wk, 2, buf, 0, 0);
     GFL_StrBufFree(buf);
-    slash = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookPokemonMessages[POKEMON_TEXT_PAGE_SLASH]);
-    PkwdBook_PrintTextActor(wk, 1, slash, 0, 0);
+    slash = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_PAGE_SLASH]);
+    PokestarBook_PrintTextActor(wk, 1, slash, 0, 0);
     GFL_StrBufFree(slash);
 }
 
 // Puts the touch bar's arrows where a page has them
-static void PkwdBook_PlaceArrows(PkwdBookWork *wk, u32 page) {
+static void PokestarBook_PlaceArrows(PokestarBookWork *wk, u32 page) {
     s16 positions[2];
     ClActorPos pos;
     s16 i;
 
-    positions[0] = sPkwdBookArrowPositions[page][0];
-    positions[1] = sPkwdBookArrowPositions[page][1];
+    positions[0] = sPokestarBookArrowPositions[page][0];
+    positions[1] = sPokestarBookArrowPositions[page][1];
     for (i = 0; i < 2; i++) {
         u32 positionIdx = positions[i] * 2;
 
-        pos.x = PkwdBook_GetPosition(wk, positionIdx);
-        pos.y = PkwdBook_GetPosition(wk, positionIdx + 1);
+        pos.x = PokestarBook_GetPosition(wk, positionIdx);
+        pos.y = PokestarBook_GetPosition(wk, positionIdx + 1);
         ClActor_SetSurfacePos(wk->barActors[BAR_LEFT + i], &pos, CLACT_SURFACE_SUB);
     }
 }
 
 // The button of a page's touch bar that was touched this frame, or TOUCH_RECT_NONE
-static s32 PkwdBook_ReadTouch(PkwdBookWork *wk, u32 page) {
-    return GFL_HIDGetTouchPressedRect(sPkwdBookTouchRects[page]);
+static s32 PokestarBook_ReadTouch(PokestarBookWork *wk, u32 page) {
+    return GFL_HIDGetTouchPressedRect(sPokestarBookTouchRects[page]);
 }
 
 // Makes the party of a movie's cast
-static void PkwdBook_LoadCast(PkwdBookWork *wk, u32 movie) {
-    PkwdBook_FreeCast(wk);
+static void PokestarBook_LoadCast(PokestarBookWork *wk, u32 movie) {
+    PokestarBook_FreeCast(wk);
     wk->party = PokeParty_Create(wk->heapId);
-    EventPokewood_CreateCastPartyFromSave(wk->param->playerInfo, wk->party, wk->heapId, movie,
-                                          POKEWOOD_CAST_SIDE_OPPONENT);
-    PkwdBook_ReadCast(wk);
+    EventPokestar_CreateCastPartyFromSave(wk->param->playerInfo, wk->party, wk->heapId, movie,
+                                          POKESTAR_CAST_SIDE_OPPONENT);
+    PokestarBook_ReadCast(wk);
 }
 
-static void PkwdBook_FreeCast(PkwdBookWork *wk) {
+static void PokestarBook_FreeCast(PokestarBookWork *wk) {
     if (wk->party != NULL) {
         GFL_HeapFree(wk->party);
         wk->party = NULL;
@@ -2575,7 +2581,7 @@ static void PkwdBook_FreeCast(PkwdBookWork *wk) {
 }
 
 // Reads what the pages show of the cast's Pokémon
-static void PkwdBook_ReadCast(PkwdBookWork *wk) {
+static void PokestarBook_ReadCast(PokestarBookWork *wk) {
     int i;
     int j;
 
@@ -2612,7 +2618,7 @@ static void PkwdBook_ReadCast(PkwdBookWork *wk) {
 }
 
 // Lists the movies that the player can film
-static void PkwdBook_ListMovies(PkwdBookWork *wk) {
+static void PokestarBook_ListMovies(PokestarBookWork *wk) {
     int count = 0;
     int i;
 
@@ -2622,43 +2628,44 @@ static void PkwdBook_ListMovies(PkwdBookWork *wk) {
             if (!PokewoodSave_IsMovieFilmed(wk->param->save, i)) {
                 wk->movies[count].isNew = TRUE;
             }
-            wk->movies[count].series = sPkwdBookSeries[i] & 3;
+            wk->movies[count].series = sPokestarBookSeries[i] & 3;
             count++;
         }
     }
     wk->movieCount = count;
 }
 
-// The movie of an item of the list, or PKWD_BOOK_CANCEL past its end
-static s32 PkwdBook_GetMovie(PkwdBookWork *wk, s32 index) {
+// The movie of an item of the list, or POKESTAR_BOOK_CANCEL past its end
+static s32 PokestarBook_GetMovie(PokestarBookWork *wk, s32 index) {
     if (index >= wk->movieCount) {
-        return PKWD_BOOK_CANCEL;
+        return POKESTAR_BOOK_CANCEL;
     }
     return wk->movies[index].movie;
 }
 
 // Has the VBlank send the palettes of a series to the upper screen
-static void PkwdBook_TransferSeriesPalette(PkwdBookWork *wk, u32 series) {
+static void PokestarBook_TransferSeriesPalette(PokestarBookWork *wk, u32 series) {
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_MAIN, 0, wk->palettes[series]->pRawData, 5 * 0x20);
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_MAIN, 5 * 0x20, wk->textPalettes[series]->pRawData,
                                        3 * 0x20);
 }
 
-static void PkwdBook_LoadSeriesPalettes(PkwdBookWork *wk) {
+static void PokestarBook_LoadSeriesPalettes(PokestarBookWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
     int i;
 
     for (i = 0; i < SERIES_COUNT; i++) {
-        wk->paletteFiles[i] = GFL_G2DIOReadNCLRArc(arc, sPkwdBookSeriesPalettes[i][0], &wk->palettes[i], wk->heapId);
+        wk->paletteFiles[i] =
+            GFL_G2DIOReadNCLRArc(arc, sPokestarBookSeriesPalettes[i][0], &wk->palettes[i], wk->heapId);
     }
     for (i = 0; i < SERIES_COUNT; i++) {
         wk->textPaletteFiles[i] =
-            GFL_G2DIOReadNCLRArc(arc, sPkwdBookSeriesPalettes[i][1], &wk->textPalettes[i], wk->heapId);
+            GFL_G2DIOReadNCLRArc(arc, sPokestarBookSeriesPalettes[i][1], &wk->textPalettes[i], wk->heapId);
     }
     GFL_ArcToolFree(arc);
 }
 
-static void PkwdBook_FreeSeriesPalettes(PkwdBookWork *wk) {
+static void PokestarBook_FreeSeriesPalettes(PokestarBookWork *wk) {
     int i;
 
     for (i = 0; i < SERIES_COUNT; i++) {
@@ -2674,7 +2681,7 @@ static void PkwdBook_FreeSeriesPalettes(PkwdBookWork *wk) {
 }
 
 // Shows the upper screen's poster and texts, which stay hidden in touch mode unless force is set
-static void PkwdBook_ShowMovie(PkwdBookWork *wk, BOOL force) {
+static void PokestarBook_ShowMovie(PokestarBookWork *wk, BOOL force) {
     BOOL visible = TRUE;
 
     if (!force) {
@@ -2689,22 +2696,22 @@ static void PkwdBook_ShowMovie(PkwdBookWork *wk, BOOL force) {
     }
 }
 
-static void PkwdBook_CreateList(PkwdBookWork *wk) {
-    FrameListSetup setup = sPkwdBookListSetup;
+static void PokestarBook_CreateList(PokestarBookWork *wk) {
+    FrameListSetup setup = sPokestarBookListSetup;
     ArcTool *arc;
     int i;
 
     setup.work = wk;
-    PkwdBook_FreeList(wk);
+    PokestarBook_FreeList(wk);
     arc = GFL_ArcSysCreateFileHandle(ARCID_PKWD, wk->heapId);
     GFL_BGSysLoadArcNCGRStatic(arc, 20, 6, 0, 0, FALSE, wk->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_SUB_BG, 0, 0x20, wk->heapId);
-    setup.callbacks = &sPkwdBookListCallbacks;
+    setup.callbacks = &sPokestarBookListCallbacks;
     setup.count = wk->movieCount;
     setup.cursorPos = wk->cursorPos;
     setup.scroll = wk->scroll;
     if (wk->movieCount <= LIST_ROWS) {
-        setup.touch = sPkwdBookShortListTouch;
+        setup.touch = sPokestarBookShortListTouch;
     }
     wk->list = FrameList_Create(&setup, wk->heapId);
     FrameList_LoadScreen(wk->list, arc, 29, FALSE, 0);
@@ -2723,7 +2730,7 @@ static void PkwdBook_CreateList(PkwdBookWork *wk) {
     GFL_BGSysResetStdPalette(4, GX_RGB(29, 28, 25));
 }
 
-static s32 PkwdBook_UpdateList(PkwdBookWork *wk) {
+static s32 PokestarBook_UpdateList(PokestarBookWork *wk) {
     s32 result = FRAMELIST_NONE;
 
     if (wk->list != NULL) {
@@ -2734,7 +2741,7 @@ static s32 PkwdBook_UpdateList(PkwdBookWork *wk) {
 
 // Acts on what the list returned. Returns 1 when the cursor moved or the list scrolled, 2 when a movie was picked
 // and 3 for FRAMELIST_CURSOR_SHOWN, else 0
-static s32 PkwdBook_HandleListResult(PkwdBookWork *wk, u32 result) {
+static s32 PokestarBook_HandleListResult(PokestarBookWork *wk, u32 result) {
     s32 action = LIST_RESULT_NONE;
     BOOL moved = FALSE;
 
@@ -2775,48 +2782,48 @@ static s32 PkwdBook_HandleListResult(PkwdBookWork *wk, u32 result) {
     if (action == LIST_RESULT_MOVED) {
         wk->pageStep = PAGE_STEP_LIST_SCROLL;
         if (wk->flags & FLAG_PAGE_UP) {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_SELECTED);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_LEFT, BAR_ANIM_LEFT_SELECTED);
         } else if (wk->flags & FLAG_PAGE_DOWN) {
-            PkwdBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_SELECTED);
+            PokestarBook_PlayAnim(wk, GROUP_BAR, BAR_RIGHT, BAR_ANIM_RIGHT_SELECTED);
         }
         if (moved == TRUE) {
             FrameList_SetCursor(wk->list, FrameList_GetCursor(wk->list));
-            PkwdBook_UpdateNewMarks(wk, TRUE);
+            PokestarBook_UpdateNewMarks(wk, TRUE);
         }
     } else if (action == LIST_RESULT_PICKED) {
-        PkwdBook_SaveListPos(wk);
+        PokestarBook_SaveListPosition(wk);
         wk->pageStep = PAGE_STEP_LIST_WAIT_PRINT;
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         wk->flags |= FLAG_SHOW_MOVIE;
         FrameList_SetRowPalette(wk->list, (u16)wk->cursorPos, 1);
-        PkwdBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
+        PokestarBook_SetArrows(wk, 0, wk->movieCount - 1, wk->selected);
     }
     if (action != LIST_RESULT_NONE && action != LIST_RESULT_PICKED) {
-        PkwdBook_ShowMovie(wk, FALSE);
+        PokestarBook_ShowMovie(wk, FALSE);
     }
     return action;
 }
 
-static void PkwdBook_FreeList(PkwdBookWork *wk) {
+static void PokestarBook_FreeList(PokestarBookWork *wk) {
     if (wk->list != NULL) {
         FrameList_Free(wk->list);
         wk->list = NULL;
     }
 }
 
-static void PkwdBook_ClearList(PkwdBookWork *wk) {
+static void PokestarBook_ClearList(PokestarBookWork *wk) {
     GFL_BGSysClearScr(6);
     GFL_BGSysQueueScrLoad(6);
-    PkwdBook_SaveListPos(wk);
+    PokestarBook_SaveListPosition(wk);
 }
 
-static void PkwdBook_RecreateList(PkwdBookWork *wk) {
+static void PokestarBook_RecreateList(PokestarBookWork *wk) {
     if (wk->list != NULL) {
-        PkwdBook_CreateList(wk);
+        PokestarBook_CreateList(wk);
     }
 }
 
-static void PkwdBook_SaveListPos(PkwdBookWork *wk) {
+static void PokestarBook_SaveListPosition(PokestarBookWork *wk) {
     if (wk->list != NULL) {
         wk->selected = FrameList_GetSelected(wk->list);
         wk->cursorPos = FrameList_GetCursor(wk->list);
@@ -2824,32 +2831,32 @@ static void PkwdBook_SaveListPos(PkwdBookWork *wk) {
     }
 }
 
-static void PkwdBookList_Print(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PkwdBookWork *wk = work;
+static void PokestarBookList_Print(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokestarBookWork *wk = work;
 
-    PkwdBook_PrintListItem(wk, index, window, wk->msgData[MSG_LINES]);
+    PokestarBook_PrintListItem(wk, index, window, wk->msgData[MESSAGE_LINES]);
 }
 
-static void PkwdBookList_Select(void *work, u32 index, BOOL moved) {
+static void PokestarBookList_Select(void *work, u32 index, BOOL moved) {
 }
 
-static void PkwdBookList_Scroll(void *work, s16 delta) {
-    PkwdBookWork *wk = work;
+static void PokestarBookList_Scroll(void *work, s16 delta) {
+    PokestarBookWork *wk = work;
 
-    PkwdBook_UpdateNewMarks(wk, FALSE);
-    PkwdBook_ScrollNewMarks(wk, delta);
+    PokestarBook_UpdateNewMarks(wk, FALSE);
+    PokestarBook_ScrollNewMarks(wk, delta);
 }
 
 // Prints an item of the list, whose value is the message of its movie's title
-static void PkwdBook_PrintListItem(PkwdBookWork *wk, u32 index, PrintWindow *window, MsgData *msgData) {
+static void PokestarBook_PrintListItem(PokestarBookWork *wk, u32 index, PrintWindow *window, MsgData *msgData) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->list);
 
-    PkwdBook_PrintItemTitle(wk, window, queue, msgData, FrameList_GetValue(wk->list, index));
+    PokestarBook_PrintItemTitle(wk, window, queue, msgData, FrameList_GetValue(wk->list, index));
 }
 
 // Prints a message in the middle of a window
-static void PkwdBook_PrintCentered(PkwdBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                   u32 messageId, u16 color, s32 y) {
+static void PokestarBook_PrintCentered(PokestarBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+                                       u32 messageId, u16 color, s32 y) {
     StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, messageId);
     s32 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
     s32 windowWidth = BmpWin_GetSizeX(window->window) * 8;
@@ -2858,13 +2865,13 @@ static void PkwdBook_PrintCentered(PkwdBookWork *wk, PrintWindow *window, PrintQ
     GFL_StrBufFree(strbuf);
 }
 
-static void PkwdBook_PrintItemTitle(PkwdBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                    u32 messageId) {
-    PkwdBook_PrintCentered(wk, window, queue, msgData, messageId, PRINT_COLOR(15, 14, 0), 4);
+static void PokestarBook_PrintItemTitle(PokestarBookWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+                                        u32 messageId) {
+    PokestarBook_PrintCentered(wk, window, queue, msgData, messageId, PRINT_COLOR(15, 14, 0), 4);
 }
 
 // Asks what to do with the movie that was picked, in a message box on the lower screen
-static void PkwdBook_PrintQuestion(PkwdBookWork *wk) {
+static void PokestarBook_PrintQuestion(PokestarBookWork *wk) {
     s32 movie;
     StrBuf *buf;
     StrBuf *format;
@@ -2875,23 +2882,23 @@ static void PkwdBook_PrintQuestion(PkwdBookWork *wk) {
     GFL_BGSysLoadScr(BmpWin_GetBGIndex(wk->subWindows[0].window));
     GFL_BitmapFill(BmpWin_GetBitmap(wk->subWindows[0].window), 15);
     BmpWin_FlushChar(wk->subWindows[0].window);
-    PkwdBook_FillWindow(wk, TRUE, 0, 15);
-    movie = PkwdBook_GetMovie(wk, wk->selected);
+    PokestarBook_FillWindow(wk, TRUE, 0, 15);
+    movie = PokestarBook_GetMovie(wk, wk->selected);
     buf = GFL_StrBufCreate(0x80, wk->heapId);
     loadPokewoodLineToStrbuf(wk->wordSet, 0, movie);
-    format = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_LINES], sPkwdBookMenuMessages[0]);
+    format = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_LINES], sPokestarBookMenuMessages[0]);
     GFL_WordSetFormatStrbuf(wk->wordSet, buf, format);
     PrintWindow_Print(&wk->subWindows[0], wk->printQueue, 0, 0, buf, wk->font, PRINT_COLOR(1, 2, 15));
     GFL_StrBufFree(format);
     GFL_StrBufFree(buf);
 }
 
-static void PkwdBook_ClearQuestion(PkwdBookWork *wk) {
+static void PokestarBook_ClearQuestion(PokestarBookWork *wk) {
     GFL_BGSysClearBG(4);
 }
 
 // Creates the menu of a movie: to film it, to see its details or to quit
-static void PkwdBook_CreateMenu(PkwdBookWork *wk) {
+static void PokestarBook_CreateMenu(PokestarBookWork *wk) {
     AppTaskMenuInit init;
     int i;
 
@@ -2905,7 +2912,7 @@ static void PkwdBook_CreateMenu(PkwdBookWork *wk) {
     init.height = 3;
     for (i = 0; i < MENU_ITEM_COUNT; i++) {
         wk->menuItems[i].str = GFL_StrBufCreate(100, wk->heapId);
-        GFL_MsgDataLoadStrbuf(wk->msgData[MSG_LINES], sPkwdBookMenuMessages[1 + i], wk->menuItems[i].str);
+        GFL_MsgDataLoadStrbuf(wk->msgData[MESSAGE_LINES], sPokestarBookMenuMessages[1 + i], wk->menuItems[i].str);
         wk->menuItems[i].color = PRINT_COLOR(14, 15, 0);
         if (i == MENU_QUIT) {
             wk->menuItems[i].type = APP_TASKMENU_ITEM_RETURN;
@@ -2919,7 +2926,7 @@ static void PkwdBook_CreateMenu(PkwdBookWork *wk) {
     }
 }
 
-static void PkwdBook_FreeMenu(PkwdBookWork *wk) {
+static void PokestarBook_FreeMenu(PokestarBookWork *wk) {
     if (wk->menu != NULL) {
         AppTaskMenu_Free(wk->menu);
         wk->menu = NULL;
@@ -2927,7 +2934,7 @@ static void PkwdBook_FreeMenu(PkwdBookWork *wk) {
 }
 
 // The item of the menu that was picked, once it has flashed, or -1
-static s32 PkwdBook_UpdateMenu(PkwdBookWork *wk) {
+static s32 PokestarBook_UpdateMenu(PokestarBookWork *wk) {
     if (wk->menu == NULL) {
         return MENU_RESULT_PENDING;
     }
@@ -2939,9 +2946,9 @@ static s32 PkwdBook_UpdateMenu(PkwdBookWork *wk) {
 }
 
 // Reads the trainer class of a movie's costar for the player's sex
-static void PkwdBook_LoadTrainerClass(PkwdBookWork *wk, u32 movie) {
+static void PokestarBook_LoadTrainerClass(PokestarBookWork *wk, u32 movie) {
     s32 gender = GENDER_MALE;
-    PkwdBookMovieFile *file;
+    PokestarBookMovieFile *file;
 
     if (getTrainerGender(wk->param->playerInfo) == GENDER_FEMALE) {
         gender = GENDER_FEMALE;
@@ -2952,16 +2959,16 @@ static void PkwdBook_LoadTrainerClass(PkwdBookWork *wk, u32 movie) {
 }
 
 // Shows the list's scroll bar when the list scrolls
-static void PkwdBook_ShowScrollBar(PkwdBookWork *wk) {
+static void PokestarBook_ShowScrollBar(PokestarBookWork *wk) {
     BOOL visible = TRUE;
 
     if (wk->movieCount <= LIST_ROWS) {
         visible = FALSE;
     }
-    PkwdBook_SetActorVisible(wk, GROUP_MARK, MARK_SCROLL_BAR, visible);
+    PokestarBook_SetActorVisible(wk, GROUP_MARK, MARK_SCROLL_BAR, visible);
 }
 
-static void PkwdBook_UpdateScrollBar(PkwdBookWork *wk) {
+static void PokestarBook_UpdateScrollBar(PokestarBookWork *wk) {
     ClActorPos pos;
 
     if (wk->movieCount > LIST_ROWS) {
@@ -2978,7 +2985,7 @@ static void PkwdBook_UpdateScrollBar(PkwdBookWork *wk) {
 
 // Shows the marks of the list's rows whose movie was not filmed yet, a row off when the list starts scrolling. reset
 // puts them on their rows
-static void PkwdBook_UpdateNewMarks(PkwdBookWork *wk, BOOL reset) {
+static void PokestarBook_UpdateNewMarks(PokestarBookWork *wk, BOOL reset) {
     ClActorPos pos;
     s32 scroll;
     s32 dir;
@@ -3017,19 +3024,19 @@ static void PkwdBook_UpdateNewMarks(PkwdBookWork *wk, BOOL reset) {
         if (wk->newMarks & (1 << i)) {
             visible = TRUE;
         }
-        PkwdBook_SetActorVisible(wk, GROUP_MARK, MARK_NEW + i, visible);
+        PokestarBook_SetActorVisible(wk, GROUP_MARK, MARK_NEW + i, visible);
     }
     for (i = 0; i < NEW_MARK_COUNT; i++) {
         ClActor_GetSurfacePos(wk->markActors[MARK_NEW + i], &pos, CLACT_SURFACE_SUB);
-        pos.x = PkwdBook_GetPosition(wk, (u32)(i + POSITION_NEW_MARKS) * 2);
-        pos.y = PkwdBook_GetPosition(wk, (i + POSITION_NEW_MARKS) * 2 + 1);
+        pos.x = PokestarBook_GetPosition(wk, (u32)(i + POSITION_NEW_MARKS) * 2);
+        pos.y = PokestarBook_GetPosition(wk, (i + POSITION_NEW_MARKS) * 2 + 1);
         pos.y += (s16)(dir * 24);
         ClActor_SetSurfacePos(wk->markActors[MARK_NEW + i], &pos, CLACT_SURFACE_SUB);
     }
     wk->lastScroll = scroll;
 }
 
-static void PkwdBook_ScrollNewMarks(PkwdBookWork *wk, s16 delta) {
+static void PokestarBook_ScrollNewMarks(PokestarBookWork *wk, s16 delta) {
     ClActorPos pos;
     int i;
 
@@ -3041,7 +3048,7 @@ static void PkwdBook_ScrollNewMarks(PkwdBookWork *wk, s16 delta) {
 }
 
 // Reads the name of the player's role from each movie's script
-static void PkwdBook_LoadRoleNames(PkwdBookWork *wk) {
+static void PokestarBook_LoadRoleNames(PokestarBookWork *wk) {
     s32 gender = GENDER_MALE;
     int i;
 
@@ -3049,15 +3056,15 @@ static void PkwdBook_LoadRoleNames(PkwdBookWork *wk) {
         gender = GENDER_FEMALE;
     }
     for (i = 0; i < LIST_MOVIE_COUNT; i++) {
-        wk->msgData[MSG_SCRIPT] =
-            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sPkwdBookScriptBanks[i * 2 + gender], wk->heapId);
-        wk->roleNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData[MSG_SCRIPT], sPkwdBookRoleNameMessage[0]);
-        GFL_MsgDataFree(wk->msgData[MSG_SCRIPT]);
+        wk->msgData[MESSAGE_SCRIPT] =
+            GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sPokestarBookScriptBanks[i * 2 + gender], wk->heapId);
+        wk->roleNames[i] = GFL_MsgDataLoadStrbufNew(wk->msgData[MESSAGE_SCRIPT], sPokestarBookRoleNameMessage[0]);
+        GFL_MsgDataFree(wk->msgData[MESSAGE_SCRIPT]);
     }
-    wk->msgData[MSG_SCRIPT] = NULL;
+    wk->msgData[MESSAGE_SCRIPT] = NULL;
 }
 
-static void PkwdBook_FreeRoleNames(PkwdBookWork *wk) {
+static void PokestarBook_FreeRoleNames(PokestarBookWork *wk) {
     int i;
 
     for (i = 0; i < LIST_MOVIE_COUNT; i++) {
@@ -3066,12 +3073,12 @@ static void PkwdBook_FreeRoleNames(PkwdBookWork *wk) {
     }
 }
 
-static u32 PkwdBook_GetPosterGraphicIdx(PkwdBookWork *wk, u32 movie) {
-    return sPkwdBookPosterGraphics[movie];
+static u32 PokestarBook_GetPosterGraphicIdx(PokestarBookWork *wk, u32 movie) {
+    return sPokestarBookPosterGraphics[movie];
 }
 
-static void PkwdBook_Unused1(PkwdBookWork *wk) {
+static void PokestarBook_Unused1(PokestarBookWork *wk) {
 }
 
-static void PkwdBook_Unused2(PkwdBookWork *wk) {
+static void PokestarBook_Unused2(PokestarBookWork *wk) {
 }

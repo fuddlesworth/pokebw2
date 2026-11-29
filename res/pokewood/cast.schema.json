@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A Pokéstar Studios movie's cast: res/pokewood/movies/<n>/cast.json",
-    "description": "File n of ARCID_POKEWOOD_CAST (a/2/7/2; PokewoodCastFile in event_pokewood.c), the Pokémon of movie n's battle, which tools/data/pokewood_data.py packs.",
+    "description": "File n of ARCID_POKEWOOD_CAST (a/2/7/2; PokestarCastFile in event_pokewood.c), the Pokémon of movie n's battle, which tools/data/pokewood_data.py packs.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "player", "opponent" ],
@@ -51,7 +51,7 @@
                 "shown_species": {
                     "type": "string",
                     "x-constant": "SPECIES_",
-                    "description": "The species it is shown as for the opponent's side (EventPokewood_ShowCastNames): a Pokéstar species, SPECIES_POKESTAR_UFO and on, has its name from the movie text"
+                    "description": "The species it is shown as for the opponent's side (EventPokestar_ShowCastNames): a Pokéstar species, SPECIES_POKESTAR_UFO and on, has its name from the movie text"
                 },
                 "level": {
                     "type": "integer",

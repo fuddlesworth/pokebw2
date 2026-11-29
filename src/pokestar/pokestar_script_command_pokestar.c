@@ -23,28 +23,28 @@
 
 // The script plugin of Pokéstar Studios (plugin 10), commands from 1000
 
-#define POKEWOOD_MSG_FILE TEXT_BANK_POKEWOOD_LINES
+#define POKESTAR_MESSAGE_FILE TEXT_BANK_POKEWOOD_LINES
 
 enum {
-    POKEWOOD_MOVIE_FIELD_DIRECTOR = 0,
-    POKEWOOD_MOVIE_FIELD_MALE_FILM_TRAINER_CLASS = 1,
-    POKEWOOD_MOVIE_FIELD_FEMALE_FILM_TRAINER_CLASS = 2,
-    POKEWOOD_MOVIE_FIELD_SCORE_MULTIPLIER = 3,
+    POKESTAR_MOVIE_FIELD_DIRECTOR = 0,
+    POKESTAR_MOVIE_FIELD_MALE_FILM_TRAINER_CLASS = 1,
+    POKESTAR_MOVIE_FIELD_FEMALE_FILM_TRAINER_CLASS = 2,
+    POKESTAR_MOVIE_FIELD_SCORE_MULTIPLIER = 3,
 };
 
 enum {
-    POKEWOOD_UNLOCK_NOTICE_STANDARD = 0,
-    POKEWOOD_UNLOCK_NOTICE_EVENT_FLAG = 1,
-    POKEWOOD_UNLOCK_NOTICE_MIN_GRADE = 2,
-    POKEWOOD_UNLOCK_NOTICE_HIGH_SCORE = 3,
-    POKEWOOD_UNLOCK_NOTICE_ALL_PREVIOUS_HITS = 4,
-    POKEWOOD_UNLOCK_NOTICE_FIRST_MOVIE_WATCHED = 5,
-    POKEWOOD_UNLOCK_NOTICE_HIT_AND_EVENT_FLAG = 6,
+    POKESTAR_UNLOCK_NOTICE_STANDARD = 0,
+    POKESTAR_UNLOCK_NOTICE_EVENT_FLAG = 1,
+    POKESTAR_UNLOCK_NOTICE_MIN_GRADE = 2,
+    POKESTAR_UNLOCK_NOTICE_HIGH_SCORE = 3,
+    POKESTAR_UNLOCK_NOTICE_ALL_PREVIOUS_HITS = 4,
+    POKESTAR_UNLOCK_NOTICE_FIRST_MOVIE_WATCHED = 5,
+    POKESTAR_UNLOCK_NOTICE_HIT_AND_EVENT_FLAG = 6,
 };
 
-#define POKEWOOD_FAN_GIFT_GROUP_NONE 0xff
+#define POKESTAR_FAN_GIFT_GROUP_NONE 0xff
 
-static u16 Pokewood_GetTrainerObjCode(u16 trainerClass) {
+static u16 Pokestar_GetTrainerObjCode(u16 trainerClass) {
     static const struct {
         u16 trainerClass;
         u16 objCode;
@@ -75,7 +75,7 @@ static u16 Pokewood_GetTrainerObjCode(u16 trainerClass) {
     return OBJ_CODE_YOUNGSTER;
 }
 
-static u16 Pokewood_GetDirectorObjCode(u8 director) {
+static u16 Pokestar_GetDirectorObjCode(u8 director) {
     static const u16 sDirectorObjCodes[] = { OBJ_CODE_ARTIST, OBJ_CODE_83, OBJ_CODE_25, OBJ_CODE_GENTLEMAN,
                                              OBJ_CODE_303 };
 
@@ -85,25 +85,25 @@ static u16 Pokewood_GetDirectorObjCode(u8 director) {
     return sDirectorObjCodes[director];
 }
 
-static PokewoodMovie *Pokewood_LoadMovie(HeapID heapId, u32 movie) {
+static PokestarMovie *Pokestar_LoadMovie(HeapID heapId, u32 movie) {
     return GFL_ArcSysReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, heapId);
 }
 
-static u16 Pokewood_GetMovieField(u32 movie, u32 field) {
+static u16 Pokestar_GetMovieField(u32 movie, u32 field) {
     u16 value = 0;
-    PokewoodMovie *data = Pokewood_LoadMovie(HEAPID_GAMEEVENT, movie);
+    PokestarMovie *data = Pokestar_LoadMovie(HEAPID_GAMEEVENT, movie);
 
     switch (field) {
-    case POKEWOOD_MOVIE_FIELD_DIRECTOR:
+    case POKESTAR_MOVIE_FIELD_DIRECTOR:
         value = data->director;
         break;
-    case POKEWOOD_MOVIE_FIELD_MALE_FILM_TRAINER_CLASS:
+    case POKESTAR_MOVIE_FIELD_MALE_FILM_TRAINER_CLASS:
         value = data->maleFilmTrainerClass;
         break;
-    case POKEWOOD_MOVIE_FIELD_FEMALE_FILM_TRAINER_CLASS:
+    case POKESTAR_MOVIE_FIELD_FEMALE_FILM_TRAINER_CLASS:
         value = data->femaleFilmTrainerClass;
         break;
-    case POKEWOOD_MOVIE_FIELD_SCORE_MULTIPLIER:
+    case POKESTAR_MOVIE_FIELD_SCORE_MULTIPLIER:
         value = data->scoreMultiplier;
         break;
     }
@@ -111,129 +111,129 @@ static u16 Pokewood_GetMovieField(u32 movie, u32 field) {
     return value;
 }
 
-static PokewoodSave *Pokewood_GetSave(FieldScriptEnv *env) {
+static PokewoodSave *Pokestar_GetSave(FieldScriptEnv *env) {
     return PokewoodSave_Get(FieldScriptEnv_GetGameData(env));
 }
 
-static PokewoodSystem *Pokewood_GetSystem(FieldScriptEnv *env) {
+static PokewoodSystem *Pokestar_GetSystem(FieldScriptEnv *env) {
     return *GameData_GetPokewoodSystemPtr(FieldScriptEnv_GetGameData(env));
 }
 
-static BOOL Scrcmd_Pokewood_Create(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_Create(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     PokewoodSave *save = PokewoodSave_Get(gameData);
     PokewoodSystem **sys = GameData_GetPokewoodSystemPtr(gameData);
 
-    *sys = PokewoodSystem_Create(HEAPID_GAMEEVENT);
-    GFL_OvlLoad(OVERLAY_EVENT_POKEWOOD);
-    EventPokewood_UnlockMovies(save, gameData, 0, 0, 0);
-    GFL_OvlUnload(OVERLAY_EVENT_POKEWOOD);
+    *sys = PokestarSystem_Create(HEAPID_GAMEEVENT);
+    GFL_OvlLoad(OVERLAY_EVENT_POKESTAR);
+    EventPokestar_UnlockMovies(save, gameData, 0, 0, 0);
+    GFL_OvlUnload(OVERLAY_EVENT_POKESTAR);
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_Free(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_Free(VM *vm, FieldScriptEnv *env) {
     PokewoodSystem **sys = GameData_GetPokewoodSystemPtr(FieldScriptEnv_GetGameData(env));
 
-    PokewoodSystem_Free(*sys);
+    PokestarSystem_Free(*sys);
     *sys = NULL;
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_Film(VM *vm, FieldScriptEnv *env) {
-    PokewoodSystem *sys = Pokewood_GetSystem(env);
+static BOOL ScriptCommand_Pokestar_Film(VM *vm, FieldScriptEnv *env) {
+    PokewoodSystem *sys = Pokestar_GetSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u32 args[2];
 
     args[0] = ScriptReadAny(vm, env);
     args[1] = ScriptReadAny(vm, env);
-    PokewoodSystem_SetResultVar(sys, ScriptReadVar(vm, env));
+    PokestarSystem_SetResultVar(sys, ScriptReadVar(vm, env));
     ScriptWork_CallEvent(
-        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateFilmEvent, args));
+        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateFilmEvent, args));
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_SelectCast(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_SelectCast(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = ScriptWork_GetGameSystem(work);
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSystem *sys = Pokewood_GetSystem(env);
+    PokewoodSystem *sys = Pokestar_GetSystem(env);
 
     ScriptWork_CallEvent(
-        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateCastSelectEvent, sys));
-    PokewoodSystem_SetResultVar(sys, var);
+        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateCastSelectEvent, sys));
+    PokestarSystem_SetResultVar(sys, var);
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_SetUsePlayerCast(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_SetUsePlayerCast(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
-    PokewoodSystem *sys = Pokewood_GetSystem(env);
+    PokewoodSystem *sys = Pokestar_GetSystem(env);
 
-    PokewoodSystem_SetUsePlayerCast(sys, ScriptReadAny(vm, env));
+    PokestarSystem_SetUsePlayerCast(sys, ScriptReadAny(vm, env));
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_WatchSlot(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_WatchSlot(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     u32 arg = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSystem *sys = Pokewood_GetSystem(env);
+    PokewoodSystem *sys = Pokestar_GetSystem(env);
 
     ScriptWork_CallEvent(
-        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateWatchSlotEvent, &arg));
-    PokewoodSystem_SetResultVar(sys, var);
+        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateWatchSlotEvent, &arg));
+    PokestarSystem_SetResultVar(sys, var);
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_WatchBlock(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_WatchBlock(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
-    PokewoodSystem *sys = Pokewood_GetSystem(env);
+    PokewoodSystem *sys = Pokestar_GetSystem(env);
 
     ScriptWork_CallEvent(
-        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateWatchBlockEvent, NULL));
-    PokewoodSystem_SetResultVar(sys, NULL);
+        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateWatchBlockEvent, NULL));
+    PokestarSystem_SetResultVar(sys, NULL);
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_PickMovie(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_PickMovie(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 *var = ScriptReadVar(vm, env);
     PokewoodSystem **sys = GameData_GetPokewoodSystemPtr(gameData);
-    PkwdBookParam *param = PokewoodSetup_CreateBookParam(heapId, gsys, var);
+    PokestarBookParam *param = PokestarSetup_CreateBookParam(heapId, gsys, var);
     GameEvent *event =
-        GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateMoviePickerEvent, param);
+        GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateMoviePickerEvent, param);
 
-    PokewoodSetup_FreeBookParam(param);
+    PokestarSetup_FreeBookParam(param);
     ScriptWork_CallEvent(work, event);
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_OpenMenu(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_OpenMenu(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 mode = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
-    PkwdSelectScreenParam *param = PokewoodSetup_CreateMenuParam(heapId, gsys, mode, var);
+    PokestarSelectScreenParam *param = PokestarSetup_CreateMenuParam(heapId, gsys, mode, var);
     GameEvent *event =
-        GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateMenuEvent, param);
+        GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateMenuEvent, param);
 
-    PokewoodSetup_FreeMenuParam(param);
+    PokestarSetup_FreeMenuParam(param);
     ScriptWork_CallEvent(work, event);
     return TRUE;
 }
 
 // Whether the downloaded movie of a slot loads
-static BOOL Pokewood_CheckDownloadedMovie(FieldScriptEnv *env, u32 slot) {
+static BOOL Pokestar_CheckDownloadedMovie(FieldScriptEnv *env, u32 slot) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     BOOL loads = FALSE;
@@ -247,7 +247,7 @@ static BOOL Pokewood_CheckDownloadedMovie(FieldScriptEnv *env, u32 slot) {
 }
 
 // How many slots have a downloaded movie that loads
-static u32 Pokewood_CountDownloadedMovies(FieldScriptEnv *env) {
+static u32 Pokestar_CountDownloadedMovies(FieldScriptEnv *env) {
     u32 slot;
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
@@ -264,7 +264,7 @@ static u32 Pokewood_CountDownloadedMovies(FieldScriptEnv *env) {
 }
 
 // A field of the downloaded movie of a slot, and 0 when it doesn't load
-static u32 Pokewood_GetDownloadedMovieField(FieldScriptEnv *env, u32 slot, u32 field, u32 fieldArg) {
+static u32 Pokestar_GetDownloadedMovieField(FieldScriptEnv *env, u32 slot, u32 field, u32 fieldArg) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u32 value;
@@ -279,19 +279,19 @@ static u32 Pokewood_GetDownloadedMovieField(FieldScriptEnv *env, u32 slot, u32 f
     return value;
 }
 
-static BOOL Scrcmd_Pokewood_CheckDownloadedMovie(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_CheckDownloadedMovie(VM *vm, FieldScriptEnv *env) {
     u16 slot = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = Pokewood_CheckDownloadedMovie(env, slot);
+    *var = Pokestar_CheckDownloadedMovie(env, slot);
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_GetDownloadedMovieResult(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_GetDownloadedMovieResult(VM *vm, FieldScriptEnv *env) {
     u16 slot = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
-    switch (Pokewood_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_ENDING, 0)) {
+    switch (Pokestar_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_ENDING, 0)) {
     case STUDIO_ENDING_FLOP:
     default:
         *var = STUDIO_ENDING_FLOP;
@@ -306,7 +306,7 @@ static BOOL Scrcmd_Pokewood_GetDownloadedMovieResult(VM *vm, FieldScriptEnv *env
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_SetMessageWord(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_SetMessageWord(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     u8 index = VM_Read8(vm);
@@ -314,7 +314,7 @@ static BOOL Scrcmd_Pokewood_SetMessageWord(VM *vm, FieldScriptEnv *env) {
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u32 msgId = message + 42;
     StrBuf *strbuf = ScriptWork_GetAltStrBuf(work);
-    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, POKEWOOD_MSG_FILE, heapId);
+    MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, POKESTAR_MESSAGE_FILE, heapId);
 
     if (msgData != NULL) {
         GFL_MsgDataLoadStrbuf(msgData, msgId, strbuf);
@@ -324,8 +324,8 @@ static BOOL Scrcmd_Pokewood_SetMessageWord(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_GetMovieFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_GetMovieFlag(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 list = ScriptReadAny(vm, env);
     u16 movie = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
@@ -334,8 +334,8 @@ static BOOL Scrcmd_Pokewood_GetMovieFlag(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_SetMovieFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_SetMovieFlag(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 list = ScriptReadAny(vm, env);
     u16 movie = ScriptReadAny(vm, env);
 
@@ -343,8 +343,8 @@ static BOOL Scrcmd_Pokewood_SetMovieFlag(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_CountMovieFlags(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_CountMovieFlags(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 list = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
@@ -352,15 +352,15 @@ static BOOL Scrcmd_Pokewood_CountMovieFlags(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_CountDownloadedMovies(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_CountDownloadedMovies(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = Pokewood_CountDownloadedMovies(env);
+    *var = Pokestar_CountDownloadedMovies(env);
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_GetNewUnlockKind(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_GetNewUnlockKind(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 movie = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
     u16 *doneVar = ScriptReadVar(vm, env);
@@ -369,41 +369,41 @@ static BOOL Scrcmd_Pokewood_GetNewUnlockKind(VM *vm, FieldScriptEnv *env) {
     if (PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_UNLOCKED, movie) == TRUE &&
         PokewoodSave_CheckFlag(save, POKEWOOD_FLAG_LIST_ANNOUNCED, movie) == FALSE) {
         PokewoodSave_SetFlag(save, POKEWOOD_FLAG_LIST_ANNOUNCED, movie);
-        GFL_OvlLoad(OVERLAY_EVENT_POKEWOOD);
-        switch (EventPokewood_GetUnlockKind(movie)) {
-        case POKEWOOD_UNLOCK_NONE:
-        case POKEWOOD_UNLOCK_PREVIOUS_HIT:
+        GFL_OvlLoad(OVERLAY_EVENT_POKESTAR);
+        switch (EventPokestar_GetUnlockKind(movie)) {
+        case POKESTAR_UNLOCK_NONE:
+        case POKESTAR_UNLOCK_PREVIOUS_HIT:
         default:
-            *var = POKEWOOD_UNLOCK_NOTICE_STANDARD;
+            *var = POKESTAR_UNLOCK_NOTICE_STANDARD;
             break;
-        case POKEWOOD_UNLOCK_EVENT_FLAG:
-            *var = POKEWOOD_UNLOCK_NOTICE_EVENT_FLAG;
+        case POKESTAR_UNLOCK_EVENT_FLAG:
+            *var = POKESTAR_UNLOCK_NOTICE_EVENT_FLAG;
             break;
-        case POKEWOOD_UNLOCK_MIN_GRADE:
-            *var = POKEWOOD_UNLOCK_NOTICE_MIN_GRADE;
+        case POKESTAR_UNLOCK_MIN_GRADE:
+            *var = POKESTAR_UNLOCK_NOTICE_MIN_GRADE;
             break;
-        case POKEWOOD_UNLOCK_HIGH_SCORE:
-            *var = POKEWOOD_UNLOCK_NOTICE_HIGH_SCORE;
+        case POKESTAR_UNLOCK_HIGH_SCORE:
+            *var = POKESTAR_UNLOCK_NOTICE_HIGH_SCORE;
             break;
-        case POKEWOOD_UNLOCK_ALL_PREVIOUS_HITS:
-            *var = POKEWOOD_UNLOCK_NOTICE_ALL_PREVIOUS_HITS;
+        case POKESTAR_UNLOCK_ALL_PREVIOUS_HITS:
+            *var = POKESTAR_UNLOCK_NOTICE_ALL_PREVIOUS_HITS;
             break;
-        case POKEWOOD_UNLOCK_FIRST_MOVIE_WATCHED:
-            *var = POKEWOOD_UNLOCK_NOTICE_FIRST_MOVIE_WATCHED;
+        case POKESTAR_UNLOCK_FIRST_MOVIE_WATCHED:
+            *var = POKESTAR_UNLOCK_NOTICE_FIRST_MOVIE_WATCHED;
             break;
-        case POKEWOOD_UNLOCK_HIT_AND_EVENT_FLAG:
-            *var = POKEWOOD_UNLOCK_NOTICE_HIT_AND_EVENT_FLAG;
+        case POKESTAR_UNLOCK_HIT_AND_EVENT_FLAG:
+            *var = POKESTAR_UNLOCK_NOTICE_HIT_AND_EVENT_FLAG;
             break;
         }
-        GFL_OvlUnload(OVERLAY_EVENT_POKEWOOD);
+        GFL_OvlUnload(OVERLAY_EVENT_POKESTAR);
         *doneVar = TRUE;
     }
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_TestAndSetLevelBit(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_TestAndSetLevelBit(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
-    PokewoodSave *save = Pokewood_GetSave(env);
+    PokewoodSave *save = Pokestar_GetSave(env);
     u32 level = PokewoodSave_GetLevelOfPoints(PokewoodSave_GetLevelPoints(save));
 
     *var = PokewoodSave_GetLevelBit(save, level);
@@ -411,8 +411,8 @@ static BOOL Scrcmd_Pokewood_TestAndSetLevelBit(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_GetSlotFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_GetSlotFlag(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 slot = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
@@ -420,56 +420,56 @@ static BOOL Scrcmd_Pokewood_GetSlotFlag(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_SetSlotFlag(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_SetSlotFlag(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
 
     PokewoodSave_SetSlotWatched(save, ScriptReadAny(vm, env), 1);
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_GetDownloadedMovieStudioCast(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_GetDownloadedMovieStudioCast(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 slot = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = Pokewood_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_STUDIO_CAST, 0);
+    *var = Pokestar_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_STUDIO_CAST, 0);
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_GetMovieActorObjCodes(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_GetMovieActorObjCodes(VM *vm, FieldScriptEnv *env) {
     u8 playerGender = getTrainerGender(GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env)));
     u16 movie = ScriptReadAny(vm, env);
     u16 *trainerObjCodeVar = ScriptReadVar(vm, env);
     u16 *directorObjCodeVar = ScriptReadVar(vm, env);
 
-    *trainerObjCodeVar = Pokewood_GetTrainerObjCode(
-        Pokewood_GetMovieField(movie, playerGender == GENDER_MALE ? POKEWOOD_MOVIE_FIELD_MALE_FILM_TRAINER_CLASS
-                                                                  : POKEWOOD_MOVIE_FIELD_FEMALE_FILM_TRAINER_CLASS));
-    *directorObjCodeVar = Pokewood_GetDirectorObjCode(Pokewood_GetMovieField(movie, POKEWOOD_MOVIE_FIELD_DIRECTOR));
+    *trainerObjCodeVar = Pokestar_GetTrainerObjCode(
+        Pokestar_GetMovieField(movie, playerGender == GENDER_MALE ? POKESTAR_MOVIE_FIELD_MALE_FILM_TRAINER_CLASS
+                                                                  : POKESTAR_MOVIE_FIELD_FEMALE_FILM_TRAINER_CLASS));
+    *directorObjCodeVar = Pokestar_GetDirectorObjCode(Pokestar_GetMovieField(movie, POKESTAR_MOVIE_FIELD_DIRECTOR));
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_SetSaveSlot(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_SetSaveSlot(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
-    PokewoodSystem *sys = Pokewood_GetSystem(env);
+    PokewoodSystem *sys = Pokestar_GetSystem(env);
 
-    PokewoodSystem_SetSaveSlot(sys, ScriptReadAny(vm, env));
+    PokestarSystem_SetSaveSlot(sys, ScriptReadAny(vm, env));
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_GetMovieDirector(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_GetMovieDirector(VM *vm, FieldScriptEnv *env) {
     u16 movie = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
 
-    *var = Pokewood_GetMovieField(movie, POKEWOOD_MOVIE_FIELD_DIRECTOR);
+    *var = Pokestar_GetMovieField(movie, POKESTAR_MOVIE_FIELD_DIRECTOR);
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_HasAllHitEndings(VM *vm, FieldScriptEnv *env) {
-    PokewoodSave *save = Pokewood_GetSave(env);
+static BOOL ScriptCommand_Pokestar_HasAllHitEndings(VM *vm, FieldScriptEnv *env) {
+    PokewoodSave *save = Pokestar_GetSave(env);
     u16 *var = ScriptReadVar(vm, env);
 
     if (PokewoodSave_CountFlags(save, POKEWOOD_FLAG_LIST_HIT_ENDING) == POKEWOOD_MOVIE_COUNT) {
@@ -480,23 +480,23 @@ static BOOL Scrcmd_Pokewood_HasAllHitEndings(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Pokewood_OpenRecordMonitor(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_OpenRecordMonitor(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 *var = ScriptReadVar(vm, env);
     PokewoodSystem **sys = GameData_GetPokewoodSystemPtr(gameData);
-    PkwdRecordMonitorParam *param = PokewoodSetup_CreateRecordMonitorParam(heapId, gsys);
+    PokestarRecordMonitorParam *param = PokestarSetup_CreateRecordMonitorParam(heapId, gsys);
     GameEvent *event =
-        GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEWOOD, EventPokewood_CreateScreenEvent, param);
+        GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKESTAR, EventPokestar_CreateScreenEvent, param);
 
-    PokewoodSetup_FreeRecordMonitorParam(param);
+    PokestarSetup_FreeRecordMonitorParam(param);
     ScriptWork_CallEvent(work, event);
     return TRUE;
 }
 
-static BOOL Scrcmd_Pokewood_GetFanGift(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Pokestar_GetFanGift(VM *vm, FieldScriptEnv *env) {
     static const u16 sGiftColumns[][3] = { { 3, 2, 1 }, { 3, 2, 1 }, { 3, 2, 0 }, { 2, 1, 0 } };
     static const u16 sGiftItems[][4] = {
         { ITEM_PRETTY_WING, ITEM_LAVA_COOKIE, ITEM_LEMONADE, ITEM_FRESH_WATER },
@@ -510,25 +510,25 @@ static BOOL Scrcmd_Pokewood_GetFanGift(VM *vm, FieldScriptEnv *env) {
     };
     static const u16 sGiftGroups[] = {
         0,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
         1,
         2,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
         2,
         2,
         3,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
         3,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
         3,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
         3,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
-        POKEWOOD_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
+        POKESTAR_FAN_GIFT_GROUP_NONE,
         4,
         4,
     };
@@ -536,16 +536,16 @@ static BOOL Scrcmd_Pokewood_GetFanGift(VM *vm, FieldScriptEnv *env) {
     u16 fanIndex = ScriptReadAny(vm, env);
     u16 *itemVar = ScriptReadVar(vm, env);
     u16 *quantityVar = ScriptReadVar(vm, env);
-    u16 ending = Pokewood_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_ENDING, 0);
+    u16 ending = Pokestar_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_ENDING, 0);
     u16 multiplierIndex =
-        Pokewood_GetMovieField((u16)Pokewood_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_MOVIE, 0),
-                               POKEWOOD_MOVIE_FIELD_SCORE_MULTIPLIER) /
+        Pokestar_GetMovieField((u16)Pokestar_GetDownloadedMovieField(env, slot, POKEWOOD_BLOCK_FIELD_MOVIE, 0),
+                               POKESTAR_MOVIE_FIELD_SCORE_MULTIPLIER) /
             2 -
         1;
     u16 column = sGiftColumns[multiplierIndex][ending];
     u16 row = sGiftGroups[fanIndex];
 
-    if (row != POKEWOOD_FAN_GIFT_GROUP_NONE) {
+    if (row != POKESTAR_FAN_GIFT_GROUP_NONE) {
         *itemVar = sGiftItems[row][column];
         *quantityVar = sGiftQuantities[row][column];
     } else {
@@ -556,32 +556,32 @@ static BOOL Scrcmd_Pokewood_GetFanGift(VM *vm, FieldScriptEnv *env) {
 }
 
 const FieldScriptCommand POKEWOOD_SCRIPT_COMMANDS[] = {
-    Scrcmd_Pokewood_Film,
-    Scrcmd_Pokewood_WatchSlot,
-    Scrcmd_Pokewood_PickMovie,
-    Scrcmd_Pokewood_OpenMenu,
-    Scrcmd_Pokewood_SetSaveSlot,
-    Scrcmd_Pokewood_SetMessageWord,
-    Scrcmd_Pokewood_GetMovieFlag,
-    Scrcmd_Pokewood_SetMovieFlag,
-    Scrcmd_Pokewood_CountDownloadedMovies,
-    Scrcmd_Pokewood_CheckDownloadedMovie,
-    Scrcmd_Pokewood_GetDownloadedMovieResult,
-    Scrcmd_Pokewood_Create,
-    Scrcmd_Pokewood_Free,
-    Scrcmd_Pokewood_SelectCast,
-    Scrcmd_Pokewood_SetUsePlayerCast,
-    Scrcmd_Pokewood_GetNewUnlockKind,
-    Scrcmd_Pokewood_TestAndSetLevelBit,
-    Scrcmd_Pokewood_GetSlotFlag,
-    Scrcmd_Pokewood_GetDownloadedMovieStudioCast,
-    Scrcmd_Pokewood_GetMovieActorObjCodes,
-    Scrcmd_Pokewood_GetMovieDirector,
-    Scrcmd_Pokewood_HasAllHitEndings,
-    Scrcmd_Pokewood_SetSlotFlag,
-    Scrcmd_Pokewood_OpenRecordMonitor,
-    Scrcmd_Pokewood_GetFanGift,
-    Scrcmd_Pokewood_CountMovieFlags,
-    Scrcmd_Pokewood_WatchBlock,
+    ScriptCommand_Pokestar_Film,
+    ScriptCommand_Pokestar_WatchSlot,
+    ScriptCommand_Pokestar_PickMovie,
+    ScriptCommand_Pokestar_OpenMenu,
+    ScriptCommand_Pokestar_SetSaveSlot,
+    ScriptCommand_Pokestar_SetMessageWord,
+    ScriptCommand_Pokestar_GetMovieFlag,
+    ScriptCommand_Pokestar_SetMovieFlag,
+    ScriptCommand_Pokestar_CountDownloadedMovies,
+    ScriptCommand_Pokestar_CheckDownloadedMovie,
+    ScriptCommand_Pokestar_GetDownloadedMovieResult,
+    ScriptCommand_Pokestar_Create,
+    ScriptCommand_Pokestar_Free,
+    ScriptCommand_Pokestar_SelectCast,
+    ScriptCommand_Pokestar_SetUsePlayerCast,
+    ScriptCommand_Pokestar_GetNewUnlockKind,
+    ScriptCommand_Pokestar_TestAndSetLevelBit,
+    ScriptCommand_Pokestar_GetSlotFlag,
+    ScriptCommand_Pokestar_GetDownloadedMovieStudioCast,
+    ScriptCommand_Pokestar_GetMovieActorObjCodes,
+    ScriptCommand_Pokestar_GetMovieDirector,
+    ScriptCommand_Pokestar_HasAllHitEndings,
+    ScriptCommand_Pokestar_SetSlotFlag,
+    ScriptCommand_Pokestar_OpenRecordMonitor,
+    ScriptCommand_Pokestar_GetFanGift,
+    ScriptCommand_Pokestar_CountMovieFlags,
+    ScriptCommand_Pokestar_WatchBlock,
     (FieldScriptCommand)0xFFFFFFFF,
 };

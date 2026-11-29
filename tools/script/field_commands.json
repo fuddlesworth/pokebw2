@@ -6917,7 +6917,7 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Pokewood_Film",
+     "handler": "ScriptCommand_Pokestar_Film",
      "overlay": 62,
      "args": [
       "any",
@@ -6926,7 +6926,7 @@
      ]
     },
     "1001": {
-     "handler": "Scrcmd_Pokewood_WatchSlot",
+     "handler": "ScriptCommand_Pokestar_WatchSlot",
      "overlay": 62,
      "args": [
       "any",
@@ -6934,14 +6934,14 @@
      ]
     },
     "1002": {
-     "handler": "Scrcmd_Pokewood_PickMovie",
+     "handler": "ScriptCommand_Pokestar_PickMovie",
      "overlay": 62,
      "args": [
       "var"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_Pokewood_OpenMenu",
+     "handler": "ScriptCommand_Pokestar_OpenMenu",
      "overlay": 62,
      "args": [
       "any",
@@ -6949,14 +6949,14 @@
      ]
     },
     "1004": {
-     "handler": "Scrcmd_Pokewood_SetSaveSlot",
+     "handler": "ScriptCommand_Pokestar_SetSaveSlot",
      "overlay": 62,
      "args": [
       "any"
      ]
     },
     "1005": {
-     "handler": "Scrcmd_Pokewood_SetMessageWord",
+     "handler": "ScriptCommand_Pokestar_SetMessageWord",
      "overlay": 62,
      "args": [
       "u8",
@@ -6964,7 +6964,7 @@
      ]
     },
     "1006": {
-     "handler": "Scrcmd_Pokewood_GetMovieFlag",
+     "handler": "ScriptCommand_Pokestar_GetMovieFlag",
      "overlay": 62,
      "args": [
       "any",
@@ -6973,7 +6973,7 @@
      ]
     },
     "1007": {
-     "handler": "Scrcmd_Pokewood_SetMovieFlag",
+     "handler": "ScriptCommand_Pokestar_SetMovieFlag",
      "overlay": 62,
      "args": [
       "any",
@@ -6981,14 +6981,14 @@
      ]
     },
     "1008": {
-     "handler": "Scrcmd_Pokewood_CountDownloadedMovies",
+     "handler": "ScriptCommand_Pokestar_CountDownloadedMovies",
      "overlay": 62,
      "args": [
       "var"
      ]
     },
     "1009": {
-     "handler": "Scrcmd_Pokewood_CheckDownloadedMovie",
+     "handler": "ScriptCommand_Pokestar_CheckDownloadedMovie",
      "overlay": 62,
      "args": [
       "any",
@@ -6996,7 +6996,7 @@
      ]
     },
     "1010": {
-     "handler": "Scrcmd_Pokewood_GetDownloadedMovieResult",
+     "handler": "ScriptCommand_Pokestar_GetDownloadedMovieResult",
      "overlay": 62,
      "args": [
       "any",
@@ -7004,31 +7004,31 @@
      ]
     },
     "1011": {
-     "handler": "Scrcmd_Pokewood_Create",
+     "handler": "ScriptCommand_Pokestar_Create",
      "overlay": 62,
      "args": []
     },
     "1012": {
-     "handler": "Scrcmd_Pokewood_Free",
+     "handler": "ScriptCommand_Pokestar_Free",
      "overlay": 62,
      "args": []
     },
     "1013": {
-     "handler": "Scrcmd_Pokewood_SelectCast",
+     "handler": "ScriptCommand_Pokestar_SelectCast",
      "overlay": 62,
      "args": [
       "var"
      ]
     },
     "1014": {
-     "handler": "Scrcmd_Pokewood_SetUsePlayerCast",
+     "handler": "ScriptCommand_Pokestar_SetUsePlayerCast",
      "overlay": 62,
      "args": [
       "any"
      ]
     },
     "1015": {
-     "handler": "Scrcmd_Pokewood_GetNewUnlockKind",
+     "handler": "ScriptCommand_Pokestar_GetNewUnlockKind",
      "overlay": 62,
      "args": [
       "any",
@@ -7037,14 +7037,14 @@
      ]
     },
     "1016": {
-     "handler": "Scrcmd_Pokewood_TestAndSetLevelBit",
+     "handler": "ScriptCommand_Pokestar_TestAndSetLevelBit",
      "overlay": 62,
      "args": [
       "var"
      ]
     },
     "1017": {
-     "handler": "Scrcmd_Pokewood_GetSlotFlag",
+     "handler": "ScriptCommand_Pokestar_GetSlotFlag",
      "overlay": 62,
      "args": [
       "any",
@@ -7052,7 +7052,7 @@
      ]
     },
     "1018": {
-     "handler": "Scrcmd_Pokewood_GetDownloadedMovieStudioCast",
+     "handler": "ScriptCommand_Pokestar_GetDownloadedMovieStudioCast",
      "overlay": 62,
      "args": [
       "any",
@@ -7060,7 +7060,7 @@
      ]
     },
     "1019": {
-     "handler": "Scrcmd_Pokewood_GetMovieActorObjCodes",
+     "handler": "ScriptCommand_Pokestar_GetMovieActorObjCodes",
      "overlay": 62,
      "args": [
       "any",
@@ -7069,7 +7069,7 @@
      ]
     },
     "1020": {
-     "handler": "Scrcmd_Pokewood_GetMovieDirector",
+     "handler": "ScriptCommand_Pokestar_GetMovieDirector",
      "overlay": 62,
      "args": [
       "any",
@@ -7077,28 +7077,28 @@
      ]
     },
     "1021": {
-     "handler": "Scrcmd_Pokewood_HasAllHitEndings",
+     "handler": "ScriptCommand_Pokestar_HasAllHitEndings",
      "overlay": 62,
      "args": [
       "var"
      ]
     },
     "1022": {
-     "handler": "Scrcmd_Pokewood_SetSlotFlag",
+     "handler": "ScriptCommand_Pokestar_SetSlotFlag",
      "overlay": 62,
      "args": [
       "any"
      ]
     },
     "1023": {
-     "handler": "Scrcmd_Pokewood_OpenRecordMonitor",
+     "handler": "ScriptCommand_Pokestar_OpenRecordMonitor",
      "overlay": 62,
      "args": [
       "var"
      ]
     },
     "1024": {
-     "handler": "Scrcmd_Pokewood_GetFanGift",
+     "handler": "ScriptCommand_Pokestar_GetFanGift",
      "overlay": 62,
      "args": [
       "any",
@@ -7108,7 +7108,7 @@
      ]
     },
     "1025": {
-     "handler": "Scrcmd_Pokewood_CountMovieFlags",
+     "handler": "ScriptCommand_Pokestar_CountMovieFlags",
      "overlay": 62,
      "args": [
       "any",
@@ -7116,7 +7116,7 @@
      ]
     },
     "1026": {
-     "handler": "Scrcmd_Pokewood_WatchBlock",
+     "handler": "ScriptCommand_Pokestar_WatchBlock",
      "overlay": 62,
      "args": []
     }

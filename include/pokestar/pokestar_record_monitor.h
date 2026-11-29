@@ -10,16 +10,16 @@
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
-#define OVERLAY_PKWD_RECORD_MONITOR OVERLAY_ID(325)
+#define OVERLAY_POKESTAR_RECORD_MONITOR OVERLAY_ID(325)
 
 // The heap of the screen (ours, not from swan)
-#define HEAPID_PKWD_RECORD_MONITOR 0xa9
+#define HEAPID_POKESTAR_RECORD_MONITOR 0xa9
 
 typedef struct {
     PlayerInfo *playerInfo;
     PokewoodSave *save;
-} PkwdRecordMonitorParam;
+} PokestarRecordMonitorParam;
 
-extern const GameProcFunctions PKWD_RECORD_MONITOR_PROC_FUNCTIONS;
+extern const GameProcFunctions POKESTAR_RECORD_MONITOR_PROC_FUNCTIONS;
 
 #endif // POKEBW2_POKESTAR_POKESTAR_RECORD_MONITOR_H

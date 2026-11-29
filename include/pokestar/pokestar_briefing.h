@@ -11,13 +11,13 @@
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
-#define OVERLAY_PKWD_BRIEFING OVERLAY_ID(324)
+#define OVERLAY_POKESTAR_BRIEFING OVERLAY_ID(324)
 
 // The heap of the screen (ours, not from swan)
-#define HEAPID_PKWD_BRIEFING 0xa4
+#define HEAPID_POKESTAR_BRIEFING 0xa4
 
-// The seats of the audience, each a bit of PkwdBriefingParam's audience
-#define PKWD_BRIEFING_SEAT_COUNT 22
+// The seats of the audience, each a bit of PokestarBriefingParam's audience
+#define POKESTAR_BRIEFING_SEAT_COUNT 22
 
 typedef struct {
     s32 movie;
@@ -34,9 +34,9 @@ typedef struct {
     u32 noSkip;
     // Set by the screen when it was skipped
     u32 skip;
-} PkwdBriefingParam;
+} PokestarBriefingParam;
 
-extern const GameProcFunctions PKWD_BRIEFING_PROC_FUNCTIONS;
-extern const GameProcFunctions PKWD_BRIEFING_CREDITS_PROC_FUNCTIONS;
+extern const GameProcFunctions POKESTAR_BRIEFING_PROC_FUNCTIONS;
+extern const GameProcFunctions POKESTAR_BRIEFING_CREDITS_PROC_FUNCTIONS;
 
 #endif // POKEBW2_POKESTAR_POKESTAR_BRIEFING_H

@@ -608,7 +608,7 @@ Same instructions, registers swapped.
   flag word and `*z` to `r0`, the original's registers swapped. A `long *z` parameter matches as well, but the
   caller's `fx32` is then passed as another type. `FX32_ONE` is the same case ("`FX32_ONE` is an `int` constant").
 - A nested loop whose counter and hoisted row pointer sit in each other's registers may reuse an earlier loop's
-  counter. The Pokéstar record monitor's `PkwdRecordMonitor_LoadBG` runs three `for (i = 0; ...)` loops over its load
+  counter. The Pokéstar record monitor's `PokestarRecordMonitor_LoadBG` runs three `for (i = 0; ...)` loops over its load
   tables and then adds a palette to three screen pages. With counters of their own (`page`, `y`, `x`) the row counter
   got `r2` and `&buffer[page * 0x400 + y * 32]` got `r3`, through 48 declaration orders. With `i` as the row counter
   (`s32 i; s32 page; s32 j;` and `buffer[page * 0x400 + i * 32 + j] += 6 << 12;`) they swap. `i` as the page or the
@@ -645,17 +645,17 @@ Same instructions, registers swapped.
   declaration order.
 - A bit field argument extracted completely before the first argument is set up (`ldrh r0; lsls r0, #0x11; lsrs r1,
   r0, #0x19; adds r0, r5, #0`, against ours `ldrh r1; adds r0, r5, #0; lsls r1; lsrs r1`) is the enum-local rule:
-  `PkwdBookSeries series; ... series = wk->movies[wk->selected].series; PkwdBook_TransferSeriesPalette(wk, series);`
-  in `PkwdBook_ListInput`. An integer local of any width, a reused variable, inline getters and wrappers gave the
-  same bytes as the direct argument; `PkwdBook_InitScreen` passes the field directly and has the other order.
+  `PokestarBookSeries series; ... series = wk->movies[wk->selected].series; PokestarBook_TransferSeriesPalette(wk, series);`
+  in `PokestarBook_ListInput`. An integer local of any width, a reused variable, inline getters and wrappers gave the
+  same bytes as the direct argument; `PokestarBook_InitScreen` passes the field directly and has the other order.
 - A constant assigned once and passed to a call is propagated as an immediate; assigned in both arms of an `if`,
-  next to the values that do differ, it stays in a saved register. The Pokéstar counter's `PkwdCount_StartFade` sets
+  next to the values that do differ, it stays in a saved register. The Pokéstar counter's `PokestarCount_StartFade` sets
   `delay = 4;` beside `start` and `end` in each arm (`r6`, 0x5c); with one assignment it was 0x58.
 - A sign extension split between the prologue and a later compare is a narrow local declared first and assigned late
   from an `int` parameter: the film choice screen's `BChoiceMain_SetChoicePalette` takes `int palette` and has
   `s16 pal;` declared before its other locals and assigned after their initializers (4 bytes short before). In the
   same file `BChoiceMain_UpdateCursor` passes `(u32)index * 2` for x and `index * 2 + 1` for y, the mixed signedness
-  of `PkwdRecordMonitor_UpdateListMarks`, and `BChoiceMain_CreateActors` declares
+  of `PokestarRecordMonitor_UpdateListMarks`, and `BChoiceMain_CreateActors` declares
   `int i` first but zeroes it in a plain `for` after the `MI_CpuFill8`: the stack slot follows the declaration, the
   store the statement.
 - A result variable that shares a saved register with another local across a call must not be assigned before that
@@ -1248,8 +1248,8 @@ Same code, other `sp` offsets or frame size.
   as `game_clear_save.c`'s `GameClearSave_Main` passes to `GXS_LoadBGPltt`. A scalar `u16 black = 0;` with
   `&black` stores at base plus offset and computes the address a second time.
 - Two spill slots swapped between a doubled index local and a hoisted loop invariant: the local held the undoubled
-  value and the doubling was in the uses. `PkwdBook_CreateTextActors` has `positionIdx = entries->positionIdx;` with
-  `PkwdBook_GetPosition(wk, positionIdx * 2)` and `(wk, positionIdx * 2 + 1)`; MWCC still spills the doubled value
+  value and the doubling was in the uses. `PokestarBook_CreateTextActors` has `positionIdx = entries->positionIdx;` with
+  `PokestarBook_GetPosition(wk, positionIdx * 2)` and `(wk, positionIdx * 2 + 1)`; MWCC still spills the doubled value
   once, but in the slot before the hoisted `wk + paletteSlot * 4`. `positionIdx = entries->positionIdx * 2;`
   gave the same instructions with the two slots exchanged, in every declaration order.
 - Two flags set side by side and chained (`refresh = redraw = TRUE;`) change which of them is spilled where their
@@ -1288,8 +1288,8 @@ Same code, other `sp` offsets or frame size.
   release's own `SetPressedKey(-1)` after the loops; one call fed by `i`, or by a `key` set on each path, keeps the key
   in the loop counter's register and copies it at the call.
 - A spilled value that sits below temporaries assigned after it has the narrow type of the field it is read from:
-  Pokéstar Studios' `EventPokewood_CreateCastParty` matched once `s32 count` became `s16 count`, the type of
-  `PokewoodCastFile.count[]`. MWCC still spills it as a word, but gives it the lowest slot. Try the field's own type
+  Pokéstar Studios' `EventPokestar_CreateCastParty` matched once `s32 count` became `s16 count`, the type of
+  `PokestarCastFile.count[]`. MWCC still spills it as a word, but gives it the lowest slot. Try the field's own type
   before sweeping declaration orders.
 - Loop-invariant values that MWCC spills take their slots top down in the order they first appear in the loop's
   body, not in preheader order or by use count. A loop-body local that depends on the body moves an invariant's slot
@@ -2604,7 +2604,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `TILE(6)` and then `HALF_TILE` in two `adds`, which needs `#define HALF_TILE (1u << 15)`; with `(1 << 15)` they
   fold into one `0x68000` and the function is 12 bytes short.
 - A product the original computes twice, where ours keeps it in a stack temporary, has operands of different
-  signedness in its two uses: MWCC does not merge a signed and an unsigned multiply. `PkwdRecordMonitor_UpdateListMarks`
+  signedness in its two uses: MWCC does not merge a signed and an unsigned multiply. `PokestarRecordMonitor_UpdateListMarks`
   passes `(POSITION_LIST_MARK + i) * 2` and `(u32)(POSITION_LIST_MARK + i) * 2 + 1` to a `u32 index` parameter; without
   the cast `(i + 17) * 2` was spilled and reloaded twice and the frame was 4 bytes larger. The two spilled slots left
   swapped after that (`scroll` and the loop body's `visible`) were fixed by making the block-scoped
@@ -2627,7 +2627,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A table entry's address that the original computes before a call's other arguments (`ldr r1, =table; adds r2, r1,
   r5` ahead of the stack argument's load), where `entry = &table[i]; f(arc, entry->fileId, ..., wk->heapId);` sinks the
   address into the argument: the pointer was set to the table and then advanced, a local with two assignments that is
-  not moved to its use. `PkwdBook_LoadPoster` matches with `const PkwdBookLoad *screen = sPkwdBookPosterScreens;` at
+  not moved to its use. `PokestarBook_LoadPoster` matches with `const PokestarBookLoad *screen = sPokestarBookPosterScreens;` at
   the top and `screen += graphicIdx;` before each call. An inline helper taking `&table[i]`, entry pointers at any
   scope and fileId locals all compiled like the sunk form. (Another case of "build it in steps".) A row of a buffer
   shows it too: `battle/view/view_input.c`'s `BtlvInput_LoadTypePalette` loads the buffer and computes the row before it stores
@@ -3020,10 +3020,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `isGenderlessOrSetGender` was 2 bytes short with a `u8` parameter, and its three callers in `pml/pml_pokemon_tool.c`, which
   pass the ratio unnarrowed, showed the parameter is a `u32`.
 - `cmp; blt; mov; b; neg` in front of one shared division is the remainder written in both arms,
-  `if (x >= 0) { t = x % 10; } else { t = -x % 10; }`, as in `pokestar/pokestar_select_screen.c`'s `PkwdSelectScreen_PrintDetails`.
+  `if (x >= 0) { t = x % 10; } else { t = -x % 10; }`, as in `pokestar/pokestar_select_screen.c`'s `PokestarSelectScreen_PrintDetails`.
   A ternary, an `if`/`else` on the value alone and an inline abs all give other code.
 - A call left unmerged in one arm while both arms jump to one store means the store is written at the end of both
-  arms, not once after the `if` (`PkwdSelectScreen_PrintMovie`).
+  arms, not once after the `if` (`PokestarSelectScreen_PrintMovie`).
 - Two calls to one function in the two arms of an `if`/`else` are merged into one `bl` in every plain spelling
   (ternary argument, nested `if`, locals, `break`s). They stay apart when one arm's `bl` is already the join of an
   inner `if`/`else` and the code after it is written in both outer arms: the label on that `bl` stops the merge.
@@ -3079,10 +3079,10 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   An unsigned factor does the same for a pointer: under MWCC 2.0, `out + i * sizeof(u64)` in `atermset.c`'s AES key
   wrap keeps `i` in a register and computes the address on each pass, as the ROM does, where `out + i * 8` steps an
   offset of its own and spills `i`.
-- A loop's two increments are emitted in the order written: `PkwdCount_CreateActors` has `entries++, i++`, and
+- A loop's two increments are emitted in the order written: `PokestarCount_CreateActors` has `entries++, i++`, and
   `i++, entries++` was 2 bytes longer. There `int i;` declared first fixed the stack slots, and `count = group->count;`
-  assigned last of the group's five fields fixed the register of the first load. In `PkwdCount_LoadGraphics` and
-  `PkwdCount_LoadTitleGraphics` the palette loop's registers were right only without a `u16 paletteAdd` local: the
+  assigned last of the group's five fields fixed the register of the first load. In `PokestarCount_LoadGraphics` and
+  `PokestarCount_LoadTitleGraphics` the palette loop's registers were right only without a `u16 paletteAdd` local: the
   expression `(screen->extra & 0xf) << 12` sits in the inner loop's body.
 - A flag built as `bne; movs #0; b; movs #1; str [sp]` is an enum-typed local set with a ternary; every plain 0/1
   spelling folds to the mirrored `beq` layout. Which of a function's two flags is the enum can differ between

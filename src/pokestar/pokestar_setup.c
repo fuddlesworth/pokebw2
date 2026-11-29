@@ -20,7 +20,7 @@ typedef struct {
     u16 state;
     // Set to 1 when the save ends with 2, and 0 when it ends with 3
     u16 *var;
-} PokewoodSaveEvent;
+} PokestarSaveEvent;
 
 enum {
     STEP_KEEP_RESULTS,
@@ -34,11 +34,11 @@ enum {
     SAVE_RESULT_FAILED,
 };
 
-PkwdBookParam *PokewoodSetup_CreateBookParam(HeapID heapId, GameSystem *gsys, u16 *var) {
+PokestarBookParam *PokestarSetup_CreateBookParam(HeapID heapId, GameSystem *gsys, u16 *var) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     PokewoodSave *save = PokewoodSave_Get(gameData);
-    PkwdBookParam *param = GFL_HeapAllocate(heapId, sizeof(PkwdBookParam), TRUE, "pokewood_setup.c", 75);
+    PokestarBookParam *param = GFL_HeapAllocate(heapId, sizeof(PokestarBookParam), TRUE, "pokewood_setup.c", 75);
 
     param->playerInfo = playerInfo;
     param->save = save;
@@ -47,17 +47,17 @@ PkwdBookParam *PokewoodSetup_CreateBookParam(HeapID heapId, GameSystem *gsys, u1
     return param;
 }
 
-void PokewoodSetup_FreeBookParam(PkwdBookParam *param) {
+void PokestarSetup_FreeBookParam(PokestarBookParam *param) {
     GFL_HeapFree(param);
 }
 
-PkwdSelectScreenParam *PokewoodSetup_CreateMenuParam(HeapID heapId, GameSystem *gsys, u16 mode, u16 *var) {
+PokestarSelectScreenParam *PokestarSetup_CreateMenuParam(HeapID heapId, GameSystem *gsys, u16 mode, u16 *var) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     PokewoodSave *save = PokewoodSave_Get(gameData);
     SaveControl *saveControl = GameData_GetSaveControl(gameData);
-    PkwdSelectScreenParam *param =
-        GFL_HeapAllocate(heapId, sizeof(PkwdSelectScreenParam), TRUE, "pokewood_setup.c", 111);
+    PokestarSelectScreenParam *param =
+        GFL_HeapAllocate(heapId, sizeof(PokestarSelectScreenParam), TRUE, "pokewood_setup.c", 111);
 
     param->playerInfo = playerInfo;
     param->saveControl = saveControl;
@@ -67,46 +67,46 @@ PkwdSelectScreenParam *PokewoodSetup_CreateMenuParam(HeapID heapId, GameSystem *
     return param;
 }
 
-void PokewoodSetup_FreeMenuParam(PkwdSelectScreenParam *param) {
+void PokestarSetup_FreeMenuParam(PokestarSelectScreenParam *param) {
     GFL_HeapFree(param);
 }
 
-PkwdRecordMonitorParam *PokewoodSetup_CreateRecordMonitorParam(HeapID heapId, GameSystem *gsys) {
+PokestarRecordMonitorParam *PokestarSetup_CreateRecordMonitorParam(HeapID heapId, GameSystem *gsys) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     PokewoodSave *save = PokewoodSave_Get(gameData);
-    PkwdRecordMonitorParam *param =
-        GFL_HeapAllocate(heapId, sizeof(PkwdRecordMonitorParam), TRUE, "pokewood_setup.c", 189);
+    PokestarRecordMonitorParam *param =
+        GFL_HeapAllocate(heapId, sizeof(PokestarRecordMonitorParam), TRUE, "pokewood_setup.c", 189);
 
     param->playerInfo = playerInfo;
     param->save = save;
     return param;
 }
 
-void PokewoodSetup_FreeRecordMonitorParam(PkwdRecordMonitorParam *param) {
+void PokestarSetup_FreeRecordMonitorParam(PokestarRecordMonitorParam *param) {
     GFL_HeapFree(param);
 }
 
-static void Pokewood_KeepMovieResults(PokewoodSystem *sys, GameData *gameData, PokewoodSave *save, u32 slot) {
-    PokewoodSave_SetMovieFilmed(save, PokewoodSystem_GetMovie(sys));
+static void Pokestar_KeepMovieResults(PokewoodSystem *sys, GameData *gameData, PokewoodSave *save, u32 slot) {
+    PokewoodSave_SetMovieFilmed(save, PokestarSystem_GetMovie(sys));
     PokewoodSave_SetSlotWatched(save, slot, 0);
-    PokewoodSystem_PushLastSeries(gameData, sys, slot);
-    Pokewood_CheckMedals(gameData);
-    PokewoodSystem_KeepBestRecord(gameData, sys);
-    PokewoodSystem_RecordScore(gameData, sys);
-    PokewoodSystem_UpdateCastFame(gameData, sys);
+    PokestarSystem_PushLastSeries(gameData, sys, slot);
+    Pokestar_CheckMedals(gameData);
+    PokestarSystem_KeepBestRecord(gameData, sys);
+    PokestarSystem_RecordScore(gameData, sys);
+    PokestarSystem_UpdateCastFame(gameData, sys);
     RecordAddOne(getTrainerCardInfoBlkAddress(GameData_GetSaveControl(gameData)), 0x83);
 }
 
-static GameEventReturnCode EventPokewoodSave_Callback(GameEvent *event, u32 *state, void *data) {
-    PokewoodSaveEvent *wk = data;
+static GameEventReturnCode EventPokestarSave_Callback(GameEvent *event, u32 *state, void *data) {
+    PokestarSaveEvent *wk = data;
     PokewoodSave *save = PokewoodSave_Get(wk->gameData);
 
     switch (*state) {
     case STEP_KEEP_RESULTS:
-        Pokewood_KeepMovieResults(wk->sys, wk->gameData, save, wk->slot);
+        Pokestar_KeepMovieResults(wk->sys, wk->gameData, save, wk->slot);
         allocatePokewoodBlk(HEAPID_FIELDMAP);
-        setPokewoodBlk(PokewoodSystem_GetPokewoodBlk(wk->sys));
+        setPokewoodBlk(PokestarSystem_GetPokestarBlk(wk->sys));
         *state = STEP_SAVE;
     case STEP_SAVE:
         switch (Pokewood_SaveDownloadedMovie(wk->gameData, HEAPID_FIELDMAP, wk->slot, &wk->state)) {
@@ -132,12 +132,12 @@ static GameEventReturnCode EventPokewoodSave_Callback(GameEvent *event, u32 *sta
 }
 
 GameEvent *EventPokewoodSave_Create(GameSystem *gsys, u16 *var) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokewoodSave_Callback, sizeof(PokewoodSaveEvent));
-    PokewoodSaveEvent *wk = GameEvent_GetData(event);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokestarSave_Callback, sizeof(PokestarSaveEvent));
+    PokestarSaveEvent *wk = GameEvent_GetData(event);
 
     wk->gameData = GSYS_GetGameData(gsys);
     wk->sys = *GameData_GetPokewoodSystemPtr(wk->gameData);
-    wk->slot = PokewoodSystem_GetSaveSlot(wk->sys);
+    wk->slot = PokestarSystem_GetSaveSlot(wk->sys);
     wk->state = 0;
     wk->var = var;
     return event;

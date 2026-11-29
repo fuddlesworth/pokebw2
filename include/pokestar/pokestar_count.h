@@ -10,7 +10,7 @@
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 
-#define OVERLAY_PKWD_COUNT OVERLAY_ID(321)
+#define OVERLAY_POKESTAR_COUNT OVERLAY_ID(321)
 
 // The parameters of the title card
 typedef struct {
@@ -18,8 +18,8 @@ typedef struct {
     u32 movie;
     StrBuf *title;
     u32 gender;
-} PokewoodTitleParam;
+} PokestarTitleParam;
 
-extern const GameProcFunctions PKWD_COUNT_PROC_FUNCTIONS;
+extern const GameProcFunctions POKESTAR_COUNT_PROC_FUNCTIONS;
 
 #endif // POKEBW2_POKESTAR_POKESTAR_COUNT_H

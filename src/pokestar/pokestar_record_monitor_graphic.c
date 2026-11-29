@@ -19,15 +19,15 @@
 
 typedef struct {
     u32 unk0;
-} PkwdRecordMonitorBG;
+} PokestarRecordMonitorBG;
 
 typedef struct {
     CellActorUnit *unit;
-} PkwdRecordMonitorClAct;
+} PokestarRecordMonitorCellActor;
 
-struct PkwdRecordMonitorGraphic {
-    PkwdRecordMonitorBG bg;
-    PkwdRecordMonitorClAct clact;
+struct PokestarRecordMonitorGraphic {
+    PokestarRecordMonitorBG bg;
+    PokestarRecordMonitorCellActor clact;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -37,31 +37,32 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} PkwdRecordMonitorBGSetup;
+} PokestarRecordMonitorBGSetup;
 
-static void PkwdRecordMonitorGraphic_VBlank(TCB *tcb, void *data);
-static void PkwdRecordMonitorBG_Init(PkwdRecordMonitorBG *bg, HeapID heapId);
-static void PkwdRecordMonitorBG_Free(PkwdRecordMonitorBG *bg);
-static void PkwdRecordMonitorBG_Update(PkwdRecordMonitorBG *bg);
-static void PkwdRecordMonitorBG_VBlank(PkwdRecordMonitorBG *bg);
-static void PkwdRecordMonitorClAct_Init(PkwdRecordMonitorClAct *clact, const BGSysVRAMConfig *vramConfig,
-                                        HeapID heapId);
-static void PkwdRecordMonitorClAct_Free(PkwdRecordMonitorClAct *clact);
-static void PkwdRecordMonitorClAct_Update(PkwdRecordMonitorClAct *clact);
-static void PkwdRecordMonitorClAct_VBlank(PkwdRecordMonitorClAct *clact);
-static CellActorUnit *PkwdRecordMonitorClAct_GetUnit(PkwdRecordMonitorClAct *clact);
+static void PokestarRecordMonitorGraphic_VBlank(TCB *tcb, void *data);
+static void PokestarRecordMonitorBG_Init(PokestarRecordMonitorBG *bg, HeapID heapId);
+static void PokestarRecordMonitorBG_Free(PokestarRecordMonitorBG *bg);
+static void PokestarRecordMonitorBG_Update(PokestarRecordMonitorBG *bg);
+static void PokestarRecordMonitorBG_VBlank(PokestarRecordMonitorBG *bg);
+static void PokestarRecordMonitorCellActor_Init(PokestarRecordMonitorCellActor *clact,
+                                                const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void PokestarRecordMonitorCellActor_Free(PokestarRecordMonitorCellActor *clact);
+static void PokestarRecordMonitorCellActor_Update(PokestarRecordMonitorCellActor *clact);
+static void PokestarRecordMonitorCellActor_VBlank(PokestarRecordMonitorCellActor *clact);
+static CellActorUnit *PokestarRecordMonitorCellActor_GetUnit(PokestarRecordMonitorCellActor *clact);
 
-static const BGSysLCDConfig sPkwdRecordMonitorLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
-                                                            GX_BG0_AS_2D };
-static const ClActSysSetup sPkwdRecordMonitorClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSysLCDConfig sPokestarRecordMonitorLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                                GX_BG0_AS_2D };
+static const ClActSysSetup sPokestarRecordMonitorCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                    0, 32, 32, 32,  32, 16,  16 };
 
-static const BGSysVRAMConfig sPkwdRecordMonitorVRAMConfig = {
+static const BGSysVRAMConfig sPokestarRecordMonitorVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static const PkwdRecordMonitorBGSetup sPkwdRecordMonitorBGSetups[BG_COUNT] = {
+static const PokestarRecordMonitorBGSetup sPokestarRecordMonitorBGSetups[BG_COUNT] = {
     { 0,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x0000), GX_BG_CHARBASE(0x0000), 0x8000,
         GX_BG_EXTPLTT_01, 1, GX_BG_AREAOVER_XLU, 0 },
@@ -104,120 +105,120 @@ static const PkwdRecordMonitorBGSetup sPkwdRecordMonitorBGSetups[BG_COUNT] = {
       TRUE }
 };
 
-PkwdRecordMonitorGraphic *PkwdRecordMonitorGraphic_Create(u32 layout, HeapID heapId) {
-    PkwdRecordMonitorGraphic *graphic =
-        GFL_HeapAllocate(heapId, sizeof(PkwdRecordMonitorGraphic), FALSE, "pkwd_record_monitor_graphic.c", 447);
+PokestarRecordMonitorGraphic *PokestarRecordMonitorGraphic_Create(u32 layout, HeapID heapId) {
+    PokestarRecordMonitorGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(PokestarRecordMonitorGraphic), FALSE, "pkwd_record_monitor_graphic.c", 447);
 
-    MI_CpuFill8(graphic, 0, sizeof(PkwdRecordMonitorGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(PokestarRecordMonitorGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sPkwdRecordMonitorVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sPokestarRecordMonitorVRAMConfig);
     GFL_BGSysSetDisplayLayout(layout);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
-    PkwdRecordMonitorBG_Init(&graphic->bg, heapId);
-    PkwdRecordMonitorClAct_Init(&graphic->clact, &sPkwdRecordMonitorVRAMConfig, heapId);
-    graphic->vblankTask = GFL_VBlankTCBAdd(PkwdRecordMonitorGraphic_VBlank, graphic, 0);
+    PokestarRecordMonitorBG_Init(&graphic->bg, heapId);
+    PokestarRecordMonitorCellActor_Init(&graphic->clact, &sPokestarRecordMonitorVRAMConfig, heapId);
+    graphic->vblankTask = GFL_VBlankTCBAdd(PokestarRecordMonitorGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
-void PkwdRecordMonitorGraphic_Free(PkwdRecordMonitorGraphic *graphic) {
+void PokestarRecordMonitorGraphic_Free(PokestarRecordMonitorGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    PkwdRecordMonitorClAct_Free(&graphic->clact);
-    PkwdRecordMonitorBG_Free(&graphic->bg);
+    PokestarRecordMonitorCellActor_Free(&graphic->clact);
+    PokestarRecordMonitorBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(PkwdRecordMonitorGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(PokestarRecordMonitorGraphic));
     GFL_HeapFree(graphic);
 }
 
-void PkwdRecordMonitorGraphic_Update(PkwdRecordMonitorGraphic *graphic) {
-    PkwdRecordMonitorClAct_Update(&graphic->clact);
-    PkwdRecordMonitorBG_Update(&graphic->bg);
+void PokestarRecordMonitorGraphic_Update(PokestarRecordMonitorGraphic *graphic) {
+    PokestarRecordMonitorCellActor_Update(&graphic->clact);
+    PokestarRecordMonitorBG_Update(&graphic->bg);
 }
 
-void PkwdRecordMonitorGraphic_Begin3D(PkwdRecordMonitorGraphic *graphic) {
+void PokestarRecordMonitorGraphic_Begin3D(PokestarRecordMonitorGraphic *graphic) {
 }
 
-void PkwdRecordMonitorGraphic_End3D(PkwdRecordMonitorGraphic *graphic) {
+void PokestarRecordMonitorGraphic_End3D(PokestarRecordMonitorGraphic *graphic) {
 }
 
-CellActorUnit *PkwdRecordMonitorGraphic_GetClActUnit(PkwdRecordMonitorGraphic *graphic) {
-    return PkwdRecordMonitorClAct_GetUnit(&graphic->clact);
+CellActorUnit *PokestarRecordMonitorGraphic_GetCellActorUnit(PokestarRecordMonitorGraphic *graphic) {
+    return PokestarRecordMonitorCellActor_GetUnit(&graphic->clact);
 }
 
-static void PkwdRecordMonitorGraphic_VBlank(TCB *tcb, void *data) {
-    PkwdRecordMonitorGraphic *graphic = data;
+static void PokestarRecordMonitorGraphic_VBlank(TCB *tcb, void *data) {
+    PokestarRecordMonitorGraphic *graphic = data;
 
-    PkwdRecordMonitorBG_VBlank(&graphic->bg);
-    PkwdRecordMonitorClAct_VBlank(&graphic->clact);
+    PokestarRecordMonitorBG_VBlank(&graphic->bg);
+    PokestarRecordMonitorCellActor_VBlank(&graphic->clact);
 }
 
-static void PkwdRecordMonitorBG_Init(PkwdRecordMonitorBG *bg, HeapID heapId) {
+static void PokestarRecordMonitorBG_Init(PokestarRecordMonitorBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(PkwdRecordMonitorBG));
+    MI_CpuFill8(bg, 0, sizeof(PokestarRecordMonitorBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sPkwdRecordMonitorLCDConfig);
-    for (i = 0; i < NELEMS(sPkwdRecordMonitorBGSetups); i++) {
-        GFL_BGSysCreateBG(sPkwdRecordMonitorBGSetups[i].bg, &sPkwdRecordMonitorBGSetups[i].setup,
-                          sPkwdRecordMonitorBGSetups[i].mode);
-        GFL_BGSysClearBG(sPkwdRecordMonitorBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sPkwdRecordMonitorBGSetups[i].bg, sPkwdRecordMonitorBGSetups[i].enabled);
+    GFL_BGSysSetLCDConfig(&sPokestarRecordMonitorLCDConfig);
+    for (i = 0; i < NELEMS(sPokestarRecordMonitorBGSetups); i++) {
+        GFL_BGSysCreateBG(sPokestarRecordMonitorBGSetups[i].bg, &sPokestarRecordMonitorBGSetups[i].setup,
+                          sPokestarRecordMonitorBGSetups[i].mode);
+        GFL_BGSysClearBG(sPokestarRecordMonitorBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sPokestarRecordMonitorBGSetups[i].bg, sPokestarRecordMonitorBGSetups[i].enabled);
     }
 }
 
-static void PkwdRecordMonitorBG_Free(PkwdRecordMonitorBG *bg) {
+static void PokestarRecordMonitorBG_Free(PokestarRecordMonitorBG *bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(sPkwdRecordMonitorBGSetups); i++) {
-        GFL_BGSysReleaseBG(sPkwdRecordMonitorBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sPokestarRecordMonitorBGSetups); i++) {
+        GFL_BGSysReleaseBG(sPokestarRecordMonitorBGSetups[i].bg);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(bg, 0, sizeof(PkwdRecordMonitorBG));
+    MI_CpuFill8(bg, 0, sizeof(PokestarRecordMonitorBG));
 }
 
-static void PkwdRecordMonitorBG_Update(PkwdRecordMonitorBG *bg) {
+static void PokestarRecordMonitorBG_Update(PokestarRecordMonitorBG *bg) {
 }
 
-static void PkwdRecordMonitorBG_VBlank(PkwdRecordMonitorBG *bg) {
+static void PokestarRecordMonitorBG_VBlank(PokestarRecordMonitorBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void PkwdRecordMonitorClAct_Init(PkwdRecordMonitorClAct *clact, const BGSysVRAMConfig *vramConfig,
-                                        HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(PkwdRecordMonitorClAct));
-    ClActSys_Create(&sPkwdRecordMonitorClActSetup, vramConfig, heapId);
+static void PokestarRecordMonitorCellActor_Init(PokestarRecordMonitorCellActor *clact,
+                                                const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(PokestarRecordMonitorCellActor));
+    ClActSys_Create(&sPokestarRecordMonitorCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PkwdRecordMonitorClAct_Free(PkwdRecordMonitorClAct *clact) {
+static void PokestarRecordMonitorCellActor_Free(PokestarRecordMonitorCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(PkwdRecordMonitorClAct));
+    MI_CpuFill8(clact, 0, sizeof(PokestarRecordMonitorCellActor));
 }
 
-static void PkwdRecordMonitorClAct_Update(PkwdRecordMonitorClAct *clact) {
+static void PokestarRecordMonitorCellActor_Update(PokestarRecordMonitorCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void PkwdRecordMonitorClAct_VBlank(PkwdRecordMonitorClAct *clact) {
+static void PokestarRecordMonitorCellActor_VBlank(PokestarRecordMonitorCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *PkwdRecordMonitorClAct_GetUnit(PkwdRecordMonitorClAct *clact) {
+static CellActorUnit *PokestarRecordMonitorCellActor_GetUnit(PokestarRecordMonitorCellActor *clact) {
     return clact->unit;
 }

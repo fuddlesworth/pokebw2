@@ -8,14 +8,14 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct PkwdBookGraphic PkwdBookGraphic;
+typedef struct PokestarBookGraphic PokestarBookGraphic;
 
-PkwdBookGraphic *PkwdBookGraphic_Create(u32 layout, HeapID heapId);
-void PkwdBookGraphic_Free(PkwdBookGraphic *graphic);
-void PkwdBookGraphic_Update(PkwdBookGraphic *graphic);
+PokestarBookGraphic *PokestarBookGraphic_Create(u32 layout, HeapID heapId);
+void PokestarBookGraphic_Free(PokestarBookGraphic *graphic);
+void PokestarBookGraphic_Update(PokestarBookGraphic *graphic);
 // The template's 3D frame, which this screen leaves empty
-void PkwdBookGraphic_Begin3D(PkwdBookGraphic *graphic);
-void PkwdBookGraphic_End3D(PkwdBookGraphic *graphic);
-CellActorUnit *PkwdBookGraphic_GetClActUnit(PkwdBookGraphic *graphic);
+void PokestarBookGraphic_Begin3D(PokestarBookGraphic *graphic);
+void PokestarBookGraphic_End3D(PokestarBookGraphic *graphic);
+CellActorUnit *PokestarBookGraphic_GetCellActorUnit(PokestarBookGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_BOOK_GRAPHIC_H
