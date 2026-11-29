@@ -17,7 +17,7 @@ typedef struct {
 
 typedef struct {
     u8 pageCount;
-    u16 titleMsg;
+    u16 titleMessage;
     ManualExplainPage pages[MANUAL_EXPLAIN_PAGE_MAX];
     u32 result;
 } ManualExplainParam;

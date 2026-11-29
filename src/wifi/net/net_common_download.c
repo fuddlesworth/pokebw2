@@ -21,7 +21,7 @@ enum {
 // The steps of the commands that download a file out of a list, a file by its name, and the beacons
 enum {
     FILE_LIST_INIT,
-    FILE_LIST_SET_ATTR,
+    FILE_LIST_SET_ATTRIBUTE,
     FILE_LIST_COUNT,
     FILE_LIST_GET_LIST,
     FILE_LIST_PICK,
@@ -34,7 +34,7 @@ enum {
 
 enum {
     FILE_INIT,
-    FILE_SET_ATTR,
+    FILE_SET_ATTRIBUTE,
     FILE_GET_FILE,
     FILE_RECEIVE,
     FILE_CANCEL,
@@ -276,9 +276,9 @@ static BOOL NetCommonDownload_DownloadFileList(NetCommonDownload *download, u32 
             break;
         }
         session->initialized = TRUE;
-        NetCommonDownload_Wait(session, state, FILE_LIST_SET_ATTR);
+        NetCommonDownload_Wait(session, state, FILE_LIST_SET_ATTRIBUTE);
         break;
-    case FILE_LIST_SET_ATTR:
+    case FILE_LIST_SET_ATTRIBUTE:
         if (session->cancelled) {
             download->status = NET_COMMON_DOWNLOAD_STATUS_CANCELLED;
             NetCommonDownload_Cleanup(session, 3, state, FILE_LIST_CANCEL, FILE_LIST_CANCEL);
@@ -437,9 +437,9 @@ static BOOL NetCommonDownload_DownloadFile(NetCommonDownload *download, u32 *sta
             break;
         }
         session->initialized = TRUE;
-        NetCommonDownload_Wait(session, state, FILE_SET_ATTR);
+        NetCommonDownload_Wait(session, state, FILE_SET_ATTRIBUTE);
         break;
-    case FILE_SET_ATTR:
+    case FILE_SET_ATTRIBUTE:
         if (session->cancelled) {
             download->status = NET_COMMON_DOWNLOAD_STATUS_CANCELLED;
             NetCommonDownload_Cleanup(session, 3, state, FILE_CANCEL, FILE_CANCEL);

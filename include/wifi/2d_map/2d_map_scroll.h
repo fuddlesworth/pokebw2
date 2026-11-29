@@ -12,13 +12,13 @@
 typedef struct {
     s16 top;
     s16 left;
-} WF2DMAP_SCROLL;
+} WIFI_2D_MAP_SCROLL;
 
 // Centers the screen on an object
-void WF2DMAP_SCRContSysMain(WF2DMAP_SCROLL *scroll, const WF2DMAP_OBJWK *wk);
-void WF2DMAP_SCROLLSysDataInit(WF2DMAP_SCROLL *scroll);
-void WF2DMAP_SCROLLSysDataSet(WF2DMAP_SCROLL *scroll, s16 top, s16 left);
-s16 WF2DMAP_SCROLLSysTopGet(const WF2DMAP_SCROLL *scroll);
-s16 WF2DMAP_SCROLLSysLeftGet(const WF2DMAP_SCROLL *scroll);
+void Wifi2DMap_ScriptContSystemMain(WIFI_2D_MAP_SCROLL *scroll, const WIFI_2D_MAP_OBJWK *wk);
+void Wifi2DMap_SCROLLSystemDataInit(WIFI_2D_MAP_SCROLL *scroll);
+void Wifi2DMap_SCROLLSystemDataSet(WIFI_2D_MAP_SCROLL *scroll, s16 top, s16 left);
+s16 Wifi2DMap_SCROLLSystemTopGet(const WIFI_2D_MAP_SCROLL *scroll);
+s16 Wifi2DMap_SCROLLSystemLeftGet(const WIFI_2D_MAP_SCROLL *scroll);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_SCROLL_H

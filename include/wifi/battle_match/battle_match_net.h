@@ -130,16 +130,16 @@ typedef enum {
     ARENA_FIELD_NONE = 0,
     ARENA_DISCONNECTS_COUNTER = 3,
     ARENA_COMPLETE_MATCHES_COUNTER = 4,
-    ARENA_NUM_SINGLE_WIN = 9,
-    ARENA_NUM_SINGLE_LOSE = 10,
-    ARENA_NUM_DOUBLE_LOSE = 11,
-    ARENA_NUM_DOUBLE_WIN = 12,
-    ARENA_NUM_ROTATE_WIN = 13,
-    ARENA_NUM_ROTATE_LOSE = 14,
-    ARENA_NUM_TRIPLE_WIN = 15,
-    ARENA_NUM_TRIPLE_LOSE = 16,
-    ARENA_NUM_SHOOTER_WIN = 17,
-    ARENA_NUM_SHOOTER_LOSE = 18,
+    ARENA_NUMBER_SINGLE_WIN = 9,
+    ARENA_NUMBER_SINGLE_LOSE = 10,
+    ARENA_NUMBER_DOUBLE_LOSE = 11,
+    ARENA_NUMBER_DOUBLE_WIN = 12,
+    ARENA_NUMBER_ROTATE_WIN = 13,
+    ARENA_NUMBER_ROTATE_LOSE = 14,
+    ARENA_NUMBER_TRIPLE_WIN = 15,
+    ARENA_NUMBER_TRIPLE_LOSE = 16,
+    ARENA_NUMBER_SHOOTER_WIN = 17,
+    ARENA_NUMBER_SHOOTER_LOSE = 18,
     ARENA_ELO_RATING_1V1_SINGLE = 19,
     ARENA_ELO_RATING_1V1_DOUBLE = 20,
     ARENA_ELO_RATING_1V1_ROTATE = 21,
@@ -155,11 +155,11 @@ typedef enum {
     ARENA_MASTER_MODIFIER = 31,
     ARENA_RATING_DIFF_HIGH = 32,
     ARENA_RATING_DIFF_LOW = 33,
-    ARENA_NUM_WINLOSE_COUNTER_MINIMUM_STAT = 34,
+    ARENA_NUMBER_WINLOSE_COUNTER_MINIMUM_STAT = 34,
     ARENA_INITIAL_RATING = 35,
     ARENA_ELO_RATING_1V1_WIFICUP = 36,
-    ARENA_NUM_WIFICUP_WIN = 37,
-    ARENA_NUM_WIFICUP_LOSE = 38,
+    ARENA_NUMBER_WIFICUP_WIN = 37,
+    ARENA_NUMBER_WIFICUP_LOSE = 38,
     ARENA_CHEATS_WIFICUP_COUNTER = 39,
     ARENA_DISCONNECTS_WIFICUP_COUNTER = 40,
 } WifiBattleMatchNetArenaField;
@@ -194,16 +194,16 @@ typedef struct {
     s32 cheatsCounter;
     s32 padding1C;
     s32 disconnectsCounter;
-    s32 numDoubleLose;
-    s32 numDoubleWin;
-    s32 numRotateLose;
-    s32 numRotateWin;
-    s32 numShooterLose;
-    s32 numShooterWin;
-    s32 numSingleLose;
-    s32 numSingleWin;
-    s32 numTripleLose;
-    s32 numTripleWin;
+    s32 numberDoubleLose;
+    s32 numberDoubleWin;
+    s32 numberRotateLose;
+    s32 numberRotateWin;
+    s32 numberShooterLose;
+    s32 numberShooterWin;
+    s32 numberSingleLose;
+    s32 numberSingleWin;
+    s32 numberTripleLose;
+    s32 numberTripleWin;
     s32 initialProfileId;
     s32 nowProfileId;
     s32 recordSaveIdx;
@@ -214,8 +214,8 @@ typedef struct {
 typedef struct {
     s32 cheatsCounter;
     s32 disconnectsCounter;
-    s32 numWin;
-    s32 numLose;
+    s32 numberWin;
+    s32 numberLose;
     s32 eloRating;
     s32 recordSaveIdx;
     u8 party[1];

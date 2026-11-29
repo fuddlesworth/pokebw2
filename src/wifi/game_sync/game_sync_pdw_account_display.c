@@ -22,19 +22,19 @@
 #include "system/ui/ui_palette_anim.h"
 #include "wifi/game_sync/game_sync_pdw_account_display.h"
 
-#define PDWACC_DISP_ACTOR_COUNT 13
-#define PDWACC_DISP_RES_COUNT 9
+#define PDW_ACCOUNT_DISPLAY_ACTOR_COUNT 13
+#define PDW_ACCOUNT_DISPLAY_RESOURCE_COUNT 9
 
 // The palettes the cycle blends between, and the 4 steps of each blend
-#define PDWACC_PALETTE_COUNT 15
-#define PDWACC_BLEND_STEPS 4
+#define PDW_ACCOUNT_PALETTE_COUNT 15
+#define PDW_ACCOUNT_BLEND_STEPS 4
 
 // Palette 1's colors 4 to 10 cycle through blends of the file's palettes, a step every other frame
 typedef struct {
     TCB *task;
     BOOL active;
-    u16 palettes[PDWACC_PALETTE_COUNT][16];
-    u16 blended[PDWACC_PALETTE_COUNT * PDWACC_BLEND_STEPS][16];
+    u16 palettes[PDW_ACCOUNT_PALETTE_COUNT][16];
+    u16 blended[PDW_ACCOUNT_PALETTE_COUNT * PDW_ACCOUNT_BLEND_STEPS][16];
     s16 frame;
     u8 unk96A;
     u8 skip;
@@ -50,20 +50,20 @@ struct PdwAccDisp {
     CellActorUnit *clUnit;
     TCB *vblankTask;
     TCB *hblankTask;
-    u32 res[PDWACC_DISP_RES_COUNT];
+    u32 res[PDW_ACCOUNT_DISPLAY_RESOURCE_COUNT];
     u32 unk9AC;
-    CellActor *actors[PDWACC_DISP_ACTOR_COUNT];
+    CellActor *actors[PDW_ACCOUNT_DISPLAY_ACTOR_COUNT];
     HeapID heapId;
     u8 unk9E6[0x18a];
 };
 
-static void PdwAccDisp_CreateBGs(PdwAccDisp *disp);
-static inline void PdwAccDisp_CreateBG7(void);
-static inline void PdwAccDisp_CreateBG6(void);
-static void PdwAccDisp_VBlank(TCB *task, void *work);
-static void PdwAccDisp_LoadGraphics(PdwAccDisp *disp);
-static void PdwAccDisp_CyclePalette(TCB *task, void *work);
-static void PdwAccDisp_DeleteActors(PdwAccDisp *disp);
+static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp);
+static inline void PdwAccDisplay_CreateBG7(void);
+static inline void PdwAccDisplay_CreateBG6(void);
+static void PdwAccDisplay_VBlank(TCB *task, void *work);
+static void PdwAccDisplay_LoadGraphics(PdwAccDisp *disp);
+static void PdwAccDisplay_CyclePalette(TCB *task, void *work);
+static void PdwAccDisplay_DeleteActors(PdwAccDisp *disp);
 
 static BGSysVRAMConfig sPdwAccVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -73,7 +73,7 @@ static BGSysVRAMConfig sPdwAccVRAMConfig = {
 
 static BGSysLCDConfig sPdwAccLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-PdwAccDisp *PdwAccDisp_Create(HeapID heapId) {
+PdwAccDisp *PdwAccDisplay_Create(HeapID heapId) {
     PdwAccDisp *disp = GFL_HeapAllocate(heapId, sizeof(PdwAccDisp), TRUE, "pdwacc_disp.c", 201);
 
     disp->heapId = heapId;
@@ -88,22 +88,22 @@ PdwAccDisp *PdwAccDisp_Create(HeapID heapId) {
     disp->clUnit = ClActUnit_Create(40, 0, disp->heapId);
     GFL_BGSysSetVRAMBanks(&sPdwAccVRAMConfig);
     GFL_BGSysSetLCDConfig(&sPdwAccLCDConfig);
-    PdwAccDisp_CreateBGs(disp);
-    PdwAccDisp_LoadGraphics(disp);
-    disp->vblankTask = GFL_VBlankTCBAdd(PdwAccDisp_VBlank, disp, 0);
+    PdwAccDisplay_CreateBGs(disp);
+    PdwAccDisplay_LoadGraphics(disp);
+    disp->vblankTask = GFL_VBlankTCBAdd(PdwAccDisplay_VBlank, disp, 0);
     GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
     GFL_BGSysSetEnabledBGsA(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     return disp;
 }
 
-void PdwAccDisp_Main(PdwAccDisp *disp) {
+void PdwAccDisplay_Main(PdwAccDisp *disp) {
     ClActSys_Draw();
 }
 
-void PdwAccDisp_Free(PdwAccDisp *disp) {
+void PdwAccDisplay_Free(PdwAccDisp *disp) {
     int i;
 
-    PdwAccDisp_DeleteActors(disp);
+    PdwAccDisplay_DeleteActors(disp);
     if (disp->cycle.task != NULL) {
         GFL_TCBRemove(disp->cycle.task);
         disp->cycle.task = NULL;
@@ -119,7 +119,7 @@ void PdwAccDisp_Free(PdwAccDisp *disp) {
             ClActSys_FreeChars(disp->res[i]);
         }
     }
-    for (; i < PDWACC_DISP_RES_COUNT; i++) {
+    for (; i < PDW_ACCOUNT_DISPLAY_RESOURCE_COUNT; i++) {
         if (disp->res[i] != 0) {
             ClActSys_FreeCellAnims(disp->res[i]);
         }
@@ -140,7 +140,7 @@ void PdwAccDisp_Free(PdwAccDisp *disp) {
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
 
-static void PdwAccDisp_CreateBGs(PdwAccDisp *disp) {
+static void PdwAccDisplay_CreateBGs(PdwAccDisp *disp) {
     {
         BGSetup setup = {
             0,
@@ -268,13 +268,13 @@ static void PdwAccDisp_CreateBGs(PdwAccDisp *disp) {
         GFL_BGSysFillScrArea(5, 0, 0, 0, 32, 32, BGSYS_FILL_TILE_PALETTE);
         GFL_BGSysLoadScr(5);
     }
-    PdwAccDisp_CreateBG6();
-    PdwAccDisp_CreateBG7();
+    PdwAccDisplay_CreateBG6();
+    PdwAccDisplay_CreateBG7();
 }
 
-// BGs 6 and 7 are set up in helpers defined after PdwAccDisp_CreateBGs, BG 7's first: a helper's setup takes
+// BGs 6 and 7 are set up in helpers defined after PdwAccDisplay_CreateBGs, BG 7's first: a helper's setup takes
 // its place in the data where the helper is defined, and this is what lays the eight setups out in the ROM's order.
-static inline void PdwAccDisp_CreateBG7(void) {
+static inline void PdwAccDisplay_CreateBG7(void) {
     BGSetup setup = {
         0,
         0,
@@ -297,7 +297,7 @@ static inline void PdwAccDisp_CreateBG7(void) {
     GFL_BGSysLoadScr(7);
 }
 
-static inline void PdwAccDisp_CreateBG6(void) {
+static inline void PdwAccDisplay_CreateBG6(void) {
     BGSetup setup = {
         0,
         0,
@@ -320,12 +320,12 @@ static inline void PdwAccDisp_CreateBG6(void) {
     GFL_BGSysLoadScr(6);
 }
 
-static void PdwAccDisp_VBlank(TCB *task, void *work) {
+static void PdwAccDisplay_VBlank(TCB *task, void *work) {
     ClActSys_VBlank();
 }
 
 // Loads the palettes the cycle blends between, makes the blends and starts the cycle
-static inline void PdwAccDisp_InitCycle(PdwAccPaletteCycle *cycle, ArcTool *arc, HeapID heapId) {
+static inline void PdwAccDisplay_InitCycle(PdwAccPaletteCycle *cycle, ArcTool *arc, HeapID heapId) {
     int i;
     int count = 0;
     NNSG2dPaletteData *palette;
@@ -338,13 +338,13 @@ static inline void PdwAccDisp_InitCycle(PdwAccPaletteCycle *cycle, ArcTool *arc,
     GFL_HeapFree(file);
 
     // Colors 4 to 10 of each palette, blended into the next in 4 steps
-    for (i = 0; i < PDWACC_PALETTE_COUNT; i++) {
+    for (i = 0; i < PDW_ACCOUNT_PALETTE_COUNT; i++) {
         int next = i + 1;
         fx32 fraction;
         BOOL done;
 
-        if (next >= PDWACC_PALETTE_COUNT) {
-            next -= PDWACC_PALETTE_COUNT;
+        if (next >= PDW_ACCOUNT_PALETTE_COUNT) {
+            next -= PDW_ACCOUNT_PALETTE_COUNT;
         }
         fraction = 0;
         done = FALSE;
@@ -368,12 +368,12 @@ static inline void PdwAccDisp_InitCycle(PdwAccPaletteCycle *cycle, ArcTool *arc,
     }
     DC_FlushRange(cycle->blended, sizeof(cycle->blended));
     cycle->active = TRUE;
-    cycle->task = GFL_VBlankTCBAdd(PdwAccDisp_CyclePalette, cycle, 20);
+    cycle->task = GFL_VBlankTCBAdd(PdwAccDisplay_CyclePalette, cycle, 20);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG3, 8, 16);
     cycle->scrollBg = 0;
 }
 
-static void PdwAccDisp_LoadGraphics(PdwAccDisp *disp) {
+static void PdwAccDisplay_LoadGraphics(PdwAccDisp *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PDWACC, disp->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0, disp->heapId);
@@ -384,11 +384,11 @@ static void PdwAccDisp_LoadGraphics(PdwAccDisp *disp) {
     loadBGScrToVramByFileNoReserveNegAlign(arc, 5, 0, 0, 0, FALSE, disp->heapId);
     GFL_BGSysLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, disp->heapId);
     loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 3, 0, 0, FALSE, disp->heapId);
-    PdwAccDisp_InitCycle(&disp->cycle, arc, disp->heapId);
+    PdwAccDisplay_InitCycle(&disp->cycle, arc, disp->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void PdwAccDisp_CyclePalette(TCB *task, void *work) {
+static void PdwAccDisplay_CyclePalette(TCB *task, void *work) {
     PdwAccPaletteCycle *cycle = work;
 
     if (cycle->active) {
@@ -397,7 +397,7 @@ static void PdwAccDisp_CyclePalette(TCB *task, void *work) {
             GX_LoadBGPltt(&cycle->blended[cycle->frame][4], 0x20 + 4 * 2, 7 * 2);
             GXS_LoadBGPltt(&cycle->blended[cycle->frame][4], 0x20 + 4 * 2, 7 * 2);
             cycle->frame++;
-            if (cycle->frame >= PDWACC_PALETTE_COUNT * PDWACC_BLEND_STEPS) {
+            if (cycle->frame >= PDW_ACCOUNT_PALETTE_COUNT * PDW_ACCOUNT_BLEND_STEPS) {
                 cycle->frame = 0;
             }
             GFL_BGSysMoveBG(cycle->scrollBg, BG_MOVE_LEFT, 7);
@@ -405,10 +405,10 @@ static void PdwAccDisp_CyclePalette(TCB *task, void *work) {
     }
 }
 
-static void PdwAccDisp_DeleteActors(PdwAccDisp *disp) {
+static void PdwAccDisplay_DeleteActors(PdwAccDisp *disp) {
     int i;
 
-    for (i = 0; i < PDWACC_DISP_ACTOR_COUNT; i++) {
+    for (i = 0; i < PDW_ACCOUNT_DISPLAY_ACTOR_COUNT; i++) {
         if (disp->actors[i] != NULL) {
             ClActor_Delete(disp->actors[i]);
             disp->actors[i] = NULL;

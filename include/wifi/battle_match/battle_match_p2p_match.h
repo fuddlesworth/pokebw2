@@ -14,7 +14,7 @@ void WifiP2PMatch_RecvParty(int netId, int size, const void *data, void *work, N
 void WifiP2PMatch_RecvCancel(int netId, int size, const void *data, void *work, NetHandle *handle);
 // Where the data of WifiP2PMatch_RecvParty's command is received
 void *WifiP2PMatch_GetPartyRecvBuffer(int netId, void *work, int size);
-void WifiP2PMatch_RecvNextSeq(int netId, int size, const void *data, void *work, NetHandle *handle);
+void WifiP2PMatch_RecvNextSequence(int netId, int size, const void *data, void *work, NetHandle *handle);
 void WifiP2PMatch_RecvRegulation(int netId, int size, const void *data, void *work, NetHandle *handle);
 void WifiP2PMatch_RecvConnectData(int netId, int size, const void *data, void *work, NetHandle *handle);
 

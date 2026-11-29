@@ -8,19 +8,19 @@
 // handlers that do something are in wifi_p2pmatch.c
 
 static const NetCommand *WifiP2PMatchNet_CommandTableGet(void);
-static int WifiP2PMatchNet_CommandNumGet(void);
+static int WifiP2PMatchNet_CommandNumberGet(void);
 static void WifiP2PMatchNet_RecvUnused0(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void WifiP2PMatchNet_RecvUnused1(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void WifiP2PMatchNet_RecvUnused2(int netId, int size, const void *data, void *work, NetHandle *handle);
 
 // clang-format off
-static const NetCommand sWifiP2PMatchNetCommands[WIFIP2PMATCH_NET_CMD_NUM] = {
+static const NetCommand sWifiP2PMatchNetCommands[WIFIP2PMATCH_NET_COMMAND_NUMBER] = {
     { WifiP2PMatchNet_RecvUnused0, NULL },
     { WifiP2PMatchNet_RecvUnused1, NULL },
     { WifiP2PMatchNet_RecvUnused2, NULL },
     { WifiP2PMatch_RecvConnectData, NULL },
     { WifiP2PMatch_RecvPlayerInfo, NULL },
-    { WifiP2PMatch_RecvNextSeq, NULL },
+    { WifiP2PMatch_RecvNextSequence, NULL },
     { WifiP2PMatch_RecvRegulation, NULL },
     { WifiP2PMatch_RecvParty, WifiP2PMatch_GetPartyRecvBuffer },
     { WifiP2PMatch_RecvCancel, NULL },
@@ -32,19 +32,19 @@ static const NetCommand *WifiP2PMatchNet_CommandTableGet(void) {
     return sWifiP2PMatchNetCommands;
 }
 
-static int WifiP2PMatchNet_CommandNumGet(void) {
-    return WIFIP2PMATCH_NET_CMD_NUM;
+static int WifiP2PMatchNet_CommandNumberGet(void) {
+    return WIFIP2PMATCH_NET_COMMAND_NUMBER;
 }
 
 void WifiP2PMatchNet_CommandInit(void *work) {
     const NetCommand *commands = WifiP2PMatchNet_CommandTableGet();
-    int num = WifiP2PMatchNet_CommandNumGet();
+    int num = WifiP2PMatchNet_CommandNumberGet();
 
-    NetCommand_AddTable(WIFIP2PMATCH_NET_CMD_BASE, commands, num, work);
+    NetCommand_AddTable(WIFIP2PMATCH_NET_COMMAND_BASE, commands, num, work);
 }
 
 void WifiP2PMatchNet_CommandExit(void *work) {
-    NetCommand_RemoveTable(WIFIP2PMATCH_NET_CMD_BASE);
+    NetCommand_RemoveTable(WIFIP2PMATCH_NET_COMMAND_BASE);
 }
 
 static void WifiP2PMatchNet_RecvUnused0(int netId, int size, const void *data, void *work, NetHandle *handle) {

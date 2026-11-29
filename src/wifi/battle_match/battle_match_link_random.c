@@ -309,7 +309,7 @@ enum {
 // The work of the random matchups
 typedef struct {
     WifiBattleMatchGraphic *graphic;
-    WifiBattleMatchRes *res;
+    WifiBattleMatchResource *res;
     Font *font;
     PrintQueue *printQueue;
     MsgData *msgData;
@@ -317,7 +317,7 @@ typedef struct {
     WifiBattleMatchCard *card;
     WifiBattleMatchPartnerCard *partnerCard;
     WifiBattleMatchLinkIcon *linkIcon;
-    WifiBattleMatchMsgBox *msgBox;
+    WifiBattleMatchMessageBox *messageBox;
     WifiBattleMatchMenu *menu;
     u32 menuKind;
     WifiBattleMatchNet *net;
@@ -375,7 +375,7 @@ static s32 WifiBattleMatchLink_GetMenuSelection(WifiBattleMatchLinkRandom *link)
 static void WifiBattleMatchLink_FillCondition(WifiBattleMatchNetKeys *condition, WifiBattleMatchLinkRandom *link);
 static void WifiBattleMatchLink_FillOwnPlayer(WifiBattleMatchPlayer *player, WifiBattleMatchLinkRandom *link);
 static void WifiBattleMatchLink_UpdatePlayerRecord(WifiBattleMatchPlayer *player, WifiBattleMatchLinkRandom *link);
-static void WifiBattleMatchLink_StartSubTask(WifiBattleMatchLinkRandom *link, WifiBattleMatchTaskFunc func);
+static void WifiBattleMatchLink_StartSubTask(WifiBattleMatchLinkRandom *link, WifiBattleMatchTaskFunction func);
 static u32 WifiBattleMatchLink_UpdateSubTask(WifiBattleMatchLinkRandom *link);
 static BOOL WifiBattleMatchLink_CheckSignature(WifiBattleMatchPlayer *player, HeapID heapId);
 static u32 WifiBattleMatchLink_UpdateCancel(WifiBattleMatchLinkRandom *link, BOOL canCancel, BOOL canDisconnect);
@@ -398,8 +398,8 @@ static BOOL WifiBattleMatchLink_RandomInit(GameProc *proc, u32 *state, void *par
     MI_CpuFill8(link, 0, sizeof(WifiBattleMatchLinkRandom));
     link->param = linkParam;
     link->graphic = WifiBattleMatchGraphic_Create(1, HEAPID_WIFIBATTLEMATCH_LINK);
-    link->res = WifiBattleMatchRes_Create(WifiBattleMatchGraphic_GetClActUnit(link->graphic), WIFIBATTLEMATCH_BG_RANDOM,
-                                          HEAPID_WIFIBATTLEMATCH_LINK);
+    link->res = WifiBattleMatchResource_Create(WifiBattleMatchGraphic_GetCellActorUnit(link->graphic),
+                                               WIFIBATTLEMATCH_BG_RANDOM, HEAPID_WIFIBATTLEMATCH_LINK);
     WifiBattleMatchLink_FillOwnPlayer(linkParam->player, link);
     link->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_WIFIBATTLEMATCH_LINK);
     link->printQueue = PrintQueue_CreateDefault(HEAPID_WIFIBATTLEMATCH_LINK);
@@ -408,11 +408,11 @@ static BOOL WifiBattleMatchLink_RandomInit(GameProc *proc, u32 *state, void *par
     link->wordSet = GFL_WordSetSystemCreate(8, 0x40, HEAPID_WIFIBATTLEMATCH_LINK);
     link->net = WifiBattleMatchNet_Create(link->param->netData, linkParam->param->gameData, linkParam->loginBuffer,
                                           HEAPID_WIFIBATTLEMATCH_LINK);
-    link->msgBox =
-        WifiBattleMatchMsgBox_Create(0, 15, 14, 10, link->printQueue, link->font, HEAPID_WIFIBATTLEMATCH_LINK);
+    link->messageBox =
+        WifiBattleMatchMessageBox_Create(0, 15, 14, 10, link->printQueue, link->font, HEAPID_WIFIBATTLEMATCH_LINK);
     link->task = WifiBattleMatchTask_Create(link, WifiBattleMatchLink_TaskStart, HEAPID_WIFIBATTLEMATCH_LINK);
     link->subTask = WifiBattleMatchTask_Create(link, NULL, HEAPID_WIFIBATTLEMATCH_LINK);
-    link->linkIcon = WifiBattleMatchLinkIcon_Create(WifiBattleMatchGraphic_GetClActUnit(link->graphic), link->res,
+    link->linkIcon = WifiBattleMatchLinkIcon_Create(WifiBattleMatchGraphic_GetCellActorUnit(link->graphic), link->res,
                                                     HEAPID_WIFIBATTLEMATCH_LINK);
     WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
     if (linkParam->result != WBM_LINK_RESULT_INITIAL) {
@@ -440,7 +440,7 @@ static BOOL WifiBattleMatchLink_RandomExit(GameProc *proc, u32 *state, void *par
     WifiBattleMatchLinkIcon_Free(link->linkIcon);
     WifiBattleMatchTask_Free(link->subTask);
     WifiBattleMatchTask_Free(link->task);
-    WifiBattleMatchMsgBox_Free(link->msgBox);
+    WifiBattleMatchMessageBox_Free(link->messageBox);
     if (link->net != NULL) {
         WifiBattleMatchNet_Delete(link->net);
     }
@@ -451,7 +451,7 @@ static BOOL WifiBattleMatchLink_RandomExit(GameProc *proc, u32 *state, void *par
     GFL_MsgDataFree(link->msgData);
     PrintQueue_Free(link->printQueue);
     GFL_FontFree(link->font);
-    WifiBattleMatchRes_Free(link->res);
+    WifiBattleMatchResource_Free(link->res);
     WifiBattleMatchGraphic_Free(link->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH_LINK);
@@ -494,9 +494,9 @@ static BOOL WifiBattleMatchLink_RandomMain(GameProc *proc, u32 *state, void *par
     }
     WifiBattleMatchGraphic_Update(link->graphic);
     PrintQueue_Main(link->printQueue);
-    WifiBattleMatchMsgBox_Update(link->msgBox);
+    WifiBattleMatchMessageBox_Update(link->messageBox);
     WifiBattleMatchLinkIcon_Update(link->linkIcon);
-    WifiBattleMatchRes_Update(link->res);
+    WifiBattleMatchResource_Update(link->res);
     if (link->card != NULL) {
         WifiBattleMatchCard_Flush(link->card, link->printQueue);
     }
@@ -512,26 +512,26 @@ static void WifiBattleMatchLink_TaskStart(WifiBattleMatchTask *task, u32 *seq, v
 
     switch (param->result) {
     case WBM_LINK_RESULT_INITIAL:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
         return;
     case WBM_LINK_RESULT_CANCELLED:
         WifiBattleMatchNet_CancelMatch(link->net);
         // fall through
     case WBM_LINK_RESULT_BATTLE_FINISHED:
         if (param->mode == LINK_MODE_RATING) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingResult);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingResult);
             return;
         } else if (param->mode == LINK_MODE_FREE) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeResult);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeResult);
             return;
         }
         break;
     case WBM_LINK_RESULT_RESULT_SHOWN:
         if (param->mode == LINK_MODE_RATING) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingAfterBattle);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingAfterBattle);
             return;
         } else if (param->mode == LINK_MODE_FREE) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeAfterBattle);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeAfterBattle);
         }
         break;
     }
@@ -548,10 +548,10 @@ static void WifiBattleMatchLink_TaskSelectMode(WifiBattleMatchTask *task, u32 *s
         *seq = RANDOM_SELECT_MODE_PROMPT_MODE;
         break;
     case RANDOM_SELECT_MODE_PROMPT_MODE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WhichModeWillChallenge,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WhichModeWillChallenge,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RANDOM_SELECT_MODE_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RANDOM_SELECT_MODE_CREATE_MODE_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, RANDOM_SELECT_MODE_CREATE_MODE_MENU);
         break;
     case RANDOM_SELECT_MODE_CREATE_MODE_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_MODE);
@@ -566,11 +566,11 @@ static void WifiBattleMatchLink_TaskSelectMode(WifiBattleMatchTask *task, u32 *s
         switch (selected) {
         case RANDOM_MODE_SELECTION_FREE:
             param->mode = LINK_MODE_FREE;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeStart);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeStart);
             break;
         case RANDOM_MODE_SELECTION_RATING:
             param->mode = LINK_MODE_RATING;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingStart);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingStart);
             break;
         case RANDOM_MODE_SELECTION_QUIT:
             param->mode = LINK_MODE_QUIT;
@@ -579,10 +579,10 @@ static void WifiBattleMatchLink_TaskSelectMode(WifiBattleMatchTask *task, u32 *s
         }
         break;
     case RANDOM_SELECT_MODE_PROMPT_QUIT:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RANDOM_SELECT_MODE_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RANDOM_SELECT_MODE_CREATE_QUIT_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, RANDOM_SELECT_MODE_CREATE_QUIT_MENU);
         break;
     case RANDOM_SELECT_MODE_CREATE_QUIT_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -597,16 +597,16 @@ static void WifiBattleMatchLink_TaskSelectMode(WifiBattleMatchTask *task, u32 *s
         switch (selected) {
         case WBM_MENU_YES:
             param->action = WIFIBATTLEMATCH_LINK_ACTION_LOGOUT;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskEnd);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskEnd);
             break;
-        case WBM_MENU_NO:
+        case WBM_MENU_NUMBER:
             *seq = RANDOM_SELECT_MODE_PROMPT_MODE;
             break;
         }
         break;
     case RANDOM_SELECT_MODE_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -625,16 +625,16 @@ static void WifiBattleMatchLink_TaskRatingStart(WifiBattleMatchTask *task, u32 *
         }
         break;
     case RATING_START_SHOW_RATING_MODE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_RandomMatchupRatingMode_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_RandomMatchupRatingMode_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_START_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_START_SHOW_DOWNLOAD_MESSAGE);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_START_SHOW_DOWNLOAD_MESSAGE);
         break;
     case RATING_START_SHOW_DOWNLOAD_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_ReceivingDataPleaseWait,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_ReceivingDataPleaseWait,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = RATING_START_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_START_REQUEST_ACCOUNT);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_START_REQUEST_ACCOUNT);
         break;
     case RATING_START_REQUEST_ACCOUNT:
         MI_CpuFill8(param->account, 0, sizeof(WifiBattleMatchLinkAccount));
@@ -651,16 +651,16 @@ static void WifiBattleMatchLink_TaskRatingStart(WifiBattleMatchTask *task, u32 *
             break;
         case WBM_NET_SERVER_ERROR:
             MI_CpuFill8(link->param->account, 0, sizeof(WifiBattleMatchLinkAccount));
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         case WBM_NET_FAILED:
             switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
             case WBM_RESULT_FAILED:
-                WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+                WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
                 break;
             case WBM_RESULT_DISCONNECTED:
                 WifiBattleMatchLink_HideRankCard(link);
-                WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+                WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
                 break;
             }
             break;
@@ -674,10 +674,10 @@ static void WifiBattleMatchLink_TaskRatingStart(WifiBattleMatchTask *task, u32 *
         }
         break;
     case RATING_START_SHOW_UNREGISTERED_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_GameSyncIdHas,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_GameSyncIdHas,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_START_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_START_END);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_START_END);
         break;
     case RATING_START_START_TEAM_CHECK:
         WifiBattleMatchLink_StartSubTask(link, WifiBattleMatchLink_TaskSignTeam);
@@ -685,10 +685,10 @@ static void WifiBattleMatchLink_TaskRatingStart(WifiBattleMatchTask *task, u32 *
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLink_HideRankCard(link);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
@@ -700,7 +700,7 @@ static void WifiBattleMatchLink_TaskRatingStart(WifiBattleMatchTask *task, u32 *
         } else if (signResult == WBM_TEAM_CHECK_RESULT_INVALID) {
             *seq = RATING_START_SHOW_INVALID_TEAM;
         } else if (signResult == WBM_TEAM_CHECK_RESULT_SERVER_ERROR) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
         }
         if (signResult == SUB_TASK_RUNNING) {
             break;
@@ -708,29 +708,29 @@ static void WifiBattleMatchLink_TaskRatingStart(WifiBattleMatchTask *task, u32 *
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLink_HideRankCard(link);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     }
     case RATING_START_SHOW_INVALID_TEAM:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_ThereProblemPokemonThey_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_ThereProblemPokemonThey_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_START_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_START_END);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_START_END);
         break;
     case RATING_START_END:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskEnd);
         break;
     case RATING_START_CONNECT:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingConnect);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingConnect);
         break;
     case RATING_START_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -743,9 +743,9 @@ static void WifiBattleMatchLink_TaskRatingConnect(WifiBattleMatchTask *task, u32
 
     switch (*seq) {
     case RATING_CONNECT_SHOW_DOWNLOAD_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_ReceivingDataPleaseWait,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_CONNECT_DOWNLOAD_RATING);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_ReceivingDataPleaseWait,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_CONNECT_DOWNLOAD_RATING);
         *seq = RATING_CONNECT_WAIT_MESSAGE;
         break;
     case RATING_CONNECT_DOWNLOAD_RATING:
@@ -770,11 +770,11 @@ static void WifiBattleMatchLink_TaskRatingConnect(WifiBattleMatchTask *task, u32
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLink_HideRankCard(link);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             *link->param->recordRequestCooldown = 1800;
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             *link->param->recordRequestCooldown = 1800;
             break;
         }
@@ -799,11 +799,11 @@ static void WifiBattleMatchLink_TaskRatingConnect(WifiBattleMatchTask *task, u32
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLink_HideRankCard(link);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             *link->param->recordRequestCooldown = 1800;
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             *link->param->recordRequestCooldown = 1800;
             break;
         }
@@ -838,11 +838,11 @@ static void WifiBattleMatchLink_TaskRatingConnect(WifiBattleMatchTask *task, u32
         }
         break;
     case RATING_CONNECT_SEARCH:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingSearch);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingSearch);
         break;
     case RATING_CONNECT_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -883,19 +883,19 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
     case RATING_SEARCH_SHOW_SEARCH_MESSAGE:
         link->cancelSeq = RANDOM_SEARCH_CANCEL_IDLE;
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, TRUE);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
-                                    WIFIBATTLEMATCH_MSG_QUEUE);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE);
         *seq = RATING_SEARCH_START_MATCH;
         break;
     case RATING_SEARCH_START_MATCH:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             return;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         default:
             WifiBattleMatchLink_FillCondition(&condition, link);
@@ -908,12 +908,12 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             WifiBattleMatchLink_ResetCancel(link);
             return;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         default:
             ret = WifiBattleMatchNet_MatchMain(link->net);
@@ -990,7 +990,7 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
             *seq = RATING_SEARCH_START_NAME_CHECK;
         } else {
             WifiBattleMatchNet_CancelMatch(link->net);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingSearch);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingSearch);
         }
         break;
     case RATING_SEARCH_START_NAME_CHECK:
@@ -1006,11 +1006,11 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         case WBM_RESULT_DISCONNECTED:
         case WBM_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingContinue);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingContinue);
             WifiBattleMatchLink_ResetCancel(link);
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
@@ -1042,10 +1042,10 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
     case RATING_SEARCH_SHOW_OPPONENT_FOUND:
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
         GFL_SndSEPlay(SEQ_SE_SYS_74);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_OpponentHasBeenFound,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_OpponentHasBeenFound,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_SEARCH_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_SEARCH_WAIT_OPPONENT_FOUND_DELAY);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_SEARCH_WAIT_OPPONENT_FOUND_DELAY);
         break;
     case RATING_SEARCH_WAIT_OPPONENT_FOUND_DELAY:
         if (link->timer++ > 120) {
@@ -1090,7 +1090,7 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
             case WBM_RESULT_FAILED:
             case WBM_RESULT_TIMEOUT:
                 DWCRapCommon_EndSubHeap();
-                WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+                WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
                 break;
             }
         }
@@ -1101,10 +1101,10 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         break;
     case RATING_SEARCH_SHOW_TEAM_SELECTION_MESSAGE:
         GFL_BGSysSetBGEnabled(0, TRUE);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_PleaseChoosePokemon,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_PleaseChoosePokemon,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = RATING_SEARCH_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_SEARCH_WAIT_TEAM_SELECTION_DELAY);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_SEARCH_WAIT_TEAM_SELECTION_DELAY);
         break;
     case RATING_SEARCH_WAIT_TEAM_SELECTION_DELAY:
         if (link->timer++ > 60) {
@@ -1118,16 +1118,16 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         param->result = WBM_LINK_RESULT_CANCELLED;
         if (link->exchangeResult != 0) {
             link->hadExchangeResult = TRUE;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingResult);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingResult);
         } else {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingAfterBattle);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingAfterBattle);
         }
         break;
     case RATING_SEARCH_PROMPT_QUIT:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_SEARCH_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_SEARCH_CREATE_QUIT_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_SEARCH_CREATE_QUIT_MENU);
         break;
     case RATING_SEARCH_CREATE_QUIT_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -1141,18 +1141,18 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         WifiBattleMatchLink_DeleteMenu(link);
         switch (selected) {
         case WBM_MENU_YES:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingQuitSave);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingQuitSave);
             break;
-        case WBM_MENU_NO:
+        case WBM_MENU_NUMBER:
             *seq = RATING_SEARCH_PROMPT_CONTINUE;
             break;
         }
         break;
     case RATING_SEARCH_PROMPT_CONTINUE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WantContinueBattling,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WantContinueBattling,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_SEARCH_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_SEARCH_CREATE_CONTINUE_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_SEARCH_CREATE_CONTINUE_MENU);
         break;
     case RATING_SEARCH_CREATE_CONTINUE_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -1168,7 +1168,7 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         case WBM_MENU_YES:
             *seq = RATING_SEARCH_SHOW_SEARCH_MESSAGE;
             break;
-        case WBM_MENU_NO:
+        case WBM_MENU_NUMBER:
             *seq = RATING_SEARCH_PROMPT_QUIT;
             break;
         }
@@ -1183,8 +1183,8 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         *seq = RATING_SEARCH_SHOW_SEARCH_MESSAGE;
         break;
     case RATING_SEARCH_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1204,12 +1204,12 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         case WBM_RESULT_DISCONNECTED:
         case WBM_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingContinue);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingContinue);
             WifiBattleMatchLink_ResetCancel(link);
             return;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
     }
@@ -1226,7 +1226,7 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
     switch (*seq) {
     case RATING_RESULT_CREATE_REPORT_HEAP:
         if (param->result == WBM_LINK_RESULT_CANCELLED && link->hadExchangeResult == 0) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingAfterBattle);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingAfterBattle);
             return;
         }
         link->hadExchangeResult = 0;
@@ -1236,10 +1236,10 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
         *seq = RATING_RESULT_SHOW_REPORT_MESSAGE;
         break;
     case RATING_RESULT_SHOW_REPORT_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SendingDataDontTurn,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SendingDataDontTurn,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = RATING_RESULT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_RESULT_START_REPORT);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_RESULT_START_REPORT);
         break;
     case RATING_RESULT_START_REPORT:
         WifiBattleMatchNet_StartReport(link->net, WBM_REPORT_MODE_RESULT, WBM_MATCH_MODE_RATING,
@@ -1270,14 +1270,14 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
         case WBM_RESULT_FAILED:
         case WBM_RESULT_TIMEOUT:
             DWCRapCommon_EndSubHeap();
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     case RATING_RESULT_FINISH_REPORT:
         DWCRapCommon_EndSubHeap();
         if (param->result == WBM_LINK_RESULT_CANCELLED) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingAfterBattle);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingAfterBattle);
             return;
         }
         *seq = RATING_RESULT_SEND_JOIN_AVENUE_PERSON;
@@ -1303,7 +1303,7 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
             // fall through
         case WBM_RESULT_FAILED:
         case WBM_RESULT_TIMEOUT:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
@@ -1318,10 +1318,11 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
             if (*link->param->recordRequestCooldown == 0) {
                 *seq = RATING_RESULT_UPLOAD_RESULT;
             } else {
-                WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WaitingServerDontTurn,
-                                            WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+                WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
+                                                WifiBattleMatch_Text_WaitingServerDontTurn,
+                                                WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
                 *seq = RATING_RESULT_WAIT_MESSAGE;
-                WifiBattleMatchTask_SetReturnSeq(task, RATING_RESULT_WAIT_WRITE_COOLDOWN);
+                WifiBattleMatchTask_SetReturnSequence(task, RATING_RESULT_WAIT_WRITE_COOLDOWN);
             }
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
@@ -1330,7 +1331,7 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
             *seq = RATING_RESULT_WAIT_WRITE_COOLDOWN;
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
@@ -1357,7 +1358,7 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             *link->param->recordRequestCooldown = 1800;
             return;
         case WBM_RESULT_DISCONNECTED:
@@ -1367,17 +1368,17 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
         }
         break;
     case RATING_RESULT_SHOW_RESULTS_SENT:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_BattleResultsWereSent,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_BattleResultsWereSent,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_RESULT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_RESULT_SHOW_SAVE_MESSAGE);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_RESULT_SHOW_SAVE_MESSAGE);
         break;
     case RATING_RESULT_SHOW_SAVE_MESSAGE:
         WifiBattleMatch_RecordBattleTime(param->param->gameData, param->battleResult->result);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SavingDontTurnOff,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SavingDontTurnOff,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = RATING_RESULT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_RESULT_START_SAVE);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_RESULT_START_SAVE);
         break;
     case RATING_RESULT_START_SAVE:
         GameData_StartSave(param->param->gameData);
@@ -1396,8 +1397,8 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
         }
         break;
     case RATING_RESULT_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1414,19 +1415,19 @@ static void WifiBattleMatchLink_TaskRatingAfterBattle(WifiBattleMatchTask *task,
             break;
         case WBM_RESULT_DISCONNECTED:
         case WBM_RESULT_TIMEOUT:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingContinue);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingContinue);
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     case RATING_AFTER_BATTLE_CONTINUE:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingContinue);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingContinue);
         break;
     case RATING_AFTER_BATTLE_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1445,15 +1446,15 @@ static void WifiBattleMatchLink_TaskRatingContinue(WifiBattleMatchTask *task, u3
             *seq = RATING_CONTINUE_PROMPT_CONTINUE;
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     case RATING_CONTINUE_PROMPT_CONTINUE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WantContinueBattling,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WantContinueBattling,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_CONTINUE_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_CONTINUE_CREATE_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_CONTINUE_CREATE_MENU);
         break;
     case RATING_CONTINUE_CREATE_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -1467,16 +1468,16 @@ static void WifiBattleMatchLink_TaskRatingContinue(WifiBattleMatchTask *task, u3
         WifiBattleMatchLink_DeleteMenu(link);
         switch (selected) {
         case WBM_MENU_YES:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingConnect);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingConnect);
             break;
-        case WBM_MENU_NO:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingQuitConfirm);
+        case WBM_MENU_NUMBER:
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingQuitConfirm);
             break;
         }
         break;
     case RATING_CONTINUE_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1488,10 +1489,10 @@ static void WifiBattleMatchLink_TaskRatingQuitConfirm(WifiBattleMatchTask *task,
 
     switch (*seq) {
     case RATING_QUIT_PROMPT_QUIT:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = RATING_QUIT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_QUIT_CREATE_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_QUIT_CREATE_MENU);
         break;
     case RATING_QUIT_CREATE_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -1506,16 +1507,16 @@ static void WifiBattleMatchLink_TaskRatingQuitConfirm(WifiBattleMatchTask *task,
         switch (selected) {
         case WBM_MENU_YES:
             WifiBattleMatchNet_CancelMatch(link->net);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingQuitSave);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingQuitSave);
             break;
-        case WBM_MENU_NO:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRatingContinue);
+        case WBM_MENU_NUMBER:
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingContinue);
             break;
         }
         break;
     case RATING_QUIT_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1527,9 +1528,9 @@ static void WifiBattleMatchLink_TaskRatingQuitSave(WifiBattleMatchTask *task, u3
 
     switch (*seq) {
     case RATING_QUIT_SAVE_SHOW_SAVE_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SavingDontTurnOff,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_QUIT_SAVE_START_SAVE);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SavingDontTurnOff,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_QUIT_SAVE_START_SAVE);
         *seq = RATING_QUIT_SAVE_WAIT_MESSAGE;
         break;
     case RATING_QUIT_SAVE_START_SAVE:
@@ -1542,10 +1543,10 @@ static void WifiBattleMatchLink_TaskRatingQuitSave(WifiBattleMatchTask *task, u3
         }
         break;
     case RATING_QUIT_SAVE_SHOW_UPLOAD_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SendingDataDontTurn,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SendingDataDontTurn,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = RATING_QUIT_SAVE_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, RATING_QUIT_SAVE_UPLOAD_LOGOUT);
+        WifiBattleMatchTask_SetReturnSequence(task, RATING_QUIT_SAVE_UPLOAD_LOGOUT);
         break;
     case RATING_QUIT_SAVE_UPLOAD_LOGOUT:
         if (*link->param->recordRequestCooldown == 0) {
@@ -1563,11 +1564,11 @@ static void WifiBattleMatchLink_TaskRatingQuitSave(WifiBattleMatchTask *task, u3
     case RATING_QUIT_SAVE_END:
         WifiBattleMatchNet_CancelMatch(link->net);
         param->action = WIFIBATTLEMATCH_LINK_ACTION_LOGOUT;
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskEnd);
         break;
     case RATING_QUIT_SAVE_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1579,8 +1580,8 @@ static void WifiBattleMatchLink_TaskFreeStart(WifiBattleMatchTask *task, u32 *se
 
     switch (*seq) {
     case FREE_START_SHOW_MODE_AND_CREATE_CARD:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_RandomMatchupFreeMode_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_RandomMatchupFreeMode_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         WifiBattleMatchLink_CreateRankCard(link, 1);
         *seq = FREE_START_WAIT_CARD_SHOWN;
         break;
@@ -1590,13 +1591,13 @@ static void WifiBattleMatchLink_TaskFreeStart(WifiBattleMatchTask *task, u32 *se
         }
         break;
     case FREE_START_WAIT_MODE_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
             *seq = FREE_START_SHOW_DOWNLOAD_MESSAGE;
         }
         break;
     case FREE_START_SHOW_DOWNLOAD_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_ReceivingDataPleaseWait,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_ReceivingDataPleaseWait,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = FREE_START_START_TEAM_CHECK;
         break;
     case FREE_START_START_TEAM_CHECK:
@@ -1605,21 +1606,21 @@ static void WifiBattleMatchLink_TaskFreeStart(WifiBattleMatchTask *task, u32 *se
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLink_HideRankCard(link);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     case FREE_START_WAIT_TEAM_CHECK:
         signResult = WifiBattleMatchLink_UpdateSubTask(link);
         if (signResult == WBM_TEAM_CHECK_RESULT_VALID) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeSearch);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeSearch);
         } else if (signResult == WBM_TEAM_CHECK_RESULT_INVALID) {
             *seq = FREE_START_SHOW_INVALID_TEAM;
         } else if (signResult == WBM_TEAM_CHECK_RESULT_SERVER_ERROR) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
         }
         if (signResult == SUB_TASK_RUNNING) {
             break;
@@ -1627,21 +1628,21 @@ static void WifiBattleMatchLink_TaskFreeStart(WifiBattleMatchTask *task, u32 *se
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLink_HideRankCard(link);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             break;
         case WBM_RESULT_FAILED:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     case FREE_START_SHOW_INVALID_TEAM:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_ThereProblemPokemonThey_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_ThereProblemPokemonThey_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = FREE_START_WAIT_INVALID_TEAM_MESSAGE;
         break;
     case FREE_START_WAIT_INVALID_TEAM_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskEnd);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskEnd);
         }
         break;
     }
@@ -1669,7 +1670,7 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
     canDisconnect = (s32)*seq < FREE_SEARCH_START_NAME_CHECK || (s32)*seq > FREE_SEARCH_WAIT_NAME_CHECK;
     cancel = WifiBattleMatchLink_UpdateCancel(link, canCancel, canDisconnect);
     if (cancel == CANCEL_CONFIRMED) {
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeQuitConfirm);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeQuitConfirm);
         return;
     }
     switch (*seq) {
@@ -1680,19 +1681,19 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
     case FREE_SEARCH_SHOW_SEARCH_MESSAGE:
         link->cancelSeq = RANDOM_SEARCH_CANCEL_IDLE;
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, TRUE);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
-                                    WIFIBATTLEMATCH_MSG_QUEUE);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE);
         *seq = FREE_SEARCH_START_MATCH;
         break;
     case FREE_SEARCH_START_MATCH:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             return;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         default:
             WifiBattleMatchLink_FillCondition(&condition, link);
@@ -1705,12 +1706,12 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
         case WBM_RESULT_DISCONNECTED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskSelectMode);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskSelectMode);
             WifiBattleMatchLink_ResetCancel(link);
             return;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         default:
             ret = WifiBattleMatchNet_MatchMain(link->net);
@@ -1791,7 +1792,7 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         } else {
             WifiBattleMatchNet_CancelMatch(link->net);
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeSearch);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeSearch);
         }
         break;
     case FREE_SEARCH_START_NAME_CHECK:
@@ -1807,12 +1808,12 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         case WBM_RESULT_DISCONNECTED:
         case WBM_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeContinue);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeContinue);
             WifiBattleMatchLink_ResetCancel(link);
             break;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
@@ -1845,10 +1846,10 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
         GFL_SndSEPlay(SEQ_SE_SYS_74);
         WifiBattleMatchLink_DeleteMenu(link);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_OpponentHasBeenFound,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_OpponentHasBeenFound,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = FREE_SEARCH_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_SEARCH_WAIT_OPPONENT_FOUND_DELAY);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_SEARCH_WAIT_OPPONENT_FOUND_DELAY);
         break;
     case FREE_SEARCH_WAIT_OPPONENT_FOUND_DELAY:
         if (link->timer++ > 120) {
@@ -1871,10 +1872,10 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         break;
     case FREE_SEARCH_SHOW_TEAM_SELECTION_MESSAGE:
         GFL_BGSysSetBGEnabled(0, TRUE);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_PleaseChoosePokemon,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_PleaseChoosePokemon,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = FREE_SEARCH_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_SEARCH_WAIT_TEAM_SELECTION_DELAY);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_SEARCH_WAIT_TEAM_SELECTION_DELAY);
         break;
     case FREE_SEARCH_WAIT_TEAM_SELECTION_DELAY:
         if (link->timer++ > 60) {
@@ -1893,8 +1894,8 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         *seq = FREE_SEARCH_SHOW_SEARCH_MESSAGE;
         break;
     case FREE_SEARCH_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -1914,12 +1915,12 @@ static void WifiBattleMatchLink_TaskFreeSearch(WifiBattleMatchTask *task, u32 *s
         case WBM_RESULT_DISCONNECTED:
         case WBM_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeContinue);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeContinue);
             WifiBattleMatchLink_ResetCancel(link);
             return;
         case WBM_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
     }
@@ -1934,16 +1935,17 @@ static void WifiBattleMatchLink_TaskFreeResult(WifiBattleMatchTask *task, u32 *s
     switch (*seq) {
     case FREE_RESULT_CHECK_CANCELLATION:
         if (param->result == WBM_LINK_RESULT_CANCELLED) {
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeAfterBattle);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeAfterBattle);
             return;
         }
         *seq = FREE_RESULT_SHOW_EXCHANGE_MESSAGE;
         break;
     case FREE_RESULT_SHOW_EXCHANGE_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
+                                        WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = FREE_RESULT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_RESULT_SEND_COMMAND_CHECK_RESULT);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_RESULT_SEND_COMMAND_CHECK_RESULT);
         link->timer = 0;
         break;
     case FREE_RESULT_SEND_COMMAND_CHECK_RESULT:
@@ -1963,7 +1965,7 @@ static void WifiBattleMatchLink_TaskFreeResult(WifiBattleMatchTask *task, u32 *s
             return;
         case WBM_RESULT_FAILED:
             link->timer = 0;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         }
         break;
@@ -1990,7 +1992,7 @@ static void WifiBattleMatchLink_TaskFreeResult(WifiBattleMatchTask *task, u32 *s
             return;
         case WBM_RESULT_FAILED:
             link->timer = 0;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         }
         break;
@@ -2014,7 +2016,7 @@ static void WifiBattleMatchLink_TaskFreeResult(WifiBattleMatchTask *task, u32 *s
             return;
         case WBM_RESULT_FAILED:
             link->timer = 0;
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskRelogin);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             return;
         }
         break;
@@ -2029,10 +2031,10 @@ static void WifiBattleMatchLink_TaskFreeResult(WifiBattleMatchTask *task, u32 *s
         break;
     case FREE_RESULT_SHOW_SAVE_MESSAGE:
         WifiBattleMatch_RecordBattleTime(param->param->gameData, param->battleResult->result);
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SavingDontTurnOff,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SavingDontTurnOff,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = FREE_RESULT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_RESULT_START_SAVE);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_RESULT_START_SAVE);
         break;
     case FREE_RESULT_START_SAVE:
         GameData_StartSave(param->param->gameData);
@@ -2051,8 +2053,8 @@ static void WifiBattleMatchLink_TaskFreeResult(WifiBattleMatchTask *task, u32 *s
         }
         break;
     case FREE_RESULT_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -2069,11 +2071,11 @@ static void WifiBattleMatchLink_TaskFreeAfterBattle(WifiBattleMatchTask *task, u
         *seq = FREE_AFTER_BATTLE_CONTINUE;
         break;
     case FREE_AFTER_BATTLE_CONTINUE:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeContinue);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeContinue);
         break;
     case FREE_AFTER_BATTLE_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -2085,10 +2087,10 @@ static void WifiBattleMatchLink_TaskFreeContinue(WifiBattleMatchTask *task, u32 
 
     switch (*seq) {
     case FREE_CONTINUE_PROMPT_CONTINUE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WantContinueBattling,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WantContinueBattling,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = FREE_CONTINUE_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_CONTINUE_CREATE_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_CONTINUE_CREATE_MENU);
         break;
     case FREE_CONTINUE_CREATE_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -2102,16 +2104,16 @@ static void WifiBattleMatchLink_TaskFreeContinue(WifiBattleMatchTask *task, u32 
         WifiBattleMatchLink_DeleteMenu(link);
         switch (selected) {
         case WBM_MENU_YES:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeSearch);
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeSearch);
             break;
-        case WBM_MENU_NO:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeQuitConfirm);
+        case WBM_MENU_NUMBER:
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeQuitConfirm);
             break;
         }
         break;
     case FREE_CONTINUE_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -2124,10 +2126,10 @@ static void WifiBattleMatchLink_TaskFreeQuitConfirm(WifiBattleMatchTask *task, u
 
     switch (*seq) {
     case FREE_QUIT_PROMPT_QUIT:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup_2,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_WillQuitRandomMatchup_2,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = FREE_QUIT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_QUIT_CREATE_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_QUIT_CREATE_MENU);
         break;
     case FREE_QUIT_CREATE_MENU:
         WifiBattleMatchLink_CreateMenu(link, MENU_YES_NO);
@@ -2144,23 +2146,24 @@ static void WifiBattleMatchLink_TaskFreeQuitConfirm(WifiBattleMatchTask *task, u
             param->action = WIFIBATTLEMATCH_LINK_ACTION_LOGOUT;
             *seq = FREE_QUIT_SHOW_DISCONNECT_MESSAGE;
             break;
-        case WBM_MENU_NO:
-            WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskFreeContinue);
+        case WBM_MENU_NUMBER:
+            WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskFreeContinue);
             break;
         }
         break;
     case FREE_QUIT_SHOW_DISCONNECT_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
+                                        WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = FREE_QUIT_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, FREE_QUIT_END);
+        WifiBattleMatchTask_SetReturnSequence(task, FREE_QUIT_END);
         break;
     case FREE_QUIT_END:
-        WifiBattleMatchTask_SetFunc(task, WifiBattleMatchLink_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskEnd);
         break;
     case FREE_QUIT_WAIT_MESSAGE:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -2238,18 +2241,18 @@ static void WifiBattleMatchLink_CreateRankCard(WifiBattleMatchLinkRandom *link, 
     PlayerInfo *playerInfo;
     CellActorUnit *unit;
     WifiBattleMatchRankInfo info;
-    u32 titleMsg;
+    u32 titleMessage;
 
     if (link->card != NULL) {
         return;
     }
     gameData = link->param->param->gameData;
     playerInfo = GetGameDataPlayerInfo(gameData);
-    unit = WifiBattleMatchGraphic_GetClActUnit(link->graphic);
+    unit = WifiBattleMatchGraphic_GetCellActorUnit(link->graphic);
     MI_CpuFill8(&info, 0, sizeof(info));
     if (kind == 0) {
-        titleMsg = 1;
-        info.titleMsg = link->param->param->battleType;
+        titleMessage = 1;
+        info.titleMessage = link->param->param->battleType;
         info.rating = RndMatchData_GetParam(
             link->param->record, link->param->param->battleType + RNDMATCH_RECORD_RATING, RNDMATCH_FIELD_RATING);
         info.wins = RndMatchData_GetParam(link->param->record, link->param->param->battleType + RNDMATCH_RECORD_RATING,
@@ -2261,8 +2264,8 @@ static void WifiBattleMatchLink_CreateRankCard(WifiBattleMatchLinkRandom *link, 
             info.rating = 1500;
         }
     } else if (kind == 1) {
-        titleMsg = 0;
-        info.titleMsg = link->param->param->battleType;
+        titleMessage = 0;
+        info.titleMessage = link->param->param->battleType;
         info.rating = 0;
         info.wins = RndMatchData_GetParam(link->param->record, link->param->param->battleType, RNDMATCH_FIELD_WIN);
         info.losses = RndMatchData_GetParam(link->param->record, link->param->param->battleType, RNDMATCH_FIELD_LOSE);
@@ -2270,7 +2273,7 @@ static void WifiBattleMatchLink_CreateRankCard(WifiBattleMatchLinkRandom *link, 
     }
     info.look = PlayerInfo_GetUnionView(playerInfo);
     link->card =
-        WifiBattleMatchRankCard_Create(&info, titleMsg, playerInfo, unit, link->res, link->font, link->printQueue,
+        WifiBattleMatchRankCard_Create(&info, titleMessage, playerInfo, unit, link->res, link->font, link->printQueue,
                                        link->msgData, link->wordSet, HEAPID_WIFIBATTLEMATCH_LINK);
 }
 
@@ -2309,7 +2312,7 @@ static void WifiBattleMatchLink_CreatePartnerCard(WifiBattleMatchLinkRandom *lin
     u32 shown;
 
     if (link->partnerCard == NULL) {
-        unit = WifiBattleMatchGraphic_GetClActUnit(link->graphic);
+        unit = WifiBattleMatchGraphic_GetCellActorUnit(link->graphic);
         if (link->param->mode == LINK_MODE_RATING) {
             shown = 1;
             kind = WIFIBATTLEMATCH_PARTNER_CARD_RATING;
@@ -2516,8 +2519,8 @@ static void WifiBattleMatchLink_UpdatePlayerRecord(WifiBattleMatchPlayer *player
     }
 }
 
-static void WifiBattleMatchLink_StartSubTask(WifiBattleMatchLinkRandom *link, WifiBattleMatchTaskFunc func) {
-    WifiBattleMatchTask_SetFunc(link->subTask, func);
+static void WifiBattleMatchLink_StartSubTask(WifiBattleMatchLinkRandom *link, WifiBattleMatchTaskFunction func) {
+    WifiBattleMatchTask_SetFunction(link->subTask, func);
     link->subTaskResult = SUB_TASK_RUNNING;
 }
 
@@ -2559,12 +2562,13 @@ static u32 WifiBattleMatchLink_UpdateCancel(WifiBattleMatchLinkRandom *link, BOO
         }
         return CANCEL_NONE;
     case RANDOM_SEARCH_CANCEL_SHOW_QUIT_PROMPT:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_QuitSearchingSomeoneBattle,
-                                    WIFIBATTLEMATCH_MSG_STREAM_KEY);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
+                                        WifiBattleMatch_Text_QuitSearchingSomeoneBattle,
+                                        WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         link->cancelSeq++;
         break;
     case RANDOM_SEARCH_CANCEL_WAIT_QUIT_PROMPT:
-        if (WifiBattleMatchMsgBox_IsDone(link->msgBox)) {
+        if (WifiBattleMatchMessageBox_IsDone(link->messageBox)) {
             link->cancelSeq++;
         }
         break;
@@ -2582,17 +2586,18 @@ static u32 WifiBattleMatchLink_UpdateCancel(WifiBattleMatchLinkRandom *link, BOO
         case WBM_MENU_YES:
             link->cancelSeq = RANDOM_SEARCH_CANCEL_SHOW_DISCONNECT_MESSAGE;
             break;
-        case WBM_MENU_NO:
-            WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
-                                        WIFIBATTLEMATCH_MSG_QUEUE);
+        case WBM_MENU_NUMBER:
+            WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData, WifiBattleMatch_Text_SearchingOpponent,
+                                            WIFIBATTLEMATCH_MESSAGE_QUEUE);
             link->cancelSeq = RANDOM_SEARCH_CANCEL_IDLE;
             return CANCEL_DECLINED;
             break;
         }
         break;
     case RANDOM_SEARCH_CANCEL_SHOW_DISCONNECT_MESSAGE:
-        WifiBattleMatchMsgBox_Print(link->msgBox, link->msgData, WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
-                                    WIFIBATTLEMATCH_MSG_QUEUE_WAIT_ICON);
+        WifiBattleMatchMessageBox_Print(link->messageBox, link->msgData,
+                                        WifiBattleMatch_Text_AwaitingCommunicationPleaseStand,
+                                        WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         link->cancelSeq++;
         break;
     case RANDOM_SEARCH_CANCEL_DISCONNECT:

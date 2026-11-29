@@ -187,7 +187,7 @@ DigitalCardCheck *DigitalCardCheck_Create(const DigitalCardCheckParam *param, He
     MI_CpuFill8(check, 0, sizeof(DigitalCardCheck));
     check->param = *param;
     check->heapId = heapId;
-    WifiBattleMatchRes_LoadBG(check->param.seq, WIFIBATTLEMATCH_BG_CARD, heapId);
+    WifiBattleMatchResource_LoadBG(check->param.seq, WIFIBATTLEMATCH_BG_CARD, heapId);
     check->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
     check->wordSet = GFL_WordSetSystemCreate(8, 64, heapId);
     check->task = WifiBattleMatchTask_Create(check, DigitalCardCheck_TaskStart, heapId);
@@ -221,17 +221,17 @@ static void DigitalCardCheck_TaskStart(WifiBattleMatchTask *task, u32 *seq, void
     u32 cardType = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE);
 
     if (field2 != 0 && cardType == CARD_TYPE_1) {
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskCardType1);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskCardType1);
     } else if (field2 != 0 && cardType == CARD_TYPE_2) {
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskCardType2);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskCardType2);
     } else if (field2 != 0 && cardType == CARD_TYPE_3) {
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskCardType3);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskCardType3);
     } else if (field2 != 0 && cardType == CARD_TYPE_4) {
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskCardType4);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskCardType4);
     } else if (field2 != 0 && cardType == CARD_TYPE_5) {
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskCardType5);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskCardType5);
     } else {
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskNoCard);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskNoCard);
     }
 }
 
@@ -265,7 +265,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
         DigitalCardCheck_SetBGEnabled(check, 1);
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_ParticipatingCompetitionPleaseRegister, 1);
         *seq = CARD1_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD1_OPEN_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD1_OPEN_MENU);
         break;
     case CARD1_OPEN_MENU:
         DigitalCardCheck_OpenMenu(check, MENU_UNREGISTER_BACK);
@@ -286,7 +286,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
     case CARD1_SHOW_WARNING:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_OnceUnregisteredWillNot_3, 1);
         *seq = CARD1_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD1_OPEN_WARNING_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD1_OPEN_WARNING_MENU);
         break;
     case CARD1_OPEN_WARNING_MENU:
         DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
@@ -307,7 +307,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
     case CARD1_SHOW_CONFIRM:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_WillUnregisteredSureAbout_2, 1);
         *seq = CARD1_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD1_OPEN_CONFIRM_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD1_OPEN_CONFIRM_MENU);
         break;
     case CARD1_OPEN_CONFIRM_MENU:
         DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
@@ -328,7 +328,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
     case CARD1_SHOW_UNREGISTERING:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_BeingUnregisteredDontTurn, 2);
         *seq = CARD1_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD1_UNREGISTER);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD1_UNREGISTER);
         break;
     case CARD1_UNREGISTER:
         save = GameData_GetSaveControl(check->param.gameData);
@@ -353,7 +353,7 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
     case CARD1_SHOW_UNREGISTERED:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_HaveBeenUnregisteredFrom, 1);
         *seq = CARD1_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD1_HIDE_CARD);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD1_HIDE_CARD);
         break;
     case CARD1_HIDE_CARD:
         if (DigitalCardCheck_IsCardDone(check)) {
@@ -361,11 +361,11 @@ static void DigitalCardCheck_TaskCardType1(WifiBattleMatchTask *task, u32 *seq, 
         }
         break;
     case CARD1_END:
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskEnd);
         break;
     case CARD1_WAIT_MESSAGE:
         if (DigitalCardCheck_IsPrinted(check)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -401,7 +401,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
         DigitalCardCheck_SetBGEnabled(check, 1);
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_ParticipatingCompetitionBattleBox, 1);
         *seq = CARD2_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD2_OPEN_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD2_OPEN_MENU);
         break;
     case CARD2_OPEN_MENU:
         DigitalCardCheck_OpenMenu(check, MENU_UNREGISTER_BACK);
@@ -422,7 +422,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
     case CARD2_SHOW_WARNING:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_OnceUnregisteredWillNot_2, 1);
         *seq = CARD2_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD2_OPEN_WARNING_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD2_OPEN_WARNING_MENU);
         break;
     case CARD2_OPEN_WARNING_MENU:
         DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
@@ -443,7 +443,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
     case CARD2_SHOW_CONFIRM:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_WillUnregisteredSureAbout_2, 1);
         *seq = CARD2_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD2_OPEN_CONFIRM_MENU);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD2_OPEN_CONFIRM_MENU);
         break;
     case CARD2_OPEN_CONFIRM_MENU:
         DigitalCardCheck_OpenMenu(check, MENU_YES_NO);
@@ -464,7 +464,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
     case CARD2_SHOW_UNREGISTERING:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_BeingUnregisteredDontTurn, 2);
         *seq = CARD2_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD2_UNREGISTER);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD2_UNREGISTER);
         break;
     case CARD2_UNREGISTER:
         save = GameData_GetSaveControl(check->param.gameData);
@@ -489,7 +489,7 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
     case CARD2_SHOW_UNREGISTERED:
         DigitalCardCheck_Print(check, WifiBattleMatch_Text_BattleBoxHasBeen_2, 1);
         *seq = CARD2_WAIT_MESSAGE;
-        WifiBattleMatchTask_SetReturnSeq(task, CARD2_HIDE_CARD);
+        WifiBattleMatchTask_SetReturnSequence(task, CARD2_HIDE_CARD);
         break;
     case CARD2_HIDE_CARD:
         if (DigitalCardCheck_IsCardDone(check)) {
@@ -497,11 +497,11 @@ static void DigitalCardCheck_TaskCardType2(WifiBattleMatchTask *task, u32 *seq, 
         }
         break;
     case CARD2_END:
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskEnd);
         break;
     case CARD2_WAIT_MESSAGE:
         if (DigitalCardCheck_IsPrinted(check)) {
-            WifiBattleMatchTask_ReturnToSeq(task);
+            WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     }
@@ -559,7 +559,7 @@ static void DigitalCardCheck_TaskCardType3(WifiBattleMatchTask *task, u32 *seq, 
         }
         break;
     case CARD3_END:
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskEnd);
         break;
     }
 }
@@ -616,7 +616,7 @@ static void DigitalCardCheck_TaskCardType4(WifiBattleMatchTask *task, u32 *seq, 
         }
         break;
     case CARD4_END:
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskEnd);
         break;
     }
 }
@@ -673,7 +673,7 @@ static void DigitalCardCheck_TaskCardType5(WifiBattleMatchTask *task, u32 *seq, 
         }
         break;
     case CARD5_END:
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskEnd);
         break;
     }
 }
@@ -692,7 +692,7 @@ static void DigitalCardCheck_TaskNoCard(WifiBattleMatchTask *task, u32 *seq, voi
         }
         break;
     case CARD_NONE_END:
-        WifiBattleMatchTask_SetFunc(task, DigitalCardCheck_TaskEnd);
+        WifiBattleMatchTask_SetFunction(task, DigitalCardCheck_TaskEnd);
         break;
     }
 }
@@ -721,7 +721,7 @@ static void DigitalCardCheck_CreateCard(DigitalCardCheck *check) {
     regulation = TournamentEntry_GetRegulation(entry);
     record = getRecordBlkAddress(save);
     playerInfo = GetGameDataPlayerInfo(check->param.gameData);
-    link = WifiBattleMatchGraphic_GetClActUnit(check->param.net);
+    link = WifiBattleMatchGraphic_GetCellActorUnit(check->param.net);
     if (check->param.mode == DIGITAL_CARD_CHECK_WIFI) {
         WifiBattleMatchWifiCardInfo info;
         RndMatchData *results;
@@ -876,11 +876,11 @@ static s32 DigitalCardCheck_GetMenuChoice(DigitalCardCheck *check) {
 }
 
 static void DigitalCardCheck_Print(DigitalCardCheck *check, u32 msgId, u32 style) {
-    WifiBattleMatchMsgBox_Print(check->param.msgBox, check->msgData, msgId, style);
+    WifiBattleMatchMessageBox_Print(check->param.messageBox, check->msgData, msgId, style);
 }
 
 static BOOL DigitalCardCheck_IsPrinted(DigitalCardCheck *check) {
-    return WifiBattleMatchMsgBox_IsDone(check->param.msgBox);
+    return WifiBattleMatchMessageBox_IsDone(check->param.messageBox);
 }
 
 static void DigitalCardCheck_SetBGEnabled(DigitalCardCheck *check, u32 enabled) {
@@ -888,5 +888,5 @@ static void DigitalCardCheck_SetBGEnabled(DigitalCardCheck *check, u32 enabled) 
 }
 
 static void DigitalCardCheck_ClearMessage(DigitalCardCheck *check) {
-    WifiBattleMatchMsgBox_Clear(check->param.msgBox);
+    WifiBattleMatchMessageBox_Clear(check->param.messageBox);
 }

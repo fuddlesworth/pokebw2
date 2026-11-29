@@ -30,7 +30,7 @@ enum {
 
 typedef struct DWCRapVChatWork {
     // What the microphone samples into, a ring that the stream callback reads
-    u8 micRing[VCT_SAMPLE_BYTES];
+    u8 microphoneRing[VCT_SAMPLE_BYTES];
     // Memory for the library's packets
     void *packetMemory;
     // The speaker's stream buffer
@@ -50,16 +50,16 @@ typedef struct DWCRapVChatWork {
     u8 unk19b4[4];
     u8 stream[0x64];
     VCTSession *requestSession;
-    MICAutoParam micParam;
+    MICAutoParam microphoneParam;
     u64 lastTick;
     int tickBudget;
     u16 waitFrames;
-    u8 micState;
-    u8 micRunning;
+    u8 microphoneState;
+    u8 microphoneRunning;
 } DWCRapVChatWork;
 
 static void InitHardware(void);
-static void MicCallback(MICResult result, void *arg);
+static void MicrophoneCallback(MICResult result, void *arg);
 static void StreamCallback(NNSSndStrmCallbackStatus status, int numChannels, void *buffer[], u32 len,
                            NNSSndStrmFormat format, void *arg);
 static BOOL RequestVoice(u8 aid);
@@ -84,7 +84,7 @@ static void InitHardware(void) {
     VCT_EnableEchoCancel(TRUE);
 }
 
-static void MicCallback(MICResult result, void *arg) {
+static void MicrophoneCallback(MICResult result, void *arg) {
 }
 
 static void StreamCallback(NNSSndStrmCallbackStatus status, int numChannels, void *buffer[], u32 len,
@@ -99,14 +99,14 @@ static void StreamCallback(NNSSndStrmCallbackStatus status, int numChannels, voi
         return;
     }
     if (!isRunningOnDSi()) {
-        if (sVChatWork->micRunning) {
-            MIC_StartAutoSamplingAsync(&sVChatWork->micParam, MicCallback, NULL);
-            sVChatWork->micRunning = 0;
+        if (sVChatWork->microphoneRunning) {
+            MIC_StartAutoSamplingAsync(&sVChatWork->microphoneParam, MicrophoneCallback, NULL);
+            sVChatWork->microphoneRunning = 0;
         }
     } else {
-        if (sVChatWork->micRunning) {
-            MIC_StartLimitedSamplingAsync(&sVChatWork->micParam, MicCallback, NULL);
-            sVChatWork->micRunning = 0;
+        if (sVChatWork->microphoneRunning) {
+            MIC_StartLimitedSamplingAsync(&sVChatWork->microphoneParam, MicrophoneCallback, NULL);
+            sVChatWork->microphoneRunning = 0;
         }
     }
     if ((u8 *)MIC_GetLastSamplingAddress() - samples < len) {
@@ -121,7 +121,7 @@ static void StreamCallback(NNSSndStrmCallbackStatus status, int numChannels, voi
     if (sVChatWork->stalled == 0) {
         VCT_SendAudio(samples, len);
     }
-    sVChatWork->micState = 2;
+    sVChatWork->microphoneState = 2;
 }
 
 static BOOL RequestVoice(u8 aid) {
@@ -294,18 +294,18 @@ void DWCRapVChat_Start(HeapID heapId, int codec, int count) {
         sVChatWork->onEnd = NULL;
         InitHardware();
     }
-    sVChatWork->micParam.type = MIC_SAMPLING_TYPE_SIGNED_12BIT;
-    sVChatWork->micParam.buffer = sVChatWork->micRing;
-    sVChatWork->micParam.size = VCT_SAMPLE_BYTES;
+    sVChatWork->microphoneParam.type = MIC_SAMPLING_TYPE_SIGNED_12BIT;
+    sVChatWork->microphoneParam.buffer = sVChatWork->microphoneRing;
+    sVChatWork->microphoneParam.size = VCT_SAMPLE_BYTES;
     if (!isRunningOnDSi()) {
-        sVChatWork->micParam.rate = 0x1040;
+        sVChatWork->microphoneParam.rate = 0x1040;
     } else {
-        sVChatWork->micParam.rate = 0x1001;
+        sVChatWork->microphoneParam.rate = 0x1001;
     }
-    sVChatWork->micParam.loop_enable = TRUE;
-    sVChatWork->micParam.full_callback = NULL;
-    sVChatWork->micParam.full_arg = NULL;
-    sVChatWork->micRunning = TRUE;
+    sVChatWork->microphoneParam.loop_enable = TRUE;
+    sVChatWork->microphoneParam.full_callback = NULL;
+    sVChatWork->microphoneParam.full_arg = NULL;
+    sVChatWork->microphoneRunning = TRUE;
     NNS_SndStrmAllocChannel((NNSSndStrm *)sVChatWork->stream, 1, channels);
     NNS_SndStrmSetVolume((NNSSndStrm *)sVChatWork->stream, 0);
     ret = NNS_SndStrmSetup((NNSSndStrm *)sVChatWork->stream, NNS_SND_STRM_FORMAT_PCM16, sVChatWork->streamBuffer,

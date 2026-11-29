@@ -40,7 +40,7 @@
 #include "wifi/login/login.h"
 
 #define HEAPID_WIFIBATTLEMATCH 0x56
-// What the chain runs, by the number that WifiBattleMatchSys_ChainSetNext gets
+// What the chain runs, by the number that WifiBattleMatchSystem_ChainSetNext gets
 enum {
     STEP_CHAMPIONSHIP,
     STEP_NET,
@@ -68,7 +68,7 @@ enum {
     MATCH_END = 1,
 };
 
-// The steps that run each entry of sWifiBattleMatchSysSteps.
+// The steps that run each entry of sWifiBattleMatchSystemSteps.
 enum {
     CHAIN_SELECT_STEP = 0,
     CHAIN_CREATE_PROC = 1,
@@ -87,26 +87,26 @@ enum {
 
 #define CHAIN_NO_NEXT_STEP 0xff
 
-typedef struct WifiBattleMatchSys WifiBattleMatchSys;
+typedef struct WifiBattleMatchSystem WifiBattleMatchSystem;
 typedef struct WifiBattleMatchChain WifiBattleMatchChain;
 
 // Makes the parameters of a step, which the chain frees or the step's finish function does
-typedef void *(*WifiBattleMatchCreateFunc)(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
+typedef void *(*WifiBattleMatchCreateFunction)(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSystem *sys);
 // Reads what the step left, and returns TRUE once it is done
-typedef BOOL (*WifiBattleMatchFinishFunc)(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
+typedef BOOL (*WifiBattleMatchFinishFunction)(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
 
 typedef struct {
     s32 overlayId;
     const GameProcFunctions *functions;
-    WifiBattleMatchCreateFunc create;
-    WifiBattleMatchFinishFunc finish;
+    WifiBattleMatchCreateFunction create;
+    WifiBattleMatchFinishFunction finish;
 } WifiBattleMatchStep;
 
 struct WifiBattleMatchChain {
     GameProcManager *procManager;
     void *p_proc_param;
     HeapID heapId;
-    WifiBattleMatchSys *sys;
+    WifiBattleMatchSystem *sys;
     const WifiBattleMatchStep *steps;
     u32 stepCount;
     // The step that ran last, the one to run next and the one running
@@ -117,7 +117,7 @@ struct WifiBattleMatchChain {
     u32 procResult;
 };
 
-struct WifiBattleMatchSys {
+struct WifiBattleMatchSystem {
     BOOL ownsGameData;
     WifiBattleMatchParam param;
     WifiBattleMatchChain *chain;
@@ -145,72 +145,80 @@ struct WifiBattleMatchSys {
     BOOL opponentNameRejected;
 };
 
-static BOOL WifiBattleMatchSys_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WifiBattleMatchSys_Main(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WifiBattleMatchSys_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void *WifiBattleMatchSys_CreateChampionshipParam(WifiBattleMatchChain *chain, HeapID heapId,
-                                                        WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishChampionship(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateNetParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishNet(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateListParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishList(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateBattleParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishBattle(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateLoginParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishLogin(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateExchangeParam(WifiBattleMatchChain *chain, HeapID heapId,
-                                                    WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishExchange(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateResultParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishResult(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateLogoutParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishLogout(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void *WifiBattleMatchSys_CreateReplayParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys);
-static BOOL WifiBattleMatchSys_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys);
-static void WifiBattleMatchSys_AllocPlayers(WifiBattleMatchSys *sys, HeapID heapId);
-static void WifiBattleMatchSys_FreePlayers(WifiBattleMatchSys *sys);
-static void WifiBattleMatchSys_BuildReport(WifiBattleMatchReport *report, PokeParty *party, PokeParty *otherParty,
-                                           WifiBattleMatchPlayer *otherPlayer, Regulation *regulation, u32 cupId,
-                                           BtlSetup *setup, WifiBattleMatchBattleResult *battleResult, u32 unk10);
-static void WifiBattleMatchSys_CountAlive(const BtlSetup *setup, u8 *own, u8 *other);
-static void WifiBattleMatchSys_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other);
-static WifiBattleMatchChain *WifiBattleMatchSys_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
-                                                            WifiBattleMatchSys *sys, HeapID heapId);
-static void WifiBattleMatchSys_ChainFree(WifiBattleMatchChain *p_wk);
-static BOOL WifiBattleMatchSys_ChainUpdate(WifiBattleMatchChain *chain);
-static u32 WifiBattleMatchSys_ChainGetResult(WifiBattleMatchChain *chain);
-static u8 WifiBattleMatchSys_ChainGetPrevious(WifiBattleMatchChain *chain);
-static void WifiBattleMatchSys_ChainSetNext(WifiBattleMatchChain *chain, u8 step);
-static void WifiBattleMatchSys_ChainEnd(WifiBattleMatchChain *chain);
+static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WifiBattleMatchSystem_Main(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static void *WifiBattleMatchSystem_CreateChampionshipParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                           WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishChampionship(WifiBattleMatchChain *chain, void *param,
+                                                     WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateNetParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                  WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishNet(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                   WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishList(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateLoginParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                    WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishLogin(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateExchangeParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                       WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishExchange(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateResultParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishResult(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateLogoutParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishLogout(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void *WifiBattleMatchSystem_CreateReplayParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys);
+static BOOL WifiBattleMatchSystem_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys);
+static void WifiBattleMatchSystem_AllocPlayers(WifiBattleMatchSystem *sys, HeapID heapId);
+static void WifiBattleMatchSystem_FreePlayers(WifiBattleMatchSystem *sys);
+static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, PokeParty *party, PokeParty *otherParty,
+                                              WifiBattleMatchPlayer *otherPlayer, Regulation *regulation, u32 cupId,
+                                              BtlSetup *setup, WifiBattleMatchBattleResult *battleResult, u32 unk10);
+static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 *other);
+static void WifiBattleMatchSystem_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other);
+static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
+                                                               WifiBattleMatchSystem *sys, HeapID heapId);
+static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_wk);
+static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain);
+static u32 WifiBattleMatchSystem_ChainGetResult(WifiBattleMatchChain *chain);
+static u8 WifiBattleMatchSystem_ChainGetPrevious(WifiBattleMatchChain *chain);
+static void WifiBattleMatchSystem_ChainSetNext(WifiBattleMatchChain *chain, u8 step);
+static void WifiBattleMatchSystem_ChainEnd(WifiBattleMatchChain *chain);
 const GameProcFunctions WIFIBATTLEMATCH_PROC_FUNCTIONS = {
-    WifiBattleMatchSys_Init,
-    WifiBattleMatchSys_Main,
-    WifiBattleMatchSys_Exit,
+    WifiBattleMatchSystem_Init,
+    WifiBattleMatchSystem_Main,
+    WifiBattleMatchSystem_Exit,
 };
 
 // clang-format off
-static const WifiBattleMatchStep sWifiBattleMatchSysSteps[STEP_COUNT] = {
-    { OVERLAY_ID(261), &BATTLE_CHAMPIONSHIP_FLOW_PROC_FUNCTIONS, WifiBattleMatchSys_CreateChampionshipParam,
-      WifiBattleMatchSys_FinishChampionship },
-    { OVERLAY_ID(260), &WIFIBATTLEMATCH_LINK_PROC_FUNCTIONS, WifiBattleMatchSys_CreateNetParam, WifiBattleMatchSys_FinishNet },
-    { OVERLAY_ID(263), &WIFIBATTLEMATCH_LIST_PROC_FUNCTIONS, WifiBattleMatchSys_CreateListParam,
-      WifiBattleMatchSys_FinishList },
-    { OVERLAY_NONE, &WIFIBATTLEMATCH_BATTLE_PROC_FUNCTIONS, WifiBattleMatchSys_CreateBattleParam, WifiBattleMatchSys_FinishBattle },
-    { OVERLAY_ID(190), &WIFILOGIN_PROC_FUNCTIONS, WifiBattleMatchSys_CreateLoginParam, WifiBattleMatchSys_FinishLogin },
-    { OVERLAY_ID(263), &WIFIBATTLEMATCH_EXCHANGE_PROC_FUNCTIONS, WifiBattleMatchSys_CreateExchangeParam,
-      WifiBattleMatchSys_FinishExchange },
-    { OVERLAY_ID(306), &BtlRecSelProcFunctions, WifiBattleMatchSys_CreateResultParam, WifiBattleMatchSys_FinishResult },
-    { OVERLAY_ID(190), &WIFILOGOUT_PROC_FUNCTIONS, WifiBattleMatchSys_CreateLogoutParam,
-      WifiBattleMatchSys_FinishLogout },
-    { OVERLAY_NONE, &BATTLE_PROC_FUNCTIONS, WifiBattleMatchSys_CreateReplayParam, WifiBattleMatchSys_FinishReplay },
+static const WifiBattleMatchStep sWifiBattleMatchSystemSteps[STEP_COUNT] = {
+    { OVERLAY_ID(261), &BATTLE_CHAMPIONSHIP_FLOW_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateChampionshipParam,
+      WifiBattleMatchSystem_FinishChampionship },
+    { OVERLAY_ID(260), &WIFIBATTLEMATCH_LINK_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateNetParam, WifiBattleMatchSystem_FinishNet },
+    { OVERLAY_ID(263), &WIFIBATTLEMATCH_LIST_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateListParam,
+      WifiBattleMatchSystem_FinishList },
+    { OVERLAY_NONE, &WIFIBATTLEMATCH_BATTLE_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateBattleParam, WifiBattleMatchSystem_FinishBattle },
+    { OVERLAY_ID(190), &WIFILOGIN_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateLoginParam, WifiBattleMatchSystem_FinishLogin },
+    { OVERLAY_ID(263), &WIFIBATTLEMATCH_EXCHANGE_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateExchangeParam,
+      WifiBattleMatchSystem_FinishExchange },
+    { OVERLAY_ID(306), &BtlRecSelProcFunctions, WifiBattleMatchSystem_CreateResultParam, WifiBattleMatchSystem_FinishResult },
+    { OVERLAY_ID(190), &WIFILOGOUT_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateLogoutParam,
+      WifiBattleMatchSystem_FinishLogout },
+    { OVERLAY_NONE, &BATTLE_PROC_FUNCTIONS, WifiBattleMatchSystem_CreateReplayParam, WifiBattleMatchSystem_FinishReplay },
 };
 
 // clang-format on
 
-static BOOL WifiBattleMatchSys_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, void *work) {
     WifiBattleMatchParam *matchParam = param;
-    WifiBattleMatchSys *sys;
+    WifiBattleMatchSystem *sys;
     WifiBattleMatchPlayer *player;
     PokeParty *party;
     HeapID parentHeapId;
@@ -227,8 +235,8 @@ static BOOL WifiBattleMatchSys_Init(GameProc *proc, u32 *state, void *param, voi
         break;
     }
     GFL_HeapCreateChild(parentHeapId, HEAPID_WIFIBATTLEMATCH, 0x8000);
-    sys = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchSys), HEAPID_WIFIBATTLEMATCH);
-    MI_CpuFill8(sys, 0, sizeof(WifiBattleMatchSys));
+    sys = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchSystem), HEAPID_WIFIBATTLEMATCH);
+    MI_CpuFill8(sys, 0, sizeof(WifiBattleMatchSystem));
     MI_CpuCopy8(matchParam, &sys->param, sizeof(WifiBattleMatchParam));
     sys->result = WBM_LINK_RESULT_INITIAL;
     if (sys->param.gameData == NULL) {
@@ -240,16 +248,17 @@ static BOOL WifiBattleMatchSys_Init(GameProc *proc, u32 *state, void *param, voi
     sys->pickParty = PokeParty_Create(HEAPID_WIFIBATTLEMATCH);
     sys->otherPickParty = PokeParty_Create(HEAPID_WIFIBATTLEMATCH);
     BattleRec_Init(HEAPID_WIFIBATTLEMATCH);
-    WifiBattleMatchSys_AllocPlayers(sys, HEAPID_WIFIBATTLEMATCH);
-    sys->chain = WifiBattleMatchSys_ChainCreate(sWifiBattleMatchSysSteps, STEP_COUNT, sys, HEAPID_WIFIBATTLEMATCH);
+    WifiBattleMatchSystem_AllocPlayers(sys, HEAPID_WIFIBATTLEMATCH);
+    sys->chain =
+        WifiBattleMatchSystem_ChainCreate(sWifiBattleMatchSystemSteps, STEP_COUNT, sys, HEAPID_WIFIBATTLEMATCH);
     switch (sys->param.startFrom) {
     case START_TITLE:
         sys->mode = MATCH_MODE_WIFI_COMPETITION;
-        WifiBattleMatchSys_ChainSetNext(sys->chain, STEP_CHAMPIONSHIP);
+        WifiBattleMatchSystem_ChainSetNext(sys->chain, STEP_CHAMPIONSHIP);
         break;
     case START_FIELD:
         sys->mode = MATCH_MODE_RATING;
-        WifiBattleMatchSys_ChainSetNext(sys->chain, STEP_LOGIN);
+        WifiBattleMatchSystem_ChainSetNext(sys->chain, STEP_LOGIN);
         break;
     default:
         GFL_ASSERT(0);
@@ -271,11 +280,11 @@ static BOOL WifiBattleMatchSys_Init(GameProc *proc, u32 *state, void *param, voi
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSys_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBattleMatchSys *sys = work;
+static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    WifiBattleMatchSystem *sys = work;
 
-    WifiBattleMatchSys_ChainFree(sys->chain);
-    WifiBattleMatchSys_FreePlayers(sys);
+    WifiBattleMatchSystem_ChainFree(sys->chain);
+    WifiBattleMatchSystem_FreePlayers(sys);
     freeVSPlayerBlkClearPtr();
     GFL_HeapFree(sys->otherPickParty);
     GFL_HeapFree(sys->pickParty);
@@ -296,19 +305,19 @@ static BOOL WifiBattleMatchSys_Exit(GameProc *proc, u32 *state, void *param, voi
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSys_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBattleMatchSys *sys = work;
+static BOOL WifiBattleMatchSystem_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    WifiBattleMatchSystem *sys = work;
     u32 result;
 
     switch (*state) {
     case MATCH_RUN_CHAIN:
-        if (WifiBattleMatchSys_ChainUpdate(sys->chain)) {
+        if (WifiBattleMatchSystem_ChainUpdate(sys->chain)) {
             *state = MATCH_END;
         }
         if (sys->recordRequestCooldown != 0) {
             sys->recordRequestCooldown--;
         }
-        result = WifiBattleMatchSys_ChainGetResult(sys->chain);
+        result = WifiBattleMatchSystem_ChainGetResult(sys->chain);
         if (result == PROCMGR_PROC_ENDED || result == PROCMGR_DONE) {
             GFL_NetErrShow(0);
         }
@@ -319,8 +328,8 @@ static BOOL WifiBattleMatchSys_Main(GameProc *proc, u32 *state, void *param, voi
     return FALSE;
 }
 
-static void *WifiBattleMatchSys_CreateChampionshipParam(WifiBattleMatchChain *chain, HeapID heapId,
-                                                        WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateChampionshipParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                           WifiBattleMatchSystem *sys) {
     BattleChampionshipFlowParam *param =
         GFL_HeapAllocate(heapId, sizeof(BattleChampionshipFlowParam), FALSE, "wifibattlematch_sys.c", 591);
 
@@ -329,7 +338,7 @@ static void *WifiBattleMatchSys_CreateChampionshipParam(WifiBattleMatchChain *ch
     param->playerData = sys->player;
     param->partnerData = sys->otherPlayer;
     param->matchResult = &sys->battleResult;
-    switch (WifiBattleMatchSys_ChainGetPrevious(chain)) {
+    switch (WifiBattleMatchSystem_ChainGetPrevious(chain)) {
     case STEP_LOGIN:
     case STEP_LOGOUT:
         param->mode = BATTLE_CHAMPIONSHIP_FLOW_MODE_REWARD;
@@ -360,28 +369,29 @@ static void *WifiBattleMatchSys_CreateChampionshipParam(WifiBattleMatchChain *ch
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishChampionship(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishChampionship(WifiBattleMatchChain *chain, void *param,
+                                                     WifiBattleMatchSystem *sys) {
     BattleChampionshipFlowParam *championship = param;
 
     switch (championship->result) {
     case BATTLE_CHAMPIONSHIP_FLOW_RESULT_EXIT:
-        WifiBattleMatchSys_ChainEnd(chain);
+        WifiBattleMatchSystem_ChainEnd(chain);
         break;
     case BATTLE_CHAMPIONSHIP_FLOW_RESULT_WIFI:
         sys->mode = MATCH_MODE_WIFI_COMPETITION;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_LOGIN);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
         break;
     case LIVE_FLOW_RESULT_BATTLE:
         sys->mode = MATCH_MODE_LIVE_COMPETITION;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_TEAM_LIST);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_TEAM_LIST);
         break;
     case LIVE_FLOW_RESULT_RECORDED:
         sys->mode = MATCH_MODE_LIVE_COMPETITION;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_RESULT);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_RESULT);
         break;
     case LIVE_FLOW_RESULT_REPLAY:
         sys->mode = MATCH_MODE_LIVE_COMPETITION;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_REPLAY);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_REPLAY);
         break;
     default:
         GFL_ASSERT(0);
@@ -391,7 +401,8 @@ static BOOL WifiBattleMatchSys_FinishChampionship(WifiBattleMatchChain *chain, v
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateNetParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateNetParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                  WifiBattleMatchSystem *sys) {
     WifiBattleMatchLinkParam *param =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchLinkParam), FALSE, "wifibattlematch_sys.c", 704);
 
@@ -418,7 +429,7 @@ static void *WifiBattleMatchSys_CreateNetParam(WifiBattleMatchChain *chain, Heap
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishNet(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishNet(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     WifiBattleMatchLinkParam *net = param;
 
     switch (net->mode) {
@@ -436,20 +447,20 @@ static BOOL WifiBattleMatchSys_FinishNet(WifiBattleMatchChain *chain, void *para
     }
     switch (net->action) {
     case WIFIBATTLEMATCH_LINK_ACTION_TEAM_LIST:
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_TEAM_LIST);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_TEAM_LIST);
         break;
     case WIFIBATTLEMATCH_LINK_ACTION_RESULT:
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_RESULT);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_RESULT);
         break;
     case WIFIBATTLEMATCH_LINK_ACTION_RELOGIN:
         sys->relogin = TRUE;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_LOGIN);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
         break;
     case 4:
         sys->endAfterLogout = TRUE;
         // fall through
     case WIFIBATTLEMATCH_LINK_ACTION_LOGOUT:
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_LOGOUT);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGOUT);
         break;
     default:
         GFL_ASSERT(0);
@@ -459,7 +470,8 @@ static BOOL WifiBattleMatchSys_FinishNet(WifiBattleMatchChain *chain, void *para
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateListParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                   WifiBattleMatchSystem *sys) {
     WifiBattleMatchListParam *param;
     WifiBattleMatchPlayer *otherPlayer;
     u32 fileId;
@@ -513,31 +525,31 @@ static void *WifiBattleMatchSys_CreateListParam(WifiBattleMatchChain *chain, Hea
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishList(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishList(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     WifiBattleMatchListParam *list = param;
 
     if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
         switch (list->result) {
         case WIFIBATTLEMATCH_LIST_RESULT_PICKED:
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_TEAM_EXCHANGE);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_TEAM_EXCHANGE);
             break;
         case WIFIBATTLEMATCH_LIST_RESULT_IRC_ERROR:
             sys->battleResult.disconnected = TRUE;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
             break;
         }
     } else {
         switch (list->result) {
         case WIFIBATTLEMATCH_LIST_RESULT_PICKED:
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_TEAM_EXCHANGE);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_TEAM_EXCHANGE);
             break;
         case WIFIBATTLEMATCH_LIST_RESULT_WIFI_ERROR:
             sys->relogin = TRUE;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_LOGIN);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
             break;
         case WIFIBATTLEMATCH_LIST_RESULT_WIFI_TIMEOUT:
             sys->result = WBM_LINK_RESULT_CANCELLED;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_NET);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         }
     }
@@ -548,7 +560,8 @@ static BOOL WifiBattleMatchSys_FinishList(WifiBattleMatchChain *chain, void *par
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateBattleParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys) {
     WifiBattleMatchBattleParam *param;
     Regulation *regulation;
     TournamentBlock *tournament;
@@ -710,7 +723,7 @@ static void *WifiBattleMatchSys_CreateBattleParam(WifiBattleMatchChain *chain, H
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishBattle(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     WifiBattleMatchBattleParam *battle = param;
     BtlSetup *setup = battle->setup;
     u32 result = battle->result;
@@ -725,10 +738,10 @@ static BOOL WifiBattleMatchSys_FinishBattle(WifiBattleMatchChain *chain, void *p
     sys->battleResult.result = setup->result;
     sys->battleResult.ownCommandCheckError = setup->cmdCheckError;
     sys->battleResult.result = setup->result;
-    WifiBattleMatchSys_CountAlive(battle->setup, &aliveOwn, &aliveOther);
+    WifiBattleMatchSystem_CountAlive(battle->setup, &aliveOwn, &aliveOther);
     sys->battleResult.aliveOwn = aliveOwn;
     sys->battleResult.aliveOther = aliveOther;
-    WifiBattleMatchSys_GetHpPercents(battle->setup, &hpPercent, &sys->battleResult.otherHpPercent);
+    WifiBattleMatchSystem_GetHpPercents(battle->setup, &hpPercent, &sys->battleResult.otherHpPercent);
     BattleRec_LoadToolOverlay();
     BattleRecTool_StoreSetup(battle->setup);
     BattleRec_UnloadToolOverlay();
@@ -737,14 +750,14 @@ static BOOL WifiBattleMatchSys_FinishBattle(WifiBattleMatchChain *chain, void *p
         regulation = TournamentEntry_GetRegulation(entry);
         value = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_CUP_ID);
         if (result == WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED) {
-            WifiBattleMatchSys_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation,
-                                           value, setup, &sys->battleResult, 0);
+            WifiBattleMatchSystem_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation,
+                                              value, setup, &sys->battleResult, 0);
         }
     } else if (sys->mode == MATCH_MODE_RATING) {
         regulation = PokeRegulation_LoadNew(sys->param.battleType + 0xf, HEAPID_WIFIBATTLEMATCH);
         if (result == WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED) {
-            WifiBattleMatchSys_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation, 0,
-                                           setup, &sys->battleResult, 2);
+            WifiBattleMatchSystem_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation,
+                                              0, setup, &sys->battleResult, 2);
         }
         GFL_HeapFree(regulation);
     }
@@ -754,33 +767,34 @@ static BOOL WifiBattleMatchSys_FinishBattle(WifiBattleMatchChain *chain, void *p
     if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
         switch (result) {
         case WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED:
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
             break;
         case WIFIBATTLEMATCH_BATTLE_RESULT_IRC_ERROR:
             sys->battleResult.disconnected = TRUE;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
             break;
         }
     } else {
         switch (result) {
         case WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED:
             sys->result = WBM_LINK_RESULT_BATTLE_FINISHED;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_NET);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         case WIFIBATTLEMATCH_BATTLE_RESULT_ERROR:
             sys->relogin = TRUE;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_LOGIN);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
             break;
         case WIFIBATTLEMATCH_BATTLE_RESULT_WIFI_TIMEOUT:
             sys->result = WBM_LINK_RESULT_CANCELLED;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_NET);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         }
     }
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateLoginParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateLoginParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                    WifiBattleMatchSystem *sys) {
     WifiLoginParam *param = GFL_HeapAllocate(heapId, sizeof(WifiLoginParam), FALSE, "wifibattlematch_sys.c", 1415);
     u32 serviceId;
 
@@ -804,7 +818,7 @@ static void *WifiBattleMatchSys_CreateLoginParam(WifiBattleMatchChain *chain, He
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishLogin(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishLogin(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     WifiLoginParam *login = param;
     u32 result = login->result;
 
@@ -812,21 +826,21 @@ static BOOL WifiBattleMatchSys_FinishLogin(WifiBattleMatchChain *chain, void *pa
     switch (result) {
     case WIFILOGIN_RESULT_OK:
         sys->result = WBM_LINK_RESULT_INITIAL;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_NET);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
         break;
     case WIFILOGIN_RESULT_FAILED:
         if (sys->param.startFrom == START_TITLE) {
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
         } else {
-            WifiBattleMatchSys_ChainEnd(chain);
+            WifiBattleMatchSystem_ChainEnd(chain);
         }
         break;
     }
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateExchangeParam(WifiBattleMatchChain *chain, HeapID heapId,
-                                                    WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateExchangeParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                       WifiBattleMatchSystem *sys) {
     WifiBattleMatchExchangeParam *param =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchExchangeParam), FALSE, "wifibattlematch_sys.c", 1499);
 
@@ -844,7 +858,7 @@ static void *WifiBattleMatchSys_CreateExchangeParam(WifiBattleMatchChain *chain,
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishExchange(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishExchange(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     WifiBattleMatchExchangeParam *exchange = param;
     u32 result = exchange->result;
 
@@ -852,32 +866,33 @@ static BOOL WifiBattleMatchSys_FinishExchange(WifiBattleMatchChain *chain, void 
     if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
         switch (result) {
         case WIFIBATTLEMATCH_EXCHANGE_RESULT_DONE:
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_BATTLE);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_BATTLE);
             break;
         case WIFIBATTLEMATCH_EXCHANGE_RESULT_IRC_ERROR:
             sys->battleResult.disconnected = TRUE;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
             break;
         }
     } else {
         switch (result) {
         case WIFIBATTLEMATCH_EXCHANGE_RESULT_DONE:
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_BATTLE);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_BATTLE);
             break;
         case WIFIBATTLEMATCH_EXCHANGE_RESULT_WIFI_ERROR:
             sys->relogin = TRUE;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_LOGIN);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
             break;
         case WIFIBATTLEMATCH_EXCHANGE_RESULT_WIFI_DISCONNECTED_OR_TIMEOUT:
             sys->result = WBM_LINK_RESULT_CANCELLED;
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_NET);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         }
     }
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateResultParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateResultParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys) {
     BtlRecSelParam *param = GFL_HeapAllocate(heapId, sizeof(BtlRecSelParam), FALSE, "wifibattlematch_sys.c", 1590);
     u32 battleType;
     u32 index;
@@ -927,18 +942,19 @@ static void *WifiBattleMatchSys_CreateResultParam(WifiBattleMatchChain *chain, H
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishResult(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishResult(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     GFL_HeapFree(param);
     if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
     } else {
         sys->result = WBM_LINK_RESULT_RESULT_SHOWN;
-        WifiBattleMatchSys_ChainSetNext(chain, STEP_NET);
+        WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
     }
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateLogoutParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateLogoutParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys) {
     WifiLogoutParam *param = GFL_HeapAllocate(heapId, sizeof(WifiLogoutParam), FALSE, "wifibattlematch_sys.c", 1713);
 
     MI_CpuFill8(param, 0, sizeof(WifiLogoutParam));
@@ -951,13 +967,13 @@ static void *WifiBattleMatchSys_CreateLogoutParam(WifiBattleMatchChain *chain, H
     return param;
 }
 
-static BOOL WifiBattleMatchSys_FinishLogout(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishLogout(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     switch (sys->mode) {
     case MATCH_MODE_WIFI_COMPETITION:
         if (sys->endAfterLogout != 0) {
-            WifiBattleMatchSys_ChainEnd(chain);
+            WifiBattleMatchSystem_ChainEnd(chain);
         } else {
-            WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+            WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
         }
         break;
     case MATCH_MODE_LIVE_COMPETITION:
@@ -965,14 +981,15 @@ static BOOL WifiBattleMatchSys_FinishLogout(WifiBattleMatchChain *chain, void *p
         break;
     case MATCH_MODE_RATING:
     case MATCH_MODE_FREE:
-        WifiBattleMatchSys_ChainEnd(chain);
+        WifiBattleMatchSystem_ChainEnd(chain);
         break;
     }
     GFL_HeapFree(param);
     return TRUE;
 }
 
-static void *WifiBattleMatchSys_CreateReplayParam(WifiBattleMatchChain *chain, HeapID heapId, WifiBattleMatchSys *sys) {
+static void *WifiBattleMatchSystem_CreateReplayParam(WifiBattleMatchChain *chain, HeapID heapId,
+                                                     WifiBattleMatchSystem *sys) {
     BtlSetup *setup = GFL_HeapAllocate(heapId, sizeof(BtlSetup), FALSE, "wifibattlematch_sys.c", 1779);
 
     MI_CpuFill8(setup, 0, sizeof(BtlSetup));
@@ -989,7 +1006,7 @@ static void *WifiBattleMatchSys_CreateReplayParam(WifiBattleMatchChain *chain, H
     return setup;
 }
 
-static BOOL WifiBattleMatchSys_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSys *sys) {
+static BOOL WifiBattleMatchSystem_FinishReplay(WifiBattleMatchChain *chain, void *param, WifiBattleMatchSystem *sys) {
     BtlSetup *setup = param;
 
     GFL_SndBGMStopImmediate();
@@ -997,31 +1014,31 @@ static BOOL WifiBattleMatchSys_FinishReplay(WifiBattleMatchChain *chain, void *p
     BtlSetup_FreeForRecord(setup);
     GFL_HeapFree(setup);
     GFL_OvlUnload(OVERLAY_ID(167));
-    WifiBattleMatchSys_ChainSetNext(chain, STEP_CHAMPIONSHIP);
+    WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
     return TRUE;
 }
 
-static inline void WifiBattleMatchSys_MemClear(void *dest, u32 size) {
+static inline void WifiBattleMatchSystem_MemClear(void *dest, u32 size) {
     MI_CpuFill8(dest, 0, size);
 }
 
-static void WifiBattleMatchSys_AllocPlayers(WifiBattleMatchSys *sys, HeapID heapId) {
+static void WifiBattleMatchSystem_AllocPlayers(WifiBattleMatchSystem *sys, HeapID heapId) {
     sys->player = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize(), FALSE,
                                    "wifibattlematch_sys.c", 1836);
-    WifiBattleMatchSys_MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
+    WifiBattleMatchSystem_MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
     sys->otherPlayer = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize(), FALSE,
                                         "wifibattlematch_sys.c", 1838);
-    WifiBattleMatchSys_MemClear(sys->otherPlayer, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
+    WifiBattleMatchSystem_MemClear(sys->otherPlayer, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
 }
 
-static void WifiBattleMatchSys_FreePlayers(WifiBattleMatchSys *sys) {
+static void WifiBattleMatchSystem_FreePlayers(WifiBattleMatchSystem *sys) {
     GFL_HeapFree(sys->player);
     GFL_HeapFree(sys->otherPlayer);
 }
 
-static void WifiBattleMatchSys_BuildReport(WifiBattleMatchReport *report, PokeParty *party, PokeParty *otherParty,
-                                           WifiBattleMatchPlayer *otherPlayer, Regulation *regulation, u32 cupId,
-                                           BtlSetup *setup, WifiBattleMatchBattleResult *battleResult, u32 unk10) {
+static void WifiBattleMatchSystem_BuildReport(WifiBattleMatchReport *report, PokeParty *party, PokeParty *otherParty,
+                                              WifiBattleMatchPlayer *otherPlayer, Regulation *regulation, u32 cupId,
+                                              BtlSetup *setup, WifiBattleMatchBattleResult *battleResult, u32 unk10) {
     RTCDate date;
     RTCTime time;
     u8 alive[2];
@@ -1059,14 +1076,14 @@ static void WifiBattleMatchSys_BuildReport(WifiBattleMatchReport *report, PokePa
     report->minute = time.minute;
     report->cupId = cupId;
     report->result = setup->result;
-    WifiBattleMatchSys_CountAlive(setup, &alive[0], &alive[1]);
+    WifiBattleMatchSystem_CountAlive(setup, &alive[0], &alive[1]);
     report->aliveOwn = alive[0];
     report->aliveOther = alive[1];
     report->battleType = Regulation_GetParam(regulation, REGULATION_PARAM_BATTLE_TYPE);
     report->launcher = Regulation_GetParam(regulation, REGULATION_PARAM_LAUNCHER);
 }
 
-static void WifiBattleMatchSys_CountAlive(const BtlSetup *setup, u8 *own, u8 *other) {
+static void WifiBattleMatchSystem_CountAlive(const BtlSetup *setup, u8 *own, u8 *other) {
     int i;
     u32 client;
     u32 index;
@@ -1105,7 +1122,7 @@ static void WifiBattleMatchSys_CountAlive(const BtlSetup *setup, u8 *own, u8 *ot
     }
 }
 
-static void WifiBattleMatchSys_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other) {
+static void WifiBattleMatchSystem_GetHpPercents(const BtlSetup *setup, u8 *own, u8 *other) {
     int i;
     u32 client = setup->fieldSituation.playerClientId & 1;
     u32 index;
@@ -1131,8 +1148,8 @@ static void WifiBattleMatchSys_GetHpPercents(const BtlSetup *setup, u8 *own, u8 
     }
 }
 
-static WifiBattleMatchChain *WifiBattleMatchSys_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
-                                                            WifiBattleMatchSys *sys, HeapID heapId) {
+static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
+                                                               WifiBattleMatchSystem *sys, HeapID heapId) {
     WifiBattleMatchChain *chain =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchChain), FALSE, "wifibattlematch_sys.c", 2117);
 
@@ -1145,13 +1162,13 @@ static WifiBattleMatchChain *WifiBattleMatchSys_ChainCreate(const WifiBattleMatc
     return chain;
 }
 
-static void WifiBattleMatchSys_ChainFree(WifiBattleMatchChain *p_wk) {
+static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_wk) {
     GFL_ASSERT(p_wk->p_proc_param == NULL);
     FreeGameProcManager(p_wk->procManager);
     GFL_HeapFree(p_wk);
 }
 
-static BOOL WifiBattleMatchSys_ChainUpdate(WifiBattleMatchChain *chain) {
+static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain) {
     const WifiBattleMatchStep *step;
 
     switch (chain->state) {
@@ -1202,18 +1219,18 @@ static BOOL WifiBattleMatchSys_ChainUpdate(WifiBattleMatchChain *chain) {
     return FALSE;
 }
 
-static u32 WifiBattleMatchSys_ChainGetResult(WifiBattleMatchChain *chain) {
+static u32 WifiBattleMatchSystem_ChainGetResult(WifiBattleMatchChain *chain) {
     return chain->procResult;
 }
 
-static u8 WifiBattleMatchSys_ChainGetPrevious(WifiBattleMatchChain *chain) {
+static u8 WifiBattleMatchSystem_ChainGetPrevious(WifiBattleMatchChain *chain) {
     return chain->previous;
 }
 
-static void WifiBattleMatchSys_ChainSetNext(WifiBattleMatchChain *chain, u8 step) {
+static void WifiBattleMatchSystem_ChainSetNext(WifiBattleMatchChain *chain, u8 step) {
     chain->next = step;
 }
 
-static void WifiBattleMatchSys_ChainEnd(WifiBattleMatchChain *chain) {
+static void WifiBattleMatchSystem_ChainEnd(WifiBattleMatchChain *chain) {
     chain->next = CHAIN_NO_NEXT_STEP;
 }

@@ -61,7 +61,7 @@ enum {
 };
 
 // Picks which of count files to download once more than one is offered
-typedef u32 (*NetCommonDownloadSelectFunc)(DWCNdFileInfo *files, u32 count);
+typedef u32 (*NetCommonDownloadSelectFunction)(DWCNdFileInfo *files, u32 count);
 
 typedef struct {
     // How many files the list holds
@@ -70,7 +70,7 @@ typedef struct {
     const char *attr1;
     const char *attr2;
     const char *attr3;
-    NetCommonDownloadSelectFunc select;
+    NetCommonDownloadSelectFunction select;
     u32 fileSize;
 } NetCommonDownloadFileListArgs;
 

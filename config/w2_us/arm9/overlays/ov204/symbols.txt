@@ -11,7 +11,7 @@ WifiNoteData_SetNext kind:function(thumb,size=0x6) addr:0x021a9e58
 WifiNoteData_SetEntered kind:function(thumb,size=0x1e) addr:0x021a9e60
 WifiNoteData_AddFriend kind:function(thumb,size=0xb4) addr:0x021a9e80
 WifiNoteData_SetOldName kind:function(thumb,size=0x8) addr:0x021a9f34
-WifiNoteData_SetFriendPos kind:function(thumb,size=0x4) addr:0x021a9f3c
+WifiNoteData_SetFriendPosition kind:function(thumb,size=0x4) addr:0x021a9f3c
 WifiNoteData_MakeFriends kind:function(thumb,size=0x6a) addr:0x021a9f40
 WifiNoteDraw_Init kind:function(thumb,size=0xac) addr:0x021a9fac
 WifiNoteDraw_Main kind:function(thumb,size=0x24) addr:0x021aa058
@@ -20,10 +20,10 @@ WifiNoteDraw_Exit kind:function(thumb,size=0x34) addr:0x021aa084
 WifiNoteDraw_InitVRAM kind:function(thumb,size=0x10) addr:0x021aa0b8
 WifiNoteDraw_InitBG kind:function(thumb,size=0xe8) addr:0x021aa0c8
 WifiNoteDraw_ExitBG kind:function(thumb,size=0x18) addr:0x021aa1b0
-WifiNoteDraw_InitClAct kind:function(thumb,size=0x11c) addr:0x021aa1c8
-WifiNoteDraw_ExitClAct kind:function(thumb,size=0x66) addr:0x021aa2e4
-WifiNoteDraw_InitMsg kind:function(thumb,size=0x58) addr:0x021aa34c
-WifiNoteDraw_ExitMsg kind:function(thumb,size=0x42) addr:0x021aa3a4
+WifiNoteDraw_InitCellActor kind:function(thumb,size=0x11c) addr:0x021aa1c8
+WifiNoteDraw_ExitCellActor kind:function(thumb,size=0x66) addr:0x021aa2e4
+WifiNoteDraw_InitMessage kind:function(thumb,size=0x58) addr:0x021aa34c
+WifiNoteDraw_ExitMessage kind:function(thumb,size=0x42) addr:0x021aa3a4
 WifiNoteDraw_InitTitle kind:function(thumb,size=0x96) addr:0x021aa3e8
 WifiNoteDraw_ExitTitle kind:function(thumb,size=0x28) addr:0x021aa480
 WifiNoteDraw_LoadScreens kind:function(thumb,size=0x3c) addr:0x021aa4a8
@@ -77,11 +77,11 @@ WifiNoteFriendList_OpenMenu kind:function(thumb,size=0x92) addr:0x021abe00
 WifiNoteFriendList_UpdateMenu kind:function(thumb,size=0x78) addr:0x021abe94
 WifiNoteFriendList_StartCodeMessage kind:function(thumb,size=0x60) addr:0x021abf0c
 WifiNoteFriendList_StartDeleteMessage kind:function(thumb,size=0x2c) addr:0x021abf6c
-WifiNoteFriendList_OpenYesNo kind:function(thumb,size=0x2e) addr:0x021abf98
+WifiNoteFriendList_OpenYesNumber kind:function(thumb,size=0x2e) addr:0x021abf98
 WifiNoteFriendList_DrawPage kind:function(thumb,size=0x68) addr:0x021abfc8
 WifiNoteFriendList_SetPage kind:function(thumb,size=0x54) addr:0x021ac030
-WifiNoteFriendList_ScrollFunc0 kind:function(thumb,size=0x2) addr:0x021ac084
-WifiNoteFriendList_ScrollFunc2 kind:function(thumb,size=0x2) addr:0x021ac088
+WifiNoteFriendList_ScrollFunction0 kind:function(thumb,size=0x2) addr:0x021ac084
+WifiNoteFriendList_ScrollFunction2 kind:function(thumb,size=0x2) addr:0x021ac088
 WifiNoteFriendList_RequestScroll kind:function(thumb,size=0x12) addr:0x021ac08c
 WifiNoteFriendList_StartMessage kind:function(thumb,size=0xc0) addr:0x021ac0a0
 WifiNoteFriendList_IsMessageDone kind:function(thumb,size=0x1e) addr:0x021ac160
@@ -100,8 +100,8 @@ WifiNoteListArea_Clear kind:function(thumb,size=0x8a) addr:0x021ac3e8
 WifiNoteListArea_DeleteActors kind:function(thumb,size=0x2e) addr:0x021ac474
 WifiNoteListArea_DrawFriend kind:function(thumb,size=0x110) addr:0x021ac4a4
 WifiNoteListArea_DrawFrame kind:function(thumb,size=0x74) addr:0x021ac5b4
-WifiNoteCodeIn_Main kind:function(thumb,size=0x19c) addr:0x021ac628
-WifiNoteCodeIn_CreateNameParam kind:function(thumb,size=0x84) addr:0x021ac7c4
+WifiNoteCodeInput_Main kind:function(thumb,size=0x19c) addr:0x021ac628
+WifiNoteCodeInput_CreateNameParam kind:function(thumb,size=0x84) addr:0x021ac7c4
 WifiNoteMyCode_Init kind:function(thumb,size=0x8) addr:0x021ac848
 WifiNoteMyCode_Main kind:function(thumb,size=0xf8) addr:0x021ac850
 WifiNoteMyCode_Exit kind:function(thumb,size=0x8) addr:0x021ac948
@@ -142,7 +142,7 @@ WifiNoteInfoArea_HideWindows kind:function(thumb,size=0x3c) addr:0x021ad954
 WifiNoteInfoArea_Hide kind:function(thumb,size=0x20) addr:0x021ad990
 WifiNote_ClearScreenArea kind:function(thumb,size=0x3c) addr:0x021ad9b0
 WifiNoteFriendInfo_Print kind:function(thumb,size=0x4c) addr:0x021ad9ec
-WifiNote_StrToFriendKey kind:function(thumb,size=0x70) addr:0x021ada38
+WifiNote_StringToFriendKey kind:function(thumb,size=0x70) addr:0x021ada38
 WifiNote_IsNextPressed kind:function(thumb,size=0x36) addr:0x021adaa8
 WifiNoteDraw_InitBlink kind:function(thumb,size=0x50) addr:0x021adae0
 WifiNoteDraw_ExitBlink kind:function(thumb,size=0x18) addr:0x021adb30
@@ -199,7 +199,7 @@ WIFI_NOTE_PROC_FUNCTIONS kind:data(any) addr:0x021ae07c ambiguous
 data_ov204_021ae048 kind:data(any) addr:0x021ae088
 data_ov204_021ae058 kind:data(any) addr:0x021ae098
 sWifiNoteFriendListMenu kind:data(any) addr:0x021ae0ac
-sWifiNoteFriendListPos kind:data(any) addr:0x021ae0ec
+sWifiNoteFriendListPosition kind:data(any) addr:0x021ae0ec
 sWifiNoteBGSetups kind:data(any) addr:0x021ae13c
 sWifiNoteFriendListScrollFuncs kind:data(any) addr:0x021ae1e0
 sWifiNoteSurfaceSetup kind:data(any) addr:0x021ae1f0

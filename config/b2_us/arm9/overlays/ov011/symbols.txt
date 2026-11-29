@@ -2651,7 +2651,7 @@ data_ov011_0218b9c8 kind:data(any) addr:0x0218b9c8
 data_ov011_0218b9e4 kind:data(any) addr:0x0218b9e4
 sNetDevWifiWork kind:bss addr:0x0218ba00
 _dWork kind:bss addr:0x0218ba04
-pDwcRapWork kind:bss addr:0x0218ba08
+pDwcWrapperWork kind:bss addr:0x0218ba08
 sSendFailed kind:bss addr:0x0218ba0c
 CPSMode kind:bss addr:0x0218ba18
 CPSNetMask kind:bss addr:0x0218ba1c

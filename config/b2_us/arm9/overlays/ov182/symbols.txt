@@ -1,8 +1,8 @@
-DwcRapUtil_StartUtility kind:function(thumb,size=0x54) addr:0x021a4920
-DwcRapUtil_ProcInit kind:function(thumb,size=0x24) addr:0x021a4974
-DwcRapUtil_ProcMain kind:function(thumb,size=0xc) addr:0x021a4998
-DwcRapUtil_ResetProcExit kind:function(thumb,size=0xc) addr:0x021a49a4
-DwcRapUtil_ProcExit kind:function(thumb,size=0x20) addr:0x021a49b0
+DwcWrapperUtil_StartUtility kind:function(thumb,size=0x54) addr:0x021a4920
+DwcWrapperUtil_ProcInit kind:function(thumb,size=0x24) addr:0x021a4974
+DwcWrapperUtil_ProcMain kind:function(thumb,size=0xc) addr:0x021a4998
+DwcWrapperUtil_ResetProcExit kind:function(thumb,size=0xc) addr:0x021a49a4
+DwcWrapperUtil_ProcExit kind:function(thumb,size=0x20) addr:0x021a49b0
 AOSS_MALLOC kind:function(thumb,size=0x10) addr:0x021a49d0
 AOSS_FREE kind:function(thumb,size=0x10) addr:0x021a49e0
 AOSSi_Init kind:function(thumb,size=0xf0) addr:0x021a49f0

@@ -7,10 +7,10 @@
 
 // The objects of the Wi-Fi Club's 2D map, named after the ROM's "wf2dmap_obj.c"
 
-struct WF2DMAP_OBJWK {
+struct WIFI_2D_MAP_OBJWK {
     BOOL used;
-    WF2DMAP_POS pos;
-    WF2DMAP_POS lastPos;
+    WIFI_2D_MAP_POSITION pos;
+    WIFI_2D_MAP_POSITION lastPos;
     u16 playId;
     u16 charaId;
     u16 frame;
@@ -20,114 +20,115 @@ struct WF2DMAP_OBJWK {
     u16 statusFrame;
 };
 
-struct WF2DMAP_OBJSYS {
-    WF2DMAP_OBJWK *wk;
+struct WIFI_2D_MAP_OBJSYS {
+    WIFI_2D_MAP_OBJWK *wk;
     u32 num;
 };
 
 typedef struct {
     s8 x;
     s8 y;
-} WF2DMAP_OBJWAYPOS;
+} WIFI_2D_MAP_OBJWAYPOS;
 
-static WF2DMAP_OBJWK *WF2DMAP_OBJSysCleanWkGet(WF2DMAP_OBJSYS *sys);
-static void WF2DMAP_OBJWkCmdSet(WF2DMAP_OBJWK *wk, const WF2DMAP_ACTCMD *act);
-static void WF2DMAP_OBJWkMain(WF2DMAP_OBJWK *wk);
-static void WF2DMAP_OBJWkStInit_None(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_Turn(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_Walk(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_Run(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_Busy(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_WallWalk(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_SlowWalk(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_Walk4(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_StayWalk2(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_StayWalk4(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_StayWalk8(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static void WF2DMAP_OBJWkStInit_StayWalk16(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way);
-static BOOL WF2DMAP_OBJWkStMain_None(WF2DMAP_OBJWK *wk);
-static BOOL WF2DMAP_OBJWkStMain_Turn(WF2DMAP_OBJWK *wk);
-static BOOL WF2DMAP_OBJWkStMain_Walk(WF2DMAP_OBJWK *wk);
-static BOOL WF2DMAP_OBJWkStMain_Run(WF2DMAP_OBJWK *wk);
-static BOOL WF2DMAP_OBJWkStMain_Busy(WF2DMAP_OBJWK *wk);
-static BOOL WF2DMAP_OBJWkStMain_WallWalk(WF2DMAP_OBJWK *wk);
-static BOOL WF2DMAP_OBJWkStMain_StayWalk(WF2DMAP_OBJWK *wk);
-static WF2DMAP_POS WF2DMAP_OBJWayPosGet(WF2DMAP_POS pos, u32 way);
-static BOOL WF2DMAP_OBJWkFrameCount(WF2DMAP_OBJWK *wk);
-static void WF2DMAP_OBJWkStEnd(WF2DMAP_OBJWK *wk);
+static WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemCleanWorkGet(WIFI_2D_MAP_OBJSYS *sys);
+static void Wifi2DMap_OBJWorkCommandSet(WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_ACTCMD *act);
+static void Wifi2DMap_OBJWorkMain(WIFI_2D_MAP_OBJWK *wk);
+static void Wifi2DMap_OBJWorkStInit_None(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_Turn(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_Walk(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_Run(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_Busy(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_WallWalk(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_SlowWalk(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_Walk4(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_StayWalk2(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_StayWalk4(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_StayWalk8(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static void Wifi2DMap_OBJWorkStInit_StayWalk16(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way);
+static BOOL Wifi2DMap_OBJWorkStMain_None(WIFI_2D_MAP_OBJWK *wk);
+static BOOL Wifi2DMap_OBJWorkStMain_Turn(WIFI_2D_MAP_OBJWK *wk);
+static BOOL Wifi2DMap_OBJWorkStMain_Walk(WIFI_2D_MAP_OBJWK *wk);
+static BOOL Wifi2DMap_OBJWorkStMain_Run(WIFI_2D_MAP_OBJWK *wk);
+static BOOL Wifi2DMap_OBJWorkStMain_Busy(WIFI_2D_MAP_OBJWK *wk);
+static BOOL Wifi2DMap_OBJWorkStMain_WallWalk(WIFI_2D_MAP_OBJWK *wk);
+static BOOL Wifi2DMap_OBJWorkStMain_StayWalk(WIFI_2D_MAP_OBJWK *wk);
+static WIFI_2D_MAP_POSITION Wifi2DMap_OBJWayPositionGet(WIFI_2D_MAP_POSITION pos, u32 way);
+static BOOL Wifi2DMap_OBJWorkFrameCount(WIFI_2D_MAP_OBJWK *wk);
+static void Wifi2DMap_OBJWorkStEnd(WIFI_2D_MAP_OBJWK *wk);
 
-static const u8 sWF2DMAP_OBJRetWay[WF2DMAP_WAY_NUM] = {
-    WF2DMAP_WAY_DOWN,
-    WF2DMAP_WAY_UP,
-    WF2DMAP_WAY_RIGHT,
-    WF2DMAP_WAY_LEFT,
+static const u8 sWifi2DMap_OBJRetWay[WIFI_2D_MAP_WAY_NUMBER] = {
+    WIFI_2D_MAP_WAY_DOWN,
+    WIFI_2D_MAP_WAY_UP,
+    WIFI_2D_MAP_WAY_RIGHT,
+    WIFI_2D_MAP_WAY_LEFT,
 };
 
-static const WF2DMAP_OBJWAYPOS sWF2DMAP_OBJWayPos[WF2DMAP_WAY_NUM] = {
-    { 0, -WF2DMAP_GRID_SIZE },
-    { 0, WF2DMAP_GRID_SIZE },
-    { -WF2DMAP_GRID_SIZE, 0 },
-    { WF2DMAP_GRID_SIZE, 0 },
+static const WIFI_2D_MAP_OBJWAYPOS sWifi2DMap_OBJWayPosition[WIFI_2D_MAP_WAY_NUMBER] = {
+    { 0, -WIFI_2D_MAP_GRID_SIZE },
+    { 0, WIFI_2D_MAP_GRID_SIZE },
+    { -WIFI_2D_MAP_GRID_SIZE, 0 },
+    { WIFI_2D_MAP_GRID_SIZE, 0 },
 };
 
-static void (*const sWF2DMAP_OBJStInitFuncs[WF2DMAP_OBJST_NUM])(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) = {
-    WF2DMAP_OBJWkStInit_None,      WF2DMAP_OBJWkStInit_Turn,      WF2DMAP_OBJWkStInit_Walk,
-    WF2DMAP_OBJWkStInit_Run,       WF2DMAP_OBJWkStInit_Busy,      WF2DMAP_OBJWkStInit_WallWalk,
-    WF2DMAP_OBJWkStInit_SlowWalk,  WF2DMAP_OBJWkStInit_Walk4,     WF2DMAP_OBJWkStInit_StayWalk2,
-    WF2DMAP_OBJWkStInit_StayWalk4, WF2DMAP_OBJWkStInit_StayWalk8, WF2DMAP_OBJWkStInit_StayWalk16,
+static void (*const sWifi2DMap_OBJStInitFuncs[WIFI_2D_MAP_OBJST_NUMBER])(WIFI_2D_MAP_OBJWK *wk,
+                                                                         WIFI_2D_MAP_POSITION pos, u32 way) = {
+    Wifi2DMap_OBJWorkStInit_None,      Wifi2DMap_OBJWorkStInit_Turn,      Wifi2DMap_OBJWorkStInit_Walk,
+    Wifi2DMap_OBJWorkStInit_Run,       Wifi2DMap_OBJWorkStInit_Busy,      Wifi2DMap_OBJWorkStInit_WallWalk,
+    Wifi2DMap_OBJWorkStInit_SlowWalk,  Wifi2DMap_OBJWorkStInit_Walk4,     Wifi2DMap_OBJWorkStInit_StayWalk2,
+    Wifi2DMap_OBJWorkStInit_StayWalk4, Wifi2DMap_OBJWorkStInit_StayWalk8, Wifi2DMap_OBJWorkStInit_StayWalk16,
 };
 
 // Each returns TRUE when the state is over
-static BOOL (*const sWF2DMAP_OBJStMainFuncs[WF2DMAP_OBJST_NUM])(WF2DMAP_OBJWK *wk) = {
-    WF2DMAP_OBJWkStMain_None,     WF2DMAP_OBJWkStMain_Turn,     WF2DMAP_OBJWkStMain_Walk,
-    WF2DMAP_OBJWkStMain_Run,      WF2DMAP_OBJWkStMain_Busy,     WF2DMAP_OBJWkStMain_WallWalk,
-    WF2DMAP_OBJWkStMain_Walk,     WF2DMAP_OBJWkStMain_Walk,     WF2DMAP_OBJWkStMain_StayWalk,
-    WF2DMAP_OBJWkStMain_StayWalk, WF2DMAP_OBJWkStMain_StayWalk, WF2DMAP_OBJWkStMain_StayWalk,
+static BOOL (*const sWifi2DMap_OBJStMainFuncs[WIFI_2D_MAP_OBJST_NUMBER])(WIFI_2D_MAP_OBJWK *wk) = {
+    Wifi2DMap_OBJWorkStMain_None,     Wifi2DMap_OBJWorkStMain_Turn,     Wifi2DMap_OBJWorkStMain_Walk,
+    Wifi2DMap_OBJWorkStMain_Run,      Wifi2DMap_OBJWorkStMain_Busy,     Wifi2DMap_OBJWorkStMain_WallWalk,
+    Wifi2DMap_OBJWorkStMain_Walk,     Wifi2DMap_OBJWorkStMain_Walk,     Wifi2DMap_OBJWorkStMain_StayWalk,
+    Wifi2DMap_OBJWorkStMain_StayWalk, Wifi2DMap_OBJWorkStMain_StayWalk, Wifi2DMap_OBJWorkStMain_StayWalk,
 };
 
-WF2DMAP_OBJSYS *WF2DMAP_OBJSysInit(u32 objNum, u32 heapId) {
-    WF2DMAP_OBJSYS *sys;
+WIFI_2D_MAP_OBJSYS *Wifi2DMap_OBJSystemInit(u32 objNumber, u32 heapId) {
+    WIFI_2D_MAP_OBJSYS *sys;
 
-    sys = GFL_HeapAllocate(heapId, sizeof(WF2DMAP_OBJSYS), TRUE, "wf2dmap_obj.c", 128);
-    sys->num = objNum;
-    sys->wk = GFL_HeapAllocate(heapId, sizeof(WF2DMAP_OBJWK) * sys->num, TRUE, "wf2dmap_obj.c", 133);
+    sys = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_OBJSYS), TRUE, "wf2dmap_obj.c", 128);
+    sys->num = objNumber;
+    sys->wk = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_OBJWK) * sys->num, TRUE, "wf2dmap_obj.c", 133);
     return sys;
 }
 
-void WF2DMAP_OBJSysExit(WF2DMAP_OBJSYS *sys) {
+void Wifi2DMap_OBJSystemExit(WIFI_2D_MAP_OBJSYS *sys) {
     GFL_HeapFree(sys->wk);
     GFL_HeapFree(sys);
 }
 
-void WF2DMAP_OBJSysCmdSet(WF2DMAP_OBJSYS *sys, const WF2DMAP_ACTCMD *act) {
-    WF2DMAP_OBJWK *wk;
+void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_ACTCMD *act) {
+    WIFI_2D_MAP_OBJWK *wk;
 
-    wk = WF2DMAP_OBJWkGet(sys, act->playId);
-    WF2DMAP_OBJWkCmdSet(wk, act);
+    wk = Wifi2DMap_OBJWorkGet(sys, act->playId);
+    Wifi2DMap_OBJWorkCommandSet(wk, act);
 }
 
-void WF2DMAP_OBJSysMain(WF2DMAP_OBJSYS *sys) {
+void Wifi2DMap_OBJSystemMain(WIFI_2D_MAP_OBJSYS *sys) {
     u32 i;
     u32 num;
-    WF2DMAP_OBJWK *wk;
+    WIFI_2D_MAP_OBJWK *wk;
 
-    num = WF2DMAP_OBJSysObjNumGet(sys);
+    num = Wifi2DMap_OBJSystemObjNumberGet(sys);
     for (i = 0; i < num; i++) {
-        wk = WF2DMAP_OBJWkIdxGet(sys, i);
+        wk = Wifi2DMap_OBJWorkIdxGet(sys, i);
         if (wk != NULL) {
-            WF2DMAP_OBJWkMain(wk);
+            Wifi2DMap_OBJWorkMain(wk);
         }
     }
 }
 
-u32 WF2DMAP_OBJSysObjNumGet(const WF2DMAP_OBJSYS *sys) {
+u32 Wifi2DMap_OBJSystemObjNumberGet(const WIFI_2D_MAP_OBJSYS *sys) {
     return sys->num;
 }
 
-WF2DMAP_OBJWK *WF2DMAP_OBJWkNew(WF2DMAP_OBJSYS *sys, const WF2DMAP_OBJDATA *data) {
-    WF2DMAP_OBJWK *wk;
+WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkNew(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_OBJDATA *data) {
+    WIFI_2D_MAP_OBJWK *wk;
 
-    wk = WF2DMAP_OBJSysCleanWkGet(sys);
+    wk = Wifi2DMap_OBJSystemCleanWorkGet(sys);
     wk->pos.x = data->x;
     wk->pos.y = data->y;
     wk->lastPos.x = data->x;
@@ -140,11 +141,11 @@ WF2DMAP_OBJWK *WF2DMAP_OBJWkNew(WF2DMAP_OBJSYS *sys, const WF2DMAP_OBJDATA *data
     return wk;
 }
 
-void WF2DMAP_OBJWkDel(WF2DMAP_OBJWK *wk) {
-    MI_CpuFill8(wk, 0, sizeof(WF2DMAP_OBJWK));
+void Wifi2DMap_OBJWorkDel(WIFI_2D_MAP_OBJWK *wk) {
+    MI_CpuFill8(wk, 0, sizeof(WIFI_2D_MAP_OBJWK));
 }
 
-WF2DMAP_OBJWK *WF2DMAP_OBJWkGet(WF2DMAP_OBJSYS *sys, u16 playId) {
+WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkGet(WIFI_2D_MAP_OBJSYS *sys, u16 playId) {
     int i;
 
     for (i = 0; i < sys->num; i++) {
@@ -157,111 +158,111 @@ WF2DMAP_OBJWK *WF2DMAP_OBJWkGet(WF2DMAP_OBJSYS *sys, u16 playId) {
     return NULL;
 }
 
-WF2DMAP_OBJWK *WF2DMAP_OBJWkIdxGet(WF2DMAP_OBJSYS *sys, u16 index) {
+WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkIdxGet(WIFI_2D_MAP_OBJSYS *sys, u16 index) {
     if (sys->wk[index].used == TRUE) {
         return &sys->wk[index];
     }
     return NULL;
 }
 
-const WF2DMAP_OBJWK *WF2DMAP_OBJWkConstGet(const WF2DMAP_OBJSYS *sys, u16 playId) {
-    return WF2DMAP_OBJWkGet((WF2DMAP_OBJSYS *)sys, playId);
+const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkConstGet(const WIFI_2D_MAP_OBJSYS *sys, u16 playId) {
+    return Wifi2DMap_OBJWorkGet((WIFI_2D_MAP_OBJSYS *)sys, playId);
 }
 
-const WF2DMAP_OBJWK *WF2DMAP_OBJWkConstIdxGet(const WF2DMAP_OBJSYS *sys, u16 index) {
-    return WF2DMAP_OBJWkIdxGet((WF2DMAP_OBJSYS *)sys, index);
+const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkConstIdxGet(const WIFI_2D_MAP_OBJSYS *sys, u16 index) {
+    return Wifi2DMap_OBJWorkIdxGet((WIFI_2D_MAP_OBJSYS *)sys, index);
 }
 
-s32 WF2DMAP_OBJWkDataGet(const WF2DMAP_OBJWK *wk, u32 id) {
+s32 Wifi2DMap_OBJWorkDataGet(const WIFI_2D_MAP_OBJWK *wk, u32 id) {
     s32 data;
 
     switch (id) {
-    case WF2DMAP_OBJPM_X:
+    case WIFI_2D_MAP_OBJPM_X:
         data = wk->pos.x;
         break;
-    case WF2DMAP_OBJPM_Y:
+    case WIFI_2D_MAP_OBJPM_Y:
         data = wk->pos.y;
         break;
-    case WF2DMAP_OBJPM_LX:
+    case WIFI_2D_MAP_OBJPM_LX:
         data = wk->lastPos.x;
         break;
-    case WF2DMAP_OBJPM_LY:
+    case WIFI_2D_MAP_OBJPM_LY:
         data = wk->lastPos.y;
         break;
-    case WF2DMAP_OBJPM_PLID:
+    case WIFI_2D_MAP_OBJPM_PLID:
         data = wk->playId;
         break;
-    case WF2DMAP_OBJPM_ST:
+    case WIFI_2D_MAP_OBJPM_ST:
         data = wk->status;
         break;
-    case WF2DMAP_OBJPM_WAY:
+    case WIFI_2D_MAP_OBJPM_WAY:
         data = wk->way;
         break;
-    case WF2DMAP_OBJPM_CHARA:
+    case WIFI_2D_MAP_OBJPM_CHARACTER:
         data = wk->charaId;
         break;
-    case WF2DMAP_OBJPM_FRAME:
+    case WIFI_2D_MAP_OBJPM_FRAME:
         data = wk->frame;
         break;
-    case WF2DMAP_OBJPM_ENDFRAME:
+    case WIFI_2D_MAP_OBJPM_ENDFRAME:
         data = wk->endFrame;
         break;
-    case WF2DMAP_OBJPM_STFRAME:
+    case WIFI_2D_MAP_OBJPM_STFRAME:
         data = wk->statusFrame;
         break;
     }
     return data;
 }
 
-void WF2DMAP_OBJWkDataSet(WF2DMAP_OBJWK *wk, u32 id, s32 data) {
+void Wifi2DMap_OBJWorkDataSet(WIFI_2D_MAP_OBJWK *wk, u32 id, s32 data) {
     switch (id) {
-    case WF2DMAP_OBJPM_X:
+    case WIFI_2D_MAP_OBJPM_X:
         wk->pos.x = data;
         break;
-    case WF2DMAP_OBJPM_Y:
+    case WIFI_2D_MAP_OBJPM_Y:
         wk->pos.y = data;
         break;
-    case WF2DMAP_OBJPM_LX:
+    case WIFI_2D_MAP_OBJPM_LX:
         wk->lastPos.x = data;
         break;
-    case WF2DMAP_OBJPM_LY:
+    case WIFI_2D_MAP_OBJPM_LY:
         wk->lastPos.y = data;
         break;
-    case WF2DMAP_OBJPM_PLID:
+    case WIFI_2D_MAP_OBJPM_PLID:
         wk->playId = data;
         break;
-    case WF2DMAP_OBJPM_ST:
+    case WIFI_2D_MAP_OBJPM_ST:
         wk->status = data;
         break;
-    case WF2DMAP_OBJPM_WAY:
+    case WIFI_2D_MAP_OBJPM_WAY:
         wk->way = data;
         break;
-    case WF2DMAP_OBJPM_CHARA:
+    case WIFI_2D_MAP_OBJPM_CHARACTER:
         wk->charaId = data;
         break;
-    case WF2DMAP_OBJPM_FRAME:
+    case WIFI_2D_MAP_OBJPM_FRAME:
         wk->frame = data;
         break;
-    case WF2DMAP_OBJPM_ENDFRAME:
+    case WIFI_2D_MAP_OBJPM_ENDFRAME:
         wk->endFrame = data;
         break;
-    case WF2DMAP_OBJPM_STFRAME:
+    case WIFI_2D_MAP_OBJPM_STFRAME:
         wk->statusFrame = data;
         break;
     }
 }
 
-WF2DMAP_POS WF2DMAP_OBJToolWayPosGet(WF2DMAP_POS pos, u32 way) {
-    pos.x += sWF2DMAP_OBJWayPos[way].x;
-    pos.y += sWF2DMAP_OBJWayPos[way].y;
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJToolWayPositionGet(WIFI_2D_MAP_POSITION pos, u32 way) {
+    pos.x += sWifi2DMap_OBJWayPosition[way].x;
+    pos.y += sWifi2DMap_OBJWayPosition[way].y;
     return pos;
 }
 
-u32 WF2DMAP_OBJToolRetWayGet(u32 way) {
-    return sWF2DMAP_OBJRetWay[way];
+u32 Wifi2DMap_OBJToolRetWayGet(u32 way) {
+    return sWifi2DMap_OBJRetWay[way];
 }
 
-static WF2DMAP_OBJWK *WF2DMAP_OBJSysCleanWkGet(WF2DMAP_OBJSYS *sys) {
+static WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemCleanWorkGet(WIFI_2D_MAP_OBJSYS *sys) {
     int i;
 
     for (i = 0; i < sys->num; i++) {
@@ -272,24 +273,24 @@ static WF2DMAP_OBJWK *WF2DMAP_OBJSysCleanWkGet(WF2DMAP_OBJSYS *sys) {
     return NULL;
 }
 
-WF2DMAP_POS WF2DMAP_OBJWkMatrixGet(const WF2DMAP_OBJWK *wk) {
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkMatrixGet(const WIFI_2D_MAP_OBJWK *wk) {
     return wk->pos;
 }
 
-WF2DMAP_POS WF2DMAP_OBJWkLastMatrixGet(const WF2DMAP_OBJWK *wk) {
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkLastMatrixGet(const WIFI_2D_MAP_OBJWK *wk) {
     return wk->lastPos;
 }
 
-WF2DMAP_POS WF2DMAP_OBJWkFrameMatrixGet(const WF2DMAP_OBJWK *wk) {
-    WF2DMAP_POS pos;
-    WF2DMAP_POS lastPos;
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkFrameMatrixGet(const WIFI_2D_MAP_OBJWK *wk) {
+    WIFI_2D_MAP_POSITION pos;
+    WIFI_2D_MAP_POSITION lastPos;
     s32 frame;
     s32 endFrame;
 
-    frame = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_FRAME);
-    endFrame = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ENDFRAME);
-    pos = WF2DMAP_OBJWkMatrixGet(wk);
-    lastPos = WF2DMAP_OBJWkLastMatrixGet(wk);
+    frame = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_FRAME);
+    endFrame = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME);
+    pos = Wifi2DMap_OBJWorkMatrixGet(wk);
+    lastPos = Wifi2DMap_OBJWorkLastMatrixGet(wk);
 
     pos.x -= lastPos.x;
     pos.y -= lastPos.y;
@@ -305,38 +306,39 @@ WF2DMAP_POS WF2DMAP_OBJWkFrameMatrixGet(const WF2DMAP_OBJWK *wk) {
     return pos;
 }
 
-void WF2DMAP_OBJWkMatrixSet(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos) {
+void Wifi2DMap_OBJWorkMatrixSet(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos) {
     wk->pos = pos;
 }
 
-void WF2DMAP_OBJWkLastMatrixSet(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos) {
+void Wifi2DMap_OBJWorkLastMatrixSet(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos) {
     wk->lastPos = pos;
 }
 
-const WF2DMAP_OBJWK *WF2DMAP_OBJSysHitCheck(const WF2DMAP_OBJWK *wk, const WF2DMAP_OBJSYS *sys, u32 way) {
-    WF2DMAP_POS pos;
-    WF2DMAP_POS objPos;
-    const WF2DMAP_OBJWK *obj;
+const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_OBJSYS *sys,
+                                                     u32 way) {
+    WIFI_2D_MAP_POSITION pos;
+    WIFI_2D_MAP_POSITION objPos;
+    const WIFI_2D_MAP_OBJWK *obj;
     u32 num;
     s32 playId;
     s32 objPlayId;
     int i;
 
-    pos = WF2DMAP_OBJWkMatrixGet(wk);
-    pos = WF2DMAP_OBJToolWayPosGet(pos, way);
-    playId = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_PLID);
-    num = WF2DMAP_OBJSysObjNumGet(sys);
+    pos = Wifi2DMap_OBJWorkMatrixGet(wk);
+    pos = Wifi2DMap_OBJToolWayPositionGet(pos, way);
+    playId = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_PLID);
+    num = Wifi2DMap_OBJSystemObjNumberGet(sys);
 
     for (i = 0; i < num; i++) {
-        obj = WF2DMAP_OBJWkConstIdxGet(sys, i);
+        obj = Wifi2DMap_OBJWorkConstIdxGet(sys, i);
         if (obj != NULL) {
-            objPlayId = WF2DMAP_OBJWkDataGet(obj, WF2DMAP_OBJPM_PLID);
+            objPlayId = Wifi2DMap_OBJWorkDataGet(obj, WIFI_2D_MAP_OBJPM_PLID);
             if (objPlayId != playId) {
-                objPos = WF2DMAP_OBJWkMatrixGet(obj);
+                objPos = Wifi2DMap_OBJWorkMatrixGet(obj);
                 if (objPos.x == pos.x && objPos.y == pos.y) {
                     return obj;
                 }
-                objPos = WF2DMAP_OBJWkLastMatrixGet(obj);
+                objPos = Wifi2DMap_OBJWorkLastMatrixGet(obj);
                 if (objPos.x == pos.x && objPos.y == pos.y) {
                     return obj;
                 }
@@ -346,198 +348,198 @@ const WF2DMAP_OBJWK *WF2DMAP_OBJSysHitCheck(const WF2DMAP_OBJWK *wk, const WF2DM
     return NULL;
 }
 
-static void WF2DMAP_OBJWkCmdSet(WF2DMAP_OBJWK *wk, const WF2DMAP_ACTCMD *act) {
-    sWF2DMAP_OBJStInitFuncs[act->cmd](wk, act->pos, act->way);
+static void Wifi2DMap_OBJWorkCommandSet(WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_ACTCMD *act) {
+    sWifi2DMap_OBJStInitFuncs[act->cmd](wk, act->pos, act->way);
     wk->statusFrame = 0;
 }
 
-static void WF2DMAP_OBJWkMain(WF2DMAP_OBJWK *wk) {
+static void Wifi2DMap_OBJWorkMain(WIFI_2D_MAP_OBJWK *wk) {
     s32 status;
     BOOL end;
 
-    status = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ST);
-    end = sWF2DMAP_OBJStMainFuncs[status](wk);
+    status = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ST);
+    end = sWifi2DMap_OBJStMainFuncs[status](wk);
     wk->statusFrame++;
     if (end == TRUE) {
-        WF2DMAP_OBJWkStEnd(wk);
+        Wifi2DMap_OBJWorkStEnd(wk);
         wk->statusFrame = 0;
     }
 }
 
-static void WF2DMAP_OBJWkStInit_None(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_NONE);
+static void Wifi2DMap_OBJWorkStInit_None(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_NONE);
 }
 
-static void WF2DMAP_OBJWkStInit_Turn(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_TURN);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 2);
+static void Wifi2DMap_OBJWorkStInit_Turn(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_TURN);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 2);
 }
 
-static void WF2DMAP_OBJWkStInit_Walk(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_POS wayPos;
+static void Wifi2DMap_OBJWorkStInit_Walk(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    WIFI_2D_MAP_POSITION wayPosition;
 
-    wayPos = WF2DMAP_OBJWayPosGet(pos, way);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, wayPos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_WALK);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 8);
+    wayPosition = Wifi2DMap_OBJWayPositionGet(pos, way);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, wayPosition);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_WALK);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 8);
 }
 
-static void WF2DMAP_OBJWkStInit_Run(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_POS wayPos;
+static void Wifi2DMap_OBJWorkStInit_Run(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    WIFI_2D_MAP_POSITION wayPosition;
 
-    wayPos = WF2DMAP_OBJWayPosGet(pos, way);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, wayPos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_RUN);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 4);
+    wayPosition = Wifi2DMap_OBJWayPositionGet(pos, way);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, wayPosition);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_RUN);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 4);
 }
 
-static void WF2DMAP_OBJWkStInit_Busy(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_BUSY);
+static void Wifi2DMap_OBJWorkStInit_Busy(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_BUSY);
 }
 
-static void WF2DMAP_OBJWkStInit_WallWalk(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_WALLWALK);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 16);
+static void Wifi2DMap_OBJWorkStInit_WallWalk(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_WALLWALK);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 16);
 }
 
-static void WF2DMAP_OBJWkStInit_SlowWalk(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_POS wayPos;
+static void Wifi2DMap_OBJWorkStInit_SlowWalk(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    WIFI_2D_MAP_POSITION wayPosition;
 
-    wayPos = WF2DMAP_OBJWayPosGet(pos, way);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, wayPos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_SLOWWALK);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 16);
+    wayPosition = Wifi2DMap_OBJWayPositionGet(pos, way);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, wayPosition);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_SLOWWALK);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 16);
 }
 
-static void WF2DMAP_OBJWkStInit_Walk4(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_POS wayPos;
+static void Wifi2DMap_OBJWorkStInit_Walk4(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    WIFI_2D_MAP_POSITION wayPosition;
 
-    wayPos = WF2DMAP_OBJWayPosGet(pos, way);
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, wayPos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_WALK4);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 4);
+    wayPosition = Wifi2DMap_OBJWayPositionGet(pos, way);
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, wayPosition);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_WALK4);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 4);
 }
 
-static void WF2DMAP_OBJWkStInit_StayWalk2(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_STAYWALK2);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 2);
+static void Wifi2DMap_OBJWorkStInit_StayWalk2(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_STAYWALK2);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 2);
 }
 
-static void WF2DMAP_OBJWkStInit_StayWalk4(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_STAYWALK4);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 4);
+static void Wifi2DMap_OBJWorkStInit_StayWalk4(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_STAYWALK4);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 4);
 }
 
-static void WF2DMAP_OBJWkStInit_StayWalk8(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_STAYWALK8);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 8);
+static void Wifi2DMap_OBJWorkStInit_StayWalk8(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_STAYWALK8);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 8);
 }
 
-static void WF2DMAP_OBJWkStInit_StayWalk16(WF2DMAP_OBJWK *wk, WF2DMAP_POS pos, u32 way) {
-    WF2DMAP_OBJWkLastMatrixSet(wk, pos);
-    WF2DMAP_OBJWkMatrixSet(wk, pos);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_WAY, way);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ST, WF2DMAP_OBJST_STAYWALK16);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, 0);
-    WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_ENDFRAME, 16);
+static void Wifi2DMap_OBJWorkStInit_StayWalk16(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos, u32 way) {
+    Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkMatrixSet(wk, pos);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_WAY, way);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ST, WIFI_2D_MAP_OBJST_STAYWALK16);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, 0);
+    Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME, 16);
 }
 
-static BOOL WF2DMAP_OBJWkStMain_None(WF2DMAP_OBJWK *wk) {
+static BOOL Wifi2DMap_OBJWorkStMain_None(WIFI_2D_MAP_OBJWK *wk) {
     return FALSE;
 }
 
-static BOOL WF2DMAP_OBJWkStMain_Turn(WF2DMAP_OBJWK *wk) {
-    return WF2DMAP_OBJWkFrameCount(wk);
+static BOOL Wifi2DMap_OBJWorkStMain_Turn(WIFI_2D_MAP_OBJWK *wk) {
+    return Wifi2DMap_OBJWorkFrameCount(wk);
 }
 
 // Arrives when the frames are over
-static BOOL WF2DMAP_OBJWkStMain_Walk(WF2DMAP_OBJWK *wk) {
+static BOOL Wifi2DMap_OBJWorkStMain_Walk(WIFI_2D_MAP_OBJWK *wk) {
     BOOL end;
-    WF2DMAP_POS pos;
+    WIFI_2D_MAP_POSITION pos;
 
-    end = WF2DMAP_OBJWkFrameCount(wk);
+    end = Wifi2DMap_OBJWorkFrameCount(wk);
     if (end == TRUE) {
-        pos = WF2DMAP_OBJWkMatrixGet(wk);
-        WF2DMAP_OBJWkLastMatrixSet(wk, pos);
+        pos = Wifi2DMap_OBJWorkMatrixGet(wk);
+        Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
     }
     return end;
 }
 
-static BOOL WF2DMAP_OBJWkStMain_Run(WF2DMAP_OBJWK *wk) {
+static BOOL Wifi2DMap_OBJWorkStMain_Run(WIFI_2D_MAP_OBJWK *wk) {
     BOOL end;
-    WF2DMAP_POS pos;
+    WIFI_2D_MAP_POSITION pos;
 
-    end = WF2DMAP_OBJWkFrameCount(wk);
+    end = Wifi2DMap_OBJWorkFrameCount(wk);
     if (end == TRUE) {
-        pos = WF2DMAP_OBJWkMatrixGet(wk);
-        WF2DMAP_OBJWkLastMatrixSet(wk, pos);
+        pos = Wifi2DMap_OBJWorkMatrixGet(wk);
+        Wifi2DMap_OBJWorkLastMatrixSet(wk, pos);
     }
     return end;
 }
 
-static BOOL WF2DMAP_OBJWkStMain_Busy(WF2DMAP_OBJWK *wk) {
+static BOOL Wifi2DMap_OBJWorkStMain_Busy(WIFI_2D_MAP_OBJWK *wk) {
     return FALSE;
 }
 
-static BOOL WF2DMAP_OBJWkStMain_WallWalk(WF2DMAP_OBJWK *wk) {
-    return WF2DMAP_OBJWkFrameCount(wk);
+static BOOL Wifi2DMap_OBJWorkStMain_WallWalk(WIFI_2D_MAP_OBJWK *wk) {
+    return Wifi2DMap_OBJWorkFrameCount(wk);
 }
 
-static BOOL WF2DMAP_OBJWkStMain_StayWalk(WF2DMAP_OBJWK *wk) {
-    return WF2DMAP_OBJWkFrameCount(wk);
+static BOOL Wifi2DMap_OBJWorkStMain_StayWalk(WIFI_2D_MAP_OBJWK *wk) {
+    return Wifi2DMap_OBJWorkFrameCount(wk);
 }
 
-static WF2DMAP_POS WF2DMAP_OBJWayPosGet(WF2DMAP_POS pos, u32 way) {
-    return WF2DMAP_OBJToolWayPosGet(pos, way);
+static WIFI_2D_MAP_POSITION Wifi2DMap_OBJWayPositionGet(WIFI_2D_MAP_POSITION pos, u32 way) {
+    return Wifi2DMap_OBJToolWayPositionGet(pos, way);
 }
 
 // Returns TRUE at the state's last frame
-static BOOL WF2DMAP_OBJWkFrameCount(WF2DMAP_OBJWK *wk) {
+static BOOL Wifi2DMap_OBJWorkFrameCount(WIFI_2D_MAP_OBJWK *wk) {
     s32 frame;
     s32 endFrame;
 
-    frame = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_FRAME);
-    endFrame = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ENDFRAME);
+    frame = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_FRAME);
+    endFrame = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ENDFRAME);
     if (frame < endFrame) {
-        WF2DMAP_OBJWkDataSet(wk, WF2DMAP_OBJPM_FRAME, frame + 1);
+        Wifi2DMap_OBJWorkDataSet(wk, WIFI_2D_MAP_OBJPM_FRAME, frame + 1);
         if (frame + 1 < endFrame) {
             return FALSE;
         }
@@ -546,11 +548,11 @@ static BOOL WF2DMAP_OBJWkFrameCount(WF2DMAP_OBJWK *wk) {
 }
 
 // Stands where it is
-static void WF2DMAP_OBJWkStEnd(WF2DMAP_OBJWK *wk) {
-    WF2DMAP_POS pos;
+static void Wifi2DMap_OBJWorkStEnd(WIFI_2D_MAP_OBJWK *wk) {
+    WIFI_2D_MAP_POSITION pos;
     s32 way;
 
-    pos = WF2DMAP_OBJWkMatrixGet(wk);
-    way = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_WAY);
-    WF2DMAP_OBJWkStInit_None(wk, pos, way);
+    pos = Wifi2DMap_OBJWorkMatrixGet(wk);
+    way = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_WAY);
+    Wifi2DMap_OBJWorkStInit_None(wk, pos, way);
 }

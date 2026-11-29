@@ -8,155 +8,173 @@
 // file: it is named after the older games' wf2dmap_judge.c
 
 // How long an object has to stand before it walks against a wall
-#define WF2DMAP_JUDGE_WALLWALK_FRAME 8
+#define WIFI_2D_MAP_JUDGE_WALLWALK_FRAME 8
 
-static BOOL WF2DMAP_JUDGESysNoneJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysTurnJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysRunJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                     const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysBusyJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysWallWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                          const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysSlowWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                          const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysStayWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                          const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act);
-static BOOL WF2DMAP_JUDGESysMapHitCheck(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys, u32 way);
-static BOOL WF2DMAP_JUDGESysObjHitCheck(const WF2DMAP_OBJWK *wk, const WF2DMAP_OBJSYS *objSys, u32 way);
-static void WF2DMAP_JUDGESysActCmdSet(WF2DMAP_ACTCMD *act, const WF2DMAP_OBJWK *wk, u32 cmd, u32 playId, u32 way);
+static BOOL Wifi2DMap_JUDGESystemNoneJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemTurnJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemRunJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                          const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                          WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemBusyJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemWallWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                               const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                               WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemSlowWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                               const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                               WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemStayWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                               const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                               WIFI_2D_MAP_ACTCMD *act);
+static BOOL Wifi2DMap_JUDGESystemMapHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem, u32 way);
+static BOOL Wifi2DMap_JUDGESystemObjHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_OBJSYS *objSys, u32 way);
+static void Wifi2DMap_JUDGESystemActorCommandSet(WIFI_2D_MAP_ACTCMD *act, const WIFI_2D_MAP_OBJWK *wk, u32 cmd,
+                                                 u32 playId, u32 way);
 
 // By the request's command, a WF2DMAP_OBJST_*
-static BOOL (*const sWF2DMAP_JUDGEFuncs[WF2DMAP_OBJST_NUM])(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                                            const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req,
-                                                            WF2DMAP_ACTCMD *act) = {
-    WF2DMAP_JUDGESysNoneJudge,     WF2DMAP_JUDGESysTurnJudge,     WF2DMAP_JUDGESysWalkJudge,
-    WF2DMAP_JUDGESysRunJudge,      WF2DMAP_JUDGESysBusyJudge,     WF2DMAP_JUDGESysWallWalkJudge,
-    WF2DMAP_JUDGESysSlowWalkJudge, WF2DMAP_JUDGESysWalkJudge,     WF2DMAP_JUDGESysStayWalkJudge,
-    WF2DMAP_JUDGESysStayWalkJudge, WF2DMAP_JUDGESysStayWalkJudge, WF2DMAP_JUDGESysStayWalkJudge,
+static BOOL (*const sWifi2DMap_JUDGEFuncs[WIFI_2D_MAP_OBJST_NUMBER])(const WIFI_2D_MAP_OBJWK *wk,
+                                                                     const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                                                     const WIFI_2D_MAP_OBJSYS *objSys,
+                                                                     const WIFI_2D_MAP_REQCMD *req,
+                                                                     WIFI_2D_MAP_ACTCMD *act) = {
+    Wifi2DMap_JUDGESystemNoneJudge,     Wifi2DMap_JUDGESystemTurnJudge,     Wifi2DMap_JUDGESystemWalkJudge,
+    Wifi2DMap_JUDGESystemRunJudge,      Wifi2DMap_JUDGESystemBusyJudge,     Wifi2DMap_JUDGESystemWallWalkJudge,
+    Wifi2DMap_JUDGESystemSlowWalkJudge, Wifi2DMap_JUDGESystemWalkJudge,     Wifi2DMap_JUDGESystemStayWalkJudge,
+    Wifi2DMap_JUDGESystemStayWalkJudge, Wifi2DMap_JUDGESystemStayWalkJudge, Wifi2DMap_JUDGESystemStayWalkJudge,
 };
 
-BOOL WF2DMAP_JUDGESysCmdJudge(const WF2DMAP_MAPSYS *mapSys, const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req,
-                              WF2DMAP_ACTCMD *act) {
-    const WF2DMAP_OBJWK *wk;
+BOOL Wifi2DMap_JUDGESystemCommandJudge(const WIFI_2D_MAP_MAPSYS *mapSystem, const WIFI_2D_MAP_OBJSYS *objSys,
+                                       const WIFI_2D_MAP_REQCMD *req, WIFI_2D_MAP_ACTCMD *act) {
+    const WIFI_2D_MAP_OBJWK *wk;
 
-    wk = WF2DMAP_OBJWkConstGet(objSys, req->playId);
-    return sWF2DMAP_JUDGEFuncs[req->cmd](wk, mapSys, objSys, req, act);
+    wk = Wifi2DMap_OBJWorkConstGet(objSys, req->playId);
+    return sWifi2DMap_JUDGEFuncs[req->cmd](wk, mapSystem, objSys, req, act);
 }
 
-static BOOL WF2DMAP_JUDGESysNoneJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act) {
+static BOOL Wifi2DMap_JUDGESystemNoneJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act) {
     s32 status;
 
-    status = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ST);
-    if (status == WF2DMAP_OBJST_NONE || status == WF2DMAP_OBJST_BUSY) {
-        WF2DMAP_JUDGESysActCmdSet(act, wk, req->cmd, req->playId, req->way);
+    status = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ST);
+    if (status == WIFI_2D_MAP_OBJST_NONE || status == WIFI_2D_MAP_OBJST_BUSY) {
+        Wifi2DMap_JUDGESystemActorCommandSet(act, wk, req->cmd, req->playId, req->way);
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL WF2DMAP_JUDGESysTurnJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act) {
+static BOOL Wifi2DMap_JUDGESystemTurnJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act) {
     s32 status;
     s32 way;
 
-    status = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ST);
-    way = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_WAY);
-    if (status == WF2DMAP_OBJST_NONE && way != req->way) {
-        WF2DMAP_JUDGESysActCmdSet(act, wk, req->cmd, req->playId, req->way);
+    status = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ST);
+    way = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_WAY);
+    if (status == WIFI_2D_MAP_OBJST_NONE && way != req->way) {
+        Wifi2DMap_JUDGESystemActorCommandSet(act, wk, req->cmd, req->playId, req->way);
         return TRUE;
     }
     return FALSE;
 }
 
 // An object that has stood facing a wall for a while walks against it instead
-static BOOL WF2DMAP_JUDGESysWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act) {
+static BOOL Wifi2DMap_JUDGESystemWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act) {
     s32 status;
 
-    status = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ST);
-    if (status == WF2DMAP_OBJST_NONE) {
-        if (WF2DMAP_JUDGESysMapHitCheck(wk, mapSys, req->way) != TRUE) {
-            if (WF2DMAP_JUDGESysObjHitCheck(wk, objSys, req->way) != TRUE) {
-                WF2DMAP_JUDGESysActCmdSet(act, wk, req->cmd, req->playId, req->way);
+    status = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ST);
+    if (status == WIFI_2D_MAP_OBJST_NONE) {
+        if (Wifi2DMap_JUDGESystemMapHitCheck(wk, mapSystem, req->way) != TRUE) {
+            if (Wifi2DMap_JUDGESystemObjHitCheck(wk, objSys, req->way) != TRUE) {
+                Wifi2DMap_JUDGESystemActorCommandSet(act, wk, req->cmd, req->playId, req->way);
                 return TRUE;
             }
         }
     }
 
-    if (status == WF2DMAP_OBJST_NONE) {
-        if (WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_STFRAME) >= WF2DMAP_JUDGE_WALLWALK_FRAME) {
-            WF2DMAP_JUDGESysActCmdSet(act, wk, WF2DMAP_OBJST_WALLWALK, req->playId, req->way);
+    if (status == WIFI_2D_MAP_OBJST_NONE) {
+        if (Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_STFRAME) >= WIFI_2D_MAP_JUDGE_WALLWALK_FRAME) {
+            Wifi2DMap_JUDGESystemActorCommandSet(act, wk, WIFI_2D_MAP_OBJST_WALLWALK, req->playId, req->way);
             return TRUE;
         }
     }
     return FALSE;
 }
 
-static BOOL WF2DMAP_JUDGESysRunJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                     const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act) {
-    return WF2DMAP_JUDGESysWalkJudge(wk, mapSys, objSys, req, act);
+static BOOL Wifi2DMap_JUDGESystemRunJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                          const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                          WIFI_2D_MAP_ACTCMD *act) {
+    return Wifi2DMap_JUDGESystemWalkJudge(wk, mapSystem, objSys, req, act);
 }
 
-static BOOL WF2DMAP_JUDGESysBusyJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                      const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req, WF2DMAP_ACTCMD *act) {
+static BOOL Wifi2DMap_JUDGESystemBusyJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                           const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                           WIFI_2D_MAP_ACTCMD *act) {
     s32 status;
 
-    status = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ST);
-    if (status == WF2DMAP_OBJST_NONE) {
-        WF2DMAP_JUDGESysActCmdSet(act, wk, req->cmd, req->playId, req->way);
+    status = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ST);
+    if (status == WIFI_2D_MAP_OBJST_NONE) {
+        Wifi2DMap_JUDGESystemActorCommandSet(act, wk, req->cmd, req->playId, req->way);
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL WF2DMAP_JUDGESysWallWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                          const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req,
-                                          WF2DMAP_ACTCMD *act) {
+static BOOL Wifi2DMap_JUDGESystemWallWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                               const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                               WIFI_2D_MAP_ACTCMD *act) {
     return FALSE;
 }
 
-static BOOL WF2DMAP_JUDGESysSlowWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                          const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req,
-                                          WF2DMAP_ACTCMD *act) {
-    return WF2DMAP_JUDGESysWalkJudge(wk, mapSys, objSys, req, act);
+static BOOL Wifi2DMap_JUDGESystemSlowWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                               const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                               WIFI_2D_MAP_ACTCMD *act) {
+    return Wifi2DMap_JUDGESystemWalkJudge(wk, mapSystem, objSys, req, act);
 }
 
-static BOOL WF2DMAP_JUDGESysStayWalkJudge(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys,
-                                          const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req,
-                                          WF2DMAP_ACTCMD *act) {
+static BOOL Wifi2DMap_JUDGESystemStayWalkJudge(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                               const WIFI_2D_MAP_OBJSYS *objSys, const WIFI_2D_MAP_REQCMD *req,
+                                               WIFI_2D_MAP_ACTCMD *act) {
     s32 status;
 
-    status = WF2DMAP_OBJWkDataGet(wk, WF2DMAP_OBJPM_ST);
-    if (status == WF2DMAP_OBJST_NONE) {
-        WF2DMAP_JUDGESysActCmdSet(act, wk, req->cmd, req->playId, req->way);
+    status = Wifi2DMap_OBJWorkDataGet(wk, WIFI_2D_MAP_OBJPM_ST);
+    if (status == WIFI_2D_MAP_OBJST_NONE) {
+        Wifi2DMap_JUDGESystemActorCommandSet(act, wk, req->cmd, req->playId, req->way);
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL WF2DMAP_JUDGESysMapHitCheck(const WF2DMAP_OBJWK *wk, const WF2DMAP_MAPSYS *mapSys, u32 way) {
-    WF2DMAP_POS pos;
+static BOOL Wifi2DMap_JUDGESystemMapHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_MAPSYS *mapSystem,
+                                             u32 way) {
+    WIFI_2D_MAP_POSITION pos;
 
-    pos = WF2DMAP_OBJWkMatrixGet(wk);
-    pos = WF2DMAP_OBJToolWayPosGet(pos, way);
-    return WF2DMAP_MAPSysHitGet(mapSys, pos.x / WF2DMAP_GRID_SIZE, pos.y / WF2DMAP_GRID_SIZE);
+    pos = Wifi2DMap_OBJWorkMatrixGet(wk);
+    pos = Wifi2DMap_OBJToolWayPositionGet(pos, way);
+    return Wifi2DMap_MAPSystemHitGet(mapSystem, pos.x / WIFI_2D_MAP_GRID_SIZE, pos.y / WIFI_2D_MAP_GRID_SIZE);
 }
 
-static BOOL WF2DMAP_JUDGESysObjHitCheck(const WF2DMAP_OBJWK *wk, const WF2DMAP_OBJSYS *objSys, u32 way) {
-    if (WF2DMAP_OBJSysHitCheck(wk, objSys, way) != NULL) {
+static BOOL Wifi2DMap_JUDGESystemObjHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_OBJSYS *objSys, u32 way) {
+    if (Wifi2DMap_OBJSystemHitCheck(wk, objSys, way) != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void WF2DMAP_JUDGESysActCmdSet(WF2DMAP_ACTCMD *act, const WF2DMAP_OBJWK *wk, u32 cmd, u32 playId, u32 way) {
-    act->pos = WF2DMAP_OBJWkMatrixGet(wk);
+static void Wifi2DMap_JUDGESystemActorCommandSet(WIFI_2D_MAP_ACTCMD *act, const WIFI_2D_MAP_OBJWK *wk, u32 cmd,
+                                                 u32 playId, u32 way) {
+    act->pos = Wifi2DMap_OBJWorkMatrixGet(wk);
     act->cmd = cmd;
     act->playId = playId;
     act->way = way;

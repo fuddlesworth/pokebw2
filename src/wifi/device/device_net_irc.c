@@ -1,4 +1,4 @@
-// Overlay 31, the second of its four files (see net_devirc.c): NetIrcSys, which makes the packets of the infrared
+// Overlay 31, the second of its four files (see net_devirc.c): NetIrcSystem, which makes the packets of the infrared
 // device and takes turns with the other machine, over the link of frames in irc_link.c. It also holds the timeout and
 // peer filter that the games set through net_devirc.h.
 #include "wifi/device/device_net_irc.h"
@@ -54,7 +54,7 @@ typedef struct {
     u8 isParent;
     u8 running;
     u8 lastSize;
-    u8 lastCmd;
+    u8 lastCommand;
     // The turn that was last sent, whether its answer is still to come, the turn to send next and the turn that was
     // last received
     u8 lastTurn;
@@ -65,7 +65,7 @@ typedef struct {
     u8 timedOut;
     u8 tgid;
     u8 peerSession;
-} NetIrcSysData;
+} NetIrcSystemData;
 
 static void NetIrc_SendPacket(const u8 *data, u8 size, u8 cmd, u8 turn);
 static void NetIrc_OnFrame(u8 *data, u8 size, u8 cmd, u8 id);
@@ -73,102 +73,110 @@ static BOOL NetIrc_GetSenderNetId(void);
 static void NetIrc_RefreshRole(void);
 static u8 NetIrc_GetIsParent(void);
 
-static NetIrcSysData NetIrcSys;
+static NetIrcSystemData NetIrcSystem;
 
 static void NetIrc_SendPacket(const u8 *data, u8 size, u8 cmd, u8 turn) {
     GFL_ASSERT(size < _IRC_SEND_SIZE);
-    NetIrcSys.packet.cmd = cmd;
-    NetIrcSys.packet.turn = turn;
+    NetIrcSystem.packet.cmd = cmd;
+    NetIrcSystem.packet.turn = turn;
     if (data != NULL) {
-        MI_CpuCopy8(data, NetIrcSys.packet.data, _IRC_SEND_SIZE);
+        MI_CpuCopy8(data, NetIrcSystem.packet.data, _IRC_SEND_SIZE);
     }
-    NetIrcSys.packet.crc = getCRC16(&NetIrcSys.packet.cmd, size + 0xc);
-    IRC_Send((u8 *)&NetIrcSys.packet, size + 0xe, cmd);
+    NetIrcSystem.packet.crc = getCRC16(&NetIrcSystem.packet.cmd, size + 0xc);
+    IRC_Send((u8 *)&NetIrcSystem.packet, size + 0xe, cmd);
 }
 
 void NetIrc_Init(u32 timeout, u8 gameCode) {
-    MI_CpuFill8(&NetIrcSys, 0, sizeof(NetIrcSys));
-    NetIrcSys.timeout = timeout;
-    NetIrcSys.tgid = WM_GetNextTgid();
+    MI_CpuFill8(&NetIrcSystem, 0, sizeof(NetIrcSystem));
+    NetIrcSystem.timeout = timeout;
+    NetIrcSystem.tgid = WM_GetNextTgid();
     IRC_Init(3);
     IRC_SetRecvCallback(NetIrc_OnFrame);
-    NetIrcSys.packet.senderId = GFL_RandomLC(0);
-    if (NetIrcSys.packet.senderId == 0) {
-        NetIrcSys.packet.senderId = 1;
+    NetIrcSystem.packet.senderId = GFL_RandomLC(0);
+    if (NetIrcSystem.packet.senderId == 0) {
+        NetIrcSystem.packet.senderId = 1;
     }
-    NetIrcSys.packet.gameCode = gameCode;
+    NetIrcSystem.packet.gameCode = gameCode;
 }
 
 void NetDevIrc_SetTimeout(u32 frames) {
-    NetIrcSys.timeout = frames;
+    NetIrcSystem.timeout = frames;
 }
 
 void NetIrc_Exit(void) {
-    if (NetIrcSys.initialize == TRUE) {
+    if (NetIrcSystem.initialize == TRUE) {
         IRC_Shutdown();
     }
-    NetIrcSys.initialize = FALSE;
+    NetIrcSystem.initialize = FALSE;
 }
 
 void NetIrc_SetRecvCallback(GFLNetRecvFunc callback) {
-    NetIrcSys.recvCallback = callback;
+    NetIrcSystem.recvCallback = callback;
 }
 
 void NetDevIrc_SetPeerFilter(BOOL (*filter)(int gameCode, int peerGameCode)) {
-    NetIrcSys.peerFilter = filter;
+    NetIrcSystem.peerFilter = filter;
 }
 
 void NetIrc_SetInitialized(void) {
-    GFL_ASSERT(NetIrcSys.initialize == FALSE);
-    NetIrcSys.initialize = TRUE;
+    // GFL_ASSERT written out: the game prints the names this code had before, for NetIrcSystem (NetIrcSys)
+    if (!(NetIrcSystem.initialize == FALSE)) {
+        GFL_DebugAssertFail("", 0, "NetIrcSys.initialize == FALSE");
+    }
+    NetIrcSystem.initialize = TRUE;
 }
 
 BOOL NetIrc_IsInitialized(void) {
-    return NetIrcSys.initialize;
+    return NetIrcSystem.initialize;
 }
 
 u8 NetIrc_GetSendTurn(void) {
-    return NetIrcSys.send_turn;
+    return NetIrcSystem.send_turn;
 }
 
 u8 NetIrc_IsSendBlocked(void) {
-    return NetIrcSys.sendBlocked;
+    return NetIrcSystem.sendBlocked;
 }
 
 BOOL NetIrc_CanSend(void) {
-    if (NetIrcSys.send_turn == TRUE && !NetIrcSys.sendBlocked && NetIrcSys.elapsed == 0 && !NetIrcSys.sendPending) {
+    if (NetIrcSystem.send_turn == TRUE && !NetIrcSystem.sendBlocked && NetIrcSystem.elapsed == 0 &&
+        !NetIrcSystem.sendPending) {
         return TRUE;
     }
     return FALSE;
 }
 
 void NetIrc_Send(const u8 *data, u8 size, u8 cmd) {
-    GFL_ASSERT(NetIrcSys.send_turn == TRUE);
-    NetIrc_SendPacket(data, size, cmd, NetIrcSys.sendTurn | (NetIrcSys.recvTurn << 4));
-    NetIrcSys.sendData = data;
-    NetIrcSys.lastSize = size;
-    NetIrcSys.lastCmd = cmd;
-    NetIrcSys.lastTurn = NetIrcSys.sendTurn;
-    NetIrcSys.sendPending = TRUE;
-    NetIrcSys.send_turn = FALSE;
+    // GFL_ASSERT written out: the game prints the names this code had before, for NetIrcSystem (NetIrcSys)
+    if (!(NetIrcSystem.send_turn == TRUE)) {
+        GFL_DebugAssertFail("", 0, "NetIrcSys.send_turn == TRUE");
+    }
+    NetIrc_SendPacket(data, size, cmd, NetIrcSystem.sendTurn | (NetIrcSystem.recvTurn << 4));
+    NetIrcSystem.sendData = data;
+    NetIrcSystem.lastSize = size;
+    NetIrcSystem.lastCommand = cmd;
+    NetIrcSystem.lastTurn = NetIrcSystem.sendTurn;
+    NetIrcSystem.sendPending = TRUE;
+    NetIrcSystem.send_turn = FALSE;
 }
 
 void NetIrc_SendPending(void) {
-    NetIrcSysData *sys = &NetIrcSys;
+    NetIrcSystemData *sys = &NetIrcSystem;
 
-    if (NetIrcSys.send_turn == TRUE) {
+    if (NetIrcSystem.send_turn == TRUE) {
         if (sys->resend == TRUE) {
-            NetIrc_SendPacket(sys->sendData, sys->lastSize, sys->lastCmd, sys->lastTurn | (NetIrcSys.recvTurn << 4));
+            NetIrc_SendPacket(sys->sendData, sys->lastSize, sys->lastCommand,
+                              sys->lastTurn | (NetIrcSystem.recvTurn << 4));
             sys->resend = FALSE;
         } else {
-            NetIrc_SendPacket(NULL, 0, IRC_CMD_EMPTY, sys->lastTurn | (NetIrcSys.recvTurn << 4));
+            NetIrc_SendPacket(NULL, 0, IRC_CMD_EMPTY, sys->lastTurn | (NetIrcSystem.recvTurn << 4));
         }
         sys->send_turn = FALSE;
     }
 }
 
 BOOL NetIrc_GetNetId(void) {
-    if (NetIrcSys.isParent == TRUE) {
+    if (NetIrcSystem.isParent == TRUE) {
         return FALSE;
     }
     return TRUE;
@@ -181,7 +189,7 @@ static void NetIrc_OnFrame(u8 *data, u8 size, u8 cmd, u8 id) {
     int peerAck = packet->turn >> 4;
     BOOL senderNetId;
 
-    NetIrcSys.send_turn = TRUE;
+    NetIrcSystem.send_turn = TRUE;
     GFL_ASSERT(size <= sizeof(_NETIRC_DATA));
     if (size == 0 || size > sizeof(_NETIRC_DATA)) {
         return;
@@ -189,63 +197,63 @@ static void NetIrc_OnFrame(u8 *data, u8 size, u8 cmd, u8 id) {
     if (packet->crc != getCRC16(&packet->cmd, size - 2)) {
         return;
     }
-    if (NetIrcSys.peerFilter != NULL) {
-        if (!NetIrcSys.peerFilter(NetIrcSys.packet.gameCode, packet->gameCode)) {
+    if (NetIrcSystem.peerFilter != NULL) {
+        if (!NetIrcSystem.peerFilter(NetIrcSystem.packet.gameCode, packet->gameCode)) {
             return;
         }
-    } else if (NetIrcSys.packet.gameCode != packet->gameCode) {
+    } else if (NetIrcSystem.packet.gameCode != packet->gameCode) {
         return;
     }
-    if (packet->receiverId == NetIrcSys.packet.senderId && packet->senderId == NetIrcSys.peerId) {
-        if (!NetIrcSys.peerSeen) {
+    if (packet->receiverId == NetIrcSystem.packet.senderId && packet->senderId == NetIrcSystem.peerId) {
+        if (!NetIrcSystem.peerSeen) {
             NetIrc_RefreshRole();
-            NetIrcSys.peerSeen = TRUE;
+            NetIrcSystem.peerSeen = TRUE;
         }
-    } else if (packet->receiverId == 0 && NetIrcSys.peerId == 0) {
-        NetIrcSys.packet.receiverId = packet->senderId;
-        NetIrcSys.peerId = packet->senderId;
+    } else if (packet->receiverId == 0 && NetIrcSystem.peerId == 0) {
+        NetIrcSystem.packet.receiverId = packet->senderId;
+        NetIrcSystem.peerId = packet->senderId;
         return;
-    } else if (packet->receiverId == NetIrcSys.packet.senderId && NetIrcSys.peerId == 0) {
-        NetIrcSys.packet.receiverId = packet->senderId;
-        NetIrcSys.peerId = packet->senderId;
+    } else if (packet->receiverId == NetIrcSystem.packet.senderId && NetIrcSystem.peerId == 0) {
+        NetIrcSystem.packet.receiverId = packet->senderId;
+        NetIrcSystem.peerId = packet->senderId;
     } else {
-        if (NetIrcSys.peerSeen) {
+        if (NetIrcSystem.peerSeen) {
             return;
         }
-        if (NetIrcSys.peerId == packet->senderId) {
+        if (NetIrcSystem.peerId == packet->senderId) {
             return;
         }
-        NetIrcSys.peerId = 0;
+        NetIrcSystem.peerId = 0;
         return;
     }
     if (cmd >= IRC_CMD_MIN) {
         return;
     }
-    if (NetIrcSys.sendPending == TRUE && !NetIrcSys.resend) {
-        if (peerAck == NetIrcSys.sendTurn) {
-            if (NetIrcSys.sendTurn < 0xf) {
-                NetIrcSys.sendTurn = NetIrcSys.sendTurn + 1;
+    if (NetIrcSystem.sendPending == TRUE && !NetIrcSystem.resend) {
+        if (peerAck == NetIrcSystem.sendTurn) {
+            if (NetIrcSystem.sendTurn < 0xf) {
+                NetIrcSystem.sendTurn = NetIrcSystem.sendTurn + 1;
             } else {
-                NetIrcSys.sendTurn = 0;
+                NetIrcSystem.sendTurn = 0;
             }
-            NetIrcSys.sendPending = FALSE;
+            NetIrcSystem.sendPending = FALSE;
         } else {
-            NetIrcSys.resend = TRUE;
+            NetIrcSystem.resend = TRUE;
         }
     }
     if (cmd == IRC_CMD_EMPTY) {
         return;
     }
-    if (NetIrcSys.recvTurn == peerTurn) {
+    if (NetIrcSystem.recvTurn == peerTurn) {
         return;
     }
     senderNetId = NetIrc_GetSenderNetId();
-    if (NetIrcSys.recvCallback != NULL) {
-        if (!NetIrcSys.recvCallback(senderNetId, packet->data, size - 0xe)) {
+    if (NetIrcSystem.recvCallback != NULL) {
+        if (!NetIrcSystem.recvCallback(senderNetId, packet->data, size - 0xe)) {
             return;
         }
     }
-    NetIrcSys.recvTurn = peerTurn;
+    NetIrcSystem.recvTurn = peerTurn;
 }
 
 static BOOL NetIrc_GetSenderNetId(void) {
@@ -256,50 +264,50 @@ static BOOL NetIrc_GetSenderNetId(void) {
 }
 
 BOOL NetIrc_IsError(void) {
-    if (!NetIrcSys.initialize) {
+    if (!NetIrcSystem.initialize) {
         return FALSE;
     }
-    if (NetIrcSys.timedOut) {
+    if (NetIrcSystem.timedOut) {
         return TRUE;
     }
-    if (NetIrcSys.running == TRUE && !NetDevIrc_IsConnected()) {
+    if (NetIrcSystem.running == TRUE && !NetDevIrc_IsConnected()) {
         return TRUE;
     }
     return FALSE;
 }
 
 void NetIrc_StartLink(void) {
-    NetIrcSys.isParent = IRC_IsSender();
-    NetIrcSys.peerSession = IRC_GetUnitNumber();
-    NetIrcSys.running = TRUE;
-    NetIrcSys.sendTurn = 0;
-    NetIrcSys.recvTurn = 0xe;
-    if (NetIrcSys.isParent != TRUE) {
-        NetIrcSys.send_turn = TRUE;
+    NetIrcSystem.isParent = IRC_IsSender();
+    NetIrcSystem.peerSession = IRC_GetUnitNumber();
+    NetIrcSystem.running = TRUE;
+    NetIrcSystem.sendTurn = 0;
+    NetIrcSystem.recvTurn = 0xe;
+    if (NetIrcSystem.isParent != TRUE) {
+        NetIrcSystem.send_turn = TRUE;
     }
 }
 
 static void NetIrc_RefreshRole(void) {
-    NetIrcSys.isParent = IRC_IsSender();
-    NetIrcSys.peerSession = IRC_GetUnitNumber();
+    NetIrcSystem.isParent = IRC_IsSender();
+    NetIrcSystem.peerSession = IRC_GetUnitNumber();
 }
 
 static u8 NetIrc_GetIsParent(void) {
-    return NetIrcSys.isParent;
+    return NetIrcSystem.isParent;
 }
 
 BOOL NetDevIrc_IsConnected(void) {
     if (IRC_IsConnect() == TRUE) {
         return TRUE;
     }
-    if (NetIrcSys.elapsed < NetIrcSys.timeout || (NetIrcSys.elapsed == 0 && NetIrcSys.timeout == 0)) {
+    if (NetIrcSystem.elapsed < NetIrcSystem.timeout || (NetIrcSystem.elapsed == 0 && NetIrcSystem.timeout == 0)) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL NetIrc_GetPeerSeen(void) {
-    return NetIrcSys.peerSeen;
+    return NetIrcSystem.peerSeen;
 }
 
 BOOL NetIrc_IsLinked(void) {
@@ -307,7 +315,7 @@ BOOL NetIrc_IsLinked(void) {
 }
 
 void NetIrc_Update(void) {
-    NetIrcSysData *sys = &NetIrcSys;
+    NetIrcSystemData *sys = &NetIrcSystem;
 
     if (!sys->running && sys->elapsed >= sys->timeout && sys->elapsed != 0) {
         return;

@@ -69,17 +69,17 @@ typedef struct {
     BOOL commandsSet;
 } WifiBattleMatchBattleWork;
 
-static BOOL WifiBattleMatchSys_BattleProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WifiBattleMatchSys_BattleProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WifiBattleMatchSys_BattleProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WifiBattleMatchSystem_BattleProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WifiBattleMatchSystem_BattleProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, void *param, void *work);
 
 const GameProcFunctions WIFIBATTLEMATCH_BATTLE_PROC_FUNCTIONS = {
-    WifiBattleMatchSys_BattleProcInit,
-    WifiBattleMatchSys_BattleProcMain,
-    WifiBattleMatchSys_BattleProcExit,
+    WifiBattleMatchSystem_BattleProcInit,
+    WifiBattleMatchSystem_BattleProcMain,
+    WifiBattleMatchSystem_BattleProcExit,
 };
 
-static BOOL WifiBattleMatchSys_BattleProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_BattleProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     WifiBattleMatchBattleParam *battle = param;
     WifiBattleMatchBattleWork *wk;
 
@@ -92,7 +92,7 @@ static BOOL WifiBattleMatchSys_BattleProcInit(GameProc *proc, u32 *state, void *
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSys_BattleProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_BattleProcExit(GameProc *proc, u32 *state, void *param, void *work) {
     WifiBattleMatchBattleWork *wk = work;
 
     if (wk->ov167Loaded) {
@@ -109,7 +109,7 @@ static BOOL WifiBattleMatchSys_BattleProcExit(GameProc *proc, u32 *state, void *
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSys_BattleProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     WifiBattleMatchBattleParam *battle = param;
     WifiBattleMatchBattleWork *wk = work;
     int running = GFL_ProcMgrUpdate(wk->manager);

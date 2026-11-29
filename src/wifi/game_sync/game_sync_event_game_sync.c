@@ -20,28 +20,28 @@
 
 // Game Sync's event phases, including its menu and child procs.
 enum {
-    GSYNC_EVENT_FADE_OUT_FIELD = 0,
-    GSYNC_EVENT_CLOSE_FIELD = 1,
-    GSYNC_EVENT_OPEN_MENU = 2,
-    GSYNC_EVENT_WAIT_MENU = 3,
-    GSYNC_EVENT_DEFER_WIFI_SETTINGS = 5,
-    GSYNC_EVENT_OPEN_WIFI_SETTINGS = 6,
-    GSYNC_EVENT_WAIT_WIFI_SETTINGS = 7,
-    GSYNC_EVENT_OPEN_FIELD = 10,
-    GSYNC_EVENT_FADE_IN_FIELD = 11,
-    GSYNC_EVENT_RESTORE_FIELD_BGM = 12,
-    GSYNC_EVENT_END = 13,
-    GSYNC_EVENT_RESTART_SOUND = 14,
-    GSYNC_EVENT_RETURN_FROM_WIFI_SETTINGS = 15,
-    GSYNC_EVENT_CHECK_POKEMON = 16,
-    GSYNC_EVENT_OPEN_LOGIN = 17,
-    GSYNC_EVENT_WAIT_LOGIN = 18,
-    GSYNC_EVENT_OPEN_GAME_SYNC = 19,
-    GSYNC_EVENT_WAIT_GAME_SYNC = 20,
-    GSYNC_EVENT_OPEN_POKEMON_SELECTION = 21,
-    GSYNC_EVENT_HANDLE_POKEMON_SELECTION = 22,
-    GSYNC_EVENT_OPEN_LOGOUT = 23,
-    GSYNC_EVENT_WAIT_LOGOUT = 24,
+    GAME_SYNC_EVENT_FADE_OUT_FIELD = 0,
+    GAME_SYNC_EVENT_CLOSE_FIELD = 1,
+    GAME_SYNC_EVENT_OPEN_MENU = 2,
+    GAME_SYNC_EVENT_WAIT_MENU = 3,
+    GAME_SYNC_EVENT_DEFER_WIFI_SETTINGS = 5,
+    GAME_SYNC_EVENT_OPEN_WIFI_SETTINGS = 6,
+    GAME_SYNC_EVENT_WAIT_WIFI_SETTINGS = 7,
+    GAME_SYNC_EVENT_OPEN_FIELD = 10,
+    GAME_SYNC_EVENT_FADE_IN_FIELD = 11,
+    GAME_SYNC_EVENT_RESTORE_FIELD_BGM = 12,
+    GAME_SYNC_EVENT_END = 13,
+    GAME_SYNC_EVENT_RESTART_SOUND = 14,
+    GAME_SYNC_EVENT_RETURN_FROM_WIFI_SETTINGS = 15,
+    GAME_SYNC_EVENT_CHECK_POKEMON = 16,
+    GAME_SYNC_EVENT_OPEN_LOGIN = 17,
+    GAME_SYNC_EVENT_WAIT_LOGIN = 18,
+    GAME_SYNC_EVENT_OPEN_GAME_SYNC = 19,
+    GAME_SYNC_EVENT_WAIT_GAME_SYNC = 20,
+    GAME_SYNC_EVENT_OPEN_POKEMON_SELECTION = 21,
+    GAME_SYNC_EVENT_HANDLE_POKEMON_SELECTION = 22,
+    GAME_SYNC_EVENT_OPEN_LOGOUT = 23,
+    GAME_SYNC_EVENT_WAIT_LOGOUT = 24,
 };
 
 GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *data);
@@ -52,70 +52,70 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
     Field *field = GSYS_GetField(gsys);
 
     switch (*state) {
-    case GSYNC_EVENT_FADE_OUT_FIELD:
+    case GAME_SYNC_EVENT_FADE_OUT_FIELD:
         GameEvent_ChainNext(event,
                             CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0));
         (*state)++;
         break;
-    case GSYNC_EVENT_CLOSE_FIELD:
+    case GAME_SYNC_EVENT_CLOSE_FIELD:
         GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, field));
         wk->fromWifiSettings = FALSE;
-        *state = GSYNC_EVENT_OPEN_MENU;
+        *state = GAME_SYNC_EVENT_OPEN_MENU;
         break;
-    case GSYNC_EVENT_OPEN_MENU:
+    case GAME_SYNC_EVENT_OPEN_MENU:
         MI_CpuFill8(&wk->accountInfo, 0, sizeof(wk->accountInfo));
         wk->hasAccountInfo = FALSE;
-        GSYS_QueueProc(gsys, OVERLAY_GSYNC, &GSYNC_MENU_PROC_FUNCTIONS, wk);
+        GSYS_QueueProc(gsys, OVERLAY_GSYNC, &GAME_SYNC_MENU_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
-    case GSYNC_EVENT_WAIT_MENU:
+    case GAME_SYNC_EVENT_WAIT_MENU:
         if (!GSYS_GetProcMgrState(gsys)) {
-            if (wk->gsyncResult == GSYNC_RESULT_CONNECT) {
-                *state = GSYNC_EVENT_CHECK_POKEMON;
-            } else if (wk->gsyncResult == GSYNC_RESULT_WIFI_SETTINGS) {
-                *state = GSYNC_EVENT_DEFER_WIFI_SETTINGS;
+            if (wk->gameSyncResult == GAME_SYNC_RESULT_CONNECT) {
+                *state = GAME_SYNC_EVENT_CHECK_POKEMON;
+            } else if (wk->gameSyncResult == GAME_SYNC_RESULT_WIFI_SETTINGS) {
+                *state = GAME_SYNC_EVENT_DEFER_WIFI_SETTINGS;
             } else {
-                *state = GSYNC_EVENT_OPEN_FIELD;
+                *state = GAME_SYNC_EVENT_OPEN_FIELD;
             }
         }
         break;
-    case GSYNC_EVENT_DEFER_WIFI_SETTINGS:
+    case GAME_SYNC_EVENT_DEFER_WIFI_SETTINGS:
         (*state)++;
         break;
-    case GSYNC_EVENT_OPEN_WIFI_SETTINGS:
+    case GAME_SYNC_EVENT_OPEN_WIFI_SETTINGS:
         // Nintendo Wi-Fi Connection settings, which need the sound heap's memory
         wk->bgm = GFL_SndBGMGetID();
         GFL_SndDestroyHeap();
         GSYS_QueueProc(gsys, OVERLAY_DWC_UTILITY, &DWC_UTILITY_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
-    case GSYNC_EVENT_WAIT_WIFI_SETTINGS:
+    case GAME_SYNC_EVENT_WAIT_WIFI_SETTINGS:
         if (!GSYS_GetProcMgrState(gsys)) {
-            *state = GSYNC_EVENT_RESTART_SOUND;
+            *state = GAME_SYNC_EVENT_RESTART_SOUND;
         }
         break;
-    case GSYNC_EVENT_RESTART_SOUND:
+    case GAME_SYNC_EVENT_RESTART_SOUND:
         // Back from the Wi-Fi settings
         OS_EnableIrq();
         GFL_SndInit();
         GFL_SndBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
         GFL_SndBGMFadeIn(60);
-        *state = GSYNC_EVENT_RETURN_FROM_WIFI_SETTINGS;
+        *state = GAME_SYNC_EVENT_RETURN_FROM_WIFI_SETTINGS;
         break;
-    case GSYNC_EVENT_RETURN_FROM_WIFI_SETTINGS:
+    case GAME_SYNC_EVENT_RETURN_FROM_WIFI_SETTINGS:
         wk->fromWifiSettings = TRUE;
-        *state = GSYNC_EVENT_OPEN_MENU;
+        *state = GAME_SYNC_EVENT_OPEN_MENU;
         break;
-    case GSYNC_EVENT_OPEN_FIELD:
+    case GAME_SYNC_EVENT_OPEN_FIELD:
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
         break;
-    case GSYNC_EVENT_FADE_IN_FIELD:
+    case GAME_SYNC_EVENT_FADE_IN_FIELD:
         GameEvent_ChainNext(event,
                             CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
         (*state)++;
         break;
-    case GSYNC_EVENT_RESTORE_FIELD_BGM:
+    case GAME_SYNC_EVENT_RESTORE_FIELD_BGM:
         if (wk->bgmPushed) {
             GFL_SndBGMPop();
             GFL_SndBGMSetPaused(FALSE);
@@ -124,15 +124,15 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         }
         (*state)++;
         break;
-    case GSYNC_EVENT_END:
+    case GAME_SYNC_EVENT_END:
         return GAMEEVENT_DONE;
-    case GSYNC_EVENT_CHECK_POKEMON: {
+    case GAME_SYNC_EVENT_CHECK_POKEMON: {
         BOOL asleep =
             DreamWorldSave_IsPokemonAsleep(getDreamWorldStuffAddress(GameData_GetSaveControl(GSYS_GetGameData(gsys))));
 
         if (howManyNormalPokesAreInAllBoxes(GameData_GetBoxSaveAccessor(GSYS_GetGameData(gsys))) == 0 && !asleep) {
-            wk->gsyncResult = GSYNC_RESULT_NO_POKEMON;
-            *state = GSYNC_EVENT_OPEN_GAME_SYNC;
+            wk->gameSyncResult = GAME_SYNC_RESULT_NO_POKEMON;
+            *state = GAME_SYNC_EVENT_OPEN_GAME_SYNC;
         } else {
             wk->login.mode = WIFILOGIN_MODE_NORMAL;
             GFL_SndBGMSetPaused(TRUE);
@@ -142,46 +142,46 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         }
         break;
     }
-    case GSYNC_EVENT_OPEN_LOGIN:
+    case GAME_SYNC_EVENT_OPEN_LOGIN:
         wk->login.buffer = wk->loginBuffer;
         GSYS_QueueProc(gsys, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &wk->login);
         (*state)++;
         break;
-    case GSYNC_EVENT_WAIT_LOGIN:
+    case GAME_SYNC_EVENT_WAIT_LOGIN:
         if (!GSYS_GetProcMgrState(gsys)) {
             if (wk->login.result == WIFILOGIN_RESULT_FAILED) {
-                *state = GSYNC_EVENT_OPEN_FIELD;
+                *state = GAME_SYNC_EVENT_OPEN_FIELD;
             } else if (!DreamWorldSave_IsPokemonAsleep(getDreamWorldStuffAddress(wk->save))) {
-                wk->gsyncResult = GSYNC_RESULT_WIFI_SETTINGS;
-                *state = GSYNC_EVENT_OPEN_GAME_SYNC;
+                wk->gameSyncResult = GAME_SYNC_RESULT_WIFI_SETTINGS;
+                *state = GAME_SYNC_EVENT_OPEN_GAME_SYNC;
             } else {
-                wk->gsyncResult = GSYNC_RESULT_NONE;
-                *state = GSYNC_EVENT_OPEN_GAME_SYNC;
+                wk->gameSyncResult = GAME_SYNC_RESULT_NONE;
+                *state = GAME_SYNC_EVENT_OPEN_GAME_SYNC;
             }
         }
         break;
-    case GSYNC_EVENT_OPEN_GAME_SYNC:
-        GSYS_QueueProc(gsys, OVERLAY_GSYNC, &GSYNC_PROC_FUNCTIONS, wk);
+    case GAME_SYNC_EVENT_OPEN_GAME_SYNC:
+        GSYS_QueueProc(gsys, OVERLAY_GSYNC, &GAME_SYNC_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
-    case GSYNC_EVENT_WAIT_GAME_SYNC:
+    case GAME_SYNC_EVENT_WAIT_GAME_SYNC:
         if (!GSYS_GetProcMgrState(gsys)) {
-            if (wk->gsyncResult == GSYNC_RESULT_ACCOUNT) {
+            if (wk->gameSyncResult == GAME_SYNC_RESULT_ACCOUNT) {
                 wk->fromWifiSettings = FALSE;
-                *state = GSYNC_EVENT_OPEN_MENU;
-            } else if (wk->gsyncResult == GSYNC_RESULT_SELECT_POKEMON) {
-                *state = GSYNC_EVENT_OPEN_POKEMON_SELECTION;
-            } else if (wk->gsyncResult == GSYNC_RESULT_NO_POKEMON) {
-                *state = GSYNC_EVENT_OPEN_POKEMON_SELECTION;
-            } else if (wk->gsyncResult == GSYNC_RESULT_RETRY_LOGIN) {
+                *state = GAME_SYNC_EVENT_OPEN_MENU;
+            } else if (wk->gameSyncResult == GAME_SYNC_RESULT_SELECT_POKEMON) {
+                *state = GAME_SYNC_EVENT_OPEN_POKEMON_SELECTION;
+            } else if (wk->gameSyncResult == GAME_SYNC_RESULT_NO_POKEMON) {
+                *state = GAME_SYNC_EVENT_OPEN_POKEMON_SELECTION;
+            } else if (wk->gameSyncResult == GAME_SYNC_RESULT_RETRY_LOGIN) {
                 wk->login.mode = WIFILOGIN_MODE_RETRY;
-                *state = GSYNC_EVENT_OPEN_LOGIN;
+                *state = GAME_SYNC_EVENT_OPEN_LOGIN;
             } else {
-                *state = GSYNC_EVENT_OPEN_LOGOUT;
+                *state = GAME_SYNC_EVENT_OPEN_LOGOUT;
             }
         }
         break;
-    case GSYNC_EVENT_OPEN_POKEMON_SELECTION:
+    case GAME_SYNC_EVENT_OPEN_POKEMON_SELECTION:
         // Choose the Pokemon to send to the Dream World
         wk->box.gameData = GSYS_GetGameData(gsys);
         wk->box.boxes = GameData_GetBoxSaveAccessor(wk->box.gameData);
@@ -195,40 +195,40 @@ GameEventReturnCode EventGameSync_Callback(GameEvent *event, u32 *state, void *d
         GSYS_QueueProcAsEvent(event, OVERLAY_BOX2, &BOX2_PROC_FUNCTIONS, &wk->box);
         (*state)++;
         break;
-    case GSYNC_EVENT_HANDLE_POKEMON_SELECTION:
+    case GAME_SYNC_EVENT_HANDLE_POKEMON_SELECTION:
         if (GFL_NetErrCheck()) {
             GFL_NetErrMarkShown();
             GFL_NetErrShow(0);
             wk->login.mode = WIFILOGIN_MODE_RETRY;
-            *state = GSYNC_EVENT_OPEN_LOGIN;
+            *state = GAME_SYNC_EVENT_OPEN_LOGIN;
         } else {
             wk->boxTray = wk->box.tray;
             wk->boxPosition = wk->box.position;
             if (wk->box.tray == BOX2_GET_NONE && wk->box.position == BOX2_GET_NONE) {
-                *state = GSYNC_EVENT_OPEN_LOGOUT;
+                *state = GAME_SYNC_EVENT_OPEN_LOGOUT;
             } else {
-                if (wk->gsyncResult == GSYNC_RESULT_NO_POKEMON) {
-                    wk->gsyncResult = GSYNC_RESULT_CONNECT;
+                if (wk->gameSyncResult == GAME_SYNC_RESULT_NO_POKEMON) {
+                    wk->gameSyncResult = GAME_SYNC_RESULT_CONNECT;
                 } else {
-                    wk->gsyncResult = GSYNC_RESULT_ACCOUNT;
+                    wk->gameSyncResult = GAME_SYNC_RESULT_ACCOUNT;
                 }
-                *state = GSYNC_EVENT_OPEN_GAME_SYNC;
+                *state = GAME_SYNC_EVENT_OPEN_GAME_SYNC;
             }
         }
         break;
-    case GSYNC_EVENT_OPEN_LOGOUT:
+    case GAME_SYNC_EVENT_OPEN_LOGOUT:
         wk->logout.gameData = GSYS_GetGameData(gsys);
-        wk->logout.displayStyle = WIFILOGIN_DISP_STYLE_GSYNC;
-        wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_PDWACC;
+        wk->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_GAME_SYNC;
+        wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT;
         GSYS_QueueProc(gsys, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &wk->logout);
         (*state)++;
         break;
-    case GSYNC_EVENT_WAIT_LOGOUT:
+    case GAME_SYNC_EVENT_WAIT_LOGOUT:
         if (!GSYS_GetProcMgrState(gsys)) {
             GSYS_TryBootGameComm(gsys);
             reg_GX_POWCNT |= REG_GX_POWCNT_DSEL_MASK;
             wk->fromWifiSettings = FALSE;
-            *state = GSYNC_EVENT_OPEN_MENU;
+            *state = GAME_SYNC_EVENT_OPEN_MENU;
             if (wk->bgmPushed) {
                 GFL_SndBGMPop();
                 GFL_SndBGMSetPaused(FALSE);
@@ -254,8 +254,8 @@ GameEvent *EventGameSync_Create(GameSystem *gsys) {
     wk->save = GameData_GetSaveControl(wk->gameData);
     wk->gsys = gsys;
     wk->login.gameData = GSYS_GetGameData(gsys);
-    wk->login.displayStyle = WIFILOGIN_DISP_STYLE_GSYNC;
-    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_PDWACC;
+    wk->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_GAME_SYNC;
+    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT;
     wk->login.serviceId = WIFILOGIN_SERVICE_GAME_SYNC;
     return event;
 }

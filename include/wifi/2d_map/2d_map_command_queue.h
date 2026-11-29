@@ -6,14 +6,14 @@
 #include "types.h"
 #include "wifi/2d_map/2d_map_common.h"
 
-typedef struct WF2DMAP_REQCMDQ WF2DMAP_REQCMDQ;
+typedef struct WIFI_2D_MAP_REQCMDQ WIFI_2D_MAP_REQCMDQ;
 
 // A queue that holds num requests
-WF2DMAP_REQCMDQ *WF2DMAP_REQCMDQSysInit(u32 num, u32 heapId);
-void WF2DMAP_REQCMDQSysExit(WF2DMAP_REQCMDQ *queue);
+WIFI_2D_MAP_REQCMDQ *Wifi2DMap_REQCMDQSystemInit(u32 num, u32 heapId);
+void Wifi2DMap_REQCMDQSystemExit(WIFI_2D_MAP_REQCMDQ *queue);
 // Drops the oldest request when the queue is full
-void WF2DMAP_REQCMDQSysCmdPush(WF2DMAP_REQCMDQ *queue, const WF2DMAP_REQCMD *cmd);
+void Wifi2DMap_REQCMDQSystemCommandPush(WIFI_2D_MAP_REQCMDQ *queue, const WIFI_2D_MAP_REQCMD *cmd);
 // Returns FALSE when the queue is empty
-BOOL WF2DMAP_REQCMDQSysCmdPop(WF2DMAP_REQCMDQ *queue, WF2DMAP_REQCMD *cmd);
+BOOL Wifi2DMap_REQCMDQSystemCommandPop(WIFI_2D_MAP_REQCMDQ *queue, WIFI_2D_MAP_REQCMD *cmd);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_COMMAND_QUEUE_H

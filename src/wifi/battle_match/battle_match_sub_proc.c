@@ -41,9 +41,9 @@ typedef struct {
 
 // The steps of WifiBattleMatchList_Main, and of the exchange of the teams over Wi-Fi and over infrared
 enum {
-    LIST_START_POKELIST,
-    LIST_WAIT_POKELIST,
-    LIST_POKELIST_DONE,
+    LIST_START_PARTY_LIST,
+    LIST_WAIT_PARTY_LIST,
+    LIST_PARTY_LIST_DONE,
     LIST_START_STATUS,
     LIST_WAIT_STATUS,
     LIST_STATUS_DONE,
@@ -76,8 +76,8 @@ enum {
 static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WifiBattleMatchList_SetupPokeList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
-                                              PokeListParam *pokeList);
+static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
+                                                 PokeListParam *pokeList);
 static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
                                             PStatusParam *status);
 static BOOL WifiBattleMatchExchange_Init(GameProc *proc, u32 *state, void *param, void *work);
@@ -117,7 +117,7 @@ static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, vo
     wk->heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
     wk->procManager = CreateGameProcManager(wk->heapId);
     wk->party = list->party;
-    WifiBattleMatchList_SetupPokeList(list, wk, &wk->pokeList);
+    WifiBattleMatchList_SetupPokemonList(list, wk, &wk->pokeList);
     WifiBattleMatchList_SetupStatus(list, wk, &wk->status);
     wk->frames = 0;
     wk->lastVBlankCount = OS_GetVBlankCount();
@@ -189,17 +189,17 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
     }
 
     switch (wk->state) {
-    case LIST_START_POKELIST:
+    case LIST_START_PARTY_LIST:
         GFL_OvlLoad(OVERLAY_ID(165));
         QueueGameProc(wk->procManager, OVERLAY_NONE, &POKELIST_PROC_FUNCTIONS, &wk->pokeList);
-        wk->state = LIST_WAIT_POKELIST;
+        wk->state = LIST_WAIT_PARTY_LIST;
         break;
-    case LIST_WAIT_POKELIST:
+    case LIST_WAIT_PARTY_LIST:
         if (!GFL_ProcMgrUpdate(wk->procManager)) {
-            wk->state = LIST_POKELIST_DONE;
+            wk->state = LIST_PARTY_LIST_DONE;
         }
         break;
-    case LIST_POKELIST_DONE:
+    case LIST_PARTY_LIST_DONE:
         GFL_OvlUnload(OVERLAY_ID(165));
         if (wk->pokeList.result == 1) {
             wk->status.partyIndex = wk->pokeList.index;
@@ -225,7 +225,7 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
         GFL_OvlUnload(OVERLAY_PSTATUS);
         if (!wk->pokeList.forceExit) {
             wk->pokeList.index = wk->status.partyIndex;
-            wk->state = LIST_START_POKELIST;
+            wk->state = LIST_START_PARTY_LIST;
         } else {
             return TRUE;
         }
@@ -238,8 +238,8 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
     return FALSE;
 }
 
-static void WifiBattleMatchList_SetupPokeList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
-                                              PokeListParam *pokeList) {
+static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
+                                                 PokeListParam *pokeList) {
     Regulation *regulation = param->regulation;
     u8 i;
 

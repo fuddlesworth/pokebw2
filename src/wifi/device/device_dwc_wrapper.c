@@ -72,18 +72,18 @@ typedef struct {
     // Errors that came up in the library, until they are given to the game
     int pendingCode[DWCRAP_FRIEND_MAX];
     int pendingParam[DWCRAP_FRIEND_MAX];
-    GFLNetRecvFunc parentRecvFunc;
-    GFLNetRecvFunc childRecvFunc;
-    DWCRapDisconnectFunc disconnectFunc;
+    GFLNetRecvFunc parentRecvFunction;
+    GFLNetRecvFunc childRecvFunction;
+    DWCRapDisconnectFunc disconnectFunction;
     void *disconnectWork;
-    DWCRapErrorFunc errorFunc;
+    DWCRapErrorFunc errorFunction;
     void *errorWork;
-    DWCRapEventFunc eventFunc;
+    DWCRapEventFunc eventFunction;
     void *eventWork;
-    DWCRapConnectFunc connectFunc;
+    DWCRapConnectFunc connectFunction;
     void *connectWork;
-    DWCRapRequestFunc requestFunc;
-    void (*kickFunc)(int code);
+    DWCRapRequestFunc requestFunction;
+    void (*kickFunction)(int code);
     char randommatch_query[_MATCHSTRINGNUM];
     // What the library says of each friend, and the data they share about where they are
     u8 friendStatus[DWCRAP_FRIEND_MAX];
@@ -115,7 +115,7 @@ typedef struct {
     u8 recvSeq;
     // Report the error as the fatal result when set
     u8 forceFatalError;
-    u8 micOn;
+    u8 microphoneOn;
     // Close the connection of every peer that joins
     u8 kickNewPeers;
     // A connect was armed, so a lone host closes the session
@@ -307,13 +307,13 @@ static u32 DWCRap_UpdateLogin(void) {
     return DWCRap_HandleError();
 }
 
-void DWCRap_SetRecvFuncs(GFLNetRecvFunc parentFunc, GFLNetRecvFunc childFunc) {
-    _dWork->parentRecvFunc = parentFunc;
-    _dWork->childRecvFunc = childFunc;
+void DWCRap_SetRecvFuncs(GFLNetRecvFunc parentFunction, GFLNetRecvFunc childFunction) {
+    _dWork->parentRecvFunction = parentFunction;
+    _dWork->childRecvFunction = childFunction;
 }
 
 void DWCRap_SetRequestFunc(DWCRapRequestFunc func) {
-    _dWork->requestFunc = func;
+    _dWork->requestFunction = func;
 }
 
 static void DWCRap_NewClientCallback(int index, void *param) {
@@ -361,7 +361,7 @@ BOOL DWCRap_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused)
     return TRUE;
 }
 
-BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallback evalFunc, void *evalWork) {
+BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallback evalFunction, void *evalWork) {
     int i;
 
     GFL_ASSERT(_dWork != NULL);
@@ -375,7 +375,7 @@ BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallba
     DWCRap_SetState(DWCRAP_STATE_MATCHING);
     _dWork->maxPlayers = numEntry;
     if (!DWC_ConnectToAnybodyAsync(1, numEntry, query, DWCRap_MatchedCallback, NULL, DWCRap_NewClientCallback, NULL,
-                             evalFunc, evalWork, NULL, NULL, NULL)) {
+                             evalFunction, evalWork, NULL, NULL, NULL)) {
         return FALSE;
     }
     _dWork->matchType = DWCRAP_MATCH_ANYBODY;
@@ -504,8 +504,8 @@ BOOL DWCRap_Send(const void *data, int size) {
         return FALSE;
     }
     _dWork->sendReady = 0;
-    if (_dWork->childRecvFunc != NULL) {
-        _dWork->childRecvFunc(DWC_GetMyAID(), (u8 *)data, size);
+    if (_dWork->childRecvFunction != NULL) {
+        _dWork->childRecvFunction(DWC_GetMyAID(), (u8 *)data, size);
     }
     return TRUE;
 }
@@ -608,8 +608,8 @@ static void DWCRap_MatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL 
     } else {
         DWCRap_SetState(DWCRAP_STATE_ERROR);
     }
-    if (_dWork->connectFunc != NULL) {
-        _dWork->connectFunc(DWC_GetMyAID(), _dWork->connectWork);
+    if (_dWork->connectFunction != NULL) {
+        _dWork->connectFunction(DWC_GetMyAID(), _dWork->connectWork);
     }
 }
 
@@ -653,12 +653,12 @@ static void DWCRap_RecvCallback(u8 aid, u8 *data, int size, void *param) {
             return;
         }
         if (DWC_GetMyAID() == 0) {
-            if (_dWork->parentRecvFunc != NULL) {
-                _dWork->parentRecvFunc(aid, data + 4, size - 4);
+            if (_dWork->parentRecvFunction != NULL) {
+                _dWork->parentRecvFunction(aid, data + 4, size - 4);
             }
         } else {
-            if (_dWork->childRecvFunc != NULL) {
-                _dWork->childRecvFunc(aid, data + 4, size - 4);
+            if (_dWork->childRecvFunction != NULL) {
+                _dWork->childRecvFunction(aid, data + 4, size - 4);
             }
         }
     }
@@ -691,8 +691,8 @@ static void DWCRap_ClosedCallback(DWCError error, BOOL isLocal, BOOL isServer, u
             }
         }
         NetHandle_Forget(aid);
-        if (_dWork->disconnectFunc != NULL) {
-            _dWork->disconnectFunc(aid, _dWork->disconnectWork);
+        if (_dWork->disconnectFunction != NULL) {
+            _dWork->disconnectFunction(aid, _dWork->disconnectWork);
         }
     }
 }
@@ -711,11 +711,11 @@ static u32 DWCRap_HandleError(void) {
     if (error == 0) {
         goto noError;
     }
-    if (_dWork->eventFunc != NULL && _dWork->eventFunc(_dWork->eventWork, code, type, error) == 1) {
+    if (_dWork->eventFunction != NULL && _dWork->eventFunction(_dWork->eventWork, code, type, error) == 1) {
         return errorResult;
     }
-    if (_dWork->errorFunc != NULL) {
-        _dWork->errorFunc(_dWork->errorWork, code, type, error);
+    if (_dWork->errorFunction != NULL) {
+        _dWork->errorFunction(_dWork->errorWork, code, type, error);
     }
     errorResult = code;
     if (code == 0 || type == DWC_ETYPE_LIGHT) {
@@ -783,8 +783,8 @@ static u32 DWCRap_HandleError(void) {
     case DWC_ETYPE_FATAL:
         if (_dWork != NULL) {
             DWCRap_SetState(DWCRAP_STATE_KICKED);
-            if (_dWork->kickFunc != NULL) {
-                _dWork->kickFunc(-code);
+            if (_dWork->kickFunction != NULL) {
+                _dWork->kickFunction(-code);
             }
         }
         break;
@@ -839,7 +839,7 @@ static u32 DWCRap_Update(void) {
         } else {
             DWCRapVChat_Update(TRUE);
         }
-        if (_dWork->lastConnectBits != DWC_GetAIDBitmap() && _dWork->micOn == 0 && _dWork->vctEnabled != 0) {
+        if (_dWork->lastConnectBits != DWC_GetAIDBitmap() && _dWork->microphoneOn == 0 && _dWork->vctEnabled != 0) {
             if (DWCRapVChat_AddHeard(DWC_GetAIDBitmap(), DWC_GetMyAID())) {
                 _dWork->lastConnectBits = DWC_GetAIDBitmap();
             }
@@ -947,11 +947,11 @@ void DWCRap_ResetVoiceChat(void) {
 void DWCRap_SetMic(BOOL on) {
     if (on) {
         DWCRapVChat_RemoveHeard(DWC_GetMyAID());
-        _dWork->micOn = TRUE;
+        _dWork->microphoneOn = TRUE;
     } else {
-        _dWork->micOn = FALSE;
+        _dWork->microphoneOn = FALSE;
     }
-    DWCRapVChat_SetMuted(_dWork->micOn);
+    DWCRapVChat_SetMuted(_dWork->microphoneOn);
 }
 
 // clang-format off
@@ -1242,8 +1242,8 @@ static void DWCRap_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self
             if (_dWork->rejectStrangers != 0 && index == -1) {
                 failed = TRUE;
             }
-            if (_dWork->requestFunc != NULL) {
-                if (!_dWork->requestFunc(index, GFL_NetGetWork())) {
+            if (_dWork->requestFunction != NULL) {
+                if (!_dWork->requestFunction(index, GFL_NetGetWork())) {
                     failed = TRUE;
                 }
             }
@@ -1276,8 +1276,8 @@ static void DWCRap_FriendMatchedCallback(DWCError error, BOOL cancel, BOOL self,
 
 static void DWCRap_ConnectedCallback(int index, void *param) {
     _dWork->lastNetId = index;
-    if (_dWork->connectFunc != NULL) {
-        _dWork->connectFunc(index, _dWork->connectWork);
+    if (_dWork->connectFunction != NULL) {
+        _dWork->connectFunction(index, _dWork->connectWork);
     }
 }
 
@@ -1401,11 +1401,11 @@ void DWCRap_SetReportError(int report) {
 }
 
 void DWCRap_SetErrorFunc(DWCRapErrorFunc func, void *work) {
-    _dWork->errorFunc = func;
+    _dWork->errorFunction = func;
     _dWork->errorWork = work;
 }
 
 void DWCRap_SetEventFunc(DWCRapEventFunc func, void *work) {
-    _dWork->eventFunc = func;
+    _dWork->eventFunction = func;
     _dWork->eventWork = work;
 }

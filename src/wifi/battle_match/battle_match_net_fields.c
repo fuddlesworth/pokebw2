@@ -126,43 +126,43 @@ const char *WifiBattleMatchNet_GetArenaFieldName(WifiBattleMatchNetArenaField fi
     if (field == ARENA_DISCONNECTS_WIFICUP_COUNTER) {
         return "DISCONNECTS_WIFICUP_COUNTER";
     }
-    if (field == ARENA_NUM_DOUBLE_LOSE) {
+    if (field == ARENA_NUMBER_DOUBLE_LOSE) {
         return "NUM_DOUBLE_LOSE_COUNTER";
     }
-    if (field == ARENA_NUM_DOUBLE_WIN) {
+    if (field == ARENA_NUMBER_DOUBLE_WIN) {
         return "NUM_DOUBLE_WIN_COUNTER";
     }
-    if (field == ARENA_NUM_ROTATE_LOSE) {
+    if (field == ARENA_NUMBER_ROTATE_LOSE) {
         return "NUM_ROTATE_LOSE_COUNTER";
     }
-    if (field == ARENA_NUM_ROTATE_WIN) {
+    if (field == ARENA_NUMBER_ROTATE_WIN) {
         return "NUM_ROTATE_WIN_COUNTER";
     }
-    if (field == ARENA_NUM_SHOOTER_LOSE) {
+    if (field == ARENA_NUMBER_SHOOTER_LOSE) {
         return "NUM_SHOOTER_LOSE_COUNTER";
     }
-    if (field == ARENA_NUM_SHOOTER_WIN) {
+    if (field == ARENA_NUMBER_SHOOTER_WIN) {
         return "NUM_SHOOTER_WIN_COUNTER";
     }
-    if (field == ARENA_NUM_SINGLE_LOSE) {
+    if (field == ARENA_NUMBER_SINGLE_LOSE) {
         return "NUM_SINGLE_LOSE_COUNTER";
     }
-    if (field == ARENA_NUM_SINGLE_WIN) {
+    if (field == ARENA_NUMBER_SINGLE_WIN) {
         return "NUM_SINGLE_WIN_COUNTER";
     }
-    if (field == ARENA_NUM_TRIPLE_LOSE) {
+    if (field == ARENA_NUMBER_TRIPLE_LOSE) {
         return "NUM_TRIPLE_LOSE_COUNTER";
     }
-    if (field == ARENA_NUM_TRIPLE_WIN) {
+    if (field == ARENA_NUMBER_TRIPLE_WIN) {
         return "NUM_TRIPLE_WIN_COUNTER";
     }
-    if (field == ARENA_NUM_WIFICUP_LOSE) {
+    if (field == ARENA_NUMBER_WIFICUP_LOSE) {
         return "NUM_WIFICUP_LOSE_COUNTER";
     }
-    if (field == ARENA_NUM_WIFICUP_WIN) {
+    if (field == ARENA_NUMBER_WIFICUP_WIN) {
         return "NUM_WIFICUP_WIN_COUNTER";
     }
-    if (field == ARENA_NUM_WINLOSE_COUNTER_MINIMUM_STAT) {
+    if (field == ARENA_NUMBER_WINLOSE_COUNTER_MINIMUM_STAT) {
         return "NUM_WINLOSE_COUNTER_MINIMUM_STAT";
     }
     return "";

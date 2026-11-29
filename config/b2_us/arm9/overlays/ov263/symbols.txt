@@ -1,7 +1,7 @@
 WifiBattleMatchList_Init kind:function(thumb,size=0x90) addr:0x021c2560
 WifiBattleMatchList_Exit kind:function(thumb,size=0x58) addr:0x021c25f0
 WifiBattleMatchList_Main kind:function(thumb,size=0x1d0) addr:0x021c2648
-WifiBattleMatchList_SetupPokeList kind:function(thumb,size=0xe8) addr:0x021c2818
+WifiBattleMatchList_SetupPokemonList kind:function(thumb,size=0xe8) addr:0x021c2818
 WifiBattleMatchList_SetupStatus kind:function(thumb,size=0x56) addr:0x021c2900
 WifiBattleMatchExchange_Init kind:function(thumb,size=0x50) addr:0x021c2958
 WifiBattleMatchExchange_Exit kind:function(thumb,size=0x32) addr:0x021c29a8

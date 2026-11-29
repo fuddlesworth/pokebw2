@@ -6,7 +6,7 @@
 #include "types.h"
 
 // What a square without data reads as: a wall
-#define WF2DMAP_MAPDATA_NONE 0xffffffff
+#define WIFI_2D_MAP_MAPDATA_NONE 0xffffffff
 
 // A square of the map
 typedef union {
@@ -16,18 +16,18 @@ typedef union {
         u32 hit : 1;
         u32 param : 31;
     } val;
-} WF2DMAP_MAP;
+} WIFI_2D_MAP_MAP;
 
-typedef struct WF2DMAP_MAPSYS WF2DMAP_MAPSYS;
+typedef struct WIFI_2D_MAP_MAPSYS WIFI_2D_MAP_MAPSYS;
 
-WF2DMAP_MAPSYS *WF2DMAP_MAPSysInit(u16 gridX, u16 gridY, u32 heapId);
-void WF2DMAP_MAPSysExit(WF2DMAP_MAPSYS *sys);
-u16 WF2DMAP_MAPSysGridXGet(const WF2DMAP_MAPSYS *sys);
-u16 WF2DMAP_MAPSysGridYGet(const WF2DMAP_MAPSYS *sys);
+WIFI_2D_MAP_MAPSYS *Wifi2DMap_MAPSystemInit(u16 gridX, u16 gridY, u32 heapId);
+void Wifi2DMap_MAPSystemExit(WIFI_2D_MAP_MAPSYS *sys);
+u16 Wifi2DMap_MAPSystemGridXGet(const WIFI_2D_MAP_MAPSYS *sys);
+u16 Wifi2DMap_MAPSystemGridYGet(const WIFI_2D_MAP_MAPSYS *sys);
 // Copies gridX * gridY squares
-void WF2DMAP_MAPSysDataSet(WF2DMAP_MAPSYS *sys, const WF2DMAP_MAP *buff);
-WF2DMAP_MAP WF2DMAP_MAPSysDataGet(const WF2DMAP_MAPSYS *sys, u16 x, u16 y);
-BOOL WF2DMAP_MAPSysHitGet(const WF2DMAP_MAPSYS *sys, u16 x, u16 y);
-u32 WF2DMAP_MAPSysParamGet(const WF2DMAP_MAPSYS *sys, u16 x, u16 y);
+void Wifi2DMap_MAPSystemDataSet(WIFI_2D_MAP_MAPSYS *sys, const WIFI_2D_MAP_MAP *buff);
+WIFI_2D_MAP_MAP Wifi2DMap_MAPSystemDataGet(const WIFI_2D_MAP_MAPSYS *sys, u16 x, u16 y);
+BOOL Wifi2DMap_MAPSystemHitGet(const WIFI_2D_MAP_MAPSYS *sys, u16 x, u16 y);
+u32 Wifi2DMap_MAPSystemParamGet(const WIFI_2D_MAP_MAPSYS *sys, u16 x, u16 y);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_MAP_H

@@ -36,10 +36,10 @@ typedef struct {
     // 0 to 3: the flow of a player who joins (0), of one who comes back to the menu (1) or after a match (2), or who
     // quits (3)
     u32 mode;
-    WifiBattleMatchMsgBox *msgBox;
+    WifiBattleMatchMessageBox *messageBox;
     Font *font;
     PrintQueue *printQueue;
-    WifiBattleMatchRes *seq;
+    WifiBattleMatchResource *seq;
     WifiBattleMatchGraphic *net;
     GameData *gameData;
     // The player's data to send, where the other player's goes, and the result of the match (the last three of

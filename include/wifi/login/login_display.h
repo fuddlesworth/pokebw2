@@ -11,15 +11,15 @@
 // The graphics the display is made of
 enum {
     WIFILOGIN_DISP_STYLE_PDWACC = 0,
-    WIFILOGIN_DISP_STYLE_GSYNC = 1,
+    WIFILOGIN_DISPLAY_STYLE_GAME_SYNC = 1,
 };
 
-typedef struct WifiLoginDisp WifiLoginDisp;
+typedef struct WifiLoginDisplay WifiLoginDisplay;
 
-WifiLoginDisp *WifiLoginDisp_Create(HeapID heapId, u32 style, u32 unused);
-void WifiLoginDisp_Main(WifiLoginDisp *disp);
-void WifiLoginDisp_Free(WifiLoginDisp *disp);
-void WifiLoginDisp_SetPaletteFlag(WifiLoginDisp *disp);
-void WifiLoginDisp_ResetBlend(WifiLoginDisp *disp);
+WifiLoginDisplay *WifiLoginDisplay_Create(HeapID heapId, u32 style, u32 unused);
+void WifiLoginDisplay_Main(WifiLoginDisplay *disp);
+void WifiLoginDisplay_Free(WifiLoginDisplay *disp);
+void WifiLoginDisplay_SetPaletteFlag(WifiLoginDisplay *disp);
+void WifiLoginDisplay_ResetBlend(WifiLoginDisplay *disp);
 
 #endif // POKEBW2_WIFI_LOGIN_LOGIN_DISPLAY_H

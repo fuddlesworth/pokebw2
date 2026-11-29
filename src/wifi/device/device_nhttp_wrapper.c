@@ -42,9 +42,9 @@ typedef struct NHttpRapRequest {
 static void *NHttpRap_Alloc(u32 size, int align);
 static void NHttpRap_Free(void *ptr);
 static int NHttpRap_RequestCallback(int request, int event, void *arg);
-static BOOL NHttpRap_CreateRequest(u32 index, NHttpRap *rap);
-static void NHttpRap_BuildUrl(NHttpRap *rap, u32 index);
-static void NHttpRap_WriteHeader(NHttpRap *rap, int type);
+static BOOL NHttpRap_CreateRequest(u32 index, NHttpRap *wrapper);
+static void NHttpRap_BuildUrl(NHttpRap *wrapper, u32 index);
+static void NHttpRap_WriteHeader(NHttpRap *wrapper, int type);
 
 static void *sRootCertificates[1] = { &DWCi_RootCertNintendoClass2 };
 
@@ -99,17 +99,17 @@ static int NHttpRap_RequestCallback(int request, int event, void *arg) {
     return 0;
 }
 
-static BOOL NHttpRap_CreateRequest(u32 index, NHttpRap *rap) {
+static BOOL NHttpRap_CreateRequest(u32 index, NHttpRap *wrapper) {
     int handle;
     int result;
 
-    handle = NHTTPCreateConnection(rap->url, sRequests[index].method, rap->answer, rap->answerSize,
-                                   NHttpRap_RequestCallback, rap);
+    handle = NHTTPCreateConnection(wrapper->url, sRequests[index].method, wrapper->answer, wrapper->answerSize,
+                                   NHttpRap_RequestCallback, wrapper);
     GFL_ASSERT(handle);
     if (handle == 0) {
         return FALSE;
     }
-    rap->connection = handle;
+    wrapper->connection = handle;
     result = NHTTPSetRootCA(handle, sRootCertificates, 1);
     if (result < 0) {
         GFL_ASSERT_MSG(0, " NHTTP_SetRootCA(%d)\n", result);
@@ -130,58 +130,58 @@ static BOOL NHttpRap_CreateRequest(u32 index, NHttpRap *rap) {
     return TRUE;
 }
 
-static void NHttpRap_BuildUrl(NHttpRap *rap, u32 index) {
-    MI_CpuFill8(rap->url, 0, 4);
+static void NHttpRap_BuildUrl(NHttpRap *wrapper, u32 index) {
+    MI_CpuFill8(wrapper->url, 0, 4);
     if (index == NHTTP_RAP_REQUEST_ACCOUNT_CREATE_DATA) {
-        STD_TSNPrintf(rap->url, NHTTP_RAP_URL_SIZE, sRequests[index].url, rap->login->token);
+        STD_TSNPrintf(wrapper->url, NHTTP_RAP_URL_SIZE, sRequests[index].url, wrapper->login->token);
     } else {
-        STD_TSNPrintf(rap->url, NHTTP_RAP_URL_SIZE, sRequests[index].url, rap->profileId, GAME_VERSION, GAME_LANGUAGE,
-                      1, rap->login->token);
+        STD_TSNPrintf(wrapper->url, NHTTP_RAP_URL_SIZE, sRequests[index].url, wrapper->profileId, GAME_VERSION,
+                      GAME_LANGUAGE, 1, wrapper->login->token);
     }
 }
 
-BOOL NHttpRap_SendRequest(u32 index, NHttpRap *rap) {
+BOOL NHttpRap_SendRequest(u32 index, NHttpRap *wrapper) {
     if (NHTTPStartup(NHttpRap_Alloc, NHttpRap_Free, 12) != 0) {
         GFL_ASSERT(0);
         return FALSE;
     }
-    if (rap == NULL) {
+    if (wrapper == NULL) {
         return FALSE;
     }
-    NHttpRap_BuildUrl(rap, index);
-    return NHttpRap_CreateRequest(index, rap);
+    NHttpRap_BuildUrl(wrapper, index);
+    return NHttpRap_CreateRequest(index, wrapper);
 }
 
-BOOL NHttpRap_SendRequestWithId(u32 index, u32 id, NHttpRap *rap) {
+BOOL NHttpRap_SendRequestWithId(u32 index, u32 id, NHttpRap *wrapper) {
     if (NHTTPStartup(NHttpRap_Alloc, NHttpRap_Free, 12) != 0) {
         GFL_ASSERT(0);
         return FALSE;
     }
-    if (rap == NULL) {
+    if (wrapper == NULL) {
         return FALSE;
     }
     if (index == NHTTP_RAP_REQUEST_SAVEDATA_GET_BW) {
-        MI_CpuFill8(rap->url, 0, 4);
-        STD_TSNPrintf(rap->url, NHTTP_RAP_URL_SIZE, sRequests[NHTTP_RAP_REQUEST_SAVEDATA_GET_BW].url, id, GAME_VERSION,
-                      GAME_LANGUAGE, 1, rap->login->token);
+        MI_CpuFill8(wrapper->url, 0, 4);
+        STD_TSNPrintf(wrapper->url, NHTTP_RAP_URL_SIZE, sRequests[NHTTP_RAP_REQUEST_SAVEDATA_GET_BW].url, id,
+                      GAME_VERSION, GAME_LANGUAGE, 1, wrapper->login->token);
     } else {
-        NHttpRap_BuildUrl(rap, index);
+        NHttpRap_BuildUrl(wrapper, index);
     }
-    return NHttpRap_CreateRequest(index, rap);
+    return NHttpRap_CreateRequest(index, wrapper);
 }
 
-int NHttpRap_GetConnection(NHttpRap *rap) {
-    if (rap != NULL) {
-        return rap->connection;
+int NHttpRap_GetConnection(NHttpRap *wrapper) {
+    if (wrapper != NULL) {
+        return wrapper->connection;
     }
     return 0;
 }
 
-int NHttpRap_StartRequest(NHttpRap *rap) {
+int NHttpRap_StartRequest(NHttpRap *wrapper) {
     int error;
 
-    if (rap != NULL) {
-        error = NHTTPStartConnection(rap->connection);
+    if (wrapper != NULL) {
+        error = NHTTPStartConnection(wrapper->connection);
         if (error != 0) {
             NetState_RecordError(error, 2, error, 0x3f6);
             return error;
@@ -191,159 +191,159 @@ int NHttpRap_StartRequest(NHttpRap *rap) {
     return 1;
 }
 
-void NHttpRap_EndRequest(NHttpRap *rap) {
-    if (rap != NULL && rap->connection != 0) {
-        NHTTPDestroyConnection(rap->connection);
-        rap->connection = 0;
+void NHttpRap_EndRequest(NHttpRap *wrapper) {
+    if (wrapper != NULL && wrapper->connection != 0) {
+        NHTTPDestroyConnection(wrapper->connection);
+        wrapper->connection = 0;
         NHTTPCleanup();
     }
 }
 
-int NHttpRap_Poll(NHttpRap *rap) {
+int NHttpRap_Poll(NHttpRap *wrapper) {
     int state;
     int received;
     int size;
     char *header;
     int error;
 
-    if (rap == NULL) {
+    if (wrapper == NULL) {
         return -1;
     }
-    if (rap->connection == 0) {
+    if (wrapper->connection == 0) {
         return 0;
     }
-    state = NHTTPGetConnectionError(rap->connection);
+    state = NHTTPGetConnectionError(wrapper->connection);
     if (state == NHTTP_STATUS_RUNNING) {
-        NHTTPGetProgress(rap->connection, &received, &size);
+        NHTTPGetProgress(wrapper->connection, &received, &size);
     } else {
-        error = NHTTPGetConnectionError(rap->connection);
+        error = NHTTPGetConnectionError(wrapper->connection);
         if (error == 0) {
-            NHTTPGetHeaderAll(rap->connection, &header);
+            NHTTPGetHeaderAll(wrapper->connection, &header);
         } else {
             NetState_RecordError(error, 2, error, 0x3f6);
         }
-        NHttpRap_EndRequest(rap);
+        NHttpRap_EndRequest(wrapper);
         return state;
     }
     return state;
 }
 
-void *NHttpRap_GetAnswer(NHttpRap *rap) {
-    if (rap == NULL) {
+void *NHttpRap_GetAnswer(NHttpRap *wrapper) {
+    if (wrapper == NULL) {
         return NULL;
     }
-    return rap->answer;
+    return wrapper->answer;
 }
 
 NHttpRap *NHttpRap_Create(HeapID heapId, s32 profileId, void *loginBuffer) {
-    NHttpRap *rap = GFL_HeapAllocate(heapId, sizeof(NHttpRap), TRUE, "nhttp_rap.c", 0x1cb);
+    NHttpRap *wrapper = GFL_HeapAllocate(heapId, sizeof(NHttpRap), TRUE, "nhttp_rap.c", 0x1cb);
 
-    sNHttpRap = rap;
-    rap->profileId = profileId;
-    rap->login = loginBuffer;
-    NHttpRap_ResetAnswerBuffer(rap);
-    return rap;
+    sNHttpRap = wrapper;
+    wrapper->profileId = profileId;
+    wrapper->login = loginBuffer;
+    NHttpRap_ResetAnswerBuffer(wrapper);
+    return wrapper;
 }
 
-void NHttpRap_Destroy(NHttpRap *rap) {
-    if (rap != NULL) {
-        NHttpRap_FreePostData(rap);
-        GFL_HeapFree(rap);
+void NHttpRap_Destroy(NHttpRap *wrapper) {
+    if (wrapper != NULL) {
+        NHttpRap_FreePostData(wrapper);
+        GFL_HeapFree(wrapper);
     }
 }
 
-static void NHttpRap_WriteHeader(NHttpRap *rap, int type) {
+static void NHttpRap_WriteHeader(NHttpRap *wrapper, int type) {
     int i;
     char ch;
 
     type &= 0xffff;
-    if (rap != NULL) {
-        rap->size = 0;
-        i = rap->size;
-        for (; (ch = rap->login->token[i]) != '\0'; i = rap->size) {
-            rap->data[i] = ch;
-            rap->size++;
+    if (wrapper != NULL) {
+        wrapper->size = 0;
+        i = wrapper->size;
+        for (; (ch = wrapper->login->token[i]) != '\0'; i = wrapper->size) {
+            wrapper->data[i] = ch;
+            wrapper->size++;
         }
-        rap->size++;
-        rap->data[i] = '\0';
-        rap->data[rap->size++] = type >> 8;
-        rap->data[rap->size++] = type;
+        wrapper->size++;
+        wrapper->data[i] = '\0';
+        wrapper->data[wrapper->size++] = type >> 8;
+        wrapper->data[wrapper->size++] = type;
     }
 }
 
-void NHttpRap_BeginPost(NHttpRap *rap, HeapID heapId, u32 size, int type) {
-    if (rap != NULL) {
-        rap->data = allocConfigDSSoftwareFeature(heapId, size + 0x130, "nhttp_rap.c", 0x219);
-        MI_CpuFill8(rap->data, 0, size + 0x130);
-        NHttpRap_WriteHeader(rap, type);
+void NHttpRap_BeginPost(NHttpRap *wrapper, HeapID heapId, u32 size, int type) {
+    if (wrapper != NULL) {
+        wrapper->data = allocConfigDSSoftwareFeature(heapId, size + 0x130, "nhttp_rap.c", 0x219);
+        MI_CpuFill8(wrapper->data, 0, size + 0x130);
+        NHttpRap_WriteHeader(wrapper, type);
     }
 }
 
-void NHttpRap_AddPostData(NHttpRap *rap, const void *data, u32 size) {
-    if (rap != NULL) {
-        MI_CpuCopy8(data, rap->data + rap->size, size);
-        rap->size += size;
+void NHttpRap_AddPostData(NHttpRap *wrapper, const void *data, u32 size) {
+    if (wrapper != NULL) {
+        MI_CpuCopy8(data, wrapper->data + wrapper->size, size);
+        wrapper->size += size;
     }
 }
 
-BOOL NHttpRap_SendValidate(NHttpRap *rap) {
+BOOL NHttpRap_SendValidate(NHttpRap *wrapper) {
     static const u32 sValidateRequest = NHTTP_RAP_REQUEST_VALIDATE;
     int request;
     int result;
 
-    if (rap == NULL) {
+    if (wrapper == NULL) {
         return FALSE;
     }
     if (NHTTPStartup(NHttpRap_Alloc, NHttpRap_Free, 12) != 0) {
         GFL_ASSERT(0);
         return FALSE;
     }
-    MI_CpuFill8(rap->url, 0, 4);
-    STD_CopyString(rap->url, sRequests[sValidateRequest].url);
-    request = NHTTPCreateConnection(sRequests[sValidateRequest].url, sRequests[sValidateRequest].method, rap->answer,
-                                    rap->answerSize, NHttpRap_RequestCallback, NULL);
+    MI_CpuFill8(wrapper->url, 0, 4);
+    STD_CopyString(wrapper->url, sRequests[sValidateRequest].url);
+    request = NHTTPCreateConnection(sRequests[sValidateRequest].url, sRequests[sValidateRequest].method,
+                                    wrapper->answer, wrapper->answerSize, NHttpRap_RequestCallback, NULL);
     if (request == 0) {
         int error = NHTTPGetError();
 
         GFL_ASSERT_MSG(request != 0, "Connection\x82\xaaNULL!, error=%d\n", error);
         return FALSE;
     }
-    rap->connection = request;
+    wrapper->connection = request;
     result = NHTTPSetRootCA(request, sRootCertificates, 1);
     if (result < 0) {
         GFL_ASSERT_MSG(0, " NHTTP_SetRootCA(%d)\n", result);
         return FALSE;
     }
-    NHTTPSetPostDataRaw(request, rap->data, rap->size);
+    NHTTPSetPostDataRaw(request, wrapper->data, wrapper->size);
     return TRUE;
 }
 
-void NHttpRap_FreePostData(NHttpRap *rap) {
-    if (rap != NULL) {
-        if (rap->data != NULL) {
-            GFL_NetFreeAligned32(rap->data);
+void NHttpRap_FreePostData(NHttpRap *wrapper) {
+    if (wrapper != NULL) {
+        if (wrapper->data != NULL) {
+            GFL_NetFreeAligned32(wrapper->data);
         }
-        rap->data = NULL;
-        rap->size = 0;
+        wrapper->data = NULL;
+        wrapper->size = 0;
     }
     sNHttpRap = NULL;
 }
 
-int NHttpRap_GetStatus(NHttpRap *rap) {
-    if (rap != NULL) {
-        return NHTTPGetResultCode(rap->connection);
+int NHttpRap_GetStatus(NHttpRap *wrapper) {
+    if (wrapper != NULL) {
+        return NHTTPGetResultCode(wrapper->connection);
     }
     return 0;
 }
 
-void NHttpRap_SetAnswerBuffer(NHttpRap *rap, void *buffer, u32 size) {
-    rap->answer = buffer;
-    rap->answerSize = size;
+void NHttpRap_SetAnswerBuffer(NHttpRap *wrapper, void *buffer, u32 size) {
+    wrapper->answer = buffer;
+    wrapper->answerSize = size;
 }
 
-void NHttpRap_ResetAnswerBuffer(NHttpRap *rap) {
-    rap->answer = rap->body;
-    rap->answerSize = NHTTP_RAP_BODY_SIZE;
+void NHttpRap_ResetAnswerBuffer(NHttpRap *wrapper) {
+    wrapper->answer = wrapper->body;
+    wrapper->answerSize = NHTTP_RAP_BODY_SIZE;
 }
 
 u8 NHttpRap_GetCheckStatus(const void *body) {

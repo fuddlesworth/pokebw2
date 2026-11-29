@@ -28,14 +28,14 @@
 #include "wifi/login/login_message.h"
 
 typedef struct WifiLogoutWork WifiLogoutWork;
-typedef void (*WifiLogoutStateFunc)(WifiLogoutWork *work);
+typedef void (*WifiLogoutStateFunction)(WifiLogoutWork *work);
 
 struct WifiLogoutWork {
     // The yes/no menu, which the logout never opens
     WifiLoginMessageMenu *menu;
-    WifiLoginDisp *disp;
+    WifiLoginDisplay *disp;
     WifiLoginMessage *msg;
-    WifiLogoutStateFunc state;
+    WifiLogoutStateFunction state;
     WifiLogoutParam *param;
     HeapID heapId;
     // Set by the network library's callback once the connection is closed
@@ -43,8 +43,8 @@ struct WifiLogoutWork {
     u8 padding1C[4];
 };
 
-static void WifiLogout_SetState(WifiLogoutWork *work, WifiLogoutStateFunc state);
-static void WifiLogout_ChangeState(WifiLogoutWork *work, WifiLogoutStateFunc state, int line);
+static void WifiLogout_SetState(WifiLogoutWork *work, WifiLogoutStateFunction state);
+static void WifiLogout_ChangeState(WifiLogoutWork *work, WifiLogoutStateFunction state, int line);
 static BOOL WifiLogout_RunState(WifiLogoutWork *work);
 static void WifiLogout_StateStartFadeIn(WifiLogoutWork *work);
 static void WifiLogout_StateWaitFadeIn(WifiLogoutWork *work);
@@ -79,7 +79,7 @@ static BOOL WifiLogoutProc_Init(GameProc *proc, u32 *state, void *param, void *w
     if (logoutParam->wipeFlags == 0) {
         logoutParam->wipeFlags = 6;
     }
-    wk->disp = WifiLoginDisp_Create(wk->heapId, logoutParam->displayStyle, logoutParam->messageStyle);
+    wk->disp = WifiLoginDisplay_Create(wk->heapId, logoutParam->displayStyle, logoutParam->messageStyle);
     wk->msg = WifiLoginMessage_Create(wk->heapId, TEXT_BANK_WIFI_ERROR, logoutParam->messageStyle);
     WifiLogout_ChangeState(wk, WifiLogout_StateStartFadeIn, 173);
     if (logoutParam->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
@@ -88,7 +88,7 @@ static BOOL WifiLogoutProc_Init(GameProc *proc, u32 *state, void *param, void *w
             GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         }
     }
-    if (logoutParam->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDWACC) {
+    if (logoutParam->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
         GFL_NetSetIconScreen(FALSE, wk->heapId);
     } else {
         GFL_NetSetIconScreen(TRUE, wk->heapId);
@@ -104,7 +104,7 @@ static BOOL WifiLogoutProc_Exit(GameProc *proc, u32 *state, void *param, void *w
         WifiLoginMessage_ClearTitle(wk->msg);
     }
     WifiLoginMessage_Free(wk->msg);
-    WifiLoginDisp_Free(wk->disp);
+    WifiLoginDisplay_Free(wk->disp);
     GFL_NetErrClear();
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFILOGOUT);
@@ -118,7 +118,7 @@ static BOOL WifiLogoutProc_Main(GameProc *proc, u32 *state, void *param, void *w
     if (wk->menu != NULL) {
         WifiLoginMessage_UpdateMenu(wk->menu);
     }
-    WifiLoginDisp_Main(wk->disp);
+    WifiLoginDisplay_Main(wk->disp);
     WifiLoginMessage_Update(wk->msg);
     done = FALSE;
     if (WifiLogout_RunState(wk)) {
@@ -127,12 +127,12 @@ static BOOL WifiLogoutProc_Main(GameProc *proc, u32 *state, void *param, void *w
     return done;
 }
 
-static void WifiLogout_SetState(WifiLogoutWork *work, WifiLogoutStateFunc state) {
+static void WifiLogout_SetState(WifiLogoutWork *work, WifiLogoutStateFunction state) {
     work->state = state;
 }
 
 // Every state change gives the line it is on
-static void WifiLogout_ChangeState(WifiLogoutWork *work, WifiLogoutStateFunc state, int line) {
+static void WifiLogout_ChangeState(WifiLogoutWork *work, WifiLogoutStateFunction state, int line) {
     WifiLogout_SetState(work, state);
 }
 

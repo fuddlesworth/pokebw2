@@ -1,5 +1,5 @@
 InitHardware kind:function(thumb,size=0x58) addr:0x021922c0
-MicCallback kind:function(thumb,size=0x2) addr:0x02192318
+MicrophoneCallback kind:function(thumb,size=0x2) addr:0x02192318
 StreamCallback kind:function(thumb,size=0xf8) addr:0x0219231c
 RequestVoice kind:function(thumb,size=0x50) addr:0x02192414
 AcceptVoice kind:function(thumb,size=0x44) addr:0x02192464

@@ -18,7 +18,7 @@
 // The screen the windows are on, which also picks the BGs: the Dream World account style's or Game Sync's, as in
 // wifilogin_disp.h
 enum {
-    WIFILOGIN_MESSAGE_STYLE_PDWACC = 0,
+    WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT = 0,
     WIFILOGIN_MESSAGE_STYLE_GSYNC = 1,
 };
 
@@ -49,7 +49,7 @@ typedef struct WifiLoginMessage {
     Font *font;
     StrBuf *stringBuffer;
     BmpWin *messageWin;
-    BmpWin *noticeWin;
+    BmpWin *noticeWindow;
     BmpWin *titleWin;
     PrintStream *stream;
     AppPrintsysCommon printsys;

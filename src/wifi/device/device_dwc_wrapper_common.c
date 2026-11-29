@@ -30,7 +30,7 @@ typedef struct DWCRapCommonWork {
     u16 subHeapId;
 } DWCRapCommonWork;
 
-static DWCRapCommonWork *pDwcRapWork;
+static DWCRapCommonWork *pDwcWrapperWork;
 
 static void DWCRapCommon_DestroySubHeap(void);
 static int DWCRapCommon_Init(HeapID heapId);
@@ -49,60 +49,73 @@ void DWCRapCommon_SetSubHeap(u32 name, u32 size, HeapID heapId) {
 }
 
 void DWCRapCommon_SetSubHeapEx(u32 name, u32 size, u32 minSize, HeapID heapId) {
-    GFL_ASSERT(pDwcRapWork != NULL);
-    GFL_ASSERT(pDwcRapWork->heapPtrSub == NULL);
-    GFL_ASSERT(pDwcRapWork->headHandleSub == NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
+    if (!(pDwcWrapperWork != NULL)) {
+        GFL_DebugAssertFail("", 0, "pDwcRapWork != NULL");
+    }
+    // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
+    if (!(pDwcWrapperWork->heapPtrSub == NULL)) {
+        GFL_DebugAssertFail("", 0, "pDwcRapWork->heapPtrSub == NULL");
+    }
+    // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
+    if (!(pDwcWrapperWork->headHandleSub == NULL)) {
+        GFL_DebugAssertFail("", 0, "pDwcRapWork->headHandleSub == NULL");
+    }
 
-    pDwcRapWork->heapPtrSub = GFL_HeapAllocate(heapId, size - 0x80, FALSE, "dwc_rapcommon.c", 98);
-    pDwcRapWork->headHandleSub =
-        NNS_FndCreateExpHeapEx((void *)(((u32)pDwcRapWork->heapPtrSub + 0x1f) & ~0x1f), size - 0xc0, 0);
-    pDwcRapWork->subName = name;
-    NNS_FndSetAllocModeForExpHeap(pDwcRapWork->headHandleSub, 1);
-    NNS_FndSetGroupIDForExpHeap(pDwcRapWork->headHandleSub, DWCRAP_SUB_HEAP_GROUP_ID);
-    pDwcRapWork->subMinSize = minSize;
+    pDwcWrapperWork->heapPtrSub = GFL_HeapAllocate(heapId, size - 0x80, FALSE, "dwc_rapcommon.c", 98);
+    pDwcWrapperWork->headHandleSub =
+        NNS_FndCreateExpHeapEx((void *)(((u32)pDwcWrapperWork->heapPtrSub + 0x1f) & ~0x1f), size - 0xc0, 0);
+    pDwcWrapperWork->subName = name;
+    NNS_FndSetAllocModeForExpHeap(pDwcWrapperWork->headHandleSub, 1);
+    NNS_FndSetGroupIDForExpHeap(pDwcWrapperWork->headHandleSub, DWCRAP_SUB_HEAP_GROUP_ID);
+    pDwcWrapperWork->subMinSize = minSize;
 }
 
 void DWCRapCommon_EndSubHeap(void) {
-    GFL_ASSERT(pDwcRapWork);
+    // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
+    if (!(pDwcWrapperWork)) {
+        GFL_DebugAssertFail("", 0, "pDwcRapWork");
+    }
 
-    if (pDwcRapWork->subCount != 0) {
+    if (pDwcWrapperWork->subCount != 0) {
         // Blocks of the second heap are still allocated
         NetState_RecordError(0, 0, 0, 0x3ee);
-        pDwcRapWork->destroySub = TRUE;
+        pDwcWrapperWork->destroySub = TRUE;
     } else {
         DWCRapCommon_DestroySubHeap();
     }
 }
 
 static void DWCRapCommon_DestroySubHeap(void) {
-    if (pDwcRapWork->heapPtrSub != NULL) {
-        NNS_FndDestroyExpHeap(pDwcRapWork->headHandleSub);
-        GFL_HeapFree(pDwcRapWork->heapPtrSub);
-        pDwcRapWork->headHandleSub = NULL;
-        pDwcRapWork->heapPtrSub = NULL;
-        if (pDwcRapWork->subHeapId != 0) {
-            GFL_HeapDelete(pDwcRapWork->subHeapId);
-            pDwcRapWork->subHeapId = 0;
+    if (pDwcWrapperWork->heapPtrSub != NULL) {
+        NNS_FndDestroyExpHeap(pDwcWrapperWork->headHandleSub);
+        GFL_HeapFree(pDwcWrapperWork->heapPtrSub);
+        pDwcWrapperWork->headHandleSub = NULL;
+        pDwcWrapperWork->heapPtrSub = NULL;
+        if (pDwcWrapperWork->subHeapId != 0) {
+            GFL_HeapDelete(pDwcWrapperWork->subHeapId);
+            pDwcWrapperWork->subHeapId = 0;
         }
     }
 }
 
 void DWCRapCommon_SetSubHeapOwner(HeapID heapId) {
-    pDwcRapWork->subHeapId = heapId;
+    pDwcWrapperWork->subHeapId = heapId;
 }
 
 void *DWCRapCommon_Alloc(DWCAllocType name, u32 size, int align) {
     void *ptr;
     u32 mask;
 
-    if (pDwcRapWork->headHandleSub != NULL && name == pDwcRapWork->subName && size > pDwcRapWork->subMinSize) {
+    if (pDwcWrapperWork->headHandleSub != NULL && name == pDwcWrapperWork->subName &&
+        size > pDwcWrapperWork->subMinSize) {
         mask = OS_DisableInterrupts();
-        ptr = NNS_FndAllocFromExpHeapEx(pDwcRapWork->headHandleSub, size, align);
+        ptr = NNS_FndAllocFromExpHeapEx(pDwcWrapperWork->headHandleSub, size, align);
         OS_RestoreInterrupts(mask);
-        pDwcRapWork->subCount++;
+        pDwcWrapperWork->subCount++;
     } else {
         mask = OS_DisableInterrupts();
-        ptr = NNS_FndAllocFromExpHeapEx(pDwcRapWork->heap, size, align);
+        ptr = NNS_FndAllocFromExpHeapEx(pDwcWrapperWork->heap, size, align);
         OS_RestoreInterrupts(mask);
     }
 
@@ -119,17 +132,17 @@ void DWCRapCommon_Free(DWCAllocType name, void *ptr, u32 size) {
 
     if (ptr != NULL) {
         if (NNS_FndGetGroupIDForMBlockExpHeap(ptr) == DWCRAP_SUB_HEAP_GROUP_ID) {
-            if (pDwcRapWork->headHandleSub != NULL) {
+            if (pDwcWrapperWork->headHandleSub != NULL) {
                 mask = OS_DisableInterrupts();
-                NNS_FndFreeToExpHeap(pDwcRapWork->headHandleSub, ptr);
+                NNS_FndFreeToExpHeap(pDwcWrapperWork->headHandleSub, ptr);
                 OS_RestoreInterrupts(mask);
-                pDwcRapWork->subCount--;
+                pDwcWrapperWork->subCount--;
             } else {
                 NetState_RecordError(0, 0, 0, 0x3ee);
             }
         } else {
             mask = OS_DisableInterrupts();
-            NNS_FndFreeToExpHeap(pDwcRapWork->heap, ptr);
+            NNS_FndFreeToExpHeap(pDwcWrapperWork->heap, ptr);
             OS_RestoreInterrupts(mask);
         }
     }
@@ -137,25 +150,32 @@ void DWCRapCommon_Free(DWCAllocType name, void *ptr, u32 size) {
 
 void DWCRapCommon_Create(HeapID heapId, u32 size) {
     // clang-format off
-    GFL_ASSERT(pDwcRapWork==NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
+    if (!(pDwcWrapperWork==NULL)) {
+        GFL_DebugAssertFail("", 0, "pDwcRapWork==NULL");
+    }
     // clang-format on
 
-    pDwcRapWork = GFL_HeapAllocate(0, sizeof(DWCRapCommonWork), TRUE, "dwc_rapcommon.c", 332);
-    pDwcRapWork->heapPtr = GFL_HeapAllocate(heapId, size - 0x80, FALSE, "dwc_rapcommon.c", 333);
-    pDwcRapWork->heap = NNS_FndCreateExpHeapEx((void *)(((u32)pDwcRapWork->heapPtr + 0x1f) & ~0x1f), size - 0xc0, 0);
-    pDwcRapWork->subHeapId = 0;
+    pDwcWrapperWork = GFL_HeapAllocate(0, sizeof(DWCRapCommonWork), TRUE, "dwc_rapcommon.c", 332);
+    pDwcWrapperWork->heapPtr = GFL_HeapAllocate(heapId, size - 0x80, FALSE, "dwc_rapcommon.c", 333);
+    pDwcWrapperWork->heap =
+        NNS_FndCreateExpHeapEx((void *)(((u32)pDwcWrapperWork->heapPtr + 0x1f) & ~0x1f), size - 0xc0, 0);
+    pDwcWrapperWork->subHeapId = 0;
 }
 
 void DWCRapCommon_Delete(void) {
-    GFL_ASSERT(pDwcRapWork);
+    // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
+    if (!(pDwcWrapperWork)) {
+        GFL_DebugAssertFail("", 0, "pDwcRapWork");
+    }
 
-    if (pDwcRapWork->destroySub == TRUE || pDwcRapWork->heapPtrSub != NULL) {
+    if (pDwcWrapperWork->destroySub == TRUE || pDwcWrapperWork->heapPtrSub != NULL) {
         DWCRapCommon_DestroySubHeap();
     }
-    NNS_FndDestroyExpHeap(pDwcRapWork->heap);
-    GFL_HeapFree(pDwcRapWork->heapPtr);
-    GFL_HeapFree(pDwcRapWork);
-    pDwcRapWork = NULL;
+    NNS_FndDestroyExpHeap(pDwcWrapperWork->heap);
+    GFL_HeapFree(pDwcWrapperWork->heapPtr);
+    GFL_HeapFree(pDwcWrapperWork);
+    pDwcWrapperWork = NULL;
 }
 
 static int DWCRapCommon_Init(HeapID heapId) {

@@ -23,12 +23,12 @@ enum {
 typedef struct {
     // A DIGITAL_CARD_CHECK_*
     u32 mode;
-    WifiBattleMatchMsgBox *msgBox;
+    WifiBattleMatchMessageBox *messageBox;
     Font *font;
     // The Entree Forest's messages
     MsgData *msgData;
     PrintQueue *printQueue;
-    WifiBattleMatchRes *seq;
+    WifiBattleMatchResource *seq;
     WifiBattleMatchGraphic *net;
     GameData *gameData;
 } DigitalCardCheckParam;

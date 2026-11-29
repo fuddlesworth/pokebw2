@@ -5,9 +5,9 @@
 #include "gfl/net/net_gfl_net.h"
 
 // net_devirc.c, in overlay 31, named descriptively (no string names the file; its asserts name the infrared system
-// NetIrcSys, and its table is a GFLNetDevTable like net_devwireless.c's): the GFL net device for infrared. A table of
-// functions over a small packet system (NetIrcSys) and over the card's infrared chip, which it talks to through the
-// backup SPI bus (as src/ov338/ir_check.c does)
+// NetIrcSystem, and its table is a GFLNetDevTable like net_devwireless.c's): the GFL net device for infrared. A table
+// of functions over a small packet system (NetIrcSystem) and over the card's infrared chip, which it talks to through
+// the backup SPI bus (as src/ov338/ir_check.c does)
 
 // The device table that main's NetDefine_LoadDevice gives for the infrared net type
 const GFLNetDevTable *NetDevIrc_GetTable(void);

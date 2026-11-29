@@ -20,11 +20,11 @@
 // How many characters the room holds: the player and the friends
 #define WIFI_MCR_OBJ_MAX 48
 // How many friends a block of the room seats, and so how many each of the room's maps adds
-#define WIFI_MCR_BLOCK_FRIEND_NUM 8
+#define WIFI_MCR_BLOCK_FRIEND_NUMBER 8
 // The PCs of the room, one per block
-#define WIFI_MCR_PC_NUM 4
+#define WIFI_MCR_PC_NUMBER 4
 
-// What a square of the room's maps is (its WF2DMAP_MAP param)
+// What a square of the room's maps is (its WIFI_2D_MAP_MAP param)
 enum {
     WIFI_MCR_MAPPM_NONE,
     WIFI_MCR_MAPPM_WALL,
@@ -85,8 +85,8 @@ typedef void (*MCR_DRAWFUNC)(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
 
 // A character of the room
 struct MCR_MOVEOBJ {
-    WF2DMAP_OBJWK *obj;
-    WF2DMAP_OBJDRAWWK *draw;
+    WIFI_2D_MAP_OBJWK *obj;
+    WIFI_2D_MAP_OBJDRAWWK *draw;
     s16 moveCount;
     // The friend the player pressed A in front of, or 0
     u8 accessFriend;
@@ -98,7 +98,7 @@ struct MCR_MOVEOBJ {
     MCR_MOVEFUNC move;
     // What move was before the pause
     MCR_MOVEFUNC moveTmp;
-    MCR_DRAWFUNC drawFunc;
+    MCR_DRAWFUNC drawFunction;
 };
 
 // The cell actors of the room: the arrow on the exit and the cursor over a friend
@@ -110,7 +110,7 @@ typedef struct {
     u32 cellAnims;
     CellActor *exitCursor;
     CellActor *cursor;
-} MCR_CLACT;
+} MCR_CELL_ACTOR;
 
 // The palette animation of the PCs' screens
 typedef struct {
@@ -121,11 +121,11 @@ typedef struct {
     u8 frame;
     s16 wait;
     // The PC the player is using, and the step of its animation
-    u8 pcNo;
+    u8 pcNumber;
     u8 seq;
-    s16 seqWait;
+    s16 sequenceWait;
     // Set to go on from a step that waits
-    u8 nextReq;
+    u8 nextRequest;
 } MCR_PCANM;
 
 struct WIFI_MATCHROOM {
@@ -136,16 +136,16 @@ struct WIFI_MATCHROOM {
     BOOL playerPause;
     // Never set
     void *unk10;
-    MCR_CLACT clact;
+    MCR_CELL_ACTOR clact;
     MCR_MOVEOBJ objs[WIFI_MCR_OBJ_MAX];
     MCR_MOVEOBJ *player;
-    MCR_PCANM pcAnm;
-    WF2DMAP_MAPSYS *mapSys;
-    WF2DMAP_OBJSYS *objSys;
-    WF2DMAP_OBJDRAWSYS *objDrawSys;
-    WF2DMAP_SCROLL scroll;
-    WF2DMAP_SCRDRAW *scrDraw;
-    WF2DMAP_REQCMDQ *cmdQueue;
+    MCR_PCANM pcAnim;
+    WIFI_2D_MAP_MAPSYS *mapSystem;
+    WIFI_2D_MAP_OBJSYS *objSys;
+    WIFI_2D_MAP_OBJDRAWSYS *objDrawSystem;
+    WIFI_2D_MAP_SCROLL scroll;
+    WIFI_2D_MAP_SCRDRAW *screenDraw;
+    WIFI_2D_MAP_REQCMDQ *cmdQueue;
 };
 
 // heroView is the player's character (a WF_2DC_CHARA_*), friendNum the number of friends in the friend list, which
@@ -171,9 +171,9 @@ MCR_MOVEOBJ *WIFI_MCR_SetPlayer(WIFI_MATCHROOM *wk, u32 view);
 // friendNo is the friend's index in the friend list, plus 1. Returns NULL when the player stands on the friend's seat
 MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *wk, u32 view, u32 friendNo);
 // Makes the character spin away, after which it is deleted
-void WIFI_MCR_DelPeopleReq(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
+void WIFI_MCR_DelPeopleRequest(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
 void WIFI_MCR_DelPeople(MCR_MOVEOBJ *obj);
-u8 WIFI_MCR_GetFriendNo(const MCR_MOVEOBJ *obj);
+u8 WIFI_MCR_GetFriendNumber(const MCR_MOVEOBJ *obj);
 // The way opposite to the one the character faces
 u32 WIFI_MCR_GetRetWay(const MCR_MOVEOBJ *obj);
 void WIFI_MCR_NpcPauseOn(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj, u32 way);
@@ -181,8 +181,8 @@ void WIFI_MCR_NpcPauseOff(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
 // moveId is a WIFI_MCR_NPC_MOVE_*
 void WIFI_MCR_NpcMoveSet(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj, u32 moveId);
 // The animation of the PC in front of the player
-void WIFI_MCR_PCAnmStart(WIFI_MATCHROOM *wk);
-void WIFI_MCR_PCAnmOff(WIFI_MATCHROOM *wk);
-void WIFI_MCR_PCAnmMain(WIFI_MATCHROOM *wk);
+void WIFI_MCR_PCAnimStart(WIFI_MATCHROOM *wk);
+void WIFI_MCR_PCAnimOff(WIFI_MATCHROOM *wk);
+void WIFI_MCR_PCAnimMain(WIFI_MATCHROOM *wk);
 
 #endif // POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_P2P_MATCH_ROOM_H

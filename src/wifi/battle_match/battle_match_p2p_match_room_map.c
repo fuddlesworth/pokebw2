@@ -28,7 +28,7 @@
 #define F7 WIFI_MCR_MAPDATA(FALSE, WIFI_MCR_MAPPM_FRIEND7)
 #define EX WIFI_MCR_MAPDATA(FALSE, WIFI_MCR_MAPPM_EXIT)
 
-static const WIFI_MCR_MAPSIZE sWifiMcrMapSizes[WIFI_MCR_MAP_NUM] = {
+static const WIFI_MCR_MAPSIZE sWifiMcrMapSizes[WIFI_MCR_MAP_NUMBER] = {
     { 16, WIFI_MCR_MAP_GRID_Y },
     { 16, WIFI_MCR_MAP_GRID_Y },
     { 22, WIFI_MCR_MAP_GRID_Y },
@@ -37,7 +37,7 @@ static const WIFI_MCR_MAPSIZE sWifiMcrMapSizes[WIFI_MCR_MAP_NUM] = {
 
 // The second map is defined ahead of the first, which lays the two out in the order of the ROM
 // clang-format off
-static const WF2DMAP_MAP sWifiMcrMap1[16 * WIFI_MCR_MAP_GRID_Y] = {
+static const WIFI_2D_MAP_MAP sWifiMcrMap1[16 * WIFI_MCR_MAP_GRID_Y] = {
     WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL,
     WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL,
     WL, FL, F0, FL, FL, FL, F4, FL, F0, FL, FL, FL, F4, FL, WL, WL,
@@ -54,7 +54,7 @@ static const WF2DMAP_MAP sWifiMcrMap1[16 * WIFI_MCR_MAP_GRID_Y] = {
 // clang-format on
 
 // clang-format off
-static const WF2DMAP_MAP sWifiMcrMap0[16 * WIFI_MCR_MAP_GRID_Y] = {
+static const WIFI_2D_MAP_MAP sWifiMcrMap0[16 * WIFI_MCR_MAP_GRID_Y] = {
     WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL,
     WL, WL, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, WL, WL, WL,
     WL, FL, FL, FL, FL, F0, FL, FL, FL, F4, FL, FL, FL, FL, WL, WL,
@@ -71,7 +71,7 @@ static const WF2DMAP_MAP sWifiMcrMap0[16 * WIFI_MCR_MAP_GRID_Y] = {
 // clang-format on
 
 // clang-format off
-static const WF2DMAP_MAP sWifiMcrMap2[22 * WIFI_MCR_MAP_GRID_Y] = {
+static const WIFI_2D_MAP_MAP sWifiMcrMap2[22 * WIFI_MCR_MAP_GRID_Y] = {
     WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL,
     WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL,
     WL, FL, F0, FL, FL, FL, F4, FL, F0, FL, FL, FL, F4, FL, F0, FL, FL, FL, F4, FL, WL, WL,
@@ -87,7 +87,7 @@ static const WF2DMAP_MAP sWifiMcrMap2[22 * WIFI_MCR_MAP_GRID_Y] = {
 
 // clang-format on
 
-static const WF2DMAP_MAP sWifiMcrMap3[28 * WIFI_MCR_MAP_GRID_Y] = {
+static const WIFI_2D_MAP_MAP sWifiMcrMap3[28 * WIFI_MCR_MAP_GRID_Y] = {
     WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL, WL,
     WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL, PC, WL, WL, WL, WL, WL,
     WL, FL, F0, FL, FL, FL, F4, FL, F0, FL, FL, FL, F4, FL, F0, FL, FL, FL, F4, FL, F0, FL, FL, FL, F4, FL, WL, WL,
@@ -101,17 +101,17 @@ static const WF2DMAP_MAP sWifiMcrMap3[28 * WIFI_MCR_MAP_GRID_Y] = {
     WL, FL, FL, FL, FL, FL, FL, FL, FL, FL, FL, FL, FL, EX, FL, FL, FL, FL, FL, FL, FL, FL, FL, FL, FL, FL, WL, WL,
 };
 
-static const WF2DMAP_MAP *sWifiMcrMaps[WIFI_MCR_MAP_NUM] = {
+static const WIFI_2D_MAP_MAP *sWifiMcrMaps[WIFI_MCR_MAP_NUMBER] = {
     sWifiMcrMap0,
     sWifiMcrMap1,
     sWifiMcrMap2,
     sWifiMcrMap3,
 };
 
-WIFI_MCR_MAPSIZE WIFI_MCR_MapSizeGet(u32 mapNo) {
-    return sWifiMcrMapSizes[mapNo];
+WIFI_MCR_MAPSIZE WIFI_MCR_MapSizeGet(u32 mapNumber) {
+    return sWifiMcrMapSizes[mapNumber];
 }
 
-const WF2DMAP_MAP *WIFI_MCR_MapDataGet(u32 mapNo) {
-    return sWifiMcrMaps[mapNo];
+const WIFI_2D_MAP_MAP *WIFI_MCR_MapDataGet(u32 mapNumber) {
+    return sWifiMcrMaps[mapNumber];
 }

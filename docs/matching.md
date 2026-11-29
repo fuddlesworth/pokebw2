@@ -540,7 +540,7 @@ Same instructions, registers swapped.
   every caller's narrowing with the definition before trusting a prototype written from one of them.
 - A 32-bit parameter passed on the stack is only ever reloaded from its stack home; its copy in a local of the other
   signedness is a new value and gets a saved register. The Pal Pad's `WifiNoteListArea_DrawFriend` takes
-  `s32 friendPos` as a stack argument and starts with `u32 pos = friendPos;`: `pos` sits in `r4`
+  `s32 friendPosition` as a stack argument and starts with `u32 pos = friendPosition;`: `pos` sits in `r4`
   (`ldr r4, [sp, #0x50]`), which spills the screens pointer, the name and `pos * 4` as in the ROM (frame 0x38, 0x110
   bytes). A `u32` or `int` parameter used directly, or a copy of the same type, gives 0x10c. A cast at the first use
   (`area->chars[(u32)pos]`) does the same as the local.
@@ -1094,7 +1094,7 @@ Same code, other `sp` offsets or frame size.
   first use, is kept in a saved register and later stores are derived from it (`subs r6, #0x80`). Overlay 173's
   `WifiP2PMatch_StateRecruitingFriendMenu` matches only with `WIFI_STATUS *targetStatus = &wk->targetStatus;` as its
   first declaration, passed to `WifiP2PMatch_GetGameMode` and `WIFI_STATUS_GetVChatStatus`, as its siblings
-  `WifiP2PMatch_StateConnectFriendYesNo` and `WifiP2PMatch_StateFriendSelect` declare it: its `wk->seq` stores of
+  `WifiP2PMatch_StateConnectFriendYesNumber` and `WifiP2PMatch_StateFriendSelect` declare it: its `wk->seq` stores of
   0xa2 and 0x76 are then built fresh and the second joins the common tail. No join is needed there. With the pointer
   used at one call only, only the store after that call is fixed. A pointer to a member of a struct local is rebuilt
   the same way, from `sp`: `AuthService.c`'s `Auth_OnResponse` declares `GSLoginCertificate *certificate =
@@ -2641,7 +2641,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   without it). `work->grayPalettes[(u32)palette]` in the tail shows the same thing.
 - A `MI_CpuFill8(p, 0, size)` whose size is computed before the zero is loaded was `GFL_STD_MemClear(p, size)`.
   gflib's clear is an inline over the fill, so the size is an argument of the inline and is evaluated first.
-  `WifiBattleMatchSys_AllocPlayers` has `adds r2, #0xd4` before `movs r1, #0` only with
+  `WifiBattleMatchSystem_AllocPlayers` has `adds r2, #0xd4` before `movs r1, #0` only with
 
       static inline void MemClear(void *dest, u32 size) { MI_CpuFill8(dest, 0, size); }
       MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
@@ -3537,7 +3537,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   for the assignment and only the `mov` is deleted, after block layout. Empty statements, empty blocks or `if`s,
   nested switches, `for (;;) break;`, `goto end`, a dead store to a parameter or to an unused local and
   `error = error;` are all removed before blocks are made and merge the case with the end. `wifi/game_sync/game_sync_download.c`'s
-  `GSyncDownload_OnNdEvent` (4 bytes short before):
+  `GameSyncDownload_OnNdEvent` (4 bytes short before):
 
       // before: case 3's table entry goes to the end      // after: case 3 gets `b end` of its own
       switch (error) {                                      u32 result = error;
@@ -4413,7 +4413,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   original link dead-stripped would explain the ROM as well.
   When equal-size initializers resist every declaration order, search every listing order the stack slots allow,
   not single moves: the caller keeps a prefix of them, and each of the rest goes into a one-local inline called in
-  order and defined after the caller where it needs to be listed. Overlay 199's `PdwAccDisp_CreateBGs` needs exactly
+  order and defined after the caller where it needs to be listed. Overlay 199's `PdwAccDisplay_CreateBGs` needs exactly
   two, BG 7's helper defined before BG 6's; no single helper, half of the eight, or count of end-of-list scalars
   does it, so the dead-stripped table its row once suspected was never needed.
 - When a layout search needs N extra small objects, first ask whether an object already in the ROM is N + 1 smaller

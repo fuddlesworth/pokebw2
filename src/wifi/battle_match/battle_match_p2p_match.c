@@ -79,9 +79,9 @@
 #define WIFIP2PMATCH_MEMBER_MAX 32
 // The characters of the room: the friends and the player
 #define WIFIP2PMATCH_OBJ_MAX 33
-#define WIFIP2PMATCH_MENU_CURSOR_NUM 6
+#define WIFIP2PMATCH_MENU_CURSOR_NUMBER 6
 // How many friends a page of the lower screen shows, in two columns
-#define WIFIP2PMATCH_VIEW_FRIEND_NUM 8
+#define WIFIP2PMATCH_VIEW_FRIEND_NUMBER 8
 
 // The status a player shows the friends (WIFI_STATUS_GetWifiStatus)
 enum {
@@ -95,7 +95,7 @@ enum {
 };
 
 // The timing number both sides wait for before the state they agreed on
-#define WIFIP2PMATCH_TIMING_SEQ 0x1b
+#define WIFIP2PMATCH_TIMING_SEQUENCE 0x1b
 
 // The list menus, which index of WIFIP2PMATCH_WORK.menuCursor keeps their cursor
 enum {
@@ -124,183 +124,183 @@ enum {
     WIFIP2PMATCH_VIEW_BUTTON_NONE,
 };
 
-// The states, which are indices of sWifiP2PMatchSeqFuncs
+// The states, which are indices of sWifiP2PMatchSequenceFuncs
 enum {
-    WIFIP2PMATCH_SEQ_INIT,
-    WIFIP2PMATCH_SEQ_RECONNECT_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_RECONNECT_YES_NO_START,
-    WIFIP2PMATCH_SEQ_RECONNECT_YES_NO,
-    WIFIP2PMATCH_SEQ_CONNECT_START,
-    WIFIP2PMATCH_SEQ_BG_PRIORITY,
-    WIFIP2PMATCH_SEQ_CONNECT_WAIT,
-    WIFIP2PMATCH_SEQ_USER_INFO_NOTICE,
-    WIFIP2PMATCH_SEQ_USER_INFO_NOTICE_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_LOGIN_WAIT,
-    WIFIP2PMATCH_SEQ_ROOM_START,
-    WIFIP2PMATCH_SEQ_ROOM,
-    WIFIP2PMATCH_SEQ_VCHAT_TOGGLE_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_VCHAT_CALL_WAIT,
-    WIFIP2PMATCH_SEQ_VCHAT_INVITED,
-    WIFIP2PMATCH_SEQ_VCHAT_INVITED_WAIT,
-    WIFIP2PMATCH_SEQ_VCHAT_START,
-    WIFIP2PMATCH_SEQ_VCHAT_END_YES_NO_START,
-    WIFIP2PMATCH_SEQ_VCHAT_END_YES_NO,
-    WIFIP2PMATCH_SEQ_CONNECT_FAILED,
-    WIFIP2PMATCH_SEQ_CONNECT_FAILED_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_CONNECT_ERROR,
-    WIFIP2PMATCH_SEQ_NONE16,
-    WIFIP2PMATCH_SEQ_NONE17,
-    WIFIP2PMATCH_SEQ_NONE18,
-    WIFIP2PMATCH_SEQ_RETURN_TO_ROOM,
-    WIFIP2PMATCH_SEQ_END,
-    WIFIP2PMATCH_SEQ_NO_FRIEND_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_RECRUIT_MENU_START,
-    WIFIP2PMATCH_SEQ_RECRUIT_MENU,
-    WIFIP2PMATCH_SEQ_RECRUIT_MENU_OLD,
-    WIFIP2PMATCH_SEQ_RECRUIT_STOP_ASK,
-    WIFIP2PMATCH_SEQ_RECRUIT_STOP_YES_NO_START,
-    WIFIP2PMATCH_SEQ_RECRUIT_STOP_YES_NO,
-    WIFIP2PMATCH_SEQ_FRIEND_SELECT,
-    WIFIP2PMATCH_SEQ_FRIEND_MENU_INIT,
-    WIFIP2PMATCH_SEQ_RECRUITING_FRIEND_MENU,
-    WIFIP2PMATCH_SEQ_JOIN_WAIT,
-    WIFIP2PMATCH_SEQ_DUMMY26,
-    WIFIP2PMATCH_SEQ_DUMMY27,
-    WIFIP2PMATCH_SEQ_FRIEND_CONNECTED,
-    WIFIP2PMATCH_SEQ_NEGOTIATION_WAIT,
-    WIFIP2PMATCH_SEQ_SEND_PLAYER_INFO,
-    WIFIP2PMATCH_SEQ_CONNECT_DATA_WAIT,
-    WIFIP2PMATCH_SEQ_CONNECT_TIMING,
-    WIFIP2PMATCH_SEQ_CONNECT_END,
-    WIFIP2PMATCH_SEQ_FRIEND_DETAIL_INIT,
-    WIFIP2PMATCH_SEQ_FRIEND_DETAIL_WAIT,
-    WIFIP2PMATCH_SEQ_FRIEND_DETAIL_END,
-    WIFIP2PMATCH_SEQ_EXIT_YES_NO_INIT,
-    WIFIP2PMATCH_SEQ_EXIT_YES_NO,
-    WIFIP2PMATCH_SEQ_DISCONNECT,
-    WIFIP2PMATCH_SEQ_DISCONNECT_END,
-    WIFIP2PMATCH_SEQ_RETRY_YES_NO_INIT,
-    WIFIP2PMATCH_SEQ_RETRY_YES_NO,
-    WIFIP2PMATCH_SEQ_VCHAT_CHANGE_YES_NO_INIT,
-    WIFIP2PMATCH_SEQ_VCHAT_CHANGE_YES_NO,
-    WIFIP2PMATCH_SEQ_DISCONNECT_WAIT,
-    WIFIP2PMATCH_SEQ_DUMMY3_A,
-    WIFIP2PMATCH_SEQ_DUMMY3_B,
-    WIFIP2PMATCH_SEQ_USER_DATA_SAVE_START,
-    WIFIP2PMATCH_SEQ_JOIN_TIMEOUT,
-    WIFIP2PMATCH_SEQ_USER_DATA_SAVE,
-    WIFIP2PMATCH_SEQ_VCHAT_CALL_START,
-    WIFIP2PMATCH_SEQ_WAITING_FRIEND_MENU,
-    WIFIP2PMATCH_SEQ_CONNECTED,
-    WIFIP2PMATCH_SEQ_PLAY_YES_NO_START,
-    WIFIP2PMATCH_SEQ_PLAY_YES_NO,
-    WIFIP2PMATCH_SEQ_GAME_MODE_MESSAGE,
-    WIFIP2PMATCH_SEQ_GAME_MODE_MENU_OPEN,
-    WIFIP2PMATCH_SEQ_GAME_MODE_MENU,
-    WIFIP2PMATCH_SEQ_GAME_MODE_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_SYNC_SEQ_WAIT,
-    WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT,
-    WIFIP2PMATCH_SEQ_CANCEL_RESET,
-    WIFIP2PMATCH_SEQ_ASK_VCHAT,
-    WIFIP2PMATCH_SEQ_ASK_TVT,
-    WIFIP2PMATCH_SEQ_ASK_TRADE,
-    WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START,
-    WIFIP2PMATCH_SEQ_ANSWER_YES_NO_START,
-    WIFIP2PMATCH_SEQ_ANSWER_YES_NO,
-    WIFIP2PMATCH_SEQ_START_GAME,
-    WIFIP2PMATCH_SEQ_SEND_START_GAME,
-    WIFIP2PMATCH_SEQ_SEND_CANCEL_RESET,
-    WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU,
-    WIFIP2PMATCH_SEQ_BATTLE_MODE_MENU_START,
-    WIFIP2PMATCH_SEQ_BATTLE_MODE_MENU,
-    WIFIP2PMATCH_SEQ_BATTLE_RULE_MENU_START,
-    WIFIP2PMATCH_SEQ_BATTLE_RULE_MENU,
-    WIFIP2PMATCH_SEQ_SHOOTER_MENU_START,
-    WIFIP2PMATCH_SEQ_SHOOTER_MENU,
-    WIFIP2PMATCH_SEQ_BATTLE_SETUP_DECIDE,
-    WIFIP2PMATCH_SEQ_RULES_SHOW,
-    WIFIP2PMATCH_SEQ_RULES_SHOW_WAIT,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_SHOW,
-    WIFIP2PMATCH_SEQ_UNUSED5_F,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_YES_NO_START,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_YES_NO,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_CHECK_PARTY,
-    WIFIP2PMATCH_SEQ_REGULATION_FAIL_PARTY,
-    WIFIP2PMATCH_SEQ_PARTY_SELECT_START,
-    WIFIP2PMATCH_SEQ_PARTY_MENU_START,
-    WIFIP2PMATCH_SEQ_PARTY_MENU,
-    WIFIP2PMATCH_SEQ_PARTY_SEND,
-    WIFIP2PMATCH_SEQ_PARTY_SEND_WAIT,
-    WIFIP2PMATCH_SEQ_BATTLE_START_WAIT,
-    WIFIP2PMATCH_SEQ_BATTLE_START,
-    WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_PARTY,
-    WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_BATTLE_BOX,
-    WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_END,
-    WIFIP2PMATCH_SEQ_PLAY_AGAIN_ASK,
-    WIFIP2PMATCH_SEQ_PLAY_AGAIN_YES_NO_START,
-    WIFIP2PMATCH_SEQ_PLAY_AGAIN_YES_NO,
-    WIFIP2PMATCH_SEQ_MESSAGE_KEY_WAIT_TO_ROOM,
-    WIFIP2PMATCH_SEQ_BACK_TO_ROOM,
-    WIFIP2PMATCH_SEQ_GAME_START,
-    WIFIP2PMATCH_SEQ_GAME_START_FAIL_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_BATTLE_RECRUIT_START,
-    WIFIP2PMATCH_SEQ_JOIN_FRIEND,
-    WIFIP2PMATCH_SEQ_REGULATION_FAIL_BATTLE_BOX,
-    WIFIP2PMATCH_SEQ_REGULATION_FAIL_END,
-    WIFIP2PMATCH_SEQ_RETURN_FROM_GAME,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_MSG_WAIT,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_BATTLE_OFFER_YES_NO_GO,
-    WIFIP2PMATCH_SEQ_VCHAT_DIFF_MSG,
-    WIFIP2PMATCH_SEQ_VCHAT_DIFF_YES_NO_START,
-    WIFIP2PMATCH_SEQ_VCHAT_DIFF_YES_NO,
-    WIFIP2PMATCH_SEQ_VCHAT_SEND,
-    WIFIP2PMATCH_SEQ_REGULATION_SEND,
-    WIFIP2PMATCH_SEQ_REGULATION_SEND_END,
-    WIFIP2PMATCH_SEQ_RECRUIT_MENU_MESSAGE,
-    WIFIP2PMATCH_SEQ_REFUSED_MSG,
-    WIFIP2PMATCH_SEQ_SEND_REFUSED_MSG,
-    WIFIP2PMATCH_SEQ_VCHAT_DIFF_NO,
-    WIFIP2PMATCH_SEQ_SEND_CONNECT_DATA,
-    WIFIP2PMATCH_SEQ_CALL_WAIT,
-    WIFIP2PMATCH_SEQ_CALL_CANCEL_YES_NO,
-    WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING,
-    WIFIP2PMATCH_SEQ_SEND_SEQ,
-    WIFIP2PMATCH_SEQ_PLAY_AGAIN_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_GO_DISCONNECT,
-    WIFIP2PMATCH_SEQ_DISCONNECT_START,
-    WIFIP2PMATCH_SEQ_DECLINED_WAIT,
-    WIFIP2PMATCH_SEQ_DECLINED,
-    WIFIP2PMATCH_SEQ_CUT_CONNECTION,
-    WIFIP2PMATCH_SEQ_VCHAT_END_SEND,
-    WIFIP2PMATCH_SEQ_VCHAT_END_TIMING,
-    WIFIP2PMATCH_SEQ_VCHAT_ENDED_MESSAGE,
-    WIFIP2PMATCH_SEQ_VCHAT,
-    WIFIP2PMATCH_SEQ_TRADE_REFUSED_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_UNABLE_MSG,
-    WIFIP2PMATCH_SEQ_PARTY_SEND_TIMING,
-    WIFIP2PMATCH_SEQ_CANCEL_MSG,
-    WIFIP2PMATCH_SEQ_VCHAT_STOP_WAIT,
-    WIFIP2PMATCH_SEQ_TALK_END_TIMING,
-    WIFIP2PMATCH_SEQ_TALK_END_TIMING_WAIT,
-    WIFIP2PMATCH_SEQ_REGULATION_FAIL_KEY_WAIT,
-    WIFIP2PMATCH_SEQ_ROOM_MESSAGE,
-    WIFIP2PMATCH_SEQ_VCHAT_DISCONNECT_TIMING,
-    WIFIP2PMATCH_SEQ_CAMERA_NOTICE_YES_NO_START,
-    WIFIP2PMATCH_SEQ_CAMERA_NOTICE_YES_NO,
-    WIFIP2PMATCH_SEQ_CONNECT_FRIEND_YES_NO_START,
-    WIFIP2PMATCH_SEQ_CONNECT_FRIEND_YES_NO,
-    WIFIP2PMATCH_SEQ_NO_CAMERA_YES_NO_START,
-    WIFIP2PMATCH_SEQ_NO_CAMERA_YES_NO,
-    WIFIP2PMATCH_SEQ_ANSWER_NO_CAMERA_YES_NO_START,
-    WIFIP2PMATCH_SEQ_ANSWER_NO_CAMERA_YES_NO,
-    WIFIP2PMATCH_SEQ_DECLINE_RESET,
-    WIFIP2PMATCH_SEQ_DECLINE_MSG,
-    WIFIP2PMATCH_SEQ_RETURN_YES_NO_START,
-    WIFIP2PMATCH_SEQ_RETURN_YES_NO,
-    WIFIP2PMATCH_SEQ_RETURN_TIMING_WAIT,
-    WIFIP2PMATCH_SEQ_RECRUIT_START,
-    WIFIP2PMATCH_SEQ_MAX = 0xb5,
+    WIFIP2PMATCH_SEQUENCE_INIT,
+    WIFIP2PMATCH_SEQUENCE_RECONNECT_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_RECONNECT_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_RECONNECT_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_START,
+    WIFIP2PMATCH_SEQUENCE_BG_PRIORITY,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_WAIT,
+    WIFIP2PMATCH_SEQUENCE_USER_INFO_NOTICE,
+    WIFIP2PMATCH_SEQUENCE_USER_INFO_NOTICE_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_LOGIN_WAIT,
+    WIFIP2PMATCH_SEQUENCE_ROOM_START,
+    WIFIP2PMATCH_SEQUENCE_ROOM,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_TOGGLE_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CALL_WAIT,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_INVITED,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_INVITED_WAIT,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_START,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR,
+    WIFIP2PMATCH_SEQUENCE_NONE16,
+    WIFIP2PMATCH_SEQUENCE_NONE17,
+    WIFIP2PMATCH_SEQUENCE_NONE18,
+    WIFIP2PMATCH_SEQUENCE_RETURN_TO_ROOM,
+    WIFIP2PMATCH_SEQUENCE_END,
+    WIFIP2PMATCH_SEQUENCE_NO_FRIEND_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_START,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_OLD,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_ASK,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_FRIEND_SELECT,
+    WIFIP2PMATCH_SEQUENCE_FRIEND_MENU_INIT,
+    WIFIP2PMATCH_SEQUENCE_RECRUITING_FRIEND_MENU,
+    WIFIP2PMATCH_SEQUENCE_JOIN_WAIT,
+    WIFIP2PMATCH_SEQUENCE_DUMMY26,
+    WIFIP2PMATCH_SEQUENCE_DUMMY27,
+    WIFIP2PMATCH_SEQUENCE_FRIEND_CONNECTED,
+    WIFIP2PMATCH_SEQUENCE_NEGOTIATION_WAIT,
+    WIFIP2PMATCH_SEQUENCE_SEND_PLAYER_INFO,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_DATA_WAIT,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_TIMING,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_END,
+    WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_INIT,
+    WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_WAIT,
+    WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_END,
+    WIFIP2PMATCH_SEQUENCE_EXIT_YES_NO_INIT,
+    WIFIP2PMATCH_SEQUENCE_EXIT_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_DISCONNECT,
+    WIFIP2PMATCH_SEQUENCE_DISCONNECT_END,
+    WIFIP2PMATCH_SEQUENCE_RETRY_YES_NO_INIT,
+    WIFIP2PMATCH_SEQUENCE_RETRY_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CHANGE_YES_NO_INIT,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CHANGE_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_DISCONNECT_WAIT,
+    WIFIP2PMATCH_SEQUENCE_DUMMY3_A,
+    WIFIP2PMATCH_SEQUENCE_DUMMY3_B,
+    WIFIP2PMATCH_SEQUENCE_USER_DATA_SAVE_START,
+    WIFIP2PMATCH_SEQUENCE_JOIN_TIMEOUT,
+    WIFIP2PMATCH_SEQUENCE_USER_DATA_SAVE,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CALL_START,
+    WIFIP2PMATCH_SEQUENCE_WAITING_FRIEND_MENU,
+    WIFIP2PMATCH_SEQUENCE_CONNECTED,
+    WIFIP2PMATCH_SEQUENCE_PLAY_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_PLAY_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_GAME_MODE_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_GAME_MODE_MENU_OPEN,
+    WIFIP2PMATCH_SEQUENCE_GAME_MODE_MENU,
+    WIFIP2PMATCH_SEQUENCE_GAME_MODE_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_WAIT,
+    WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT,
+    WIFIP2PMATCH_SEQUENCE_CANCEL_RESET,
+    WIFIP2PMATCH_SEQUENCE_ASK_VOICE_CHAT,
+    WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER,
+    WIFIP2PMATCH_SEQUENCE_ASK_TRADE,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START,
+    WIFIP2PMATCH_SEQUENCE_ANSWER_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_ANSWER_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_START_GAME,
+    WIFIP2PMATCH_SEQUENCE_SEND_START_GAME,
+    WIFIP2PMATCH_SEQUENCE_SEND_CANCEL_RESET,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_MODE_MENU_START,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_MODE_MENU,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_RULE_MENU_START,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_RULE_MENU,
+    WIFIP2PMATCH_SEQUENCE_SHOOTER_MENU_START,
+    WIFIP2PMATCH_SEQUENCE_SHOOTER_MENU,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_DECIDE,
+    WIFIP2PMATCH_SEQUENCE_RULES_SHOW,
+    WIFIP2PMATCH_SEQUENCE_RULES_SHOW_WAIT,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_SHOW,
+    WIFIP2PMATCH_SEQUENCE_UNUSED5_F,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_CHECK_PARTY,
+    WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_PARTY,
+    WIFIP2PMATCH_SEQUENCE_PARTY_SELECT_START,
+    WIFIP2PMATCH_SEQUENCE_PARTY_MENU_START,
+    WIFIP2PMATCH_SEQUENCE_PARTY_MENU,
+    WIFIP2PMATCH_SEQUENCE_PARTY_SEND,
+    WIFIP2PMATCH_SEQUENCE_PARTY_SEND_WAIT,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_START_WAIT,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_START,
+    WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_PARTY,
+    WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_BATTLE_BOX,
+    WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_END,
+    WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_ASK,
+    WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_MESSAGE_KEY_WAIT_TO_ROOM,
+    WIFIP2PMATCH_SEQUENCE_BACK_TO_ROOM,
+    WIFIP2PMATCH_SEQUENCE_GAME_START,
+    WIFIP2PMATCH_SEQUENCE_GAME_START_FAIL_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_RECRUIT_START,
+    WIFIP2PMATCH_SEQUENCE_JOIN_FRIEND,
+    WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_BATTLE_BOX,
+    WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_END,
+    WIFIP2PMATCH_SEQUENCE_RETURN_FROM_GAME,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_MESSAGE_WAIT,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_YES_NO_GO,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_SEND,
+    WIFIP2PMATCH_SEQUENCE_REGULATION_SEND,
+    WIFIP2PMATCH_SEQUENCE_REGULATION_SEND_END,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_REFUSED_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_SEND_REFUSED_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_SEND_CONNECT_DATA,
+    WIFIP2PMATCH_SEQUENCE_CALL_WAIT,
+    WIFIP2PMATCH_SEQUENCE_CALL_CANCEL_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING,
+    WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE,
+    WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_GO_DISCONNECT,
+    WIFIP2PMATCH_SEQUENCE_DISCONNECT_START,
+    WIFIP2PMATCH_SEQUENCE_DECLINED_WAIT,
+    WIFIP2PMATCH_SEQUENCE_DECLINED,
+    WIFIP2PMATCH_SEQUENCE_CUT_CONNECTION,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_SEND,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_TIMING,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_ENDED_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT,
+    WIFIP2PMATCH_SEQUENCE_TRADE_REFUSED_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_UNABLE_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_PARTY_SEND_TIMING,
+    WIFIP2PMATCH_SEQUENCE_CANCEL_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_STOP_WAIT,
+    WIFIP2PMATCH_SEQUENCE_TALK_END_TIMING,
+    WIFIP2PMATCH_SEQUENCE_TALK_END_TIMING_WAIT,
+    WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_KEY_WAIT,
+    WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DISCONNECT_TIMING,
+    WIFIP2PMATCH_SEQUENCE_CAMERA_NOTICE_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_CAMERA_NOTICE_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_FRIEND_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_CONNECT_FRIEND_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_NO_CAMERA_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_NO_CAMERA_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_ANSWER_NO_CAMERA_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_ANSWER_NO_CAMERA_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_DECLINE_RESET,
+    WIFIP2PMATCH_SEQUENCE_DECLINE_MESSAGE,
+    WIFIP2PMATCH_SEQUENCE_RETURN_YES_NO_START,
+    WIFIP2PMATCH_SEQUENCE_RETURN_YES_NUMBER,
+    WIFIP2PMATCH_SEQUENCE_RETURN_TIMING_WAIT,
+    WIFIP2PMATCH_SEQUENCE_RECRUIT_START,
+    WIFIP2PMATCH_SEQUENCE_MAX = 0xb5,
 };
 
 // Which stored rule settings LoadRegulation reads.
@@ -338,8 +338,8 @@ enum {
 enum {
     WIFIP2PMATCH_ACTIVITY_BUSY,
     WIFIP2PMATCH_ACTIVITY_TRADE,
-    WIFIP2PMATCH_ACTIVITY_TVT,
-    WIFIP2PMATCH_ACTIVITY_VCHAT,
+    WIFIP2PMATCH_ACTIVITY_XTRANSCEIVER,
+    WIFIP2PMATCH_ACTIVITY_VOICE_CHAT,
     WIFIP2PMATCH_ACTIVITY_BATTLE,
 };
 
@@ -347,15 +347,15 @@ enum {
 enum {
     WIFIP2PMATCH_ICON_CALL = 1,
     WIFIP2PMATCH_ICON_WAIT,
-    WIFIP2PMATCH_ICON_VCHAT,
-    WIFIP2PMATCH_ICON_RECRUIT_VCHAT,
-    WIFIP2PMATCH_ICON_TVT,
-    WIFIP2PMATCH_ICON_RECRUIT_TVT,
+    WIFIP2PMATCH_ICON_VOICE_CHAT,
+    WIFIP2PMATCH_ICON_RECRUIT_VOICE_CHAT,
+    WIFIP2PMATCH_ICON_XTRANSCEIVER,
+    WIFIP2PMATCH_ICON_RECRUIT_XTRANSCEIVER,
     WIFIP2PMATCH_ICON_BATTLE,
     WIFIP2PMATCH_ICON_RECRUIT_BATTLE,
     WIFIP2PMATCH_ICON_TRADE,
     WIFIP2PMATCH_ICON_RECRUIT_TRADE,
-    WIFIP2PMATCH_ICON_VCHAT_OFF,
+    WIFIP2PMATCH_ICON_VOICE_CHAT_OFF,
     WIFIP2PMATCH_ICON_UNKNOWN_MODE = 14,
     WIFIP2PMATCH_ICON_NONE,
 };
@@ -382,7 +382,7 @@ typedef struct {
 typedef struct {
     u16 gameMode;
     // Whether the sender uses voice chat
-    u16 vchat;
+    u16 voiceChat;
     u32 regulationCode;
 } WIFIP2PMATCH_CONNECT_DATA;
 
@@ -411,18 +411,18 @@ typedef struct {
     u8 friendState[WIFIP2PMATCH_MEMBER_MAX];
     u8 page;
     // The friend number of the button that was touched, 0 if none
-    u8 touchFriendNo;
+    u8 touchFriendNumber;
     u8 buttonFrame;
     // 0 for the list, 1 when a friend's details were asked for, 2 and 3 while they are shown
     u8 detailMode;
     u8 padding40;
     u8 redrawButtons;
     u8 buttonAnimCount;
-    u8 lastTouchFriendNo;
+    u8 lastTouchFriendNumber;
     BOOL redrawAll;
-    BmpWin *nameWin[WIFIP2PMATCH_VIEW_FRIEND_NUM];
-    BmpWin *statusWin[WIFIP2PMATCH_VIEW_FRIEND_NUM][2];
-    BmpWin *detailWin[2];
+    BmpWin *nameWin[WIFIP2PMATCH_VIEW_FRIEND_NUMBER];
+    BmpWin *statusWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER][2];
+    BmpWin *detailWindow[2];
     u8 paddingB0[0x44];
 } WIFIP2PMATCH_VIEW;
 
@@ -434,7 +434,7 @@ typedef struct {
     u8 paddingC[4];
     // The friend numbers (index + 1) of the friends who are in the room, packed from the start and ended by 0, and
     // what it was a frame ago
-    u8 index2No[WIFIP2PMATCH_MEMBER_MAX];
+    u8 index2Number[WIFIP2PMATCH_MEMBER_MAX];
     u8 index2NoBackup[WIFIP2PMATCH_MEMBER_MAX];
     // What each friend's status last said
     u8 matchStatus[WIFIP2PMATCH_MEMBER_MAX];
@@ -455,11 +455,11 @@ typedef struct {
     WordSet *wordSet;
     MsgData *msgData;
     // The messages about Nintendo WFC
-    MsgData *sysMsgData;
+    MsgData *systemMessageData;
     Font *font;
     Font *smallFont;
     // Where a message is loaded, and where it is expanded for printing
-    StrBuf *expStrBuf;
+    StrBuf *expStringBuf;
     StrBuf *talkString;
     StrBuf *titleString;
     StrBuf *extraText;
@@ -468,11 +468,11 @@ typedef struct {
     BmpMenu *yesNoMenu;
     u32 padding10C;
     CellActorUnit *clActUnit;
-    CellActorRenderer *clActRenderer;
+    CellActorRenderer *cellActorRenderer;
     // The icons of the party's Pokémon, then of the Battle Box's
     u32 pokeIconChars[12];
     u32 pokeIconPalette;
-    u32 pokeIconCellAnims;
+    u32 pokemonIconCellAnims;
     CellActor *pokeIcons[12];
     // The friend's trainer on the details page
     CellActor *trainerActor;
@@ -481,13 +481,13 @@ typedef struct {
     u32 trainerCellAnims;
     BmpWin *msgWin;
     // The player's name and status
-    BmpWin *myInfoWin;
+    BmpWin *myInfoWindow;
     BmpWin *titleWin;
     // The window of the messages about Nintendo WFC, and of a battle's rules
-    BmpWin *sysMsgWin;
+    BmpWin *systemMessageWindow;
     BmpWin *subWin;
-    BmpWin *listWin;
-    BmpWin *extraWin;
+    BmpWin *listWindow;
+    BmpWin *extraWindow;
     PrintWindow listPrintWindow;
     PrintQueue *listPrintQueue;
     PrintQueue *printQueue;
@@ -497,10 +497,10 @@ typedef struct {
     s32 callTimer;
     // The frames the player has been in the room since the last connection
     s32 roomFrames;
-    // The state: an index of sWifiP2PMatchSeqFuncs
+    // The state: an index of sWifiP2PMatchSequenceFuncs
     int seq;
     // What the proc returns to event_wificlub.c (WifiClubData.mode)
-    u32 endSeq;
+    u32 endSequence;
     u32 padding1D4;
     u32 initMode;
     s32 padding1DC;
@@ -513,7 +513,7 @@ typedef struct {
     // The game mode each machine sent on connecting, by net ID
     u16 connectGameMode[0x20];
     // Each list menu's cursor
-    u16 menuCursor[WIFIP2PMATCH_MENU_CURSOR_NUM];
+    u16 menuCursor[WIFIP2PMATCH_MENU_CURSOR_NUMBER];
     u16 menuCursorType;
     // The friend number (index + 1) of the partner
     u16 friendNo;
@@ -540,7 +540,7 @@ typedef struct {
     // How many friends the friend list has
     u16 friendNum;
     // Which of the three states that ask for a game mode ran
-    u16 modeSeq;
+    u16 modeSequence;
     u16 padding132E;
     u32 listFrameChars;
     u32 talkFrameChars;
@@ -551,19 +551,19 @@ typedef struct {
     u8 bgmVolumeStart;
     u8 bgmVolumeTarget;
     u8 bgmFadeFrames;
-    RegulationPrintMsg *regulationPrintMsg;
+    RegulationPrintMsg *regulationPrintMessage;
     Regulation *regulation;
     // The battle chosen: single, double, triple or rotation, and no restrictions or flat
     u16 battleMode;
     u16 battleRule;
     u8 lastPicked;
-    u8 calledFriendNo;
-    u8 vchatChangeGameMode;
+    u8 calledFriendNumber;
+    u8 voiceChatChangeGameMode;
     // The state both sides go to next, which state 0x8b sends, and the one the partner sent
     u8 sendSeq;
     u8 partyMenuCursorRow;
     u8 cancelReceived;
-    u8 vchatOverridePlusOne;
+    u8 voiceChatOverridePlusOne;
     u8 recvSeq;
     u8 closeFlag;
     u8 padding1359;
@@ -574,7 +574,7 @@ typedef struct {
     u32 result;
 } WIFIP2PMATCH_WORK;
 
-typedef int (*WifiP2PMatchSeqFunc)(WIFIP2PMATCH_WORK *wk, int seq);
+typedef int (*WifiP2PMatchSequenceFunction)(WIFIP2PMATCH_WORK *wk, int seq);
 
 static void WifiP2PMatch_YesNoStart(WIFIP2PMATCH_WORK *wk);
 static u32 WifiP2PMatch_YesNoMain(WIFIP2PMATCH_WORK *wk);
@@ -583,9 +583,9 @@ static BmpWin *WifiP2PMatch_FreeWindow(BmpWin *window);
 static void WifiP2PMatch_FreeWaitIcon(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_EndMessage(WIFIP2PMATCH_WORK *wk);
 static BOOL WifiP2PMatch_IsMessageEnd(WIFIP2PMATCH_WORK *wk);
-static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL sysMsg, BOOL stream);
-static void WifiP2PMatch_PrintMessage(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL sysMsg);
-static void WifiP2PMatch_PrintMessageNow(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL sysMsg);
+static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL systemMessage, BOOL stream);
+static void WifiP2PMatch_PrintMessage(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL systemMessage);
+static void WifiP2PMatch_PrintMessageNow(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL systemMessage);
 static void WifiP2PMatch_PrintSystemMessage(WIFIP2PMATCH_WORK *wk, u32 msgId);
 static void WifiP2PMatch_GameModeMenuPrintCallback(BmpMenuList *list, s32 value, u8 y);
 static void WifiP2PMatch_OpenListMenu(WIFIP2PMATCH_WORK *wk, BmpMenuListHeader *header,
@@ -613,10 +613,10 @@ static void WifiP2PMatch_OpenShooterMenu(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *wk, PokeParty *party);
 static void WifiP2PMatch_FreePartyWindow(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *wk, PokeParty *party, int base, ArcTool *arc);
-static void WifiP2PMatch_CreatePokeIcons(WIFIP2PMATCH_WORK *wk, PokeParty *party, PokeParty *battleBox);
-static void WifiP2PMatch_FreePokeIcons(WIFIP2PMATCH_WORK *wk);
-static void WifiP2PMatch_ShowPokeIcons(WIFIP2PMATCH_WORK *wk, BOOL first);
-static void WifiP2PMatch_HidePokeIcons(WIFIP2PMATCH_WORK *wk);
+static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *wk, PokeParty *party, PokeParty *battleBox);
+static void WifiP2PMatch_FreePokemonIcons(WIFIP2PMATCH_WORK *wk);
+static void WifiP2PMatch_ShowPokemonIcons(WIFIP2PMATCH_WORK *wk, BOOL first);
+static void WifiP2PMatch_HidePokemonIcons(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_OpenPartyMenu(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_DrawRulesWindow(WIFIP2PMATCH_WORK *wk, u32 failBits, BOOL shooter, int kind);
 static void WifiP2PMatch_FreeRulesWindow(WIFIP2PMATCH_WORK *wk);
@@ -625,27 +625,27 @@ static void WifiP2PMatch_ClosePartyMenu(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_StartVChat(WIFIP2PMATCH_WORK *wk);
 static int WifiP2PMatch_StateConnected(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StatePlayYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StatePlayYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StatePlayYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGameModeMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGameModeMenuOpen(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGameModeMenu(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateNoCameraYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateNoCameraYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateNoCameraYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateAnswerNoCameraYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateAnswerNoCameraYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateAnswerNoCameraYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGameModeKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_AskGameMode(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateAskVChat(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateAskTVT(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateAskXtransceiver(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateAskTrade(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateAnswerYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateAnswerYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateAnswerYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateTradeRefusedKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateDeclined(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateDeclinedWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateSendStartGame(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateSendCancelReset(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateSendRefusedMsg(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateSendRefusedMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateStartGame(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleSetupMenuStart(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleSetupMenu(WIFIP2PMATCH_WORK *wk, int seq);
@@ -669,12 +669,12 @@ static int WifiP2PMatch_StateRegulationFailEnd(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRulesShow(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRulesShowWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleOfferShow(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateBattleOfferMsgWait(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateBattleOfferMessageWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleOfferKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleOfferYesNoGo(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateUnused5F(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleOfferYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateBattleOfferYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateBattleOfferYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StatePlayAgainKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBattleOfferCheckParty(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRegulationFailKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
@@ -691,31 +691,31 @@ static int WifiP2PMatch_StatePartyMenuFailBattleBox(WIFIP2PMATCH_WORK *wk, int s
 static int WifiP2PMatch_StatePartyMenuFailEnd(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StatePlayAgainAsk(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StatePlayAgainYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StatePlayAgainYesNo(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateSyncSeqWait(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateSyncSeqTimingWait(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StatePlayAgainYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateSyncSequenceWait(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateSyncSequenceTimingWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateTalkEndTiming(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateTalkEndTimingWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateDeclineReset(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateDeclineMsg(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateDeclineMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateCancelReset(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateCancelMsg(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateCancelMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGoDisconnect(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateRefusedMsg(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateRefusedMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateDisconnectStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateVChatDiffMsg(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateVChatDiffMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatDiffYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateVChatDiffYesNo(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateVChatDiffNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateVChatDiffYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateVChatDiffNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatSend(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRegulationSend(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRegulationSendEnd(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateSendSeqTiming(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateSendSeq(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateUnableMsg(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateSendSequenceTiming(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateSendSequence(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateUnableMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateReturnFromGame(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateReturnYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateReturnYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateReturnYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateReturnTimingWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGameStart(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateGameStartFailKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
@@ -744,8 +744,8 @@ static void WifiP2PMatch_RoomExit(WIFIP2PMATCH_WORK *wk);
 static MCR_MOVEOBJ *WifiP2PMatch_GetMoveObj(WIFIP2PMATCH_WORK *wk, u32 friendNo);
 static void WifiP2PMatch_IconLoad(WIFIP2PMATCH_ICON *icon, ArcTool *arc, u32 heapId);
 static void WifiP2PMatch_IconFree(WIFIP2PMATCH_ICON *icon);
-static void WifiP2PMatch_IconWrite(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, u32 iconNo, u32 unused);
-static u32 WifiP2PMatch_GetIconNo(u32 gameMode, u32 status);
+static void WifiP2PMatch_IconWrite(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, u32 iconNumber, u32 unused);
+static u32 WifiP2PMatch_GetIconNumber(u32 gameMode, u32 status);
 static void WifiP2PMatch_IconWriteStatus(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, u32 status, u32 gameMode,
                                          u32 add);
 static u32 WifiP2PMatch_GetIconPalette(u32 bg);
@@ -753,7 +753,7 @@ static int WifiP2PMatch_LeaveConnection(WIFIP2PMATCH_WORK *wk, BOOL wipe);
 static void WifiP2PMatch_BGExit(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_BGGraphicLoad(WIFIP2PMATCH_WORK *wk, ArcTool *arc);
 static void WifiP2PMatch_CharInit(void);
-static void WifiP2PMatch_ClActInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc);
+static void WifiP2PMatch_CellActorInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc);
 static int WifiP2PMatch_StateInit(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBGPriority(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_SendMyStatus(WIFIP2PMATCH_WORK *wk);
@@ -763,7 +763,7 @@ static int WifiP2PMatch_CheckFriendStatusChange(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_OnNetError(WIFIP2PMATCH_WORK *wk);
 static int WifiP2PMatch_StateReconnectKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateReconnectYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateReconnectYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateReconnectYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateConnectStart(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateConnectWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateUserDataSaveStart(WIFIP2PMATCH_WORK *wk, int seq);
@@ -772,7 +772,7 @@ static int WifiP2PMatch_StateDisconnectWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateUserInfoNotice(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateUserInfoNoticeKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_CreateRoomWindows(WIFIP2PMATCH_WORK *wk);
-static BOOL WifiP2PMatch_ConnectRequestFunc(int friendIndex, void *work);
+static BOOL WifiP2PMatch_ConnectRequestFunction(int friendIndex, void *work);
 static int WifiP2PMatch_StateLoginWait(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_StartRoom(WIFIP2PMATCH_WORK *wk);
 static int WifiP2PMatch_StateRoomStart(WIFIP2PMATCH_WORK *wk, int seq);
@@ -795,7 +795,7 @@ static int WifiP2PMatch_StateVChatStart(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_DrawVChatTalkIcon(WIFIP2PMATCH_WORK *wk);
 static int WifiP2PMatch_StateVChat(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatEndYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateVChatEndYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateVChatEndYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatEndSend(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatStopWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatEndTiming(WIFIP2PMATCH_WORK *wk, int seq);
@@ -811,16 +811,16 @@ static int WifiP2PMatch_StateNone18(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateNoFriendKeyWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRecruitStopAsk(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRecruitStopYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateRecruitStopYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateRecruitStopYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRecruitMenuStart(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRecruitMenuMessage(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_FreeRecruitMenu(WIFIP2PMATCH_WORK *wk);
 static int WifiP2PMatch_StateRecruitMenu(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRecruitStart(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateCameraNoticeYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateCameraNoticeYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateCameraNoticeYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateConnectFriendYesNoStart(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateConnectFriendYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateConnectFriendYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateMessageKeyWaitToRoom(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateBackToRoom(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRecruitMenuOld(WIFIP2PMATCH_WORK *wk, int seq);
@@ -828,7 +828,7 @@ static int WifiP2PMatch_StateFriendSelect(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateFriendMenuInit(WIFIP2PMATCH_WORK *wk, int seq);
 static BOOL WifiP2PMatch_CallFriend(WIFIP2PMATCH_WORK *wk);
 static int WifiP2PMatch_StateCallWait(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateCallCancelYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateCallCancelYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateWaitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_ResetVChatVolume(void);
 static int WifiP2PMatch_StateRecruitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq);
@@ -853,13 +853,13 @@ static int WifiP2PMatch_StateFriendDetailInit(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateFriendDetailWait(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateFriendDetailEnd(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateExitYesNoInit(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateExitYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateExitYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateDisconnect(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateDisconnectEnd(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateRetryYesNoInit(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateRetryYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateRetryYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateVChatChangeYesNoInit(WIFIP2PMATCH_WORK *wk, int seq);
-static int WifiP2PMatch_StateVChatChangeYesNo(WIFIP2PMATCH_WORK *wk, int seq);
+static int WifiP2PMatch_StateVChatChangeYesNumber(WIFIP2PMATCH_WORK *wk, int seq);
 static int WifiP2PMatch_StateEnd(WIFIP2PMATCH_WORK *wk, int seq);
 static void WifiP2PMatch_ChangeMyStatus(WIFIP2PMATCH_WORK *wk, u32 status, int gameMode);
 static void WifiP2PMatch_SetMyStatus(WIFIP2PMATCH_WORK *wk, u32 status, u32 gameMode);
@@ -874,10 +874,10 @@ static void WifiP2PMatch_ViewExit(WIFIP2PMATCH_WORK *wk);
 static u32 WifiP2PMatch_ViewMain(WIFIP2PMATCH_WORK *wk, HeapID heapId);
 static void WifiP2PMatch_ViewRedrawButtons(WIFIP2PMATCH_WORK *wk);
 static BOOL WifiP2PMatch_ViewDetailCloseInput(WIFIP2PMATCH_WORK *wk);
-static u32 WifiP2PMatch_ViewGetTouchFriendNo(WIFIP2PMATCH_WORK *wk);
+static u32 WifiP2PMatch_ViewGetTouchFriendNumber(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_ViewResetTouch(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_ViewButtonCallback(u32 button, u32 event, void *work);
-static void WifiP2PMatch_ViewButtonAnime(WIFIP2PMATCH_WORK *wk);
+static void WifiP2PMatch_ViewButtonAnim(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_ViewGraphicInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc, u32 heapId);
 static void WifiP2PMatch_ViewGraphicExit(WIFIP2PMATCH_WORK *wk);
 static void WifiP2PMatch_ViewScreenAddCharOffset(NNSG2dScreenData *scrn, u16 add);
@@ -921,11 +921,11 @@ static const BmpMenuListHeader sWifiP2PMatchFriendMenuHeader = {
 // The values are the states the options lead to; WifiP2PMatch_OpenBattleRulesMenu sets the first three messages
 // to the mode, the rule and the Wonder Launcher setting chosen so far
 static WIFIP2PMATCH_MENU_OPTION sWifiP2PMatchBattleRulesOptions[] = {
-    { WifiClub_Text_SingleBattle, WIFIP2PMATCH_SEQ_BATTLE_MODE_MENU_START },
-    { WifiClub_Text_NoRestrictions, WIFIP2PMATCH_SEQ_BATTLE_RULE_MENU_START },
-    { WifiClub_Text_WonderLauncher, WIFIP2PMATCH_SEQ_SHOOTER_MENU_START },
-    { WifiClub_Text_Confirm, WIFIP2PMATCH_SEQ_BATTLE_SETUP_DECIDE },
-    { WifiClub_Text_Rules, WIFIP2PMATCH_SEQ_RULES_SHOW },
+    { WifiClub_Text_SingleBattle, WIFIP2PMATCH_SEQUENCE_BATTLE_MODE_MENU_START },
+    { WifiClub_Text_NoRestrictions, WIFIP2PMATCH_SEQUENCE_BATTLE_RULE_MENU_START },
+    { WifiClub_Text_WonderLauncher, WIFIP2PMATCH_SEQUENCE_SHOOTER_MENU_START },
+    { WifiClub_Text_Confirm, WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_DECIDE },
+    { WifiClub_Text_Rules, WIFIP2PMATCH_SEQUENCE_RULES_SHOW },
     { WifiClub_Text_Cancel, BMPMENULIST_CANCEL },
 };
 
@@ -937,8 +937,8 @@ static WIFIP2PMATCH_MENU_OPTION sWifiP2PMatchBattleRuleOptions[] = {
 
 // The values are game modes
 static WIFIP2PMATCH_MENU_OPTION sWifiP2PMatchGameModeOptions[] = {
-    { WifiClub_Text_VoiceChat, WIFIP2PMATCH_GAMEMODE_VCHAT },
-    { WifiClub_Text_Xtransceiver, WIFIP2PMATCH_GAMEMODE_TVT },
+    { WifiClub_Text_VoiceChat, WIFIP2PMATCH_GAMEMODE_VOICE_CHAT },
+    { WifiClub_Text_Xtransceiver, WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER },
     { WifiClub_Text_Battle, WIFIP2PMATCH_GAMEMODE_BATTLE },
     { WifiClub_Text_Trade, WIFIP2PMATCH_GAMEMODE_TRADE },
     { WifiClub_Text_Cancel, BMPMENULIST_CANCEL },
@@ -1023,8 +1023,8 @@ static void WifiP2PMatch_SetFriendNameWord(WIFIP2PMATCH_WORK *wk, int friendInde
     if (friendIndex != -1) {
         u32 gender = WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_GENDER);
 
-        WifiList_LoadFriendName(wk->wifiList, friendIndex, wk->expStrBuf);
-        GFL_WordSetSetStrbuf(wk->wordSet, 0, wk->expStrBuf, gender, 1, 2);
+        WifiList_LoadFriendName(wk->wifiList, friendIndex, wk->expStringBuf);
+        GFL_WordSetSetStrbuf(wk->wordSet, 0, wk->expStringBuf, gender, 1, 2);
     }
 }
 
@@ -1078,7 +1078,7 @@ static BOOL WifiP2PMatch_IsMessageEnd(WIFIP2PMATCH_WORK *wk) {
 
 // Prints a message of the match board's bank, or of the Wi-Fi error bank, in a new message window, a character at a
 // time or at once
-static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL sysMsg, BOOL stream) {
+static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL systemMessage, BOOL stream) {
     TextSpeed_GetCurrentWait();
     WifiP2PMatch_FreeWaitIcon(wk);
     wk->msgWin = WifiP2PMatch_FreeWindow(wk->msgWin);
@@ -1090,12 +1090,12 @@ static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL
         wk->printStream = NULL;
     }
     wk->msgWin = BmpWin_CreateDynamic(2, 2, 19, 27, 4, 15, 1);
-    if (sysMsg) {
-        GFL_MsgDataLoadStrbuf(wk->sysMsgData, msgId, wk->expStrBuf);
+    if (systemMessage) {
+        GFL_MsgDataLoadStrbuf(wk->systemMessageData, msgId, wk->expStringBuf);
     } else {
-        GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStrBuf);
+        GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStringBuf);
     }
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->talkString, wk->expStrBuf);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->talkString, wk->expStringBuf);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->msgWin), 0xff);
     BmpWin_DrawFrame(wk->msgWin, WINFRAME_TRANSFER_VBLANK, wk->talkFrameChars, 14);
     if (!stream) {
@@ -1111,34 +1111,34 @@ static void WifiP2PMatch_PrintMessageCore(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL
 }
 
 // Prints a message a character at a time; WifiP2PMatch_IsMessageEnd runs it
-static void WifiP2PMatch_PrintMessage(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL sysMsg) {
-    wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
-    WifiP2PMatch_PrintMessageCore(wk, msgId, sysMsg, TRUE);
+static void WifiP2PMatch_PrintMessage(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL systemMessage) {
+    wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
+    WifiP2PMatch_PrintMessageCore(wk, msgId, systemMessage, TRUE);
 }
 
 // Prints a message at once
-static void WifiP2PMatch_PrintMessageNow(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL sysMsg) {
-    wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
+static void WifiP2PMatch_PrintMessageNow(WIFIP2PMATCH_WORK *wk, u32 msgId, BOOL systemMessage) {
+    wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
     GFL_TextRndResetColorIndexLUT();
-    WifiP2PMatch_PrintMessageCore(wk, msgId, sysMsg, FALSE);
+    WifiP2PMatch_PrintMessageCore(wk, msgId, systemMessage, FALSE);
 }
 
 // Prints a message of the Wi-Fi error bank in the large window
 static void WifiP2PMatch_PrintSystemMessage(WIFIP2PMATCH_WORK *wk, u32 msgId) {
     WifiP2PMatch_FreeWaitIcon(wk);
-    wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
+    wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
     wk->msgWin = WifiP2PMatch_FreeWindow(wk->msgWin);
-    wk->sysMsgWin = BmpWin_CreateDynamic(2, 4, 4, 23, 16, 15, 1);
+    wk->systemMessageWindow = BmpWin_CreateDynamic(2, 4, 4, 23, 16, 15, 1);
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, WIFIP2PMATCH_HEAP);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->sysMsgWin), 0xff);
-    BmpWin_ClearScreen(wk->sysMsgWin);
-    BmpWin_FlushMap(wk->sysMsgWin);
-    BmpWin_DrawFrame(wk->sysMsgWin, WINFRAME_TRANSFER_VBLANK, wk->talkFrameChars, 14);
-    GFL_MsgDataLoadStrbuf(wk->sysMsgData, msgId, wk->expStrBuf);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->talkString, wk->expStrBuf);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->systemMessageWindow), 0xff);
+    BmpWin_ClearScreen(wk->systemMessageWindow);
+    BmpWin_FlushMap(wk->systemMessageWindow);
+    BmpWin_DrawFrame(wk->systemMessageWindow, WINFRAME_TRANSFER_VBLANK, wk->talkFrameChars, 14);
+    GFL_MsgDataLoadStrbuf(wk->systemMessageData, msgId, wk->expStringBuf);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->talkString, wk->expStringBuf);
     GFL_TextRndResetColorIndexLUT();
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->sysMsgWin), 4, 4, wk->talkString, wk->font);
-    BmpWin_FlushChar(wk->sysMsgWin);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->systemMessageWindow), 4, 4, wk->talkString, wk->font);
+    BmpWin_FlushChar(wk->systemMessageWindow);
 }
 
 // The status menu's print callback: voice chat and the Xtransceiver are in another color while the player's voice
@@ -1148,8 +1148,8 @@ static void WifiP2PMatch_GameModeMenuPrintCallback(BmpMenuList *list, s32 value,
 
     if (!WIFI_STATUS_GetVChatStatus(wk->myStatus)) {
         switch (value) {
-        case WIFIP2PMATCH_GAMEMODE_VCHAT:
-        case WIFIP2PMATCH_GAMEMODE_TVT:
+        case WIFIP2PMATCH_GAMEMODE_VOICE_CHAT:
+        case WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER:
             BmpMenuList_SetColors(list, 2, 15, 2);
             break;
         default:
@@ -1174,15 +1174,15 @@ static void WifiP2PMatch_OpenListMenu(WIFIP2PMATCH_WORK *wk, BmpMenuListHeader *
     for (i = 0; i < count; i++) {
         ListMenuCore_AppendMsgOption(wk->menuOptions, wk->msgData, options[i].msg, options[i].value, WIFIP2PMATCH_HEAP);
     }
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     y = 5;
     if (type == WIFIP2PMATCH_MENU_PARTY) {
         y = 13;
     }
-    wk->listWin = BmpWin_CreateDynamic(2, 31 - width, y, width, count * 2, 15, 1);
-    BmpWin_FlushMap(wk->listWin);
-    BmpWin_DrawFrame(wk->listWin, WINFRAME_TRANSFER_NONE, wk->listFrameChars, 14);
-    PrintWindow_Init(&wk->listPrintWindow, wk->listWin);
+    wk->listWindow = BmpWin_CreateDynamic(2, 31 - width, y, width, count * 2, 15, 1);
+    BmpWin_FlushMap(wk->listWindow);
+    BmpWin_DrawFrame(wk->listWindow, WINFRAME_TRANSFER_NONE, wk->listFrameChars, 14);
+    PrintWindow_Init(&wk->listPrintWindow, wk->listWindow);
     header->options = wk->menuOptions;
     header->queue = wk->listPrintQueue;
     header->printWindow = &wk->listPrintWindow;
@@ -1227,9 +1227,9 @@ static void WifiP2PMatch_OpenFriendMenu(WIFIP2PMATCH_WORK *wk) {
                                          sWifiP2PMatchFriendMenuOptions[i].value, WIFIP2PMATCH_HEAP);
         }
     }
-    wk->listWin = BmpWin_CreateDynamic(2, 16, (3 - count) * 2 + 11, 15, count * 2, 15, 1);
-    BmpWin_DrawFrame(wk->listWin, WINFRAME_TRANSFER_NONE, wk->talkFrameChars, 14);
-    PrintWindow_Init(&wk->listPrintWindow, wk->listWin);
+    wk->listWindow = BmpWin_CreateDynamic(2, 16, (3 - count) * 2 + 11, 15, count * 2, 15, 1);
+    BmpWin_DrawFrame(wk->listWindow, WINFRAME_TRANSFER_NONE, wk->talkFrameChars, 14);
+    PrintWindow_Init(&wk->listPrintWindow, wk->listWindow);
     header.options = wk->menuOptions;
     header.queue = wk->listPrintQueue;
     header.printWindow = &wk->listPrintWindow;
@@ -1239,7 +1239,7 @@ static void WifiP2PMatch_OpenFriendMenu(WIFIP2PMATCH_WORK *wk) {
         PrintQueue_Main(wk->listPrintQueue);
     }
     BmpMenuList_LoadCursor(wk->list, WIFIP2PMATCH_HEAP);
-    BmpWin_FlushMap(wk->listWin);
+    BmpWin_FlushMap(wk->listWindow);
     GFL_BGSysQueueScrLoad(2);
     PrintWindow_Flush(&wk->listPrintWindow, wk->printQueue);
 }
@@ -1255,23 +1255,23 @@ static void WifiP2PMatch_DrawMyInfo(WIFIP2PMATCH_WORK *wk) {
     u32 color;
     u32 icon;
 
-    if (wk->myInfoWin != NULL) {
+    if (wk->myInfoWindow != NULL) {
         GFL_TextRndResetColorIndexLUT();
         name = copyTrainerNameToNewStrbuf(info->name, WIFIP2PMATCH_HEAP);
-        GFL_BitmapFill(BmpWin_GetBitmap(wk->myInfoWin), 0xff);
+        GFL_BitmapFill(BmpWin_GetBitmap(wk->myInfoWindow), 0xff);
         if (getTrainerGender(info) == 0) {
             GFL_TextRndUpdateColorIndexLUT(5, 6, 0);
         } else {
             GFL_TextRndUpdateColorIndexLUT(3, 4, 0);
         }
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->myInfoWin), 32, 0, name, wk->font);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->myInfoWindow), 32, 0, name, wk->font);
         GFL_StrBufFree(name);
         status = WifiP2PMatch_GetStatus(wk, wk->myStatus);
         gameMode = WifiP2PMatch_GetGameMode(wk, wk->myStatus);
         msgId = WifiP2PMatch_GetStatusMessage(status, gameMode, &color);
-        if (gameMode == WIFIP2PMATCH_GAMEMODE_VCHAT && status == WIFIP2PMATCH_STATUS_PLAYING) {
+        if (gameMode == WIFIP2PMATCH_GAMEMODE_VOICE_CHAT && status == WIFIP2PMATCH_STATUS_PLAYING) {
             if (DWCRap_GetFriendIndex() == -1) {
-                GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStrBuf);
+                GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStringBuf);
             } else {
                 u32 gender = WifiList_GetFriendParam(wk->wifiList, DWCRap_GetFriendIndex(), WIFI_LIST_FRIEND_GENDER);
 
@@ -1280,12 +1280,12 @@ static void WifiP2PMatch_DrawMyInfo(WIFIP2PMATCH_WORK *wk) {
                 } else if (gender == 1) {
                     GFL_TextRndUpdateColorIndexLUT(3, 4, 0);
                 }
-                WifiList_LoadFriendName(wk->wifiList, DWCRap_GetFriendIndex(), wk->expStrBuf);
+                WifiList_LoadFriendName(wk->wifiList, DWCRap_GetFriendIndex(), wk->expStringBuf);
             }
         } else {
-            GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStrBuf);
+            GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStringBuf);
         }
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->myInfoWin), 102, 0, wk->expStrBuf, wk->font);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->myInfoWindow), 102, 0, wk->expStringBuf, wk->font);
         WifiP2PMatch_IconWriteStatus(&wk->icon, 1, 2, 1, status, gameMode, 0x30);
         if (WIFI_STATUS_GetVChatStatus(wk->myStatus)) {
             icon = 15;
@@ -1293,9 +1293,9 @@ static void WifiP2PMatch_DrawMyInfo(WIFIP2PMATCH_WORK *wk) {
             icon = 11;
         }
         WifiP2PMatch_IconWrite(&wk->icon, 1, 26, 1, icon + 0x30, 0);
-        BmpWin_ClearScreen(wk->myInfoWin);
-        BmpWin_FlushMap(wk->myInfoWin);
-        BmpWin_FlushChar(wk->myInfoWin);
+        BmpWin_ClearScreen(wk->myInfoWindow);
+        BmpWin_FlushMap(wk->myInfoWindow);
+        BmpWin_FlushChar(wk->myInfoWindow);
         GFL_BGSysLoadScr(3);
     }
 }
@@ -1313,8 +1313,8 @@ static void WifiP2PMatch_DrawTitle(WIFIP2PMATCH_WORK *wk) {
 // Frees the message, every window, the menus and the yes/no menu
 static void WifiP2PMatch_FreeWindows(WIFIP2PMATCH_WORK *wk) {
     WifiP2PMatch_EndMessage(wk);
-    if (wk->listWin != NULL) {
-        BmpWin_Free(wk->listWin);
+    if (wk->listWindow != NULL) {
+        BmpWin_Free(wk->listWindow);
         BmpMenuList_Free(wk->list, NULL, NULL);
         ListMenuCore_FreeOptionList(wk->menuOptions);
         wk->menuOptions = NULL;
@@ -1327,23 +1327,23 @@ static void WifiP2PMatch_FreeWindows(WIFIP2PMATCH_WORK *wk) {
         BmpWin_Free(wk->msgWin);
         wk->msgWin = NULL;
     }
-    if (wk->extraWin != NULL) {
-        BmpWin_Free(wk->extraWin);
-        wk->extraWin = NULL;
+    if (wk->extraWindow != NULL) {
+        BmpWin_Free(wk->extraWindow);
+        wk->extraWindow = NULL;
     }
-    if (wk->myInfoWin != NULL) {
-        BmpWin_Free(wk->myInfoWin);
-        wk->myInfoWin = NULL;
+    if (wk->myInfoWindow != NULL) {
+        BmpWin_Free(wk->myInfoWindow);
+        wk->myInfoWindow = NULL;
     }
     if (wk->subWin != NULL) {
         BmpWin_Free(wk->subWin);
         wk->subWin = NULL;
     }
-    if (wk->sysMsgWin != NULL) {
-        BmpWin_ClearScreen(wk->sysMsgWin);
+    if (wk->systemMessageWindow != NULL) {
+        BmpWin_ClearScreen(wk->systemMessageWindow);
         GFL_BGSysQueueScrLoad(2);
-        WifiP2PMatch_FreeWindow(wk->sysMsgWin);
-        wk->sysMsgWin = NULL;
+        WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
+        wk->systemMessageWindow = NULL;
     }
     if (wk->subList != NULL) {
         BmpMenuList_Free(wk->subList, NULL, NULL);
@@ -1363,7 +1363,7 @@ static void WifiP2PMatch_FreeWindows(WIFIP2PMATCH_WORK *wk) {
 static void WifiP2PMatch_InitMessages(WIFIP2PMATCH_WORK *wk) {
     wk->talkString = GFL_StrBufCreate(380, WIFIP2PMATCH_HEAP);
     wk->extraText = GFL_StrBufCreate(380, WIFIP2PMATCH_HEAP);
-    wk->expStrBuf = GFL_StrBufCreate(380, WIFIP2PMATCH_HEAP);
+    wk->expStringBuf = GFL_StrBufCreate(380, WIFIP2PMATCH_HEAP);
     wk->titleString = GFL_StrBufCreate(180, WIFIP2PMATCH_HEAP);
     wk->printQueue = PrintQueue_CreateDefault(WIFIP2PMATCH_HEAP);
     wk->listPrintQueue = PrintQueue_CreateDefault(WIFIP2PMATCH_HEAP);
@@ -1382,7 +1382,7 @@ static void WifiP2PMatch_ExitMessages(WIFIP2PMATCH_WORK *wk) {
         PrintStream_Delete(wk->printStream);
         wk->printStream = NULL;
     }
-    GFL_StrBufFree(wk->expStrBuf);
+    GFL_StrBufFree(wk->expStringBuf);
     GFL_TCBExMgrFree(wk->tcbManager);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Clear(wk->listPrintQueue);
@@ -1393,8 +1393,8 @@ static void WifiP2PMatch_ExitMessages(WIFIP2PMATCH_WORK *wk) {
 
 // Draws the detail page of the friend whose button was touched again
 static void WifiP2PMatch_RedrawFriendDetail(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
-    WifiList_GetFriendParam(wk->wifiList, wk->view.touchFriendNo - 1, WIFI_LIST_FRIEND_GENDER);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWin[0]), 0);
+    WifiList_GetFriendParam(wk->wifiList, wk->view.touchFriendNumber - 1, WIFI_LIST_FRIEND_GENDER);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWindow[0]), 0);
     WifiP2PMatch_DrawFriendDetail(wk, heapId);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, TRUE);
@@ -1402,15 +1402,15 @@ static void WifiP2PMatch_RedrawFriendDetail(WIFIP2PMATCH_WORK *wk, HeapID heapId
 
 // Opens the detail page of the friend whose button was touched, in place of the buttons
 static void WifiP2PMatch_OpenFriendDetail(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
-    WifiList_GetFriendParam(wk->wifiList, wk->view.touchFriendNo - 1, WIFI_LIST_FRIEND_GENDER);
+    WifiList_GetFriendParam(wk->wifiList, wk->view.touchFriendNumber - 1, WIFI_LIST_FRIEND_GENDER);
     GFL_BGSysBufferScr(6, wk->view.backScrn->rawData, wk->view.backScrn->szByte, 0);
     GFL_BGSysClearBG(7);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWin[1]), 0);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWin[0]), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWindow[1]), 0);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWindow[0]), 0);
     WifiP2PMatch_DrawFriendDetail(wk, heapId);
     GFL_BGSysQueueScrLoad(7);
-    BmpWin_FlushChar(wk->view.detailWin[1]);
-    BmpWin_FlushChar(wk->view.detailWin[0]);
+    BmpWin_FlushChar(wk->view.detailWindow[1]);
+    BmpWin_FlushChar(wk->view.detailWindow[0]);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_BG3, TRUE);
 }
@@ -1498,13 +1498,13 @@ static void WifiP2PMatch_DrawFriendDetail(WIFIP2PMATCH_WORK *wk, u32 heapId) {
     u32 icon;
 
     GFL_TextRndResetColorIndexLUT();
-    friendIndex = wk->view.touchFriendNo - 1;
+    friendIndex = wk->view.touchFriendNumber - 1;
     WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_GENDER);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
     WifiP2PMatch_ViewSetFriendNameWord(wk, friendIndex);
-    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_17, wk->expStrBuf);
-    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStrBuf);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->view.detailWin[0]), 25, 0, wk->titleString, wk->font);
+    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_17, wk->expStringBuf);
+    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStringBuf);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->view.detailWindow[0]), 25, 0, wk->titleString, wk->font);
 
     friendStatus = WifiP2PMatch_GetFriendStatusData(friendIndex);
     status = WifiP2PMatch_GetStatus(wk, friendStatus);
@@ -1514,38 +1514,38 @@ static void WifiP2PMatch_DrawFriendDetail(WIFIP2PMATCH_WORK *wk, u32 heapId) {
     if (msgId >= WifiClub_Text_Single && msgId <= WifiClub_Text_Rotation) {
         msgId -= WifiClub_Text_Single - WifiClub_Text_SingleBattle;
     }
-    GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStrBuf);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[0]), 96, 0, wk->expStrBuf, wk->font,
+    GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStringBuf);
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[0]), 96, 0, wk->expStringBuf, wk->font,
                                    PRINT_COLOR(15, 2, 0));
 
     GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_BattleRecord, wk->titleString);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 104, 0, wk->titleString, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 104, 0, wk->titleString, wk->font,
                                    PRINT_COLOR(15, 2, 0));
     WordSetNumber(wk->view.wordSet, 0, WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_WINS), 4, 1,
                   TRUE);
-    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_W, wk->expStrBuf);
-    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStrBuf);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 176, 24, wk->titleString, wk->font,
+    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_W, wk->expStringBuf);
+    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStringBuf);
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 176, 24, wk->titleString, wk->font,
                                    PRINT_COLOR(15, 2, 0));
     WordSetNumber(wk->view.wordSet, 0, WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_LOSSES), 4,
                   1, TRUE);
-    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_L, wk->expStrBuf);
-    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStrBuf);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 176, 40, wk->titleString, wk->font,
+    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_L, wk->expStringBuf);
+    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStringBuf);
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 176, 40, wk->titleString, wk->font,
                                    PRINT_COLOR(15, 2, 0));
 
     GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_PokemonTrades, wk->titleString);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 104, 64, wk->titleString, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 104, 64, wk->titleString, wk->font,
                                    PRINT_COLOR(15, 2, 0));
     WordSetNumber(wk->view.wordSet, 0, WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_DRAWS), 4, 1,
                   TRUE);
-    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_19, wk->expStrBuf);
-    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStrBuf);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 188, 64, wk->titleString, wk->font,
+    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_19, wk->expStringBuf);
+    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStringBuf);
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 188, 64, wk->titleString, wk->font,
                                    PRINT_COLOR(15, 2, 0));
 
     GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_DateLastPlayed, wk->titleString);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 8, 96, wk->titleString, wk->font,
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 8, 96, wk->titleString, wk->font,
                                    PRINT_COLOR(15, 2, 0));
     day = WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_LAST_DAY);
     if (day != 0) {
@@ -1554,15 +1554,15 @@ static void WifiP2PMatch_DrawFriendDetail(WIFIP2PMATCH_WORK *wk, u32 heapId) {
                       WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_LAST_YEAR), 4, 1, TRUE);
         WordSetNumber(wk->view.wordSet, 1,
                       WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_LAST_MONTH), 2, 0, TRUE);
-        GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_23, wk->expStrBuf);
-        GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStrBuf);
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWin[1]), 152, 96, wk->titleString, wk->font,
+        GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_23, wk->expStringBuf);
+        GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStringBuf);
+        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->view.detailWindow[1]), 152, 96, wk->titleString, wk->font,
                                        PRINT_COLOR(15, 2, 0));
     }
-    BmpWin_FlushMap(wk->view.detailWin[1]);
-    BmpWin_FlushChar(wk->view.detailWin[1]);
-    BmpWin_FlushMap(wk->view.detailWin[0]);
-    BmpWin_FlushChar(wk->view.detailWin[0]);
+    BmpWin_FlushMap(wk->view.detailWindow[1]);
+    BmpWin_FlushChar(wk->view.detailWindow[1]);
+    BmpWin_FlushMap(wk->view.detailWindow[0]);
+    BmpWin_FlushChar(wk->view.detailWindow[0]);
     GFL_BGSysQueueScrLoad(7);
 
     WifiP2PMatch_IconWriteStatus(&wk->icon, 6, 2, 1, status, gameMode, 0x20);
@@ -1724,25 +1724,25 @@ static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *wk, PokeParty *part
         setup.bgPriority = 0;
         wk->pokeIconChars[base + i] = ClActSys_LoadChars(arc, PokeIcon_GetFileOfPkm(pkm), FALSE, 0, WIFIP2PMATCH_HEAP);
         wk->pokeIcons[base + i] = ClActor_Create(wk->clActUnit, wk->pokeIconChars[base + i], wk->pokeIconPalette,
-                                                 wk->pokeIconCellAnims, &setup, 0, WIFIP2PMATCH_HEAP);
+                                                 wk->pokemonIconCellAnims, &setup, 0, WIFIP2PMATCH_HEAP);
         ClActor_SetPalette(wk->pokeIcons[base + i], PokeIcon_GetPaletteOfPkm(pkm), 1);
     }
 }
 
 // The icons of the party and of the Battle Box, hidden
-static void WifiP2PMatch_CreatePokeIcons(WIFIP2PMATCH_WORK *wk, PokeParty *party, PokeParty *battleBox) {
+static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *wk, PokeParty *party, PokeParty *battleBox) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, WIFIP2PMATCH_HEAP);
 
     wk->pokeIconPalette = ClActSys_LoadPlttEx(arc, PokeIcon_GetPaletteFile(), 0, 11 * 0x20, WIFIP2PMATCH_HEAP);
-    wk->pokeIconCellAnims =
+    wk->pokemonIconCellAnims =
         ClActSys_LoadCellAnims(arc, PokeIcon_GetCellFile_Sub(), getOBJTileMapping_MainEng(), WIFIP2PMATCH_HEAP);
     WifiP2PMatch_CreatePartyIcons(wk, party, 0, arc);
     WifiP2PMatch_CreatePartyIcons(wk, battleBox, 6, arc);
-    WifiP2PMatch_HidePokeIcons(wk);
+    WifiP2PMatch_HidePokemonIcons(wk);
     GFL_ArcToolFree(arc);
 }
 
-static void WifiP2PMatch_FreePokeIcons(WIFIP2PMATCH_WORK *wk) {
+static void WifiP2PMatch_FreePokemonIcons(WIFIP2PMATCH_WORK *wk) {
     int i;
 
     if (wk->pokeIcons[0] != NULL) {
@@ -1754,12 +1754,12 @@ static void WifiP2PMatch_FreePokeIcons(WIFIP2PMATCH_WORK *wk) {
             wk->pokeIcons[i] = NULL;
         }
         ClActSys_FreePltt(wk->pokeIconPalette);
-        ClActSys_FreeCellAnims(wk->pokeIconCellAnims);
+        ClActSys_FreeCellAnims(wk->pokemonIconCellAnims);
     }
 }
 
 // Shows the first six icons and hides the other six, or the other way around
-static void WifiP2PMatch_ShowPokeIcons(WIFIP2PMATCH_WORK *wk, BOOL first) {
+static void WifiP2PMatch_ShowPokemonIcons(WIFIP2PMATCH_WORK *wk, BOOL first) {
     int i;
 
     for (i = 0; i < 6; i++) {
@@ -1786,7 +1786,7 @@ static void WifiP2PMatch_ShowPokeIcons(WIFIP2PMATCH_WORK *wk, BOOL first) {
     }
 }
 
-static void WifiP2PMatch_HidePokeIcons(WIFIP2PMATCH_WORK *wk) {
+static void WifiP2PMatch_HidePokemonIcons(WIFIP2PMATCH_WORK *wk) {
     int i;
 
     for (i = 0; i < 12; i++) {
@@ -1817,22 +1817,22 @@ static void WifiP2PMatch_DrawRulesWindow(WIFIP2PMATCH_WORK *wk, u32 failBits, BO
     } else {
         shooter = FALSE;
     }
-    wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
+    wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
     if (kind == WIFIP2PMATCH_RULES_SHORT) {
-        wk->sysMsgWin = BmpWin_CreateDynamic(2, 2, 5, 26, 12, 15, 1);
+        wk->systemMessageWindow = BmpWin_CreateDynamic(2, 2, 5, 26, 12, 15, 1);
     } else {
-        wk->sysMsgWin = BmpWin_CreateDynamic(2, 2, 5, 26, 16, 15, 1);
+        wk->systemMessageWindow = BmpWin_CreateDynamic(2, 2, 5, 26, 16, 15, 1);
     }
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->sysMsgWin), 0xff);
-    BmpWin_ClearScreen(wk->sysMsgWin);
-    BmpWin_FlushMap(wk->sysMsgWin);
-    BmpWin_DrawFrame(wk->sysMsgWin, WINFRAME_TRANSFER_VBLANK, wk->talkFrameChars, 14);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->systemMessageWindow), 0xff);
+    BmpWin_ClearScreen(wk->systemMessageWindow);
+    BmpWin_FlushMap(wk->systemMessageWindow);
+    BmpWin_DrawFrame(wk->systemMessageWindow, WINFRAME_TRANSFER_VBLANK, wk->talkFrameChars, 14);
     GFL_TextRndResetColorIndexLUT();
-    wk->regulationPrintMsg = PokeRegulation_CreatePrintMsg(wk->regulation, wk->wordSet, WIFIP2PMATCH_HEAP, shooter);
+    wk->regulationPrintMessage = PokeRegulation_CreatePrintMsg(wk->regulation, wk->wordSet, WIFIP2PMATCH_HEAP, shooter);
     if (kind == WIFIP2PMATCH_RULES_BATTLE_TYPE) {
         StrBuf *title = makeStrbufLoadBattleTypeText(wk->regulation, WIFIP2PMATCH_HEAP);
 
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->sysMsgWin), 0, 0, title, wk->font);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->systemMessageWindow), 0, 0, title, wk->font);
         GFL_StrBufFree(title);
     } else if (kind != WIFIP2PMATCH_RULES_SHORT) {
         u32 msgId = WifiClub_Text_Party;
@@ -1840,8 +1840,8 @@ static void WifiP2PMatch_DrawRulesWindow(WIFIP2PMATCH_WORK *wk, u32 failBits, BO
         if (kind != WIFIP2PMATCH_RULES_PARTY) {
             msgId = WifiClub_Text_BattleBox;
         }
-        GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStrBuf);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->sysMsgWin), 0, 0, wk->expStrBuf, wk->font);
+        GFL_MsgDataLoadStrbuf(wk->msgData, msgId, wk->expStringBuf);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->systemMessageWindow), 0, 0, wk->expStringBuf, wk->font);
     }
     if (kind == WIFIP2PMATCH_RULES_SHORT) {
         top = 0;
@@ -1854,18 +1854,18 @@ static void WifiP2PMatch_DrawRulesWindow(WIFIP2PMATCH_WORK *wk, u32 failBits, BO
         } else {
             color = PRINT_COLOR(1, 2, 0);
         }
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->sysMsgWin), 0, (top + i * 2) * 8,
-                                       wk->regulationPrintMsg->rule[i], wk->font, color);
-        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->sysMsgWin), 112, (top + i * 2) * 8,
-                                       wk->regulationPrintMsg->value[i], wk->font, color);
+        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->systemMessageWindow), 0, (top + i * 2) * 8,
+                                       wk->regulationPrintMessage->rule[i], wk->font, color);
+        GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->systemMessageWindow), 112, (top + i * 2) * 8,
+                                       wk->regulationPrintMessage->value[i], wk->font, color);
     }
-    BmpWin_FlushChar(wk->sysMsgWin);
+    BmpWin_FlushChar(wk->systemMessageWindow);
 }
 
 static void WifiP2PMatch_FreeRulesWindow(WIFIP2PMATCH_WORK *wk) {
-    PokeRegulation_FreePrintMsg(wk->regulationPrintMsg);
-    wk->regulationPrintMsg = NULL;
-    wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
+    PokeRegulation_FreePrintMsg(wk->regulationPrintMessage);
+    wk->regulationPrintMessage = NULL;
+    wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
 }
 
 // Shows the wait icon in the message window
@@ -1879,10 +1879,10 @@ static void WifiP2PMatch_StartWaitIcon(WIFIP2PMATCH_WORK *wk) {
 
 // Closes the party menu: the icons, the party window and the list
 static void WifiP2PMatch_ClosePartyMenu(WIFIP2PMATCH_WORK *wk) {
-    if (wk->listWin != NULL) {
-        WifiP2PMatch_FreePokeIcons(wk);
+    if (wk->listWindow != NULL) {
+        WifiP2PMatch_FreePokemonIcons(wk);
         WifiP2PMatch_FreePartyWindow(wk);
-        wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+        wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
         BmpMenuList_Free(wk->list, NULL, NULL);
         ListMenuCore_FreeOptionList(wk->menuOptions);
         wk->menuOptions = NULL;
@@ -1891,7 +1891,7 @@ static void WifiP2PMatch_ClosePartyMenu(WIFIP2PMATCH_WORK *wk) {
 
 // Starts the voice chat if both sides have it on, and tells the friends whether the player is using it
 static void WifiP2PMatch_StartVChat(WIFIP2PMATCH_WORK *wk) {
-    if (wk->parent->vchat[0] && wk->parent->vchat[1]) {
+    if (wk->parent->voiceChat[0] && wk->parent->voiceChat[1]) {
         DWCRap_SetVoiceChatEnabled(1);
         DWCRap_SetVoiceChatReady();
         DWCRap_StartVoiceChat();
@@ -1909,14 +1909,14 @@ static int WifiP2PMatch_StateConnected(WIFIP2PMATCH_WORK *wk, int seq) {
         wk->result = WIFICLUB_CONNECTION_REQUEST;
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WantPlay, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_PLAY_YES_NO_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PLAY_YES_NO_START;
     } else {
         wk->result = WIFICLUB_CONNECTION_RESPONSE;
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingSResponse, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQ, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQUENCE, 10);
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     }
     return seq;
 }
@@ -1927,12 +1927,12 @@ static int WifiP2PMatch_StatePlayYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     WifiP2PMatch_YesNoStart(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_PLAY_YES_NO;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_PLAY_YES_NUMBER;
     return seq;
 }
 
 // State 0x43: play with the friend, or leave them
-static int WifiP2PMatch_StatePlayYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StatePlayYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     GFL_TextRndResetColorIndexLUT();
@@ -1941,12 +1941,12 @@ static int WifiP2PMatch_StatePlayYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_GAME_MODE_MESSAGE;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MESSAGE;
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_CANCEL_RESET;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_CANCEL_RESET;
     }
     WifiP2PMatch_EndMessage(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -1957,13 +1957,13 @@ static int WifiP2PMatch_StateGameModeMessage(WIFIP2PMATCH_WORK *wk, int seq) {
         wk->result = WIFICLUB_CONNECTION_REQUEST;
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WhatWouldLike, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_MENU_OPEN;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MENU_OPEN;
     } else {
         wk->result = WIFICLUB_CONNECTION_RESPONSE;
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingFriendsDecisionPlease, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQ, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQUENCE, 10);
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     }
     return seq;
 }
@@ -1974,7 +1974,7 @@ static int WifiP2PMatch_StateGameModeMenuOpen(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     WifiP2PMatch_OpenGameModeMenu(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_MENU;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MENU;
     return seq;
 }
 
@@ -1986,8 +1986,8 @@ static int WifiP2PMatch_StateGameModeMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     PrintWindow_Flush(&wk->listPrintWindow, wk->printQueue);
     ret = BmpMenuList_Update(wk->list);
     switch (ret) {
-    case WIFIP2PMATCH_GAMEMODE_VCHAT:
-    case WIFIP2PMATCH_GAMEMODE_TVT:
+    case WIFIP2PMATCH_GAMEMODE_VOICE_CHAT:
+    case WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER:
         if (!wk->parent->voiceChatEnabled) {
             return seq;
         }
@@ -2000,47 +2000,47 @@ static int WifiP2PMatch_StateGameModeMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     case BMPMENULIST_NULL:
         return seq;
     case BMPMENULIST_CANCEL:
-        wk->sendSeq = WIFIP2PMATCH_SEQ_TALK_END_TIMING;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_TALK_END_TIMING;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
         break;
-    case WIFIP2PMATCH_GAMEMODE_VCHAT:
-        if (!wk->parent->vchat[1]) {
+    case WIFIP2PMATCH_GAMEMODE_VOICE_CHAT:
+        if (!wk->parent->voiceChat[1]) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_LooksLikeCantTalk, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_KEY_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_KEY_WAIT;
         } else {
-            wk->sendSeq = WIFIP2PMATCH_SEQ_ASK_VCHAT;
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_ASK_VOICE_CHAT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
         }
         break;
-    case WIFIP2PMATCH_GAMEMODE_TVT:
-        if (!wk->parent->vchat[1]) {
+    case WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER:
+        if (!wk->parent->voiceChat[1]) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_LooksLikeCantTalk, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_KEY_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_KEY_WAIT;
         } else if (!canPlayerExchangePhotos() && isRunningOnDSi()) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_UsesCameraFunctionSend, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_NO_CAMERA_YES_NO_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_NO_CAMERA_YES_NO_START;
         } else {
-            wk->sendSeq = WIFIP2PMATCH_SEQ_ASK_TVT;
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
         }
         break;
     case WIFIP2PMATCH_GAMEMODE_TRADE:
         if (!WifiP2PMatch_HasTwoPokemon(wk)) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NeedLeastTwoPokemon, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_KEY_WAIT;
-        } else if (wk->parent->vchat[0] != wk->parent->vchat[1]) {
-            wk->vchatChangeGameMode = WIFIP2PMATCH_GAMEMODE_TRADE;
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_DIFF_MSG;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_KEY_WAIT;
+        } else if (wk->parent->voiceChat[0] != wk->parent->voiceChat[1]) {
+            wk->voiceChatChangeGameMode = WIFIP2PMATCH_GAMEMODE_TRADE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_MESSAGE;
         } else {
-            wk->sendSeq = WIFIP2PMATCH_SEQ_ASK_TRADE;
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_ASK_TRADE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
         }
         break;
     case WIFIP2PMATCH_GAMEMODE_BATTLE:
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
         break;
     }
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_STATUS]);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     return seq;
@@ -2048,56 +2048,56 @@ static int WifiP2PMatch_StateGameModeMenu(WIFIP2PMATCH_WORK *wk, int seq) {
 
 // State 0xa4
 static int WifiP2PMatch_StateNoCameraYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_NO_CAMERA_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_NO_CAMERA_YES_NUMBER;
     }
     return seq;
 }
 
 // State 0xa5: use the Xtransceiver without the camera?
-static int WifiP2PMatch_StateNoCameraYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateNoCameraYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret = WifiP2PMatch_YesNoMain(wk);
 
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (ret == BMPMENU_NULL) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_ASK_TVT;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_TALK_END_TIMING;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_TALK_END_TIMING;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
 
 // State 0xa6
 static int WifiP2PMatch_StateAnswerNoCameraYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ANSWER_NO_CAMERA_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ANSWER_NO_CAMERA_YES_NUMBER;
     }
     return seq;
 }
 
 // State 0xa7: the same question for the side that was asked
-static int WifiP2PMatch_StateAnswerNoCameraYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateAnswerNoCameraYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret = WifiP2PMatch_YesNoMain(wk);
 
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (ret == BMPMENU_NULL) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_START_GAME;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_START_GAME;
         WifiP2PMatch_EndMessage(wk);
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINED;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
@@ -2108,7 +2108,7 @@ static int WifiP2PMatch_StateGameModeKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (GCTX_HIDGetPressedKeys()) {
-        wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MESSAGE;
     }
     return seq;
 }
@@ -2119,32 +2119,32 @@ static int WifiP2PMatch_AskGameMode(WIFIP2PMATCH_WORK *wk, int seq) {
 
     if (!GFL_NetIsParent()) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
-        WifiP2PMatch_PrintMessage(wk, msgs[wk->modeSeq - WIFIP2PMATCH_SEQ_ASK_VCHAT], FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_ANSWER_YES_NO_START;
+        WifiP2PMatch_PrintMessage(wk, msgs[wk->modeSequence - WIFIP2PMATCH_SEQUENCE_ASK_VOICE_CHAT], FALSE);
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ANSWER_YES_NO_START;
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingFriendsDecisionPlease, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQ, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQUENCE, 10);
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     }
     return seq;
 }
 
 // State 0x4b: voice chat
 static int WifiP2PMatch_StateAskVChat(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->modeSeq = WIFIP2PMATCH_SEQ_ASK_VCHAT;
+    wk->modeSequence = WIFIP2PMATCH_SEQUENCE_ASK_VOICE_CHAT;
     return WifiP2PMatch_AskGameMode(wk, seq);
 }
 
 // State 0x4c: the Xtransceiver
-static int WifiP2PMatch_StateAskTVT(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->modeSeq = WIFIP2PMATCH_SEQ_ASK_TVT;
+static int WifiP2PMatch_StateAskXtransceiver(WIFIP2PMATCH_WORK *wk, int seq) {
+    wk->modeSequence = WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER;
     return WifiP2PMatch_AskGameMode(wk, seq);
 }
 
 // State 0x4d: a trade
 static int WifiP2PMatch_StateAskTrade(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->modeSeq = WIFIP2PMATCH_SEQ_ASK_TRADE;
+    wk->modeSequence = WIFIP2PMATCH_SEQUENCE_ASK_TRADE;
     return WifiP2PMatch_AskGameMode(wk, seq);
 }
 
@@ -2154,13 +2154,13 @@ static int WifiP2PMatch_StateAnswerYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     WifiP2PMatch_YesNoStart(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_ANSWER_YES_NO;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ANSWER_YES_NUMBER;
     return seq;
 }
 
 // State 0x50: the child's answer. A trade needs two Pokémon, and the Xtransceiver asks first on a DSi that can't
 // send photos
-static int WifiP2PMatch_StateAnswerYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateAnswerYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     GFL_TextRndResetColorIndexLUT();
@@ -2169,19 +2169,20 @@ static int WifiP2PMatch_StateAnswerYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        if (!WifiP2PMatch_HasTwoPokemon(wk) && wk->modeSeq == WIFIP2PMATCH_SEQ_ASK_TRADE) {
+        if (!WifiP2PMatch_HasTwoPokemon(wk) && wk->modeSequence == WIFIP2PMATCH_SEQUENCE_ASK_TRADE) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NeedLeastTwoPokemon, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_TRADE_REFUSED_KEY_WAIT;
-        } else if (!canPlayerExchangePhotos() && isRunningOnDSi() && wk->modeSeq == WIFIP2PMATCH_SEQ_ASK_TVT) {
+            wk->seq = WIFIP2PMATCH_SEQUENCE_TRADE_REFUSED_KEY_WAIT;
+        } else if (!canPlayerExchangePhotos() && isRunningOnDSi() &&
+                   wk->modeSequence == WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_UsesCameraFunctionSend, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_ANSWER_NO_CAMERA_YES_NO_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_ANSWER_NO_CAMERA_YES_NO_START;
         } else {
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_START_GAME;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_START_GAME;
             WifiP2PMatch_EndMessage(wk);
         }
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINED;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
@@ -2195,11 +2196,11 @@ static int WifiP2PMatch_StateTradeRefusedKeyWait(WIFIP2PMATCH_WORK *wk, int seq)
         return seq;
     }
     if (wk->result == WIFICLUB_CONNECTION_REQUEST || wk->result == WIFICLUB_CONNECTION_RESPONSE) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINED;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINED;
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_UNABLE_MSG;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_UNABLE_MESSAGE;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -2207,12 +2208,12 @@ static int WifiP2PMatch_StateTradeRefusedKeyWait(WIFIP2PMATCH_WORK *wk, int seq)
 static int WifiP2PMatch_StateDeclined(WIFIP2PMATCH_WORK *wk, int seq) {
     if (GFL_NetIsParent()) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FriendApparentlyUnableParticipate, FALSE);
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQ, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFIP2PMATCH_TIMING_SEQUENCE, 10);
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_DeclinedOffer, FALSE);
         wk->timer = 120;
-        wk->seq = WIFIP2PMATCH_SEQ_DECLINED_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DECLINED_WAIT;
     }
     return seq;
 }
@@ -2222,30 +2223,30 @@ static int WifiP2PMatch_StateDeclinedWait(WIFIP2PMATCH_WORK *wk, int seq) {
     wk->timer--;
     WifiP2PMatch_IsMessageEnd(wk);
     if (wk->timer < 0) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_RETURN_FROM_GAME;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_RETURN_FROM_GAME;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
 
 // State 0x52
 static int WifiP2PMatch_StateSendStartGame(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->sendSeq = WIFIP2PMATCH_SEQ_START_GAME;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_START_GAME;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
 // State 0x53
 static int WifiP2PMatch_StateSendCancelReset(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->sendSeq = WIFIP2PMATCH_SEQ_CANCEL_RESET;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_CANCEL_RESET;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
 // State 0x85
-static int WifiP2PMatch_StateSendRefusedMsg(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->sendSeq = WIFIP2PMATCH_SEQ_REFUSED_MSG;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+static int WifiP2PMatch_StateSendRefusedMessage(WIFIP2PMATCH_WORK *wk, int seq) {
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_REFUSED_MESSAGE;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -2255,36 +2256,36 @@ static int WifiP2PMatch_StateStartGame(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 gameMode;
 
     WIFI_STATUS_ResetVChatMac(wk->myStatus);
-    wk->calledFriendNo = 0;
-    switch (wk->modeSeq) {
-    case WIFIP2PMATCH_SEQ_ASK_VCHAT:
-        gameMode = WIFIP2PMATCH_GAMEMODE_VCHAT;
+    wk->calledFriendNumber = 0;
+    switch (wk->modeSequence) {
+    case WIFIP2PMATCH_SEQUENCE_ASK_VOICE_CHAT:
+        gameMode = WIFIP2PMATCH_GAMEMODE_VOICE_CHAT;
         break;
-    case WIFIP2PMATCH_SEQ_ASK_TVT:
-        gameMode = WIFIP2PMATCH_GAMEMODE_TVT;
+    case WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER:
+        gameMode = WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER;
         break;
-    case WIFIP2PMATCH_SEQ_ASK_TRADE:
+    case WIFIP2PMATCH_SEQUENCE_ASK_TRADE:
         gameMode = WIFIP2PMATCH_GAMEMODE_TRADE;
         break;
     }
-    switch (wk->modeSeq) {
-    case WIFIP2PMATCH_SEQ_ASK_VCHAT:
+    switch (wk->modeSequence) {
+    case WIFIP2PMATCH_SEQUENCE_ASK_VOICE_CHAT:
         WifiP2PMatch_StartVChat(wk);
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_PressBButtonEnd, FALSE);
-        WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VCHAT);
+        WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VOICE_CHAT);
         WifiP2PMatch_BgmVolumeFadeStart(wk, 0);
         wk->cancelReceived = 0;
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_START;
         break;
-    case WIFIP2PMATCH_SEQ_ASK_TVT:
+    case WIFIP2PMATCH_SEQUENCE_ASK_XTRANSCEIVER:
         WifiP2PMatch_EndMessage(wk);
-        wk->endSeq = gameMode;
+        wk->endSequence = gameMode;
         seq = WIFIP2PMATCH_PROC_END;
         break;
-    case WIFIP2PMATCH_SEQ_ASK_TRADE:
+    case WIFIP2PMATCH_SEQUENCE_ASK_TRADE:
         WifiP2PMatch_StartVChat(wk);
         WifiP2PMatch_EndMessage(wk);
-        wk->endSeq = gameMode;
+        wk->endSequence = gameMode;
         seq = WIFIP2PMATCH_PROC_END;
         break;
     }
@@ -2295,7 +2296,7 @@ static int WifiP2PMatch_StateStartGame(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x4e: opens the battle rule menu
 static int WifiP2PMatch_StateBattleSetupMenuStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_OpenBattleRulesMenu(wk, TRUE);
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU;
     return seq;
 }
 
@@ -2309,22 +2310,22 @@ static int WifiP2PMatch_StateBattleSetupMenu(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     WifiP2PMatch_EndMessage(wk);
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_BATTLE_RULES]);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     if (ret == BMPMENULIST_CANCEL) {
         if (wk->result == WIFICLUB_CONNECTION_REQUEST || wk->result == WIFICLUB_CONNECTION_RESPONSE) {
             WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WhatWouldLike, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_GAME_MODE_MENU_OPEN;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MENU_OPEN;
         } else {
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_MENU_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_START;
         }
     } else {
         if (wk->result == WIFICLUB_CONNECTION_REQUEST || wk->result == WIFICLUB_CONNECTION_RESPONSE) {
             wk->seq = ret;
-        } else if (ret == WIFIP2PMATCH_SEQ_BATTLE_SETUP_DECIDE) {
-            wk->seq = WIFIP2PMATCH_SEQ_BATTLE_RECRUIT_START;
+        } else if (ret == WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_DECIDE) {
+            wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_RECRUIT_START;
         } else {
             wk->seq = ret;
         }
@@ -2335,7 +2336,7 @@ static int WifiP2PMatch_StateBattleSetupMenu(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x55: opens the battle mode menu
 static int WifiP2PMatch_StateBattleModeMenuStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_OpenBattleModeMenu(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_MODE_MENU;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_MODE_MENU;
     return seq;
 }
 
@@ -2355,9 +2356,9 @@ static int WifiP2PMatch_StateBattleModeMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     case BMPMENULIST_CANCEL:
         break;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
     WifiP2PMatch_EndMessage(wk);
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_BATTLE_MODE]);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     return seq;
@@ -2366,7 +2367,7 @@ static int WifiP2PMatch_StateBattleModeMenu(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x57: opens the battle rule (no restrictions or flat) menu
 static int WifiP2PMatch_StateBattleRuleMenuStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_OpenBattleRuleMenu(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_RULE_MENU;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_RULE_MENU;
     return seq;
 }
 
@@ -2386,9 +2387,9 @@ static int WifiP2PMatch_StateBattleRuleMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     case BMPMENULIST_CANCEL:
         break;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
     WifiP2PMatch_EndMessage(wk);
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_BATTLE_RULE]);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     return seq;
@@ -2397,7 +2398,7 @@ static int WifiP2PMatch_StateBattleRuleMenu(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x59: opens the Wonder Launcher menu
 static int WifiP2PMatch_StateShooterMenuStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_OpenShooterMenu(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_SHOOTER_MENU;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SHOOTER_MENU;
     return seq;
 }
 
@@ -2416,9 +2417,9 @@ static int WifiP2PMatch_StateShooterMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     case BMPMENULIST_CANCEL:
         break;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
     WifiP2PMatch_EndMessage(wk);
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_SHOOTER]);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     return seq;
@@ -2518,14 +2519,14 @@ static int WifiP2PMatch_StateBattleSetupDecide(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     if (!WifiP2PMatch_PassesRegulation(wk)) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_REGULATION_FAIL_PARTY;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_PARTY;
         return seq;
     }
-    wk->vchatChangeGameMode = WIFIP2PMATCH_GAMEMODE_BATTLE;
-    if (wk->parent->vchat[0] != wk->parent->vchat[1]) {
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_DIFF_MSG;
+    wk->voiceChatChangeGameMode = WIFIP2PMATCH_GAMEMODE_BATTLE;
+    if (wk->parent->voiceChat[0] != wk->parent->voiceChat[1]) {
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_MESSAGE;
     } else {
-        wk->seq = WIFIP2PMATCH_SEQ_REGULATION_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_SEND;
     }
     WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
     if (wk->result == WIFICLUB_CONNECTION_REQUEST || wk->result == WIFICLUB_CONNECTION_RESPONSE) {
@@ -2552,7 +2553,7 @@ static int WifiP2PMatch_StateRegulationFailParty(WIFIP2PMATCH_WORK *wk, int seq)
         } else {
             WifiP2PMatch_DrawRulesWindow(wk, flags, wk->parent->launcher, WIFIP2PMATCH_RULES_PARTY);
         }
-        wk->seq = WIFIP2PMATCH_SEQ_REGULATION_FAIL_BATTLE_BOX;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_BATTLE_BOX;
     }
     return seq;
 }
@@ -2570,22 +2571,22 @@ static int WifiP2PMatch_StateRegulationFailBattleBox(WIFIP2PMATCH_WORK *wk, int 
             } else {
                 WifiP2PMatch_DrawRulesWindow(wk, flags, wk->parent->launcher, WIFIP2PMATCH_RULES_BATTLE_BOX);
             }
-            wk->seq = WIFIP2PMATCH_SEQ_REGULATION_FAIL_END;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_END;
         } else {
             switch (wk->result) {
             case WIFICLUB_CONNECTION_REQUEST:
-                wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
                 break;
             case WIFICLUB_CONNECTION_JOIN:
-                wk->sendSeq = WIFIP2PMATCH_SEQ_UNABLE_MSG;
-                wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+                wk->sendSeq = WIFIP2PMATCH_SEQUENCE_UNABLE_MESSAGE;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
                 break;
             case WIFICLUB_CONNECTION_RESPONSE:
-                wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINED;
-                wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+                wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINED;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
                 break;
             default:
-                wk->seq = WIFIP2PMATCH_SEQ_BACK_TO_ROOM;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_BACK_TO_ROOM;
                 break;
             }
         }
@@ -2600,18 +2601,18 @@ static int WifiP2PMatch_StateRegulationFailEnd(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_EndMessage(wk);
         switch (wk->result) {
         case WIFICLUB_CONNECTION_REQUEST:
-            wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
             break;
         case WIFICLUB_CONNECTION_JOIN:
-            wk->sendSeq = WIFIP2PMATCH_SEQ_UNABLE_MSG;
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_UNABLE_MESSAGE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
             break;
         case WIFICLUB_CONNECTION_RESPONSE:
-            wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINED;
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINED;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
             break;
         default:
-            wk->seq = WIFIP2PMATCH_SEQ_BACK_TO_ROOM;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_BACK_TO_ROOM;
             break;
         }
     }
@@ -2622,7 +2623,7 @@ static int WifiP2PMatch_StateRegulationFailEnd(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateRulesShow(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_LoadRegulation(wk, WIFIP2PMATCH_REGULATION_PARENT);
     WifiP2PMatch_DrawRulesWindow(wk, 0, wk->parent->launcherChoice, WIFIP2PMATCH_RULES_BATTLE_TYPE);
-    wk->seq = WIFIP2PMATCH_SEQ_RULES_SHOW_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RULES_SHOW_WAIT;
     return seq;
 }
 
@@ -2630,7 +2631,7 @@ static int WifiP2PMatch_StateRulesShow(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateRulesShowWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (GCTX_HIDGetPressedKeys()) {
         WifiP2PMatch_FreeRulesWindow(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU_START;
     }
     return seq;
 }
@@ -2643,22 +2644,22 @@ static int WifiP2PMatch_StateBattleOfferShow(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessageCore(wk, WifiClub_Text_WillHaveSingleBattle + wk->battleMode + wk->battleRule * 4,
                                       FALSE, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_MSG_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_MESSAGE_WAIT;
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingFriendsDecisionPlease, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1b, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     }
     return seq;
 }
 
 // State 0x7a
-static int WifiP2PMatch_StateBattleOfferMsgWait(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateBattleOfferMessageWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
         return seq;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_KEY_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_KEY_WAIT;
     return seq;
 }
 
@@ -2666,14 +2667,14 @@ static int WifiP2PMatch_StateBattleOfferMsgWait(WIFIP2PMATCH_WORK *wk, int seq) 
 static int WifiP2PMatch_StateBattleOfferKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (GCTX_HIDGetPressedKeys()) {
         WifiP2PMatch_FreeRulesWindow(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_YES_NO_GO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_YES_NO_GO;
     }
     return seq;
 }
 
 // State 0x7c
 static int WifiP2PMatch_StateBattleOfferYesNoGo(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_YES_NO_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_YES_NO_START;
     return seq;
 }
 
@@ -2685,12 +2686,12 @@ static int WifiP2PMatch_StateUnused5F(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x60
 static int WifiP2PMatch_StateBattleOfferYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_YesNoStart(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_YES_NO;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_YES_NUMBER;
     return seq;
 }
 
 // State 0x61: whether the child accepts the battle
-static int WifiP2PMatch_StateBattleOfferYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateBattleOfferYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     GFL_TextRndResetColorIndexLUT();
@@ -2699,16 +2700,16 @@ static int WifiP2PMatch_StateBattleOfferYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_CHECK_PARTY;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_CHECK_PARTY;
         WifiP2PMatch_EndMessage(wk);
     } else {
         if (wk->result == WIFICLUB_CONNECTION_RECRUIT || wk->result == WIFICLUB_CONNECTION_JOIN) {
-            wk->sendSeq = WIFIP2PMATCH_SEQ_CANCEL_RESET;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_CANCEL_RESET;
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_RequestHasBeenSuspended, FALSE);
         } else {
-            wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINED;
+            wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINED;
         }
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
@@ -2716,8 +2717,8 @@ static int WifiP2PMatch_StateBattleOfferYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x8c
 static int WifiP2PMatch_StatePlayAgainKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (GCTX_HIDGetPressedKeys()) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_PLAY_AGAIN_ASK;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_ASK;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
@@ -2728,22 +2729,22 @@ static int WifiP2PMatch_StateBattleOfferCheckParty(WIFIP2PMATCH_WORK *wk, int se
     if (!WifiP2PMatch_PassesRegulation(wk)) {
         switch (wk->result) {
         case WIFICLUB_CONNECTION_REQUEST:
-            wk->seq = WIFIP2PMATCH_SEQ_REGULATION_FAIL_KEY_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_KEY_WAIT;
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
             return seq;
         case WIFICLUB_CONNECTION_JOIN:
         case WIFICLUB_CONNECTION_RESPONSE:
-            wk->seq = WIFIP2PMATCH_SEQ_REGULATION_FAIL_PARTY;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_PARTY;
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
             return seq;
         default:
-            wk->seq = WIFIP2PMATCH_SEQ_TRADE_REFUSED_KEY_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_TRADE_REFUSED_KEY_WAIT;
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
             return seq;
         }
     }
-    wk->sendSeq = WIFIP2PMATCH_SEQ_PARTY_SELECT_START;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_PARTY_SELECT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -2755,8 +2756,8 @@ static int WifiP2PMatch_StateRegulationFailKeyWait(WIFIP2PMATCH_WORK *wk, int se
     if (!GCTX_HIDGetPressedKeys()) {
         return seq;
     }
-    wk->sendSeq = WIFIP2PMATCH_SEQ_PLAY_AGAIN_ASK;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_ASK;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -2771,10 +2772,10 @@ static int WifiP2PMatch_StatePartySelectStart(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_CheckBattleBoxParty(wk->regulation, wk->battleBoxParty, &flags) != 0 &&
         wk->battleBoxParty == NULL) {
         PokeParty_Copy(GameData_GetParty(wk->gameData), wk->parent->parties[id]);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_SEND;
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_PleaseSelectWhetherUse, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU_START;
     }
     return seq;
 }
@@ -2786,8 +2787,8 @@ static int WifiP2PMatch_StatePartyMenuStart(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     wk->partyMenuCursorRow = 2;
     WifiP2PMatch_OpenPartyMenu(wk);
-    WifiP2PMatch_CreatePokeIcons(wk, GameData_GetParty(wk->gameData), wk->battleBoxParty);
-    wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU;
+    WifiP2PMatch_CreatePokemonIcons(wk, GameData_GetParty(wk->gameData), wk->battleBoxParty);
+    wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU;
     return seq;
 }
 
@@ -2806,10 +2807,10 @@ static int WifiP2PMatch_StatePartyMenu(WIFIP2PMATCH_WORK *wk, int seq) {
         wk->partyMenuCursorRow = cursorRow;
         if (cursorRow == WIFIP2PMATCH_PARTY_SOURCE_PARTY) {
             WifiP2PMatch_DrawPartyWindow(wk, GameData_GetParty(wk->gameData));
-            WifiP2PMatch_ShowPokeIcons(wk, TRUE);
+            WifiP2PMatch_ShowPokemonIcons(wk, TRUE);
         } else {
             WifiP2PMatch_DrawPartyWindow(wk, wk->battleBoxParty);
-            WifiP2PMatch_ShowPokeIcons(wk, FALSE);
+            WifiP2PMatch_ShowPokemonIcons(wk, FALSE);
         }
     }
     if (!GFL_NetIsParent()) {
@@ -2823,22 +2824,22 @@ static int WifiP2PMatch_StatePartyMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     case WIFIP2PMATCH_PARTY_SOURCE_PARTY:
         if (WifiP2PMatch_CheckParty(wk->regulation, wk->gameData, &flags) != 0) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_PARTY;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_PARTY;
             WifiP2PMatch_ClosePartyMenu(wk);
             return seq;
         }
         PokeParty_Copy(GameData_GetParty(wk->gameData), wk->parent->parties[id]);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_SEND;
         break;
     case WIFIP2PMATCH_PARTY_SOURCE_BATTLE_BOX:
         if (WifiP2PMatch_CheckBattleBoxParty(wk->regulation, wk->battleBoxParty, &flags) != 0) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_BATTLE_BOX;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_BATTLE_BOX;
             WifiP2PMatch_ClosePartyMenu(wk);
             return seq;
         }
         PokeParty_Copy(wk->battleBoxParty, wk->parent->parties[id]);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_SEND;
         break;
     }
     WifiP2PMatch_ClosePartyMenu(wk);
@@ -2853,11 +2854,12 @@ static int WifiP2PMatch_StatePartySend(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!GFL_NetIsParent()) {
         id = 1;
     }
-    if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_PARTY,
+    if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff,
+                                    WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_PARTY,
                                     PokeParty_GetSaveDataSize(), wk->parent->parties[id], 0, FALSE, TRUE)) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingFriendsDecisionPlease, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_SEND_TIMING;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_SEND_TIMING;
     }
     return seq;
 }
@@ -2866,7 +2868,7 @@ static int WifiP2PMatch_StatePartySend(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StatePartySendTiming(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x11, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_SEND_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_SEND_WAIT;
     }
     return seq;
 }
@@ -2891,7 +2893,7 @@ static int WifiP2PMatch_StatePartySendWait(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_PrintMessage(wk, msgId, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
         wk->timer = 120;
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_START_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_START_WAIT;
     }
     return seq;
 }
@@ -2900,7 +2902,7 @@ static int WifiP2PMatch_StatePartySendWait(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateBattleStartWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         if (wk->timer-- < 0) {
-            wk->seq = WIFIP2PMATCH_SEQ_BATTLE_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_START;
         }
     }
     return seq;
@@ -2911,7 +2913,7 @@ static int WifiP2PMatch_StateBattleStart(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 gameMode;
 
     WIFI_STATUS_ResetVChatMac(wk->myStatus);
-    wk->calledFriendNo = 0;
+    wk->calledFriendNumber = 0;
     {
         u32 gameModes[8] = { WIFICLUB_BATTLE_SINGLE,      WIFICLUB_BATTLE_SINGLE_FLAT,  WIFICLUB_BATTLE_DOUBLE,
                              WIFICLUB_BATTLE_DOUBLE_FLAT, WIFICLUB_BATTLE_TRIPLE,       WIFICLUB_BATTLE_TRIPLE_FLAT,
@@ -2919,7 +2921,7 @@ static int WifiP2PMatch_StateBattleStart(WIFIP2PMATCH_WORK *wk, int seq) {
 
         gameMode = gameModes[wk->battleRule + wk->battleMode * 2];
     }
-    wk->endSeq = gameMode;
+    wk->endSequence = gameMode;
     WifiP2PMatch_StartVChat(wk);
     WifiP2PMatch_EndMessage(wk);
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, gameMode);
@@ -2937,7 +2939,7 @@ static int WifiP2PMatch_StatePartyMenuFailParty(WIFIP2PMATCH_WORK *wk, int seq) 
         WifiP2PMatch_EndMessage(wk);
         WifiP2PMatch_CheckParty(wk->regulation, wk->gameData, &flags);
         WifiP2PMatch_DrawRulesWindow(wk, flags, wk->parent->launcher, WIFIP2PMATCH_RULES_PARTY);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_END;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_END;
     }
     return seq;
 }
@@ -2953,7 +2955,7 @@ static int WifiP2PMatch_StatePartyMenuFailBattleBox(WIFIP2PMATCH_WORK *wk, int s
         WifiP2PMatch_EndMessage(wk);
         WifiP2PMatch_CheckBattleBoxParty(wk->regulation, wk->battleBoxParty, &flags);
         WifiP2PMatch_DrawRulesWindow(wk, flags, wk->parent->launcher, WIFIP2PMATCH_RULES_BATTLE_BOX);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU_FAIL_END;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU_FAIL_END;
     }
     return seq;
 }
@@ -2963,7 +2965,7 @@ static int WifiP2PMatch_StatePartyMenuFailEnd(WIFIP2PMATCH_WORK *wk, int seq) {
     if (GCTX_HIDGetPressedKeys()) {
         WifiP2PMatch_FreeRulesWindow(wk);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_PleaseSelectWhetherUse, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_PARTY_MENU_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PARTY_MENU_START;
     }
     return seq;
 }
@@ -2976,10 +2978,10 @@ static int WifiP2PMatch_StatePlayAgainAsk(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!GFL_NetIsParent()) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WouldLikePlayAgain, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_PLAY_AGAIN_YES_NO_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_YES_NO_START;
     } else {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1b, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     }
     return seq;
 }
@@ -2990,12 +2992,12 @@ static int WifiP2PMatch_StatePlayAgainYesNoStart(WIFIP2PMATCH_WORK *wk, int seq)
         return seq;
     }
     WifiP2PMatch_YesNoStart(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_PLAY_AGAIN_YES_NO;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_PLAY_AGAIN_YES_NUMBER;
     return seq;
 }
 
 // State 0x70: whether to play again
-static int WifiP2PMatch_StatePlayAgainYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StatePlayAgainYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     GFL_TextRndResetColorIndexLUT();
@@ -3004,23 +3006,23 @@ static int WifiP2PMatch_StatePlayAgainYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_GAME_MODE_MESSAGE;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MESSAGE;
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_CANCEL_RESET;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_CANCEL_RESET;
     }
     WifiP2PMatch_EndMessage(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
 // State 0x48: both sides go to the state that was sent
-static int WifiP2PMatch_StateSyncSeqWait(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateSyncSequenceWait(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_IsMessageEnd(wk);
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x1a, 10)) {
         if (wk->recvSeq != 0) {
             wk->seq = wk->recvSeq;
         } else {
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
         }
         wk->recvSeq = 0;
     }
@@ -3028,10 +3030,10 @@ static int WifiP2PMatch_StateSyncSeqWait(WIFIP2PMATCH_WORK *wk, int seq) {
 }
 
 // State 0x49
-static int WifiP2PMatch_StateSyncSeqTimingWait(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateSyncSequenceTimingWait(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_IsMessageEnd(wk);
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x1b, 10)) {
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_WAIT;
     }
     return seq;
 }
@@ -3041,7 +3043,7 @@ static int WifiP2PMatch_StateTalkEndTiming(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x19, 10);
     wk->result = WIFICLUB_CONNECTION_NONE;
-    wk->seq = WIFIP2PMATCH_SEQ_TALK_END_TIMING_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_TALK_END_TIMING_WAIT;
     return seq;
 }
 
@@ -3057,7 +3059,7 @@ static int WifiP2PMatch_StateTalkEndTimingWait(WIFIP2PMATCH_WORK *wk, int seq) {
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FriendBusyEndingCommunication, FALSE);
     }
-    wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_START;
     return seq;
 }
 
@@ -3066,19 +3068,19 @@ static int WifiP2PMatch_StateDeclineReset(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     GflNet_SetAutoExit(0);
     GFL_NetSetDisconnectError(FALSE);
-    wk->seq = WIFIP2PMATCH_SEQ_DECLINE_MSG;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_DECLINE_MESSAGE;
     return seq;
 }
 
 // State 0xa9
-static int WifiP2PMatch_StateDeclineMsg(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateDeclineMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     if (wk->result == WIFICLUB_CONNECTION_JOIN || wk->result == WIFICLUB_CONNECTION_REQUEST) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FriendBusyEndingCommunication, FALSE);
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedConversation, FALSE);
     }
     wk->result = WIFICLUB_CONNECTION_NONE;
-    wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_START;
     return seq;
 }
 
@@ -3087,37 +3089,37 @@ static int WifiP2PMatch_StateCancelReset(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     GflNet_SetAutoExit(0);
     GFL_NetSetDisconnectError(FALSE);
-    wk->seq = WIFIP2PMATCH_SEQ_CANCEL_MSG;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_CANCEL_MESSAGE;
     return seq;
 }
 
 // State 0x99
-static int WifiP2PMatch_StateCancelMsg(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateCancelMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     if (wk->result == WIFICLUB_CONNECTION_JOIN || wk->result == WIFICLUB_CONNECTION_REQUEST) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedConversation, FALSE);
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FriendBusyEndingCommunication, FALSE);
     }
     wk->result = WIFICLUB_CONNECTION_NONE;
-    wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_START;
     return seq;
 }
 
 // State 0x8d
 static int WifiP2PMatch_StateGoDisconnect(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
     return seq;
 }
 
 // State 0x84
-static int WifiP2PMatch_StateRefusedMsg(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateRefusedMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     if (GFL_NetIsParent()) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FriendApparentlyUnableParticipate, FALSE);
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_DeclinedOffer, FALSE);
     }
-    wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_START;
     return seq;
 }
 
@@ -3126,19 +3128,19 @@ static int WifiP2PMatch_StateDisconnectStart(WIFIP2PMATCH_WORK *wk, int seq) {
     GflNet_SetAutoExit(0);
     GFL_NetSetDisconnectError(FALSE);
     wk->timer = 0;
-    wk->seq = WIFIP2PMATCH_SEQ_CUT_CONNECTION;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_CUT_CONNECTION;
     return seq;
 }
 
 // State 0x7d: the two sides' voice chat settings differ
-static int WifiP2PMatch_StateVChatDiffMsg(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateVChatDiffMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 msgId = WifiClub_Text_VoiceChatWillTurned;
 
-    if (wk->parent->vchat[1] == 0) {
+    if (wk->parent->voiceChat[1] == 0) {
         msgId = WifiClub_Text_VoiceChatWillTurned_2;
     }
     WifiP2PMatch_PrintMessage(wk, msgId, FALSE);
-    wk->seq = WIFIP2PMATCH_SEQ_VCHAT_DIFF_YES_NO_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_YES_NO_START;
     return seq;
 }
 
@@ -3148,12 +3150,12 @@ static int WifiP2PMatch_StateVChatDiffYesNoStart(WIFIP2PMATCH_WORK *wk, int seq)
         return seq;
     }
     WifiP2PMatch_YesNoStart(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_VCHAT_DIFF_YES_NO;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_YES_NUMBER;
     return seq;
 }
 
 // State 0x7f
-static int WifiP2PMatch_StateVChatDiffYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateVChatDiffYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     GFL_TextRndResetColorIndexLUT();
@@ -3162,18 +3164,18 @@ static int WifiP2PMatch_StateVChatDiffYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_SEND;
     } else {
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_DIFF_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DIFF_NUMBER;
     }
     WifiP2PMatch_EndMessage(wk);
     return seq;
 }
 
 // State 0x86
-static int WifiP2PMatch_StateVChatDiffNo(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->sendSeq = WIFIP2PMATCH_SEQ_CANCEL_RESET;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+static int WifiP2PMatch_StateVChatDiffNumber(WIFIP2PMATCH_WORK *wk, int seq) {
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_CANCEL_RESET;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -3183,9 +3185,9 @@ static int WifiP2PMatch_StateVChatSend(WIFIP2PMATCH_WORK *wk, int seq) {
 
     data[0] = WifiP2PMatch_GetGameMode(wk, wk->myStatus);
     data[1] = 1 - wk->parent->voiceChatEnabled;
-    if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_CONNECT_DATA,
+    if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_CONNECT_DATA,
                            sizeof(data), data)) {
-        wk->seq = WIFIP2PMATCH_SEQ_REGULATION_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_SEND;
         WIFI_STATUS_SetUseVChat(wk->myStatus, data[1]);
     }
     return seq;
@@ -3195,18 +3197,18 @@ static int WifiP2PMatch_StateVChatSend(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateRegulationSend(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 code;
 
-    if (wk->vchatChangeGameMode == WIFIP2PMATCH_GAMEMODE_TRADE) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_ASK_TRADE;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    if (wk->voiceChatChangeGameMode == WIFIP2PMATCH_GAMEMODE_TRADE) {
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_ASK_TRADE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     } else {
         if (wk->result == WIFICLUB_CONNECTION_REQUEST || wk->result == WIFICLUB_CONNECTION_RECRUIT) {
             code = WifiP2PMatch_LoadRegulation(wk, WIFIP2PMATCH_REGULATION_PARENT);
         } else {
             code = WifiP2PMatch_LoadRegulation(wk, WIFIP2PMATCH_REGULATION_WORK);
         }
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_REGULATION,
+        if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_REGULATION,
                                sizeof(code), &code)) {
-            wk->seq = WIFIP2PMATCH_SEQ_REGULATION_SEND_END;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_SEND_END;
         }
     }
     return seq;
@@ -3214,31 +3216,32 @@ static int WifiP2PMatch_StateRegulationSend(WIFIP2PMATCH_WORK *wk, int seq) {
 
 // State 0x82
 static int WifiP2PMatch_StateRegulationSendEnd(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->sendSeq = WIFIP2PMATCH_SEQ_BATTLE_OFFER_SHOW;
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->sendSeq = WIFIP2PMATCH_SEQUENCE_BATTLE_OFFER_SHOW;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
 // State 0x8a: the state in sendSeq is sent to the partner, and both sides go to it
-static int WifiP2PMatch_StateSendSeqTiming(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateSendSequenceTiming(WIFIP2PMATCH_WORK *wk, int seq) {
     NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1b, 10);
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE;
     return seq;
 }
 
 // State 0x8b
-static int WifiP2PMatch_StateSendSeq(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateSendSequence(WIFIP2PMATCH_WORK *wk, int seq) {
     if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x1b, 10)) {
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_NEXT_SEQ,
+        if (GFL_NetSendCommand(NetHandle_GetOwn(),
+                               WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_NEXT_SEQUENCE,
                                sizeof(wk->sendSeq), &wk->sendSeq)) {
-            wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_WAIT;
         }
     }
     return seq;
 }
 
 // State 0x97
-static int WifiP2PMatch_StateUnableMsg(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateUnableMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     wk->result = WIFICLUB_CONNECTION_NONE;
     GflNet_SetAutoExit(0);
@@ -3248,7 +3251,7 @@ static int WifiP2PMatch_StateUnableMsg(WIFIP2PMATCH_WORK *wk, int seq) {
     } else {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedConversation, FALSE);
     }
-    wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_START;
     return seq;
 }
 
@@ -3258,13 +3261,13 @@ static int WifiP2PMatch_StateReturnFromGame(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!GFL_NetIsParent()) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WouldLikePlayAgain, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_RETURN_YES_NO_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RETURN_YES_NO_START;
     } else {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingFriendsDecisionPlease, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1b, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
     }
     return seq;
 }
@@ -3275,12 +3278,12 @@ static int WifiP2PMatch_StateReturnYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     WifiP2PMatch_YesNoStart(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_RETURN_YES_NO;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RETURN_YES_NUMBER;
     return seq;
 }
 
 // State 0xab
-static int WifiP2PMatch_StateReturnYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateReturnYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     GFL_TextRndResetColorIndexLUT();
@@ -3289,12 +3292,12 @@ static int WifiP2PMatch_StateReturnYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_GAME_MODE_MESSAGE;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_GAME_MODE_MESSAGE;
     } else {
-        wk->sendSeq = WIFIP2PMATCH_SEQ_DECLINE_RESET;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_DECLINE_RESET;
     }
     WifiP2PMatch_EndMessage(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     return seq;
 }
 
@@ -3303,7 +3306,7 @@ static int WifiP2PMatch_StateReturnTimingWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x18, 10)) {
         return seq;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_RETURN_FROM_GAME;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RETURN_FROM_GAME;
     return seq;
 }
 
@@ -3314,20 +3317,20 @@ static int WifiP2PMatch_StateGameStart(WIFIP2PMATCH_WORK *wk, int seq) {
     u16 gameMode = WifiP2PMatch_GetGameMode(wk, wk->myStatus);
 
     switch (gameMode) {
-    case WIFIP2PMATCH_GAMEMODE_VCHAT:
+    case WIFIP2PMATCH_GAMEMODE_VOICE_CHAT:
         GFL_NetGetInitData();
         WifiP2PMatch_StartVChat(wk);
         WifiP2PMatch_BgmVolumeFadeStart(wk, 0);
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_PressBButtonEnd, FALSE);
         wk->cancelReceived = 0;
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_START;
         return seq;
-    case WIFIP2PMATCH_GAMEMODE_TVT:
-        wk->endSeq = gameMode;
+    case WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER:
+        wk->endSequence = gameMode;
         return WIFIP2PMATCH_PROC_END;
     case WIFIP2PMATCH_GAMEMODE_TRADE:
         WifiP2PMatch_StartVChat(wk);
-        wk->endSeq = gameMode;
+        wk->endSequence = gameMode;
         return WIFIP2PMATCH_PROC_END;
     default:
         GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 0);
@@ -3335,13 +3338,13 @@ static int WifiP2PMatch_StateGameStart(WIFIP2PMATCH_WORK *wk, int seq) {
             if (WifiP2PMatch_CheckParty(wk->regulation, wk->gameData, &flags) != 0 &&
                 WifiP2PMatch_CheckBattleBoxParty(wk->regulation, wk->battleBoxParty, &flags) != 0) {
                 WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
-                wk->seq = WIFIP2PMATCH_SEQ_GAME_START_FAIL_KEY_WAIT;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_START_FAIL_KEY_WAIT;
                 return seq;
             }
-            wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_DECIDE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_DECIDE;
         } else {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1b, 10);
-            wk->seq = WIFIP2PMATCH_SEQ_SYNC_SEQ_TIMING_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_TIMING_WAIT;
         }
         return seq;
     }
@@ -3354,8 +3357,8 @@ static int WifiP2PMatch_StateGameStartFailKeyWait(WIFIP2PMATCH_WORK *wk, int seq
     }
     if (GCTX_HIDGetPressedKeys()) {
         WifiP2PMatch_EndMessage(wk);
-        wk->sendSeq = WIFIP2PMATCH_SEQ_CANCEL_RESET;
-        wk->seq = WIFIP2PMATCH_SEQ_SEND_SEQ_TIMING;
+        wk->sendSeq = WIFIP2PMATCH_SEQUENCE_CANCEL_RESET;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_SEQUENCE_TIMING;
     }
     return seq;
 }
@@ -3365,7 +3368,7 @@ static int WifiP2PMatch_StateBattleRecruitStart(WIFIP2PMATCH_WORK *wk, int seq) 
     WifiP2PMatch_LoadRegulation(wk, WIFIP2PMATCH_REGULATION_PARENT);
     if (!WifiP2PMatch_PassesRegulation(wk)) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_REGULATION_FAIL_PARTY;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_REGULATION_FAIL_PARTY;
         return seq;
     }
     {
@@ -3377,7 +3380,7 @@ static int WifiP2PMatch_StateBattleRecruitStart(WIFIP2PMATCH_WORK *wk, int seq) 
                                     (u16)gameModes[wk->battleRule + wk->battleMode * 2]);
     }
     WifiP2PMatch_StartConnect(wk, -1);
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
     WifiP2PMatch_RoomPause(wk, TRUE);
     return seq;
 }
@@ -3563,7 +3566,7 @@ static void WifiP2PMatch_GraphicInit(WIFIP2PMATCH_WORK *wk) {
     arc = GFL_ArcSysCreateFileHandle(ARCID_WIFIP2PMATCH, WIFIP2PMATCH_HEAP);
     wk->wordSet = GFL_WordSetSystemCreateDefault(WIFIP2PMATCH_HEAP);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_CLUB, WIFIP2PMATCH_HEAP);
-    wk->sysMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, WIFIP2PMATCH_HEAP);
+    wk->systemMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, WIFIP2PMATCH_HEAP);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, WIFIP2PMATCH_HEAP);
     wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, WIFIP2PMATCH_HEAP);
     GFL_BGSysSetDisplayLayout(1);
@@ -3573,7 +3576,7 @@ static void WifiP2PMatch_GraphicInit(WIFIP2PMATCH_WORK *wk) {
     WifiP2PMatch_BGGraphicLoad(wk, arc);
     wk->vblankTcb = GFL_VBlankTCBAdd(WifiP2PMatch_VBlankTask, wk, 1);
     WifiP2PMatch_CharInit();
-    WifiP2PMatch_ClActInit(wk, arc);
+    WifiP2PMatch_CellActorInit(wk, arc);
     GFL_BGSysSetBGEnabledA(0x10, TRUE);
     GFL_ArcToolFree(arc);
 }
@@ -3592,14 +3595,14 @@ static void WifiP2PMatch_GraphicExit(WIFIP2PMATCH_WORK *wk) {
         WifiP2PMatch_ViewExit(wk);
     }
     WifiP2PMatch_IconFree(&wk->icon);
-    ClActRenderer_Delete(wk->clActRenderer);
+    ClActRenderer_Delete(wk->cellActorRenderer);
     ClActUnit_Delete(wk->clActUnit);
     ClActSys_Delete();
     WifiP2PMatch_FreeWindows(wk);
     WifiP2PMatch_BGExit(wk);
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    GFL_MsgDataFree(wk->sysMsgData);
+    GFL_MsgDataFree(wk->systemMessageData);
     GFL_MsgDataFree(wk->msgData);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->smallFont);
@@ -3840,7 +3843,7 @@ static MCR_MOVEOBJ *WifiP2PMatch_GetMoveObj(WIFIP2PMATCH_WORK *wk, u32 friendNo)
 
     for (i = 0; i < WIFIP2PMATCH_OBJ_MAX; i++) {
         if (wk->moveObj[i] != NULL) {
-            if (friendNo == WIFI_MCR_GetFriendNo(wk->moveObj[i])) {
+            if (friendNo == WIFI_MCR_GetFriendNumber(wk->moveObj[i])) {
                 return wk->moveObj[i];
             }
         }
@@ -3876,13 +3879,13 @@ static void WifiP2PMatch_IconFree(WIFIP2PMATCH_ICON *icon) {
 }
 
 // Writes an icon's four tiles into a BG's screen. The icons are 16 to a row in their screen
-static void WifiP2PMatch_IconWrite(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, u32 iconNo, u32 unused) {
+static void WifiP2PMatch_IconWrite(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, u32 iconNumber, u32 unused) {
     int i;
     int j;
     u16 *tiles = (u16 *)icon->scrn->rawData;
     u32 palette = WifiP2PMatch_GetIconPalette(bg);
-    u32 srcY = (iconNo / 16) * 2;
-    u32 srcX = (iconNo % 16) * 2;
+    u32 srcY = (iconNumber / 16) * 2;
+    u32 srcX = (iconNumber % 16) * 2;
     u32 width = icon->scrn->screenWidth / 8;
 
     for (i = 0; i < 2; i++) {
@@ -3894,60 +3897,60 @@ static void WifiP2PMatch_IconWrite(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, 
 }
 
 // The icon of a game mode, which differs while the friend is recruiting for it
-static u32 WifiP2PMatch_GetIconNo(u32 gameMode, u32 status) {
-    u32 iconNo = WIFIP2PMATCH_ICON_NONE;
+static u32 WifiP2PMatch_GetIconNumber(u32 gameMode, u32 status) {
+    u32 iconNumber = WIFIP2PMATCH_ICON_NONE;
 
     switch (gameMode) {
-    case WIFIP2PMATCH_GAMEMODE_VCHAT:
+    case WIFIP2PMATCH_GAMEMODE_VOICE_CHAT:
         if (status == WIFIP2PMATCH_STATUS_RECRUIT) {
-            iconNo = WIFIP2PMATCH_ICON_RECRUIT_VCHAT;
+            iconNumber = WIFIP2PMATCH_ICON_RECRUIT_VOICE_CHAT;
         } else {
-            iconNo = WIFIP2PMATCH_ICON_VCHAT;
+            iconNumber = WIFIP2PMATCH_ICON_VOICE_CHAT;
         }
         break;
-    case WIFIP2PMATCH_GAMEMODE_TVT:
+    case WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER:
         if (status == WIFIP2PMATCH_STATUS_RECRUIT) {
-            iconNo = WIFIP2PMATCH_ICON_RECRUIT_TVT;
+            iconNumber = WIFIP2PMATCH_ICON_RECRUIT_XTRANSCEIVER;
         } else {
-            iconNo = WIFIP2PMATCH_ICON_TVT;
+            iconNumber = WIFIP2PMATCH_ICON_XTRANSCEIVER;
         }
         break;
     case WIFIP2PMATCH_GAMEMODE_TRADE:
         if (status == WIFIP2PMATCH_STATUS_RECRUIT) {
-            iconNo = WIFIP2PMATCH_ICON_RECRUIT_TRADE;
+            iconNumber = WIFIP2PMATCH_ICON_RECRUIT_TRADE;
         } else {
-            iconNo = WIFIP2PMATCH_ICON_TRADE;
+            iconNumber = WIFIP2PMATCH_ICON_TRADE;
         }
         break;
     case WIFIP2PMATCH_GAMEMODE_WAIT:
-        iconNo = WIFIP2PMATCH_ICON_WAIT;
+        iconNumber = WIFIP2PMATCH_ICON_WAIT;
         break;
     case WIFIP2PMATCH_GAMEMODE_NONE:
-        iconNo = WIFIP2PMATCH_ICON_NONE;
+        iconNumber = WIFIP2PMATCH_ICON_NONE;
         break;
     case WIFIP2PMATCH_GAMEMODE_CALL:
-        iconNo = WIFIP2PMATCH_ICON_CALL;
+        iconNumber = WIFIP2PMATCH_ICON_CALL;
         break;
     default:
         if (WifiP2PMatch_IsBattleGameMode(gameMode)) {
             if (status == WIFIP2PMATCH_STATUS_RECRUIT) {
-                iconNo = WIFIP2PMATCH_ICON_RECRUIT_BATTLE;
+                iconNumber = WIFIP2PMATCH_ICON_RECRUIT_BATTLE;
             } else {
-                iconNo = WIFIP2PMATCH_ICON_BATTLE;
+                iconNumber = WIFIP2PMATCH_ICON_BATTLE;
             }
         } else if (gameMode >= WIFIP2PMATCH_GAMEMODE_MAX) {
-            iconNo = WIFIP2PMATCH_ICON_UNKNOWN_MODE;
+            iconNumber = WIFIP2PMATCH_ICON_UNKNOWN_MODE;
         }
         break;
     }
-    return iconNo;
+    return iconNumber;
 }
 
 static void WifiP2PMatch_IconWriteStatus(WIFIP2PMATCH_ICON *icon, u32 bg, u8 x, u8 y, u32 status, u32 gameMode,
                                          u32 add) {
-    u32 iconNo = WifiP2PMatch_GetIconNo(gameMode, status);
+    u32 iconNumber = WifiP2PMatch_GetIconNumber(gameMode, status);
 
-    WifiP2PMatch_IconWrite(icon, bg, x, y, iconNo + add, 0);
+    WifiP2PMatch_IconWrite(icon, bg, x, y, iconNumber + add, 0);
 }
 
 // The palette of the icons
@@ -3963,7 +3966,7 @@ static int WifiP2PMatch_LeaveConnection(WIFIP2PMATCH_WORK *wk, BOOL wipe) {
     WIFI_STATUS_SetVChatStatus(wk->myStatus, wk->parent->voiceChatEnabled);
     WIFI_STATUS_SetUseVChat(wk->myStatus, wk->parent->voiceChatEnabled);
     WifiP2PMatch_ResetVChatVolume();
-    return WIFIP2PMATCH_SEQ_LOGIN_WAIT;
+    return WIFIP2PMATCH_SEQUENCE_LOGIN_WAIT;
 }
 
 static void WifiP2PMatch_BGExit(WIFIP2PMATCH_WORK *wk) {
@@ -3987,14 +3990,15 @@ static const ClActSurfaceSetup sWifiP2PMatchSurfaceSetups[2] = {
     { 0, 256, 256, 192, CLACT_VRAM_SUB, FALSE },
 };
 
-static const ClActSysSetup sWifiP2PMatchClActSysSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 100, 100, 100, 100, 16, 16 };
+static const ClActSysSetup sWifiP2PMatchCellActorSystemSetup = { 0, 0,   0,   512, 4,   124, 4, 124,
+                                                                 0, 100, 100, 100, 100, 16,  16 };
 
-static void WifiP2PMatch_ClActInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc) {
-    ClActSys_Create(&sWifiP2PMatchClActSysSetup, &sWifiP2PMatchVRAMConfig, WIFIP2PMATCH_HEAP);
+static void WifiP2PMatch_CellActorInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc) {
+    ClActSys_Create(&sWifiP2PMatchCellActorSystemSetup, &sWifiP2PMatchVRAMConfig, WIFIP2PMATCH_HEAP);
     wk->clActUnit = ClActUnit_Create(100, 0, WIFIP2PMATCH_HEAP);
-    wk->clActRenderer =
+    wk->cellActorRenderer =
         ClActRenderer_Create(sWifiP2PMatchSurfaceSetups, NELEMS(sWifiP2PMatchSurfaceSetups), WIFIP2PMATCH_HEAP);
-    ClActUnit_SetRenderer(wk->clActUnit, wk->clActRenderer);
+    ClActUnit_SetRenderer(wk->clActUnit, wk->cellActorRenderer);
 }
 
 // State 0: the proc's first. Starts the screen, or goes on with the connection after a game
@@ -4009,13 +4013,13 @@ static int WifiP2PMatch_StateInit(WIFIP2PMATCH_WORK *wk, int seq) {
             wk->friendNo = wk->parent->friendIndex;
             WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_CALL);
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x18, 10);
-            wk->seq = WIFIP2PMATCH_SEQ_RETURN_TIMING_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RETURN_TIMING_WAIT;
         } else {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x12, 10);
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_END_TIMING;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_TIMING;
         }
     } else {
-        wk->seq = WIFIP2PMATCH_SEQ_LOGIN_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_LOGIN_WAIT;
         WifiP2PMatch_BgmVolumeInit(wk, WIFIP2PMATCH_BGM_NORMAL);
     }
     if (GFL_SndBGMGetRequestedID() != SEQ_BGM_POKECEN) {
@@ -4030,7 +4034,7 @@ static int WifiP2PMatch_StateBGPriority(WIFIP2PMATCH_WORK *wk, int seq) {
     GFL_BGSysSetBGPriority(1, 1);
     GFL_BGSysSetBGPriority(3, 1);
     GFL_BGSysSetBGPriority(2, 0);
-    wk->seq = WIFIP2PMATCH_SEQ_CONNECT_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_WAIT;
     return seq;
 }
 
@@ -4066,13 +4070,13 @@ static int WifiP2PMatch_UpdateRoomFriendList(WIFIP2PMATCH_WORK *wk) {
     int count = 0;
 
     for (i = 0; i < WIFIP2PMATCH_MEMBER_MAX; i++) {
-        wk->index2No[i] = 0;
+        wk->index2Number[i] = 0;
         if (wk->friendNum > i) {
             if (WifiP2PMatch_GetFriendStatus(i)) {
                 u32 status = WifiP2PMatch_GetStatus(wk, WifiP2PMatch_GetFriendStatusData(i));
 
                 if (status != WIFIP2PMATCH_STATUS_NONE && status < 6) {
-                    wk->index2No[count] = i + 1;
+                    wk->index2Number[count] = i + 1;
                     count++;
                 } else if (WifiP2PMatch_ViewGetFriendState(wk, i + 1)) {
                     WifiP2PMatch_ViewClearFriendState(wk, i + 1);
@@ -4133,9 +4137,9 @@ static int WifiP2PMatch_StateReconnectKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-        wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
+        wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_ReconnectNintendoWfc, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_RECONNECT_YES_NO_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RECONNECT_YES_NO_START;
     }
     return seq;
 }
@@ -4143,12 +4147,12 @@ static int WifiP2PMatch_StateReconnectKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateReconnectYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_RECONNECT_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RECONNECT_YES_NUMBER;
     }
     return seq;
 }
 
-static int WifiP2PMatch_StateReconnectYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateReconnectYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret = WifiP2PMatch_YesNoMain(wk);
 
     if (ret == BMPMENU_NULL) {
@@ -4157,12 +4161,12 @@ static int WifiP2PMatch_StateReconnectYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
         GFL_NetExit(NULL);
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_START;
     } else {
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
         GFL_NetExit(NULL);
-        wk->endSeq = WIFICLUB_MODE_LEAVE;
-        wk->seq = WIFIP2PMATCH_SEQ_END;
+        wk->endSequence = WIFICLUB_MODE_LEAVE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_END;
     }
     WifiP2PMatch_EndMessage(wk);
     return seq;
@@ -4195,7 +4199,7 @@ static int WifiP2PMatch_StateConnectStart(WIFIP2PMATCH_WORK *wk, int seq) {
             ListMenuCore_FreeOptionList(wk->subMenuOptions);
             wk->subMenuOptions = NULL;
         }
-        MI_CpuFill8(wk->index2No, 0, sizeof(wk->index2No));
+        MI_CpuFill8(wk->index2Number, 0, sizeof(wk->index2Number));
         MI_CpuFill8(wk->index2NoBackup, 0, sizeof(wk->index2NoBackup));
         MI_CpuFill8(wk->matchStatus, 0, sizeof(wk->matchStatus));
         MI_CpuFill8(wk->matchGameMode, 0, sizeof(wk->matchGameMode));
@@ -4204,7 +4208,7 @@ static int WifiP2PMatch_StateConnectStart(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_NetInit(wk, FALSE);
         NetState_StartWifiLogin();
         WifiP2PMatch_PrintMessage(wk, WifiError_Text_ConnectingNintendoWiFi, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_BG_PRIORITY;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BG_PRIORITY;
     }
     return seq;
 }
@@ -4214,12 +4218,12 @@ static int WifiP2PMatch_StateConnectWait(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (DWCRap_IsUserDataDirty()) {
-        wk->seq = WIFIP2PMATCH_SEQ_USER_DATA_SAVE_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_USER_DATA_SAVE_START;
         WifiP2PMatch_PrintMessage(wk, WifiError_Text_SavingDontTurnOff, TRUE);
     }
     if (NetState_IsWifiConnecting()) {
         if (wk->userInfoNoticePending != 0) {
-            wk->seq = WIFIP2PMATCH_SEQ_USER_INFO_NOTICE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_USER_INFO_NOTICE;
         } else {
             WifiP2PMatch_InitMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
             WifiP2PMatch_UpdateRoomFriendList(wk);
@@ -4237,12 +4241,12 @@ static int WifiP2PMatch_StateUserDataSaveStart(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     if (DWCRap_IsUserDataDirty()) {
         GameData_StartSave(wk->gameData);
-        wk->seq = WIFIP2PMATCH_SEQ_USER_DATA_SAVE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_USER_DATA_SAVE;
         return seq;
     }
     if (NetState_IsWifiConnecting()) {
         if (wk->userInfoNoticePending != 0) {
-            wk->seq = WIFIP2PMATCH_SEQ_USER_INFO_NOTICE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_USER_INFO_NOTICE;
         } else {
             WifiP2PMatch_InitMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
             WifiP2PMatch_UpdateRoomFriendList(wk);
@@ -4266,7 +4270,7 @@ static int WifiP2PMatch_StateUserDataSave(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     if (NetState_IsWifiConnecting()) {
         if (wk->userInfoNoticePending != 0) {
-            wk->seq = WIFIP2PMATCH_SEQ_USER_INFO_NOTICE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_USER_INFO_NOTICE;
         } else {
             WifiP2PMatch_InitMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
             WifiP2PMatch_UpdateRoomFriendList(wk);
@@ -4284,9 +4288,9 @@ static int WifiP2PMatch_StateDisconnectWait(WIFIP2PMATCH_WORK *wk, int seq) {
         wk->timer--;
         return seq;
     }
-    if (wk->regulationPrintMsg != NULL) {
-        PokeRegulation_FreePrintMsg(wk->regulationPrintMsg);
-        wk->regulationPrintMsg = NULL;
+    if (wk->regulationPrintMessage != NULL) {
+        PokeRegulation_FreePrintMsg(wk->regulationPrintMessage);
+        wk->regulationPrintMessage = NULL;
     }
     if (NetState_IsWifiBattleError() || NetState_GetWifiStatus() == NETSTATE_WIFI_STATUS_UPDATE) {
         WifiP2PMatch_OnNetError(wk);
@@ -4315,7 +4319,7 @@ static int WifiP2PMatch_StateUserInfoNotice(WIFIP2PMATCH_WORK *wk, int seq) {
     } else {
         WifiP2PMatch_PrintSystemMessage(wk, WifiError_Text_WiFiUserInformation_2);
     }
-    wk->seq = WIFIP2PMATCH_SEQ_USER_INFO_NOTICE_KEY_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_USER_INFO_NOTICE_KEY_WAIT;
     wk->userInfoNoticePending = 0;
     return seq;
 }
@@ -4324,13 +4328,13 @@ static int WifiP2PMatch_StateUserInfoNoticeKeyWait(WIFIP2PMATCH_WORK *wk, int se
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         if (WifiList_CountFriends(wk->wifiList) == 0) {
             WifiP2PMatch_PrintMessage(wk, WifiError_Text_DisconnectingFromNintendoWi, TRUE);
-            wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT;
             wk->timer = 1;
         } else {
             WifiP2PMatch_InitMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
             WifiP2PMatch_UpdateRoomFriendList(wk);
             wk->seq = WifiP2PMatch_LeaveConnection(wk, FALSE);
-            wk->sysMsgWin = WifiP2PMatch_FreeWindow(wk->sysMsgWin);
+            wk->systemMessageWindow = WifiP2PMatch_FreeWindow(wk->systemMessageWindow);
         }
     }
     return seq;
@@ -4338,22 +4342,22 @@ static int WifiP2PMatch_StateUserInfoNoticeKeyWait(WIFIP2PMATCH_WORK *wk, int se
 
 // Makes the windows of the room's upper screen: the player's status and the message frame
 static void WifiP2PMatch_CreateRoomWindows(WIFIP2PMATCH_WORK *wk) {
-    if (wk->myInfoWin != NULL) {
-        BmpWin_Free(wk->myInfoWin);
+    if (wk->myInfoWindow != NULL) {
+        BmpWin_Free(wk->myInfoWindow);
     }
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1e0, 0x20, WIFIP2PMATCH_HEAP);
     wk->titleWin = WifiP2PMatch_FreeWindow(wk->titleWin);
-    wk->myInfoWin = BmpWin_CreateDynamic(3, 1, 1, 28, 2, 15, 1);
+    wk->myInfoWindow = BmpWin_CreateDynamic(3, 1, 1, 28, 2, 15, 1);
     wk->titleWin = BmpWin_CreateDynamic(2, 1, 1, 28, 2, 15, 1);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->myInfoWin), 0xff);
-    BmpWin_FlushChar(wk->myInfoWin);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->myInfoWindow), 0xff);
+    BmpWin_FlushChar(wk->myInfoWindow);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->titleWin), 0xff);
     BmpWin_FlushChar(wk->titleWin);
     BmpWin_DrawFrame(wk->titleWin, TRUE, wk->talkFrameChars, 14);
 }
 
 // Whether a friend who asks to connect is in the game mode the player is in
-static BOOL WifiP2PMatch_ConnectRequestFunc(int friendIndex, void *work) {
+static BOOL WifiP2PMatch_ConnectRequestFunction(int friendIndex, void *work) {
     WIFIP2PMATCH_WORK *wk = work;
     WIFI_STATUS *myStatus = wk->myStatus;
     WIFI_STATUS *friendStatus = WifiP2PMatch_GetFriendStatusData(friendIndex);
@@ -4370,7 +4374,7 @@ static int WifiP2PMatch_StateLoginWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!NetState_IsWifiBattleError() && !NetState_IsWifiReady()) {
         return seq;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_START;
     return seq;
 }
 
@@ -4378,7 +4382,7 @@ static int WifiP2PMatch_StateLoginWait(WIFIP2PMATCH_WORK *wk, int seq) {
 static void WifiP2PMatch_StartRoom(WIFIP2PMATCH_WORK *wk) {
     ArcTool *arc;
 
-    DWCRap_SetRequestFunc(WifiP2PMatch_ConnectRequestFunc);
+    DWCRap_SetRequestFunc(WifiP2PMatch_ConnectRequestFunction);
     arc = GFL_ArcSysCreateFileHandle(ARCID_WIFIP2PMATCH, WIFIP2PMATCH_HEAP);
     WifiP2PMatch_ResetVChat(wk);
     WifiP2PMatch_FreeRecruitMenu(wk);
@@ -4400,14 +4404,14 @@ static void WifiP2PMatch_StartRoom(WIFIP2PMATCH_WORK *wk) {
         }
         wk->friendNum = WifiList_GetFriendSlotCount(wk->wifiList);
         WIFI_MCR_Init(&wk->room, WIFIP2PMATCH_HEAP, arc, view, wk->friendNum, ARCID_WIFIP2PMATCH, wk->clActUnit,
-                      wk->clActRenderer);
+                      wk->cellActorRenderer);
         WifiP2PMatch_AddMoveObj(wk, WIFI_MCR_SetPlayer(&wk->room, view));
     }
     if (!WifiP2PMatch_ViewExists(wk)) {
         WifiP2PMatch_ViewInit(wk, arc, WIFIP2PMATCH_HEAP);
     }
     WIFI_STATUS_ResetVChatMac(wk->myStatus);
-    wk->calledFriendNo = 0;
+    wk->calledFriendNumber = 0;
     WifiP2PMatch_ViewRedraw(wk, WIFIP2PMATCH_HEAP);
     WifiP2PMatch_EndMessage(wk);
     WifiP2PMatch_UpdateRoomFriendList(wk);
@@ -4422,7 +4426,7 @@ static int WifiP2PMatch_StateRoomStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_StartRoom(wk);
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     WifiP2PMatch_ChangeNetStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     WifiP2PMatch_RoomResume(wk);
     GflNet_SetAutoExit(0);
     GFL_NetSetDisconnectError(FALSE);
@@ -4462,12 +4466,12 @@ static int WifiP2PMatch_UpdateFriendsInRoom(WIFIP2PMATCH_WORK *wk) {
     BOOL in = FALSE;
     BOOL out = FALSE;
 
-    if (GFL_STD_MemCmp(wk->index2No, wk->index2NoBackup, sizeof(wk->index2No)) != 0) {
+    if (GFL_STD_MemCmp(wk->index2Number, wk->index2NoBackup, sizeof(wk->index2Number)) != 0) {
         for (i = 0; i < WIFIP2PMATCH_MEMBER_MAX; i++) {
             BOOL found = FALSE;
 
             for (j = 0; j < WIFIP2PMATCH_MEMBER_MAX; j++) {
-                if (wk->index2No[j] == wk->index2NoBackup[i]) {
+                if (wk->index2Number[j] == wk->index2NoBackup[i]) {
                     found = TRUE;
                     break;
                 }
@@ -4475,7 +4479,7 @@ static int WifiP2PMatch_UpdateFriendsInRoom(WIFIP2PMATCH_WORK *wk) {
             if (!found && wk->index2NoBackup[i] != 0) {
                 obj = WifiP2PMatch_GetMoveObj(wk, wk->index2NoBackup[i]);
                 if (obj != NULL) {
-                    WIFI_MCR_DelPeopleReq(&wk->room, obj);
+                    WIFI_MCR_DelPeopleRequest(&wk->room, obj);
                     WifiP2PMatch_RemoveMoveObj(wk, obj);
                     WifiP2PMatch_ViewClearFriendState(wk, wk->index2NoBackup[i]);
                     WifiP2PMatch_ViewCloseDetailOf(wk, wk->index2NoBackup[i], WIFIP2PMATCH_HEAP);
@@ -4487,25 +4491,25 @@ static int WifiP2PMatch_UpdateFriendsInRoom(WIFIP2PMATCH_WORK *wk) {
 
             found = FALSE;
             for (j = 0; j < WIFIP2PMATCH_MEMBER_MAX; j++) {
-                if (wk->index2No[i] == wk->index2NoBackup[j]) {
+                if (wk->index2Number[i] == wk->index2NoBackup[j]) {
                     found = TRUE;
                     break;
                 }
             }
-            if (!found && wk->index2No[i] != 0) {
-                WIFI_STATUS *status = WifiP2PMatch_GetFriendStatusData(wk->index2No[i] - 1);
+            if (!found && wk->index2Number[i] != 0) {
+                WIFI_STATUS *status = WifiP2PMatch_GetFriendStatusData(wk->index2Number[i] - 1);
 
-                obj = WIFI_MCR_SetNpc(&wk->room, status->trainerView, wk->index2No[i]);
+                obj = WIFI_MCR_SetNpc(&wk->room, status->trainerView, wk->index2Number[i]);
                 if (obj != NULL) {
-                    WifiP2PMatch_ViewSetFriendState(wk, wk->index2No[i], WIFIP2PMATCH_FRIEND_IN_ROOM);
+                    WifiP2PMatch_ViewSetFriendState(wk, wk->index2Number[i], WIFIP2PMATCH_FRIEND_IN_ROOM);
                     WifiP2PMatch_AddMoveObj(wk, obj);
                     in = TRUE;
                 } else {
-                    WifiP2PMatch_ViewSetFriendState(wk, wk->index2No[i], WIFIP2PMATCH_FRIEND_ONLINE);
+                    WifiP2PMatch_ViewSetFriendState(wk, wk->index2Number[i], WIFIP2PMATCH_FRIEND_ONLINE);
                 }
             }
         }
-        MI_CpuCopy8(wk->index2No, wk->index2NoBackup, sizeof(wk->index2No));
+        MI_CpuCopy8(wk->index2Number, wk->index2NoBackup, sizeof(wk->index2Number));
         if (in || out) {
             WifiP2PMatch_ViewRequestRedrawAll(wk);
         }
@@ -4524,12 +4528,12 @@ static void WifiP2PMatch_AddWaitingFriends(WIFIP2PMATCH_WORK *wk) {
     BOOL in = FALSE;
 
     for (i = 0; i < WIFIP2PMATCH_MEMBER_MAX; i++) {
-        if (wk->index2No[i] != 0 && WifiP2PMatch_GetMoveObj(wk, wk->index2No[i]) == NULL) {
-            WIFI_STATUS *status = WifiP2PMatch_GetFriendStatusData(wk->index2No[i] - 1);
-            MCR_MOVEOBJ *obj = WIFI_MCR_SetNpc(&wk->room, status->trainerView, wk->index2No[i]);
+        if (wk->index2Number[i] != 0 && WifiP2PMatch_GetMoveObj(wk, wk->index2Number[i]) == NULL) {
+            WIFI_STATUS *status = WifiP2PMatch_GetFriendStatusData(wk->index2Number[i] - 1);
+            MCR_MOVEOBJ *obj = WIFI_MCR_SetNpc(&wk->room, status->trainerView, wk->index2Number[i]);
 
             if (obj != NULL) {
-                WifiP2PMatch_ViewSetFriendState(wk, wk->index2No[i], WIFIP2PMATCH_FRIEND_IN_ROOM);
+                WifiP2PMatch_ViewSetFriendState(wk, wk->index2Number[i], WIFIP2PMATCH_FRIEND_IN_ROOM);
                 WifiP2PMatch_AddMoveObj(wk, obj);
                 wk->matchStatus[i] = 0;
                 wk->matchGameMode[i] = 0;
@@ -4577,7 +4581,7 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 status;
     u32 ret = WIFI_MCR_RET_NONE;
 
-    wk->vchatOverridePlusOne = 0;
+    wk->voiceChatOverridePlusOne = 0;
     if (!GFL_WipeIsFinished()) {
         return seq;
     }
@@ -4595,14 +4599,14 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
     if (NetState_GetWifiStatus() == NETSTATE_WIFI_STATUS_MATCH_ENDED) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
         NetState_WifiDisconnect(TRUE);
         return seq;
     }
     WifiP2PMatch_UpdateFriendList(wk, WIFIP2PMATCH_HEAP);
     WifiP2PMatch_ViewRedrawButtons(wk);
-    WIFI_MCR_PCAnmOff(&wk->room);
+    WIFI_MCR_PCAnimOff(&wk->room);
     if (!WIFI_MCR_PlayerMovePauseGet(&wk->room)) {
         u32 friendNo;
         MCR_MOVEOBJ *obj;
@@ -4615,7 +4619,7 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
             }
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
             WifiP2PMatch_DrawMyInfo(wk);
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_TOGGLE_KEY_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_TOGGLE_KEY_WAIT;
             WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
             return seq;
         }
@@ -4646,7 +4650,7 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
                     WifiP2PMatch_GetGameMode(wk, WifiP2PMatch_GetFriendStatusData(friendIndex));
                     wk->friendNo = friendIndex + 1;
                     GFL_SEPlayKeepVol(SEQ_SE_SYS_101, 0);
-                    wk->seq = WIFIP2PMATCH_SEQ_VCHAT_CALL_START;
+                    wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CALL_START;
                     return seq;
                 }
             }
@@ -4656,13 +4660,13 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
         GFL_SEPlayKeepVol(SEQ_SE_SYS_101, 0);
         GflNet_SetAutoExit(1);
         GFL_NetSetDisconnectError(TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_FRIEND_CONNECTED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_CONNECTED;
         return seq;
     }
     if (wk->preConnect == -1 && DWCRap_GetLastNetId() != -1) {
         wk->preConnect = DWCRap_GetLastNetId();
         WifiP2PMatch_SetFriendNameWord(wk, wk->preConnect);
-        if (wk->calledFriendNo == 0) {
+        if (wk->calledFriendNumber == 0) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WantsJoin, FALSE);
         }
         wk->roomFrames = 0;
@@ -4672,13 +4676,13 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->preConnect);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
         NetState_WifiDisconnect(TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     if (WifiP2PMatch_IsConnectFailed(wk) && wk->preConnect != -1) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetLastIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     if (DWCRap_IsVoiceChatEnabled() == 1 && DWCRap_GetLastNetId() == -1) {
@@ -4690,12 +4694,12 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
     if (wk->preConnect == -1) {
         if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) && WifiP2PMatch_IsRecruitStatus(status)) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_STOP_ASK;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_ASK;
             WifiP2PMatch_ViewCloseDetail(wk, WIFIP2PMATCH_HEAP);
             return seq;
         }
         ret = WIFI_MCR_Main(&wk->room);
-        WIFI_MCR_PCAnmMain(&wk->room);
+        WIFI_MCR_PCAnimMain(&wk->room);
     }
     switch (ret) {
     case WIFI_MCR_RET_NONE:
@@ -4703,10 +4707,10 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
     case WIFI_MCR_RET_CANCEL:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         if (WifiP2PMatch_IsRecruitStatus(status)) {
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_STOP_ASK;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_ASK;
         } else {
-            wk->endSeq = WIFICLUB_MODE_LEAVE;
-            wk->seq = WIFIP2PMATCH_SEQ_EXIT_YES_NO_INIT;
+            wk->endSequence = WIFICLUB_MODE_LEAVE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_EXIT_YES_NO_INIT;
             WifiP2PMatch_PrintMessage(wk, WifiError_Text_OkDisconnectFromNintendo, TRUE);
         }
         WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
@@ -4715,10 +4719,10 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
         if (status == WIFIP2PMATCH_STATUS_WAIT) {
             wk->result = WIFICLUB_CONNECTION_RECRUIT;
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            WIFI_MCR_PCAnmStart(&wk->room);
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_MENU_START;
+            WIFI_MCR_PCAnimStart(&wk->room);
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_START;
             WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
-            wk->calledFriendNo = 0;
+            wk->calledFriendNumber = 0;
             return seq;
         }
         break;
@@ -4728,7 +4732,7 @@ static int WifiP2PMatch_StateRoom(WIFIP2PMATCH_WORK *wk, int seq) {
 
             GFL_SndSEPlay(SEQ_SE_MESSAGE);
             MI_CpuCopy8(WifiP2PMatch_GetFriendStatusData(friendNo - 1), &wk->targetStatus, sizeof(WIFI_STATUS));
-            wk->seq = WIFIP2PMATCH_SEQ_FRIEND_SELECT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_SELECT;
             WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
             wk->friendSelected = 1;
             return seq;
@@ -4751,34 +4755,34 @@ static int WifiP2PMatch_StateRoomMessage(WIFIP2PMATCH_WORK *wk, int seq) {
         }
     }
     WifiP2PMatch_IsMessageEnd(wk);
-    wk->vchatOverridePlusOne = 0;
+    wk->voiceChatOverridePlusOne = 0;
     WifiP2PMatch_UpdateFriendList(wk, WIFIP2PMATCH_HEAP);
     WifiP2PMatch_ViewRedrawButtons(wk);
-    WIFI_MCR_PCAnmOff(&wk->room);
+    WIFI_MCR_PCAnimOff(&wk->room);
     if (WifiP2PMatch_IsConnected(wk) && wk->preConnect != -1) {
         GFL_SEPlayKeepVol(SEQ_SE_SYS_101, 0);
         GflNet_SetAutoExit(1);
         GFL_NetSetDisconnectError(TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_FRIEND_CONNECTED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_CONNECTED;
         return seq;
     }
     if (WifiP2PMatch_IsConnectFailed(wk) && wk->preConnect != -1) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetLastIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     if (wk->preConnect == -1 && DWCRap_GetLastNetId() != -1) {
         wk->preConnect = DWCRap_GetLastNetId();
         WifiP2PMatch_SetFriendNameWord(wk, wk->preConnect);
-        if (wk->calledFriendNo == 0) {
+        if (wk->calledFriendNumber == 0) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WantsJoin, FALSE);
         }
         wk->roomFrames = 0;
     } else if (DWCRap_GetLastIndex() != -1) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetLastIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
 
@@ -4786,12 +4790,12 @@ static int WifiP2PMatch_StateRoomMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     if (wk->preConnect == -1) {
         if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) && WifiP2PMatch_IsRecruitStatus(status)) {
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_STOP_ASK;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_ASK;
             WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
             return seq;
         }
         ret = WIFI_MCR_Main(&wk->room);
-        WIFI_MCR_PCAnmMain(&wk->room);
+        WIFI_MCR_PCAnimMain(&wk->room);
     }
     switch (ret) {
     case WIFI_MCR_RET_NONE:
@@ -4799,10 +4803,10 @@ static int WifiP2PMatch_StateRoomMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     case WIFI_MCR_RET_CANCEL:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         if (WifiP2PMatch_IsRecruitStatus(status)) {
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_STOP_ASK;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_ASK;
         } else {
-            wk->endSeq = WIFICLUB_MODE_LEAVE;
-            wk->seq = WIFIP2PMATCH_SEQ_EXIT_YES_NO_INIT;
+            wk->endSequence = WIFICLUB_MODE_LEAVE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_EXIT_YES_NO_INIT;
             WifiP2PMatch_PrintMessage(wk, WifiError_Text_OkDisconnectFromNintendo, TRUE);
         }
         WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
@@ -4811,8 +4815,8 @@ static int WifiP2PMatch_StateRoomMessage(WIFIP2PMATCH_WORK *wk, int seq) {
         if (status == WIFIP2PMATCH_STATUS_WAIT) {
             wk->result = WIFICLUB_CONNECTION_RECRUIT;
             GFL_SndSEPlay(SEQ_SE_DECIDE1);
-            WIFI_MCR_PCAnmStart(&wk->room);
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_MENU_START;
+            WIFI_MCR_PCAnimStart(&wk->room);
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_START;
             WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
             return seq;
         }
@@ -4823,7 +4827,7 @@ static int WifiP2PMatch_StateRoomMessage(WIFIP2PMATCH_WORK *wk, int seq) {
 
             GFL_SndSEPlay(SEQ_SE_MESSAGE);
             MI_CpuCopy8(WifiP2PMatch_GetFriendStatusData(friendNo - 1), &wk->targetStatus, sizeof(WIFI_STATUS));
-            wk->seq = WIFIP2PMATCH_SEQ_FRIEND_SELECT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_SELECT;
             WifiP2PMatch_ViewCloseDetailIfOpen(wk, WIFIP2PMATCH_HEAP);
             wk->friendSelected = 1;
             return seq;
@@ -4850,17 +4854,17 @@ static int WifiP2PMatch_StateVChatCallStart(WIFIP2PMATCH_WORK *wk, int seq) {
         wk->callTimer = 60 * 60;
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_HasContacted, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_JOIN_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_WAIT;
         wk->lastPicked = wk->friendNo;
         return seq;
     }
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     return seq;
 }
 
 static int WifiP2PMatch_StateVChatToggleKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (GCTX_HIDGetPressedKeys()) {
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         WifiP2PMatch_RoomResume(wk);
         WifiP2PMatch_EndMessage(wk);
     }
@@ -4875,18 +4879,18 @@ static int WifiP2PMatch_StateVChatCallWait(WIFIP2PMATCH_WORK *wk, int seq) {
     wifiStatus = WifiP2PMatch_GetStatus(wk, status);
     wk->callTimer--;
     if (wk->callTimer < 0) {
-        wk->seq = WIFIP2PMATCH_SEQ_JOIN_TIMEOUT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_TIMEOUT;
     } else if (wifiStatus != WIFIP2PMATCH_STATUS_WAIT && wifiStatus != WIFIP2PMATCH_STATUS_RECRUIT) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
     } else if (NetState_GetWifiStatus() == NETSTATE_WIFI_STATUS_CONNECTED) {
         WifiP2PMatch_EndMessage(wk);
         WIFI_STATUS_ResetVChatMac(wk->myStatus);
-        wk->calledFriendNo = 0;
-        WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VCHAT);
+        wk->calledFriendNumber = 0;
+        WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VOICE_CHAT);
         wk->cancelReceived = 0;
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_START;
         WifiP2PMatch_BgmVolumeFadeStart(wk, 0);
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_PressBButtonEnd, FALSE);
     }
@@ -4896,8 +4900,8 @@ static int WifiP2PMatch_StateVChatCallWait(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateVChatInvited(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
     WifiP2PMatch_PrintMessage(wk, WifiClub_Text_InvitesVoiceChat, FALSE);
-    WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VCHAT);
-    wk->seq = WIFIP2PMATCH_SEQ_VCHAT_INVITED_WAIT;
+    WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VOICE_CHAT);
+    wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_INVITED_WAIT;
     return seq;
 }
 
@@ -4908,17 +4912,17 @@ static int WifiP2PMatch_StateVChatInvitedWait(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     if (DWCRap_GetFriendIndex() < 0) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedVoiceChat, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
             WifiP2PMatch_EndMessage(wk);
             WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_PressBButtonEnd, FALSE);
-            WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VCHAT);
+            WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, WIFIP2PMATCH_GAMEMODE_VOICE_CHAT);
             WifiP2PMatch_BgmVolumeFadeStart(wk, 0);
             wk->cancelReceived = 0;
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_START;
         } else {
             WifiP2PMatch_StateVChatStart(wk, seq);
         }
@@ -4930,7 +4934,7 @@ static int WifiP2PMatch_StateVChatInvitedWait(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateVChatStart(WIFIP2PMATCH_WORK *wk, int seq) {
     NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x13, 10);
     WifiList_SetFriendLastDateToNow(wk->wifiList, DWCRap_GetFriendIndex());
-    wk->seq = WIFIP2PMATCH_SEQ_VCHAT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT;
     return seq;
 }
 
@@ -4953,13 +4957,13 @@ static int WifiP2PMatch_StateVChat(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ViewRedrawButtons(wk);
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WouldLikeEndVoice, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_END_YES_NO_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_YES_NO_START;
     } else if (wk->cancelReceived != 0) {
         WifiP2PMatch_EndMessage(wk);
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedVoiceChat, FALSE);
         wk->timer = 60;
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_ENDED_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_ENDED_MESSAGE;
     } else {
         WifiP2PMatch_DrawVChatTalkIcon(wk);
     }
@@ -4974,16 +4978,16 @@ static int WifiP2PMatch_StateVChatEndYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) 
             WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedVoiceChat, FALSE);
             wk->timer = 60;
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_ENDED_MESSAGE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_ENDED_MESSAGE;
         } else {
             WifiP2PMatch_YesNoStart(wk);
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_END_YES_NO;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_YES_NUMBER;
         }
     }
     return seq;
 }
 
-static int WifiP2PMatch_StateVChatEndYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateVChatEndYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     WifiP2PMatch_DrawVChatTalkIcon(wk);
@@ -4996,13 +5000,13 @@ static int WifiP2PMatch_StateVChatEndYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
             WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_EndedVoiceChat, FALSE);
             wk->timer = 60;
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_ENDED_MESSAGE;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_ENDED_MESSAGE;
         }
     } else if (ret == CONFIRM_DIALOG_RESULT_YES) {
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_END_SEND;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_SEND;
     } else {
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_PressBButtonEnd, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_START;
     }
     return seq;
 }
@@ -5012,9 +5016,10 @@ static int WifiP2PMatch_StateVChatEndSend(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
         return seq;
     }
-    if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_CANCEL, 0, NULL)) {
+    if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_CANCEL, 0,
+                           NULL)) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x12, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_END_TIMING;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_TIMING;
     }
     return seq;
 }
@@ -5022,7 +5027,7 @@ static int WifiP2PMatch_StateVChatEndSend(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateVChatStopWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!DWCRap_IsVoiceChatActive()) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x18, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_RETURN_TIMING_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RETURN_TIMING_WAIT;
     }
     return seq;
 }
@@ -5036,13 +5041,13 @@ static int WifiP2PMatch_StateVChatEndTiming(WIFIP2PMATCH_WORK *wk, int seq) {
             WifiP2PMatch_BgmVolumeFadeStart(wk, 0x7f);
             WifiP2PMatch_EndMessage(wk);
             WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_CALL, WIFIP2PMATCH_GAMEMODE_CALL);
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_STOP_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_STOP_WAIT;
         } else {
             WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
             GflNet_SetAutoExit(0);
             GFL_NetSetDisconnectError(FALSE);
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x15, 10);
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_DISCONNECT_TIMING;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_DISCONNECT_TIMING;
         }
     }
     return seq;
@@ -5055,7 +5060,7 @@ static int WifiP2PMatch_StateVChatDisconnectTiming(WIFIP2PMATCH_WORK *wk, int se
         wk->preConnect = -1;
         wk->timer = 20;
         WifiP2PMatch_EndMessage(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_WAIT;
     }
     return seq;
 }
@@ -5067,7 +5072,7 @@ static int WifiP2PMatch_StateVChatEndedMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     wk->timer--;
     if (wk->timer < 0) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x12, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_END_TIMING;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_END_TIMING;
     }
     return seq;
 }
@@ -5092,12 +5097,12 @@ static int WifiP2PMatch_StateConnectFailed(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_NetInit(wk, FALSE);
         if (!WIFI_MCR_GetInitFlag(&wk->room)) {
             wk->timer = 20;
-            wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_WAIT;
         } else {
             WifiP2PMatch_ResetVChat(wk);
             WifiP2PMatch_DrawMyInfo(wk);
             wk->preConnect = -1;
-            wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
             WIFI_MCR_NpcPauseOff(&wk->room, WifiP2PMatch_GetMoveObj(wk, WIFI_MCR_PlayerSelect(&wk->room)));
             WifiP2PMatch_RoomResume(wk);
         }
@@ -5114,7 +5119,7 @@ static int WifiP2PMatch_StateConnectFailedKeyWait(WIFIP2PMATCH_WORK *wk, int seq
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
         NetState_WifiDisconnect(TRUE);
         wk->timer = 20;
-        wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_WAIT;
     }
     return seq;
 }
@@ -5136,7 +5141,7 @@ static int WifiP2PMatch_StateCutConnection(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_ResetVChat(wk);
         WifiP2PMatch_DrawMyInfo(wk);
         wk->preConnect = -1;
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         WifiP2PMatch_RoomResume(wk);
     }
     return seq;
@@ -5165,7 +5170,7 @@ static int WifiP2PMatch_StateConnectError(WIFIP2PMATCH_WORK *wk, int seq) {
             WifiP2PMatch_ResetVChat(wk);
             WifiP2PMatch_DrawMyInfo(wk);
             wk->preConnect = -1;
-            wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
             WifiP2PMatch_RoomResume(wk);
         }
     }
@@ -5191,7 +5196,7 @@ static int WifiP2PMatch_StateNoFriendKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         WifiP2PMatch_PrintMessage(wk, WifiError_Text_DisconnectingFromNintendoWi, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT;
         wk->timer = 1;
     }
     return seq;
@@ -5199,25 +5204,25 @@ static int WifiP2PMatch_StateNoFriendKeyWait(WIFIP2PMATCH_WORK *wk, int seq) {
 
 // B in the room while seeking: asks whether to stop
 static int WifiP2PMatch_StateRecruitStopAsk(WIFIP2PMATCH_WORK *wk, int seq) {
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     WifiP2PMatch_PrintMessage(wk, WifiClub_Text_SuspendInvitation, FALSE);
-    wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_STOP_YES_NO_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_YES_NO_START;
     return seq;
 }
 
 static int WifiP2PMatch_StateRecruitStopYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_STOP_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_STOP_YES_NUMBER;
     }
     return seq;
 }
 
-static int WifiP2PMatch_StateRecruitStopYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateRecruitStopYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret = WifiP2PMatch_YesNoMain(wk);
 
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (wk->preConnect == -1 && DWCRap_GetLastNetId() != -1) {
         // A friend connected meanwhile: the answer is no
         if (ret == BMPMENU_NULL) {
@@ -5234,10 +5239,10 @@ static int WifiP2PMatch_StateRecruitStopYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         NetState_WifiDisconnect(TRUE);
         WifiP2PMatch_NetInit(wk, FALSE);
         WifiP2PMatch_RoomResume(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     } else {
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_SeekingParticipants, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
     }
     return seq;
 }
@@ -5245,21 +5250,21 @@ static int WifiP2PMatch_StateRecruitStopYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
 // A in front of a PC: the menu of what to seek
 static int WifiP2PMatch_StateRecruitMenuStart(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_OpenGameModeMenu(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_MENU_MESSAGE;
-    WIFI_MCR_PCAnmMain(&wk->room);
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_MESSAGE;
+    WIFI_MCR_PCAnimMain(&wk->room);
     return seq;
 }
 
 static int WifiP2PMatch_StateRecruitMenuMessage(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_PrintMessage(wk, WifiClub_Text_WhatWouldLikeSeek, FALSE);
-    wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_MENU;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU;
     return seq;
 }
 
 // Frees the menu of what to seek
 static void WifiP2PMatch_FreeRecruitMenu(WIFIP2PMATCH_WORK *wk) {
-    if (wk->listWin != NULL) {
-        wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    if (wk->listWindow != NULL) {
+        wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
         BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_STATUS]);
         ListMenuCore_FreeOptionList(wk->menuOptions);
         WifiP2PMatch_EndMessage(wk);
@@ -5270,7 +5275,7 @@ static int WifiP2PMatch_StateRecruitMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     countActivePkms(wk->party);
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
         return seq;
     }
@@ -5279,7 +5284,7 @@ static int WifiP2PMatch_StateRecruitMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     case BMPMENULIST_NULL:
         return seq;
     case BMPMENULIST_CANCEL:
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         WifiP2PMatch_FreeRecruitMenu(wk);
         WifiP2PMatch_RoomResume(wk);
         return seq;
@@ -5289,49 +5294,49 @@ static int WifiP2PMatch_StateRecruitMenu(WIFIP2PMATCH_WORK *wk, int seq) {
         wk->battleRule = wk->parent->battleRule;
         wk->parent->launcher = wk->parent->launcherChoice;
         WifiP2PMatch_OpenBattleRulesMenu(wk, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_BATTLE_SETUP_MENU;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_BATTLE_SETUP_MENU;
         return seq;
-    case WIFIP2PMATCH_GAMEMODE_VCHAT:
+    case WIFIP2PMATCH_GAMEMODE_VOICE_CHAT:
         if (!wk->parent->voiceChatEnabled) {
             return seq;
         }
         WifiP2PMatch_FreeRecruitMenu(wk);
         WifiP2PMatch_StartConnect(wk, -1);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
         break;
     case WIFIP2PMATCH_GAMEMODE_TRADE:
         if (!WifiP2PMatch_HasTwoPokemon(wk)) {
-            wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+            wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
             BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[WIFIP2PMATCH_MENU_STATUS]);
             ListMenuCore_FreeOptionList(wk->menuOptions);
             WifiP2PMatch_EndMessage(wk);
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NeedLeastTwoPokemon, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_MESSAGE_KEY_WAIT_TO_ROOM;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_MESSAGE_KEY_WAIT_TO_ROOM;
             return seq;
         }
         WifiP2PMatch_FreeRecruitMenu(wk);
         WifiP2PMatch_StartConnect(wk, -1);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
         break;
-    case WIFIP2PMATCH_GAMEMODE_TVT:
+    case WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER:
         if (!wk->parent->voiceChatEnabled) {
             return seq;
         }
         if (!canPlayerExchangePhotos() && isRunningOnDSi()) {
             WifiP2PMatch_FreeRecruitMenu(wk);
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_UsesCameraFunctionSend, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_CAMERA_NOTICE_YES_NO_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CAMERA_NOTICE_YES_NO_START;
             return seq;
         }
         WifiP2PMatch_FreeRecruitMenu(wk);
         WifiP2PMatch_StartConnect(wk, -1);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
         break;
     }
     WifiP2PMatch_RoomPause(wk, TRUE);
     wk->timer = 0;
     wk->gameModeChoice = ret;
-    wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_START;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_START;
     return seq;
 }
 
@@ -5339,77 +5344,77 @@ static int WifiP2PMatch_StateRecruitStart(WIFIP2PMATCH_WORK *wk, int seq) {
     wk->timer--;
     if (wk->timer < 0) {
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_RECRUIT, wk->gameModeChoice);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
     }
     return seq;
 }
 
 static int WifiP2PMatch_StateCameraNoticeYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_CAMERA_NOTICE_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CAMERA_NOTICE_YES_NUMBER;
     }
     return seq;
 }
 
-static int WifiP2PMatch_StateCameraNoticeYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateCameraNoticeYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret = WifiP2PMatch_YesNoMain(wk);
 
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (ret == BMPMENU_NULL) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
         WifiP2PMatch_StartConnect(wk, -1);
-        WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_RECRUIT, WIFIP2PMATCH_GAMEMODE_TVT);
+        WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_RECRUIT, WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER);
         WifiP2PMatch_RoomPause(wk, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM_MESSAGE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM_MESSAGE;
     } else {
         WifiP2PMatch_RoomResume(wk);
         WifiP2PMatch_EndMessage(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     }
     return seq;
 }
 
 static int WifiP2PMatch_StateConnectFriendYesNoStart(WIFIP2PMATCH_WORK *wk, int seq) {
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FRIEND_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FRIEND_YES_NUMBER;
     }
     return seq;
 }
 
-static int WifiP2PMatch_StateConnectFriendYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateConnectFriendYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     WIFI_STATUS *targetStatus = &wk->targetStatus;
     u32 friendNo = WIFI_MCR_PlayerSelect(&wk->room);
     u32 ret = WifiP2PMatch_YesNoMain(wk);
     MCR_MOVEOBJ *obj = WifiP2PMatch_GetMoveObj(wk, friendNo);
 
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (ret == BMPMENU_NULL) {
         return seq;
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
         wk->result = WIFICLUB_CONNECTION_JOIN;
         if (WIFI_STATUS_GetVChatStatus(targetStatus) == WIFI_STATUS_GetVChatStatus(wk->myStatus)) {
-            wk->seq = WIFIP2PMATCH_SEQ_JOIN_FRIEND;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_FRIEND;
         } else {
             if (WIFI_STATUS_GetVChatStatus(wk->myStatus)) {
                 WifiP2PMatch_PrintMessage(wk, WifiClub_Text_VoiceChatWillTurned_2, FALSE);
             } else {
                 WifiP2PMatch_PrintMessage(wk, WifiClub_Text_VoiceChatWillTurned, FALSE);
             }
-            wk->seq = WIFIP2PMATCH_SEQ_VCHAT_CHANGE_YES_NO_INIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CHANGE_YES_NO_INIT;
         }
     } else {
         WifiP2PMatch_EndMessage(wk);
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
         wk->preConnect = -1;
         WifiP2PMatch_RoomResume(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         if (obj != NULL) {
             WIFI_MCR_NpcPauseOff(&wk->room, obj);
         }
@@ -5427,7 +5432,7 @@ static int WifiP2PMatch_StateMessageKeyWaitToRoom(WIFIP2PMATCH_WORK *wk, int seq
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
         wk->preConnect = -1;
         WifiP2PMatch_RoomResume(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     }
     return seq;
 }
@@ -5438,14 +5443,14 @@ static int WifiP2PMatch_StateBackToRoom(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
     wk->preConnect = -1;
     WifiP2PMatch_RoomResume(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     return seq;
 }
 
 static int WifiP2PMatch_StateRecruitMenuOld(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
-    WIFI_MCR_PCAnmMain(&wk->room);
+    WIFI_MCR_PCAnimMain(&wk->room);
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
         return seq;
     }
@@ -5455,20 +5460,20 @@ static int WifiP2PMatch_StateRecruitMenuOld(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     case BMPMENULIST_CANCEL:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
-        wk->seq = WIFIP2PMATCH_SEQ_RECRUIT_MENU_START;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUIT_MENU_START;
         break;
     default:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_RECRUIT, ret);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         WifiP2PMatch_EndMessage(wk);
         break;
     }
-    if (wk->seq == WIFIP2PMATCH_SEQ_ROOM) {
+    if (wk->seq == WIFIP2PMATCH_SEQUENCE_ROOM) {
         WifiP2PMatch_StartConnect(wk, -1);
         WifiP2PMatch_RoomPause(wk, TRUE);
     }
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, &wk->menuCursor[wk->menuCursorType]);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     return seq;
@@ -5492,10 +5497,10 @@ static int WifiP2PMatch_StateFriendSelect(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
     if (gameMode == WIFIP2PMATCH_GAMEMODE_TRADE) {
         game = WIFIP2PMATCH_ACTIVITY_TRADE;
-    } else if (gameMode == WIFIP2PMATCH_GAMEMODE_TVT) {
-        game = WIFIP2PMATCH_ACTIVITY_TVT;
-    } else if (gameMode == WIFIP2PMATCH_GAMEMODE_VCHAT) {
-        game = WIFIP2PMATCH_ACTIVITY_VCHAT;
+    } else if (gameMode == WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER) {
+        game = WIFIP2PMATCH_ACTIVITY_XTRANSCEIVER;
+    } else if (gameMode == WIFIP2PMATCH_GAMEMODE_VOICE_CHAT) {
+        game = WIFIP2PMATCH_ACTIVITY_VOICE_CHAT;
     } else if (WifiP2PMatch_IsBattleGameMode(gameMode)) {
         game = WIFIP2PMATCH_ACTIVITY_BATTLE;
     }
@@ -5504,7 +5509,7 @@ static int WifiP2PMatch_StateFriendSelect(WIFIP2PMATCH_WORK *wk, int seq) {
         msgId = WifiClub_Text_SeemsBusy;
         break;
     case WIFIP2PMATCH_STATUS_WAIT:
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         WifiP2PMatch_CallFriend(wk);
         return seq;
     case WIFIP2PMATCH_STATUS_RECRUIT: {
@@ -5536,7 +5541,7 @@ static int WifiP2PMatch_StateFriendSelect(WIFIP2PMATCH_WORK *wk, int seq) {
         break;
     }
     WifiP2PMatch_PrintMessage(wk, msgId, FALSE);
-    wk->seq = WIFIP2PMATCH_SEQ_FRIEND_MENU_INIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_MENU_INIT;
     return seq;
 }
 
@@ -5560,13 +5565,13 @@ static int WifiP2PMatch_StateFriendMenuInit(WIFIP2PMATCH_WORK *wk, int seq) {
     switch (status) {
     case WIFIP2PMATCH_STATUS_WAIT:
         WifiP2PMatch_OpenFriendMenu(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_WAITING_FRIEND_MENU;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_WAITING_FRIEND_MENU;
         break;
     case WIFIP2PMATCH_STATUS_RECRUIT:
     case 5:
         if (WifiP2PMatch_IsPlayGameMode(gameMode)) {
             WifiP2PMatch_OpenFriendMenu(wk);
-            wk->seq = WIFIP2PMATCH_SEQ_RECRUITING_FRIEND_MENU;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_RECRUITING_FRIEND_MENU;
             break;
         }
         // fallthrough
@@ -5575,7 +5580,7 @@ static int WifiP2PMatch_StateFriendMenuInit(WIFIP2PMATCH_WORK *wk, int seq) {
     case WIFIP2PMATCH_STATUS_PLAYING:
     default:
         WIFI_MCR_NpcPauseOff(&wk->room, obj);
-        wk->seq = WIFIP2PMATCH_SEQ_MESSAGE_KEY_WAIT_TO_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_MESSAGE_KEY_WAIT_TO_ROOM;
         break;
     }
     return seq;
@@ -5604,14 +5609,14 @@ static BOOL WifiP2PMatch_CallFriend(WIFIP2PMATCH_WORK *wk) {
             WifiP2PMatch_ChangeNetStatus(wk, WIFIP2PMATCH_STATUS_CALL, WIFIP2PMATCH_GAMEMODE_CALL);
             WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_CALL, WIFIP2PMATCH_GAMEMODE_CALL);
             WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
-            wk->calledFriendNo = friendNo;
+            wk->calledFriendNumber = friendNo;
             WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_Communicating, FALSE);
             WifiP2PMatch_StartWaitIcon(wk);
-            wk->seq = WIFIP2PMATCH_SEQ_CALL_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CALL_WAIT;
         } else {
             WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
         }
     }
     return TRUE;
@@ -5621,12 +5626,12 @@ static BOOL WifiP2PMatch_CallFriend(WIFIP2PMATCH_WORK *wk) {
 static int WifiP2PMatch_StateCallWait(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_IsMessageEnd(wk);
     if (DWCRap_GetLastNetId() != -1) {
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     }
     if (WifiP2PMatch_GetFriendStatus(wk->friendNo - 1) == 0) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     wk->timer++;
@@ -5637,19 +5642,19 @@ static int WifiP2PMatch_StateCallWait(WIFIP2PMATCH_WORK *wk, int seq) {
     if (wk->timer > 3600) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_B) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_SuspendRequest, FALSE);
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_CALL_CANCEL_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CALL_CANCEL_YES_NUMBER;
     }
     return seq;
 }
 
 // State 0x89: whether to stop calling the friend
-static int WifiP2PMatch_StateCallCancelYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateCallCancelYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
@@ -5661,12 +5666,12 @@ static int WifiP2PMatch_StateCallCancelYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_RequestHasBeenSuspended, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
     } else {
         WifiP2PMatch_EndMessage(wk);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_Communicating, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_CALL_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CALL_WAIT;
     }
     return seq;
 }
@@ -5678,11 +5683,11 @@ static int WifiP2PMatch_StateWaitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq) {
     int friendNo = WIFI_MCR_PlayerSelect(&wk->room);
     MCR_MOVEOBJ *obj = WifiP2PMatch_GetMoveObj(wk, friendNo);
     WIFI_STATUS *status;
-    BOOL vchat;
+    BOOL voiceChat;
     u32 gameMode;
 
     if (NetState_IsWifiBattleError()) {
-        wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+        wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
         BmpMenuList_Free(wk->list, NULL, NULL);
         ListMenuCore_FreeOptionList(wk->menuOptions);
         if (obj != NULL) {
@@ -5698,18 +5703,18 @@ static int WifiP2PMatch_StateWaitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq) {
             BmpMenuList_Free(wk->list, NULL, NULL);
             WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
             keepMessage = TRUE;
         } else {
             status = WifiP2PMatch_GetFriendStatusData(friendNo - 1);
             WifiP2PMatch_GetStatus(wk, status);
-            vchat = WIFI_STATUS_GetVChatStatus(status);
+            voiceChat = WIFI_STATUS_GetVChatStatus(status);
             gameMode = WifiP2PMatch_GetGameMode(wk, status);
             if (gameMode != WifiP2PMatch_GetGameMode(wk, &wk->targetStatus) ||
-                vchat != WIFI_STATUS_GetVChatStatus(&wk->targetStatus)) {
+                voiceChat != WIFI_STATUS_GetVChatStatus(&wk->targetStatus)) {
                 WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
                 WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-                wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
                 keepMessage = TRUE;
             } else {
                 return seq;
@@ -5718,22 +5723,22 @@ static int WifiP2PMatch_StateWaitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq) {
         break;
     case BMPMENULIST_CANCEL:
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         break;
     default:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         if (ret == WIFIP2PMATCH_FRIEND_MENU_CONNECT) {
-            wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
             WifiP2PMatch_CallFriend(wk);
         } else if (ret == WIFIP2PMATCH_FRIEND_MENU_DETAIL) {
-            wk->seq = WIFIP2PMATCH_SEQ_FRIEND_DETAIL_INIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_INIT;
         }
         break;
     }
     if (!keepMessage) {
         WifiP2PMatch_EndMessage(wk);
     }
-    wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+    wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
     BmpMenuList_Free(wk->list, NULL, NULL);
     ListMenuCore_FreeOptionList(wk->menuOptions);
     if (obj != NULL) {
@@ -5761,7 +5766,7 @@ static int WifiP2PMatch_StateRecruitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq
     wk->friendNo = friendNo;
     obj = WifiP2PMatch_GetMoveObj(wk, friendNo);
     if (NetState_IsWifiBattleError()) {
-        wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+        wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
         BmpMenuList_Free(wk->list, NULL, NULL);
         ListMenuCore_FreeOptionList(wk->menuOptions);
         if (obj != NULL) {
@@ -5772,7 +5777,7 @@ static int WifiP2PMatch_StateRecruitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq
     }
     if (ret != BMPMENULIST_NULL) {
         WifiP2PMatch_EndMessage(wk);
-        wk->listWin = WifiP2PMatch_FreeWindow(wk->listWin);
+        wk->listWindow = WifiP2PMatch_FreeWindow(wk->listWindow);
         BmpMenuList_Free(wk->list, NULL, NULL);
         ListMenuCore_FreeOptionList(wk->menuOptions);
     }
@@ -5781,19 +5786,19 @@ static int WifiP2PMatch_StateRecruitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq
         return seq;
     case BMPMENULIST_CANCEL:
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         break;
     default:
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         gameMode = WifiP2PMatch_GetGameMode(wk, targetStatus);
-        if (gameMode == WIFIP2PMATCH_GAMEMODE_TVT && !canPlayerExchangePhotos() && isRunningOnDSi()) {
+        if (gameMode == WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER && !canPlayerExchangePhotos() && isRunningOnDSi()) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_UsesCameraFunctionSend, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FRIEND_YES_NO_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FRIEND_YES_NO_START;
             return seq;
         }
         if (gameMode == WIFIP2PMATCH_GAMEMODE_TRADE && !WifiP2PMatch_HasTwoPokemon(wk)) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NeedLeastTwoPokemon, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_MESSAGE_KEY_WAIT_TO_ROOM;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_MESSAGE_KEY_WAIT_TO_ROOM;
             break;
         }
         if (WifiP2PMatch_IsBattleGameMode(gameMode)) {
@@ -5802,12 +5807,12 @@ static int WifiP2PMatch_StateRecruitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq
             WifiP2PMatch_LoadMyRegulation(wk);
             if (!WifiP2PMatch_PassesRegulation(wk)) {
                 WifiP2PMatch_PrintMessage(wk, WifiClub_Text_NotMeetConditionsCannot, FALSE);
-                wk->seq = WIFIP2PMATCH_SEQ_MESSAGE_KEY_WAIT_TO_ROOM;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_MESSAGE_KEY_WAIT_TO_ROOM;
             }
         }
         wk->result = WIFICLUB_CONNECTION_JOIN;
         if (WIFI_STATUS_GetVChatStatus(targetStatus) == WIFI_STATUS_GetVChatStatus(wk->myStatus)) {
-            wk->seq = WIFIP2PMATCH_SEQ_JOIN_FRIEND;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_FRIEND;
             break;
         }
         if (WIFI_STATUS_GetVChatStatus(wk->myStatus)) {
@@ -5815,7 +5820,7 @@ static int WifiP2PMatch_StateRecruitingFriendMenu(WIFIP2PMATCH_WORK *wk, int seq
         } else {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_VoiceChatWillTurned, FALSE);
         }
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_CHANGE_YES_NO_INIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CHANGE_YES_NO_INIT;
         break;
     }
     if (obj != NULL) {
@@ -5830,23 +5835,23 @@ static int WifiP2PMatch_StateJoinFriend(WIFIP2PMATCH_WORK *wk, int seq) {
     WIFI_STATUS *status;
     u32 wifiStatus;
     u32 gameMode;
-    BOOL vchat;
+    BOOL voiceChat;
 
     countActivePkms(wk->party);
     if (wk->friendNo == 0) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_RequestHasBeenSuspended, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
     }
     status = WifiP2PMatch_GetFriendStatusData(friendNo - 1);
     wifiStatus = WifiP2PMatch_GetStatus(wk, status);
     gameMode = WifiP2PMatch_GetGameMode(wk, status);
-    vchat = WIFI_STATUS_GetVChatStatus(status);
+    voiceChat = WIFI_STATUS_GetVChatStatus(status);
     if (wifiStatus != WifiP2PMatch_GetStatus(wk, &wk->targetStatus) ||
         gameMode != WifiP2PMatch_GetGameMode(wk, &wk->targetStatus) ||
-        vchat != WIFI_STATUS_GetVChatStatus(&wk->targetStatus) || wifiStatus == 6) {
+        voiceChat != WIFI_STATUS_GetVChatStatus(&wk->targetStatus) || wifiStatus == 6) {
         WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
         return seq;
     }
     WifiP2PMatch_GetFriendStatus(friendNo - 1);
@@ -5858,11 +5863,11 @@ static int WifiP2PMatch_StateJoinFriend(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_PrintMessageNow(wk, WifiClub_Text_Communicating, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
         wk->friendNo = friendNo;
-        wk->seq = WIFIP2PMATCH_SEQ_JOIN_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_WAIT;
     } else {
         WifiP2PMatch_SetFriendNameWord(wk, friendNo - 1);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
     }
     return seq;
 }
@@ -5878,24 +5883,24 @@ static int WifiP2PMatch_StateJoinWait(WIFIP2PMATCH_WORK *wk, int seq) {
         if (obj != NULL) {
             WIFI_MCR_NpcPauseOff(&wk->room, obj);
         }
-        wk->seq = WIFIP2PMATCH_SEQ_JOIN_TIMEOUT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_TIMEOUT;
     } else if (NetState_GetWifiStatus() == NETSTATE_WIFI_STATUS_FAILED) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
     } else if (DWCRap_GetStatus() == 5) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AppearsBusy, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
     } else if (DWCRap_GetStatus() == 4 || NetState_IsDisconnectReceived()) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
     } else if (NetState_GetWifiStatus() == NETSTATE_WIFI_STATUS_CONNECTED) {
         WIFI_STATUS_ResetVChatMac(wk->myStatus);
         WifiP2PMatch_SendMyStatus(wk);
         WifiP2PMatch_GetStatus(wk, wk->myStatus);
-        wk->seq = WIFIP2PMATCH_SEQ_NEGOTIATION_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_NEGOTIATION_WAIT;
         WifiP2PMatch_EndMessage(wk);
         WifiP2PMatchNet_CommandInit(wk);
         wk->timer = 30;
@@ -5922,7 +5927,7 @@ static int WifiP2PMatch_StateJoinTimeout(WIFIP2PMATCH_WORK *wk, int seq) {
     wk->friendSelected = 0;
     NetState_WifiDisconnect(TRUE);
     wk->preConnect = -1;
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     WifiP2PMatch_RoomResume(wk);
     WifiP2PMatch_EndMessage(wk);
     return seq;
@@ -5948,7 +5953,7 @@ static int WifiP2PMatch_StateFriendConnected(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_GetFriendStatus(DWCRap_GetFriendIndex()) == 0) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->preConnect);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         return seq;
     }
     status = WifiP2PMatch_GetFriendStatusData(DWCRap_GetFriendIndex());
@@ -5956,12 +5961,12 @@ static int WifiP2PMatch_StateFriendConnected(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_GetStatus(wk, status);
     WIFI_STATUS_GetVChatStatus(wk->myStatus);
     wk->friendNo = DWCRap_GetFriendIndex() + 1;
-    if (!wk->calledFriendNo) {
+    if (!wk->calledFriendNumber) {
         WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CommunicatingPleaseStandBy, FALSE);
     }
     WifiP2PMatchNet_CommandInit(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_NEGOTIATION_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_NEGOTIATION_WAIT;
     wk->timer = 30;
     return seq;
 }
@@ -5971,7 +5976,7 @@ static BOOL WifiP2PMatch_CheckDisconnect(WIFIP2PMATCH_WORK *wk) {
     if (NetState_GetWifiStatus() >= NETSTATE_WIFI_STATUS_UPDATE) {
         WifiP2PMatch_SetFriendNameWord(wk, wk->preConnect);
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
     } else if (NetState_IsWifiBattleError()) {
         WifiP2PMatch_OnNetError(wk);
     } else {
@@ -5992,7 +5997,7 @@ static int WifiP2PMatch_StateNegotiationWait(WIFIP2PMATCH_WORK *wk, int seq) {
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_FailedRespond, FALSE);
         }
         wk->retryingNegotiation = 0;
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
     } else if (!WifiP2PMatch_CheckDisconnect(wk)) {
         if (wk->timer > 1) {
             wk->timer--;
@@ -6004,7 +6009,7 @@ static int WifiP2PMatch_StateNegotiationWait(WIFIP2PMATCH_WORK *wk, int seq) {
                 wk->retryingNegotiation = 0;
                 WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CommunicatingPleaseStandBy_2, FALSE);
                 WifiP2PMatch_StartWaitIcon(wk);
-                wk->seq = WIFIP2PMATCH_SEQ_SEND_PLAYER_INFO;
+                wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_PLAYER_INFO;
             }
         } else if (wk->timer == 1) {
             if (GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
@@ -6052,16 +6057,16 @@ void *WifiP2PMatch_GetPartyRecvBuffer(int netId, void *work, int size) {
 }
 
 // The state both sides go to next, which state 0x48 is waiting for
-void WifiP2PMatch_RecvNextSeq(int netId, int size, const void *data, void *work, NetHandle *handle) {
+void WifiP2PMatch_RecvNextSequence(int netId, int size, const void *data, void *work, NetHandle *handle) {
     WIFIP2PMATCH_WORK *wk = work;
     const u8 *recvSeq = data;
 
     if (handle == NetHandle_GetOwn()) {
-        if (wk->seq == WIFIP2PMATCH_SEQ_SYNC_SEQ_WAIT) {
+        if (wk->seq == WIFIP2PMATCH_SEQUENCE_SYNC_SEQUENCE_WAIT) {
             wk->recvSeq = *recvSeq;
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1a, 10);
         } else {
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_ERROR;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_ERROR;
         }
     }
 }
@@ -6082,17 +6087,17 @@ void WifiP2PMatch_RecvConnectData(int netId, int size, const void *data, void *w
     const WIFIP2PMATCH_CONNECT_DATA *connect = data;
 
     wk->connectGameMode[netId] = connect->gameMode;
-    wk->parent->vchat[netId] = connect->vchat;
+    wk->parent->voiceChat[netId] = connect->voiceChat;
     WifiP2PMatch_SetRegulationCode(wk, connect->regulationCode);
 }
 
 // State 0x2a: sends the player's data
 static int WifiP2PMatch_StateSendPlayerInfo(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!WifiP2PMatch_CheckDisconnect(wk) && NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xe, 10)) {
-        if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_PLAYER_INFO,
+        if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_PLAYER_INFO,
                                PlayerInfo_GetSize(), GetGameDataPlayerInfo(wk->gameData))) {
             WifiP2PMatch_EndMessage(wk);
-            wk->seq = WIFIP2PMATCH_SEQ_SEND_CONNECT_DATA;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_SEND_CONNECT_DATA;
         }
     }
     return seq;
@@ -6104,16 +6109,16 @@ static int WifiP2PMatch_StateSendConnectData(WIFIP2PMATCH_WORK *wk, int seq) {
 
     WifiP2PMatch_GetStatus(wk, wk->myStatus);
     connect.gameMode = WifiP2PMatch_GetGameMode(wk, wk->myStatus);
-    if (wk->vchatOverridePlusOne) {
-        connect.vchat = wk->vchatOverridePlusOne - 1;
-        wk->vchatOverridePlusOne = 0;
+    if (wk->voiceChatOverridePlusOne) {
+        connect.voiceChat = wk->voiceChatOverridePlusOne - 1;
+        wk->voiceChatOverridePlusOne = 0;
     } else {
-        connect.vchat = wk->parent->voiceChatEnabled;
+        connect.voiceChat = wk->parent->voiceChatEnabled;
     }
     connect.regulationCode = WifiP2PMatch_LoadRegulation(wk, WIFIP2PMATCH_REGULATION_PARENT);
-    if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_CMD_BASE + WIFIP2PMATCH_NET_CMD_CONNECT_DATA,
+    if (GFL_NetSendCommand(NetHandle_GetOwn(), WIFIP2PMATCH_NET_COMMAND_BASE + WIFIP2PMATCH_NET_COMMAND_CONNECT_DATA,
                            sizeof(connect), &connect)) {
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_DATA_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_DATA_WAIT;
     }
     return seq;
 }
@@ -6130,11 +6135,11 @@ static int WifiP2PMatch_StateConnectDataWait(WIFIP2PMATCH_WORK *wk, int seq) {
         gameMode = WifiP2PMatch_GetGameMode(wk, wk->myStatus);
         if (gameMode == wk->connectGameMode[netId]) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xf, 10);
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_TIMING;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_TIMING;
         } else {
             WifiP2PMatch_SetFriendNameWord(wk, DWCRap_GetFriendIndex());
             WifiP2PMatch_PrintMessage(wk, WifiClub_Text_CantConnect, FALSE);
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECT_FAILED;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_FAILED;
         }
     }
     return seq;
@@ -6146,7 +6151,7 @@ static int WifiP2PMatch_StateConnectTiming(WIFIP2PMATCH_WORK *wk, int seq) {
         GflNet_SetAutoExit(1);
         GFL_NetSetDisconnectError(TRUE);
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x12, 10);
-        wk->seq = WIFIP2PMATCH_SEQ_CONNECT_END;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECT_END;
     }
     return seq;
 }
@@ -6175,10 +6180,10 @@ static int WifiP2PMatch_StateConnectEnd(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_GetStatus(wk, status);
         gameMode = WifiP2PMatch_GetGameMode(wk, status);
         if (gameMode == WIFIP2PMATCH_GAMEMODE_CALL) {
-            wk->seq = WIFIP2PMATCH_SEQ_CONNECTED;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_CONNECTED;
         } else {
             WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_PLAYING, gameMode);
-            wk->seq = WIFIP2PMATCH_SEQ_GAME_START;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_GAME_START;
         }
     }
     return seq;
@@ -6194,7 +6199,7 @@ static int WifiP2PMatch_StateReturnToRoom(WIFIP2PMATCH_WORK *wk, int seq) {
 
 // State 0x2e
 static int WifiP2PMatch_StateFriendDetailInit(WIFIP2PMATCH_WORK *wk, int seq) {
-    wk->seq = WIFIP2PMATCH_SEQ_FRIEND_DETAIL_WAIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_WAIT;
     return seq;
 }
 
@@ -6204,10 +6209,10 @@ static int WifiP2PMatch_StateFriendDetailWait(WIFIP2PMATCH_WORK *wk, int seq) {
         return seq;
     }
     if (WifiP2PMatch_IsConnected(wk)) {
-        wk->seq = WIFIP2PMATCH_SEQ_FRIEND_DETAIL_END;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_END;
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-        wk->seq = WIFIP2PMATCH_SEQ_FRIEND_DETAIL_END;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_FRIEND_DETAIL_END;
     }
     return seq;
 }
@@ -6215,7 +6220,7 @@ static int WifiP2PMatch_StateFriendDetailWait(WIFIP2PMATCH_WORK *wk, int seq) {
 // State 0x30
 static int WifiP2PMatch_StateFriendDetailEnd(WIFIP2PMATCH_WORK *wk, int seq) {
     WifiP2PMatch_EndMessage(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     return seq;
 }
 
@@ -6223,13 +6228,13 @@ static int WifiP2PMatch_StateFriendDetailEnd(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateExitYesNoInit(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_EXIT_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_EXIT_YES_NUMBER;
     }
     return seq;
 }
 
 // State 0x32
-static int WifiP2PMatch_StateExitYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateExitYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
@@ -6242,12 +6247,12 @@ static int WifiP2PMatch_StateExitYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
         wk->yesNoMenu = NULL;
         WifiP2PMatch_PrintMessage(wk, WifiError_Text_DisconnectingFromNintendoWi, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT;
         wk->timer = 1;
     } else {
         wk->yesNoMenu = NULL;
         WifiP2PMatch_EndMessage(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
         WifiP2PMatch_RoomResume(wk);
     }
     return seq;
@@ -6265,7 +6270,7 @@ static int WifiP2PMatch_StateDisconnect(WIFIP2PMATCH_WORK *wk, int seq) {
     if (!GFL_NetIsInitialized()) {
         WifiList_CompactFriends(wk->wifiList);
         WifiP2PMatch_PrintMessage(wk, WifiError_Text_HaveBeenDisconnectedFrom, TRUE);
-        wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_END;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_END;
         wk->timer = 30;
     }
     return seq;
@@ -6278,8 +6283,8 @@ static int WifiP2PMatch_StateDisconnectEnd(WIFIP2PMATCH_WORK *wk, int seq) {
     }
     wk->timer--;
     if (wk->timer == 0) {
-        wk->endSeq = WIFICLUB_MODE_LEAVE;
-        wk->seq = WIFIP2PMATCH_SEQ_END;
+        wk->endSequence = WIFICLUB_MODE_LEAVE;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_END;
         WifiP2PMatch_EndMessage(wk);
     }
     return seq;
@@ -6294,13 +6299,13 @@ static int WifiP2PMatch_StateRetryYesNoInit(WIFIP2PMATCH_WORK *wk, int seq) {
     GFL_NetSetDisconnectError(TRUE);
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_RETRY_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_RETRY_YES_NUMBER;
     }
     return seq;
 }
 
 // State 0x36
-static int WifiP2PMatch_StateRetryYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateRetryYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     u32 ret;
 
     if (!WifiP2PMatch_IsMessageEnd(wk)) {
@@ -6314,13 +6319,13 @@ static int WifiP2PMatch_StateRetryYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_PrintMessage(wk, WifiClub_Text_AwaitingFriendsDecisionPlease, FALSE);
         WifiP2PMatch_StartWaitIcon(wk);
         wk->retryingNegotiation = 1;
-        wk->seq = WIFIP2PMATCH_SEQ_NEGOTIATION_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_NEGOTIATION_WAIT;
         wk->timer = 30;
     } else {
         WifiP2PMatch_EndMessage(wk);
         NetState_WifiDisconnect(TRUE);
         wk->timer = 20;
-        wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_WAIT;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_WAIT;
     }
     return seq;
 }
@@ -6329,13 +6334,13 @@ static int WifiP2PMatch_StateRetryYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
 static int WifiP2PMatch_StateVChatChangeYesNoInit(WIFIP2PMATCH_WORK *wk, int seq) {
     if (WifiP2PMatch_IsMessageEnd(wk)) {
         WifiP2PMatch_YesNoStart(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_VCHAT_CHANGE_YES_NO;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_VOICE_CHAT_CHANGE_YES_NUMBER;
     }
     return seq;
 }
 
 // State 0x38
-static int WifiP2PMatch_StateVChatChangeYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
+static int WifiP2PMatch_StateVChatChangeYesNumber(WIFIP2PMATCH_WORK *wk, int seq) {
     MCR_MOVEOBJ *obj = WifiP2PMatch_GetMoveObj(wk, WIFI_MCR_PlayerSelect(&wk->room));
     u32 ret;
 
@@ -6347,8 +6352,8 @@ static int WifiP2PMatch_StateVChatChangeYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
     if (ret == CONFIRM_DIALOG_RESULT_YES) {
         WIFI_STATUS_SetVChatStatus(wk->myStatus, 1 - WIFI_STATUS_GetVChatStatus(wk->myStatus));
         WIFI_STATUS_SetUseVChat(wk->myStatus, WIFI_STATUS_GetVChatStatus(wk->myStatus));
-        wk->vchatOverridePlusOne = 2 - wk->parent->voiceChatEnabled;
-        wk->seq = WIFIP2PMATCH_SEQ_JOIN_FRIEND;
+        wk->voiceChatOverridePlusOne = 2 - wk->parent->voiceChatEnabled;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_JOIN_FRIEND;
     } else {
         wk->result = WIFICLUB_CONNECTION_NONE;
         WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
@@ -6359,7 +6364,7 @@ static int WifiP2PMatch_StateVChatChangeYesNo(WIFIP2PMATCH_WORK *wk, int seq) {
         }
         WifiP2PMatch_ResetVChat(wk);
         WifiP2PMatch_DrawMyInfo(wk);
-        wk->seq = WIFIP2PMATCH_SEQ_ROOM;
+        wk->seq = WIFIP2PMATCH_SEQUENCE_ROOM;
     }
     WifiP2PMatch_EndMessage(wk);
     return seq;
@@ -6399,7 +6404,7 @@ static void WifiP2PMatch_SetMyStatus(WIFIP2PMATCH_WORK *wk, u32 status, u32 game
             WIFI_STATUS_SetWifiStatus(wk->myStatus, status);
             WIFI_STATUS_SetGameMode(wk->myStatus, gameMode);
             // The volume stays low while playing
-            if ((gameMode != WIFIP2PMATCH_GAMEMODE_TVT || status != WIFIP2PMATCH_STATUS_PLAYING) &&
+            if ((gameMode != WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER || status != WIFIP2PMATCH_STATUS_PLAYING) &&
                 status != WIFIP2PMATCH_STATUS_PLAYING) {
                 WifiP2PMatch_BgmVolumeFadeStart(wk, 127);
             }
@@ -6438,7 +6443,7 @@ static void WifiP2PMatch_ViewCloseDetail(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
 }
 
 static void WifiP2PMatch_ViewCloseDetailOf(WIFIP2PMATCH_WORK *wk, u32 friendNo, HeapID heapId) {
-    if (friendNo == WifiP2PMatch_ViewGetTouchFriendNo(wk)) {
+    if (friendNo == WifiP2PMatch_ViewGetTouchFriendNumber(wk)) {
         WifiP2PMatch_ViewCloseDetail(wk, heapId);
     }
 }
@@ -6457,10 +6462,10 @@ static BOOL WifiP2PMatch_ViewExists(WIFIP2PMATCH_WORK *wk) {
 }
 
 // The frames of a pressed button's animation
-static const u8 sWifiP2PMatchViewButtonAnimeFrames[16] = { 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2 };
+static const u8 sWifiP2PMatchViewButtonAnimFrames[16] = { 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2 };
 
 // The buttons of the lower screen: two columns of four friends
-static const TouchRect sWifiP2PMatchViewButtonRects[WIFIP2PMATCH_VIEW_FRIEND_NUM + 1] = {
+static const TouchRect sWifiP2PMatchViewButtonRects[WIFIP2PMATCH_VIEW_FRIEND_NUMBER + 1] = {
     { 0, 47, 0, 119 },     { 48, 95, 0, 119 },     { 96, 143, 0, 119 },
     { 144, 191, 0, 119 },  { 0, 47, 128, 255 },    { 48, 95, 128, 255 },
     { 96, 143, 128, 255 }, { 144, 191, 128, 255 }, { TOUCH_RECT_END, 0, 0, 0 },
@@ -6517,7 +6522,7 @@ static u32 WifiP2PMatch_ViewMain(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
         WifiP2PMatch_FreeTouchBar(wk);
         WifiP2PMatch_ReloadViewScreen(wk);
         GFL_BMN_Main(wk->view.buttonMan);
-        WifiP2PMatch_ViewButtonAnime(wk);
+        WifiP2PMatch_ViewButtonAnim(wk);
         if (wk->view.redrawButtons == TRUE) {
             WifiP2PMatch_ViewDrawButtons(wk);
             wk->view.redrawButtons = FALSE;
@@ -6525,7 +6530,7 @@ static u32 WifiP2PMatch_ViewMain(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
     }
     if (wk->view.detailMode == WIFIP2PMATCH_DETAIL_OPEN || wk->view.detailMode == WIFIP2PMATCH_DETAIL_LOCKED) {
         if (WifiP2PMatch_ViewDetailCloseInput(wk) == TRUE) {
-            wk->view.touchFriendNo = 0;
+            wk->view.touchFriendNumber = 0;
             wk->view.buttonFrame = 0;
             wk->view.redrawButtons = TRUE;
             wk->view.redrawAll = TRUE;
@@ -6534,7 +6539,7 @@ static u32 WifiP2PMatch_ViewMain(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
             wk->view.redrawAll = TRUE;
         }
     }
-    return wk->view.touchFriendNo;
+    return wk->view.touchFriendNumber;
 }
 
 static void WifiP2PMatch_ViewRedrawButtons(WIFIP2PMATCH_WORK *wk) {
@@ -6562,13 +6567,13 @@ static BOOL WifiP2PMatch_ViewDetailCloseInput(WIFIP2PMATCH_WORK *wk) {
     return FALSE;
 }
 
-static u32 WifiP2PMatch_ViewGetTouchFriendNo(WIFIP2PMATCH_WORK *wk) {
-    return wk->view.touchFriendNo;
+static u32 WifiP2PMatch_ViewGetTouchFriendNumber(WIFIP2PMATCH_WORK *wk) {
+    return wk->view.touchFriendNumber;
 }
 
 static void WifiP2PMatch_ViewResetTouch(WIFIP2PMATCH_WORK *wk) {
     if (WifiP2PMatch_ViewExists(wk) == TRUE) {
-        wk->view.touchFriendNo = 0;
+        wk->view.touchFriendNumber = 0;
         wk->view.buttonFrame = 0;
         wk->view.detailMode = WIFIP2PMATCH_DETAIL_LIST;
         wk->view.redrawButtons = TRUE;
@@ -6579,19 +6584,19 @@ static void WifiP2PMatch_ViewResetTouch(WIFIP2PMATCH_WORK *wk) {
 // A button of the friends' page was touched
 static void WifiP2PMatch_ViewButtonCallback(u32 button, u32 event, void *work) {
     WIFIP2PMATCH_WORK *wk = work;
-    u32 friendIndex = button + wk->view.page * WIFIP2PMATCH_VIEW_FRIEND_NUM;
+    u32 friendIndex = button + wk->view.page * WIFIP2PMATCH_VIEW_FRIEND_NUMBER;
 
-    if (wk->view.friendState[friendIndex] == WIFIP2PMATCH_FRIEND_IN_ROOM && wk->view.touchFriendNo == 0 &&
+    if (wk->view.friendState[friendIndex] == WIFIP2PMATCH_FRIEND_IN_ROOM && wk->view.touchFriendNumber == 0 &&
         event == BMN_EVENT_TOUCH) {
-        wk->view.touchFriendNo = friendIndex + 1;
+        wk->view.touchFriendNumber = friendIndex + 1;
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
     }
 }
 
 // Animates the touched button, after which the friend's details open
-static void WifiP2PMatch_ViewButtonAnime(WIFIP2PMATCH_WORK *wk) {
-    if (wk->view.touchFriendNo != 0) {
-        wk->view.buttonFrame = sWifiP2PMatchViewButtonAnimeFrames[wk->view.buttonAnimCount];
+static void WifiP2PMatch_ViewButtonAnim(WIFIP2PMATCH_WORK *wk) {
+    if (wk->view.touchFriendNumber != 0) {
+        wk->view.buttonFrame = sWifiP2PMatchViewButtonAnimFrames[wk->view.buttonAnimCount];
         wk->view.buttonAnimCount++;
         wk->view.redrawButtons = TRUE;
         if (wk->view.buttonAnimCount >= 16) {
@@ -6618,26 +6623,26 @@ static void WifiP2PMatch_ViewGraphicInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc, u3
     wk->view.backScrnBuf = GFL_G2DIOReadNSCRArc(arc, 25, FALSE, &wk->view.backScrn, heapId);
     WifiP2PMatch_ViewScreenAddCharOffset(wk->view.backScrn, 0x80);
     GFL_BGSysLoadNCLRDefault(23, 5, 4, 0x1e0, 0x20, heapId);
-    for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUM; i++) {
+    for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUMBER; i++) {
         y = i % 4;
         x = i / 4;
         wk->view.nameWin[i] = BmpWin_CreateDynamic(7, x * 16 + 4, y * 6 + 1, 9, 3, 15, TRUE);
         GFL_BitmapFill(BmpWin_GetBitmap(wk->view.nameWin[i]), 0);
         BmpWin_FlushChar(wk->view.nameWin[i]);
         for (j = 0; j < 2; j++) {
-            wk->view.statusWin[i][j] = BmpWin_CreateDynamic(5, x * 16 + 1 + j * 12, y * 6 + 1, 2, 3, 15, TRUE);
-            GFL_BitmapFill(BmpWin_GetBitmap(wk->view.statusWin[i][j]), 0);
-            BmpWin_FlushChar(wk->view.statusWin[i][j]);
+            wk->view.statusWindow[i][j] = BmpWin_CreateDynamic(5, x * 16 + 1 + j * 12, y * 6 + 1, 2, 3, 15, TRUE);
+            GFL_BitmapFill(BmpWin_GetBitmap(wk->view.statusWindow[i][j]), 0);
+            BmpWin_FlushChar(wk->view.statusWindow[i][j]);
         }
     }
-    wk->view.detailWin[0] = BmpWin_CreateDynamic(7, 1, 1, 30, 2, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWin[0]), 0);
-    BmpWin_FlushMap(wk->view.detailWin[0]);
-    BmpWin_FlushChar(wk->view.detailWin[0]);
-    wk->view.detailWin[1] = BmpWin_CreateDynamic(7, 1, 5, 30, 17, 15, TRUE);
-    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWin[1]), 0);
-    BmpWin_FlushMap(wk->view.detailWin[1]);
-    BmpWin_FlushChar(wk->view.detailWin[1]);
+    wk->view.detailWindow[0] = BmpWin_CreateDynamic(7, 1, 1, 30, 2, 15, TRUE);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWindow[0]), 0);
+    BmpWin_FlushMap(wk->view.detailWindow[0]);
+    BmpWin_FlushChar(wk->view.detailWindow[0]);
+    wk->view.detailWindow[1] = BmpWin_CreateDynamic(7, 1, 5, 30, 17, 15, TRUE);
+    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.detailWindow[1]), 0);
+    BmpWin_FlushMap(wk->view.detailWindow[1]);
+    BmpWin_FlushChar(wk->view.detailWindow[1]);
     GFL_BGSysLoadScr(4);
     GFL_BGSysLoadScr(7);
 }
@@ -6646,14 +6651,14 @@ static void WifiP2PMatch_ViewGraphicExit(WIFIP2PMATCH_WORK *wk) {
     int i;
     int j;
 
-    for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUM; i++) {
+    for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUMBER; i++) {
         BmpWin_Free(wk->view.nameWin[i]);
         for (j = 0; j < 2; j++) {
-            BmpWin_Free(wk->view.statusWin[i][j]);
+            BmpWin_Free(wk->view.statusWindow[i][j]);
         }
     }
-    BmpWin_Free(wk->view.detailWin[0]);
-    BmpWin_Free(wk->view.detailWin[1]);
+    BmpWin_Free(wk->view.detailWindow[0]);
+    BmpWin_Free(wk->view.detailWindow[1]);
     GFL_HeapFree(wk->view.buttonScrnBuf);
     GFL_HeapFree(wk->view.backScrnBuf);
 }
@@ -6724,8 +6729,8 @@ static void WifiP2PMatch_ViewDrawButtons(WIFIP2PMATCH_WORK *wk) {
     } else {
         all = FALSE;
     }
-    for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUM; i++) {
-        friendNo = wk->view.page * WIFIP2PMATCH_VIEW_FRIEND_NUM + i + 1;
+    for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUMBER; i++) {
+        friendNo = wk->view.page * WIFIP2PMATCH_VIEW_FRIEND_NUMBER + i + 1;
         if (wk->view.friendState[friendNo - 1] != 0) {
             if (WifiList_GetFriendParam(wk->wifiList, friendNo - 1, WIFI_LIST_FRIEND_GENDER) == 0) {
                 type = WIFIP2PMATCH_VIEW_BUTTON_MALE;
@@ -6737,12 +6742,12 @@ static void WifiP2PMatch_ViewDrawButtons(WIFIP2PMATCH_WORK *wk) {
         }
         x = i / 4;
         y = i % 4;
-        if (friendNo == wk->view.touchFriendNo) {
+        if (friendNo == wk->view.touchFriendNumber) {
             frame = wk->view.buttonFrame;
         } else {
             frame = 0;
         }
-        if (friendNo == wk->view.touchFriendNo || friendNo == wk->view.lastTouchFriendNo) {
+        if (friendNo == wk->view.touchFriendNumber || friendNo == wk->view.lastTouchFriendNumber) {
             redraw = TRUE;
         } else {
             redraw = FALSE;
@@ -6752,13 +6757,13 @@ static void WifiP2PMatch_ViewDrawButtons(WIFIP2PMATCH_WORK *wk) {
             if (type != WIFIP2PMATCH_VIEW_BUTTON_NONE) {
                 WifiP2PMatch_ViewDrawFriendName(wk, wk->view.nameWin[i], friendNo, frame, i);
                 BmpWin_FlushMap(wk->view.nameWin[i]);
-                WifiP2PMatch_ViewDrawFriendIcons(wk, wk->view.statusWin[i], friendNo, frame, x * 16, y * 6);
+                WifiP2PMatch_ViewDrawFriendIcons(wk, wk->view.statusWindow[i], friendNo, frame, x * 16, y * 6);
             } else {
                 GFL_BitmapFill(BmpWin_GetBitmap(wk->view.nameWin[i]), 0);
                 BmpWin_FlushChar(wk->view.nameWin[i]);
                 for (j = 0; j < 2; j++) {
-                    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.statusWin[i][j]), 0);
-                    BmpWin_FlushChar(wk->view.statusWin[i][j]);
+                    GFL_BitmapFill(BmpWin_GetBitmap(wk->view.statusWindow[i][j]), 0);
+                    BmpWin_FlushChar(wk->view.statusWindow[i][j]);
                 }
             }
         }
@@ -6789,8 +6794,8 @@ static void WifiP2PMatch_ViewDrawFriendName(WIFIP2PMATCH_WORK *wk, BmpWin *windo
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
     WifiP2PMatch_ViewSetFriendNameWord(wk, friendNo - 1);
-    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_17, wk->expStrBuf);
-    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStrBuf);
+    GFL_MsgDataLoadStrbuf(wk->msgData, WifiClub_Text_Empty_17, wk->expStringBuf);
+    GFL_WordSetFormatStrbuf(wk->view.wordSet, wk->titleString, wk->expStringBuf);
     GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 8, wk->titleString, wk->font);
     BmpWin_FlushChar(window);
 }
@@ -6802,7 +6807,7 @@ static void WifiP2PMatch_ViewDrawFriendIcons(WIFIP2PMATCH_WORK *wk, BmpWin **win
     WIFI_STATUS *status;
     u32 wifiStatus;
     u32 gameMode;
-    int vchatIcon;
+    int voiceChatIcon;
 
     if (frame != 0) {
         add = 16;
@@ -6812,11 +6817,11 @@ static void WifiP2PMatch_ViewDrawFriendIcons(WIFIP2PMATCH_WORK *wk, BmpWin **win
     gameMode = WifiP2PMatch_GetGameMode(wk, status);
     WifiP2PMatch_IconWriteStatus(&wk->icon, 6, x + 2, y + 2, wifiStatus, gameMode, add);
     if (WIFI_STATUS_GetUseVChat(status)) {
-        vchatIcon = WIFIP2PMATCH_ICON_NONE;
+        voiceChatIcon = WIFIP2PMATCH_ICON_NONE;
     } else {
-        vchatIcon = WIFIP2PMATCH_ICON_VCHAT_OFF;
+        voiceChatIcon = WIFIP2PMATCH_ICON_VOICE_CHAT_OFF;
     }
-    WifiP2PMatch_IconWrite(&wk->icon, 6, x + 12, y + 2, vchatIcon + add, 0);
+    WifiP2PMatch_IconWrite(&wk->icon, 6, x + 12, y + 2, voiceChatIcon + add, 0);
     GFL_BGSysQueueScrLoad(7);
 }
 
@@ -6826,8 +6831,8 @@ static void WifiP2PMatch_ViewSetFriendNameWord(WIFIP2PMATCH_WORK *wk, int friend
 
     if (friendIndex != -1) {
         sex = WifiList_GetFriendParam(wk->wifiList, friendIndex, WIFI_LIST_FRIEND_GENDER);
-        WifiList_LoadFriendName(wk->wifiList, friendIndex, wk->expStrBuf);
-        GFL_WordSetSetStrbuf(wk->view.wordSet, 0, wk->expStrBuf, sex, 1, 2);
+        WifiList_LoadFriendName(wk->wifiList, friendIndex, wk->expStringBuf);
+        GFL_WordSetSetStrbuf(wk->view.wordSet, 0, wk->expStringBuf, sex, 1, 2);
     }
 }
 
@@ -6931,13 +6936,13 @@ static BOOL WifiP2PMatch_ProcInit(GameProc *proc, u32 *state, void *param, void 
     } else {
         WifiP2PMatch_BgmVolumeInit(wk, WIFIP2PMATCH_BGM_NORMAL);
     }
-    wk->endSeq = WIFICLUB_MODE_LEAVE;
+    wk->endSequence = WIFICLUB_MODE_LEAVE;
     wk->preConnect = -1;
     wk->parent = parent;
     GFL_BGSysSetBGEnabledA(15, FALSE);
     GFL_BGSysSetBGEnabledB(15, FALSE);
     WifiP2PMatch_InitMessages(wk);
-    wk->seq = WIFIP2PMATCH_SEQ_INIT;
+    wk->seq = WIFIP2PMATCH_SEQUENCE_INIT;
     WifiP2PMatch_GraphicInit(wk);
     if (parent->mode == WIFICLUB_MODE_LEAVE) {
         WifiP2PMatch_InitMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
@@ -6950,11 +6955,11 @@ static BOOL WifiP2PMatch_ProcInit(GameProc *proc, u32 *state, void *param, void 
 }
 
 // The states by number. The last seven have no function
-static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
+static WifiP2PMatchSequenceFunction sWifiP2PMatchSequenceFuncs[WIFIP2PMATCH_SEQUENCE_MAX] = {
     WifiP2PMatch_StateInit,                     // 0x00
     WifiP2PMatch_StateReconnectKeyWait,         // 0x01
     WifiP2PMatch_StateReconnectYesNoStart,      // 0x02
-    WifiP2PMatch_StateReconnectYesNo,           // 0x03
+    WifiP2PMatch_StateReconnectYesNumber,       // 0x03
     WifiP2PMatch_StateConnectStart,             // 0x04
     WifiP2PMatch_StateBGPriority,               // 0x05
     WifiP2PMatch_StateConnectWait,              // 0x06
@@ -6969,7 +6974,7 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateVChatInvitedWait,         // 0x0f
     WifiP2PMatch_StateVChatStart,               // 0x10
     WifiP2PMatch_StateVChatEndYesNoStart,       // 0x11
-    WifiP2PMatch_StateVChatEndYesNo,            // 0x12
+    WifiP2PMatch_StateVChatEndYesNumber,        // 0x12
     WifiP2PMatch_StateConnectFailed,            // 0x13
     WifiP2PMatch_StateConnectFailedKeyWait,     // 0x14
     WifiP2PMatch_StateConnectError,             // 0x15
@@ -6984,7 +6989,7 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateRecruitMenuOld,           // 0x1e
     WifiP2PMatch_StateRecruitStopAsk,           // 0x1f
     WifiP2PMatch_StateRecruitStopYesNoStart,    // 0x20
-    WifiP2PMatch_StateRecruitStopYesNo,         // 0x21
+    WifiP2PMatch_StateRecruitStopYesNumber,     // 0x21
     WifiP2PMatch_StateFriendSelect,             // 0x22
     WifiP2PMatch_StateFriendMenuInit,           // 0x23
     WifiP2PMatch_StateRecruitingFriendMenu,     // 0x24
@@ -7001,13 +7006,13 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateFriendDetailWait,         // 0x2f
     WifiP2PMatch_StateFriendDetailEnd,          // 0x30
     WifiP2PMatch_StateExitYesNoInit,            // 0x31
-    WifiP2PMatch_StateExitYesNo,                // 0x32
+    WifiP2PMatch_StateExitYesNumber,            // 0x32
     WifiP2PMatch_StateDisconnect,               // 0x33
     WifiP2PMatch_StateDisconnectEnd,            // 0x34
     WifiP2PMatch_StateRetryYesNoInit,           // 0x35
-    WifiP2PMatch_StateRetryYesNo,               // 0x36
+    WifiP2PMatch_StateRetryYesNumber,           // 0x36
     WifiP2PMatch_StateVChatChangeYesNoInit,     // 0x37
-    WifiP2PMatch_StateVChatChangeYesNo,         // 0x38
+    WifiP2PMatch_StateVChatChangeYesNumber,     // 0x38
     WifiP2PMatch_StateDisconnectWait,           // 0x39
     WifiP2PMatch_StateDummy3A,                  // 0x3a
     WifiP2PMatch_StateDummy3B,                  // 0x3b
@@ -7018,20 +7023,20 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateWaitingFriendMenu,        // 0x40
     WifiP2PMatch_StateConnected,                // 0x41
     WifiP2PMatch_StatePlayYesNoStart,           // 0x42
-    WifiP2PMatch_StatePlayYesNo,                // 0x43
+    WifiP2PMatch_StatePlayYesNumber,            // 0x43
     WifiP2PMatch_StateGameModeMessage,          // 0x44
     WifiP2PMatch_StateGameModeMenuOpen,         // 0x45
     WifiP2PMatch_StateGameModeMenu,             // 0x46
     WifiP2PMatch_StateGameModeKeyWait,          // 0x47
-    WifiP2PMatch_StateSyncSeqWait,              // 0x48
-    WifiP2PMatch_StateSyncSeqTimingWait,        // 0x49
+    WifiP2PMatch_StateSyncSequenceWait,         // 0x48
+    WifiP2PMatch_StateSyncSequenceTimingWait,   // 0x49
     WifiP2PMatch_StateCancelReset,              // 0x4a
     WifiP2PMatch_StateAskVChat,                 // 0x4b
-    WifiP2PMatch_StateAskTVT,                   // 0x4c
+    WifiP2PMatch_StateAskXtransceiver,          // 0x4c
     WifiP2PMatch_StateAskTrade,                 // 0x4d
     WifiP2PMatch_StateBattleSetupMenuStart,     // 0x4e
     WifiP2PMatch_StateAnswerYesNoStart,         // 0x4f
-    WifiP2PMatch_StateAnswerYesNo,              // 0x50
+    WifiP2PMatch_StateAnswerYesNumber,          // 0x50
     WifiP2PMatch_StateStartGame,                // 0x51
     WifiP2PMatch_StateSendStartGame,            // 0x52
     WifiP2PMatch_StateSendCancelReset,          // 0x53
@@ -7048,7 +7053,7 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateBattleOfferShow,          // 0x5e
     WifiP2PMatch_StateUnused5F,                 // 0x5f
     WifiP2PMatch_StateBattleOfferYesNoStart,    // 0x60
-    WifiP2PMatch_StateBattleOfferYesNo,         // 0x61
+    WifiP2PMatch_StateBattleOfferYesNumber,     // 0x61
     WifiP2PMatch_StateBattleOfferCheckParty,    // 0x62
     WifiP2PMatch_StateRegulationFailParty,      // 0x63
     WifiP2PMatch_StatePartySelectStart,         // 0x64
@@ -7063,7 +7068,7 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StatePartyMenuFailEnd,         // 0x6d
     WifiP2PMatch_StatePlayAgainAsk,             // 0x6e
     WifiP2PMatch_StatePlayAgainYesNoStart,      // 0x6f
-    WifiP2PMatch_StatePlayAgainYesNo,           // 0x70
+    WifiP2PMatch_StatePlayAgainYesNumber,       // 0x70
     WifiP2PMatch_StateMessageKeyWaitToRoom,     // 0x71
     WifiP2PMatch_StateBackToRoom,               // 0x72
     WifiP2PMatch_StateGameStart,                // 0x73
@@ -7073,24 +7078,24 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateRegulationFailBattleBox,  // 0x77
     WifiP2PMatch_StateRegulationFailEnd,        // 0x78
     WifiP2PMatch_StateReturnFromGame,           // 0x79
-    WifiP2PMatch_StateBattleOfferMsgWait,       // 0x7a
+    WifiP2PMatch_StateBattleOfferMessageWait,   // 0x7a
     WifiP2PMatch_StateBattleOfferKeyWait,       // 0x7b
     WifiP2PMatch_StateBattleOfferYesNoGo,       // 0x7c
-    WifiP2PMatch_StateVChatDiffMsg,             // 0x7d
+    WifiP2PMatch_StateVChatDiffMessage,         // 0x7d
     WifiP2PMatch_StateVChatDiffYesNoStart,      // 0x7e
-    WifiP2PMatch_StateVChatDiffYesNo,           // 0x7f
+    WifiP2PMatch_StateVChatDiffYesNumber,       // 0x7f
     WifiP2PMatch_StateVChatSend,                // 0x80
     WifiP2PMatch_StateRegulationSend,           // 0x81
     WifiP2PMatch_StateRegulationSendEnd,        // 0x82
     WifiP2PMatch_StateRecruitMenuMessage,       // 0x83
-    WifiP2PMatch_StateRefusedMsg,               // 0x84
-    WifiP2PMatch_StateSendRefusedMsg,           // 0x85
-    WifiP2PMatch_StateVChatDiffNo,              // 0x86
+    WifiP2PMatch_StateRefusedMessage,           // 0x84
+    WifiP2PMatch_StateSendRefusedMessage,       // 0x85
+    WifiP2PMatch_StateVChatDiffNumber,          // 0x86
     WifiP2PMatch_StateSendConnectData,          // 0x87
     WifiP2PMatch_StateCallWait,                 // 0x88
-    WifiP2PMatch_StateCallCancelYesNo,          // 0x89
-    WifiP2PMatch_StateSendSeqTiming,            // 0x8a
-    WifiP2PMatch_StateSendSeq,                  // 0x8b
+    WifiP2PMatch_StateCallCancelYesNumber,      // 0x89
+    WifiP2PMatch_StateSendSequenceTiming,       // 0x8a
+    WifiP2PMatch_StateSendSequence,             // 0x8b
     WifiP2PMatch_StatePlayAgainKeyWait,         // 0x8c
     WifiP2PMatch_StateGoDisconnect,             // 0x8d
     WifiP2PMatch_StateDisconnectStart,          // 0x8e
@@ -7102,9 +7107,9 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateVChatEndedMessage,        // 0x94
     WifiP2PMatch_StateVChat,                    // 0x95
     WifiP2PMatch_StateTradeRefusedKeyWait,      // 0x96
-    WifiP2PMatch_StateUnableMsg,                // 0x97
+    WifiP2PMatch_StateUnableMessage,            // 0x97
     WifiP2PMatch_StatePartySendTiming,          // 0x98
-    WifiP2PMatch_StateCancelMsg,                // 0x99
+    WifiP2PMatch_StateCancelMessage,            // 0x99
     WifiP2PMatch_StateVChatStopWait,            // 0x9a
     WifiP2PMatch_StateTalkEndTiming,            // 0x9b
     WifiP2PMatch_StateTalkEndTimingWait,        // 0x9c
@@ -7112,24 +7117,24 @@ static WifiP2PMatchSeqFunc sWifiP2PMatchSeqFuncs[WIFIP2PMATCH_SEQ_MAX] = {
     WifiP2PMatch_StateRoomMessage,              // 0x9e
     WifiP2PMatch_StateVChatDisconnectTiming,    // 0x9f
     WifiP2PMatch_StateCameraNoticeYesNoStart,   // 0xa0
-    WifiP2PMatch_StateCameraNoticeYesNo,        // 0xa1
+    WifiP2PMatch_StateCameraNoticeYesNumber,    // 0xa1
     WifiP2PMatch_StateConnectFriendYesNoStart,  // 0xa2
-    WifiP2PMatch_StateConnectFriendYesNo,       // 0xa3
+    WifiP2PMatch_StateConnectFriendYesNumber,   // 0xa3
     WifiP2PMatch_StateNoCameraYesNoStart,       // 0xa4
-    WifiP2PMatch_StateNoCameraYesNo,            // 0xa5
+    WifiP2PMatch_StateNoCameraYesNumber,        // 0xa5
     WifiP2PMatch_StateAnswerNoCameraYesNoStart, // 0xa6
-    WifiP2PMatch_StateAnswerNoCameraYesNo,      // 0xa7
+    WifiP2PMatch_StateAnswerNoCameraYesNumber,  // 0xa7
     WifiP2PMatch_StateDeclineReset,             // 0xa8
-    WifiP2PMatch_StateDeclineMsg,               // 0xa9
+    WifiP2PMatch_StateDeclineMessage,           // 0xa9
     WifiP2PMatch_StateReturnYesNoStart,         // 0xaa
-    WifiP2PMatch_StateReturnYesNo,              // 0xab
+    WifiP2PMatch_StateReturnYesNumber,          // 0xab
     WifiP2PMatch_StateReturnTimingWait,         // 0xac
     WifiP2PMatch_StateRecruitStart,             // 0xad
 };
 
 static BOOL WifiP2PMatch_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     WIFIP2PMATCH_WORK *wk = work;
-    WifiP2PMatchSeqFunc func;
+    WifiP2PMatchSequenceFunction func;
     u8 letter;
     u8 shadow;
     u8 background;
@@ -7145,17 +7150,17 @@ static BOOL WifiP2PMatch_ProcMain(GameProc *proc, u32 *state, void *param, void 
             WifiP2PMatch_ChangeMyStatus(wk, WIFIP2PMATCH_STATUS_WAIT, WIFIP2PMATCH_GAMEMODE_WAIT);
             wk->friendSelected = 0;
             wk->timer = 20;
-            wk->seq = WIFIP2PMATCH_SEQ_DISCONNECT_WAIT;
+            wk->seq = WIFIP2PMATCH_SEQUENCE_DISCONNECT_WAIT;
             return FALSE;
         case DWCRAP_RESULT_FAILED:
             Wipe_SetScreenCovered(0, 0);
             Wipe_SetScreenCovered(1, 0);
-            wk->endSeq = WIFICLUB_MODE_LOGIN;
+            wk->endSequence = WIFICLUB_MODE_LOGIN;
             return TRUE;
         }
     }
     if (!GFL_NetErrCheck()) {
-        func = sWifiP2PMatchSeqFuncs[wk->seq];
+        func = sWifiP2PMatchSequenceFuncs[wk->seq];
         if (func != NULL) {
             *state = func(wk, *state);
             if (*state == WIFIP2PMATCH_PROC_END) {
@@ -7203,7 +7208,7 @@ static BOOL WifiP2PMatch_ProcExit(GameProc *proc, u32 *state, void *param, void 
     WifiP2PMatch_ClosePartyMenu(wk);
     WifiP2PMatch_GraphicExit(wk);
     parent->friendIndex = wk->friendNo;
-    parent->mode = wk->endSeq;
+    parent->mode = wk->endSequence;
     if (GFL_NetIsInitialized()) {
         parent->friendListIndex = DWCRap_GetFriendIndex();
     }

@@ -56,7 +56,7 @@ typedef struct {
     // Each friend's call counter (WIFI_STATUS_GetCallCounter) when the player last answered a call of that friend
     u8 callCounter[0x20];
     // Whether each machine of the connection uses voice chat, by net ID
-    u8 vchat[2];
+    u8 voiceChat[2];
     // The player's persistent voice chat preference
     u8 voiceChatEnabled;
     // The friend's index in the friend list, plus 1

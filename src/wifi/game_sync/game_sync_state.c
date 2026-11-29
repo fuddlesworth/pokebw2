@@ -50,37 +50,37 @@
 #include "wifi/game_sync/game_sync_download.h"
 #include "wifi/game_sync/game_sync_message.h"
 
-#define HEAPID_GSYNC 0x62
+#define HEAPID_GAME_SYNC 0x62
 
 // The kinds of file Game Sync downloads
 enum {
-    GSYNC_DOWNLOAD_CGEAR,
-    GSYNC_DOWNLOAD_MUSICAL,
-    GSYNC_DOWNLOAD_POKEDEX,
+    GAME_SYNC_DOWNLOAD_CGEAR,
+    GAME_SYNC_DOWNLOAD_MUSICAL,
+    GAME_SYNC_DOWNLOAD_POKEDEX,
 };
 
 // The header result, separate from accountInfo.status and the special create reply 2.
 enum {
-    GSYNC_RESPONSE_STATUS_OK = 0,
+    GAME_SYNC_RESPONSE_STATUS_OK = 0,
 };
 
 // The completed download kinds that index the combined-message table.
 enum {
-    GSYNC_DOWNLOAD_FLAG_CGEAR = 1,
-    GSYNC_DOWNLOAD_FLAG_MUSICAL = 2,
-    GSYNC_DOWNLOAD_FLAG_POKEDEX = 4,
+    GAME_SYNC_DOWNLOAD_FLAG_CGEAR = 1,
+    GAME_SYNC_DOWNLOAD_FLAG_MUSICAL = 2,
+    GAME_SYNC_DOWNLOAD_FLAG_POKEDEX = 4,
 };
 
 // The largest item ID the Dream World sends
-#define GSYNC_ITEM_MAX 638
+#define GAME_SYNC_ITEM_MAX 638
 
 // The sizes of the downloaded skins, before their CRC
-#define GSYNC_CGEAR_SKIN_SIZE 0x2600
-#define GSYNC_POKEDEX_SKIN_SIZE 0x6200
-#define GSYNC_MUSICAL_SIZE_MAX 0x17bf0
+#define GAME_SYNC_CGEAR_SKIN_SIZE 0x2600
+#define GAME_SYNC_POKEDEX_SKIN_SIZE 0x6200
+#define GAME_SYNC_MUSICAL_SIZE_MAX 0x17bf0
 
-typedef struct GSyncWork GSyncWork;
-typedef void (*GSyncStateFunc)(GSyncWork *wk);
+typedef struct GameSyncWork GameSyncWork;
+typedef void (*GameSyncStateFunction)(GameSyncWork *wk);
 
 // A Pokémon the Dream World sends to the Entree Forest
 typedef struct {
@@ -90,7 +90,7 @@ typedef struct {
     u8 sex;
     u8 actorType;
     u8 unk7;
-} GSyncResultPokemon;
+} GameSyncResultPokemon;
 
 // Someone the Dream World sends to the Join Avenue
 typedef struct {
@@ -104,12 +104,12 @@ typedef struct {
     u8 gender;
     u8 padding1D;
     u16 species;
-} GSyncResultPerson;
+} GameSyncResultPerson;
 
 // What the Dream World sends back with the Pokémon
 typedef struct {
     u32 id;
-    GSyncResultPokemon pokemon[10];
+    GameSyncResultPokemon pokemon[10];
     u16 levels;
     u8 padding56;
     u8 musical;
@@ -121,22 +121,22 @@ typedef struct {
     u8 itemCounts[20];
     u8 entries[5][26];
     u8 padding11A[2];
-    GSyncResultPerson people[12];
+    GameSyncResultPerson people[12];
     u8 unk29C[4];
-} GSyncResult;
+} GameSyncResult;
 
 // The server's answer: its status, and after the header the body of the request's answer
 typedef struct {
     u32 status;
     u8 padding4[0x7c];
     union {
-        GSyncResult result;
-        GSyncAccountInfo accountInfo;
+        GameSyncResult result;
+        GameSyncAccountInfo accountInfo;
         u8 sendableSpecies[0x80];
     } body;
-} GSyncResponse;
+} GameSyncResponse;
 
-struct GSyncWork {
+struct GameSyncWork {
     HeapID heapId;
     u8 request[4];
     GSyncDownload *download;
@@ -151,13 +151,13 @@ struct GSyncWork {
     GameData *gameData;
     MusicalDistWork *musical;
     void *dreamWorldCopy;
-    GSyncResult *result;
+    GameSyncResult *result;
     void *pokedexSkin;
     void *cgearSkin;
     void *auxBuffer;
     int boxTray;
     int boxPos;
-    GSyncStateFunc state;
+    GameSyncStateFunction state;
     u8 padding54[0xc];
     int timer;
     int seTimer;
@@ -184,137 +184,138 @@ struct GSyncWork {
     u8 idShown;
 };
 
-static BOOL GSync_CheckHttpStatus(GSyncWork *wk, int status);
-static BOOL GSync_IsOnline(GSyncWork *wk);
-static BOOL GSync_IsNewAccount(GSyncWork *wk);
-static BOOL GSync_HasAccountPokemon(GSyncWork *wk);
-static void GSync_SetState(GSyncWork *wk, GSyncStateFunc state);
-static void GSync_ChangeState(GSyncWork *wk, GSyncStateFunc state, int line);
-static void GSync_StateWaitFadeOut(GSyncWork *wk);
-static void GSync_StateFadeOut(GSyncWork *wk);
-static void GSync_StateWaitCleanup(GSyncWork *wk);
-static void GSync_StateErrorWait(GSyncWork *wk);
-static void GSync_StateError(GSyncWork *wk);
-static void GSync_StateEnd(GSyncWork *wk);
-static void GSync_StateWaitDownloadsShown(GSyncWork *wk);
-static void GSync_StateShowDownloads(GSyncWork *wk);
-static void GSync_StateWaitLevelUp(GSyncWork *wk);
-static void GSync_StateWaitReceived(GSyncWork *wk);
-static void GSync_OnPokemonAnimEnd(u32 param, fx32 frame);
-static void GSync_ReceivePokemon(GSyncWork *wk);
-static void GSync_StateWaitReceiveSave(GSyncWork *wk);
-static void GSync_StateWaitFinishDownload(GSyncWork *wk);
-static void GSync_StateFinishDownload(GSyncWork *wk);
-static void GSync_StateWaitReceiveSaveStart(GSyncWork *wk);
-static void GSync_StateReceive(GSyncWork *wk);
-static void GSync_StateCleanupDownload(GSyncWork *wk);
-static void GSync_StateCGearSaved(GSyncWork *wk);
-static void GSync_StateWaitCGearSave(GSyncWork *wk);
-static void GSync_StateCGearDownloaded(GSyncWork *wk);
-static void GSync_StatePokedexSaved(GSyncWork *wk);
-static void GSync_StateWaitPokedexSave(GSyncWork *wk);
-static void GSync_StatePokedexDownloaded(GSyncWork *wk);
-static void GSync_StateWaitMusicalImport(GSyncWork *wk);
-static void GSync_MusicalDownloaded(GSyncWork *wk, int size);
-static void GSync_StateWaitDownloadCleanup(GSyncWork *wk);
-static void GSync_StateDownloaded(GSyncWork *wk);
-static void GSync_StateWaitFile(GSyncWork *wk);
-static void GSync_StateGetFile(GSyncWork *wk);
-static void GSync_StateWaitFileList(GSyncWork *wk);
-static void GSync_StateGetFileList(GSyncWork *wk);
-static void GSync_StateSetAttr(GSyncWork *wk);
-static void GSync_StateStartDownload(GSyncWork *wk);
-static void GSync_StateNextDownload(GSyncWork *wk);
-static void GSync_SetEntries(DreamWorldSave *dreamWorld, GSyncResult *result);
-static BOOL GSync_SetItems(DreamWorldSave *dreamWorld, GSyncResult *result);
-static BOOL GSync_HasItems(DreamWorldSave *dreamWorld, GSyncResult *result);
-static void GSync_AddForestPokemon(GSyncWork *wk, DreamWorldSave *dreamWorld, int species, int sex, int form, int move,
-                                   int actorType);
-static void GSync_AddForestPokemonList(GSyncWork *wk, DreamWorldSave *dreamWorld, GSyncResult *result);
-static void GSync_SetFloatItems(GSyncWork *wk, GSyncResult *result);
-static void GSync_ReadResult(GSyncWork *wk, DreamWorldSave *dreamWorld, GSyncResult *result, GSyncResponse *response);
-static BOOL GSync_AreAccountItemsUnique(GSyncWork *wk);
-static void GSync_StateWaitResult(GSyncWork *wk);
-static void GSync_StateRequestResult(GSyncWork *wk);
-static void GSync_StateWaitWakeMessage(GSyncWork *wk);
-static void GSync_StateWake(GSyncWork *wk);
-static void GSync_StateWaitTooSoon(GSyncWork *wk);
-static void GSync_StateTooSoon(GSyncWork *wk);
-static void GSync_StateWaitNoRoomMessage(GSyncWork *wk);
-static void GSync_StateNoRoom(GSyncWork *wk);
-static void GSync_StateWakeAnswer(GSyncWork *wk);
-static void GSync_StateWakeAsk(GSyncWork *wk);
-static void GSync_StateWakeShow(GSyncWork *wk);
-static void GSync_StateWaitAccountMessage(GSyncWork *wk);
-static void GSync_StateShowIdNext(GSyncWork *wk);
-static void GSync_StateShowIdWait(GSyncWork *wk);
-static void GSync_StateShowId(GSyncWork *wk);
-static void GSync_StateWaitCreate(GSyncWork *wk);
-static void GSync_StateCreate(GSyncWork *wk);
-static void GSync_StateWaitNotDreamingMessage(GSyncWork *wk);
-static void GSync_StateNotDreaming(GSyncWork *wk);
-static void GSync_StateWaitDreamingNowMessage(GSyncWork *wk);
-static void GSync_StateDreamingNow(GSyncWork *wk);
-static void GSync_HandleAccount(GSyncWork *wk, u16 status, GSyncResponse *response);
-static void GSync_StateWaitAccount(GSyncWork *wk);
-static void GSync_StateRequestAccount(GSyncWork *wk);
-static void GSync_StateWaitNoPokemonMessage(GSyncWork *wk);
-static void GSync_StateNoPokemon(GSyncWork *wk);
-static void GSync_StateWaitSpeciesFlags(GSyncWork *wk);
-static void GSync_StateCheckDate(GSyncWork *wk);
-static void GSync_StateWaitSentMessage(GSyncWork *wk);
-static void GSync_StateWaitSentText(GSyncWork *wk);
-static void GSync_StateSent(GSyncWork *wk);
-static void GSync_StateWaitSendSave(GSyncWork *wk);
-static void GSync_StateSendSave(GSyncWork *wk);
-static void GSync_StateWaitUpload(GSyncWork *wk);
-static void GSync_StateUpload(GSyncWork *wk);
-static void GSync_StateSendAnimText(GSyncWork *wk);
-static void GSync_StateSendAnimLeave(GSyncWork *wk);
-static void GSync_StateSendAnimJump(GSyncWork *wk);
-static void GSync_StateSendAnimIcon(GSyncWork *wk);
-static void GSync_StateSendShowIcon(GSyncWork *wk);
-static void GSync_StateSend(GSyncWork *wk);
-static void GSync_OnDwcError(void *work, int code, int errorType, int error);
-static void GSync_RestoreDreamWorld(GSyncWork *wk);
-static BOOL GSync_PersonExists(GSyncResultPerson *person);
-static void GSync_PersonToPlayerInfo(GSyncResultPerson *person, PlayerInfo *info);
-static void GSync_AddJoinAvenuePeople(GameData *gameData, GSyncResultPerson *people, HeapID heapId);
-static BOOL GSync_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL GSync_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL GSync_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL GameSync_CheckHttpStatus(GameSyncWork *wk, int status);
+static BOOL GameSync_IsOnline(GameSyncWork *wk);
+static BOOL GameSync_IsNewAccount(GameSyncWork *wk);
+static BOOL GameSync_HasAccountPokemon(GameSyncWork *wk);
+static void GameSync_SetState(GameSyncWork *wk, GameSyncStateFunction state);
+static void GameSync_ChangeState(GameSyncWork *wk, GameSyncStateFunction state, int line);
+static void GameSync_StateWaitFadeOut(GameSyncWork *wk);
+static void GameSync_StateFadeOut(GameSyncWork *wk);
+static void GameSync_StateWaitCleanup(GameSyncWork *wk);
+static void GameSync_StateErrorWait(GameSyncWork *wk);
+static void GameSync_StateError(GameSyncWork *wk);
+static void GameSync_StateEnd(GameSyncWork *wk);
+static void GameSync_StateWaitDownloadsShown(GameSyncWork *wk);
+static void GameSync_StateShowDownloads(GameSyncWork *wk);
+static void GameSync_StateWaitLevelUp(GameSyncWork *wk);
+static void GameSync_StateWaitReceived(GameSyncWork *wk);
+static void GameSync_OnPokemonAnimEnd(u32 param, fx32 frame);
+static void GameSync_ReceivePokemon(GameSyncWork *wk);
+static void GameSync_StateWaitReceiveSave(GameSyncWork *wk);
+static void GameSync_StateWaitFinishDownload(GameSyncWork *wk);
+static void GameSync_StateFinishDownload(GameSyncWork *wk);
+static void GameSync_StateWaitReceiveSaveStart(GameSyncWork *wk);
+static void GameSync_StateReceive(GameSyncWork *wk);
+static void GameSync_StateCleanupDownload(GameSyncWork *wk);
+static void GameSync_StateCGearSaved(GameSyncWork *wk);
+static void GameSync_StateWaitCGearSave(GameSyncWork *wk);
+static void GameSync_StateCGearDownloaded(GameSyncWork *wk);
+static void GameSync_StatePokedexSaved(GameSyncWork *wk);
+static void GameSync_StateWaitPokedexSave(GameSyncWork *wk);
+static void GameSync_StatePokedexDownloaded(GameSyncWork *wk);
+static void GameSync_StateWaitMusicalImport(GameSyncWork *wk);
+static void GameSync_MusicalDownloaded(GameSyncWork *wk, int size);
+static void GameSync_StateWaitDownloadCleanup(GameSyncWork *wk);
+static void GameSync_StateDownloaded(GameSyncWork *wk);
+static void GameSync_StateWaitFile(GameSyncWork *wk);
+static void GameSync_StateGetFile(GameSyncWork *wk);
+static void GameSync_StateWaitFileList(GameSyncWork *wk);
+static void GameSync_StateGetFileList(GameSyncWork *wk);
+static void GameSync_StateSetAttribute(GameSyncWork *wk);
+static void GameSync_StateStartDownload(GameSyncWork *wk);
+static void GameSync_StateNextDownload(GameSyncWork *wk);
+static void GameSync_SetEntries(DreamWorldSave *dreamWorld, GameSyncResult *result);
+static BOOL GameSync_SetItems(DreamWorldSave *dreamWorld, GameSyncResult *result);
+static BOOL GameSync_HasItems(DreamWorldSave *dreamWorld, GameSyncResult *result);
+static void GameSync_AddForestPokemon(GameSyncWork *wk, DreamWorldSave *dreamWorld, int species, int sex, int form,
+                                      int move, int actorType);
+static void GameSync_AddForestPokemonList(GameSyncWork *wk, DreamWorldSave *dreamWorld, GameSyncResult *result);
+static void GameSync_SetFloatItems(GameSyncWork *wk, GameSyncResult *result);
+static void GameSync_ReadResult(GameSyncWork *wk, DreamWorldSave *dreamWorld, GameSyncResult *result,
+                                GameSyncResponse *response);
+static BOOL GameSync_AreAccountItemsUnique(GameSyncWork *wk);
+static void GameSync_StateWaitResult(GameSyncWork *wk);
+static void GameSync_StateRequestResult(GameSyncWork *wk);
+static void GameSync_StateWaitWakeMessage(GameSyncWork *wk);
+static void GameSync_StateWake(GameSyncWork *wk);
+static void GameSync_StateWaitTooSoon(GameSyncWork *wk);
+static void GameSync_StateTooSoon(GameSyncWork *wk);
+static void GameSync_StateWaitNoRoomMessage(GameSyncWork *wk);
+static void GameSync_StateNoRoom(GameSyncWork *wk);
+static void GameSync_StateWakeAnswer(GameSyncWork *wk);
+static void GameSync_StateWakeAsk(GameSyncWork *wk);
+static void GameSync_StateWakeShow(GameSyncWork *wk);
+static void GameSync_StateWaitAccountMessage(GameSyncWork *wk);
+static void GameSync_StateShowIdNext(GameSyncWork *wk);
+static void GameSync_StateShowIdWait(GameSyncWork *wk);
+static void GameSync_StateShowId(GameSyncWork *wk);
+static void GameSync_StateWaitCreate(GameSyncWork *wk);
+static void GameSync_StateCreate(GameSyncWork *wk);
+static void GameSync_StateWaitNotDreamingMessage(GameSyncWork *wk);
+static void GameSync_StateNotDreaming(GameSyncWork *wk);
+static void GameSync_StateWaitDreamingNowMessage(GameSyncWork *wk);
+static void GameSync_StateDreamingNow(GameSyncWork *wk);
+static void GameSync_HandleAccount(GameSyncWork *wk, u16 status, GameSyncResponse *response);
+static void GameSync_StateWaitAccount(GameSyncWork *wk);
+static void GameSync_StateRequestAccount(GameSyncWork *wk);
+static void GameSync_StateWaitNoPokemonMessage(GameSyncWork *wk);
+static void GameSync_StateNoPokemon(GameSyncWork *wk);
+static void GameSync_StateWaitSpeciesFlags(GameSyncWork *wk);
+static void GameSync_StateCheckDate(GameSyncWork *wk);
+static void GameSync_StateWaitSentMessage(GameSyncWork *wk);
+static void GameSync_StateWaitSentText(GameSyncWork *wk);
+static void GameSync_StateSent(GameSyncWork *wk);
+static void GameSync_StateWaitSendSave(GameSyncWork *wk);
+static void GameSync_StateSendSave(GameSyncWork *wk);
+static void GameSync_StateWaitUpload(GameSyncWork *wk);
+static void GameSync_StateUpload(GameSyncWork *wk);
+static void GameSync_StateSendAnimText(GameSyncWork *wk);
+static void GameSync_StateSendAnimLeave(GameSyncWork *wk);
+static void GameSync_StateSendAnimJump(GameSyncWork *wk);
+static void GameSync_StateSendAnimIcon(GameSyncWork *wk);
+static void GameSync_StateSendShowIcon(GameSyncWork *wk);
+static void GameSync_StateSend(GameSyncWork *wk);
+static void GameSync_OnDwcError(void *work, int code, int errorType, int error);
+static void GameSync_RestoreDreamWorld(GameSyncWork *wk);
+static BOOL GameSync_PersonExists(GameSyncResultPerson *person);
+static void GameSync_PersonToPlayerInfo(GameSyncResultPerson *person, PlayerInfo *info);
+static void GameSync_AddJoinAvenuePeople(GameData *gameData, GameSyncResultPerson *people, HeapID heapId);
+static BOOL GameSync_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL GameSync_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL GameSync_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 
-const GameProcFunctions GSYNC_PROC_FUNCTIONS = {
-    GSync_ProcInit,
-    GSync_ProcMain,
-    GSync_ProcExit,
+const GameProcFunctions GAME_SYNC_PROC_FUNCTIONS = {
+    GameSync_ProcInit,
+    GameSync_ProcMain,
+    GameSync_ProcExit,
 };
 
 // Returns whether the HTTP status is an error, and shows it
-static BOOL GSync_CheckHttpStatus(GSyncWork *wk, int status) {
+static BOOL GameSync_CheckHttpStatus(GameSyncWork *wk, int status) {
     switch (status) {
-    case GSYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
-        wk->error = GSYNC_ERROR_SERVICE_UNAVAILABLE;
-        GSync_ChangeState(wk, GSync_StateError, 218);
+    case GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
+        wk->error = GAME_SYNC_ERROR_SERVICE_UNAVAILABLE;
+        GameSync_ChangeState(wk, GameSync_StateError, 218);
         return TRUE;
-    case GSYNC_HTTP_STATUS_BAD_GATEWAY:
-        wk->error = GSYNC_ERROR_BAD_GATEWAY;
-        GSync_ChangeState(wk, GSync_StateError, 222);
+    case GAME_SYNC_HTTP_STATUS_BAD_GATEWAY:
+        wk->error = GAME_SYNC_ERROR_BAD_GATEWAY;
+        GameSync_ChangeState(wk, GameSync_StateError, 222);
         return TRUE;
     default:
         if (status >= 400) {
-            wk->error = GSYNC_ERROR_HTTP;
-            GSync_ChangeState(wk, GSync_StateError, 228);
+            wk->error = GAME_SYNC_ERROR_HTTP;
+            GameSync_ChangeState(wk, GameSync_StateError, 228);
             return TRUE;
         }
         return FALSE;
     }
 }
 
-static BOOL GSync_IsOnline(GSyncWork *wk) {
+static BOOL GameSync_IsOnline(GameSyncWork *wk) {
     EventGameSync *param = wk->param;
 
-    if (param->gsyncResult == GSYNC_RESULT_CONNECT) {
+    if (param->gameSyncResult == GAME_SYNC_RESULT_CONNECT) {
         return FALSE;
     }
     if (param->hasAccountInfo && param->accountInfo.status == 4) {
@@ -326,7 +327,7 @@ static BOOL GSync_IsOnline(GSyncWork *wk) {
     return FALSE;
 }
 
-static BOOL GSync_IsNewAccount(GSyncWork *wk) {
+static BOOL GameSync_IsNewAccount(GameSyncWork *wk) {
     EventGameSync *param = wk->param;
 
     if (param->hasAccountInfo && param->accountInfo.status == 0) {
@@ -335,7 +336,7 @@ static BOOL GSync_IsNewAccount(GSyncWork *wk) {
     return FALSE;
 }
 
-static BOOL GSync_HasAccountPokemon(GSyncWork *wk) {
+static BOOL GameSync_HasAccountPokemon(GameSyncWork *wk) {
     EventGameSync *param = wk->param;
 
     if (param->hasAccountInfo) {
@@ -349,104 +350,104 @@ static BOOL GSync_HasAccountPokemon(GSyncWork *wk) {
     return FALSE;
 }
 
-static void GSync_SetState(GSyncWork *wk, GSyncStateFunc state) {
+static void GameSync_SetState(GameSyncWork *wk, GameSyncStateFunction state) {
     wk->state = state;
 }
 
 // Changes the state, from a line that the debug build reported
-static void GSync_ChangeState(GSyncWork *wk, GSyncStateFunc state, int line) {
-    GSync_SetState(wk, state);
+static void GameSync_ChangeState(GameSyncWork *wk, GameSyncStateFunction state, int line) {
+    GameSync_SetState(wk, state);
 }
 
-static void GSync_StateWaitFadeOut(GSyncWork *wk) {
+static void GameSync_StateWaitFadeOut(GameSyncWork *wk) {
     if (GFL_WipeIsFinished()) {
-        GSync_ChangeState(wk, NULL, 350);
+        GameSync_ChangeState(wk, NULL, 350);
     }
 }
 
-static void GSync_StateFadeOut(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
+static void GameSync_StateFadeOut(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
-        GSync_ChangeState(wk, GSync_StateWaitFadeOut, 370);
+        GameSync_ChangeState(wk, GameSync_StateWaitFadeOut, 370);
     }
 }
 
-static void GSync_StateWaitCleanup(GSyncWork *wk) {
-    if (GSyncDownload_IsSucceeded(wk->download)) {
-        GSyncDownload_Free(wk->download);
+static void GameSync_StateWaitCleanup(GameSyncWork *wk) {
+    if (GameSyncDownload_IsSucceeded(wk->download)) {
+        GameSyncDownload_Free(wk->download);
         wk->download = NULL;
-        GSync_ChangeState(wk, GSync_StateEnd, 387);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 387);
     }
 }
 
-static void GSync_StateErrorWait(GSyncWork *wk) {
+static void GameSync_StateErrorWait(GameSyncWork *wk) {
     if (!wk->receiving && ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
         if (wk->saving) {
             GameData_CancelSave(wk->gameData);
             wk->saving = FALSE;
         }
-        GSync_RestoreDreamWorld(wk);
+        GameSync_RestoreDreamWorld(wk);
         if (wk->download != NULL) {
             // BUG: the end replaces the wait for the download's cleanup, so the proc's exit frees the download without
             // waiting for it
 #ifdef BUGFIX
-            if (GSyncDownload_Cleanup(wk->download)) {
-                GSync_ChangeState(wk, GSync_StateWaitCleanup, 408);
+            if (GameSyncDownload_Cleanup(wk->download)) {
+                GameSync_ChangeState(wk, GameSync_StateWaitCleanup, 408);
             } else {
-                GSync_ChangeState(wk, GSync_StateEnd, 410);
+                GameSync_ChangeState(wk, GameSync_StateEnd, 410);
             }
 #else
-            if (GSyncDownload_Cleanup(wk->download)) {
-                GSync_ChangeState(wk, GSync_StateWaitCleanup, 408);
+            if (GameSyncDownload_Cleanup(wk->download)) {
+                GameSync_ChangeState(wk, GameSync_StateWaitCleanup, 408);
             }
-            GSync_ChangeState(wk, GSync_StateEnd, 410);
+            GameSync_ChangeState(wk, GameSync_StateEnd, 410);
 #endif
         } else {
-            GSync_ChangeState(wk, GSync_StateEnd, 413);
+            GameSync_ChangeState(wk, GameSync_StateEnd, 413);
         }
     }
 }
 
-static void GSync_StateError(GSyncWork *wk) {
+static void GameSync_StateError(GameSyncWork *wk) {
     int msgId = wk->error + 29;
 
     if (wk->http != NULL) {
         NHttpRap_EndRequest(wk->http);
     }
-    if (wk->error == GSYNC_ERROR_DOWNLOAD) {
+    if (wk->error == GAME_SYNC_ERROR_DOWNLOAD) {
         msgId = GameSyncMenu_Text_ErrorOccurredServerPlease_5;
-    } else if (wk->error == GSYNC_ERROR_SERVICE_UNAVAILABLE) {
+    } else if (wk->error == GAME_SYNC_ERROR_SERVICE_UNAVAILABLE) {
         msgId = GameSyncMenu_Text_ServerExperiencingHighTraffic;
-    } else if (wk->error == GSYNC_ERROR_BAD_GATEWAY) {
+    } else if (wk->error == GAME_SYNC_ERROR_BAD_GATEWAY) {
         msgId = GameSyncMenu_Text_ServerUndergoingMaintenanceCan;
-    } else if (wk->error == GSYNC_ERROR_HTTP) {
+    } else if (wk->error == GAME_SYNC_ERROR_HTTP) {
         msgId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
     } else if (wk->error == 10) {
         msgId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
     } else if (wk->error <= 0 || wk->error >= 11) {
         msgId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
     }
-    GSyncMessage_ClearMessage(wk->msg);
-    GSyncDisp_DeleteActor(wk->disp, 13);
-    GSyncMessage_LoadString(wk->msg, msgId);
-    GSyncMessage_PrintInfoAt(wk->msg, 1, 16);
-    GSync_ChangeState(wk, GSync_StateErrorWait, 457);
+    GameSyncMessage_ClearMessage(wk->msg);
+    GameSyncDisplay_DeleteActor(wk->disp, 13);
+    GameSyncMessage_LoadString(wk->msg, msgId);
+    GameSyncMessage_PrintInfoAt(wk->msg, 1, 16);
+    GameSync_ChangeState(wk, GameSync_StateErrorWait, 457);
 }
 
-static void GSync_StateEnd(GSyncWork *wk) {
-    wk->param->gsyncResult = GSYNC_RESULT_DONE;
-    GSync_ChangeState(wk, GSync_StateFadeOut, 473);
+static void GameSync_StateEnd(GameSyncWork *wk) {
+    wk->param->gameSyncResult = GAME_SYNC_RESULT_DONE;
+    GameSync_ChangeState(wk, GameSync_StateFadeOut, 473);
 }
 
-static void GSync_StateWaitDownloadsShown(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitDownloadsShown(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GSync_ChangeState(wk, GSync_StateEnd, 489);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 489);
     }
 }
 
 // Shows what was downloaded: the C-Gear skin, the musical and the Pokédex skin
-static void GSync_StateShowDownloads(GSyncWork *wk) {
+static void GameSync_StateShowDownloads(GameSyncWork *wk) {
     u32 msgIds[] = { GameSyncMenu_Text_GameSync,
                      GameSyncMenu_Text_CGearSkinHas_2,
                      GameSyncMenu_Text_MusicalShowHasChanged,
@@ -457,17 +458,17 @@ static void GSync_StateShowDownloads(GSyncWork *wk) {
                      GameSyncMenu_Text_CGearSkinHas };
 
     if (wk->downloadFlags) {
-        GSyncMessage_ClearMessage(wk->msg);
-        GSyncMessage_LoadString(wk->msg, msgIds[wk->downloadFlags]);
-        GSyncMessage_PrintInfoAt(wk->msg, 1, 8);
-        GSync_ChangeState(wk, GSync_StateWaitDownloadsShown, 512);
+        GameSyncMessage_ClearMessage(wk->msg);
+        GameSyncMessage_LoadString(wk->msg, msgIds[wk->downloadFlags]);
+        GameSyncMessage_PrintInfoAt(wk->msg, 1, 8);
+        GameSync_ChangeState(wk, GameSync_StateWaitDownloadsShown, 512);
     } else {
-        GSync_ChangeState(wk, GSync_StateEnd, 515);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 515);
     }
 }
 
-static void GSync_StateWaitLevelUp(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
+static void GameSync_StateWaitLevelUp(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
         wk->wait--;
         if (wk->wait <= 0) {
             if (wk->wait == 0) {
@@ -476,40 +477,40 @@ static void GSync_StateWaitLevelUp(GSyncWork *wk) {
                 GFL_SndBGMFadeIn(6);
             }
             if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-                GSync_ChangeState(wk, GSync_StateShowDownloads, 539);
+                GameSync_ChangeState(wk, GameSync_StateShowDownloads, 539);
             }
         }
     }
 }
 
-static void GSync_StateWaitReceived(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitReceived(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
         if (wk->levels == 0) {
-            GSync_ChangeState(wk, GSync_StateShowDownloads, 551);
+            GameSync_ChangeState(wk, GameSync_StateShowDownloads, 551);
             return;
         }
-        GSyncMessage_ClearInfo(wk->msg);
-        GSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_HasGainedLevelS, wk->levels, wk->pkm);
-        GSyncMessage_PrintLoaded(wk->msg, FALSE);
+        GameSyncMessage_ClearInfo(wk->msg);
+        GameSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_HasGainedLevelS, wk->levels, wk->pkm);
+        GameSyncMessage_PrintLoaded(wk->msg, FALSE);
         GFL_SndBGMSetPaused(TRUE);
         GFL_SndBGMPush();
         GFL_SndBGMPlay(SEQ_ME_LVUP, SND_CHANNEL_MASK_ALL);
         wk->wait = 180;
-        GSync_ChangeState(wk, GSync_StateWaitLevelUp, 562);
+        GameSync_ChangeState(wk, GameSync_StateWaitLevelUp, 562);
     }
 }
 
-static void GSync_OnPokemonAnimEnd(u32 param, fx32 frame) {
-    GSyncWork *wk = (GSyncWork *)param;
+static void GameSync_OnPokemonAnimEnd(u32 param, fx32 frame) {
+    GameSyncWork *wk = (GameSyncWork *)param;
 
-    GSyncDisp_SetActorSequence(wk->disp, 0, 0);
-    GSyncDisp_CreateActor(wk->disp, 12);
-    GSyncDisp_PokeIconSequence2(wk->disp);
+    GameSyncDisplay_SetActorSequence(wk->disp, 0, 0);
+    GameSyncDisplay_CreateActor(wk->disp, 12);
+    GameSyncDisplay_PokemonIconSequence2(wk->disp);
 }
 
 // Takes the Pokémon back from the Dream World into the first free box slot, with the levels it gained
-static void GSync_ReceivePokemon(GSyncWork *wk) {
+static void GameSync_ReceivePokemon(GameSyncWork *wk) {
     DreamWorldSave *dreamWorld = getDreamWorldStuffAddress(wk->save);
 
     if (wk->pkm != NULL) {
@@ -543,7 +544,7 @@ static void GSync_ReceivePokemon(GSyncWork *wk) {
     }
 }
 
-static void GSync_StateWaitReceiveSave(GSyncWork *wk) {
+static void GameSync_StateWaitReceiveSave(GameSyncWork *wk) {
     ClActorCallback callback;
 
     getDreamWorldStuffAddress(wk->save);
@@ -552,37 +553,37 @@ static void GSync_StateWaitReceiveSave(GSyncWork *wk) {
         wk->receiving = FALSE;
         wk->busy = FALSE;
         JoinAvenue_RecordActivity(28);
-        GSyncMessage_ClearMessage(wk->msg);
-        GSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_HasWokenUp_2, 0, wk->pkm);
-        GSyncMessage_PrintInfoAt(wk->msg, 1, 4);
-        GSyncDisp_CreateActor(wk->disp, 0);
-        GSyncDisp_SetActorSequence(wk->disp, 6, 7);
-        GSyncDisp_SetActorSequence(wk->disp, 0, 1);
-        GSyncDisp_DeleteActor(wk->disp, 13);
+        GameSyncMessage_ClearMessage(wk->msg);
+        GameSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_HasWokenUp_2, 0, wk->pkm);
+        GameSyncMessage_PrintInfoAt(wk->msg, 1, 4);
+        GameSyncDisplay_CreateActor(wk->disp, 0);
+        GameSyncDisplay_SetActorSequence(wk->disp, 6, 7);
+        GameSyncDisplay_SetActorSequence(wk->disp, 0, 1);
+        GameSyncDisplay_DeleteActor(wk->disp, 13);
         callback.type = CLACT_CALLBACK_LAST_FRAME;
         callback.param = (u32)wk;
-        callback.func = GSync_OnPokemonAnimEnd;
-        GSyncDisp_SetActorCallback(wk->disp, 0, &callback);
-        GSyncDisp_StartFade(wk->disp, FALSE);
-        GSyncDisp_CreatePokeIcon(wk->disp, PokeParty_GetBoxPkm(wk->pkm), CLACT_SURFACE_MAIN);
-        GSyncDisp_PokeIconSequence1(wk->disp);
+        callback.func = GameSync_OnPokemonAnimEnd;
+        GameSyncDisplay_SetActorCallback(wk->disp, 0, &callback);
+        GameSyncDisplay_StartFade(wk->disp, FALSE);
+        GameSyncDisplay_CreatePokemonIcon(wk->disp, PokeParty_GetBoxPkm(wk->pkm), CLACT_SURFACE_MAIN);
+        GameSyncDisplay_PokemonIconSequence1(wk->disp);
         GFL_SndSEPlay(SEQ_SE_SYS_25);
-        GSync_ChangeState(wk, GSync_StateWaitReceived, 686);
+        GameSync_ChangeState(wk, GameSync_StateWaitReceived, 686);
     }
 }
 
-static void GSync_StateWaitFinishDownload(GSyncWork *wk) {
+static void GameSync_StateWaitFinishDownload(GameSyncWork *wk) {
     int status = NHttpRap_GetStatus(wk->http);
 
-    if (!GSync_CheckHttpStatus(wk, status) && NHttpRap_Poll(wk->http) == 0) {
+    if (!GameSync_CheckHttpStatus(wk, status) && NHttpRap_Poll(wk->http) == 0) {
         NHttpRap_GetAnswer(wk->http);
         getDreamWorldStuffAddress(wk->save);
         wk->busy = TRUE;
-        GSync_ChangeState(wk, GSync_StateWaitReceiveSave, 711);
+        GameSync_ChangeState(wk, GameSync_StateWaitReceiveSave, 711);
     }
 }
 
-static void GSync_StateFinishDownload(GSyncWork *wk) {
+static void GameSync_StateFinishDownload(GameSyncWork *wk) {
     if (wk->wait != 0) {
         wk->wait--;
         return;
@@ -592,317 +593,317 @@ static void GSync_StateFinishDownload(GSyncWork *wk) {
         wk->request[1] = 0;
         NHTTPSetPostDataRaw(NHttpRap_GetConnection(wk->http), wk->request, sizeof(wk->request));
         if (NHttpRap_StartRequest(wk->http) == 0) {
-            GSync_ChangeState(wk, GSync_StateWaitFinishDownload, 743);
+            GameSync_ChangeState(wk, GameSync_StateWaitFinishDownload, 743);
         }
     }
 }
 
-static void GSync_StateWaitReceiveSaveStart(GSyncWork *wk) {
+static void GameSync_StateWaitReceiveSaveStart(GameSyncWork *wk) {
     if (wk->progress < 100) {
         wk->progress++;
     }
-    GSyncDisp_SetProgress(wk->disp, wk->progress);
+    GameSyncDisplay_SetProgress(wk->disp, wk->progress);
     if (GameData_UpdateSave(wk->gameData) == SAVE_RESULT_LAST) {
         wk->wait = GFL_RandomLC(190);
-        GSync_ChangeState(wk, GSync_StateFinishDownload, 768);
+        GameSync_ChangeState(wk, GameSync_StateFinishDownload, 768);
     }
 }
 
 // Takes the Pokémon back and stores what it brought, then saves
-static void GSync_StateReceive(GSyncWork *wk) {
+static void GameSync_StateReceive(GameSyncWork *wk) {
     DreamWorldSave *dreamWorld = getDreamWorldStuffAddress(wk->save);
 
     wk->receiving = TRUE;
-    GSync_ReceivePokemon(wk);
-    if (!GSync_HasAccountPokemon(wk)) {
-        GSync_SetItems(dreamWorld, wk->result);
-        GSync_AddForestPokemonList(wk, dreamWorld, wk->result);
-        GSync_SetEntries(dreamWorld, wk->result);
+    GameSync_ReceivePokemon(wk);
+    if (!GameSync_HasAccountPokemon(wk)) {
+        GameSync_SetItems(dreamWorld, wk->result);
+        GameSync_AddForestPokemonList(wk, dreamWorld, wk->result);
+        GameSync_SetEntries(dreamWorld, wk->result);
         DreamWorldSave_SetMode(dreamWorld, wk->result->dreamWorldMode);
-        GSync_AddJoinAvenuePeople(wk->gameData, wk->result->people, wk->heapId);
+        GameSync_AddJoinAvenuePeople(wk->gameData, wk->result->people, wk->heapId);
     } else {
         int i;
-        GSyncAccountInfo *info = &wk->param->accountInfo;
+        GameSyncAccountInfo *info = &wk->param->accountInfo;
 
-        GSync_AddForestPokemon(wk, dreamWorld, info->species, info->sex, info->form, info->move, GFL_RandomLC(8));
+        GameSync_AddForestPokemon(wk, dreamWorld, info->species, info->sex, info->form, info->move, GFL_RandomLC(8));
         for (i = 0; i < 20; i++) {
             DreamWorldSave_SetItem(dreamWorld, i, info->items[i], info->itemCounts[i]);
         }
     }
     wk->saving = TRUE;
     GameData_StartSave(wk->gameData);
-    GSync_ChangeState(wk, GSync_StateWaitReceiveSaveStart, 814);
+    GameSync_ChangeState(wk, GameSync_StateWaitReceiveSaveStart, 814);
 }
 
-static void GSync_StateCleanupDownload(GSyncWork *wk) {
-    if (GSyncDownload_Cleanup(wk->download)) {
-        GSync_ChangeState(wk, GSync_StateWaitDownloadCleanup, 822);
+static void GameSync_StateCleanupDownload(GameSyncWork *wk) {
+    if (GameSyncDownload_Cleanup(wk->download)) {
+        GameSync_ChangeState(wk, GameSync_StateWaitDownloadCleanup, 822);
         return;
     }
-    wk->error = GSYNC_ERROR_DOWNLOAD;
-    GSync_ChangeState(wk, GSync_StateError, 826);
+    wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+    GameSync_ChangeState(wk, GameSync_StateError, 826);
 }
 
-static void GSync_StateCGearSaved(GSyncWork *wk) {
+static void GameSync_StateCGearSaved(GameSyncWork *wk) {
     wk->getCGear = FALSE;
     GFL_HeapFree(wk->cgearSkin);
     wk->busy = FALSE;
     wk->cgearSkin = NULL;
-    GSync_ChangeState(wk, GSync_StateCleanupDownload, 837);
+    GameSync_ChangeState(wk, GameSync_StateCleanupDownload, 837);
 }
 
-static void GSync_StateWaitCGearSave(GSyncWork *wk) {
+static void GameSync_StateWaitCGearSave(GameSyncWork *wk) {
     SaveControl *save = GameData_GetSaveControl(wk->gameData);
 
     if (GameData_UpdateSaveBlock(wk->gameData, SAVE_EXTRA_ID_CGEAR_PICTURE) == SAVE_RESULT_OK) {
         freeIntermediateSaveExtraBlksAfterLoad2(save, SAVE_EXTRA_ID_CGEAR_PICTURE);
         CGearSettings_SetSkinValid(CGearSettings_GetFromSave(save), TRUE);
-        GSync_ChangeState(wk, GSync_StateCGearSaved, 848);
+        GameSync_ChangeState(wk, GameSync_StateCGearSaved, 848);
     }
 }
 
-static void GSync_StateCGearDownloaded(GSyncWork *wk) {
+static void GameSync_StateCGearDownloaded(GameSyncWork *wk) {
     SaveControl *save = GameData_GetSaveControl(wk->gameData);
-    u8 *buffer = GSyncDownload_GetBuffer(wk->download);
-    u16 crc = getCRC16(buffer, GSYNC_CGEAR_SKIN_SIZE);
+    u8 *buffer = GameSyncDownload_GetBuffer(wk->download);
+    u16 crc = getCRC16(buffer, GAME_SYNC_CGEAR_SKIN_SIZE);
     u8 *skin;
 
-    if (crc != *(u16 *)(buffer + GSYNC_CGEAR_SKIN_SIZE)) {
-        wk->error = GSYNC_ERROR_DOWNLOAD;
-        GSync_ChangeState(wk, GSync_StateError, 866);
+    if (crc != *(u16 *)(buffer + GAME_SYNC_CGEAR_SKIN_SIZE)) {
+        wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+        GameSync_ChangeState(wk, GameSync_StateError, 866);
         return;
     }
     wk->busy = TRUE;
     skin = GFL_HeapAllocate(wk->heapId, 0x2800, FALSE, "gsync_state.c", 871);
     wk->cgearSkin = skin;
     SaveControl_LoadExtraBlock(save, SAVE_EXTRA_ID_CGEAR_PICTURE, wk->heapId, skin, 0x2800);
-    MI_CpuCopy8(buffer, skin, GSYNC_CGEAR_SKIN_SIZE);
+    MI_CpuCopy8(buffer, skin, GAME_SYNC_CGEAR_SKIN_SIZE);
     CGearSettings_SetSkinCrc(CGearSettings_GetFromSave(save), crc);
     GameData_StartSaveBlock(wk->gameData, SAVE_EXTRA_ID_CGEAR_PICTURE);
-    GSync_ChangeState(wk, GSync_StateWaitCGearSave, 882);
+    GameSync_ChangeState(wk, GameSync_StateWaitCGearSave, 882);
 }
 
-static void GSync_StatePokedexSaved(GSyncWork *wk) {
+static void GameSync_StatePokedexSaved(GameSyncWork *wk) {
     wk->getPokedex = FALSE;
     GFL_HeapFree(wk->pokedexSkin);
     wk->busy = FALSE;
     wk->pokedexSkin = NULL;
-    GSync_ChangeState(wk, GSync_StateCleanupDownload, 893);
+    GameSync_ChangeState(wk, GameSync_StateCleanupDownload, 893);
 }
 
-static void GSync_StateWaitPokedexSave(GSyncWork *wk) {
+static void GameSync_StateWaitPokedexSave(GameSyncWork *wk) {
     SaveControl *save = GameData_GetSaveControl(wk->gameData);
 
     if (GameData_UpdateSaveBlock(wk->gameData, SAVE_EXTRA_ID_POKEDEX_SKIN) == SAVE_RESULT_OK) {
         freeIntermediateSaveExtraBlksAfterLoad2(save, SAVE_EXTRA_ID_POKEDEX_SKIN);
-        GSync_ChangeState(wk, GSync_StatePokedexSaved, 903);
+        GameSync_ChangeState(wk, GameSync_StatePokedexSaved, 903);
     }
 }
 
-static void GSync_StatePokedexDownloaded(GSyncWork *wk) {
+static void GameSync_StatePokedexDownloaded(GameSyncWork *wk) {
     SaveControl *save = GameData_GetSaveControl(wk->gameData);
-    u8 *buffer = GSyncDownload_GetBuffer(wk->download);
-    u16 crc = getCRC16(buffer, GSYNC_POKEDEX_SKIN_SIZE);
+    u8 *buffer = GameSyncDownload_GetBuffer(wk->download);
+    u16 crc = getCRC16(buffer, GAME_SYNC_POKEDEX_SKIN_SIZE);
 
-    if (crc != *(u16 *)(buffer + GSYNC_POKEDEX_SKIN_SIZE)) {
-        wk->error = GSYNC_ERROR_DOWNLOAD;
-        GSync_ChangeState(wk, GSync_StateError, 917);
+    if (crc != *(u16 *)(buffer + GAME_SYNC_POKEDEX_SKIN_SIZE)) {
+        wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+        GameSync_ChangeState(wk, GameSync_StateError, 917);
         return;
     }
     wk->busy = TRUE;
     wk->pokedexSkin = GFL_HeapAllocate(wk->heapId, 0x6800, FALSE, "gsync_state.c", 922);
     SaveControl_LoadExtraBlock(save, SAVE_EXTRA_ID_POKEDEX_SKIN, wk->heapId, wk->pokedexSkin, 0x6800);
-    MI_CpuCopy8(buffer, wk->pokedexSkin, GSYNC_POKEDEX_SKIN_SIZE);
+    MI_CpuCopy8(buffer, wk->pokedexSkin, GAME_SYNC_POKEDEX_SKIN_SIZE);
     PokedexSkinSave_SetValid(wk->pokedexSkin, TRUE);
     GameData_StartSaveBlock(wk->gameData, SAVE_EXTRA_ID_POKEDEX_SKIN);
-    GSync_ChangeState(wk, GSync_StateWaitPokedexSave, 928);
+    GameSync_ChangeState(wk, GameSync_StateWaitPokedexSave, 928);
 }
 
-static void GSync_StateWaitMusicalImport(GSyncWork *wk) {
+static void GameSync_StateWaitMusicalImport(GameSyncWork *wk) {
     if (MusicalDist_WriteStep(wk->musical)) {
         wk->busy = FALSE;
         wk->musical = NULL;
-        GSync_ChangeState(wk, GSync_StateCleanupDownload, 939);
+        GameSync_ChangeState(wk, GameSync_StateCleanupDownload, 939);
     }
 }
 
 // Checks the musical's CRC, after it at the end of the file, and imports it
-static void GSync_MusicalDownloaded(GSyncWork *wk, int size) {
+static void GameSync_MusicalDownloaded(GameSyncWork *wk, int size) {
     u16 *buffer;
     int crcIndex;
     u16 crc;
 
     wk->getMusical = FALSE;
-    buffer = GSyncDownload_GetBuffer(wk->download);
+    buffer = GameSyncDownload_GetBuffer(wk->download);
     crcIndex = size / 2;
-    if (size > GSYNC_MUSICAL_SIZE_MAX) {
-        wk->error = GSYNC_ERROR_DOWNLOAD;
-        GSync_ChangeState(wk, GSync_StateError, 956);
+    if (size > GAME_SYNC_MUSICAL_SIZE_MAX) {
+        wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+        GameSync_ChangeState(wk, GameSync_StateError, 956);
         return;
     }
     crc = getCRC16(buffer, size);
     if (crc != buffer[crcIndex]) {
-        wk->error = GSYNC_ERROR_DOWNLOAD;
-        GSync_ChangeState(wk, GSync_StateError, 962);
+        wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+        GameSync_ChangeState(wk, GameSync_StateError, 962);
         return;
     }
     wk->busy = TRUE;
     wk->musical = MusicalDist_StartWrite(wk->gameData, buffer, size, wk->heapId);
-    GSync_ChangeState(wk, GSync_StateWaitMusicalImport, 968);
+    GameSync_ChangeState(wk, GameSync_StateWaitMusicalImport, 968);
 }
 
-static void GSync_StateWaitDownloadCleanup(GSyncWork *wk) {
-    if (GSyncDownload_IsSucceeded(wk->download)) {
-        if (GSyncDownload_IsFailed(wk->download)) {
-            wk->error = GSYNC_ERROR_DOWNLOAD;
-            GSync_ChangeState(wk, GSync_StateError, 981);
+static void GameSync_StateWaitDownloadCleanup(GameSyncWork *wk) {
+    if (GameSyncDownload_IsSucceeded(wk->download)) {
+        if (GameSyncDownload_IsFailed(wk->download)) {
+            wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+            GameSync_ChangeState(wk, GameSync_StateError, 981);
             return;
         }
-        GSyncDownload_Free(wk->download);
+        GameSyncDownload_Free(wk->download);
         wk->download = NULL;
         if (wk->progress < 100) {
             wk->progress += 10;
         }
-        GSyncDisp_SetProgress(wk->disp, wk->progress);
-        GSync_ChangeState(wk, GSync_StateNextDownload, 994);
+        GameSyncDisplay_SetProgress(wk->disp, wk->progress);
+        GameSync_ChangeState(wk, GameSync_StateNextDownload, 994);
     }
 }
 
-static void GSync_StateDownloaded(GSyncWork *wk) {
+static void GameSync_StateDownloaded(GameSyncWork *wk) {
     switch (wk->downloadKind) {
-    case GSYNC_DOWNLOAD_CGEAR:
-        GSync_ChangeState(wk, GSync_StateCGearDownloaded, 1002);
+    case GAME_SYNC_DOWNLOAD_CGEAR:
+        GameSync_ChangeState(wk, GameSync_StateCGearDownloaded, 1002);
         break;
-    case GSYNC_DOWNLOAD_MUSICAL:
-        GSync_MusicalDownloaded(wk, GSyncDownload_GetFileSize(wk->download) - 2);
+    case GAME_SYNC_DOWNLOAD_MUSICAL:
+        GameSync_MusicalDownloaded(wk, GameSyncDownload_GetFileSize(wk->download) - 2);
         break;
-    case GSYNC_DOWNLOAD_POKEDEX:
-        GSync_ChangeState(wk, GSync_StatePokedexDownloaded, 1010);
+    case GAME_SYNC_DOWNLOAD_POKEDEX:
+        GameSync_ChangeState(wk, GameSync_StatePokedexDownloaded, 1010);
         break;
     }
 }
 
-static void GSync_StateWaitFile(GSyncWork *wk) {
-    if (GSyncDownload_IsFailed(wk->download)) {
-        wk->error = GSYNC_ERROR_DOWNLOAD;
-        GSync_ChangeState(wk, GSync_StateError, 1022);
+static void GameSync_StateWaitFile(GameSyncWork *wk) {
+    if (GameSyncDownload_IsFailed(wk->download)) {
+        wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+        GameSync_ChangeState(wk, GameSync_StateError, 1022);
         return;
     }
-    if (GSyncDownload_IsSucceeded(wk->download)) {
-        GSyncDownload_ResetTimer(wk->download);
-        GSync_ChangeState(wk, GSync_StateDownloaded, 1033);
+    if (GameSyncDownload_IsSucceeded(wk->download)) {
+        GameSyncDownload_ResetTimer(wk->download);
+        GameSync_ChangeState(wk, GameSync_StateDownloaded, 1033);
     }
 }
 
-static void GSync_StateGetFile(GSyncWork *wk) {
-    if (GSyncDownload_GetFile(wk->download)) {
-        GSync_ChangeState(wk, GSync_StateWaitFile, 1042);
+static void GameSync_StateGetFile(GameSyncWork *wk) {
+    if (GameSyncDownload_GetFile(wk->download)) {
+        GameSync_ChangeState(wk, GameSync_StateWaitFile, 1042);
         return;
     }
-    wk->error = GSYNC_ERROR_DOWNLOAD;
-    GSync_ChangeState(wk, GSync_StateError, 1046);
+    wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+    GameSync_ChangeState(wk, GameSync_StateError, 1046);
 }
 
-static void GSync_StateWaitFileList(GSyncWork *wk) {
-    if (GSyncDownload_IsFailed(wk->download)) {
-        wk->error = GSYNC_ERROR_DOWNLOAD;
-        GSync_ChangeState(wk, GSync_StateError, 1055);
+static void GameSync_StateWaitFileList(GameSyncWork *wk) {
+    if (GameSyncDownload_IsFailed(wk->download)) {
+        wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+        GameSync_ChangeState(wk, GameSync_StateError, 1055);
         return;
     }
-    if (GSyncDownload_IsSucceeded(wk->download)) {
-        if (GSyncDownload_GetFileSize(wk->download) == 0) {
-            wk->error = GSYNC_ERROR_DOWNLOAD;
-            GSync_ChangeState(wk, GSync_StateError, 1064);
+    if (GameSyncDownload_IsSucceeded(wk->download)) {
+        if (GameSyncDownload_GetFileSize(wk->download) == 0) {
+            wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+            GameSync_ChangeState(wk, GameSync_StateError, 1064);
             return;
         }
-        GSyncDownload_ResetTimer(wk->download);
-        GSync_ChangeState(wk, GSync_StateGetFile, 1070);
+        GameSyncDownload_ResetTimer(wk->download);
+        GameSync_ChangeState(wk, GameSync_StateGetFile, 1070);
     }
 }
 
-static void GSync_StateGetFileList(GSyncWork *wk) {
-    if (GSyncDownload_GetFileList(wk->download)) {
-        GSync_ChangeState(wk, GSync_StateWaitFileList, 1078);
+static void GameSync_StateGetFileList(GameSyncWork *wk) {
+    if (GameSyncDownload_GetFileList(wk->download)) {
+        GameSync_ChangeState(wk, GameSync_StateWaitFileList, 1078);
         return;
     }
-    wk->error = GSYNC_ERROR_DOWNLOAD;
-    GSync_ChangeState(wk, GSync_StateError, 1082);
+    wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+    GameSync_ChangeState(wk, GameSync_StateError, 1082);
 }
 
-static void GSync_StateSetAttr(GSyncWork *wk) {
-    if (GSyncDownload_IsSucceeded(wk->download)) {
-        if (GSyncDownload_IsFailed(wk->download)) {
-            wk->error = GSYNC_ERROR_DOWNLOAD;
-            GSync_ChangeState(wk, GSync_StateError, 1093);
+static void GameSync_StateSetAttribute(GameSyncWork *wk) {
+    if (GameSyncDownload_IsSucceeded(wk->download)) {
+        if (GameSyncDownload_IsFailed(wk->download)) {
+            wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+            GameSync_ChangeState(wk, GameSync_StateError, 1093);
             return;
         }
         switch (wk->downloadKind) {
-        case GSYNC_DOWNLOAD_CGEAR:
-            if (GSyncDownload_SetAttr(wk->download, "CGEAR2_E", wk->getCGear)) {
-                GSync_ChangeState(wk, GSync_StateGetFileList, 1100);
+        case GAME_SYNC_DOWNLOAD_CGEAR:
+            if (GameSyncDownload_SetAttribute(wk->download, "CGEAR2_E", wk->getCGear)) {
+                GameSync_ChangeState(wk, GameSync_StateGetFileList, 1100);
                 return;
             }
-            wk->error = GSYNC_ERROR_DOWNLOAD;
-            GSync_ChangeState(wk, GSync_StateError, 1104);
+            wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+            GameSync_ChangeState(wk, GameSync_StateError, 1104);
             return;
-        case GSYNC_DOWNLOAD_MUSICAL:
-            if (GSyncDownload_SetAttr(wk->download, "MUSICAL_E", wk->getMusical)) {
-                GSync_ChangeState(wk, GSync_StateGetFileList, 1109);
+        case GAME_SYNC_DOWNLOAD_MUSICAL:
+            if (GameSyncDownload_SetAttribute(wk->download, "MUSICAL_E", wk->getMusical)) {
+                GameSync_ChangeState(wk, GameSync_StateGetFileList, 1109);
                 return;
             }
-            wk->error = GSYNC_ERROR_DOWNLOAD;
-            GSync_ChangeState(wk, GSync_StateError, 1113);
+            wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+            GameSync_ChangeState(wk, GameSync_StateError, 1113);
             return;
-        case GSYNC_DOWNLOAD_POKEDEX:
-            if (GSyncDownload_SetAttr(wk->download, "ZUKAN_E", wk->getPokedex)) {
-                GSync_ChangeState(wk, GSync_StateGetFileList, 1118);
+        case GAME_SYNC_DOWNLOAD_POKEDEX:
+            if (GameSyncDownload_SetAttribute(wk->download, "ZUKAN_E", wk->getPokedex)) {
+                GameSync_ChangeState(wk, GameSync_StateGetFileList, 1118);
                 return;
             }
-            wk->error = GSYNC_ERROR_DOWNLOAD;
-            GSync_ChangeState(wk, GSync_StateError, 1122);
+            wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+            GameSync_ChangeState(wk, GameSync_StateError, 1122);
             return;
         }
     }
 }
 
-static void GSync_StateStartDownload(GSyncWork *wk) {
+static void GameSync_StateStartDownload(GameSyncWork *wk) {
     switch (wk->downloadKind) {
-    case GSYNC_DOWNLOAD_CGEAR:
-        wk->download = GSyncDownload_Create(wk->heapId, CGearPictureSave_GetSize() + 4);
+    case GAME_SYNC_DOWNLOAD_CGEAR:
+        wk->download = GameSyncDownload_Create(wk->heapId, CGearPictureSave_GetSize() + 4);
         break;
-    case GSYNC_DOWNLOAD_MUSICAL:
-        wk->download = GSyncDownload_Create(wk->heapId, 0x20000);
+    case GAME_SYNC_DOWNLOAD_MUSICAL:
+        wk->download = GameSyncDownload_Create(wk->heapId, 0x20000);
         break;
-    case GSYNC_DOWNLOAD_POKEDEX:
-        wk->download = GSyncDownload_Create(wk->heapId, PokedexSkinSave_GetSize() + 4);
+    case GAME_SYNC_DOWNLOAD_POKEDEX:
+        wk->download = GameSyncDownload_Create(wk->heapId, PokedexSkinSave_GetSize() + 4);
         break;
     }
-    if (GSyncDownload_Init(wk->download)) {
-        GSync_ChangeState(wk, GSync_StateSetAttr, 1149);
+    if (GameSyncDownload_Init(wk->download)) {
+        GameSync_ChangeState(wk, GameSync_StateSetAttribute, 1149);
         return;
     }
-    wk->error = GSYNC_ERROR_DOWNLOAD;
-    GSync_ChangeState(wk, GSync_StateError, 1153);
+    wk->error = GAME_SYNC_ERROR_DOWNLOAD;
+    GameSync_ChangeState(wk, GameSync_StateError, 1153);
 }
 
 // Downloads the next of the files the Dream World sent, or takes the Pokémon back once they are done
-static void GSync_StateNextDownload(GSyncWork *wk) {
+static void GameSync_StateNextDownload(GameSyncWork *wk) {
     if (wk->getCGear) {
-        wk->downloadKind = GSYNC_DOWNLOAD_CGEAR;
-        GSync_ChangeState(wk, GSync_StateStartDownload, 1162);
+        wk->downloadKind = GAME_SYNC_DOWNLOAD_CGEAR;
+        GameSync_ChangeState(wk, GameSync_StateStartDownload, 1162);
     } else if (wk->getMusical) {
-        wk->downloadKind = GSYNC_DOWNLOAD_MUSICAL;
-        GSync_ChangeState(wk, GSync_StateStartDownload, 1167);
+        wk->downloadKind = GAME_SYNC_DOWNLOAD_MUSICAL;
+        GameSync_ChangeState(wk, GameSync_StateStartDownload, 1167);
     } else if (wk->getPokedex) {
-        wk->downloadKind = GSYNC_DOWNLOAD_POKEDEX;
-        GSync_ChangeState(wk, GSync_StateStartDownload, 1172);
+        wk->downloadKind = GAME_SYNC_DOWNLOAD_POKEDEX;
+        GameSync_ChangeState(wk, GameSync_StateStartDownload, 1172);
     } else {
-        GSync_ChangeState(wk, GSync_StateReceive, 1175);
+        GameSync_ChangeState(wk, GameSync_StateReceive, 1175);
     }
 }
 
 // Stores the result's entries, if they changed
-static void GSync_SetEntries(DreamWorldSave *dreamWorld, GSyncResult *result) {
+static void GameSync_SetEntries(DreamWorldSave *dreamWorld, GameSyncResult *result) {
     BOOL changed = FALSE;
     int i;
 
@@ -921,14 +922,14 @@ static void GSync_SetEntries(DreamWorldSave *dreamWorld, GSyncResult *result) {
     }
 }
 
-static BOOL GSync_SetItems(DreamWorldSave *dreamWorld, GSyncResult *result) {
+static BOOL GameSync_SetItems(DreamWorldSave *dreamWorld, GameSyncResult *result) {
     BOOL any = FALSE;
     int i;
 
     for (i = 0; i < 20; i++) {
         u16 item = result->items[i];
 
-        if (item != ITEM_NONE && item <= GSYNC_ITEM_MAX) {
+        if (item != ITEM_NONE && item <= GAME_SYNC_ITEM_MAX) {
             DreamWorldSave_SetItem(dreamWorld, i, item, result->itemCounts[i]);
             any = TRUE;
         }
@@ -936,14 +937,14 @@ static BOOL GSync_SetItems(DreamWorldSave *dreamWorld, GSyncResult *result) {
     return any;
 }
 
-static BOOL GSync_HasItems(DreamWorldSave *dreamWorld, GSyncResult *result) {
+static BOOL GameSync_HasItems(DreamWorldSave *dreamWorld, GameSyncResult *result) {
     BOOL any = FALSE;
     int i;
 
     for (i = 0; i < 20; i++) {
         u16 item = result->items[i];
 
-        if (item != ITEM_NONE && item <= GSYNC_ITEM_MAX) {
+        if (item != ITEM_NONE && item <= GAME_SYNC_ITEM_MAX) {
             any = TRUE;
         }
     }
@@ -951,8 +952,8 @@ static BOOL GSync_HasItems(DreamWorldSave *dreamWorld, GSyncResult *result) {
 }
 
 // Puts a Pokémon from the Dream World in the Entree Forest, if it has an overworld model
-static void GSync_AddForestPokemon(GSyncWork *wk, DreamWorldSave *dreamWorld, int species, int sex, int form, int move,
-                                   int actorType) {
+static void GameSync_AddForestPokemon(GameSyncWork *wk, DreamWorldSave *dreamWorld, int species, int sex, int form,
+                                      int move, int actorType) {
     u8 forestActorType = actorType;
 
     if (species != SPECIES_NONE && species <= SPECIES_GENESECT) {
@@ -991,36 +992,37 @@ static void GSync_AddForestPokemon(GSyncWork *wk, DreamWorldSave *dreamWorld, in
     }
 }
 
-static void GSync_AddForestPokemonList(GSyncWork *wk, DreamWorldSave *dreamWorld, GSyncResult *result) {
+static void GameSync_AddForestPokemonList(GameSyncWork *wk, DreamWorldSave *dreamWorld, GameSyncResult *result) {
     int i;
 
     for (i = 0; i < 10; i++) {
         if (result->pokemon[i].species == SPECIES_NONE) {
             break;
         }
-        GSync_AddForestPokemon(wk, dreamWorld, result->pokemon[i].species, result->pokemon[i].sex,
-                               result->pokemon[i].form, result->pokemon[i].move, result->pokemon[i].actorType);
+        GameSync_AddForestPokemon(wk, dreamWorld, result->pokemon[i].species, result->pokemon[i].sex,
+                                  result->pokemon[i].form, result->pokemon[i].move, result->pokemon[i].actorType);
     }
 }
 
-static void GSync_SetFloatItems(GSyncWork *wk, GSyncResult *result) {
+static void GameSync_SetFloatItems(GameSyncWork *wk, GameSyncResult *result) {
     int i;
 
     for (i = 0; i < 20; i++) {
         u16 item = result->items[i];
 
-        if (item != ITEM_NONE && result->itemCounts[i] != 0 && item <= GSYNC_ITEM_MAX) {
-            GSyncDisp_SetFloatItem(wk->disp, i, item);
+        if (item != ITEM_NONE && result->itemCounts[i] != 0 && item <= GAME_SYNC_ITEM_MAX) {
+            GameSyncDisplay_SetFloatItem(wk->disp, i, item);
         }
     }
 }
 
-static void GSync_ReadResult(GSyncWork *wk, DreamWorldSave *dreamWorld, GSyncResult *result, GSyncResponse *response) {
+static void GameSync_ReadResult(GameSyncWork *wk, DreamWorldSave *dreamWorld, GameSyncResult *result,
+                                GameSyncResponse *response) {
     int i;
 
-    if (response->status != GSYNC_RESPONSE_STATUS_OK) {
+    if (response->status != GAME_SYNC_RESPONSE_STATUS_OK) {
         wk->error = response->status;
-        GSync_ChangeState(wk, GSync_StateError, 1323);
+        GameSync_ChangeState(wk, GameSync_StateError, 1323);
         return;
     }
     if (!result->skipUpdate && result->id != DreamWorldSave_GetLastResultID(dreamWorld)) {
@@ -1030,34 +1032,35 @@ static void GSync_ReadResult(GSyncWork *wk, DreamWorldSave *dreamWorld, GSyncRes
         wk->getPokedex = result->dex;
         wk->levels = result->levels;
         if (wk->getCGear) {
-            wk->downloadFlags |= GSYNC_DOWNLOAD_FLAG_CGEAR;
+            wk->downloadFlags |= GAME_SYNC_DOWNLOAD_FLAG_CGEAR;
         }
         if (wk->getMusical) {
-            wk->downloadFlags |= GSYNC_DOWNLOAD_FLAG_MUSICAL;
+            wk->downloadFlags |= GAME_SYNC_DOWNLOAD_FLAG_MUSICAL;
         }
         if (wk->getPokedex) {
-            wk->downloadFlags |= GSYNC_DOWNLOAD_FLAG_POKEDEX;
+            wk->downloadFlags |= GAME_SYNC_DOWNLOAD_FLAG_POKEDEX;
         }
         for (i = 0; i < 10; i++) {
             if (result->pokemon[i].species == SPECIES_NONE) {
                 break;
             }
-            GSyncDisp_SetFloatPokemon(wk->disp, i + GSYNC_DISP_FLOAT_ITEM_COUNT, result->pokemon[i].species,
-                                      result->pokemon[i].form, result->pokemon[i].sex);
+            GameSyncDisplay_SetFloatPokemon(wk->disp, i + GAME_SYNC_DISPLAY_FLOAT_ITEM_COUNT,
+                                            result->pokemon[i].species, result->pokemon[i].form,
+                                            result->pokemon[i].sex);
         }
-        wk->hasItems = GSync_HasItems(dreamWorld, result);
-        GSync_SetFloatItems(wk, result);
-        GSyncDisp_LoadFloatGraphics(wk->disp);
+        wk->hasItems = GameSync_HasItems(dreamWorld, result);
+        GameSync_SetFloatItems(wk, result);
+        GameSyncDisplay_LoadFloatGraphics(wk->disp);
     } else {
         wk->hasItems = FALSE;
     }
-    GSync_StateNextDownload(wk);
+    GameSync_StateNextDownload(wk);
 }
 
-static BOOL GSync_AreAccountItemsUnique(GSyncWork *wk) {
+static BOOL GameSync_AreAccountItemsUnique(GameSyncWork *wk) {
     int i;
     int j;
-    GSyncAccountInfo *info;
+    GameSyncAccountInfo *info;
 
     getDreamWorldStuffAddress(wk->save);
     info = &wk->param->accountInfo;
@@ -1071,20 +1074,20 @@ static BOOL GSync_AreAccountItemsUnique(GSyncWork *wk) {
     return TRUE;
 }
 
-static void GSync_StateWaitResult(GSyncWork *wk) {
-    if (GSync_IsOnline(wk) && !GSync_HasAccountPokemon(wk)) {
+static void GameSync_StateWaitResult(GameSyncWork *wk) {
+    if (GameSync_IsOnline(wk) && !GameSync_HasAccountPokemon(wk)) {
         if (wk->progress < 30) {
             wk->progress++;
         }
-        GSyncDisp_SetProgress(wk->disp, wk->progress);
-        if (!GSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
-            GSyncResponse *response = NHttpRap_GetAnswer(wk->http);
+        GameSyncDisplay_SetProgress(wk->disp, wk->progress);
+        if (!GameSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
+            GameSyncResponse *response = NHttpRap_GetAnswer(wk->http);
             DreamWorldSave *dreamWorld = getDreamWorldStuffAddress(wk->save);
-            GSyncResult *result = &response->body.result;
+            GameSyncResult *result = &response->body.result;
 
-            wk->result = GFL_HeapAllocate(wk->heapId, sizeof(GSyncResult), TRUE, "gsync_state.c", 1438);
-            MI_CpuCopy8(result, wk->result, sizeof(GSyncResult));
-            GSync_ReadResult(wk, dreamWorld, result, response);
+            wk->result = GFL_HeapAllocate(wk->heapId, sizeof(GameSyncResult), TRUE, "gsync_state.c", 1438);
+            MI_CpuCopy8(result, wk->result, sizeof(GameSyncResult));
+            GameSync_ReadResult(wk, dreamWorld, result, response);
         }
         return;
     }
@@ -1093,93 +1096,93 @@ static void GSync_StateWaitResult(GSyncWork *wk) {
         wk->progress++;
     }
     if (wk->frames == 360) {
-        GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_MustSetUpGame);
-        GSyncMessage_PrintInfo(wk->msg);
+        GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_MustSetUpGame);
+        GameSyncMessage_PrintInfo(wk->msg);
     } else if (wk->frames == 720) {
-        GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_PleaseReadInstructionBooklet);
-        GSyncMessage_PrintInfo(wk->msg);
+        GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_PleaseReadInstructionBooklet);
+        GameSyncMessage_PrintInfo(wk->msg);
     } else if (wk->frames == 1080) {
-        if (GSync_IsNewAccount(wk)) {
-            GSyncMessage_ClearInfo(wk->msg);
+        if (GameSync_IsNewAccount(wk)) {
+            GameSyncMessage_ClearInfo(wk->msg);
         }
-        if (GSync_AreAccountItemsUnique(wk)) {
-            GSync_ChangeState(wk, GSync_StateReceive, 1463);
+        if (GameSync_AreAccountItemsUnique(wk)) {
+            GameSync_ChangeState(wk, GameSync_StateReceive, 1463);
         } else {
             wk->error = 9;
-            GSync_ChangeState(wk, GSync_StateError, 1468);
+            GameSync_ChangeState(wk, GameSync_StateError, 1468);
         }
     }
-    GSyncDisp_SetProgress(wk->disp, wk->progress);
+    GameSyncDisplay_SetProgress(wk->disp, wk->progress);
 }
 
-static void GSync_StateRequestResult(GSyncWork *wk) {
-    if (GSync_IsOnline(wk) && !GSync_HasAccountPokemon(wk)) {
+static void GameSync_StateRequestResult(GameSyncWork *wk) {
+    if (GameSync_IsOnline(wk) && !GameSync_HasAccountPokemon(wk)) {
         if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_SAVEDATA_DOWNLOAD, wk->http) &&
             NHttpRap_StartRequest(wk->http) == 0) {
-            GSync_ChangeState(wk, GSync_StateWaitResult, 1480);
+            GameSync_ChangeState(wk, GameSync_StateWaitResult, 1480);
         }
         return;
     }
-    if (GSync_IsNewAccount(wk)) {
+    if (GameSync_IsNewAccount(wk)) {
         wk->frames = 0;
-        GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_CanLetPokemonPlay);
-        GSyncMessage_PrintInfo(wk->msg);
+        GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_CanLetPokemonPlay);
+        GameSyncMessage_PrintInfo(wk->msg);
     } else {
         wk->frames = 1070;
     }
-    GSync_ChangeState(wk, GSync_StateWaitResult, 1493);
+    GameSync_ChangeState(wk, GameSync_StateWaitResult, 1493);
 }
 
-static void GSync_StateWaitWakeMessage(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSync_ChangeState(wk, GSync_StateRequestResult, 1502);
+static void GameSync_StateWaitWakeMessage(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSync_ChangeState(wk, GameSync_StateRequestResult, 1502);
     }
 }
 
-static void GSync_StateWake(GSyncWork *wk) {
-    GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonBeingWokenUp);
-    GSyncMessage_StartWaitIcon(wk->msg);
-    GSyncDisp_DeleteActor(wk->disp, 8);
-    GSyncDisp_StartWave(wk->disp);
-    GSyncDisp_StartFade(wk->disp, TRUE);
-    GSyncDisp_SetActorSequence(wk->disp, 6, 5);
-    GSyncDisp_CreateActor(wk->disp, 0);
-    GSyncDisp_CreateActor(wk->disp, 12);
-    GSyncDisp_CreateActor(wk->disp, 13);
+static void GameSync_StateWake(GameSyncWork *wk) {
+    GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonBeingWokenUp);
+    GameSyncMessage_StartWaitIcon(wk->msg);
+    GameSyncDisplay_DeleteActor(wk->disp, 8);
+    GameSyncDisplay_StartWave(wk->disp);
+    GameSyncDisplay_StartFade(wk->disp, TRUE);
+    GameSyncDisplay_SetActorSequence(wk->disp, 6, 5);
+    GameSyncDisplay_CreateActor(wk->disp, 0);
+    GameSyncDisplay_CreateActor(wk->disp, 12);
+    GameSyncDisplay_CreateActor(wk->disp, 13);
     GFL_SndSEPlay(SEQ_SE_SYS_24);
-    GSync_ChangeState(wk, GSync_StateWaitWakeMessage, 1523);
+    GameSync_ChangeState(wk, GameSync_StateWaitWakeMessage, 1523);
 }
 
-static void GSync_StateWaitTooSoon(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitTooSoon(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GSync_ChangeState(wk, GSync_StateEnd, 1536);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 1536);
     }
 }
 
-static void GSync_StateTooSoon(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_GameSyncHasRun);
-        GSync_ChangeState(wk, GSync_StateWaitTooSoon, 1550);
+static void GameSync_StateTooSoon(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_GameSyncHasRun);
+        GameSync_ChangeState(wk, GameSync_StateWaitTooSoon, 1550);
     }
 }
 
-static void GSync_StateWaitNoRoomMessage(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitNoRoomMessage(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GSync_ChangeState(wk, GSync_StateEnd, 1561);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 1561);
     }
 }
 
-static void GSync_StateNoRoom(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PcFullMustHave);
-        GSync_ChangeState(wk, GSync_StateWaitNoRoomMessage, 1574);
+static void GameSync_StateNoRoom(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PcFullMustHave);
+        GameSync_ChangeState(wk, GameSync_StateWaitNoRoomMessage, 1574);
     }
 }
 
 // Whether to wake the Pokémon, with the sound of its sleep
-static void GSync_StateWakeAnswer(GSyncWork *wk) {
+static void GameSync_StateWakeAnswer(GameSyncWork *wk) {
     if (wk->seTimer % 110 == 0) {
         GFL_SndSEPlay(SEQ_SE_SYS_26);
     }
@@ -1187,101 +1190,101 @@ static void GSync_StateWakeAnswer(GSyncWork *wk) {
     if (AppTaskMenu_IsFlashFinished(wk->yesNo)) {
         if (AppTaskMenu_GetCursorPos(wk->yesNo) == 0) {
             if (!BoxSaveAccessor_GetNextFreeBoxSlot(wk->boxes, &wk->boxTray, &wk->boxPos)) {
-                GSync_ChangeState(wk, GSync_StateNoRoom, 1599);
+                GameSync_ChangeState(wk, GameSync_StateNoRoom, 1599);
             } else {
-                GSync_ChangeState(wk, GSync_StateWake, 1602);
+                GameSync_ChangeState(wk, GameSync_StateWake, 1602);
             }
         } else {
-            GSync_ChangeState(wk, GSync_StateEnd, 1606);
+            GameSync_ChangeState(wk, GameSync_StateEnd, 1606);
         }
-        GSyncMessage_ClearMessage(wk->msg);
+        GameSyncMessage_ClearMessage(wk->msg);
         AppTaskMenu_Free(wk->yesNo);
         reg_G2S_DB_BLDCNT = 0;
         wk->yesNo = NULL;
     }
 }
 
-static void GSync_StateWakeAsk(GSyncWork *wk) {
+static void GameSync_StateWakeAsk(GameSyncWork *wk) {
     if (wk->seTimer % 110 == 0) {
         GFL_SndSEPlay(SEQ_SE_SYS_26);
     }
     wk->seTimer++;
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        wk->yesNo = GSyncMessage_CreateYesNo(wk->msg, GSYNC_YESNO_POS_UPPER);
-        GSync_ChangeState(wk, GSync_StateWakeAnswer, 1634);
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        wk->yesNo = GameSyncMessage_CreateYesNumber(wk->msg, GAME_SYNC_YESNO_POSITION_UPPER);
+        GameSync_ChangeState(wk, GameSync_StateWakeAnswer, 1634);
     }
 }
 
-static void GSync_StateWakeShow(GSyncWork *wk) {
-    GSyncMessage_ClearMessage(wk->msg);
-    GSyncDisp_CreateActor(wk->disp, 0);
-    GSyncDisp_CreateActor(wk->disp, 12);
-    GSyncDisp_CreateActor(wk->disp, 6);
-    GSyncDisp_CreateActor(wk->disp, 8);
+static void GameSync_StateWakeShow(GameSyncWork *wk) {
+    GameSyncMessage_ClearMessage(wk->msg);
+    GameSyncDisplay_CreateActor(wk->disp, 0);
+    GameSyncDisplay_CreateActor(wk->disp, 12);
+    GameSyncDisplay_CreateActor(wk->disp, 6);
+    GameSyncDisplay_CreateActor(wk->disp, 8);
     if (DreamWorldSave_CountItems(getDreamWorldStuffAddress(wk->save)) != 0) {
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_HaventYetReceivedItems);
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_HaventYetReceivedItems);
     } else {
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_OkWakeUpPokemon);
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_OkWakeUpPokemon);
     }
-    GSync_ChangeState(wk, GSync_StateWakeAsk, 1660);
+    GameSync_ChangeState(wk, GameSync_StateWakeAsk, 1660);
 }
 
-static void GSync_StateWaitAccountMessage(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSync_ChangeState(wk, GSync_StateWakeShow, 1725);
+static void GameSync_StateWaitAccountMessage(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSync_ChangeState(wk, GameSync_StateWakeShow, 1725);
     }
 }
 
-static void GSync_StateShowIdNext(GSyncWork *wk) {
+static void GameSync_StateShowIdNext(GameSyncWork *wk) {
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-        GSyncMessage_ClearInfo(wk->msg);
+        GameSyncMessage_ClearInfo(wk->msg);
         DreamWorldSave_SetIDShown(getDreamWorldStuffAddress(wk->save), TRUE);
         wk->idShown = TRUE;
-        GSync_ChangeState(wk, GSync_StateCheckDate, 1746);
+        GameSync_ChangeState(wk, GameSync_StateCheckDate, 1746);
     }
 }
 
-static void GSync_StateShowIdWait(GSyncWork *wk) {
+static void GameSync_StateShowIdWait(GameSyncWork *wk) {
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-        GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_AccessPokemonGlobalLink);
-        GSyncMessage_PrintInfoAt(wk->msg, 7, 14);
-        GSync_ChangeState(wk, GSync_StateShowIdNext, 1755);
+        GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_AccessPokemonGlobalLink);
+        GameSyncMessage_PrintInfoAt(wk->msg, 7, 14);
+        GameSync_ChangeState(wk, GameSync_StateShowIdNext, 1755);
     }
 }
 
 // Shows the Game Sync ID
-static void GSync_StateShowId(GSyncWork *wk) {
-    GSyncMessage_FormatGSyncId(wk->msg, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(wk->param->gameData)));
-    GSyncMessage_PrintLoaded(wk->msg, TRUE);
-    GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_GameSyncIdHas);
-    GSyncMessage_PrintInfoAt(wk->msg, 7, 14);
-    GSync_ChangeState(wk, GSync_StateShowIdWait, 1767);
+static void GameSync_StateShowId(GameSyncWork *wk) {
+    GameSyncMessage_FormatGameSyncId(wk->msg, PlayerInfo_GetProfileId(GetGameDataPlayerInfo(wk->param->gameData)));
+    GameSyncMessage_PrintLoaded(wk->msg, TRUE);
+    GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_GameSyncIdHas);
+    GameSyncMessage_PrintInfoAt(wk->msg, 7, 14);
+    GameSync_ChangeState(wk, GameSync_StateShowIdWait, 1767);
 }
 
-static void GSync_StateWaitCreate(GSyncWork *wk) {
+static void GameSync_StateWaitCreate(GameSyncWork *wk) {
     if (GFL_NetIsInitialized()) {
-        if (!GSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
-            GSyncResponse *response;
+        if (!GameSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
+            GameSyncResponse *response;
 
-            GSyncDisp_DeleteActor(wk->disp, 13);
+            GameSyncDisplay_DeleteActor(wk->disp, 13);
             response = NHttpRap_GetAnswer(wk->http);
             if (response->status == 2) {
-                GSync_ChangeState(wk, GSync_StateCheckDate, 1799);
-            } else if (response->status == GSYNC_RESPONSE_STATUS_OK) {
-                GSyncMessage_ClearMessage(wk->msg);
-                GSync_ChangeState(wk, GSync_StateShowId, 1803);
+                GameSync_ChangeState(wk, GameSync_StateCheckDate, 1799);
+            } else if (response->status == GAME_SYNC_RESPONSE_STATUS_OK) {
+                GameSyncMessage_ClearMessage(wk->msg);
+                GameSync_ChangeState(wk, GameSync_StateShowId, 1803);
             } else {
                 wk->error = response->status;
-                GSync_ChangeState(wk, GSync_StateError, 1807);
+                GameSync_ChangeState(wk, GameSync_StateError, 1807);
             }
         }
     } else {
-        GSync_ChangeState(wk, GSync_StateCheckDate, 1813);
+        GameSync_ChangeState(wk, GameSync_StateCheckDate, 1813);
     }
 }
 
 // Creates the account, sending the save data
-static void GSync_StateCreate(GSyncWork *wk) {
+static void GameSync_StateCreate(GameSyncWork *wk) {
     u32 size;
     void *data;
 
@@ -1289,169 +1292,169 @@ static void GSync_StateCreate(GSyncWork *wk) {
         if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_ACCOUNT_CREATE_UPLOAD, wk->http)) {
             data = SaveControl_GetUploadData(wk->save, &size);
             NHTTPSetPostDataRaw(NHttpRap_GetConnection(wk->http), data, 0x80000);
-            GSyncDisp_CreateActor(wk->disp, 13);
+            GameSyncDisplay_CreateActor(wk->disp, 13);
             if (NHttpRap_StartRequest(wk->http) == 0) {
-                GSync_ChangeState(wk, GSync_StateWaitCreate, 1841);
+                GameSync_ChangeState(wk, GameSync_StateWaitCreate, 1841);
             }
         }
     } else if (GCTX_HIDGetPressedKeys() || GFL_HIDIsTouchPressed()) {
-        GSync_ChangeState(wk, GSync_StateWaitCreate, 1847);
+        GameSync_ChangeState(wk, GameSync_StateWaitCreate, 1847);
     }
 }
 
-static void GSync_StateWaitNotDreamingMessage(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitNotDreamingMessage(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 1890);
+        GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 1890);
     }
 }
 
-static void GSync_StateNotDreaming(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonNotDreamingYet);
-        GSync_ChangeState(wk, GSync_StateWaitNotDreamingMessage, 1908);
+static void GameSync_StateNotDreaming(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonNotDreamingYet);
+        GameSync_ChangeState(wk, GameSync_StateWaitNotDreamingMessage, 1908);
     }
 }
 
-static void GSync_StateWaitDreamingNowMessage(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitDreamingNowMessage(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GSync_ChangeState(wk, GSync_StateEnd, 1921);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 1921);
     }
 }
 
-static void GSync_StateDreamingNow(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonDreaming);
-        GSync_ChangeState(wk, GSync_StateWaitDreamingNowMessage, 1939);
+static void GameSync_StateDreamingNow(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonDreaming);
+        GameSync_ChangeState(wk, GameSync_StateWaitDreamingNowMessage, 1939);
     }
 }
 
 // Goes on by the account's state and whether this proc sends or receives
-static void GSync_HandleAccount(GSyncWork *wk, u16 status, GSyncResponse *response) {
+static void GameSync_HandleAccount(GameSyncWork *wk, u16 status, GameSyncResponse *response) {
     switch (response->status) {
-    case GSYNC_RESPONSE_STATUS_OK:
-        switch (wk->param->gsyncResult) {
-        case GSYNC_RESULT_NONE:
+    case GAME_SYNC_RESPONSE_STATUS_OK:
+        switch (wk->param->gameSyncResult) {
+        case GAME_SYNC_RESULT_NONE:
             if (status == 0) {
-                GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 1967);
+                GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 1967);
             } else if (status == 3) {
-                GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 1970);
-            } else if (status == GSYNC_ACCOUNT_STATUS_NOT_DREAMING) {
-                GSync_ChangeState(wk, GSync_StateNotDreaming, 1974);
-            } else if (status == GSYNC_ACCOUNT_STATUS_DREAMING) {
-                GSync_ChangeState(wk, GSync_StateDreamingNow, 1978);
+                GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 1970);
+            } else if (status == GAME_SYNC_ACCOUNT_STATUS_NOT_DREAMING) {
+                GameSync_ChangeState(wk, GameSync_StateNotDreaming, 1974);
+            } else if (status == GAME_SYNC_ACCOUNT_STATUS_DREAMING) {
+                GameSync_ChangeState(wk, GameSync_StateDreamingNow, 1978);
             } else if (status == 4) {
-                GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 1981);
+                GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 1981);
             } else {
-                GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 1986);
+                GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 1986);
             }
             break;
-        case GSYNC_RESULT_WIFI_SETTINGS:
+        case GAME_SYNC_RESULT_WIFI_SETTINGS:
             if (!wk->idShown) {
-                GSync_ChangeState(wk, GSync_StateShowId, 1991);
+                GameSync_ChangeState(wk, GameSync_StateShowId, 1991);
             } else {
-                GSync_ChangeState(wk, GSync_StateCheckDate, 1994);
+                GameSync_ChangeState(wk, GameSync_StateCheckDate, 1994);
             }
             break;
         }
         break;
     case 5:
-        if (wk->param->gsyncResult == GSYNC_RESULT_WIFI_SETTINGS) {
-            GSync_ChangeState(wk, GSync_StateCheckDate, 2002);
+        if (wk->param->gameSyncResult == GAME_SYNC_RESULT_WIFI_SETTINGS) {
+            GameSync_ChangeState(wk, GameSync_StateCheckDate, 2002);
         } else {
             wk->error = response->status;
-            GSync_ChangeState(wk, GSync_StateError, 2006);
+            GameSync_ChangeState(wk, GameSync_StateError, 2006);
         }
         break;
     case 8:
-        switch (wk->param->gsyncResult) {
-        case GSYNC_RESULT_NONE:
-            GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 2013);
+        switch (wk->param->gameSyncResult) {
+        case GAME_SYNC_RESULT_NONE:
+            GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 2013);
             break;
-        case GSYNC_RESULT_WIFI_SETTINGS:
-            GSync_ChangeState(wk, GSync_StateCreate, 2017);
+        case GAME_SYNC_RESULT_WIFI_SETTINGS:
+            GameSync_ChangeState(wk, GameSync_StateCreate, 2017);
             break;
         }
         break;
     default:
         wk->error = response->status;
-        GSync_ChangeState(wk, GSync_StateError, 2023);
+        GameSync_ChangeState(wk, GameSync_StateError, 2023);
         break;
     }
 }
 
-static void GSync_StateWaitAccount(GSyncWork *wk) {
+static void GameSync_StateWaitAccount(GameSyncWork *wk) {
     if (GFL_NetIsInitialized()) {
-        if (!GSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
-            GSyncResponse *response = NHttpRap_GetAnswer(wk->http);
+        if (!GameSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
+            GameSyncResponse *response = NHttpRap_GetAnswer(wk->http);
 
-            MI_CpuCopy8(&response->body.accountInfo, &wk->param->accountInfo, sizeof(GSyncAccountInfo));
+            MI_CpuCopy8(&response->body.accountInfo, &wk->param->accountInfo, sizeof(GameSyncAccountInfo));
             wk->param->hasAccountInfo = TRUE;
-            GSync_HandleAccount(wk, response->body.accountInfo.status, response);
+            GameSync_HandleAccount(wk, response->body.accountInfo.status, response);
         }
     } else {
-        GSync_ChangeState(wk, GSync_StateWaitAccountMessage, 2063);
+        GameSync_ChangeState(wk, GameSync_StateWaitAccountMessage, 2063);
     }
 }
 
-static void GSync_StateRequestAccount(GSyncWork *wk) {
-    GSyncMessage_Print(wk->msg, GameSyncMenu_Text_PleaseWaitMoment);
-    GSyncMessage_StartWaitIcon(wk->msg);
+static void GameSync_StateRequestAccount(GameSyncWork *wk) {
+    GameSyncMessage_Print(wk->msg, GameSyncMenu_Text_PleaseWaitMoment);
+    GameSyncMessage_StartWaitIcon(wk->msg);
     if (GFL_NetIsInitialized()) {
         if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_ACCOUNT_PLAYSTATUS, wk->http) &&
             NHttpRap_StartRequest(wk->http) == 0) {
-            GSync_ChangeState(wk, GSync_StateWaitAccount, 2085);
+            GameSync_ChangeState(wk, GameSync_StateWaitAccount, 2085);
         }
     } else if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-        GSync_ChangeState(wk, GSync_StateWaitAccount, 2092);
+        GameSync_ChangeState(wk, GameSync_StateWaitAccount, 2092);
     }
 }
 
-static void GSync_StateWaitNoPokemonMessage(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg) &&
+static void GameSync_StateWaitNoPokemonMessage(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg) &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        wk->param->gsyncResult = GSYNC_RESULT_ACCOUNT;
-        GSyncMessage_ClearMessage(wk->msg);
-        GSync_ChangeState(wk, GSync_StateFadeOut, 2115);
+        wk->param->gameSyncResult = GAME_SYNC_RESULT_ACCOUNT;
+        GameSyncMessage_ClearMessage(wk->msg);
+        GameSync_ChangeState(wk, GameSync_StateFadeOut, 2115);
     }
 }
 
-static void GSync_StateNoPokemon(GSyncWork *wk) {
-    GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_ThereNoPokemonPc);
-    GSync_ChangeState(wk, GSync_StateWaitNoPokemonMessage, 2130);
+static void GameSync_StateNoPokemon(GameSyncWork *wk) {
+    GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_ThereNoPokemonPc);
+    GameSync_ChangeState(wk, GameSync_StateWaitNoPokemonMessage, 2130);
 }
 
-static void GSync_StateWaitSpeciesFlags(GSyncWork *wk) {
+static void GameSync_StateWaitSpeciesFlags(GameSyncWork *wk) {
     if (GFL_NetIsInitialized()) {
-        if (!GSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
-            GSyncResponse *response = NHttpRap_GetAnswer(wk->http);
+        if (!GameSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
+            GameSyncResponse *response = NHttpRap_GetAnswer(wk->http);
             u32 status = response->status;
 
-            if (status == GSYNC_RESPONSE_STATUS_OK || status == 8) {
+            if (status == GAME_SYNC_RESPONSE_STATUS_OK || status == 8) {
                 MI_CpuCopy8(response->body.sendableSpecies, wk->param->sendableSpecies,
                             sizeof(wk->param->sendableSpecies));
-                wk->param->gsyncResult = GSYNC_RESULT_SELECT_POKEMON;
-                GSync_ChangeState(wk, GSync_StateFadeOut, 2162);
+                wk->param->gameSyncResult = GAME_SYNC_RESULT_SELECT_POKEMON;
+                GameSync_ChangeState(wk, GameSync_StateFadeOut, 2162);
             } else {
                 wk->error = status;
-                GSync_ChangeState(wk, GSync_StateError, 2173);
+                GameSync_ChangeState(wk, GameSync_StateError, 2173);
             }
         }
     } else {
-        wk->param->gsyncResult = GSYNC_RESULT_SELECT_POKEMON;
-        GSync_ChangeState(wk, GSync_StateFadeOut, 2180);
+        wk->param->gameSyncResult = GAME_SYNC_RESULT_SELECT_POKEMON;
+        GameSync_ChangeState(wk, GameSync_StateFadeOut, 2180);
     }
 }
 
 // Game Sync runs once a day, and not while the adventure save's countdown runs once the ID was shown
-static void GSync_StateCheckDate(GSyncWork *wk) {
+static void GameSync_StateCheckDate(GameSyncWork *wk) {
     RTCDate last;
     RTCDate today;
     u32 date;
 
     if (hasFullDayMinutesPassed(getSaveAdventureTimeBlock(wk->save)) && wk->idShownSaved) {
-        GSync_ChangeState(wk, GSync_StateTooSoon, 2199);
+        GameSync_ChangeState(wk, GameSync_StateTooSoon, 2199);
         return;
     }
     date = DreamWorldSave_GetSyncDate(getDreamWorldStuffAddress(wk->save));
@@ -1461,58 +1464,58 @@ static void GSync_StateCheckDate(GSyncWork *wk) {
     last.week = (u8)date;
     RTC_GetCachedDate(&today);
     if (RTC_GetDayOfYear(&last) == RTC_GetDayOfYear(&today)) {
-        GSync_ChangeState(wk, GSync_StateTooSoon, 2212);
+        GameSync_ChangeState(wk, GameSync_StateTooSoon, 2212);
         return;
     }
     if (GFL_NetIsInitialized()) {
         if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_SLEEPILY_BITLIST, wk->http) &&
             NHttpRap_StartRequest(wk->http) == 0) {
-            GSync_ChangeState(wk, GSync_StateWaitSpeciesFlags, 2220);
+            GameSync_ChangeState(wk, GameSync_StateWaitSpeciesFlags, 2220);
         }
     } else if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-        GSync_ChangeState(wk, GSync_StateWaitSpeciesFlags, 2227);
+        GameSync_ChangeState(wk, GameSync_StateWaitSpeciesFlags, 2227);
     }
 }
 
-static void GSync_StateWaitSentMessage(GSyncWork *wk) {
+static void GameSync_StateWaitSentMessage(GameSyncWork *wk) {
     if (wk->seTimer % 110 == 0) {
         GFL_SndSEPlay(SEQ_SE_SYS_26);
     }
     wk->seTimer++;
     if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-        GSync_ChangeState(wk, GSync_StateEnd, 2249);
+        GameSync_ChangeState(wk, GameSync_StateEnd, 2249);
     }
 }
 
-static void GSync_StateWaitSentText(GSyncWork *wk) {
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
-        GSync_ChangeState(wk, GSync_StateWaitSentMessage, 2267);
+static void GameSync_StateWaitSentText(GameSyncWork *wk) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
+        GameSync_ChangeState(wk, GameSync_StateWaitSentMessage, 2267);
     }
 }
 
-static void GSync_StateSent(GSyncWork *wk) {
+static void GameSync_StateSent(GameSyncWork *wk) {
     if (wk->auxBuffer != NULL) {
         GFL_HeapFree(wk->auxBuffer);
         wk->auxBuffer = NULL;
     }
     wk->progress = 100;
-    GSyncDisp_SetProgress(wk->disp, 100);
-    GSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_FellAsleepItsSleeping, 0, wk->pkm);
-    GSyncMessage_PrintLoaded(wk->msg, FALSE);
-    GSyncDisp_CreateActor(wk->disp, 8);
-    GSyncDisp_StartFade(wk->disp, FALSE);
-    GSyncDisp_CreateActor(wk->disp, 0);
-    GSyncDisp_SetActorSequence(wk->disp, 4, 6);
-    GSyncDisp_DeleteActor(wk->disp, 13);
+    GameSyncDisplay_SetProgress(wk->disp, 100);
+    GameSyncMessage_FormatPokemonNumber(wk->msg, GameSyncMenu_Text_FellAsleepItsSleeping, 0, wk->pkm);
+    GameSyncMessage_PrintLoaded(wk->msg, FALSE);
+    GameSyncDisplay_CreateActor(wk->disp, 8);
+    GameSyncDisplay_StartFade(wk->disp, FALSE);
+    GameSyncDisplay_CreateActor(wk->disp, 0);
+    GameSyncDisplay_SetActorSequence(wk->disp, 4, 6);
+    GameSyncDisplay_DeleteActor(wk->disp, 13);
     GFL_SndSEPlay(SEQ_SE_SYS_25);
-    GSync_ChangeState(wk, GSync_StateWaitSentText, 2301);
+    GameSync_ChangeState(wk, GameSync_StateWaitSentText, 2301);
 }
 
-static void GSync_StateWaitSendSave(GSyncWork *wk) {
+static void GameSync_StateWaitSendSave(GameSyncWork *wk) {
     if (wk->progress < 100) {
         wk->progress++;
     }
-    GSyncDisp_SetProgress(wk->disp, wk->progress);
+    GameSyncDisplay_SetProgress(wk->disp, wk->progress);
     switch (GameData_UpdateSave(wk->gameData)) {
     case SAVE_RESULT_LAST:
         if (wk->dreamWorldCopy != NULL) {
@@ -1526,13 +1529,13 @@ static void GSync_StateWaitSendSave(GSyncWork *wk) {
         break;
     case SAVE_RESULT_OK:
         wk->saving = FALSE;
-        GSync_ChangeState(wk, GSync_StateSent, 2342);
+        GameSync_ChangeState(wk, GameSync_StateSent, 2342);
         break;
     }
 }
 
 // Marks the Pokémon as sent and saves
-static void GSync_StateSendSave(GSyncWork *wk) {
+static void GameSync_StateSendSave(GameSyncWork *wk) {
     DreamWorldSave *dreamWorld = getDreamWorldStuffAddress(wk->save);
     RTCDate date;
 
@@ -1549,128 +1552,128 @@ static void GSync_StateSendSave(GSyncWork *wk) {
     JoinAvenue_RecordActivity(28);
     wk->saving = TRUE;
     GameData_StartSave(wk->gameData);
-    GSync_ChangeState(wk, GSync_StateWaitSendSave, 2391);
+    GameSync_ChangeState(wk, GameSync_StateWaitSendSave, 2391);
 }
 
-static void GSync_StateWaitUpload(GSyncWork *wk) {
+static void GameSync_StateWaitUpload(GameSyncWork *wk) {
     getDreamWorldStuffAddress(wk->save);
-    GSyncDisp_UpdateFloats(wk->disp);
-    if (GSync_IsNewAccount(wk)) {
+    GameSyncDisplay_UpdateFloats(wk->disp);
+    if (GameSync_IsNewAccount(wk)) {
         if (wk->frames == 0) {
-            GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_CanLetPokemonPlay);
-            GSyncMessage_PrintInfo(wk->msg);
+            GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_CanLetPokemonPlay);
+            GameSyncMessage_PrintInfo(wk->msg);
         } else if (wk->frames == 360) {
-            GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_MustSetUpGame);
-            GSyncMessage_PrintInfo(wk->msg);
+            GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_MustSetUpGame);
+            GameSyncMessage_PrintInfo(wk->msg);
         } else if (wk->frames == 720) {
-            GSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_PleaseReadInstructionBooklet);
-            GSyncMessage_PrintInfo(wk->msg);
+            GameSyncMessage_LoadString(wk->msg, GameSyncMenu_Text_PleaseReadInstructionBooklet);
+            GameSyncMessage_PrintInfo(wk->msg);
         }
         wk->frames++;
     }
-    if (GSync_IsOnline(wk)) {
+    if (GameSync_IsOnline(wk)) {
         if (wk->progress < 50) {
             wk->progress++;
         }
-        GSyncDisp_SetProgress(wk->disp, wk->progress);
-        if (!GSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
-            GSyncResponse *response = NHttpRap_GetAnswer(wk->http);
+        GameSyncDisplay_SetProgress(wk->disp, wk->progress);
+        if (!GameSync_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
+            GameSyncResponse *response = NHttpRap_GetAnswer(wk->http);
 
-            if (GSync_IsNewAccount(wk)) {
-                GSyncMessage_ClearInfo(wk->msg);
+            if (GameSync_IsNewAccount(wk)) {
+                GameSyncMessage_ClearInfo(wk->msg);
             }
-            if (response->status == GSYNC_RESPONSE_STATUS_OK) {
-                GSync_ChangeState(wk, GSync_StateSendSave, 2456);
+            if (response->status == GAME_SYNC_RESPONSE_STATUS_OK) {
+                GameSync_ChangeState(wk, GameSync_StateSendSave, 2456);
                 return;
             }
             wk->error = response->status;
-            GSync_ChangeState(wk, GSync_StateError, 2460);
+            GameSync_ChangeState(wk, GameSync_StateError, 2460);
         }
         return;
     }
-    GSyncDisp_SetProgress(wk->disp, wk->idleProgress);
+    GameSyncDisplay_SetProgress(wk->disp, wk->idleProgress);
     if (++wk->idleProgress == 100) {
-        if (GSync_IsNewAccount(wk)) {
-            GSyncMessage_ClearInfo(wk->msg);
+        if (GameSync_IsNewAccount(wk)) {
+            GameSyncMessage_ClearInfo(wk->msg);
         }
-        GSync_ChangeState(wk, GSync_StateSendSave, 2474);
+        GameSync_ChangeState(wk, GameSync_StateSendSave, 2474);
     }
 }
 
-static void GSync_StateUpload(GSyncWork *wk) {
+static void GameSync_StateUpload(GameSyncWork *wk) {
     u32 size;
 
     getDreamWorldStuffAddress(wk->save);
-    if (GSyncMessage_IsPrintFinished(wk->msg)) {
+    if (GameSyncMessage_IsPrintFinished(wk->msg)) {
         wk->frames = 0;
-        if (GSync_IsOnline(wk)) {
+        if (GameSync_IsOnline(wk)) {
             if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_SAVEDATA_UPLOAD, wk->http)) {
                 void *data = SaveControl_GetUploadData(wk->save, &size);
 
                 NHTTPSetPostDataRaw(NHttpRap_GetConnection(wk->http), data, 0x80000);
-                GSyncDisp_SetProgress(wk->disp, 0);
+                GameSyncDisplay_SetProgress(wk->disp, 0);
                 wk->progress = 0;
                 if (NHttpRap_StartRequest(wk->http) == 0) {
-                    GSync_ChangeState(wk, GSync_StateWaitUpload, 2505);
+                    GameSync_ChangeState(wk, GameSync_StateWaitUpload, 2505);
                 }
             }
         } else {
-            GSyncDisp_SetProgress(wk->disp, 0);
-            GSync_ChangeState(wk, GSync_StateWaitUpload, 2511);
+            GameSyncDisplay_SetProgress(wk->disp, 0);
+            GameSync_ChangeState(wk, GameSync_StateWaitUpload, 2511);
         }
     }
 }
 
-static void GSync_StateSendAnimText(GSyncWork *wk) {
+static void GameSync_StateSendAnimText(GameSyncWork *wk) {
     if (--wk->timer == 0) {
-        GSyncDisp_StartWave(wk->disp);
-        GSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonHasBeenTucked);
-        GSyncMessage_StartWaitIcon(wk->msg);
-        GSyncDisp_StartFade(wk->disp, TRUE);
-        GSyncDisp_SetActorSequence(wk->disp, 4, 5);
-        GSyncDisp_SetActorSequence(wk->disp, 0, 0);
-        GSyncDisp_CreateActor(wk->disp, 12);
-        GSyncDisp_CreateActor(wk->disp, 13);
+        GameSyncDisplay_StartWave(wk->disp);
+        GameSyncMessage_PrintStream(wk->msg, GameSyncMenu_Text_PokemonHasBeenTucked);
+        GameSyncMessage_StartWaitIcon(wk->msg);
+        GameSyncDisplay_StartFade(wk->disp, TRUE);
+        GameSyncDisplay_SetActorSequence(wk->disp, 4, 5);
+        GameSyncDisplay_SetActorSequence(wk->disp, 0, 0);
+        GameSyncDisplay_CreateActor(wk->disp, 12);
+        GameSyncDisplay_CreateActor(wk->disp, 13);
         GFL_SndSEPlay(SEQ_SE_SYS_24);
-        GSync_ChangeState(wk, GSync_StateUpload, 2543);
+        GameSync_ChangeState(wk, GameSync_StateUpload, 2543);
     }
 }
 
-static void GSync_StateSendAnimLeave(GSyncWork *wk) {
+static void GameSync_StateSendAnimLeave(GameSyncWork *wk) {
     if (--wk->timer == 0) {
-        GSyncDisp_CreateActor(wk->disp, 4);
+        GameSyncDisplay_CreateActor(wk->disp, 4);
         wk->timer = 60;
-        GSync_ChangeState(wk, GSync_StateSendAnimText, 2560);
+        GameSync_ChangeState(wk, GameSync_StateSendAnimText, 2560);
     }
 }
 
-static void GSync_StateSendAnimJump(GSyncWork *wk) {
+static void GameSync_StateSendAnimJump(GameSyncWork *wk) {
     if (--wk->timer == 0) {
-        GSyncDisp_SetActorSequence(wk->disp, 0, 1);
-        GSyncDisp_CreateActor(wk->disp, 2);
-        GSyncDisp_CreateActor(wk->disp, 3);
+        GameSyncDisplay_SetActorSequence(wk->disp, 0, 1);
+        GameSyncDisplay_CreateActor(wk->disp, 2);
+        GameSyncDisplay_CreateActor(wk->disp, 3);
         wk->timer = 15;
-        GSync_ChangeState(wk, GSync_StateSendAnimLeave, 2582);
+        GameSync_ChangeState(wk, GameSync_StateSendAnimLeave, 2582);
     }
 }
 
-static void GSync_StateSendAnimIcon(GSyncWork *wk) {
+static void GameSync_StateSendAnimIcon(GameSyncWork *wk) {
     if (--wk->timer == 0) {
-        GSyncDisp_CreateSubActor(wk->disp);
-        GSyncDisp_StartPokeIcon(wk->disp);
+        GameSyncDisplay_CreateSubActor(wk->disp);
+        GameSyncDisplay_StartPokemonIcon(wk->disp);
         wk->timer = 70;
-        GSync_ChangeState(wk, GSync_StateSendAnimJump, 2603);
+        GameSync_ChangeState(wk, GameSync_StateSendAnimJump, 2603);
     }
 }
 
-static void GSync_StateSendShowIcon(GSyncWork *wk) {
-    GSyncDisp_CreatePokeIcon(wk->disp, PokeParty_GetBoxPkm(wk->pkm), CLACT_SURFACE_SUB);
+static void GameSync_StateSendShowIcon(GameSyncWork *wk) {
+    GameSyncDisplay_CreatePokemonIcon(wk->disp, PokeParty_GetBoxPkm(wk->pkm), CLACT_SURFACE_SUB);
     wk->timer = 10;
-    GSync_ChangeState(wk, GSync_StateSendAnimIcon, 2621);
+    GameSync_ChangeState(wk, GameSync_StateSendAnimIcon, 2621);
 }
 
 // Takes the Pokémon chosen out of its box into the Dream World save
-static void GSync_StateSend(GSyncWork *wk) {
+static void GameSync_StateSend(GameSyncWork *wk) {
     DreamWorldSave *dreamWorld = getDreamWorldStuffAddress(wk->save);
     BoxPkm *boxPkm;
 
@@ -1688,13 +1691,13 @@ static void GSync_StateSend(GSyncWork *wk) {
         DreamWorldSave_SetPokemonAsleep(dreamWorld, TRUE);
         wk->pkmTaken = TRUE;
     }
-    GSyncDisp_CreateActor(wk->disp, 0);
-    GSyncDisp_CreateActor(wk->disp, 12);
-    GSync_ChangeState(wk, GSync_StateSendShowIcon, 2673);
+    GameSyncDisplay_CreateActor(wk->disp, 0);
+    GameSyncDisplay_CreateActor(wk->disp, 12);
+    GameSync_ChangeState(wk, GameSync_StateSendShowIcon, 2673);
 }
 
-static void GSync_OnDwcError(void *work, int code, int errorType, int error) {
-    GSyncWork *wk = work;
+static void GameSync_OnDwcError(void *work, int code, int errorType, int error) {
+    GameSyncWork *wk = work;
 
     if (wk->http != NULL) {
         NHttpRap_EndRequest(wk->http);
@@ -1704,7 +1707,7 @@ static void GSync_OnDwcError(void *work, int code, int errorType, int error) {
 }
 
 // Undoes what Game Sync changed in the Dream World save, after an error
-static void GSync_RestoreDreamWorld(GSyncWork *wk) {
+static void GameSync_RestoreDreamWorld(GameSyncWork *wk) {
     DreamWorldSave *dreamWorld = getDreamWorldStuffAddress(wk->save);
 
     if (wk->dreamWorldCopy != NULL) {
@@ -1722,14 +1725,14 @@ static void GSync_RestoreDreamWorld(GSyncWork *wk) {
     }
 }
 
-static BOOL GSync_PersonExists(GSyncResultPerson *person) {
+static BOOL GameSync_PersonExists(GameSyncResultPerson *person) {
     if (person->profileId != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void GSync_PersonToPlayerInfo(GSyncResultPerson *person, PlayerInfo *info) {
+static void GameSync_PersonToPlayerInfo(GameSyncResultPerson *person, PlayerInfo *info) {
     int offset = 0;
     u16 style;
 
@@ -1750,17 +1753,17 @@ static void GSync_PersonToPlayerInfo(GSyncResultPerson *person, PlayerInfo *info
     PlayerInfo_SetUnionView(info, style);
 }
 
-static void GSync_AddJoinAvenuePeople(GameData *gameData, GSyncResultPerson *people, HeapID heapId) {
+static void GameSync_AddJoinAvenuePeople(GameData *gameData, GameSyncResultPerson *people, HeapID heapId) {
     JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
     JoinAvenueEntry *entry = JoinAvenueEntry_Create(heapId);
     PlayerInfo *info = PlayerInfo_Create(heapId);
     int i;
 
     for (i = 0; i < 12; i++) {
-        GSyncResultPerson *person = &people[i];
+        GameSyncResultPerson *person = &people[i];
 
-        if (GSync_PersonExists(person)) {
-            GSync_PersonToPlayerInfo(person, info);
+        if (GameSync_PersonExists(person)) {
+            GameSync_PersonToPlayerInfo(person, info);
             JoinAvenueEntry_Init(entry, info, person->species, 7);
             JoinAvenue_Add(joinAvenue, gameData, entry, 2);
         }
@@ -1769,16 +1772,16 @@ static void GSync_AddJoinAvenuePeople(GameData *gameData, GSyncResultPerson *peo
     JoinAvenueEntry_Free(entry);
 }
 
-static BOOL GSync_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL GameSync_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     EventGameSync *pParent = param;
-    GSyncWork *wk;
+    GameSyncWork *wk;
     s32 profileID;
 
     GFL_OvlLoad(OVERLAY_ID(189));
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GSYNC, 0x88000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(GSyncWork), HEAPID_GSYNC);
-    MI_CpuFill8(wk, 0, sizeof(GSyncWork));
-    wk->heapId = HEAPID_GSYNC;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAME_SYNC, 0x88000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(GameSyncWork), HEAPID_GAME_SYNC);
+    MI_CpuFill8(wk, 0, sizeof(GameSyncWork));
+    wk->heapId = HEAPID_GAME_SYNC;
     GFL_ASSERT(pParent);
     if (pParent != NULL) {
         wk->param = pParent;
@@ -1791,61 +1794,61 @@ static BOOL GSync_ProcInit(GameProc *proc, u32 *state, void *param, void *work) 
         wk->idShownSaved = DreamWorldSave_GetIDShown(getDreamWorldStuffAddress(wk->save));
         wk->idShown = wk->idShownSaved;
         getDreamWorldStuffAddress(wk->save);
-        switch (pParent->gsyncResult) {
-        case GSYNC_RESULT_NONE:
+        switch (pParent->gameSyncResult) {
+        case GAME_SYNC_RESULT_NONE:
             GFL_ASSERT(profileID);
-            GSync_ChangeState(wk, GSync_StateRequestAccount, 2869);
+            GameSync_ChangeState(wk, GameSync_StateRequestAccount, 2869);
             break;
-        case GSYNC_RESULT_ACCOUNT:
+        case GAME_SYNC_RESULT_ACCOUNT:
             GFL_ASSERT(profileID);
-            GSync_ChangeState(wk, GSync_StateSend, 2873);
+            GameSync_ChangeState(wk, GameSync_StateSend, 2873);
             break;
-        case GSYNC_RESULT_CONNECT:
+        case GAME_SYNC_RESULT_CONNECT:
             GFL_ASSERT(profileID);
-            GSync_ChangeState(wk, GSync_StateSend, 2877);
+            GameSync_ChangeState(wk, GameSync_StateSend, 2877);
             break;
-        case GSYNC_RESULT_WIFI_SETTINGS:
+        case GAME_SYNC_RESULT_WIFI_SETTINGS:
             GFL_ASSERT(profileID);
-            GSync_ChangeState(wk, GSync_StateRequestAccount, 2881);
+            GameSync_ChangeState(wk, GameSync_StateRequestAccount, 2881);
             break;
-        case GSYNC_RESULT_NO_POKEMON:
-            GSync_ChangeState(wk, GSync_StateNoPokemon, 2884);
+        case GAME_SYNC_RESULT_NO_POKEMON:
+            GameSync_ChangeState(wk, GameSync_StateNoPokemon, 2884);
             break;
         }
-        if (pParent->gsyncResult != GSYNC_RESULT_NO_POKEMON) {
-            wk->http = NHttpRap_Create(HEAPID_GSYNC, profileID, pParent->loginBuffer);
-            DWCRap_SetErrorFunc(GSync_OnDwcError, wk);
+        if (pParent->gameSyncResult != GAME_SYNC_RESULT_NO_POKEMON) {
+            wk->http = NHttpRap_Create(HEAPID_GAME_SYNC, profileID, pParent->loginBuffer);
+            DWCRap_SetErrorFunc(GameSync_OnDwcError, wk);
         }
     }
-    wk->disp = GSyncDisp_Create(wk->heapId);
-    wk->msg = GSyncMessage_Create(wk->heapId, TEXT_BANK_GAME_SYNC_MENU);
+    wk->disp = GameSyncDisplay_Create(wk->heapId);
+    wk->msg = GameSyncMessage_Create(wk->heapId, TEXT_BANK_GAME_SYNC_MENU);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
     GFL_NetSetIconScreen(FALSE, wk->heapId);
     return TRUE;
 }
 
-static BOOL GSync_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    GSyncWork *wk = work;
-    GSyncStateFunc func = wk->state;
+static BOOL GameSync_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+    GameSyncWork *wk = work;
+    GameSyncStateFunction func = wk->state;
     BOOL done = TRUE;
 
     if (GFL_WipeIsFinished() && !wk->busy && GFL_NetErrCheck()) {
         if (wk->download != NULL) {
-            GSyncDownload_Cleanup(wk->download);
+            GameSyncDownload_Cleanup(wk->download);
         }
         NHttpRap_EndRequest(wk->http);
         if (wk->saving) {
             GameData_CancelSave(wk->gameData);
             wk->saving = FALSE;
         }
-        GSync_RestoreDreamWorld(wk);
+        GameSync_RestoreDreamWorld(wk);
         if (wk->receiving) {
             GFL_NetErrShowWifi(41);
         }
         Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
         Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
         DWCRapCommon_CheckError(1, 0);
-        wk->param->gsyncResult = GSYNC_RESULT_RETRY_LOGIN;
+        wk->param->gameSyncResult = GAME_SYNC_RESULT_RETRY_LOGIN;
         return TRUE;
     }
     if (func != NULL) {
@@ -1856,15 +1859,15 @@ static BOOL GSync_ProcMain(GameProc *proc, u32 *state, void *param, void *work) 
         AppTaskMenu_Update(wk->yesNo);
     }
     if (wk->download != NULL) {
-        GSyncDownload_Main(wk->download);
+        GameSyncDownload_Main(wk->download);
     }
-    GSyncDisp_Main(wk->disp);
-    GSyncMessage_Main(wk->msg);
+    GameSyncDisplay_Main(wk->disp);
+    GameSyncMessage_Main(wk->msg);
     return done;
 }
 
-static BOOL GSync_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    GSyncWork *wk = work;
+static BOOL GameSync_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+    GameSyncWork *wk = work;
 
     if (!GFL_WipeIsFinished()) {
         return FALSE;
@@ -1876,9 +1879,9 @@ static BOOL GSync_ProcExit(GameProc *proc, u32 *state, void *param, void *work) 
         GFL_HeapFree(wk->result);
         wk->result = NULL;
     }
-    GSyncMessage_Free(wk->msg);
-    GSyncDisp_Free(wk->disp);
-    GSyncDownload_Free(wk->download);
+    GameSyncMessage_Free(wk->msg);
+    GameSyncDisplay_Free(wk->disp);
+    GameSyncDownload_Free(wk->download);
     if (wk->musical != NULL) {
         GFL_HeapFree(wk->musical);
     }
@@ -1902,7 +1905,7 @@ static BOOL GSync_ProcExit(GameProc *proc, u32 *state, void *param, void *work) 
         DWCRap_SetErrorFunc(NULL, NULL);
     }
     GFL_ProcReleaseSubsystem(proc);
-    GFL_HeapDelete(HEAPID_GSYNC);
+    GFL_HeapDelete(HEAPID_GAME_SYNC);
     GFL_OvlUnload(OVERLAY_ID(189));
     return TRUE;
 }

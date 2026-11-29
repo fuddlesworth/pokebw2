@@ -16,7 +16,7 @@ enum {
 enum {
     WBM_MENU_NO_SELECTION = -1,
     WBM_MENU_YES = 0,
-    WBM_MENU_NO = 1,
+    WBM_MENU_NUMBER = 1,
 };
 
 enum {

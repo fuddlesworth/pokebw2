@@ -26,12 +26,12 @@
 // screen with the message, until A or B is pressed. It draws the screen the way save_error.c does, with the same
 // graphics. The file's name is a guess, after pokeheartgold's: the ROM has no string for it
 
-// The messages of the warning in MSG_FILE_WIFI_ERROR, for a DS and for a DSi
-#define MSG_USER_INFO_ERASED 16
-#define MSG_USER_INFO_ERASED_DSI 42
+// The messages of the warning in MESSAGE_FILE_WIFI_ERROR, for a DS and for a DSi
+#define MESSAGE_USER_INFO_ERASED 16
+#define MESSAGE_USER_INFO_ERASED_DSI 42
 
 // The message file of Nintendo Wi-Fi Connection's errors in ARCID_SYSTEM_MESSAGE
-#define MSG_FILE_WIFI_ERROR TEXT_BANK_WIFI_ERROR
+#define MESSAGE_FILE_WIFI_ERROR TEXT_BANK_WIFI_ERROR
 
 // The text area: the tiles from FIRST_TEXT_TILE, laid out in rows of the screen from TEXT_TOP, TEXT_LEFT
 #define TILE_SIZE 0x20
@@ -67,7 +67,7 @@ static inline u16 ReadKeys(void) {
 }
 
 void WFCUserInfoWarning_Show(void) {
-    WFCUserInfoWarning_Init(isRunningOnDSi() ? MSG_USER_INFO_ERASED_DSI : MSG_USER_INFO_ERASED);
+    WFCUserInfoWarning_Init(isRunningOnDSi() ? MESSAGE_USER_INFO_ERASED_DSI : MESSAGE_USER_INFO_ERASED);
     // Wait for the keys to be released, then pressed
     while (ReadKeys() & CLOSE_KEYS) {
         Machine_ProcessExitRequest();
@@ -156,7 +156,7 @@ static void WFCUserInfoWarning_PrintMessage(u32 message) {
     bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
                                 TILE_SIZE, HEAPID_USER);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_USER);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_FILE_WIFI_ERROR, HEAPID_USER);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_WIFI_ERROR, HEAPID_USER);
     str = GFL_MsgDataLoadStrbufNew(msgData, message);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
     GFL_StrBufFree(str);

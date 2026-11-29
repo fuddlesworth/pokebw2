@@ -111,7 +111,7 @@ static int CountChildren(void);
 static int GetChildrenBitmap(void);
 static void StateSearch(void *arg);
 
-void NetWhpipe_SetState(NetWhpipeState *work, NetWhpipeStateFunc state) {
+void NetWhpipe_SetState(NetWhpipeState *work, NetWhpipeStateFunction state) {
     work->state = state;
 }
 

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "gfl/net/net_gfl_net.h"
 
-// net_irc.c, in overlay 31: NetIrcSys, the packets of the infrared net device and their turns. Named descriptively
+// net_irc.c, in overlay 31: NetIrcSystem, the packets of the infrared net device and their turns. Named descriptively
 // after the system its asserts name (see net_devirc.h)
 
 void NetIrc_Init(u32 timeout, u8 gameCode);

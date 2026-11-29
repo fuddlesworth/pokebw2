@@ -12,7 +12,7 @@
 // wih.c is named after its embedded string. It is the wireless helper of the GFL net, which grew out of NitroSDK's demo
 // wh.c: the names that follow its functions are the ones it seems to be, and the variable and its fields keep the
 // look of its names (the string of the assert shows _pWmInfo->sScanCallback). It runs a chain of WM calls, each of
-// them with a callback that starts the next, and keeps the state of the chain in sSysState
+// them with a callback that starts the next, and keeps the state of the chain in sSystemState
 
 // The work of the helper, which one allocation holds (this and 0x20 bytes of cache line slack)
 typedef struct {
@@ -30,7 +30,7 @@ typedef struct {
     WHCallback sCallback;
     u8 *sSendBuf;
     u8 *sRecvBuf;
-    int sSysState;
+    int sSystemState;
     // How this machine connects (WH_CONNECTMODE_*)
     int sConnectMode;
     WHReceiver sReceiver;
@@ -70,9 +70,9 @@ typedef struct {
     u8 sScanPaused;
     // Whether the scan has been asked to end
     u8 sScanEnding;
-} WIH;
+} WIRELESS_SCAN;
 
-static void WH_ChangeSysState(int state);
+static void WH_ChangeSystemState(int state);
 static void WH_ReportError(int errcode);
 static BOOL WH_StateInSetParentParam(void);
 static void WH_StateOutSetParentParam(void *arg);
@@ -112,15 +112,15 @@ static BOOL WH_StateInInitialize(WHCallback callback, u32 extended);
 static void WH_StateOutSetLifeTime(void *arg);
 static void WH_StateOutInitialize(void *arg);
 
-static WIH *_pWmInfo;
+static WIRELESS_SCAN *_pWmInfo;
 
-static void WH_ChangeSysState(int state) {
-    _pWmInfo->sSysState = state;
+static void WH_ChangeSystemState(int state) {
+    _pWmInfo->sSystemState = state;
 }
 
 // Keeps the first error, until the state is that of an error
 static void WH_ReportError(int errcode) {
-    if ((u32)(_pWmInfo->sSysState - WH_SYSSTATE_ERROR) > 1) {
+    if ((u32)(_pWmInfo->sSystemState - WH_SYSSTATE_ERROR) > 1) {
         _pWmInfo->sLastError = errcode;
     }
 }
@@ -128,11 +128,11 @@ static void WH_ReportError(int errcode) {
 static BOOL WH_StateInSetParentParam(void) {
     int result;
 
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WM_SetParentParameter(WH_StateOutSetParentParam, &_pWmInfo->sParentParam);
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
     return TRUE;
@@ -143,18 +143,18 @@ static void WH_StateOutSetParentParam(void *arg) {
 
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return;
     }
     if (!WH_StateInStartParent()) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
     }
 }
 
 static BOOL WH_StateInStartParent(void) {
     int result;
 
-    if (_pWmInfo->sSysState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSysState == WH_SYSSTATE_DATASHARING) {
+    if (_pWmInfo->sSystemState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSystemState == WH_SYSSTATE_DATASHARING) {
         return TRUE;
     }
     result = WM_StartParent(WH_StateOutStartParent);
@@ -174,7 +174,7 @@ static void WH_StateOutStartParent(void *arg) {
 
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return;
     }
     switch (cb->state) {
@@ -190,7 +190,7 @@ static void WH_StateOutStartParent(void *arg) {
 
             if (result != WM_ERRCODE_OPERATING) {
                 WH_ReportError(result);
-                WH_ChangeSysState(WH_SYSSTATE_ERROR);
+                WH_ChangeSystemState(WH_SYSSTATE_ERROR);
             }
             return;
         }
@@ -213,7 +213,7 @@ static void WH_StateOutStartParent(void *arg) {
         break;
     case WM_STATECODE_PARENT_START:
         if (!WH_StateInStartParentMP()) {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         }
         break;
     }
@@ -222,10 +222,10 @@ static void WH_StateOutStartParent(void *arg) {
 static BOOL WH_StateInStartParentMP(void) {
     int result;
 
-    if (_pWmInfo->sSysState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSysState == WH_SYSSTATE_DATASHARING) {
+    if (_pWmInfo->sSystemState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSystemState == WH_SYSSTATE_DATASHARING) {
         return TRUE;
     }
-    WH_ChangeSysState(WH_SYSSTATE_CONNECTED);
+    WH_ChangeSystemState(WH_SYSSTATE_CONNECTED);
     WM_GetMPReceiveBufferSize();
     WM_GetMPSendBufferSize();
     if (_pWmInfo->sRecvBuf != NULL) {
@@ -255,7 +255,7 @@ static void WH_StateOutStartParentMP(void *arg) {
 
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return;
     }
     switch (cb->state) {
@@ -272,12 +272,12 @@ static void WH_StateOutStartParentMP(void *arg) {
             result = WM_StartDataSharing(&_pWmInfo->sDataSharing, 13, aidBitmap, machines, doubleMode);
             if (result != 0) {
                 WH_ReportError(result);
-                WH_ChangeSysState(WH_SYSSTATE_ERROR);
+                WH_ChangeSystemState(WH_SYSSTATE_ERROR);
                 return;
             }
-            WH_ChangeSysState(WH_SYSSTATE_DATASHARING);
+            WH_ChangeSystemState(WH_SYSSTATE_DATASHARING);
         } else {
-            WH_ChangeSysState(WH_SYSSTATE_CONNECTED);
+            WH_ChangeSystemState(WH_SYSSTATE_CONNECTED);
         }
         break;
     case WM_STATECODE_MPEND_IND:
@@ -290,7 +290,7 @@ static void WH_StateOutStartParentMP(void *arg) {
 static BOOL WH_StateInEndParentMP(void) {
     int result;
 
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WM_EndMP(WH_StateOutEndParentMP);
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
@@ -329,14 +329,14 @@ static void WH_StateOutEndParent(void *arg) {
         WH_ReportError(cb->errcode);
         return;
     }
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
 }
 
 // WH_ChildConnectAuto: scans for the parent of the MAC address, and connects to it
 BOOL WH_ChildConnectAuto(u16 mode, const u8 *mac, u16 channel) {
     const u16 *bssid = (const u16 *)mac;
 
-    WH_ChangeSysState(WH_SYSSTATE_SCANNING);
+    WH_ChangeSystemState(WH_SYSSTATE_SCANNING);
     if (mac != NULL) {
         ((u16 *)_pWmInfo->sScanParam.bssid)[2] = bssid[2];
         ((u16 *)_pWmInfo->sScanParam.bssid)[1] = bssid[1];
@@ -350,7 +350,7 @@ BOOL WH_ChildConnectAuto(u16 mode, const u8 *mac, u16 channel) {
     _pWmInfo->sScanParam.channelList = 1;
     _pWmInfo->sAutoConnect = 1;
     if (!WH_StateInStartScan()) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
     return TRUE;
@@ -360,7 +360,7 @@ BOOL WH_ChildConnectAuto(u16 mode, const u8 *mac, u16 channel) {
 BOOL WH_StartScan(WHScanCallback callback, const u8 *mac, u16 channel) {
     const u16 *bssid = (const u16 *)mac;
 
-    WH_ChangeSysState(WH_SYSSTATE_SCANNING);
+    WH_ChangeSystemState(WH_SYSSTATE_SCANNING);
     _pWmInfo->sScanCallback = callback;
     _pWmInfo->sScanChannel = channel;
     _pWmInfo->sScanParam.channelList = 1;
@@ -374,7 +374,7 @@ BOOL WH_StartScan(WHScanCallback callback, const u8 *mac, u16 channel) {
         MI_CpuFill8(_pWmInfo->sScanParam.bssid, 0xff, 6);
     }
     if (!WH_StateInStartScan()) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
     return TRUE;
@@ -463,13 +463,13 @@ static void WH_StateOutStartScan(void *arg) {
     _pWmInfo->sScanWait = 0;
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return;
     }
-    if (_pWmInfo->sSysState != WH_SYSSTATE_SCANNING) {
+    if (_pWmInfo->sSystemState != WH_SYSSTATE_SCANNING) {
         _pWmInfo->sAutoConnect = 0;
         if (!WH_StateInEndScan()) {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         }
         return;
     }
@@ -505,7 +505,7 @@ static void WH_StateOutStartScan(void *arg) {
     if (_pWmInfo->sAutoConnect != 0 && found) {
         _pWmInfo->sScanWait = 0;
         if (!WH_StateInEndScan()) {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         }
     }
 }
@@ -517,17 +517,17 @@ BOOL WH_EndScan(void) {
 
     irq = OS_DisableInterrupts();
 
-    if (_pWmInfo->sSysState == WH_SYSSTATE_SCANNING) {
+    if (_pWmInfo->sSystemState == WH_SYSSTATE_SCANNING) {
         if (_pWmInfo->sScanWait != 0) {
             if (!WH_StateInStartScan()) {
-                WH_ChangeSysState(WH_SYSSTATE_ERROR);
+                WH_ChangeSystemState(WH_SYSSTATE_ERROR);
             }
         }
         _pWmInfo->sScanWait = -1;
         _pWmInfo->sAutoConnect = 0;
         stopped = TRUE;
         _pWmInfo->sScanEnding = TRUE;
-        WH_ChangeSysState(WH_SYSSTATE_BUSY);
+        WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     }
     OS_RestoreInterrupts(irq);
     return stopped;
@@ -551,11 +551,11 @@ static void WH_StateOutEndScan(void *arg) {
         WH_ReportError(cb->errcode);
         return;
     }
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
     if (_pWmInfo->sAutoConnect != 0) {
         _pWmInfo->sAutoConnect = 0;
         if (!WH_StateInStartChild()) {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         }
     }
 }
@@ -563,10 +563,10 @@ static void WH_StateOutEndScan(void *arg) {
 static BOOL WH_StateInStartChild(void) {
     int result;
 
-    if (_pWmInfo->sSysState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSysState == WH_SYSSTATE_DATASHARING) {
+    if (_pWmInfo->sSystemState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSystemState == WH_SYSSTATE_DATASHARING) {
         return TRUE;
     }
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WM_StartConnectEx(WH_StateOutStartChild, &_pWmInfo->sBssDesc, _pWmInfo->sSsid, TRUE, 0);
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
@@ -581,13 +581,13 @@ static void WH_StateOutStartChild(void *arg) {
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
         if (cb->errcode == 0xc) {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         } else if (cb->errcode == 0xb) {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         } else if (cb->errcode == 1) {
-            WH_ChangeSysState(WH_SYSSTATE_CONNECT_FAIL);
+            WH_ChangeSystemState(WH_SYSSTATE_CONNECT_FAIL);
         } else {
-            WH_ChangeSysState(WH_SYSSTATE_ERROR);
+            WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         }
         return;
     }
@@ -595,9 +595,9 @@ static void WH_StateOutStartChild(void *arg) {
         return;
     }
     if (cb->state == WM_STATECODE_CONNECTED) {
-        WH_ChangeSysState(WH_SYSSTATE_CONNECTED);
+        WH_ChangeSystemState(WH_SYSSTATE_CONNECTED);
         if (!WH_StateInStartChildMP()) {
-            WH_ChangeSysState(WH_SYSSTATE_BUSY);
+            WH_ChangeSystemState(WH_SYSSTATE_BUSY);
             return;
         }
         _pWmInfo->sAid = cb->aid;
@@ -608,11 +608,11 @@ static void WH_StateOutStartChild(void *arg) {
         return;
     } else if (cb->state == WM_STATECODE_DISCONNECTED) {
         WH_ReportError(0x14);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
     } else if (cb->state == WM_STATECODE_DISCONNECTED_FROM_MYSELF) {
         return;
     } else {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
     }
 }
 
@@ -651,7 +651,7 @@ static void WH_StateOutStartChildMP(void *arg) {
             return;
         }
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return;
     }
     switch (cb->state) {
@@ -671,9 +671,9 @@ static void WH_StateOutStartChildMP(void *arg) {
                 WH_Finalize();
                 return;
             }
-            WH_ChangeSysState(WH_SYSSTATE_DATASHARING);
+            WH_ChangeSystemState(WH_SYSSTATE_DATASHARING);
         } else {
-            WH_ChangeSysState(WH_SYSSTATE_CONNECTED);
+            WH_ChangeSystemState(WH_SYSSTATE_CONNECTED);
         }
         break;
     case WM_STATECODE_MPEND_IND:
@@ -686,7 +686,7 @@ static void WH_StateOutStartChildMP(void *arg) {
 static BOOL WH_StateInEndChildMP(void) {
     int result;
 
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WM_EndMP(WH_StateOutEndChildMP);
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
@@ -704,14 +704,14 @@ static void WH_StateOutEndChildMP(void *arg) {
         return;
     }
     if (!WH_StateInEndChild()) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
     }
 }
 
 static BOOL WH_StateInEndChild(void) {
     int result;
 
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WM_Disconnect(WH_StateOutEndChild, 0);
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
@@ -728,13 +728,13 @@ static void WH_StateOutEndChild(void *arg) {
         WH_ReportError(cb->errcode);
         return;
     }
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
 }
 
 static BOOL WH_StateInReset(void) {
     int result;
 
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WM_Reset(WH_StateOutReset);
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
@@ -747,11 +747,11 @@ static void WH_StateOutReset(void *arg) {
     WMCallback *cb = arg;
 
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         WH_ReportError(cb->errcode);
         return;
     }
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
 }
 
 // Sends the data to every machine on the port, and calls back once it is gone
@@ -798,9 +798,9 @@ static void WH_StateOutEnd(void *arg) {
         _pWmInfo->sCallback(cb->errcode == WM_ERRCODE_SUCCESS);
     }
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
-        WH_ChangeSysState(WH_SYSSTATE_FATAL);
+        WH_ChangeSystemState(WH_SYSSTATE_FATAL);
     } else {
-        WH_ChangeSysState(WH_SYSSTATE_STOP);
+        WH_ChangeSystemState(WH_SYSSTATE_STOP);
     }
 }
 
@@ -825,7 +825,7 @@ int WH_GetSystemState(void) {
     if (_pWmInfo == NULL) {
         return WH_SYSSTATE_STOP;
     }
-    return _pWmInfo->sSysState;
+    return _pWmInfo->sSystemState;
 }
 
 // WH_GetLastError
@@ -846,16 +846,16 @@ BOOL WH_StartMeasureChannel(void) {
     _pWmInfo->sSeed = _pWmInfo->sSeed * 69069 + 12345;
     _pWmInfo->sChannel = 0;
     _pWmInfo->sMinBusy = 101;
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     result = WH_StateInMeasureChannel(1);
     if (result == WH_ERRCODE_NOMORE_CHANNEL) {
         WH_ReportError(WH_ERRCODE_NOMORE_CHANNEL);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
     return TRUE;
@@ -867,12 +867,12 @@ static u16 WH_StateInMeasureChannel(u16 channel) {
 
     if (allowed == 0x8000) {
         WH_ReportError(WM_ERRCODE_ILLEGAL_STATE);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return WM_ERRCODE_ILLEGAL_STATE;
     }
     if (allowed == 0) {
         WH_ReportError(WH_ERRCODE_NO_RADIO);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return WH_ERRCODE_NOMORE_CHANNEL;
     }
     if (!((1 << (channel - 1)) & allowed)) {
@@ -894,7 +894,7 @@ static void WH_StateOutMeasureChannel(void *arg) {
 
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return;
     }
     channel = cb->channel;
@@ -906,12 +906,12 @@ static void WH_StateOutMeasureChannel(void *arg) {
         _pWmInfo->sBestBitmap |= 1 << (channel - 1);
     }
     next = WH_StateInMeasureChannel(channel + 1);
-    if (next == WH_ERRCODE_NOMORE_CHANNEL && _pWmInfo->sSysState != WH_SYSSTATE_ERROR) {
-        WH_ChangeSysState(WH_SYSSTATE_MEASURECHANNEL);
+    if (next == WH_ERRCODE_NOMORE_CHANNEL && _pWmInfo->sSystemState != WH_SYSSTATE_ERROR) {
+        WH_ChangeSystemState(WH_SYSSTATE_MEASURECHANNEL);
         return;
     }
     if (next != WM_ERRCODE_OPERATING) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
     }
 }
 
@@ -921,7 +921,7 @@ static int WH_MeasureChannel(WMCallbackFunc callback, u16 channel) {
 
 // WH_GetMeasureChannel: the channel to use, one of the least busy ones, chosen at random
 u16 WH_GetMeasureChannel(void) {
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
     _pWmInfo->sChannel = WH_ChooseChannel(_pWmInfo->sBestBitmap);
     return _pWmInfo->sChannel;
 }
@@ -960,8 +960,8 @@ BOOL WH_Initialize(HeapID heapId, WHCallback callback, u32 extended) {
     if (_pWmInfo != NULL) {
         return FALSE;
     }
-    _pWmInfo = allocConfigDSSoftwareFeature(heapId, sizeof(WIH) + 0x20, "wih.c", 3124);
-    MI_CpuFill8(_pWmInfo, 0, sizeof(WIH));
+    _pWmInfo = allocConfigDSSoftwareFeature(heapId, sizeof(WIRELESS_SCAN) + 0x20, "wih.c", 3124);
+    MI_CpuFill8(_pWmInfo, 0, sizeof(WIRELESS_SCAN));
     _pWmInfo->sScanTime = 1;
     _pWmInfo->sBitmap = 1;
     _pWmInfo->sLastError = 0;
@@ -986,7 +986,7 @@ static void WH_IndicationCallback(void *arg) {
     WMCallback *cb = arg;
 
     if (cb->errcode == WM_ERRCODE_FIFO_ERROR) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         WH_ReportError(WH_ERRCODE_FATAL);
     }
 }
@@ -995,7 +995,7 @@ static void WH_IndicationCallback(void *arg) {
 static BOOL WH_StateInInitialize(WHCallback callback, u32 extended) {
     int result;
 
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     if (extended == 0) {
         result = WM_Initialize(_pWmInfo->sWmBuf, WH_StateOutInitialize, 2);
     } else {
@@ -1003,14 +1003,14 @@ static BOOL WH_StateInInitialize(WHCallback callback, u32 extended) {
     }
     if (result != WM_ERRCODE_OPERATING) {
         WH_ReportError(result);
-        WH_ChangeSysState(WH_SYSSTATE_FATAL);
+        WH_ChangeSystemState(WH_SYSSTATE_FATAL);
         return FALSE;
     }
     return TRUE;
 }
 
 static void WH_StateOutSetLifeTime(void *arg) {
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
 }
 
 static void WH_StateOutInitialize(void *arg) {
@@ -1019,7 +1019,7 @@ static void WH_StateOutInitialize(void *arg) {
 
     if (cb->errcode != WM_ERRCODE_SUCCESS) {
         WH_ReportError(cb->errcode);
-        WH_ChangeSysState(WH_SYSSTATE_FATAL);
+        WH_ChangeSystemState(WH_SYSSTATE_FATAL);
         if (_pWmInfo->sCallback != NULL) {
             _pWmInfo->sCallback(FALSE);
         }
@@ -1028,13 +1028,13 @@ static void WH_StateOutInitialize(void *arg) {
     result = WM_SetIndCallback(WH_IndicationCallback);
     if (result != WM_ERRCODE_SUCCESS) {
         WH_ReportError(result);
-        WH_ChangeSysState(WH_SYSSTATE_FATAL);
+        WH_ChangeSystemState(WH_SYSSTATE_FATAL);
         if (_pWmInfo->sCallback != NULL) {
             _pWmInfo->sCallback(FALSE);
         }
         return;
     }
-    WH_ChangeSysState(WH_SYSSTATE_IDLE);
+    WH_ChangeSystemState(WH_SYSSTATE_IDLE);
     WM_SetLifeTime(WH_StateOutSetLifeTime, 0xffff, 40, 5, 40);
     if (_pWmInfo->sCallback != NULL) {
         _pWmInfo->sCallback(TRUE);
@@ -1046,7 +1046,7 @@ static void WH_StateOutInitialize(void *arg) {
 BOOL WH_ParentConnect(u16 mode, u16 tgid, u16 channel, u16 maxEntry) {
     _pWmInfo->sBeaconCount = 0;
     _pWmInfo->sConnectMode = mode;
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     _pWmInfo->sParentParam.tgid = tgid;
     _pWmInfo->sParentParam.channel = channel;
     _pWmInfo->sParentParam.beaconPeriod = WM_GetDispersionBeaconPeriod();
@@ -1076,7 +1076,7 @@ void WH_SetScanFilter(NetScanFilter filter) {
 void WH_SetReceiver(WHReceiver callback) {
     _pWmInfo->sReceiver = callback;
     if (WM_SetPortCallback(14, WH_PortReceiveCallback, NULL) != WM_ERRCODE_SUCCESS) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
     }
 }
 
@@ -1113,15 +1113,15 @@ BOOL WH_StepDS(u8 *data) {
 // Run each frame: starts the scan again once its frames to wait have gone
 void WH_UpdateScan(void) {
     if (_pWmInfo != NULL && _pWmInfo->sScanWait > 0) {
-        if (_pWmInfo->sSysState != WH_SYSSTATE_SCANNING) {
+        if (_pWmInfo->sSystemState != WH_SYSSTATE_SCANNING) {
             _pWmInfo->sScanWait = 0;
         } else {
             _pWmInfo->sScanWait = _pWmInfo->sScanWait - 1;
         }
         if (_pWmInfo->sScanWait == 0) {
-            if (_pWmInfo->sSysState == WH_SYSSTATE_SCANNING && _pWmInfo->sScanPaused == 0) {
+            if (_pWmInfo->sSystemState == WH_SYSSTATE_SCANNING && _pWmInfo->sScanPaused == 0) {
                 if (!WH_StateInStartScan()) {
-                    WH_ChangeSysState(WH_SYSSTATE_ERROR);
+                    WH_ChangeSystemState(WH_SYSSTATE_ERROR);
                 }
                 return;
             }
@@ -1132,7 +1132,7 @@ void WH_UpdateScan(void) {
 
 // WH_Reset: resets the wireless, ending the data sharing first
 void WH_Reset(void) {
-    if (_pWmInfo->sSysState == WH_SYSSTATE_DATASHARING) {
+    if (_pWmInfo->sSystemState == WH_SYSSTATE_DATASHARING) {
         int result = WM_EndDataSharing(&_pWmInfo->sDataSharing);
 
         if (result != WM_ERRCODE_SUCCESS) {
@@ -1148,10 +1148,10 @@ void WH_Reset(void) {
 BOOL WH_Finalize(void) {
     int state;
 
-    if (_pWmInfo == NULL || _pWmInfo->sSysState == WH_SYSSTATE_IDLE) {
+    if (_pWmInfo == NULL || _pWmInfo->sSystemState == WH_SYSSTATE_IDLE) {
         return TRUE;
     }
-    state = _pWmInfo->sSysState;
+    state = _pWmInfo->sSystemState;
     if (_pWmInfo->sLastError != 0) {
         WH_Reset();
         return TRUE;
@@ -1169,11 +1169,11 @@ BOOL WH_Finalize(void) {
         return TRUE;
     }
     if (state != WH_SYSSTATE_DATASHARING && state != WH_SYSSTATE_CONNECTED) {
-        WH_ChangeSysState(WH_SYSSTATE_BUSY);
+        WH_ChangeSystemState(WH_SYSSTATE_BUSY);
         WH_Reset();
         return TRUE;
     }
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     switch (_pWmInfo->sConnectMode) {
     case WH_CONNECTMODE_DS_CHILD:
         if (WM_EndDataSharing(&_pWmInfo->sDataSharing) != 0) {
@@ -1202,9 +1202,9 @@ BOOL WH_Finalize(void) {
 // WH_End: ends the wireless, and calls the callback with whether it did
 BOOL WH_End(WHCallback callback) {
     _pWmInfo->sCallback = callback;
-    WH_ChangeSysState(WH_SYSSTATE_BUSY);
+    WH_ChangeSystemState(WH_SYSSTATE_BUSY);
     if (WM_End(WH_StateOutEnd) != WM_ERRCODE_OPERATING) {
-        WH_ChangeSysState(WH_SYSSTATE_ERROR);
+        WH_ChangeSystemState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
     return TRUE;
@@ -1226,7 +1226,7 @@ void WH_SetScanCallback(WHScanCallback callback) {
 // WH_SetGameInfo: the parent's beacon, once the machine is connected
 void WH_SetGameInfo(const void *data, int size, u32 ggid, int tgid) {
     if (_pWmInfo != NULL &&
-        (_pWmInfo->sSysState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSysState == WH_SYSSTATE_DATASHARING)) {
+        (_pWmInfo->sSystemState == WH_SYSSTATE_CONNECTED || _pWmInfo->sSystemState == WH_SYSSTATE_DATASHARING)) {
         WM_SetGameInfo(NULL, data, size, ggid, tgid, 1);
     }
 }

@@ -80,7 +80,7 @@ data_ov031_02176748 kind:data(any) addr:0x02176748
 data_ov031_02176764 kind:data(any) addr:0x02176764
 IrcLinkIds kind:data(any) addr:0x02176784
 gIrcLockId kind:data(any) addr:0x02176788
-NetIrcSys kind:bss addr:0x021767a0
+NetIrcSystem kind:bss addr:0x021767a0
 data_ov031_021767a4 kind:bss addr:0x021767a4
 data_ov031_021767a6 kind:bss addr:0x021767a6
 data_ov031_021767b2 kind:bss addr:0x021767b2

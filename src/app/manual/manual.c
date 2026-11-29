@@ -82,7 +82,7 @@ static BOOL Manual_Init(GameProc *proc, u32 *state, void *param, void *data) {
     work->titleParam.scroll = 0;
     work->titleParam.cursor = 0;
     work->explainParam.pageCount = 1;
-    work->explainParam.titleMsg = 0;
+    work->explainParam.titleMessage = 0;
     work->explainParam.pages[0].image = MANUAL_IMAGE_NONE;
     work->explainParam.pages[0].msg = 0;
     work->scene = SCENE_TOP;
@@ -197,7 +197,7 @@ static BOOL Manual_Main(GameProc *proc, u32 *state, void *param, void *data) {
                     if (!ManualData_IsRead(work->common->data, flag, work->common->gameData)) {
                         ManualData_SetRead(work->common->data, flag, work->common->gameData);
                     }
-                    work->explainParam.titleMsg = ManualData_GetTitleMsg(work->common->data, title);
+                    work->explainParam.titleMessage = ManualData_GetTitleMsg(work->common->data, title);
                     work->explainParam.pageCount = ManualData_GetTitlePageCount(work->common->data, title);
                     for (i = 0; i < pageCount; i++) {
                         u16 image = ManualData_GetPageImage(work->common->data, title, i);

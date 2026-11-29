@@ -15,34 +15,34 @@
 
 // Results of the Game Sync procs
 enum {
-    GSYNC_RESULT_NONE,
-    GSYNC_RESULT_ACCOUNT,
-    GSYNC_RESULT_CONNECT,
-    GSYNC_RESULT_WIFI_SETTINGS,
-    GSYNC_RESULT_NO_POKEMON,
-    GSYNC_RESULT_SELECT_POKEMON,
-    GSYNC_RESULT_DONE,
-    GSYNC_RESULT_RETRY_LOGIN,
+    GAME_SYNC_RESULT_NONE,
+    GAME_SYNC_RESULT_ACCOUNT,
+    GAME_SYNC_RESULT_CONNECT,
+    GAME_SYNC_RESULT_WIFI_SETTINGS,
+    GAME_SYNC_RESULT_NO_POKEMON,
+    GAME_SYNC_RESULT_SELECT_POKEMON,
+    GAME_SYNC_RESULT_DONE,
+    GAME_SYNC_RESULT_RETRY_LOGIN,
 };
 
-// Errors of Game Sync's own, beside the server's, which the account screens share but for GSYNC_ERROR_DOWNLOAD
+// Errors of Game Sync's own, beside the server's, which the account screens share but for GAME_SYNC_ERROR_DOWNLOAD
 enum {
-    GSYNC_ERROR_DOWNLOAD = 0xfff0,
-    GSYNC_ERROR_SERVICE_UNAVAILABLE,
-    GSYNC_ERROR_BAD_GATEWAY,
-    GSYNC_ERROR_HTTP,
+    GAME_SYNC_ERROR_DOWNLOAD = 0xfff0,
+    GAME_SYNC_ERROR_SERVICE_UNAVAILABLE,
+    GAME_SYNC_ERROR_BAD_GATEWAY,
+    GAME_SYNC_ERROR_HTTP,
 };
 
 // HTTP response codes, separate from the app error codes above.
 enum {
-    GSYNC_HTTP_STATUS_BAD_GATEWAY = 502,
-    GSYNC_HTTP_STATUS_SERVICE_UNAVAILABLE = 503,
+    GAME_SYNC_HTTP_STATUS_BAD_GATEWAY = 502,
+    GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE = 503,
 };
 
 // Account-body states whose meaning is directly reported to the player.
 enum {
-    GSYNC_ACCOUNT_STATUS_NOT_DREAMING = 1,
-    GSYNC_ACCOUNT_STATUS_DREAMING = 2,
+    GAME_SYNC_ACCOUNT_STATUS_NOT_DREAMING = 1,
+    GAME_SYNC_ACCOUNT_STATUS_DREAMING = 2,
 };
 
 // The answer to Game Sync's account.playstatus request. Status 0 is an account that isn't set up yet, 1 one whose
@@ -56,18 +56,18 @@ typedef struct {
     u8 sex;
     u16 items[20];
     u8 itemCounts[20];
-} GSyncAccountInfo;
+} GameSyncAccountInfo;
 
 // Game Sync's event work, which its procs also take as their parameter
 typedef struct {
     GameSystem *gsys;
     GameData *gameData;
     SaveControl *save;
-    GSyncAccountInfo accountInfo;
+    GameSyncAccountInfo accountInfo;
     BOOL hasAccountInfo;
     u8 loginBuffer[0x174];
     // A GSYNC_RESULT_*
-    u32 gsyncResult;
+    u32 gameSyncResult;
     BOOL bgmPushed;
     u16 boxTray;
     u16 boxPosition;
@@ -99,11 +99,11 @@ enum {
 };
 
 // The Game Sync menu (gsync_menu.c): Game Sync, the Wi-Fi settings or back
-extern const GameProcFunctions GSYNC_MENU_PROC_FUNCTIONS;
+extern const GameProcFunctions GAME_SYNC_MENU_PROC_FUNCTIONS;
 // The start menu's Game Sync settings, in the main program
 extern const GameProcFunctions GAME_SYNC_SETTINGS_PROC_FUNCTIONS;
 // Game Sync itself (gsync_state.c)
-extern const GameProcFunctions GSYNC_PROC_FUNCTIONS;
+extern const GameProcFunctions GAME_SYNC_PROC_FUNCTIONS;
 // The Dream World account screens (pdwacc_state.c), which the Game Sync settings start
 extern const GameProcFunctions PDWACC_PROC_FUNCTIONS;
 

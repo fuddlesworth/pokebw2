@@ -119,7 +119,7 @@ enum {
 #define TEAM_ACTOR_COUNT 14
 #define TEAM_ACTOR_ITEM 7
 
-struct WifiBattleMatchRes {
+struct WifiBattleMatchResource {
     u32 res[6];
     // The palette as it is now, and the two palettes that it goes between
     u16 colors[16];
@@ -192,12 +192,12 @@ struct WifiBattleMatchTeamList {
     s16 slideX[TEAM_ACTOR_COUNT];
 };
 
-static u32 WifiBattleMatchView_GetRes(WifiBattleMatchRes *res, u32 index);
+static u32 WifiBattleMatchView_GetResource(WifiBattleMatchResource *res, u32 index);
 static void WifiBattleMatchView_BlendColor(NNS_GFD_DST_TYPE type, u16 *dst, const u16 *angle, u32 a3, u8 row, u8 index,
                                            u16 colorA, u16 colorB);
 static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue *queue, Font *font, u32 count1,
                                             u32 count2, HeapID heapId);
-static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMsg,
+static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMessage,
                                                 const WifiBattleMatchRankInfo *info, PlayerInfo *playerInfo, Font *font,
                                                 PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
                                                 u32 colorKind, HeapID heapId);
@@ -215,11 +215,11 @@ static void WifiBattleMatchView_CardLoadIcons(WifiBattleMatchCard *card, CellAct
 static void WifiBattleMatchView_CardFreeIcons(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_CardLoadBadge(WifiBattleMatchCard *card, u32 look, CellActorUnit *unit, HeapID heapId);
 static void WifiBattleMatchView_CardFreeBadge(WifiBattleMatchCard *card);
-static void WifiBattleMatchView_CardLoadMark(WifiBattleMatchCard *card, CellActorUnit *unit, WifiBattleMatchRes *res,
-                                             HeapID heapId);
+static void WifiBattleMatchView_CardLoadMark(WifiBattleMatchCard *card, CellActorUnit *unit,
+                                             WifiBattleMatchResource *res, HeapID heapId);
 static void WifiBattleMatchView_CardFreeMark(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_CardLoadStars(WifiBattleMatchCard *card, const WifiBattleMatchRankInfo *info,
-                                              CellActorUnit *unit, WifiBattleMatchRes *res, HeapID heapId);
+                                              CellActorUnit *unit, WifiBattleMatchResource *res, HeapID heapId);
 static void WifiBattleMatchView_CardFreeStars(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
                                                Font *font, PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
@@ -230,7 +230,7 @@ static void WifiBattleMatchView_PartnerLoadBadge(WifiBattleMatchPartnerCard *car
                                                  HeapID heapId);
 static void WifiBattleMatchView_PartnerFreeBadge(WifiBattleMatchPartnerCard *card);
 static void WifiBattleMatchView_PartnerLoadStars(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
-                                                 CellActorUnit *unit, WifiBattleMatchRes *res, HeapID heapId);
+                                                 CellActorUnit *unit, WifiBattleMatchResource *res, HeapID heapId);
 static void WifiBattleMatchView_PartnerFreeStars(WifiBattleMatchPartnerCard *card);
 static u32 WifiBattleMatchView_GetStarCount(u32 matchCount, u32 wins, u32 losses);
 
@@ -261,21 +261,21 @@ static const u8 sRankCardRects[12][4] = {
     { 23, 15, 7, 2 }, { 2, 18, 20, 2 }, { 25, 18, 5, 2 }, { 2, 21, 20, 2 }, { 25, 21, 5, 2 }, { 0, 0, 12, 19 },
 };
 
-WifiBattleMatchRes *WifiBattleMatchRes_Create(CellActorUnit *unit, u32 kind, HeapID heapId) {
-    WifiBattleMatchRes *res =
-        GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchRes), FALSE, "wifibattlematch_view.c", 125);
+WifiBattleMatchResource *WifiBattleMatchResource_Create(CellActorUnit *unit, u32 kind, HeapID heapId) {
+    WifiBattleMatchResource *res =
+        GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchResource), FALSE, "wifibattlematch_view.c", 125);
     ArcTool *arc;
     NNSG2dPaletteData *palette;
     void *file;
     u8 *rawData;
 
-    MI_CpuFill8(res, 0, sizeof(WifiBattleMatchRes));
+    MI_CpuFill8(res, 0, sizeof(WifiBattleMatchResource));
     arc = GFL_ArcSysCreateFileHandle(ARCID_WIFIBATTLEMATCH, HEAPID_TAIL(heapId));
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, HEAPID_TAIL(heapId));
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_SUB_BG, 0, 0, HEAPID_TAIL(heapId));
     GFL_BGSysLoadArcNCGRStatic(arc, 2, 3, 0, 0, FALSE, HEAPID_TAIL(heapId));
     GFL_BGSysLoadArcNCGRStatic(arc, 2, 7, 0, 0, FALSE, HEAPID_TAIL(heapId));
-    WifiBattleMatchRes_LoadBG(res, kind, heapId);
+    WifiBattleMatchResource_LoadBG(res, kind, heapId);
     res->res[RES_PALETTE + CLACT_VRAM_MAIN] = ClActSys_LoadPltt(arc, 1, CLACT_VRAM_MAIN, 0, HEAPID_TAIL(heapId));
     res->res[RES_CHARS + CLACT_VRAM_MAIN] = ClActSys_LoadChars(arc, 3, FALSE, CLACT_VRAM_MAIN, HEAPID_TAIL(heapId));
     res->res[RES_CELLS + CLACT_VRAM_MAIN] = ClActSys_LoadCellAnims(arc, 4, 11, HEAPID_TAIL(heapId));
@@ -300,7 +300,7 @@ WifiBattleMatchRes *WifiBattleMatchRes_Create(CellActorUnit *unit, u32 kind, Hea
     return res;
 }
 
-void WifiBattleMatchRes_Free(WifiBattleMatchRes *res) {
+void WifiBattleMatchResource_Free(WifiBattleMatchResource *res) {
     ClActSys_FreePltt(res->res[RES_PALETTE + CLACT_VRAM_MAIN]);
     ClActSys_FreeChars(res->res[RES_CHARS + CLACT_VRAM_MAIN]);
     ClActSys_FreeCellAnims(res->res[RES_CELLS + CLACT_VRAM_MAIN]);
@@ -311,7 +311,7 @@ void WifiBattleMatchRes_Free(WifiBattleMatchRes *res) {
     GFL_HeapFree(res);
 }
 
-void WifiBattleMatchRes_LoadBG(WifiBattleMatchRes *res, u32 kind, HeapID heapId) {
+void WifiBattleMatchResource_LoadBG(WifiBattleMatchResource *res, u32 kind, HeapID heapId) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WIFIBATTLEMATCH, HEAPID_TAIL(heapId));
 
     loadBGScrToVramByFileNoReserveNegAlign(arc, 5, 3, 0, 0, FALSE, HEAPID_TAIL(heapId));
@@ -335,11 +335,11 @@ void WifiBattleMatchRes_LoadBG(WifiBattleMatchRes *res, u32 kind, HeapID heapId)
     GFL_ArcToolFree(arc);
 }
 
-static u32 WifiBattleMatchView_GetRes(WifiBattleMatchRes *res, u32 index) {
+static u32 WifiBattleMatchView_GetResource(WifiBattleMatchResource *res, u32 index) {
     return res->res[index];
 }
 
-void WifiBattleMatchRes_Update(WifiBattleMatchRes *res) {
+void WifiBattleMatchResource_Update(WifiBattleMatchResource *res) {
     // The palette rows that are blended: the first of the BGs and the third of the main screen's OBJs
     static const u8 sRows[2] = { 0, 2 };
     int i;
@@ -415,9 +415,9 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
     GFL_MsgDataFree(msgData);
 }
 
-WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMsg,
+WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMessage,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
-                                                    WifiBattleMatchRes *res, Font *font, PrintQueue *printQueue,
+                                                    WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
                                                     MsgData *msgData, WordSet *wordSet, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 553);
@@ -437,8 +437,8 @@ WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInf
     if (stars != CARD_STAR_MAX) {
         colorKind = 0;
     }
-    WifiBattleMatchView_RankCardWindows(card, titleMsg, info, playerInfo, font, printQueue, msgData, wordSet, colorKind,
-                                        heapId);
+    WifiBattleMatchView_RankCardWindows(card, titleMessage, info, playerInfo, font, printQueue, msgData, wordSet,
+                                        colorKind, heapId);
     WifiBattleMatchView_CardLoadBadge(card, info->look, unit, heapId);
     pos.x = 0x120;
     pos.y = 0x44;
@@ -461,7 +461,7 @@ void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card) {
 
 WifiBattleMatchCard *WifiBattleMatchWifiCard_Create(const WifiBattleMatchWifiCardInfo *info, u32 ratio,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
-                                                    WifiBattleMatchRes *res, Font *font, PrintQueue *printQueue,
+                                                    WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
                                                     MsgData *msgData, WordSet *wordSet, TournamentTeam *records,
                                                     BOOL main, HeapID heapId) {
     WifiBattleMatchCard *card =
@@ -603,7 +603,7 @@ void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
 }
 
 WifiBattleMatchCard *WifiBattleMatchLiveCard_Create(const WifiBattleMatchLiveCardInfo *info, PlayerInfo *playerInfo,
-                                                    CellActorUnit *unit, WifiBattleMatchRes *res, Font *font,
+                                                    CellActorUnit *unit, WifiBattleMatchResource *res, Font *font,
                                                     PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
                                                     TournamentTeam *records, BOOL main, HeapID heapId) {
     WifiBattleMatchCard *card =
@@ -820,7 +820,7 @@ BOOL WifiBattleMatchCard_SlideOut(WifiBattleMatchCard *card) {
     return done;
 }
 
-static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMsg,
+static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMessage,
                                                 const WifiBattleMatchRankInfo *info, PlayerInfo *playerInfo, Font *font,
                                                 PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
                                                 u32 colorKind, HeapID heapId) {
@@ -853,11 +853,11 @@ static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 t
 
         switch (j) {
         case RANK_WINDOW_MODE_TITLE:
-            GFL_MsgDataLoadStrbuf(msgData, titleMsg, text);
+            GFL_MsgDataLoadStrbuf(msgData, titleMessage, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case RANK_WINDOW_BATTLE_STYLE:
-            GFL_MsgDataLoadStrbuf(msgData, info->titleMsg + 2, text);
+            GFL_MsgDataLoadStrbuf(msgData, info->titleMessage + 2, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case RANK_WINDOW_PLAYER_NAME:
@@ -867,14 +867,14 @@ static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 t
             color = PRINT_COLOR(15, 2, 0);
             break;
         case RANK_WINDOW_RATING_LABEL:
-            if (titleMsg != 0) {
+            if (titleMessage != 0) {
                 GFL_MsgDataLoadStrbuf(msgData, 8, text);
             } else {
                 draw = FALSE;
             }
             break;
         case RANK_WINDOW_RATING:
-            if (titleMsg != 0) {
+            if (titleMessage != 0) {
                 GFL_MsgDataLoadStrbuf(msgData, 9, format);
                 WordSetNumber(wordSet, 0, info->rating, 4, 1, TRUE);
                 GFL_WordSetFormatStrbuf(wordSet, text, format);
@@ -1234,8 +1234,8 @@ static void WifiBattleMatchView_CardFreeBadge(WifiBattleMatchCard *card) {
     ClActSys_FreePltt(card->badgePalette);
 }
 
-static void WifiBattleMatchView_CardLoadMark(WifiBattleMatchCard *card, CellActorUnit *unit, WifiBattleMatchRes *res,
-                                             HeapID heapId) {
+static void WifiBattleMatchView_CardLoadMark(WifiBattleMatchCard *card, CellActorUnit *unit,
+                                             WifiBattleMatchResource *res, HeapID heapId) {
     ClActorSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
@@ -1244,9 +1244,9 @@ static void WifiBattleMatchView_CardLoadMark(WifiBattleMatchCard *card, CellActo
     setup.sequence = 7;
     setup.bgPriority = 1;
     card->actors[CARD_ACTOR_MARK] =
-        ClActor_Create(unit, WifiBattleMatchView_GetRes(res, RES_CHARS + card->surface),
-                       WifiBattleMatchView_GetRes(res, RES_PALETTE + card->surface),
-                       WifiBattleMatchView_GetRes(res, RES_CELLS + card->surface), &setup, card->surface, heapId);
+        ClActor_Create(unit, WifiBattleMatchView_GetResource(res, RES_CHARS + card->surface),
+                       WifiBattleMatchView_GetResource(res, RES_PALETTE + card->surface),
+                       WifiBattleMatchView_GetResource(res, RES_CELLS + card->surface), &setup, card->surface, heapId);
 }
 
 static void WifiBattleMatchView_CardFreeMark(WifiBattleMatchCard *card) {
@@ -1254,7 +1254,7 @@ static void WifiBattleMatchView_CardFreeMark(WifiBattleMatchCard *card) {
 }
 
 static void WifiBattleMatchView_CardLoadStars(WifiBattleMatchCard *card, const WifiBattleMatchRankInfo *info,
-                                              CellActorUnit *unit, WifiBattleMatchRes *res, HeapID heapId) {
+                                              CellActorUnit *unit, WifiBattleMatchResource *res, HeapID heapId) {
     u32 count = WifiBattleMatchView_GetStarCount(info->matchCount, info->wins, info->losses);
     ClActorSetup setup;
     u32 i;
@@ -1265,10 +1265,10 @@ static void WifiBattleMatchView_CardLoadStars(WifiBattleMatchCard *card, const W
     for (i = 0; i < count; i++) {
         setup.x += 16;
         setup.sequence = i + 2;
-        card->actors[CARD_ACTOR_STAR + i] =
-            ClActor_Create(unit, WifiBattleMatchView_GetRes(res, RES_CHARS + CLACT_VRAM_SUB),
-                           WifiBattleMatchView_GetRes(res, RES_PALETTE + CLACT_VRAM_SUB),
-                           WifiBattleMatchView_GetRes(res, RES_CELLS + CLACT_VRAM_SUB), &setup, CLACT_VRAM_SUB, heapId);
+        card->actors[CARD_ACTOR_STAR + i] = ClActor_Create(
+            unit, WifiBattleMatchView_GetResource(res, RES_CHARS + CLACT_VRAM_SUB),
+            WifiBattleMatchView_GetResource(res, RES_PALETTE + CLACT_VRAM_SUB),
+            WifiBattleMatchView_GetResource(res, RES_CELLS + CLACT_VRAM_SUB), &setup, CLACT_VRAM_SUB, heapId);
     }
 }
 
@@ -1284,7 +1284,7 @@ static void WifiBattleMatchView_CardFreeStars(WifiBattleMatchCard *card) {
 }
 
 WifiBattleMatchPartnerCard *WifiBattleMatchPartnerCard_Create(const WifiBattleMatchPlayer *data, CellActorUnit *unit,
-                                                              WifiBattleMatchRes *res, Font *font,
+                                                              WifiBattleMatchResource *res, Font *font,
                                                               PrintQueue *printQueue, MsgData *msgData,
                                                               WordSet *wordSet, u32 kind, u32 shown, u32 variant,
                                                               HeapID heapId) {
@@ -1555,7 +1555,7 @@ static void WifiBattleMatchView_PartnerFreeBadge(WifiBattleMatchPartnerCard *car
 }
 
 static void WifiBattleMatchView_PartnerLoadStars(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
-                                                 CellActorUnit *unit, WifiBattleMatchRes *res, HeapID heapId) {
+                                                 CellActorUnit *unit, WifiBattleMatchResource *res, HeapID heapId) {
     u32 count = WifiBattleMatchView_GetStarCount(data->record0, data->record1, data->record2);
     ClActorSetup setup;
     u32 i;
@@ -1566,9 +1566,9 @@ static void WifiBattleMatchView_PartnerLoadStars(WifiBattleMatchPartnerCard *car
     for (i = 0; i < count; i++) {
         setup.x += 16;
         setup.sequence = i + 2;
-        card->stars[i] = ClActor_Create(unit, WifiBattleMatchView_GetRes(res, RES_CHARS + CLACT_VRAM_MAIN),
-                                        WifiBattleMatchView_GetRes(res, RES_PALETTE + CLACT_VRAM_MAIN),
-                                        WifiBattleMatchView_GetRes(res, RES_CELLS + CLACT_VRAM_MAIN), &setup,
+        card->stars[i] = ClActor_Create(unit, WifiBattleMatchView_GetResource(res, RES_CHARS + CLACT_VRAM_MAIN),
+                                        WifiBattleMatchView_GetResource(res, RES_PALETTE + CLACT_VRAM_MAIN),
+                                        WifiBattleMatchView_GetResource(res, RES_CELLS + CLACT_VRAM_MAIN), &setup,
                                         CLACT_VRAM_MAIN, heapId);
     }
 }
@@ -1604,7 +1604,8 @@ static u32 WifiBattleMatchView_GetStarCount(u32 matchCount, u32 wins, u32 losses
     return 0;
 }
 
-WifiBattleMatchLinkIcon *WifiBattleMatchLinkIcon_Create(CellActorUnit *unit, WifiBattleMatchRes *res, HeapID heapId) {
+WifiBattleMatchLinkIcon *WifiBattleMatchLinkIcon_Create(CellActorUnit *unit, WifiBattleMatchResource *res,
+                                                        HeapID heapId) {
     WifiBattleMatchLinkIcon *icon =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchLinkIcon), FALSE, "wifibattlematch_view.c", 3055);
     ClActorSetup setup;
@@ -1616,18 +1617,18 @@ WifiBattleMatchLinkIcon *WifiBattleMatchLinkIcon_Create(CellActorUnit *unit, Wif
     setup.sequence = 1;
     setup.priority = 1;
     setup.bgPriority = 1;
-    icon->actors[0] =
-        ClActor_Create(unit, WifiBattleMatchView_GetRes(res, RES_CHARS + CLACT_VRAM_MAIN),
-                       WifiBattleMatchView_GetRes(res, RES_PALETTE + CLACT_VRAM_MAIN),
-                       WifiBattleMatchView_GetRes(res, RES_CELLS + CLACT_VRAM_MAIN), &setup, CLACT_VRAM_MAIN, heapId);
+    icon->actors[0] = ClActor_Create(unit, WifiBattleMatchView_GetResource(res, RES_CHARS + CLACT_VRAM_MAIN),
+                                     WifiBattleMatchView_GetResource(res, RES_PALETTE + CLACT_VRAM_MAIN),
+                                     WifiBattleMatchView_GetResource(res, RES_CELLS + CLACT_VRAM_MAIN), &setup,
+                                     CLACT_VRAM_MAIN, heapId);
     ClActor_SetAutoAnim(icon->actors[0], TRUE);
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 1;
-    icon->actors[1] =
-        ClActor_Create(unit, WifiBattleMatchView_GetRes(res, RES_CHARS + CLACT_VRAM_MAIN),
-                       WifiBattleMatchView_GetRes(res, RES_PALETTE + CLACT_VRAM_MAIN),
-                       WifiBattleMatchView_GetRes(res, RES_CELLS + CLACT_VRAM_MAIN), &setup, CLACT_VRAM_MAIN, heapId);
+    icon->actors[1] = ClActor_Create(unit, WifiBattleMatchView_GetResource(res, RES_CHARS + CLACT_VRAM_MAIN),
+                                     WifiBattleMatchView_GetResource(res, RES_PALETTE + CLACT_VRAM_MAIN),
+                                     WifiBattleMatchView_GetResource(res, RES_CELLS + CLACT_VRAM_MAIN), &setup,
+                                     CLACT_VRAM_MAIN, heapId);
     ClActor_SetAutoAnim(icon->actors[1], TRUE);
     return icon;
 }
@@ -1652,8 +1653,8 @@ void WifiBattleMatchLinkIcon_SetShown(WifiBattleMatchLinkIcon *icon, BOOL shown)
 }
 
 WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox, CellActorUnit *unit,
-                                                        WifiBattleMatchRes *res, Font *font, PrintQueue *printQueue,
-                                                        MsgData *msgData, HeapID heapId) {
+                                                        WifiBattleMatchResource *res, Font *font,
+                                                        PrintQueue *printQueue, MsgData *msgData, HeapID heapId) {
     WifiBattleMatchTeamList *list =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchTeamList), FALSE, "wifibattlematch_view.c", 3210);
     PokeParty *party;

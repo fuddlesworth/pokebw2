@@ -9,33 +9,34 @@
 #include "wifi/2d_map/2d_map_common.h"
 #include "wifi/2d_map/2d_map_obj.h"
 
-typedef struct WF2DMAP_OBJDRAWSYS WF2DMAP_OBJDRAWSYS;
-typedef struct WF2DMAP_OBJDRAWWK WF2DMAP_OBJDRAWWK;
+typedef struct WIFI_2D_MAP_OBJDRAWSYS WIFI_2D_MAP_OBJDRAWSYS;
+typedef struct WIFI_2D_MAP_OBJDRAWWK WIFI_2D_MAP_OBJDRAWWK;
 
 // Loads the player's character (charaId, a WF_2DC_CHARA_*) and the shadow. unused is never read
-WF2DMAP_OBJDRAWSYS *WF2DMAP_OBJDrawSysInit(CellActorUnit *unit, void *unused, u32 objNum, u32 charaId, u32 moveType,
-                                           u32 vramType, u32 heapId);
-void WF2DMAP_OBJDrawSysExit(WF2DMAP_OBJDRAWSYS *sys);
-void WF2DMAP_OBJDrawSysAllResDel(WF2DMAP_OBJDRAWSYS *sys);
-void WF2DMAP_OBJDrawSysUnionResSet(WF2DMAP_OBJDRAWSYS *sys, u32 moveType, u32 heapId);
-WF2DMAP_OBJDRAWWK *WF2DMAP_OBJDrawWkNew(WF2DMAP_OBJDRAWSYS *sys, const WF2DMAP_OBJWK *objWk, BOOL hero, u32 heapId);
-void WF2DMAP_OBJDrawWkDel(WF2DMAP_OBJDRAWWK *wk);
-void WF2DMAP_OBJDrawSysUpdata(WF2DMAP_OBJDRAWSYS *sys);
+WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 charaId,
+                                                    u32 moveType, u32 vramType, u32 heapId);
+void Wifi2DMap_OBJDrawSystemExit(WIFI_2D_MAP_OBJDRAWSYS *sys);
+void Wifi2DMap_OBJDrawSystemAllResourceDel(WIFI_2D_MAP_OBJDRAWSYS *sys);
+void Wifi2DMap_OBJDrawSystemUnionResourceSet(WIFI_2D_MAP_OBJDRAWSYS *sys, u32 moveType, u32 heapId);
+WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawWorkNew(WIFI_2D_MAP_OBJDRAWSYS *sys, const WIFI_2D_MAP_OBJWK *objWork,
+                                                BOOL hero, u32 heapId);
+void Wifi2DMap_OBJDrawWorkDel(WIFI_2D_MAP_OBJDRAWWK *wk);
+void Wifi2DMap_OBJDrawSystemUpdata(WIFI_2D_MAP_OBJDRAWSYS *sys);
 // Follows its object: animation, position and priority
-void WF2DMAP_OBJDrawWkUpdata(WF2DMAP_OBJDRAWWK *wk);
-// Whether WF2DMAP_OBJDrawWkUpdata does anything
-void WF2DMAP_OBJDrawWkUpdataFlagSet(WF2DMAP_OBJDRAWWK *wk, BOOL flag);
+void Wifi2DMap_OBJDrawWorkUpdata(WIFI_2D_MAP_OBJDRAWWK *wk);
+// Whether Wifi2DMap_OBJDrawWorkUpdata does anything
+void Wifi2DMap_OBJDrawWorkUpdataFlagSet(WIFI_2D_MAP_OBJDRAWWK *wk, BOOL flag);
 // Plays the spinning animation
-void WF2DMAP_OBJDrawWkSpinAnimeStart(WF2DMAP_OBJDRAWWK *wk);
-void WF2DMAP_OBJDrawWkSpinAnimeMain(WF2DMAP_OBJDRAWWK *wk);
-void WF2DMAP_OBJDrawWkSpinAnimeEnd(WF2DMAP_OBJDRAWWK *wk);
-void WF2DMAP_OBJDrawWkMatrixSet(WF2DMAP_OBJDRAWWK *wk, WF2DMAP_POS pos);
-BOOL WF2DMAP_OBJDrawWkDrawFlagGet(const WF2DMAP_OBJDRAWWK *wk);
-void WF2DMAP_OBJDrawWkDrawFlagSet(WF2DMAP_OBJDRAWWK *wk, BOOL flag);
-void WF2DMAP_OBJDrawWkShadowDrawFlagSet(WF2DMAP_OBJDRAWWK *wk, BOOL flag);
-u32 WF2DMAP_OBJDrawWkDrawPriGet(const WF2DMAP_OBJDRAWWK *wk);
+void Wifi2DMap_OBJDrawWorkSpinAnimStart(WIFI_2D_MAP_OBJDRAWWK *wk);
+void Wifi2DMap_OBJDrawWorkSpinAnimMain(WIFI_2D_MAP_OBJDRAWWK *wk);
+void Wifi2DMap_OBJDrawWorkSpinAnimEnd(WIFI_2D_MAP_OBJDRAWWK *wk);
+void Wifi2DMap_OBJDrawWorkMatrixSet(WIFI_2D_MAP_OBJDRAWWK *wk, WIFI_2D_MAP_POSITION pos);
+BOOL Wifi2DMap_OBJDrawWorkDrawFlagGet(const WIFI_2D_MAP_OBJDRAWWK *wk);
+void Wifi2DMap_OBJDrawWorkDrawFlagSet(WIFI_2D_MAP_OBJDRAWWK *wk, BOOL flag);
+void Wifi2DMap_OBJDrawWorkShadowDrawFlagSet(WIFI_2D_MAP_OBJDRAWWK *wk, BOOL flag);
+u32 Wifi2DMap_OBJDrawWorkDrawPriGet(const WIFI_2D_MAP_OBJDRAWWK *wk);
 // Stands it facing way
-void WF2DMAP_OBJDrawWkWaySet(WF2DMAP_OBJDRAWWK *wk, u32 way);
-void WF2DMAP_OBJDrawWkShadowMatrixSet(WF2DMAP_OBJDRAWWK *wk, WF2DMAP_POS pos);
+void Wifi2DMap_OBJDrawWorkWaySet(WIFI_2D_MAP_OBJDRAWWK *wk, u32 way);
+void Wifi2DMap_OBJDrawWorkShadowMatrixSet(WIFI_2D_MAP_OBJDRAWWK *wk, WIFI_2D_MAP_POSITION pos);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_OBJ_DRAW_H

@@ -36,10 +36,10 @@
 #include "wifi/login/login_message.h"
 
 typedef struct WifiLoginWork WifiLoginWork;
-typedef void (*WifiLoginStateFunc)(WifiLoginWork *work);
+typedef void (*WifiLoginStateFunction)(WifiLoginWork *work);
 
 struct WifiLoginWork {
-    WifiLoginStateFunc state;
+    WifiLoginStateFunction state;
     u8 padding4[8];
     HeapID heapId;
     u8 paddingE[14];
@@ -52,7 +52,7 @@ struct WifiLoginWork {
     u8 padding28[4];
     SaveControl *save;
     WifiLoginMessageMenu *menu;
-    WifiLoginDisp *disp;
+    WifiLoginDisplay *disp;
     WifiLoginMessage *msg;
     WifiList *wifiList;
     WifiLoginParam *param;
@@ -60,10 +60,10 @@ struct WifiLoginWork {
 };
 
 // The title of the top screen
-#define WIFILOGIN_TITLE_MSG WifiError_Text_ConnectNintendoWfc
+#define WIFILOGIN_TITLE_MESSAGE WifiError_Text_ConnectNintendoWfc
 
 static BOOL WifiLogin_IsInputPressed(WifiLoginWork *work);
-static void WifiLogin_SetState(WifiLoginWork *work, WifiLoginStateFunc state);
+static void WifiLogin_SetState(WifiLoginWork *work, WifiLoginStateFunction state);
 static void WifiLogin_OnNetCommand(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *WifiLogin_GetInfo(void *work);
 static int WifiLogin_GetInfoSize(void *work);
@@ -83,7 +83,7 @@ static void WifiLogin_StateWaitConfirmRetry(WifiLoginWork *work);
 static void WifiLogin_StateOpenConfirmStart(WifiLoginWork *work);
 static void WifiLogin_StateOpenConfirmError(WifiLoginWork *work);
 static BOOL WifiLogin_CheckNetError(WifiLoginWork *work);
-static void WifiLogin_StateOpenYesNo(WifiLoginWork *work);
+static void WifiLogin_StateOpenYesNumber(WifiLoginWork *work);
 static void WifiLogin_StateWaitResetConfirm(WifiLoginWork *work);
 static void WifiLogin_StateOpenResetConfirm(WifiLoginWork *work);
 static void WifiLogin_StateWaitProfileConfirm(WifiLoginWork *work);
@@ -167,7 +167,7 @@ static BOOL WifiLogin_IsInputPressed(WifiLoginWork *work) {
     return FALSE;
 }
 
-static void WifiLogin_SetState(WifiLoginWork *work, WifiLoginStateFunc state) {
+static void WifiLogin_SetState(WifiLoginWork *work, WifiLoginStateFunction state) {
     work->state = state;
 }
 
@@ -225,7 +225,7 @@ static void WifiLogin_StateWaitInputThenExit(WifiLoginWork *work) {
     if (WifiLogin_IsInputPressed(work)) {
         WifiLoginMessage_ClearNotice(work->msg);
         if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MSG);
+            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         if (work->param->buffer != NULL) {
             WifiLogin_SetState(work, WifiLogin_StateStartConnect);
@@ -311,13 +311,13 @@ static void WifiLogin_StateStartNet(WifiLoginWork *work) {
     sGameType = work->param->serviceId;
     GFL_NetInit(&sNetInit, NULL, work);
     NetState_StartWifiLogin();
-    if (work->param->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDWACC) {
+    if (work->param->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
         GFL_NetSetIconScreen(FALSE, work->heapId);
     } else {
         GFL_NetSetIconScreen(TRUE, work->heapId);
     }
     WifiLoginMessage_PrintWaiting(work->msg, WifiError_Text_ConnectingNintendoWiFi);
-    WifiLoginDisp_SetPaletteFlag(work->disp);
+    WifiLoginDisplay_SetPaletteFlag(work->disp);
     WifiLogin_SetState(work, WifiLogin_StateWaitMessageThenSave);
 }
 
@@ -332,7 +332,7 @@ static void WifiLogin_StateWaitConfirmStart(WifiLoginWork *work) {
         }
         WifiLoginMessage_ClearNotice(work->msg);
         if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MSG);
+            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         WifiLoginMessage_FreeMenu(work->menu);
         work->menu = NULL;
@@ -353,7 +353,7 @@ static void WifiLogin_StateWaitConfirmRetry(WifiLoginWork *work) {
         WifiLoginMessage_FreeMenu(work->menu);
         work->menu = NULL;
         if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MSG);
+            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
     }
 }
@@ -389,7 +389,7 @@ static BOOL WifiLogin_CheckNetError(WifiLoginWork *work) {
             WifiLoginMessage_ClearTitle(work->msg);
             WifiLoginMessage_ClearWindow(work->msg);
             GFL_NetErrShowScreen();
-            WifiLoginDisp_ResetBlend(work->disp);
+            WifiLoginDisplay_ResetBlend(work->disp);
             if (GFL_NetIsInitialized()) {
                 GFL_NetErrShutdown();
             }
@@ -407,7 +407,7 @@ static BOOL WifiLogin_CheckNetError(WifiLoginWork *work) {
     return FALSE;
 }
 
-static void WifiLogin_StateOpenYesNo(WifiLoginWork *work) {
+static void WifiLogin_StateOpenYesNumber(WifiLoginWork *work) {
     if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(work->msg)) {
         work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_HIGH,
                                                  work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC, 0);
@@ -432,7 +432,7 @@ static void WifiLogin_StateWaitResetConfirm(WifiLoginWork *work) {
         }
         WifiLoginMessage_ClearNotice(work->msg);
         if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MSG);
+            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         WifiLoginMessage_FreeMenu(work->menu);
         work->menu = NULL;
@@ -451,7 +451,7 @@ static void WifiLogin_StateWaitProfileConfirm(WifiLoginWork *work) {
 
         WifiLoginMessage_ClearNotice(work->msg);
         if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MSG);
+            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
         }
         WifiLoginMessage_FreeMenu(work->menu);
         work->menu = NULL;
@@ -494,7 +494,7 @@ static void WifiLogin_StateWaitFixConfirm(WifiLoginWork *work) {
             work->param->result = WIFILOGIN_RESULT_FAILED;
             WifiLoginMessage_ClearNotice(work->msg);
             if (work->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-                WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MSG);
+                WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
             }
             WifiLogin_SetState(work, WifiLogin_StateRunCallback);
         }
@@ -539,7 +539,7 @@ static void WifiLogin_StateCheckStart(WifiLoginWork *work) {
     }
     if (work->param->mode == WIFILOGIN_MODE_NO_SAVE) {
         WifiLoginMessage_Print(work->msg, WifiError_Text_ConnectNintendoWiFi);
-        WifiLogin_SetState(work, WifiLogin_StateOpenYesNo);
+        WifiLogin_SetState(work, WifiLogin_StateOpenYesNumber);
         return;
     }
     if (!DWC_CheckHasProfile(WifiList_GetMyUserData(work->wifiList))) {
@@ -570,7 +570,7 @@ static void WifiLogin_StateCheckStart(WifiLoginWork *work) {
         WifiLogin_SetState(work, WifiLogin_StateOpenConfirmError);
     } else {
         WifiLoginMessage_Print(work->msg, WifiError_Text_ConnectNintendoWiFi);
-        WifiLogin_SetState(work, WifiLogin_StateOpenYesNo);
+        WifiLogin_SetState(work, WifiLogin_StateOpenYesNumber);
     }
 }
 
@@ -661,7 +661,7 @@ static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *wo
     MI_CpuFill8(wk, 0, sizeof(WifiLoginWork));
     wk->heapId = HEAPID_WIFILOGIN;
     wk->gameData = loginParam->gameData;
-    wk->disp = WifiLoginDisp_Create(wk->heapId, loginParam->displayStyle, loginParam->messageStyle);
+    wk->disp = WifiLoginDisplay_Create(wk->heapId, loginParam->displayStyle, loginParam->messageStyle);
     wk->msg = WifiLoginMessage_Create(wk->heapId, TEXT_BANK_WIFI_ERROR, loginParam->messageStyle);
     wk->save = GameData_GetSaveControl(loginParam->gameData);
     wk->wifiList = GameData_GetWifiList(loginParam->gameData);
@@ -675,7 +675,7 @@ static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *wo
     }
     WifiLogin_SetState(wk, WifiLogin_StateCheckStart);
     if (wk->param->displayStyle == WIFILOGIN_DISP_STYLE_PDWACC) {
-        WifiLoginMessage_PrintTitle(wk->msg, WIFILOGIN_TITLE_MSG);
+        WifiLoginMessage_PrintTitle(wk->msg, WIFILOGIN_TITLE_MESSAGE);
         if (wk->param->keepBgm == 0) {
             GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         }
@@ -689,7 +689,7 @@ static BOOL WifiLoginProc_Main(GameProc *proc, u32 *state, void *param, void *wo
     WifiLoginWork *wk = work;
     BOOL done = TRUE;
 
-    WifiLoginDisp_Main(wk->disp);
+    WifiLoginDisplay_Main(wk->disp);
     WifiLoginMessage_Update(wk->msg);
     if (wk->state != NULL) {
         wk->state(wk);
@@ -706,7 +706,7 @@ static BOOL WifiLoginProc_Exit(GameProc *proc, u32 *state, void *param, void *wo
 
     GFL_BGSysReleaseBG(7);
     WifiLoginMessage_Free(wk->msg);
-    WifiLoginDisp_Free(wk->disp);
+    WifiLoginDisplay_Free(wk->disp);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFILOGIN);
     return TRUE;

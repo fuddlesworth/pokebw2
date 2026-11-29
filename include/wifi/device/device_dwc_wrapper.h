@@ -33,14 +33,14 @@ enum {
 // Starts the connection with the player's user data and friend list, returning DWCRAP_INIT_*
 int DWCRap_Init(DWCUserData *userData, DWCFriendData *friendList);
 // Sets the functions that machines' data goes to: the one called on the parent, and the one on the children
-void DWCRap_SetRecvFuncs(GFLNetRecvFunc parentFunc, GFLNetRecvFunc childFunc);
+void DWCRap_SetRecvFuncs(GFLNetRecvFunc parentFunction, GFLNetRecvFunc childFunction);
 // Sets the function asked whether to take a machine in
 void DWCRap_SetRequestFunc(DWCRapRequestFunc func);
 // Starts matching with whoever has the same key, as numEntry machines; useQuery also adds the "key = 'value'"
 // query string as a second match key, and unused is not used
 BOOL DWCRap_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused);
 // Starts a match of numEntry machines on a query, with a function that rates the candidates
-BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallback evalFunc, void *evalWork);
+BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallback evalFunction, void *evalWork);
 // Runs the connection for a frame; cancelMatch nonzero cancels a match that is being made
 int DWCRap_Process(int cancelMatch);
 // The types of the packets in the first byte of their header: the game's data, which the other side answers with

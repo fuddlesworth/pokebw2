@@ -28,7 +28,7 @@
 #include "wifi/game_sync/game_sync_pdw_account_message.h"
 
 typedef struct PdwAccWork PdwAccWork;
-typedef void (*PdwAccStateFunc)(PdwAccWork *wk);
+typedef void (*PdwAccStateFunction)(PdwAccWork *wk);
 
 struct PdwAccWork {
     HeapID heapId;
@@ -43,15 +43,15 @@ struct PdwAccWork {
     void *unk24;
     s32 profileId;
     u32 unk2C;
-    PdwAccStateFunc state;
+    PdwAccStateFunction state;
     u8 unk34[0x38];
     BOOL saving;
     u32 error;
 };
 
 static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *wk, int status);
-static void PdwAcc_SetState(PdwAccWork *wk, PdwAccStateFunc state);
-static void PdwAcc_ChangeState(PdwAccWork *wk, PdwAccStateFunc state, int line);
+static void PdwAcc_SetState(PdwAccWork *wk, PdwAccStateFunction state);
+static void PdwAcc_ChangeState(PdwAccWork *wk, PdwAccStateFunction state, int line);
 static void PdwAcc_StateWaitFadeOut(PdwAccWork *wk);
 static void PdwAcc_StateFadeOut(PdwAccWork *wk);
 static void PdwAcc_StateWaitSavedMessage(PdwAccWork *wk);
@@ -86,17 +86,17 @@ const GameProcFunctions PDWACC_PROC_FUNCTIONS = {
 // Returns whether the HTTP status is an error, and shows it
 static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *wk, int status) {
     switch (status) {
-    case GSYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
-        wk->error = GSYNC_ERROR_SERVICE_UNAVAILABLE;
+    case GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
+        wk->error = GAME_SYNC_ERROR_SERVICE_UNAVAILABLE;
         PdwAcc_ChangeState(wk, PdwAcc_StateError, 153);
         return TRUE;
-    case GSYNC_HTTP_STATUS_BAD_GATEWAY:
-        wk->error = GSYNC_ERROR_BAD_GATEWAY;
+    case GAME_SYNC_HTTP_STATUS_BAD_GATEWAY:
+        wk->error = GAME_SYNC_ERROR_BAD_GATEWAY;
         PdwAcc_ChangeState(wk, PdwAcc_StateError, 157);
         return TRUE;
     default:
         if (status >= 400) {
-            wk->error = GSYNC_ERROR_HTTP;
+            wk->error = GAME_SYNC_ERROR_HTTP;
             PdwAcc_ChangeState(wk, PdwAcc_StateError, 163);
             return TRUE;
         }
@@ -104,12 +104,12 @@ static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *wk, int status) {
     }
 }
 
-static void PdwAcc_SetState(PdwAccWork *wk, PdwAccStateFunc state) {
+static void PdwAcc_SetState(PdwAccWork *wk, PdwAccStateFunction state) {
     wk->state = state;
 }
 
 // Changes the state, from a line that the debug build reported
-static void PdwAcc_ChangeState(PdwAccWork *wk, PdwAccStateFunc state, int line) {
+static void PdwAcc_ChangeState(PdwAccWork *wk, PdwAccStateFunction state, int line) {
     PdwAcc_SetState(wk, state);
 }
 
@@ -165,14 +165,14 @@ static void PdwAcc_StateIdNext(PdwAccWork *wk) {
 
 static void PdwAcc_StateIdWait(PdwAccWork *wk) {
     if (GCTX_HIDGetPressedKeys()) {
-        PdwAccMessage_ShowGSyncId(wk->msg, wk->profileId, wk->profileId);
+        PdwAccMessage_ShowGameSyncId(wk->msg, wk->profileId, wk->profileId);
         PdwAccMessage_PrintInfo(wk->msg, Bank0107_Text_UseComputerAccessPokemon_2);
         PdwAcc_ChangeState(wk, PdwAcc_StateIdNext, 298);
     }
 }
 
 static void PdwAcc_StateShowId(PdwAccWork *wk) {
-    PdwAccMessage_ShowGSyncId(wk->msg, wk->profileId, wk->profileId);
+    PdwAccMessage_ShowGameSyncId(wk->msg, wk->profileId, wk->profileId);
     PdwAccMessage_PrintInfo(wk->msg, Bank0107_Text_GameSyncIdHas);
     PdwAcc_ChangeState(wk, PdwAcc_StateIdWait, 316);
 }
@@ -189,11 +189,11 @@ static void PdwAcc_StateError(PdwAccWork *wk) {
     if (wk->http != NULL) {
         NHttpRap_EndRequest(wk->http);
     }
-    if (wk->error == GSYNC_ERROR_SERVICE_UNAVAILABLE) {
+    if (wk->error == GAME_SYNC_ERROR_SERVICE_UNAVAILABLE) {
         msgId = Bank0107_Text_ServerExperiencingHighTraffic;
-    } else if (wk->error == GSYNC_ERROR_BAD_GATEWAY) {
+    } else if (wk->error == GAME_SYNC_ERROR_BAD_GATEWAY) {
         msgId = Bank0107_Text_ServerUndergoingMaintenanceDetails;
-    } else if (wk->error == GSYNC_ERROR_HTTP) {
+    } else if (wk->error == GAME_SYNC_ERROR_HTTP) {
         msgId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
     } else if (wk->error >= 11) {
         msgId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
@@ -229,7 +229,7 @@ static void PdwAcc_StateCreateAnswer(PdwAccWork *wk) {
 
 static void PdwAcc_StateCreateAsk(PdwAccWork *wk) {
     if (PdwAccMessage_IsPrintFinished(wk->msg)) {
-        wk->yesNo = PdwAccMessage_CreateYesNo(wk->msg, PDWACC_YESNO_POS_UPPER);
+        wk->yesNo = PdwAccMessage_CreateYesNumber(wk->msg, PDW_ACCOUNT_YESNO_POSITION_UPPER);
         PdwAcc_ChangeState(wk, PdwAcc_StateCreateAnswer, 422);
     }
 }
@@ -276,13 +276,13 @@ static void PdwAcc_StateCreate(PdwAccWork *wk) {
 
 static void PdwAcc_StateIdOnlyWait(PdwAccWork *wk) {
     if (GFL_WipeIsFinished() && GCTX_HIDGetPressedKeys()) {
-        PdwAccMessage_ClearGSyncId(wk->msg);
+        PdwAccMessage_ClearGameSyncId(wk->msg);
         PdwAcc_ChangeState(wk, PdwAcc_StateFadeOut, 556);
     }
 }
 
 static void PdwAcc_StateShowIdOnly(PdwAccWork *wk) {
-    PdwAccMessage_ShowGSyncId(wk->msg, wk->profileId, wk->profileId);
+    PdwAccMessage_ShowGameSyncId(wk->msg, wk->profileId, wk->profileId);
     PdwAccMessage_PrintInfo(wk->msg, Bank0107_Text_UseComputerAccessPokemon);
     PdwAcc_ChangeState(wk, PdwAcc_StateIdOnlyWait, 572);
 }
@@ -312,7 +312,7 @@ static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *work)
         wk->http = NHttpRap_Create(pdwParam->heapId, wk->profileId, pdwParam->loginBuffer);
         DWCRap_SetErrorFunc(PdwAcc_OnDwcError, wk);
     }
-    wk->disp = PdwAccDisp_Create(wk->heapId);
+    wk->disp = PdwAccDisplay_Create(wk->heapId);
     wk->msg = PdwAccMessage_Create(wk->heapId, TEXT_BANK_0107);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
     GFL_SndBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
@@ -331,7 +331,7 @@ static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *work)
 static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
     PdwAccParam *pdwParam = param;
     PdwAccWork *wk = work;
-    PdwAccStateFunc func = wk->state;
+    PdwAccStateFunction func = wk->state;
     BOOL done = TRUE;
 
     if (func != NULL) {
@@ -343,7 +343,7 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work)
     if (wk->yesNo != NULL) {
         AppTaskMenu_Update(wk->yesNo);
     }
-    PdwAccDisp_Main(wk->disp);
+    PdwAccDisplay_Main(wk->disp);
     PdwAccMessage_Main(wk->msg);
     if (GFL_WipeIsFinished()) {
         if (GFL_NetErrCheck()) {
@@ -371,7 +371,7 @@ static BOOL PdwAcc_ProcExit(GameProc *proc, u32 *state, void *param, void *work)
         AppTaskMenu_Free(wk->yesNo);
     }
     PdwAccMessage_Free(wk->msg);
-    PdwAccDisp_Free(wk->disp);
+    PdwAccDisplay_Free(wk->disp);
     if (wk->unk4 != NULL) {
         GFL_HeapFree(wk->unk4);
     }

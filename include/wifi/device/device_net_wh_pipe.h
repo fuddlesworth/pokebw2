@@ -7,13 +7,13 @@
 // net_whpipe.c, in overlay 30: the GFL net's wireless pipe, over wih.c: beacons, scanning and the connection
 
 // The wireless pipe's state machine: its work begins with the state function that runs next, which takes the work
-typedef void (*NetWhpipeStateFunc)(void *work);
+typedef void (*NetWhpipeStateFunction)(void *work);
 typedef struct {
-    NetWhpipeStateFunc state;
+    NetWhpipeStateFunction state;
 } NetWhpipeState;
 
 // Sets the state that the pipe's work runs next, as the pipe's files do to move on
-void NetWhpipe_SetState(NetWhpipeState *work, NetWhpipeStateFunc state);
+void NetWhpipe_SetState(NetWhpipeState *work, NetWhpipeStateFunction state);
 
 // The game service ID of a beacon the scan found
 u8 NetWhpipe_GetBeaconService(int index);

@@ -24,15 +24,15 @@ void WIFI_STATUS_SetGameMode(WIFI_STATUS *status, u8 gameMode) {
 }
 
 u8 WIFI_STATUS_GetVChatStatus(const WIFI_STATUS *status) {
-    return status->vchatStatus;
+    return status->voiceChatStatus;
 }
 
-void WIFI_STATUS_SetVChatStatus(WIFI_STATUS *status, u8 vchatStatus) {
-    status->vchatStatus = vchatStatus;
+void WIFI_STATUS_SetVChatStatus(WIFI_STATUS *status, u8 voiceChatStatus) {
+    status->voiceChatStatus = voiceChatStatus;
 }
 
 BOOL WIFI_STATUS_IsVChatMac(const WIFI_STATUS *my, const WIFI_STATUS *friendStatus) {
-    if (GFL_STD_MemCmp(my->myMac, friendStatus->vchatMac, WIFI_STATUS_MAC_SIZE) == 0) {
+    if (GFL_STD_MemCmp(my->myMac, friendStatus->voiceChatMac, WIFI_STATUS_MAC_SIZE) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -40,13 +40,13 @@ BOOL WIFI_STATUS_IsVChatMac(const WIFI_STATUS *my, const WIFI_STATUS *friendStat
 
 void WIFI_STATUS_SetVChatMac(WIFI_STATUS *my, const WIFI_STATUS *friendStatus) {
     my->callCounter++;
-    MI_CpuCopy8(friendStatus->myMac, my->vchatMac, WIFI_STATUS_MAC_SIZE);
+    MI_CpuCopy8(friendStatus->myMac, my->voiceChatMac, WIFI_STATUS_MAC_SIZE);
 }
 
 void WIFI_STATUS_ResetVChatMac(WIFI_STATUS *my) {
     u8 mac[WIFI_STATUS_MAC_SIZE] = { 0, 0, 0, 0, 0, 0 };
 
-    MI_CpuCopy8(mac, my->vchatMac, WIFI_STATUS_MAC_SIZE);
+    MI_CpuCopy8(mac, my->voiceChatMac, WIFI_STATUS_MAC_SIZE);
 }
 
 void WIFI_STATUS_SetMyMac(WIFI_STATUS *my) {

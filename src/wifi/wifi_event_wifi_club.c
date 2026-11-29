@@ -56,8 +56,8 @@ enum {
     STEP_TRADE_RESULT = 20,
     STEP_EVOLVE = 21,
     STEP_EVOLVE_END = 22,
-    STEP_TVT = 23,
-    STEP_TVT_END = 24,
+    STEP_XTRANSCEIVER = 23,
+    STEP_XTRANSCEIVER_END = 24,
     STEP_NET_EXIT = 28,
     STEP_NET_EXIT_WAIT = 29,
     STEP_LEAVE = 25,
@@ -80,7 +80,7 @@ typedef struct {
     u32 unk18;
     GameProcManager *procManager;
     BattleSelectParam select;
-    CommTvtParam tvt;
+    CommTvtParam xtransceiver;
     WifiClubData *club;
     PokemonTradeParam trade;
     GameData *gameData;
@@ -108,12 +108,10 @@ void EventWifiClub_SetBattleParty(EventWifiClub *wk, GameData *gameData, u32 unu
 void EventWifiClub_ResetForLogin(EventWifiClub *wk);
 
 static WifiClubMode sWifiClubModes[16] = {
-    { 0, STEP_LEAVE },          { 0, STEP_LOGIN },          { 0, STEP_LEAVE },
-    { 0, STEP_LEAVE },          { 0, STEP_LEAVE },          { 0, STEP_TVT },
-    { 0, STEP_TRADE_INIT },     { 7, STEP_BATTLE_SELECT },  { 8, STEP_BATTLE_SELECT },
-    { 9, STEP_BATTLE_SELECT },  { 10, STEP_BATTLE_SELECT }, { 11, STEP_BATTLE_SELECT },
-    { 12, STEP_BATTLE_SELECT }, { 13, STEP_BATTLE_SELECT }, { 14, STEP_BATTLE_SELECT },
-    { 0, STEP_LEAVE },
+    { 0, STEP_LEAVE },          { 0, STEP_LOGIN },          { 0, STEP_LEAVE },          { 0, STEP_LEAVE },
+    { 0, STEP_LEAVE },          { 0, STEP_XTRANSCEIVER },   { 0, STEP_TRADE_INIT },     { 7, STEP_BATTLE_SELECT },
+    { 8, STEP_BATTLE_SELECT },  { 9, STEP_BATTLE_SELECT },  { 10, STEP_BATTLE_SELECT }, { 11, STEP_BATTLE_SELECT },
+    { 12, STEP_BATTLE_SELECT }, { 13, STEP_BATTLE_SELECT }, { 14, STEP_BATTLE_SELECT }, { 0, STEP_LEAVE },
 };
 
 void EventWifiClub_SetupBattle(EventWifiClub *wk, u32 mode) {
@@ -491,13 +489,13 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
             *state = STEP_LOGIN;
         }
         break;
-    case STEP_TVT:
-        wk->tvt.gameData = GSYS_GetGameData(gsys);
-        wk->tvt.startMode = COMM_TVT_START_EXISTING;
-        GSYS_QueueProcAsEvent(wk->event, OVERLAY_COMM_TVT, &COMM_TVT_PROC_FUNCTIONS, &wk->tvt);
+    case STEP_XTRANSCEIVER:
+        wk->xtransceiver.gameData = GSYS_GetGameData(gsys);
+        wk->xtransceiver.startMode = COMM_TVT_START_EXISTING;
+        GSYS_QueueProcAsEvent(wk->event, OVERLAY_COMM_TVT, &COMM_TVT_PROC_FUNCTIONS, &wk->xtransceiver);
         (*state)++;
         break;
-    case STEP_TVT_END:
+    case STEP_XTRANSCEIVER_END:
         if (!GFL_NetIsInitialized()) {
             EventWifiClub_ResetForLogin(wk);
             *state = STEP_LOGIN;

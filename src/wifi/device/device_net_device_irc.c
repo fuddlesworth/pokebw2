@@ -1,7 +1,7 @@
-// Overlay 31, named descriptively (no string names the file; its asserts name the infrared system NetIrcSys, and its
+// Overlay 31, named descriptively (no string names the file; its asserts name the infrared system NetIrcSystem, and its
 // table is a GFLNetDevTable like net_devwireless.c's): the GFL net device for infrared. It is the table of wrappers
-// over NetIrcSys (net_irc.c), which the other files of the overlay carry down to the card's infrared chip. Overlay 31
-// is four original files, probably in this order: this one, net_irc.c, irc_link.c and irc_spi.c; MWCC sorts a file's
+// over NetIrcSystem (net_irc.c), which the other files of the overlay carry down to the card's infrared chip. Overlay
+// 31 is four original files, probably in this order: this one, net_irc.c, irc_link.c and irc_spi.c; MWCC sorts a file's
 // .bss by size, and the original's .bss order is only possible split so.
 #include "wifi/device/device_net_device_irc.h"
 #include "irc/irc_link.h"

@@ -23,14 +23,14 @@ typedef struct {
     u8 arcId;
     u8 fileId;
     u8 compressed;
-} WF2DMAP_SCRDRAWINIT;
+} WIFI_2D_MAP_SCRDRAWINIT;
 
-typedef struct WF2DMAP_SCRDRAW WF2DMAP_SCRDRAW;
+typedef struct WIFI_2D_MAP_SCRDRAW WIFI_2D_MAP_SCRDRAW;
 
 // unused is never read
-WF2DMAP_SCRDRAW *WF2DMAP_SCRDrawSysInit(CellActorRenderer *renderer, void *unused, const WF2DMAP_SCRDRAWINIT *init,
-                                        u32 heapId);
-void WF2DMAP_SCRDrawSysExit(WF2DMAP_SCRDRAW *sys);
-void WF2DMAP_SCRDrawSysMain(WF2DMAP_SCRDRAW *sys, const WF2DMAP_SCROLL *scroll);
+WIFI_2D_MAP_SCRDRAW *Wifi2DMap_ScreenDrawSystemInit(CellActorRenderer *renderer, void *unused,
+                                                    const WIFI_2D_MAP_SCRDRAWINIT *init, u32 heapId);
+void Wifi2DMap_ScreenDrawSystemExit(WIFI_2D_MAP_SCRDRAW *sys);
+void Wifi2DMap_ScreenDrawSystemMain(WIFI_2D_MAP_SCRDRAW *sys, const WIFI_2D_MAP_SCROLL *scroll);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_SCREEN_DRAW_H

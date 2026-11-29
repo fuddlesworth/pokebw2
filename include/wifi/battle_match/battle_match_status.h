@@ -16,8 +16,8 @@ enum {
     WIFIP2PMATCH_GAMEMODE_NONE = 0,
     WIFIP2PMATCH_GAMEMODE_WAIT = 2,
     WIFIP2PMATCH_GAMEMODE_CALL,
-    WIFIP2PMATCH_GAMEMODE_VCHAT = 4,
-    WIFIP2PMATCH_GAMEMODE_TVT,
+    WIFIP2PMATCH_GAMEMODE_VOICE_CHAT = 4,
+    WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER,
     WIFIP2PMATCH_GAMEMODE_TRADE,
     WIFIP2PMATCH_GAMEMODE_BATTLE,
 };
@@ -28,7 +28,7 @@ typedef struct {
     s32 profileId;
     u32 trainerId;
     // The MAC address of the friend the player is in a voice chat with
-    u8 vchatMac[WIFI_STATUS_MAC_SIZE];
+    u8 voiceChatMac[WIFI_STATUS_MAC_SIZE];
     u8 myMac[WIFI_STATUS_MAC_SIZE];
     u8 trainerView;
     u8 version;
@@ -38,7 +38,7 @@ typedef struct {
     u8 country;
     u8 province;
     u8 unk1B_0 : 1;
-    u8 vchatStatus : 1;
+    u8 voiceChatStatus : 1;
     u8 gender : 2;
     u8 useVChat : 1;
     u8 unk1B_5 : 3;
@@ -52,7 +52,7 @@ void WIFI_STATUS_SetWifiStatus(WIFI_STATUS *status, u8 wifiStatus);
 u32 WIFI_STATUS_GetGameMode(const WIFI_STATUS *status);
 void WIFI_STATUS_SetGameMode(WIFI_STATUS *status, u8 gameMode);
 u8 WIFI_STATUS_GetVChatStatus(const WIFI_STATUS *status);
-void WIFI_STATUS_SetVChatStatus(WIFI_STATUS *status, u8 vchatStatus);
+void WIFI_STATUS_SetVChatStatus(WIFI_STATUS *status, u8 voiceChatStatus);
 // Whether the friend is in a voice chat with the player
 BOOL WIFI_STATUS_IsVChatMac(const WIFI_STATUS *my, const WIFI_STATUS *friendStatus);
 void WIFI_STATUS_SetVChatMac(WIFI_STATUS *my, const WIFI_STATUS *friendStatus);

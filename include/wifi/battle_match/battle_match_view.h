@@ -14,7 +14,7 @@
 // wifibattlematch_graphic.h for the overlay
 
 // The BG graphics and OBJ resources that the screens share, and their animated palette
-typedef struct WifiBattleMatchRes WifiBattleMatchRes;
+typedef struct WifiBattleMatchResource WifiBattleMatchResource;
 // A player's digital card, of the Wi-Fi competition's or of the live one's, and the rank card
 typedef struct WifiBattleMatchCard WifiBattleMatchCard;
 typedef struct WifiBattleMatchPartnerCard WifiBattleMatchPartnerCard;
@@ -79,7 +79,7 @@ typedef struct {
 // What the rank card shows
 typedef struct {
     // The message of the title is this plus 2
-    u32 titleMsg;
+    u32 titleMessage;
     u16 rating;
     u8 padding6[2];
     // The player's appearance
@@ -89,18 +89,18 @@ typedef struct {
     u16 losses;
 } WifiBattleMatchRankInfo;
 
-// The backdrop. WifiBattleMatchRes_Create takes the unit of the cell actors and a kind of backdrop, 0 to 3
-WifiBattleMatchRes *WifiBattleMatchRes_Create(CellActorUnit *unit, u32 kind, HeapID heapId);
-void WifiBattleMatchRes_Free(WifiBattleMatchRes *res);
+// The backdrop. WifiBattleMatchResource_Create takes the unit of the cell actors and a kind of backdrop, 0 to 3
+WifiBattleMatchResource *WifiBattleMatchResource_Create(CellActorUnit *unit, u32 kind, HeapID heapId);
+void WifiBattleMatchResource_Free(WifiBattleMatchResource *res);
 // Loads the BG screens of a kind of backdrop
-void WifiBattleMatchRes_LoadBG(WifiBattleMatchRes *res, u32 kind, HeapID heapId);
+void WifiBattleMatchResource_LoadBG(WifiBattleMatchResource *res, u32 kind, HeapID heapId);
 // Animates the backdrop's palette
-void WifiBattleMatchRes_Update(WifiBattleMatchRes *res);
+void WifiBattleMatchResource_Update(WifiBattleMatchResource *res);
 
 // The rank card
-WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMsg,
+WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMessage,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
-                                                    WifiBattleMatchRes *res, Font *font, PrintQueue *printQueue,
+                                                    WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
                                                     MsgData *msgData, WordSet *wordSet, HeapID heapId);
 void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card);
 
@@ -109,11 +109,11 @@ void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card);
 // sub screen
 WifiBattleMatchCard *WifiBattleMatchWifiCard_Create(const WifiBattleMatchWifiCardInfo *info, u32 ratio,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
-                                                    WifiBattleMatchRes *res, Font *font, PrintQueue *printQueue,
+                                                    WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
                                                     MsgData *msgData, WordSet *wordSet, TournamentTeam *records,
                                                     BOOL main, HeapID heapId);
 WifiBattleMatchCard *WifiBattleMatchLiveCard_Create(const WifiBattleMatchLiveCardInfo *info, PlayerInfo *playerInfo,
-                                                    CellActorUnit *unit, WifiBattleMatchRes *res, Font *font,
+                                                    CellActorUnit *unit, WifiBattleMatchResource *res, Font *font,
                                                     PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
                                                     TournamentTeam *records, BOOL main, HeapID heapId);
 void WifiBattleMatchWifiCard_Free(WifiBattleMatchCard *card);
@@ -131,7 +131,7 @@ BOOL WifiBattleMatchCard_SlideOut(WifiBattleMatchCard *card);
 
 // The other player's card
 WifiBattleMatchPartnerCard *WifiBattleMatchPartnerCard_Create(const WifiBattleMatchPlayer *data, CellActorUnit *unit,
-                                                              WifiBattleMatchRes *res, Font *font,
+                                                              WifiBattleMatchResource *res, Font *font,
                                                               PrintQueue *printQueue, MsgData *msgData,
                                                               WordSet *wordSet, u32 kind, u32 shown, u32 variant,
                                                               HeapID heapId);
@@ -140,15 +140,16 @@ BOOL WifiBattleMatchPartnerCard_Flush(WifiBattleMatchPartnerCard *card, PrintQue
 BOOL WifiBattleMatchPartnerCard_SlideIn(WifiBattleMatchPartnerCard *card);
 
 // The icon of the link
-WifiBattleMatchLinkIcon *WifiBattleMatchLinkIcon_Create(CellActorUnit *unit, WifiBattleMatchRes *res, HeapID heapId);
+WifiBattleMatchLinkIcon *WifiBattleMatchLinkIcon_Create(CellActorUnit *unit, WifiBattleMatchResource *res,
+                                                        HeapID heapId);
 void WifiBattleMatchLinkIcon_Free(WifiBattleMatchLinkIcon *icon);
 void WifiBattleMatchLinkIcon_Update(WifiBattleMatchLinkIcon *icon);
 void WifiBattleMatchLinkIcon_SetShown(WifiBattleMatchLinkIcon *icon, BOOL shown);
 
 // The list of the team
 WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox, CellActorUnit *unit,
-                                                        WifiBattleMatchRes *res, Font *font, PrintQueue *printQueue,
-                                                        MsgData *msgData, HeapID heapId);
+                                                        WifiBattleMatchResource *res, Font *font,
+                                                        PrintQueue *printQueue, MsgData *msgData, HeapID heapId);
 void WifiBattleMatchTeamList_Free(WifiBattleMatchTeamList *list);
 BOOL WifiBattleMatchTeamList_SlideIn(WifiBattleMatchTeamList *list);
 BOOL WifiBattleMatchTeamList_SlideOut(WifiBattleMatchTeamList *list);

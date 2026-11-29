@@ -22,7 +22,7 @@
 #include "system/ui/ui_palette_anim.h"
 #include "wifi/login/login_display.h"
 
-#define WIFILOGIN_DISP_ACTOR_COUNT 5
+#define WIFILOGIN_DISPLAY_ACTOR_COUNT 5
 
 // The palettes the cycle blends between, and the 4 steps of each blend
 #define WIFILOGIN_PALETTE_COUNT 15
@@ -44,7 +44,7 @@ typedef struct {
     u8 padding96D[3];
 } WifiLoginPaletteCycle;
 
-struct WifiLoginDisp {
+struct WifiLoginDisplay {
     // The characters of the Game Sync style's BG 4 and BG 0
     u32 subChars;
     u32 mainChars;
@@ -58,7 +58,7 @@ struct WifiLoginDisp {
     u32 chars;
     u32 cellAnims;
     u32 padding998;
-    CellActor *actors[WIFILOGIN_DISP_ACTOR_COUNT];
+    CellActor *actors[WIFILOGIN_DISPLAY_ACTOR_COUNT];
     u8 padding9B0[0x14];
     // The palette fade-in flag, set once the net session starts
     u32 paletteFlag;
@@ -69,29 +69,29 @@ struct WifiLoginDisp {
     u8 paddingB4C[0x970];
 };
 
-static void WifiLoginDisp_CreatePdwAccMainBGs(WifiLoginDisp *disp, u32 bg);
-static void WifiLoginDisp_CreateGSyncMainBGs(WifiLoginDisp *disp, u32 bg);
-static void WifiLoginDisp_CreatePdwAccSubBGs(WifiLoginDisp *disp, u32 bg);
-static void WifiLoginDisp_CreateGSyncSubBGs(WifiLoginDisp *disp, u32 bg);
-static void WifiLoginDisp_LoadPdwAccGraphics(WifiLoginDisp *disp);
-static void WifiLoginDisp_CyclePalette(TCB *task, void *work);
-static void WifiLoginDisp_LoadGSyncGraphics(WifiLoginDisp *disp);
-static void WifiLoginDisp_InitClAct(WifiLoginDisp *disp);
-static void WifiLoginDisp_UpdateWave(WifiLoginDisp *disp);
-static void WifiLoginDisp_FreeClAct(WifiLoginDisp *disp);
-static void WifiLoginDisp_HBlank(TCB *task, void *work);
-static void WifiLoginDisp_VBlank(TCB *task, void *work);
+static void WifiLoginDisplay_CreatePdwAccMainBGs(WifiLoginDisplay *disp, u32 bg);
+static void WifiLoginDisplay_CreateGameSyncMainBGs(WifiLoginDisplay *disp, u32 bg);
+static void WifiLoginDisplay_CreatePdwAccSubBGs(WifiLoginDisplay *disp, u32 bg);
+static void WifiLoginDisplay_CreateGameSyncSubBGs(WifiLoginDisplay *disp, u32 bg);
+static void WifiLoginDisplay_LoadPdwAccGraphics(WifiLoginDisplay *disp);
+static void WifiLoginDisplay_CyclePalette(TCB *task, void *work);
+static void WifiLoginDisplay_LoadGameSyncGraphics(WifiLoginDisplay *disp);
+static void WifiLoginDisplay_InitCellActor(WifiLoginDisplay *disp);
+static void WifiLoginDisplay_UpdateWave(WifiLoginDisplay *disp);
+static void WifiLoginDisplay_FreeCellActor(WifiLoginDisplay *disp);
+static void WifiLoginDisplay_HBlank(TCB *task, void *work);
+static void WifiLoginDisplay_VBlank(TCB *task, void *work);
 
-static BGSysVRAMConfig sWifiLoginDispVRAMConfig = {
+static BGSysVRAMConfig sWifiLoginDisplayVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-static BGSysLCDConfig sWifiLoginDispLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
+static BGSysLCDConfig sWifiLoginDisplayLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-WifiLoginDisp *WifiLoginDisp_Create(HeapID heapId, u32 style, u32 unused) {
-    WifiLoginDisp *disp = GFL_HeapAllocate(heapId, sizeof(WifiLoginDisp), TRUE, "wifilogin_disp.c", 146);
+WifiLoginDisplay *WifiLoginDisplay_Create(HeapID heapId, u32 style, u32 unused) {
+    WifiLoginDisplay *disp = GFL_HeapAllocate(heapId, sizeof(WifiLoginDisplay), TRUE, "wifilogin_disp.c", 146);
 
     disp->heapId = heapId;
     disp->style = style;
@@ -102,19 +102,19 @@ WifiLoginDisp *WifiLoginDisp_Create(HeapID heapId, u32 style, u32 unused) {
     GXS_DispOn();
     GX_DispOn();
     GFL_BGSysCreate(disp->heapId);
-    GFL_BGSysSetVRAMBanks(&sWifiLoginDispVRAMConfig);
-    GFL_BGSysSetLCDConfig(&sWifiLoginDispLCDConfig);
+    GFL_BGSysSetVRAMBanks(&sWifiLoginDisplayVRAMConfig);
+    GFL_BGSysSetLCDConfig(&sWifiLoginDisplayLCDConfig);
     switch (disp->style) {
-    case WIFILOGIN_DISP_STYLE_GSYNC:
-        WifiLoginDisp_CreateGSyncMainBGs(disp, 0);
-        WifiLoginDisp_CreateGSyncSubBGs(disp, 4);
-        WifiLoginDisp_InitClAct(disp);
-        WifiLoginDisp_LoadGSyncGraphics(disp);
+    case WIFILOGIN_DISPLAY_STYLE_GAME_SYNC:
+        WifiLoginDisplay_CreateGameSyncMainBGs(disp, 0);
+        WifiLoginDisplay_CreateGameSyncSubBGs(disp, 4);
+        WifiLoginDisplay_InitCellActor(disp);
+        WifiLoginDisplay_LoadGameSyncGraphics(disp);
         break;
     case WIFILOGIN_DISP_STYLE_PDWACC:
-        WifiLoginDisp_CreatePdwAccMainBGs(disp, 0);
-        WifiLoginDisp_CreatePdwAccSubBGs(disp, 4);
-        WifiLoginDisp_LoadPdwAccGraphics(disp);
+        WifiLoginDisplay_CreatePdwAccMainBGs(disp, 0);
+        WifiLoginDisplay_CreatePdwAccSubBGs(disp, 4);
+        WifiLoginDisplay_LoadPdwAccGraphics(disp);
         break;
     }
     GFL_BGSysSetEnabledBGsB(GX_PLANEMASK_ALL);
@@ -122,15 +122,15 @@ WifiLoginDisp *WifiLoginDisp_Create(HeapID heapId, u32 style, u32 unused) {
     return disp;
 }
 
-void WifiLoginDisp_Main(WifiLoginDisp *disp) {
-    if (disp->style == WIFILOGIN_DISP_STYLE_GSYNC) {
-        WifiLoginDisp_UpdateWave(disp);
+void WifiLoginDisplay_Main(WifiLoginDisplay *disp) {
+    if (disp->style == WIFILOGIN_DISPLAY_STYLE_GAME_SYNC) {
+        WifiLoginDisplay_UpdateWave(disp);
     }
 }
 
-void WifiLoginDisp_Free(WifiLoginDisp *disp) {
-    if (disp->style == WIFILOGIN_DISP_STYLE_GSYNC) {
-        WifiLoginDisp_FreeClAct(disp);
+void WifiLoginDisplay_Free(WifiLoginDisplay *disp) {
+    if (disp->style == WIFILOGIN_DISPLAY_STYLE_GAME_SYNC) {
+        WifiLoginDisplay_FreeCellActor(disp);
     } else if (disp->cycle.task != NULL) {
         GFL_TCBRemove(disp->cycle.task);
         disp->cycle.task = NULL;
@@ -145,7 +145,7 @@ void WifiLoginDisp_Free(WifiLoginDisp *disp) {
     GFL_HeapFree(disp);
 }
 
-static void WifiLoginDisp_CreatePdwAccMainBGs(WifiLoginDisp *disp, u32 bg) {
+static void WifiLoginDisplay_CreatePdwAccMainBGs(WifiLoginDisplay *disp, u32 bg) {
     {
         BGSetup setup = {
             0,
@@ -236,7 +236,7 @@ static void WifiLoginDisp_CreatePdwAccMainBGs(WifiLoginDisp *disp, u32 bg) {
     }
 }
 
-static void WifiLoginDisp_CreateGSyncMainBGs(WifiLoginDisp *disp, u32 bg) {
+static void WifiLoginDisplay_CreateGameSyncMainBGs(WifiLoginDisplay *disp, u32 bg) {
     {
         BGSetup setup = {
             0,
@@ -324,7 +324,7 @@ static void WifiLoginDisp_CreateGSyncMainBGs(WifiLoginDisp *disp, u32 bg) {
     }
 }
 
-static void WifiLoginDisp_CreatePdwAccSubBGs(WifiLoginDisp *disp, u32 bg) {
+static void WifiLoginDisplay_CreatePdwAccSubBGs(WifiLoginDisplay *disp, u32 bg) {
     {
         BGSetup setup = {
             0,
@@ -416,7 +416,7 @@ static void WifiLoginDisp_CreatePdwAccSubBGs(WifiLoginDisp *disp, u32 bg) {
     }
 }
 
-static void WifiLoginDisp_CreateGSyncSubBGs(WifiLoginDisp *disp, u32 bg) {
+static void WifiLoginDisplay_CreateGameSyncSubBGs(WifiLoginDisplay *disp, u32 bg) {
     {
         BGSetup setup = {
             0,
@@ -505,7 +505,7 @@ static void WifiLoginDisp_CreateGSyncSubBGs(WifiLoginDisp *disp, u32 bg) {
 }
 
 // Loads the palettes the cycle blends between, makes the blends and starts the cycle
-static inline void WifiLoginDisp_InitCycle(WifiLoginDisp *disp, ArcTool *arc, HeapID heapId) {
+static inline void WifiLoginDisplay_InitCycle(WifiLoginDisplay *disp, ArcTool *arc, HeapID heapId) {
     int i;
     int count = 0;
     NNSG2dPaletteData *palette;
@@ -548,12 +548,12 @@ static inline void WifiLoginDisp_InitCycle(WifiLoginDisp *disp, ArcTool *arc, He
     }
     DC_FlushRange(disp->cycle.blended, sizeof(disp->cycle.blended));
     disp->cycle.active = TRUE;
-    disp->cycle.task = GFL_VBlankTCBAdd(WifiLoginDisp_CyclePalette, &disp->cycle, 20);
+    disp->cycle.task = GFL_VBlankTCBAdd(WifiLoginDisplay_CyclePalette, &disp->cycle, 20);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG3, 8, 16);
     disp->cycle.scrollBg = 0;
 }
 
-static void WifiLoginDisp_LoadPdwAccGraphics(WifiLoginDisp *disp) {
+static void WifiLoginDisplay_LoadPdwAccGraphics(WifiLoginDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PDWACC, disp->heapId);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, PALTYPE_SUB_BG, 0, 0, disp->heapId);
@@ -564,11 +564,11 @@ static void WifiLoginDisp_LoadPdwAccGraphics(WifiLoginDisp *disp) {
     loadBGScrToVramByFileNoReserveNegAlign(arc, 5, 0, 0, 0, FALSE, disp->heapId);
     GFL_BGSysLoadArcNCGRStatic(arc, 4, 3, 0, 0, FALSE, disp->heapId);
     loadBGScrToVramByFileNoReserveNegAlign(arc, 7, 3, 0, 0, FALSE, disp->heapId);
-    WifiLoginDisp_InitCycle(disp, arc, disp->heapId);
+    WifiLoginDisplay_InitCycle(disp, arc, disp->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void WifiLoginDisp_CyclePalette(TCB *task, void *work) {
+static void WifiLoginDisplay_CyclePalette(TCB *task, void *work) {
     WifiLoginPaletteCycle *cycle = work;
 
     if (cycle->active) {
@@ -585,7 +585,7 @@ static void WifiLoginDisp_CyclePalette(TCB *task, void *work) {
     }
 }
 
-static void WifiLoginDisp_LoadGSyncGraphics(WifiLoginDisp *disp) {
+static void WifiLoginDisplay_LoadGameSyncGraphics(WifiLoginDisplay *disp) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GSYNC, disp->heapId);
     ClActorSetup setup0;
     ClActorSetup setup1;
@@ -628,18 +628,18 @@ static void WifiLoginDisp_LoadGSyncGraphics(WifiLoginDisp *disp) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1, 6, 16);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG3,
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 6, 16);
-    disp->hblankTask = GFL_HBlankTCBAdd(WifiLoginDisp_HBlank, disp, 0);
+    disp->hblankTask = GFL_HBlankTCBAdd(WifiLoginDisplay_HBlank, disp, 0);
     SinWaveTable_Make(disp->wave, WIFILOGIN_WAVE_COUNT, 0x5b0, 0x1800);
     disp->scrollX = 10;
 }
 
-static void WifiLoginDisp_InitClAct(WifiLoginDisp *disp) {
-    ClActSys_Create(&gClActSysSetupSplitScreens, &sWifiLoginDispVRAMConfig, disp->heapId);
+static void WifiLoginDisplay_InitCellActor(WifiLoginDisplay *disp) {
+    ClActSys_Create(&gClActSysSetupSplitScreens, &sWifiLoginDisplayVRAMConfig, disp->heapId);
     disp->clUnit = ClActUnit_Create(40, 0, disp->heapId);
-    disp->vblankTask = GFL_VBlankTCBAdd(WifiLoginDisp_VBlank, disp, 0);
+    disp->vblankTask = GFL_VBlankTCBAdd(WifiLoginDisplay_VBlank, disp, 0);
 }
 
-static void WifiLoginDisp_UpdateWave(WifiLoginDisp *disp) {
+static void WifiLoginDisplay_UpdateWave(WifiLoginDisplay *disp) {
     disp->waveOffset++;
     if (disp->waveOffset >= WIFILOGIN_WAVE_COUNT) {
         disp->waveOffset = 0;
@@ -653,10 +653,10 @@ static void WifiLoginDisp_UpdateWave(WifiLoginDisp *disp) {
     ClActSys_Draw();
 }
 
-static void WifiLoginDisp_FreeClAct(WifiLoginDisp *disp) {
+static void WifiLoginDisplay_FreeCellActor(WifiLoginDisplay *disp) {
     int i;
 
-    for (i = 0; i < WIFILOGIN_DISP_ACTOR_COUNT; i++) {
+    for (i = 0; i < WIFILOGIN_DISPLAY_ACTOR_COUNT; i++) {
         if (disp->actors[i] != NULL) {
             ClActor_Delete(disp->actors[i]);
             disp->actors[i] = NULL;
@@ -674,8 +674,8 @@ static void WifiLoginDisp_FreeClAct(WifiLoginDisp *disp) {
 }
 
 // Offsets BG 1 of the main screen and BG 2 of the sub screen by the wave, a line at a time
-static void WifiLoginDisp_HBlank(TCB *task, void *work) {
-    WifiLoginDisp *disp = work;
+static void WifiLoginDisplay_HBlank(TCB *task, void *work) {
+    WifiLoginDisplay *disp = work;
     int line = (reg_GX_VCOUNT + (disp->waveOffset + 1)) % WIFILOGIN_WAVE_COUNT;
 
     if (reg_GX_DISPSTAT & REG_GX_DISPSTAT_HBLK_MASK) {
@@ -684,8 +684,8 @@ static void WifiLoginDisp_HBlank(TCB *task, void *work) {
     }
 }
 
-static void WifiLoginDisp_VBlank(TCB *task, void *work) {
-    WifiLoginDisp *disp = work;
+static void WifiLoginDisplay_VBlank(TCB *task, void *work) {
+    WifiLoginDisplay *disp = work;
 
     if (disp->scrollX > 0) {
         GFL_BGSysMoveBG(7, BG_MOVE_SET_X, disp->scrollX - 1);
@@ -694,13 +694,13 @@ static void WifiLoginDisp_VBlank(TCB *task, void *work) {
     ClActSys_VBlank();
 }
 
-void WifiLoginDisp_SetPaletteFlag(WifiLoginDisp *disp) {
+void WifiLoginDisplay_SetPaletteFlag(WifiLoginDisplay *disp) {
     disp->paletteFlag = TRUE;
 }
 
-void WifiLoginDisp_ResetBlend(WifiLoginDisp *disp) {
+void WifiLoginDisplay_ResetBlend(WifiLoginDisplay *disp) {
     switch (disp->style) {
-    case WIFILOGIN_DISP_STYLE_GSYNC:
+    case WIFILOGIN_DISPLAY_STYLE_GAME_SYNC:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1, 6,
                            16);
         G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG3,

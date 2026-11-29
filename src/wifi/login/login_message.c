@@ -49,7 +49,7 @@ WifiLoginMessage *WifiLoginMessage_Create(HeapID heapId, u32 bank, u32 style) {
     msg->frameCharsOther = LoadCursorImageEndOfHeap(WifiLoginMessage_GetNoticeBG(msg->style), 12, 0, msg->heapId);
     u32 palType = PALTYPE_MAIN_BG;
 
-    if (msg->style == WIFILOGIN_MESSAGE_STYLE_PDWACC) {
+    if (msg->style == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
         palType = PALTYPE_SUB_BG;
     }
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, palType, 0x160, 0x20, msg->heapId);
@@ -88,9 +88,9 @@ void WifiLoginMessage_Free(WifiLoginMessage *msg) {
         BmpWin_Free(msg->messageWin);
         msg->messageWin = NULL;
     }
-    if (msg->noticeWin != NULL) {
-        BmpWin_Free(msg->noticeWin);
-        msg->noticeWin = NULL;
+    if (msg->noticeWindow != NULL) {
+        BmpWin_Free(msg->noticeWindow);
+        msg->noticeWindow = NULL;
     }
     BmpWin_FreeAllocator();
     GFL_HeapFree(msg);
@@ -113,7 +113,7 @@ void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 msg
 
     GFL_MsgDataLoadStrbuf(msgData, msgNo, msg->stringBuffer);
     y = 1;
-    if (msg->style != WIFILOGIN_MESSAGE_STYLE_PDWACC) {
+    if (msg->style != WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
         y = 19;
     }
     if (msg->messageWin == NULL) {
@@ -123,7 +123,7 @@ void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 msg
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     flags = APP_PRINTSYS_COMMON_KEYS;
-    if (msg->style == WIFILOGIN_MESSAGE_STYLE_PDWACC) {
+    if (msg->style == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
         flags = APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_TOUCH;
     }
     AppPrintsysCommon_Init(&msg->printsys, flags);
@@ -210,7 +210,7 @@ WifiLoginMessageMenu *WifiLoginMessage_CreateMenu(WifiLoginMessage *msg, u32 lay
 
     menu->style = msg->style;
     switch (menu->style) {
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC: {
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT: {
         AppTaskMenuInit init;
 
         init.heapId = msg->heapId;
@@ -255,7 +255,7 @@ WifiLoginMessageMenu *WifiLoginMessage_CreateMenu(WifiLoginMessage *msg, u32 lay
 
 void WifiLoginMessage_FreeMenu(WifiLoginMessageMenu *menu) {
     switch (menu->style) {
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC:
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         AppTaskMenu_Free(menu->taskMenu);
         break;
     case WIFILOGIN_MESSAGE_STYLE_GSYNC:
@@ -265,7 +265,7 @@ void WifiLoginMessage_FreeMenu(WifiLoginMessageMenu *menu) {
 
 void WifiLoginMessage_UpdateMenu(WifiLoginMessageMenu *menu) {
     switch (menu->style) {
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC:
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         AppTaskMenu_Update(menu->taskMenu);
         break;
     case WIFILOGIN_MESSAGE_STYLE_GSYNC:
@@ -281,7 +281,7 @@ void WifiLoginMessage_UpdateMenu(WifiLoginMessageMenu *menu) {
 // Whether the player has answered the yes/no menu
 BOOL WifiLoginMessage_IsMenuAnswered(WifiLoginMessageMenu *menu) {
     switch (menu->style) {
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC:
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         return AppTaskMenu_IsFlashFinished(menu->taskMenu);
     case WIFILOGIN_MESSAGE_STYLE_GSYNC:
         if (menu->result != BMPMENU_NULL) {
@@ -297,7 +297,7 @@ BOOL WifiLoginMessage_IsMenuAnswered(WifiLoginMessageMenu *menu) {
 // The answer to the yes/no menu, 0 for yes
 u8 WifiLoginMessage_GetMenuAnswer(WifiLoginMessageMenu *menu) {
     switch (menu->style) {
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC:
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         return AppTaskMenu_GetCursorPos(menu->taskMenu);
     case WIFILOGIN_MESSAGE_STYLE_GSYNC:
         return menu->result;
@@ -315,10 +315,10 @@ void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 msgNo) {
     GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
     formatted = GFL_StrBufClone(msg->stringBuffer, msg->heapId);
     GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, formatted);
-    if (msg->noticeWin == NULL) {
-        msg->noticeWin = BmpWin_CreateDynamic(WifiLoginMessage_GetNoticeBG(msg->style), 1, 1, 30, 16, 11, TRUE);
+    if (msg->noticeWindow == NULL) {
+        msg->noticeWindow = BmpWin_CreateDynamic(WifiLoginMessage_GetNoticeBG(msg->style), 1, 1, 30, 16, 11, TRUE);
     }
-    window = msg->noticeWin;
+    window = msg->noticeWindow;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
@@ -331,9 +331,9 @@ void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 msgNo) {
 
 // Clears the window of the notices
 void WifiLoginMessage_ClearNotice(WifiLoginMessage *msg) {
-    if (msg->noticeWin != NULL) {
-        BmpWin_ClearFrame(msg->noticeWin, WINFRAME_TRANSFER_NONE);
-        BmpWin_ClearScreen(msg->noticeWin);
+    if (msg->noticeWindow != NULL) {
+        BmpWin_ClearFrame(msg->noticeWindow, WINFRAME_TRANSFER_NONE);
+        BmpWin_ClearScreen(msg->noticeWindow);
         GFL_BGSysQueueScrLoad(WifiLoginMessage_GetNoticeBG(msg->style));
     }
 }
@@ -343,7 +343,7 @@ u8 WifiLoginMessage_GetMessageBG(u32 style) {
     switch (style) {
     case WIFILOGIN_MESSAGE_STYLE_GSYNC:
         return 1;
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC:
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         return 5;
     default:
         GFL_ASSERT(0);
@@ -356,7 +356,7 @@ u8 WifiLoginMessage_GetNoticeBG(u32 style) {
     switch (style) {
     case WIFILOGIN_MESSAGE_STYLE_GSYNC:
         return 2;
-    case WIFILOGIN_MESSAGE_STYLE_PDWACC:
+    case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         return 5;
     default:
         GFL_ASSERT(0);

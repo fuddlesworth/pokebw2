@@ -8,34 +8,34 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 
 // The characters. The Union Room ones are 0 to 15; that the other two are the male and female player is a guess
-#define WF_2DC_UNIONCHARA_NUM 16
-#define WF_2DC_CHARA_HERO 16
-#define WF_2DC_CHARA_HEROINE 17
-#define WF_2DC_CHARA_NUM 18
+#define WIFI_2DC_UNIONCHARA_NUMBER 16
+#define WIFI_2DC_CHARACTER_HERO 16
+#define WIFI_2DC_CHARACTER_HEROINE 17
+#define WIFI_2DC_CHARACTER_NUMBER 18
 
 // How a character is animated. Names from the older games; the code shows that _NORMAL starts on another frame and
 // that _TURN only ever stands
 enum {
-    WF_2DC_MOVERUN,
-    WF_2DC_MOVENORMAL,
-    WF_2DC_MOVETURN,
+    WIFI_2DC_MOVERUN,
+    WIFI_2DC_MOVENORMAL,
+    WIFI_2DC_MOVETURN,
 };
 
 // The animations. The number in a name is how many frames it lasts
 enum {
     // Stand
-    WF_2DC_ANMWAY,
+    WIFI_2DC_ANMWAY,
     // Spin until another animation starts
-    WF_2DC_ANMROTA,
-    WF_2DC_ANMWALK,
-    WF_2DC_ANMTURN,
-    WF_2DC_ANMRUN,
-    WF_2DC_ANMWALLWALK,
-    WF_2DC_ANMSLOWWALK,
-    WF_2DC_ANMHIGHWALK2,
-    WF_2DC_ANMHIGHWALK4,
-    WF_2DC_ANMNONE,
-    WF_2DC_ANMNUM,
+    WIFI_2DC_ANMROTA,
+    WIFI_2DC_ANMWALK,
+    WIFI_2DC_ANMTURN,
+    WIFI_2DC_ANMRUN,
+    WIFI_2DC_ANMWALLWALK,
+    WIFI_2DC_ANMSLOWWALK,
+    WIFI_2DC_ANMHIGHWALK2,
+    WIFI_2DC_ANMHIGHWALK4,
+    WIFI_2DC_ANMNONE,
+    WIFI_2DC_ANMNUM,
 };
 
 typedef struct {
@@ -43,38 +43,38 @@ typedef struct {
     s16 y;
     s16 priority;
     s16 bgPriority;
-} WF_2DC_WKDATA;
+} WIFI_2DC_WKDATA;
 
-typedef struct WF_2DCSYS WF_2DCSYS;
-typedef struct WF_2DCWK WF_2DCWK;
+typedef struct WIFI_2DCSYS WIFI_2DCSYS;
+typedef struct WIFI_2DCWK WIFI_2DCWK;
 
 // unused is never read
-WF_2DCSYS *WF_2DC_SysInit(CellActorUnit *unit, void *unused, u32 objNum, u32 heapId);
-void WF_2DC_SysExit(WF_2DCSYS *sys);
-void WF_2DC_ResSet(WF_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId);
-void WF_2DC_AllResDel(WF_2DCSYS *sys);
+WIFI_2DCSYS *Wifi_2DC_SystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 heapId);
+void Wifi_2DC_SystemExit(WIFI_2DCSYS *sys);
+void Wifi_2DC_ResourceSet(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId);
+void Wifi_2DC_AllResourceDel(WIFI_2DCSYS *sys);
 // Loads the Union Room characters, whose palettes go to plttOffset
-void WF_2DC_UnionResSet(WF_2DCSYS *sys, u32 vramType, u32 moveType, u32 plttOffset, u32 heapId);
-void WF_2DC_UnionResDel(WF_2DCSYS *sys);
-void WF_2DC_ShadowResSet(WF_2DCSYS *sys, u32 vramType, u32 priority, u32 heapId);
-void WF_2DC_ShadowResDel(WF_2DCSYS *sys);
-WF_2DCWK *WF_2DC_WkAdd(WF_2DCSYS *sys, const WF_2DC_WKDATA *data, u32 charaId, u32 heapId);
-void WF_2DC_WkDel(WF_2DCWK *wk);
-void WF_2DC_WkMatrixSet(WF_2DCWK *wk, s16 x, s16 y);
-void WF_2DC_WkDrawPriSet(WF_2DCWK *wk, u16 priority);
-u32 WF_2DC_WkDrawPriGet(const WF_2DCWK *wk);
-void WF_2DC_WkDrawFlagSet(WF_2DCWK *wk, BOOL flag);
-void WF_2DC_WkShadowDrawFlagSet(WF_2DCWK *wk, BOOL flag);
-BOOL WF_2DC_WkDrawFlagGet(const WF_2DCWK *wk);
+void Wifi_2DC_UnionResourceSet(WIFI_2DCSYS *sys, u32 vramType, u32 moveType, u32 plttOffset, u32 heapId);
+void Wifi_2DC_UnionResourceDel(WIFI_2DCSYS *sys);
+void Wifi_2DC_ShadowResourceSet(WIFI_2DCSYS *sys, u32 vramType, u32 priority, u32 heapId);
+void Wifi_2DC_ShadowResourceDel(WIFI_2DCSYS *sys);
+WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 charaId, u32 heapId);
+void Wifi_2DC_WorkDel(WIFI_2DCWK *wk);
+void Wifi_2DC_WorkMatrixSet(WIFI_2DCWK *wk, s16 x, s16 y);
+void Wifi_2DC_WorkDrawPriSet(WIFI_2DCWK *wk, u16 priority);
+u32 Wifi_2DC_WorkDrawPriGet(const WIFI_2DCWK *wk);
+void Wifi_2DC_WorkDrawFlagSet(WIFI_2DCWK *wk, BOOL flag);
+void Wifi_2DC_WorkShadowDrawFlagSet(WIFI_2DCWK *wk, BOOL flag);
+BOOL Wifi_2DC_WorkDrawFlagGet(const WIFI_2DCWK *wk);
 // WF_2DC_MOVE*
-u32 WF_2DC_WkMoveTypeGet(const WF_2DCWK *wk);
+u32 Wifi_2DC_WorkMoveTypeGet(const WIFI_2DCWK *wk);
 // WF_2DC_ANM*
-u32 WF_2DC_WkAnmTypeGet(const WF_2DCWK *wk);
-void WF_2DC_WkAnmFrameSet(WF_2DCWK *wk, u16 frame);
-u16 WF_2DC_WkAnmFrameGet(const WF_2DCWK *wk);
+u32 Wifi_2DC_WorkAnimTypeGet(const WIFI_2DCWK *wk);
+void Wifi_2DC_WorkAnimFrameSet(WIFI_2DCWK *wk, u16 frame);
+u16 Wifi_2DC_WorkAnimFrameGet(const WIFI_2DCWK *wk);
 // x and y are the character's: the shadow goes under its feet
-void WF_2DC_WkShadowMatrixSet(WF_2DCWK *wk, s16 x, s16 y);
-void WF_2DC_WkPatAnmStart(WF_2DCWK *wk, u32 anmType, u32 way);
-void WF_2DC_WkPatAnmMain(WF_2DCWK *wk);
+void Wifi_2DC_WorkShadowMatrixSet(WIFI_2DCWK *wk, s16 x, s16 y);
+void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *wk, u32 anmType, u32 way);
+void Wifi_2DC_WorkPatAnimMain(WIFI_2DCWK *wk);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_CHARACTER_H

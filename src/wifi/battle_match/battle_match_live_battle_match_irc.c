@@ -53,7 +53,7 @@ enum {
     LIVEBATTLEMATCH_IRC_COMMAND_UNUSED,
     LIVEBATTLEMATCH_IRC_COMMAND_READY,
 };
-#define LIVEBATTLEMATCH_IRC_COMMAND_NUM 4
+#define LIVEBATTLEMATCH_IRC_COMMAND_NUMBER 4
 
 #define LIVEBATTLEMATCH_IRC_BUFFER_SIZE 0x1000
 // The code and size of the p_delivery's data: the competition's data of a Download Station
@@ -83,7 +83,7 @@ static void LiveBattleMatchIrc_OnReady(int netId, int size, const void *data, vo
 static BOOL LiveBattleMatchIrc_OnLinkChanged(int a, int b);
 
 // clang-format off
-static const NetCommand sLiveBattleMatchIrcCommands[LIVEBATTLEMATCH_IRC_COMMAND_NUM] = {
+static const NetCommand sLiveBattleMatchIrcCommands[LIVEBATTLEMATCH_IRC_COMMAND_NUMBER] = {
     {LiveBattleMatchIrc_OnPlayerData, LiveBattleMatchIrc_GetBuffer},
     {LiveBattleMatchIrc_OnParty, LiveBattleMatchIrc_GetBuffer},
     {LiveBattleMatchIrc_OnUnused, LiveBattleMatchIrc_GetBuffer},
@@ -143,7 +143,7 @@ LiveBattleMatchIrc *LiveBattleMatchIrc_Create(GameData *gameData, HeapID heapId)
     irc->heapId = heapId;
     if (GFL_NetIsInitialized()) {
         NetCommand_AddTable(LIVEBATTLEMATCH_IRC_COMMAND_PLAYER_DATA, sLiveBattleMatchIrcCommands,
-                            LIVEBATTLEMATCH_IRC_COMMAND_NUM, irc);
+                            LIVEBATTLEMATCH_IRC_COMMAND_NUMBER, irc);
     }
     return irc;
 }
@@ -191,7 +191,7 @@ int LiveBattleMatchIrc_StepLink(LiveBattleMatchIrc *irc) {
         break;
     case LIVE_IR_LINK_REGISTER_COMMANDS:
         NetCommand_AddTable(LIVEBATTLEMATCH_IRC_COMMAND_PLAYER_DATA, sLiveBattleMatchIrcCommands,
-                            LIVEBATTLEMATCH_IRC_COMMAND_NUM, irc);
+                            LIVEBATTLEMATCH_IRC_COMMAND_NUMBER, irc);
         NetDevIrc_SetPeerFilter(LiveBattleMatchIrc_OnLinkChanged);
         irc->state = LIVE_IR_LINK_CONNECT;
         break;

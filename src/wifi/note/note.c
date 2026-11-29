@@ -63,7 +63,7 @@
 enum {
     WIFI_NOTE_MODE_SELECT,
     WIFI_NOTE_MODE_FRIEND_LIST,
-    WIFI_NOTE_MODE_CODE_IN,
+    WIFI_NOTE_MODE_CODE_INPUT,
     WIFI_NOTE_MODE_MY_CODE,
     WIFI_NOTE_MODE_FRIEND_INFO,
     // Leaves the Pal Pad for the bag, or for the field
@@ -73,68 +73,68 @@ enum {
 
 // The sequences of the menu that the other screens ask for
 enum {
-    MODE_SELECT_SEQ_INIT,
-    MODE_SELECT_SEQ_FADE_IN,
-    MODE_SELECT_SEQ_INIT_NO_FADE,
-    MODE_SELECT_SEQ_MAIN,
-    MODE_SELECT_SEQ_BUTTON,
-    MODE_SELECT_SEQ_FADE_OUT,
-    MODE_SELECT_SEQ_FADE_OUT_WAIT,
+    MODE_SELECT_SEQUENCE_INIT,
+    MODE_SELECT_SEQUENCE_FADE_IN,
+    MODE_SELECT_SEQUENCE_INIT_NO_FADE,
+    MODE_SELECT_SEQUENCE_MAIN,
+    MODE_SELECT_SEQUENCE_BUTTON,
+    MODE_SELECT_SEQUENCE_FADE_OUT,
+    MODE_SELECT_SEQUENCE_FADE_OUT_WAIT,
     // Back from the code entry with a name and a code to register
-    MODE_SELECT_SEQ_CODE_INIT,
-    MODE_SELECT_SEQ_CODE_FADE_IN,
-    MODE_SELECT_SEQ_CODE_MESSAGE,
-    MODE_SELECT_SEQ_CODE_YES_NO,
-    MODE_SELECT_SEQ_MESSAGE,
+    MODE_SELECT_SEQUENCE_CODE_INIT,
+    MODE_SELECT_SEQUENCE_CODE_FADE_IN,
+    MODE_SELECT_SEQUENCE_CODE_MESSAGE,
+    MODE_SELECT_SEQUENCE_CODE_YES_NUMBER,
+    MODE_SELECT_SEQUENCE_MESSAGE,
 };
 
 // The menu's cursor: its three buttons, then the return and X buttons
 enum {
     MODE_SELECT_FRIEND_LIST,
-    MODE_SELECT_CODE_IN,
+    MODE_SELECT_CODE_INPUT,
     MODE_SELECT_MY_CODE,
     MODE_SELECT_RETURN,
     MODE_SELECT_EXIT,
 };
 
 enum {
-    FRIEND_LIST_SEQ_INIT,
-    FRIEND_LIST_SEQ_INIT_KEEP_POS,
-    FRIEND_LIST_SEQ_MAIN,
-    FRIEND_LIST_SEQ_SCROLL_START,
-    FRIEND_LIST_SEQ_SCROLL,
-    FRIEND_LIST_SEQ_SCROLL_END,
-    FRIEND_LIST_SEQ_BUTTON,
-    FRIEND_LIST_SEQ_MENU_MESSAGE,
-    FRIEND_LIST_SEQ_MENU,
-    FRIEND_LIST_SEQ_INFO,
-    FRIEND_LIST_SEQ_INFO_WAIT,
+    FRIEND_LIST_SEQUENCE_INIT,
+    FRIEND_LIST_SEQUENCE_INIT_KEEP_POSITION,
+    FRIEND_LIST_SEQUENCE_MAIN,
+    FRIEND_LIST_SEQUENCE_SCROLL_START,
+    FRIEND_LIST_SEQUENCE_SCROLL,
+    FRIEND_LIST_SEQUENCE_SCROLL_END,
+    FRIEND_LIST_SEQUENCE_BUTTON,
+    FRIEND_LIST_SEQUENCE_MENU_MESSAGE,
+    FRIEND_LIST_SEQUENCE_MENU,
+    FRIEND_LIST_SEQUENCE_INFO,
+    FRIEND_LIST_SEQUENCE_INFO_WAIT,
     // Back from a friend's record
-    FRIEND_LIST_SEQ_INFO_RETURN,
-    FRIEND_LIST_SEQ_NAME,
-    FRIEND_LIST_SEQ_NAME_WAIT,
+    FRIEND_LIST_SEQUENCE_INFO_RETURN,
+    FRIEND_LIST_SEQUENCE_NAME,
+    FRIEND_LIST_SEQUENCE_NAME_WAIT,
     // Back from the name entry, with a new name or without
-    FRIEND_LIST_SEQ_NAME_RETURN,
-    FRIEND_LIST_SEQ_NAME_CANCEL,
-    FRIEND_LIST_SEQ_FADE_IN,
-    FRIEND_LIST_SEQ_DELETE_MESSAGE,
-    FRIEND_LIST_SEQ_DELETE_MESSAGE_WAIT,
-    FRIEND_LIST_SEQ_DELETE_YES_NO,
-    FRIEND_LIST_SEQ_DELETE_START,
-    FRIEND_LIST_SEQ_DELETE,
-    FRIEND_LIST_SEQ_DELETE_END,
-    FRIEND_LIST_SEQ_CODE,
-    FRIEND_LIST_SEQ_CODE_WAIT,
-    FRIEND_LIST_SEQ_RETURN,
-    FRIEND_LIST_SEQ_EXIT,
-    FRIEND_LIST_SEQ_FADE_OUT,
-    FRIEND_LIST_SEQ_FADE_OUT_WAIT,
+    FRIEND_LIST_SEQUENCE_NAME_RETURN,
+    FRIEND_LIST_SEQUENCE_NAME_CANCEL,
+    FRIEND_LIST_SEQUENCE_FADE_IN,
+    FRIEND_LIST_SEQUENCE_DELETE_MESSAGE,
+    FRIEND_LIST_SEQUENCE_DELETE_MESSAGE_WAIT,
+    FRIEND_LIST_SEQUENCE_DELETE_YES_NUMBER,
+    FRIEND_LIST_SEQUENCE_DELETE_START,
+    FRIEND_LIST_SEQUENCE_DELETE,
+    FRIEND_LIST_SEQUENCE_DELETE_END,
+    FRIEND_LIST_SEQUENCE_CODE,
+    FRIEND_LIST_SEQUENCE_CODE_WAIT,
+    FRIEND_LIST_SEQUENCE_RETURN,
+    FRIEND_LIST_SEQUENCE_EXIT,
+    FRIEND_LIST_SEQUENCE_FADE_OUT,
+    FRIEND_LIST_SEQUENCE_FADE_OUT_WAIT,
 };
 
 // What the player did in the friend roster
 enum {
     FRIEND_LIST_INPUT_NONE,
-    FRIEND_LIST_INPUT_PREV_PAGE,
+    FRIEND_LIST_INPUT_PREVIOUS_PAGE,
     FRIEND_LIST_INPUT_NEXT_PAGE,
     FRIEND_LIST_INPUT_RETURN,
     FRIEND_LIST_INPUT_EXIT,
@@ -150,8 +150,8 @@ enum {
 #define FRIEND_LIST_MENU_CANCEL 3
 // The cursor's positions after a page's friends
 enum {
-    FRIEND_LIST_POS_RETURN = 8,
-    FRIEND_LIST_POS_EXIT,
+    FRIEND_LIST_POSITION_RETURN = 8,
+    FRIEND_LIST_POSITION_EXIT,
 };
 // The roster draws the page shown and, while it scrolls, the one that comes in from a side
 #define FRIEND_LIST_AREA_COUNT 3
@@ -159,50 +159,50 @@ enum {
 
 // Which page the roster scrolls to: the one before comes in from the left, in the third area
 enum {
-    FRIEND_LIST_SCROLL_PREV = 2,
+    FRIEND_LIST_SCROLL_PREVIOUS = 2,
     FRIEND_LIST_SCROLL_NEXT,
 };
 
 enum {
-    CODE_IN_SEQ_NEW_INIT,
-    CODE_IN_SEQ_NEW_NAME,
-    CODE_IN_SEQ_NEW_CODE,
-    CODE_IN_SEQ_NEW_END,
+    CODE_INPUT_SEQUENCE_NEW_INIT,
+    CODE_INPUT_SEQUENCE_NEW_NAME,
+    CODE_INPUT_SEQUENCE_NEW_CODE,
+    CODE_INPUT_SEQUENCE_NEW_END,
     // Only the name, of a friend of the roster
-    CODE_IN_SEQ_NAME_INIT,
-    CODE_IN_SEQ_NAME,
-    CODE_IN_SEQ_NAME_END,
+    CODE_INPUT_SEQUENCE_NAME_INIT,
+    CODE_INPUT_SEQUENCE_NAME,
+    CODE_INPUT_SEQUENCE_NAME_END,
 };
 
 enum {
-    MY_CODE_SEQ_INIT,
-    MY_CODE_SEQ_MAIN,
-    MY_CODE_SEQ_RETURN,
-    MY_CODE_SEQ_EXIT,
-    MY_CODE_SEQ_FADE_OUT,
-    MY_CODE_SEQ_FADE_OUT_WAIT,
+    MY_CODE_SEQUENCE_INIT,
+    MY_CODE_SEQUENCE_MAIN,
+    MY_CODE_SEQUENCE_RETURN,
+    MY_CODE_SEQUENCE_EXIT,
+    MY_CODE_SEQUENCE_FADE_OUT,
+    MY_CODE_SEQUENCE_FADE_OUT_WAIT,
 };
 
 enum {
-    FRIEND_INFO_SEQ_INIT,
+    FRIEND_INFO_SEQUENCE_INIT,
     // The next friend's record, after one was shown
-    FRIEND_INFO_SEQ_INIT_NEXT,
-    FRIEND_INFO_SEQ_MAIN,
-    FRIEND_INFO_SEQ_SCROLL_START,
-    FRIEND_INFO_SEQ_SCROLL,
-    FRIEND_INFO_SEQ_SCROLL_END,
-    FRIEND_INFO_SEQ_CHANGE,
-    FRIEND_INFO_SEQ_RETURN,
-    FRIEND_INFO_SEQ_EXIT,
-    FRIEND_INFO_SEQ_FADE_OUT,
-    FRIEND_INFO_SEQ_FADE_OUT_WAIT,
+    FRIEND_INFO_SEQUENCE_INIT_NEXT,
+    FRIEND_INFO_SEQUENCE_MAIN,
+    FRIEND_INFO_SEQUENCE_SCROLL_START,
+    FRIEND_INFO_SEQUENCE_SCROLL,
+    FRIEND_INFO_SEQUENCE_SCROLL_END,
+    FRIEND_INFO_SEQUENCE_CHANGE,
+    FRIEND_INFO_SEQUENCE_RETURN,
+    FRIEND_INFO_SEQUENCE_EXIT,
+    FRIEND_INFO_SEQUENCE_FADE_OUT,
+    FRIEND_INFO_SEQUENCE_FADE_OUT_WAIT,
 };
 
 // What the player did in a friend's record
 enum {
     FRIEND_INFO_INPUT_RETURN,
     FRIEND_INFO_INPUT_EXIT,
-    FRIEND_INFO_INPUT_PREV,
+    FRIEND_INFO_INPUT_PREVIOUS,
     FRIEND_INFO_INPUT_NEXT,
 };
 
@@ -210,7 +210,7 @@ enum {
 // and X buttons
 enum {
     FRIEND_INFO_TOUCH_NEXT,
-    FRIEND_INFO_TOUCH_PREV,
+    FRIEND_INFO_TOUCH_PREVIOUS,
     FRIEND_INFO_TOUCH_RETURN,
     FRIEND_INFO_TOUCH_EXIT,
 };
@@ -251,7 +251,7 @@ typedef struct {
     u8 nextMode;
     u8 nextSeq;
     // The friend picked in the roster
-    s8 friendPos;
+    s8 friendPosition;
     u8 textSpeed;
     u8 frameType;
     // Whether L and R turn the roster's pages
@@ -335,13 +335,13 @@ typedef struct {
     WifiNoteScreenArea area;
     PrintWindow *nameWindow;
     // The friends' trainers, or the empty frames of the friends not met and of the free places
-    WF_2DCWK *chars[FRIEND_LIST_PAGE_SIZE];
+    WIFI_2DCWK *chars[FRIEND_LIST_PAGE_SIZE];
     CellActor *frames[FRIEND_LIST_PAGE_SIZE];
 } WifiNoteListArea;
 
 typedef struct {
     s16 page;
-    s16 prevPage;
+    s16 previousPage;
     s16 pos;
     s16 prevPos;
     u16 buttonSeq;
@@ -351,7 +351,7 @@ typedef struct {
     s16 scrollCount;
     // FRIEND_LIST_SCROLL_*
     u16 scrollDir;
-    WF_2DCSYS *charSys;
+    WIFI_2DCSYS *charSystem;
     PrintWindow msgWindow;
     StrBuf *msgStr;
     u32 padding114;
@@ -371,7 +371,7 @@ typedef struct {
     GameProcManager *procManager;
     NameEntryParam *nameParam;
     CodeInParam *codeParam;
-} WifiNoteCodeIn;
+} WifiNoteCodeInput;
 
 typedef struct {
     PrintWindow msgWindow;
@@ -429,7 +429,7 @@ typedef struct {
     WifiNoteParam *param;
     WifiNoteModeSelect modeSelect;
     WifiNoteFriendList friendList;
-    WifiNoteCodeIn codeIn;
+    WifiNoteCodeInput codeIn;
     WifiNoteMyCode myCode;
     WifiNoteFriendInfo friendInfo;
     TCB *vblankTask;
@@ -451,9 +451,9 @@ typedef struct {
     u8 unk6;
     u8 unk7;
     u16 unk8;
-} WifiNoteListPos;
+} WifiNoteListPosition;
 
-typedef void (*WifiNoteScrollFunc)(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page, s16 prevPage);
+typedef void (*WifiNoteScrollFunction)(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page, s16 previousPage);
 
 enum {
     STATE_RUN,
@@ -477,11 +477,11 @@ enum {
 #define BUTTON_FLASH_FRAMES 4
 // The flash of a picked button: its palette is dim, then lit, twice
 enum {
-    BUTTON_SEQ_START,
-    BUTTON_SEQ_DIM_FIRST,
-    BUTTON_SEQ_LIT_FIRST,
-    BUTTON_SEQ_DIM_SECOND,
-    BUTTON_SEQ_LIT_SECOND,
+    BUTTON_SEQUENCE_START,
+    BUTTON_SEQUENCE_DIM_FIRST,
+    BUTTON_SEQUENCE_LIT_FIRST,
+    BUTTON_SEQUENCE_DIM_SECOND,
+    BUTTON_SEQUENCE_LIT_SECOND,
 };
 
 static BOOL WifiNote_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
@@ -498,7 +498,7 @@ static void WifiNoteData_SetNext(WifiNoteData *data, u8 mode, u8 seq);
 static void WifiNoteData_SetEntered(WifiNoteData *data, const StrBuf *name, const StrBuf *code);
 static u32 WifiNoteData_AddFriend(WifiNoteData *data, StrBuf *code, StrBuf *name);
 static void WifiNoteData_SetOldName(WifiNoteData *data, const u16 *name);
-static void WifiNoteData_SetFriendPos(WifiNoteData *data, s32 pos);
+static void WifiNoteData_SetFriendPosition(WifiNoteData *data, s32 pos);
 static void WifiNoteData_MakeFriends(WifiNoteData *data);
 static void WifiNoteDraw_Init(WifiNoteDraw *draw, WifiNoteData *data, HeapID heapId);
 static void WifiNoteDraw_Main(WifiNoteDraw *draw);
@@ -507,10 +507,10 @@ static void WifiNoteDraw_Exit(WifiNoteDraw *draw);
 static void WifiNoteDraw_InitVRAM(void);
 static void WifiNoteDraw_InitBG(WifiNoteDraw *draw, HeapID heapId);
 static void WifiNoteDraw_ExitBG(WifiNoteDraw *draw);
-static void WifiNoteDraw_InitClAct(WifiNoteDraw *draw, HeapID heapId);
-static void WifiNoteDraw_ExitClAct(WifiNoteDraw *draw);
-static void WifiNoteDraw_InitMsg(WifiNoteDraw *draw, HeapID heapId);
-static void WifiNoteDraw_ExitMsg(WifiNoteDraw *draw);
+static void WifiNoteDraw_InitCellActor(WifiNoteDraw *draw, HeapID heapId);
+static void WifiNoteDraw_ExitCellActor(WifiNoteDraw *draw);
+static void WifiNoteDraw_InitMessage(WifiNoteDraw *draw, HeapID heapId);
+static void WifiNoteDraw_ExitMessage(WifiNoteDraw *draw);
 static void WifiNoteDraw_InitTitle(WifiNoteDraw *draw, const WifiNoteData *data, HeapID heapId);
 static void WifiNoteDraw_ExitTitle(WifiNoteDraw *draw);
 static void WifiNoteDraw_LoadScreens(WifiNoteDraw *draw, HeapID heapId);
@@ -571,14 +571,16 @@ static BOOL WifiNoteFriendList_StartCodeMessage(WifiNoteFriendList *list, WifiNo
                                                 HeapID heapId);
 static void WifiNoteFriendList_StartDeleteMessage(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw,
                                                   HeapID heapId);
-static BOOL WifiNoteFriendList_OpenYesNo(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw,
-                                         HeapID heapId);
+static BOOL WifiNoteFriendList_OpenYesNumber(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw,
+                                             HeapID heapId);
 static void WifiNoteFriendList_DrawPage(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw, s32 page,
                                         s32 pos, u32 area, HeapID heapId);
 static void WifiNoteFriendList_SetPage(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw, s32 page,
                                        s32 pos, HeapID heapId);
-static void WifiNoteFriendList_ScrollFunc0(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page, s16 prevPage);
-static void WifiNoteFriendList_ScrollFunc2(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page, s16 prevPage);
+static void WifiNoteFriendList_ScrollFunction0(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page,
+                                               s16 previousPage);
+static void WifiNoteFriendList_ScrollFunction2(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page,
+                                               s16 previousPage);
 static void WifiNoteFriendList_RequestScroll(WifiNoteFriendList *list, WifiNoteData *data, u32 dir);
 static void WifiNoteFriendList_StartMessage(WifiNoteFriendList *list, WifiNoteDraw *draw, u32 msg, HeapID heapId);
 static BOOL WifiNoteFriendList_IsMessageDone(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw);
@@ -593,21 +595,22 @@ static void WifiNoteListArea_Init(WifiNoteListArea *area, WifiNoteDraw *draw, co
 static void WifiNoteListArea_Exit(WifiNoteListArea *area, WifiNoteDraw *draw);
 static void WifiNoteListArea_DrawBG(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens);
 static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
-                                         WF_2DCSYS *charSys, WifiNoteScreens *screens, WifiNoteFriends *friends,
+                                         WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends,
                                          s32 page, HeapID heapId);
-static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw, WF_2DCSYS *charSys,
-                                  WifiNoteScreens *screens, WifiNoteFriends *friends, s32 page, HeapID heapId);
+static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
+                                  WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends, s32 page,
+                                  HeapID heapId);
 static void WifiNoteListArea_Clear(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens);
 static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *draw);
-static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WF_2DCSYS *charSys, WifiNoteDraw *draw,
-                                        WifiNoteScreens *screens, s32 friendPos, WifiList *wifiList, u32 index,
+static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *charSystem, WifiNoteDraw *draw,
+                                        WifiNoteScreens *screens, s32 friendPosition, WifiList *wifiList, u32 index,
                                         HeapID heapId);
 static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens, s32 pos,
                                        HeapID heapId);
-static BOOL WifiNoteCodeIn_Main(WifiNoteCodeIn *codeIn, WifiNoteWork *wk, WifiNoteData *data, WifiNoteDraw *draw,
-                                HeapID heapId);
-static NameEntryParam *WifiNoteCodeIn_CreateNameParam(WifiNoteCodeIn *codeIn, WifiNoteData *data, BOOL isNew,
-                                                      HeapID heapId);
+static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeIn, WifiNoteWork *wk, WifiNoteData *data, WifiNoteDraw *draw,
+                                   HeapID heapId);
+static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeIn, WifiNoteData *data, BOOL isNew,
+                                                         HeapID heapId);
 static void WifiNoteMyCode_Init(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId);
 static BOOL WifiNoteMyCode_Main(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId);
 static void WifiNoteMyCode_Exit(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw);
@@ -654,14 +657,14 @@ static void WifiNoteInfoArea_Hide(WifiNoteInfoArea *area, WifiNoteDraw *draw);
 static void WifiNote_ClearScreenArea(WifiNoteDraw *draw, const WifiNoteScreenArea *area);
 static void WifiNoteFriendInfo_Print(PrintWindow *window, WifiNoteData *data, WifiNoteDraw *draw, u32 msg, u32 x, u32 y,
                                      u32 color);
-static u64 WifiNote_StrToFriendKey(const StrBuf *str, BOOL *valid);
+static u64 WifiNote_StringToFriendKey(const StrBuf *str, BOOL *valid);
 static BOOL WifiNote_IsNextPressed(WifiNoteData *data);
 static void WifiNoteDraw_InitBlink(WifiNoteDraw *draw, HeapID heapId);
 static void WifiNoteDraw_ExitBlink(WifiNoteDraw *draw);
 static void WifiNoteModeSelect_SetButtonPalette(u32 button, u32 palette);
 static void WifiNoteModeSelect_ClearCursor(WifiNoteDraw *draw, u32 button);
 static void WifiNoteModeSelect_SetCursor(WifiNoteDraw *draw, u32 button);
-static void WifiNoteModeSelect_MoveCursor(WifiNoteDraw *draw, u32 button, u32 prevButton);
+static void WifiNoteModeSelect_MoveCursor(WifiNoteDraw *draw, u32 button, u32 previousButton);
 static void WifiNoteModeSelect_DrawCursor(WifiNoteModeSelect *select);
 static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select);
 static void WifiNoteFriendList_SetButtonPalette(u32 pos, u32 palette);
@@ -681,7 +684,7 @@ static void WifiNoteDraw_FlushPrintWindows(WifiNoteDraw *draw);
 static void WifiNote_ShowWindow(BmpWin *window);
 static void WifiNoteFriendInfo_FreeTrainer(WifiNoteFriendInfo *info);
 
-// The most digits that WifiNote_StrToFriendKey reads. The compiler folds it into the code, but only a table is
+// The most digits that WifiNote_StringToFriendKey reads. The compiler folds it into the code, but only a table is
 // still in the ROM's data, and only a table's element is compared as an int
 static const u8 sWifiNoteFriendKeyDigitsMax[1] = { 18 };
 
@@ -718,7 +721,7 @@ static const WifiNoteWindowRect sWifiNoteFriendInfoRects4[1] = { { 2, 5, 26, 11 
 
 // The screens of the menu's buttons, then of its return and X buttons
 static const u8 sWifiNoteModeSelectModes[5] = {
-    WIFI_NOTE_MODE_FRIEND_LIST, WIFI_NOTE_MODE_CODE_IN, WIFI_NOTE_MODE_MY_CODE,
+    WIFI_NOTE_MODE_FRIEND_LIST, WIFI_NOTE_MODE_CODE_INPUT, WIFI_NOTE_MODE_MY_CODE,
     WIFI_NOTE_MODE_RETURN,      WIFI_NOTE_MODE_EXIT,
 };
 
@@ -780,20 +783,20 @@ const GameProcFunctions WIFI_NOTE_PROC_FUNCTIONS = { WifiNote_ProcInit, WifiNote
 
 static const WifiNoteListMenuItem sWifiNoteFriendListMenu[2][4] = {
     {
-        { WifiNote_Text_Details, FRIEND_LIST_SEQ_INFO },
-        { WifiNote_Text_RewriteName, FRIEND_LIST_SEQ_NAME },
-        { WifiNote_Text_Delete, FRIEND_LIST_SEQ_DELETE_MESSAGE },
-        { WifiNote_Text_Cancel, FRIEND_LIST_SEQ_MAIN },
+        { WifiNote_Text_Details, FRIEND_LIST_SEQUENCE_INFO },
+        { WifiNote_Text_RewriteName, FRIEND_LIST_SEQUENCE_NAME },
+        { WifiNote_Text_Delete, FRIEND_LIST_SEQUENCE_DELETE_MESSAGE },
+        { WifiNote_Text_Cancel, FRIEND_LIST_SEQUENCE_MAIN },
     },
     {
-        { WifiNote_Text_CheckFriendCode, FRIEND_LIST_SEQ_CODE },
-        { WifiNote_Text_RewriteName, FRIEND_LIST_SEQ_NAME },
-        { WifiNote_Text_Delete, FRIEND_LIST_SEQ_DELETE_MESSAGE },
-        { WifiNote_Text_Cancel, FRIEND_LIST_SEQ_MAIN },
+        { WifiNote_Text_CheckFriendCode, FRIEND_LIST_SEQUENCE_CODE },
+        { WifiNote_Text_RewriteName, FRIEND_LIST_SEQUENCE_NAME },
+        { WifiNote_Text_Delete, FRIEND_LIST_SEQUENCE_DELETE_MESSAGE },
+        { WifiNote_Text_Cancel, FRIEND_LIST_SEQUENCE_MAIN },
     },
 };
 
-static const WifiNoteListPos sWifiNoteFriendListPos[FRIEND_LIST_PAGE_SIZE] = {
+static const WifiNoteListPosition sWifiNoteFriendListPosition[FRIEND_LIST_PAGE_SIZE] = {
     { 2, 4, 15, 4, 2, 2, 8 },  { 2, 8, 15, 4, 2, 2, 8 },  { 2, 12, 15, 4, 2, 2, 8 },  { 2, 16, 15, 4, 2, 2, 8 },
     { 16, 4, 15, 4, 2, 2, 8 }, { 16, 8, 15, 4, 2, 2, 8 }, { 16, 12, 15, 4, 2, 2, 8 }, { 16, 16, 15, 4, 2, 2, 8 },
 };
@@ -877,8 +880,8 @@ static const BGSetup sWifiNoteBGSetups[5] = {
 };
 
 // What the roster does every six frames of its scroll
-static WifiNoteScrollFunc sWifiNoteFriendListScrollFuncs[4] = { WifiNoteFriendList_ScrollFunc0, NULL,
-                                                                WifiNoteFriendList_ScrollFunc2, NULL };
+static WifiNoteScrollFunction sWifiNoteFriendListScrollFuncs[4] = { WifiNoteFriendList_ScrollFunction0, NULL,
+                                                                    WifiNoteFriendList_ScrollFunction2, NULL };
 
 // The up and down arrows, then the return and X buttons, with the menus' common graphics
 static ClActorSetup sWifiNoteButtonSetups[4] = {
@@ -939,8 +942,8 @@ static BOOL WifiNote_ProcMain(GameProc *proc, u32 *state, void *param, void *wor
         case WIFI_NOTE_MODE_FRIEND_LIST:
             done = WifiNoteFriendList_Main(&wk->friendList, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
             break;
-        case WIFI_NOTE_MODE_CODE_IN:
-            done = WifiNoteCodeIn_Main(&wk->codeIn, wk, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+        case WIFI_NOTE_MODE_CODE_INPUT:
+            done = WifiNoteCodeInput_Main(&wk->codeIn, wk, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_MY_CODE:
             done = WifiNoteMyCode_Main(&wk->myCode, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
@@ -1057,7 +1060,7 @@ static u32 WifiNoteData_AddFriend(WifiNoteData *data, StrBuf *code, StrBuf *name
         if (!WifiList_IsFriendValid(wifiList, i)) {
             BOOL valid;
             int index;
-            u64 key = WifiNote_StrToFriendKey(code, &valid);
+            u64 key = WifiNote_StringToFriendKey(code, &valid);
 
             if (valid == TRUE && key != myKey) {
                 if (!DWC_CheckFriendKey(WifiList_GetMyUserData(wifiList), key)) {
@@ -1082,8 +1085,8 @@ static void WifiNoteData_SetOldName(WifiNoteData *data, const u16 *name) {
     data->hasOldName = TRUE;
 }
 
-static void WifiNoteData_SetFriendPos(WifiNoteData *data, s32 pos) {
-    data->friendPos = pos;
+static void WifiNoteData_SetFriendPosition(WifiNoteData *data, s32 pos) {
+    data->friendPosition = pos;
 }
 
 static void WifiNoteData_MakeFriends(WifiNoteData *data) {
@@ -1118,8 +1121,8 @@ static void WifiNoteDraw_Init(WifiNoteDraw *draw, WifiNoteData *data, HeapID hea
     draw->heapId = heapId;
     WifiNoteDraw_InitVRAM();
     WifiNoteDraw_InitBG(draw, heapId);
-    WifiNoteDraw_InitClAct(draw, heapId);
-    WifiNoteDraw_InitMsg(draw, heapId);
+    WifiNoteDraw_InitCellActor(draw, heapId);
+    WifiNoteDraw_InitMessage(draw, heapId);
     WifiNoteDraw_InitTitle(draw, data, heapId);
     WifiNoteDraw_InitActors(draw, heapId);
     WifiNoteDraw_LoadScreens(draw, heapId);
@@ -1149,8 +1152,8 @@ static void WifiNoteDraw_Exit(WifiNoteDraw *draw) {
     WifiNoteDraw_ExitActors(draw);
     WifiNoteDraw_FreeScreens(draw);
     WifiNoteDraw_ExitTitle(draw);
-    WifiNoteDraw_ExitMsg(draw);
-    WifiNoteDraw_ExitClAct(draw);
+    WifiNoteDraw_ExitMessage(draw);
+    WifiNoteDraw_ExitCellActor(draw);
     WifiNoteDraw_ExitBG(draw);
     GFL_ArcToolFree(draw->arc);
 }
@@ -1192,7 +1195,7 @@ static void WifiNoteDraw_ExitBG(WifiNoteDraw *draw) {
     GFL_BGSysFree();
 }
 
-static void WifiNoteDraw_InitClAct(WifiNoteDraw *draw, HeapID heapId) {
+static void WifiNoteDraw_InitCellActor(WifiNoteDraw *draw, HeapID heapId) {
     ClActSysSetup setup = gClActSysSetupSplitScreens;
     ArcTool *arc;
 
@@ -1215,7 +1218,7 @@ static void WifiNoteDraw_InitClAct(WifiNoteDraw *draw, HeapID heapId) {
     GFL_ArcToolFree(arc);
 }
 
-static void WifiNoteDraw_ExitClAct(WifiNoteDraw *draw) {
+static void WifiNoteDraw_ExitCellActor(WifiNoteDraw *draw) {
     u32 i;
 
     for (i = 0; i < 2; i++) {
@@ -1233,7 +1236,7 @@ static void WifiNoteDraw_ExitClAct(WifiNoteDraw *draw) {
     ClActSys_Delete();
 }
 
-static void WifiNoteDraw_InitMsg(WifiNoteDraw *draw, HeapID heapId) {
+static void WifiNoteDraw_InitMessage(WifiNoteDraw *draw, HeapID heapId) {
     GFL_TextRndResetColorIndexLUT();
     draw->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     draw->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_NOTE, heapId);
@@ -1243,7 +1246,7 @@ static void WifiNoteDraw_InitMsg(WifiNoteDraw *draw, HeapID heapId) {
     draw->queue = PrintQueue_CreateDefault(heapId);
 }
 
-static void WifiNoteDraw_ExitMsg(WifiNoteDraw *draw) {
+static void WifiNoteDraw_ExitMessage(WifiNoteDraw *draw) {
     PrintQueue_Clear(draw->queue);
     PrintQueue_Free(draw->queue);
     draw->queue = NULL;
@@ -1440,23 +1443,23 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
     BOOL result;
 
     switch (data->seq) {
-    case MODE_SELECT_SEQ_INIT:
+    case MODE_SELECT_SEQUENCE_INIT:
         WifiNoteModeSelect_Init(select, data, draw, HEAPID_WIFI_NOTE);
         WifiNoteModeSelect_Show(select, data, draw);
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, heapId);
-        data->seq = MODE_SELECT_SEQ_FADE_IN;
+        data->seq = MODE_SELECT_SEQUENCE_FADE_IN;
         break;
-    case MODE_SELECT_SEQ_FADE_IN:
+    case MODE_SELECT_SEQUENCE_FADE_IN:
         if (GFL_WipeIsFinished()) {
-            data->seq = MODE_SELECT_SEQ_MAIN;
+            data->seq = MODE_SELECT_SEQUENCE_MAIN;
         }
         break;
-    case MODE_SELECT_SEQ_INIT_NO_FADE:
+    case MODE_SELECT_SEQUENCE_INIT_NO_FADE:
         WifiNoteModeSelect_Init(select, data, draw, HEAPID_WIFI_NOTE);
         WifiNoteModeSelect_Show(select, data, draw);
-        data->seq = MODE_SELECT_SEQ_MAIN;
+        data->seq = MODE_SELECT_SEQUENCE_MAIN;
         break;
-    case MODE_SELECT_SEQ_MAIN:
+    case MODE_SELECT_SEQUENCE_MAIN:
         BlinkPalAnm_Main(draw->blink[0]);
         result = WifiNoteModeSelect_Input(select, data, draw);
         if (result) {
@@ -1467,10 +1470,10 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             } else {
                 select->buttonSeq = 0;
             }
-            data->seq = MODE_SELECT_SEQ_BUTTON;
+            data->seq = MODE_SELECT_SEQUENCE_BUTTON;
         }
         break;
-    case MODE_SELECT_SEQ_BUTTON:
+    case MODE_SELECT_SEQUENCE_BUTTON:
         if (select->cursor == MODE_SELECT_RETURN) {
             if (ClActor_IsAnimActive(draw->returnButton) == TRUE) {
                 break;
@@ -1485,11 +1488,11 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
         if (WifiNoteModeSelect_CanEnter(select, data) == TRUE) {
             WifiNoteModeSelect_SetNext(select, data);
             if (select->cursor == MODE_SELECT_RETURN) {
-                data->seq = MODE_SELECT_SEQ_FADE_OUT;
+                data->seq = MODE_SELECT_SEQUENCE_FADE_OUT;
             } else if (select->cursor == MODE_SELECT_EXIT) {
-                data->seq = MODE_SELECT_SEQ_FADE_OUT;
-            } else if (select->cursor == MODE_SELECT_CODE_IN) {
-                data->seq = MODE_SELECT_SEQ_FADE_OUT;
+                data->seq = MODE_SELECT_SEQUENCE_FADE_OUT;
+            } else if (select->cursor == MODE_SELECT_CODE_INPUT) {
+                data->seq = MODE_SELECT_SEQUENCE_FADE_OUT;
             } else {
                 WifiNoteModeSelect_Hide(select, draw);
                 WifiNoteModeSelect_Exit(select, data, draw);
@@ -1497,26 +1500,26 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             }
         } else {
             WifiNoteModeSelect_StartMessage(select, draw, WifiNote_Text_FriendRosterFull, heapId);
-            data->seq = MODE_SELECT_SEQ_MESSAGE;
+            data->seq = MODE_SELECT_SEQUENCE_MESSAGE;
         }
         break;
-    case MODE_SELECT_SEQ_FADE_OUT:
+    case MODE_SELECT_SEQUENCE_FADE_OUT:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, heapId);
         data->seq++;
         break;
-    case MODE_SELECT_SEQ_FADE_OUT_WAIT:
+    case MODE_SELECT_SEQUENCE_FADE_OUT_WAIT:
         if (GFL_WipeIsFinished() == TRUE) {
             WifiNoteModeSelect_Exit(select, data, draw);
             return TRUE;
         }
         break;
-    case MODE_SELECT_SEQ_CODE_INIT:
+    case MODE_SELECT_SEQUENCE_CODE_INIT:
         WifiNoteModeSelect_Init(select, data, draw, HEAPID_WIFI_NOTE);
         WifiNoteModeSelect_Show(select, data, draw);
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, heapId);
-        data->seq = MODE_SELECT_SEQ_CODE_FADE_IN;
+        data->seq = MODE_SELECT_SEQUENCE_CODE_FADE_IN;
         break;
-    case MODE_SELECT_SEQ_CODE_FADE_IN:
+    case MODE_SELECT_SEQUENCE_CODE_FADE_IN:
         if (GFL_WipeIsFinished()) {
             PlayerInfo *playerInfo = PlayerInfo_Create(heapId);
             u64 code;
@@ -1524,24 +1527,24 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             copyTrainerNameFromStrbuf(playerInfo, data->name);
             copyVarForText(draw->wordSet, 0, playerInfo);
             GFL_HeapFree(playerInfo);
-            code = WifiNote_StrToFriendKey(data->code, &result);
+            code = WifiNote_StringToFriendKey(data->code, &result);
             if (result) {
                 WifiNoteDraw_SetFriendCode(draw, code);
                 WifiNoteModeSelect_StartMessage(select, draw, WifiNote_Text_WillRegistered, heapId);
-                data->seq = MODE_SELECT_SEQ_CODE_MESSAGE;
+                data->seq = MODE_SELECT_SEQUENCE_CODE_MESSAGE;
             } else {
                 WifiNoteModeSelect_StartMessage(select, draw, WifiNote_Text_FriendCodeWrong, heapId);
-                data->seq = MODE_SELECT_SEQ_MESSAGE;
+                data->seq = MODE_SELECT_SEQUENCE_MESSAGE;
             }
         }
         break;
-    case MODE_SELECT_SEQ_CODE_MESSAGE:
+    case MODE_SELECT_SEQUENCE_CODE_MESSAGE:
         if (WifiNoteModeSelect_IsMessageDone(select, data, draw)) {
             select->menu = WifiNote_CreateYesNoMenu(select->yesNoItems, &select->menuRes, TRUE, heapId);
-            data->seq = MODE_SELECT_SEQ_CODE_YES_NO;
+            data->seq = MODE_SELECT_SEQUENCE_CODE_YES_NUMBER;
         }
         break;
-    case MODE_SELECT_SEQ_CODE_YES_NO:
+    case MODE_SELECT_SEQUENCE_CODE_YES_NUMBER:
         switch (WifiNote_UpdateMenu(select->menu)) {
         case MENU_YES: {
             u32 error;
@@ -1551,10 +1554,10 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             if (error == 0) {
                 WifiNoteModeSelect_ClearMessage(select, draw);
                 WifiNoteModeSelect_DrawCursor(select);
-                data->seq = MODE_SELECT_SEQ_MAIN;
+                data->seq = MODE_SELECT_SEQUENCE_MAIN;
             } else {
                 WifiNoteModeSelect_StartMessage(select, draw, sWifiNoteModeSelectAddFriendMsgs[error], heapId);
-                data->seq = MODE_SELECT_SEQ_MESSAGE;
+                data->seq = MODE_SELECT_SEQUENCE_MESSAGE;
             }
             break;
         }
@@ -1562,16 +1565,16 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteModeSelect_ClearMessage(select, draw);
             WifiNoteModeSelect_DrawCursor(select);
-            data->seq = MODE_SELECT_SEQ_MAIN;
+            data->seq = MODE_SELECT_SEQUENCE_MAIN;
             break;
         }
         break;
-    case MODE_SELECT_SEQ_MESSAGE:
+    case MODE_SELECT_SEQUENCE_MESSAGE:
         if (WifiNoteModeSelect_IsMessageDone(select, data, draw)) {
             if (WifiNote_IsNextPressed(data) == TRUE) {
                 WifiNoteModeSelect_ClearMessage(select, draw);
                 WifiNoteModeSelect_DrawCursor(select);
-                data->seq = MODE_SELECT_SEQ_MAIN;
+                data->seq = MODE_SELECT_SEQUENCE_MAIN;
             }
         }
         break;
@@ -1794,7 +1797,7 @@ static void WifiNoteModeSelect_ClearMessage(WifiNoteModeSelect *select, WifiNote
 
 // Whether the screen of the cursor's button can be entered: the code entry needs a free place in the Wi-Fi list
 static BOOL WifiNoteModeSelect_CanEnter(WifiNoteModeSelect *select, WifiNoteData *data) {
-    if (select->cursor == MODE_SELECT_CODE_IN) {
+    if (select->cursor == MODE_SELECT_CODE_INPUT) {
         int i;
         WifiList *wifiList = GameData_GetWifiList(data->gameData);
 
@@ -1815,26 +1818,26 @@ static void WifiNoteFriendList_Init(WifiNoteFriendList *list, WifiNoteData *data
 
 static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
     switch (data->seq) {
-    case FRIEND_LIST_SEQ_INIT:
+    case FRIEND_LIST_SEQUENCE_INIT:
         list->page = 0;
-        list->prevPage = 0;
+        list->previousPage = 0;
         list->pos = 0;
         list->prevPos = 0;
         // fallthrough
-    case FRIEND_LIST_SEQ_INIT_KEEP_POS:
+    case FRIEND_LIST_SEQUENCE_INIT_KEEP_POSITION:
         WifiNoteFriendList_Init(list, data, draw, HEAPID_WIFI_NOTE);
         WifiNoteData_MakeFriends(data);
         WifiNoteFriendList_Show(list, data, draw, heapId);
-        data->seq = FRIEND_LIST_SEQ_MAIN;
+        data->seq = FRIEND_LIST_SEQUENCE_MAIN;
         break;
-    case FRIEND_LIST_SEQ_MAIN:
+    case FRIEND_LIST_SEQUENCE_MAIN:
         BlinkPalAnm_Main(draw->blink[0]);
         BlinkPalAnm_Main(draw->blink[1]);
         switch (WifiNoteFriendList_Input(list, data, draw)) {
         case FRIEND_LIST_INPUT_NONE:
             break;
-        case FRIEND_LIST_INPUT_PREV_PAGE:
-            WifiNoteFriendList_RequestScroll(list, data, FRIEND_LIST_SCROLL_PREV);
+        case FRIEND_LIST_INPUT_PREVIOUS_PAGE:
+            WifiNoteFriendList_RequestScroll(list, data, FRIEND_LIST_SCROLL_PREVIOUS);
             WifiNoteFriendList_SetPageCursor(list, list->page);
             BlinkPalAnm_InitAnime(draw->blink[1]);
             BlinkPalAnm_Main(draw->blink[1]);
@@ -1846,65 +1849,65 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
             BlinkPalAnm_Main(draw->blink[1]);
             break;
         case FRIEND_LIST_INPUT_RETURN:
-            data->seq = FRIEND_LIST_SEQ_RETURN;
+            data->seq = FRIEND_LIST_SEQUENCE_RETURN;
             break;
         case FRIEND_LIST_INPUT_EXIT:
-            data->seq = FRIEND_LIST_SEQ_EXIT;
+            data->seq = FRIEND_LIST_SEQUENCE_EXIT;
             break;
         case FRIEND_LIST_INPUT_DECIDE:
-            data->seq = FRIEND_LIST_SEQ_BUTTON;
+            data->seq = FRIEND_LIST_SEQUENCE_BUTTON;
             break;
         }
         break;
-    case FRIEND_LIST_SEQ_SCROLL_START:
+    case FRIEND_LIST_SEQUENCE_SCROLL_START:
         WifiNoteFriendList_ScrollStart(list, data, draw, heapId);
-        data->seq = FRIEND_LIST_SEQ_SCROLL;
+        data->seq = FRIEND_LIST_SEQUENCE_SCROLL;
         break;
-    case FRIEND_LIST_SEQ_SCROLL:
+    case FRIEND_LIST_SEQUENCE_SCROLL:
         if (WifiNoteFriendList_Scroll(list, data, draw, heapId) == TRUE) {
-            data->seq = FRIEND_LIST_SEQ_SCROLL_END;
+            data->seq = FRIEND_LIST_SEQUENCE_SCROLL_END;
         }
         break;
-    case FRIEND_LIST_SEQ_SCROLL_END:
+    case FRIEND_LIST_SEQUENCE_SCROLL_END:
         if (WifiNoteFriendList_ScrollEnd(list, draw) == TRUE) {
-            data->seq = FRIEND_LIST_SEQ_MAIN;
+            data->seq = FRIEND_LIST_SEQUENCE_MAIN;
         }
         break;
-    case FRIEND_LIST_SEQ_BUTTON:
+    case FRIEND_LIST_SEQUENCE_BUTTON:
         if (WifiNoteFriendList_UpdateButton(list) != TRUE) {
-            WifiNoteData_SetFriendPos(data, WifiNoteFriendList_GetFriend(list));
+            WifiNoteData_SetFriendPosition(data, WifiNoteFriendList_GetFriend(list));
             WifiNoteFriendList_StartMenuMessage(list, data, draw, heapId);
-            data->seq = FRIEND_LIST_SEQ_MENU_MESSAGE;
+            data->seq = FRIEND_LIST_SEQUENCE_MENU_MESSAGE;
         }
         break;
-    case FRIEND_LIST_SEQ_MENU_MESSAGE:
+    case FRIEND_LIST_SEQUENCE_MENU_MESSAGE:
         if (WifiNoteFriendList_IsMessageDone(list, data, draw) == TRUE) {
             WifiNoteFriendList_OpenMenu(list, data, draw, heapId);
-            data->seq = FRIEND_LIST_SEQ_MENU;
+            data->seq = FRIEND_LIST_SEQUENCE_MENU;
         }
         break;
-    case FRIEND_LIST_SEQ_MENU:
+    case FRIEND_LIST_SEQUENCE_MENU:
         data->seq = WifiNoteFriendList_UpdateMenu(list, data, draw);
         break;
-    case FRIEND_LIST_SEQ_INFO:
+    case FRIEND_LIST_SEQUENCE_INFO:
         list->wait = 8;
-        data->seq = FRIEND_LIST_SEQ_INFO_WAIT;
+        data->seq = FRIEND_LIST_SEQUENCE_INFO_WAIT;
         break;
-    case FRIEND_LIST_SEQ_INFO_WAIT:
+    case FRIEND_LIST_SEQUENCE_INFO_WAIT:
         list->wait--;
         if (list->wait <= 0) {
             WifiNoteFriendList_Hide(list, data, draw);
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_INFO, FRIEND_INFO_SEQ_INIT);
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_INFO, FRIEND_INFO_SEQUENCE_INIT);
             WifiNoteFriendList_Exit(list, data, draw);
             return TRUE;
         }
         break;
-    case FRIEND_LIST_SEQ_INFO_RETURN:
-        list->page = data->friendPos / FRIEND_LIST_PAGE_SIZE;
-        list->pos = data->friendPos % FRIEND_LIST_PAGE_SIZE;
-        data->seq = FRIEND_LIST_SEQ_INIT_KEEP_POS;
+    case FRIEND_LIST_SEQUENCE_INFO_RETURN:
+        list->page = data->friendPosition / FRIEND_LIST_PAGE_SIZE;
+        list->pos = data->friendPosition % FRIEND_LIST_PAGE_SIZE;
+        data->seq = FRIEND_LIST_SEQUENCE_INIT_KEEP_POSITION;
         break;
-    case FRIEND_LIST_SEQ_NAME: {
+    case FRIEND_LIST_SEQUENCE_NAME: {
         s32 friend;
         WifiList *wifiList;
 
@@ -1912,109 +1915,109 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
         friend = WifiNoteFriendList_GetFriend(list);
         wifiList = GameData_GetWifiList(data->gameData);
         WifiNoteData_SetOldName(data, WifiList_GetFriendName(wifiList, data->friends.index[friend]));
-        data->seq = FRIEND_LIST_SEQ_NAME_WAIT;
+        data->seq = FRIEND_LIST_SEQUENCE_NAME_WAIT;
         break;
     }
-    case FRIEND_LIST_SEQ_NAME_WAIT:
+    case FRIEND_LIST_SEQUENCE_NAME_WAIT:
         if (GFL_WipeIsFinished()) {
             WifiNoteFriendList_Hide(list, data, draw);
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_CODE_IN, CODE_IN_SEQ_NAME_INIT);
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_CODE_INPUT, CODE_INPUT_SEQUENCE_NAME_INIT);
             WifiNoteFriendList_Exit(list, data, draw);
             return TRUE;
         }
         break;
-    case FRIEND_LIST_SEQ_NAME_RETURN: {
+    case FRIEND_LIST_SEQUENCE_NAME_RETURN: {
         s32 friend = WifiNoteFriendList_GetFriend(list);
         WifiList *wifiList = GameData_GetWifiList(data->gameData);
 
         WifiList_StoreFriendName(wifiList, data->friends.index[friend], data->name);
     }
         // fallthrough
-    case FRIEND_LIST_SEQ_NAME_CANCEL:
+    case FRIEND_LIST_SEQUENCE_NAME_CANCEL:
         WifiNoteFriendList_Init(list, data, draw, HEAPID_WIFI_NOTE);
         WifiNoteFriendList_Show(list, data, draw, heapId);
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, heapId);
-        data->seq = FRIEND_LIST_SEQ_FADE_IN;
+        data->seq = FRIEND_LIST_SEQUENCE_FADE_IN;
         break;
-    case FRIEND_LIST_SEQ_FADE_IN:
+    case FRIEND_LIST_SEQUENCE_FADE_IN:
         if (GFL_WipeIsFinished()) {
-            data->seq = FRIEND_LIST_SEQ_MAIN;
+            data->seq = FRIEND_LIST_SEQUENCE_MAIN;
         }
         break;
-    case FRIEND_LIST_SEQ_DELETE_MESSAGE:
+    case FRIEND_LIST_SEQUENCE_DELETE_MESSAGE:
         WifiNoteFriendList_StartDeleteMessage(list, data, draw, heapId);
-        data->seq = FRIEND_LIST_SEQ_DELETE_MESSAGE_WAIT;
+        data->seq = FRIEND_LIST_SEQUENCE_DELETE_MESSAGE_WAIT;
         break;
-    case FRIEND_LIST_SEQ_DELETE_MESSAGE_WAIT:
-        if (WifiNoteFriendList_OpenYesNo(list, data, draw, heapId) == TRUE) {
-            data->seq = FRIEND_LIST_SEQ_DELETE_YES_NO;
+    case FRIEND_LIST_SEQUENCE_DELETE_MESSAGE_WAIT:
+        if (WifiNoteFriendList_OpenYesNumber(list, data, draw, heapId) == TRUE) {
+            data->seq = FRIEND_LIST_SEQUENCE_DELETE_YES_NUMBER;
         }
         break;
-    case FRIEND_LIST_SEQ_DELETE_YES_NO:
+    case FRIEND_LIST_SEQUENCE_DELETE_YES_NUMBER:
         switch (WifiNote_UpdateMenu(list->menu)) {
         case MENU_YES:
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteFriendList_ClearMessage(list, draw);
-            data->seq = FRIEND_LIST_SEQ_DELETE_START;
+            data->seq = FRIEND_LIST_SEQUENCE_DELETE_START;
             break;
         case MENU_NO:
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteFriendList_ClearMessage(list, draw);
-            data->seq = FRIEND_LIST_SEQ_MAIN;
+            data->seq = FRIEND_LIST_SEQUENCE_MAIN;
             break;
         }
         break;
-    case FRIEND_LIST_SEQ_DELETE_START:
+    case FRIEND_LIST_SEQUENCE_DELETE_START:
         WifiNoteFriendList_StartErase(list, draw);
-        data->seq = FRIEND_LIST_SEQ_DELETE;
+        data->seq = FRIEND_LIST_SEQUENCE_DELETE;
         break;
-    case FRIEND_LIST_SEQ_DELETE:
+    case FRIEND_LIST_SEQUENCE_DELETE:
         if (WifiNoteFriendList_UpdateErase(list, draw) == TRUE) {
             WifiList *wifiList = GameData_GetWifiList(data->gameData);
 
             WifiList_RemoveFriend(wifiList, data->friends.index[WifiNoteFriendList_GetFriend(list)]);
             WifiNoteData_MakeFriends(data);
             WifiNoteFriendList_DrawPage(list, data, draw, list->page, list->pos, 0, heapId);
-            data->seq = FRIEND_LIST_SEQ_DELETE_END;
+            data->seq = FRIEND_LIST_SEQUENCE_DELETE_END;
         }
         break;
-    case FRIEND_LIST_SEQ_DELETE_END:
+    case FRIEND_LIST_SEQUENCE_DELETE_END:
         WifiNoteFriendList_EndErase(list, draw);
-        data->seq = FRIEND_LIST_SEQ_MAIN;
+        data->seq = FRIEND_LIST_SEQUENCE_MAIN;
         break;
-    case FRIEND_LIST_SEQ_CODE:
+    case FRIEND_LIST_SEQUENCE_CODE:
         if (WifiNoteFriendList_StartCodeMessage(list, data, draw, heapId) == TRUE) {
-            data->seq = FRIEND_LIST_SEQ_CODE_WAIT;
+            data->seq = FRIEND_LIST_SEQUENCE_CODE_WAIT;
         } else {
-            data->seq = FRIEND_LIST_SEQ_MAIN;
+            data->seq = FRIEND_LIST_SEQUENCE_MAIN;
         }
         break;
-    case FRIEND_LIST_SEQ_CODE_WAIT:
+    case FRIEND_LIST_SEQUENCE_CODE_WAIT:
         if (WifiNoteFriendList_IsMessageDone(list, data, draw)) {
             if (WifiNote_IsNextPressed(data) == TRUE) {
-                data->seq = FRIEND_LIST_SEQ_MAIN;
+                data->seq = FRIEND_LIST_SEQUENCE_MAIN;
                 WifiNoteFriendList_ClearMessage(list, draw);
             }
         }
         break;
-    case FRIEND_LIST_SEQ_RETURN:
+    case FRIEND_LIST_SEQUENCE_RETURN:
         if (ClActor_IsAnimActive(draw->returnButton) != TRUE) {
             WifiNoteFriendList_Hide(list, data, draw);
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQ_INIT_NO_FADE);
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_INIT_NO_FADE);
             WifiNoteFriendList_Exit(list, data, draw);
             return TRUE;
         }
         break;
-    case FRIEND_LIST_SEQ_EXIT:
+    case FRIEND_LIST_SEQUENCE_EXIT:
         if (ClActor_IsAnimActive(draw->exitButton) != TRUE) {
-            data->seq = FRIEND_LIST_SEQ_FADE_OUT;
+            data->seq = FRIEND_LIST_SEQUENCE_FADE_OUT;
         }
         break;
-    case FRIEND_LIST_SEQ_FADE_OUT:
+    case FRIEND_LIST_SEQUENCE_FADE_OUT:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, heapId);
-        data->seq = FRIEND_LIST_SEQ_FADE_OUT_WAIT;
+        data->seq = FRIEND_LIST_SEQUENCE_FADE_OUT_WAIT;
         break;
-    case FRIEND_LIST_SEQ_FADE_OUT_WAIT:
+    case FRIEND_LIST_SEQUENCE_FADE_OUT_WAIT:
         if (GFL_WipeIsFinished()) {
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_EXIT, 0);
             WifiNoteFriendList_Exit(list, data, draw);
@@ -2043,8 +2046,8 @@ static void WifiNoteFriendList_InitDraw(WifiNoteFriendList *list, WifiNoteData *
     list->areas[0].nameWindow = &list->nameWindows[0];
     list->areas[2].nameWindow = &list->nameWindows[1];
     list->areas[1].nameWindow = &list->nameWindows[1];
-    list->charSys = WF_2DC_SysInit(draw->scrollUnit, NULL, 16, heapId);
-    WF_2DC_UnionResSet(list->charSys, CLACT_VRAM_MAIN, 2, 0xe0, heapId);
+    list->charSystem = Wifi_2DC_SystemInit(draw->scrollUnit, NULL, 16, heapId);
+    Wifi_2DC_UnionResourceSet(list->charSystem, CLACT_VRAM_MAIN, 2, 0xe0, heapId);
     for (i = 0; i < 4; i++) {
         list->menuItems[0][i].str = GFL_MsgDataLoadStrbufNew(draw->msgData, sWifiNoteFriendListMenu[0][i].msg);
         list->menuItems[0][i].color = WIFI_NOTE_MENU_COLOR;
@@ -2095,8 +2098,8 @@ static void WifiNoteFriendList_ExitDraw(WifiNoteFriendList *list, WifiNoteData *
         GFL_StrBufFree(list->menuItems[0][i].str);
         GFL_StrBufFree(list->menuItems[1][i].str);
     }
-    WF_2DC_UnionResDel(list->charSys);
-    WF_2DC_SysExit(list->charSys);
+    Wifi_2DC_UnionResourceDel(list->charSystem);
+    Wifi_2DC_SystemExit(list->charSystem);
     for (i = 0; i < FRIEND_LIST_AREA_COUNT; i++) {
         WifiNoteListArea_Exit(&list->areas[i], draw);
     }
@@ -2134,12 +2137,12 @@ static u32 WifiNoteFriendList_Decide(WifiNoteFriendList *list, WifiNoteData *dat
         return FRIEND_LIST_INPUT_EXIT;
     }
     if (input == FRIEND_LIST_INPUT_DECIDE) {
-        if (list->pos == FRIEND_LIST_POS_RETURN) {
+        if (list->pos == FRIEND_LIST_POSITION_RETURN) {
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
             WifiNoteDraw_StartReturnAnim(draw);
             return FRIEND_LIST_INPUT_RETURN;
         }
-        if (list->pos == FRIEND_LIST_POS_EXIT) {
+        if (list->pos == FRIEND_LIST_POSITION_EXIT) {
             GFL_SndSEPlay(SEQ_SE_CLOSE1);
             WifiNoteDraw_StartExitAnim(draw);
             return FRIEND_LIST_INPUT_EXIT;
@@ -2151,8 +2154,8 @@ static u32 WifiNoteFriendList_Decide(WifiNoteFriendList *list, WifiNoteData *dat
         list->buttonSeq = 0;
         return FRIEND_LIST_INPUT_DECIDE;
     }
-    if (input == FRIEND_LIST_INPUT_PREV_PAGE) {
-        return FRIEND_LIST_INPUT_PREV_PAGE;
+    if (input == FRIEND_LIST_INPUT_PREVIOUS_PAGE) {
+        return FRIEND_LIST_INPUT_PREVIOUS_PAGE;
     }
     if (input == FRIEND_LIST_INPUT_NEXT_PAGE) {
         return FRIEND_LIST_INPUT_NEXT_PAGE;
@@ -2238,16 +2241,16 @@ static u32 WifiNoteFriendList_Keys(WifiNoteFriendList *list, WifiNoteData *data,
     }
     if (turn == TRUE) {
         if (next) {
-            list->prevPage = list->page;
+            list->previousPage = list->page;
             list->page = (list->page + 1) % FRIEND_LIST_PAGE_COUNT;
             return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_NEXT_PAGE);
         }
-        list->prevPage = list->page;
+        list->previousPage = list->page;
         list->page--;
         if (list->page < 0) {
             list->page += FRIEND_LIST_PAGE_COUNT;
         }
-        return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_PREV_PAGE);
+        return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_PREVIOUS_PAGE);
     }
     if (moved == TRUE) {
         GFL_SndSEPlay(SEQ_SE_SELECT1);
@@ -2270,12 +2273,12 @@ static u32 WifiNoteFriendList_Touch(WifiNoteFriendList *list, WifiNoteData *data
         list->pos = hit;
         return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_DECIDE);
     }
-    if (hit == FRIEND_LIST_POS_RETURN) {
+    if (hit == FRIEND_LIST_POSITION_RETURN) {
         *touched = TRUE;
         list->pos = hit;
         return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_DECIDE);
     }
-    if (hit == FRIEND_LIST_POS_EXIT) {
+    if (hit == FRIEND_LIST_POSITION_EXIT) {
         *touched = TRUE;
         list->pos = hit;
         return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_DECIDE);
@@ -2283,7 +2286,7 @@ static u32 WifiNoteFriendList_Touch(WifiNoteFriendList *list, WifiNoteData *data
     turn = hit - 10 - list->page;
     if (turn != 0) {
         *touched = TRUE;
-        list->prevPage = list->page;
+        list->previousPage = list->page;
         list->page += turn;
         if (turn >= 0) {
             list->page %= FRIEND_LIST_PAGE_COUNT;
@@ -2292,7 +2295,7 @@ static u32 WifiNoteFriendList_Touch(WifiNoteFriendList *list, WifiNoteData *data
         if (list->page < 0) {
             list->page += FRIEND_LIST_PAGE_COUNT;
         }
-        return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_PREV_PAGE);
+        return WifiNoteFriendList_Decide(list, data, draw, FRIEND_LIST_INPUT_PREVIOUS_PAGE);
     }
     return FRIEND_LIST_INPUT_NONE;
 }
@@ -2313,7 +2316,7 @@ static void WifiNoteFriendList_ScrollStart(WifiNoteFriendList *list, WifiNoteDat
                                            HeapID heapId) {
     u32 area;
 
-    if (list->scrollDir == FRIEND_LIST_SCROLL_PREV) {
+    if (list->scrollDir == FRIEND_LIST_SCROLL_PREVIOUS) {
         area = 2;
     } else {
         area = 1;
@@ -2336,7 +2339,7 @@ static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *da
         pos.x = sWifiNoteSurfaceSetup.x;
         pos.y = sWifiNoteSurfaceSetup.y;
         ClActRenderer_SetSurfacePos(draw->renderer, 0, &pos);
-        if (list->scrollDir == FRIEND_LIST_SCROLL_PREV) {
+        if (list->scrollDir == FRIEND_LIST_SCROLL_PREVIOUS) {
             area = 2;
         } else {
             area = 1;
@@ -2346,7 +2349,7 @@ static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *da
         return TRUE;
     }
     scroll = list->scrollCount * 256 / FRIEND_LIST_SCROLL_FRAMES;
-    if (list->scrollDir == FRIEND_LIST_SCROLL_PREV) {
+    if (list->scrollDir == FRIEND_LIST_SCROLL_PREVIOUS) {
         scroll = -scroll;
     }
     GFL_BGSysMoveBGReq(2, BG_MOVE_SET_X, scroll);
@@ -2356,10 +2359,10 @@ static BOOL WifiNoteFriendList_Scroll(WifiNoteFriendList *list, WifiNoteData *da
     pos.x += scroll;
     ClActRenderer_SetSurfacePos(draw->renderer, 0, &pos);
     if (list->scrollCount % 6 != 0) {
-        WifiNoteScrollFunc func = sWifiNoteFriendListScrollFuncs[list->scrollCount / 6];
+        WifiNoteScrollFunction func = sWifiNoteFriendListScrollFuncs[list->scrollCount / 6];
 
         if (func != NULL) {
-            func(list, draw, list->page, list->prevPage);
+            func(list, draw, list->page, list->previousPage);
         }
     }
     list->scrollCount++;
@@ -2427,18 +2430,18 @@ static u32 WifiNoteFriendList_UpdateMenu(WifiNoteFriendList *list, WifiNoteData 
         pos = AppTaskMenu_GetCursorPos(list->menu);
         AppTaskMenu_Free(list->menu);
     } else {
-        return FRIEND_LIST_SEQ_MENU;
+        return FRIEND_LIST_SEQUENCE_MENU;
     }
     if (pos == FRIEND_LIST_MENU_CANCEL) {
         data->touch = GCTX_HIDIsUsingTouch();
-        seq = FRIEND_LIST_SEQ_MAIN;
+        seq = FRIEND_LIST_SEQUENCE_MAIN;
     } else {
         data->touch = GCTX_HIDIsUsingTouch();
         seq = sWifiNoteFriendListMenu[list->menuType][pos].seq;
     }
-    if (seq == FRIEND_LIST_SEQ_MAIN) {
+    if (seq == FRIEND_LIST_SEQUENCE_MAIN) {
         WifiNoteFriendList_ClearMessage(list, draw);
-    } else if (seq == FRIEND_LIST_SEQ_INFO || seq == FRIEND_LIST_SEQ_NAME) {
+    } else if (seq == FRIEND_LIST_SEQUENCE_INFO || seq == FRIEND_LIST_SEQUENCE_NAME) {
         WifiNoteFriendList_ClearMessage(list, draw);
     } else {
         WifiNoteFriendList_EraseMessage(list);
@@ -2466,8 +2469,8 @@ static void WifiNoteFriendList_StartDeleteMessage(WifiNoteFriendList *list, Wifi
     WifiNoteFriendList_StartMessage(list, draw, WifiNote_Text_WillDeletedSureAbout, heapId);
 }
 
-static BOOL WifiNoteFriendList_OpenYesNo(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw,
-                                         HeapID heapId) {
+static BOOL WifiNoteFriendList_OpenYesNumber(WifiNoteFriendList *list, WifiNoteData *data, WifiNoteDraw *draw,
+                                             HeapID heapId) {
     if (!WifiNoteFriendList_IsMessageDone(list, data, draw)) {
         return FALSE;
     }
@@ -2484,7 +2487,8 @@ static void WifiNoteFriendList_DrawPage(WifiNoteFriendList *list, WifiNoteData *
         WifiNoteFriendList_SetPageCursor(list, page);
     }
     WifiNoteListArea_DrawBG(&list->areas[area], draw, &draw->screens);
-    WifiNoteListArea_Draw(&list->areas[area], data, draw, list->charSys, &draw->screens, &data->friends, page, heapId);
+    WifiNoteListArea_Draw(&list->areas[area], data, draw, list->charSystem, &draw->screens, &data->friends, page,
+                          heapId);
     WifiNoteFriendList_DrawCursor(list);
 }
 
@@ -2494,19 +2498,21 @@ static void WifiNoteFriendList_SetPage(WifiNoteFriendList *list, WifiNoteData *d
     list->page = page;
     WifiNoteFriendList_SetPageCursor(list, page);
     WifiNoteListArea_DrawBG(&list->areas[0], draw, &draw->screens);
-    WifiNoteListArea_DrawFriends(&list->areas[0], data, draw, list->charSys, &draw->screens, &data->friends, page,
+    WifiNoteListArea_DrawFriends(&list->areas[0], data, draw, list->charSystem, &draw->screens, &data->friends, page,
                                  heapId);
     WifiNoteFriendList_DrawCursor(list);
 }
 
-static void WifiNoteFriendList_ScrollFunc0(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page, s16 prevPage) {
+static void WifiNoteFriendList_ScrollFunction0(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page,
+                                               s16 previousPage) {
 }
 
-static void WifiNoteFriendList_ScrollFunc2(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page, s16 prevPage) {
+static void WifiNoteFriendList_ScrollFunction2(WifiNoteFriendList *list, WifiNoteDraw *draw, s16 page,
+                                               s16 previousPage) {
 }
 
 static void WifiNoteFriendList_RequestScroll(WifiNoteFriendList *list, WifiNoteData *data, u32 dir) {
-    data->seq = FRIEND_LIST_SEQ_SCROLL_START;
+    data->seq = FRIEND_LIST_SEQUENCE_SCROLL_START;
     list->scrollDir = dir;
     list->scrollCount = 0;
 }
@@ -2566,8 +2572,8 @@ static void WifiNoteFriendList_StartErase(WifiNoteFriendList *list, WifiNoteDraw
     ClActor_RestartAnim(list->eraser);
     list->eraserFrame = 0;
     ClActor_SetAutoAnim(list->eraser, TRUE);
-    pos.x = sWifiNoteFriendListPos[list->pos].x * 8;
-    pos.y = sWifiNoteFriendListPos[list->pos].y * 8 - 4;
+    pos.x = sWifiNoteFriendListPosition[list->pos].x * 8;
+    pos.y = sWifiNoteFriendListPosition[list->pos].y * 8 - 4;
     ClActor_SetSurfacePos(list->eraser, &pos, 0);
     G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2, FALSE);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 |
@@ -2612,7 +2618,7 @@ static void WifiNoteListArea_DrawBG(WifiNoteListArea *area, WifiNoteDraw *draw, 
 }
 
 static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
-                                         WF_2DCSYS *charSys, WifiNoteScreens *screens, WifiNoteFriends *friends,
+                                         WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends,
                                          s32 page, HeapID heapId) {
     int first;
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
@@ -2625,7 +2631,8 @@ static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *d
     first = page * FRIEND_LIST_PAGE_SIZE;
     for (i = 0; i < FRIEND_LIST_PAGE_SIZE; i++) {
         if (friends->count > first + i) {
-            WifiNoteListArea_DrawFriend(area, charSys, draw, screens, i, wifiList, friends->index[first + i], heapId);
+            WifiNoteListArea_DrawFriend(area, charSystem, draw, screens, i, wifiList, friends->index[first + i],
+                                        heapId);
             printed = TRUE;
         } else {
             WifiNoteListArea_DrawFrame(area, draw, screens, i, heapId);
@@ -2636,9 +2643,10 @@ static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *d
     }
 }
 
-static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw, WF_2DCSYS *charSys,
-                                  WifiNoteScreens *screens, WifiNoteFriends *friends, s32 page, HeapID heapId) {
-    WifiNoteListArea_DrawFriends(area, data, draw, charSys, screens, friends, page, heapId);
+static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
+                                  WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends, s32 page,
+                                  HeapID heapId) {
+    WifiNoteListArea_DrawFriends(area, data, draw, charSystem, screens, friends, page, heapId);
     WifiNote_ShowWindow(area->nameWindow->window);
 }
 
@@ -2656,7 +2664,7 @@ static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *
 
     for (i = 0; i < FRIEND_LIST_PAGE_SIZE; i++) {
         if (area->chars[i] != NULL) {
-            WF_2DC_WkDel(area->chars[i]);
+            Wifi_2DC_WorkDel(area->chars[i]);
             area->chars[i] = NULL;
         }
         if (area->frames[i] != NULL) {
@@ -2667,15 +2675,15 @@ static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *
 }
 
 // A friend's trainer, or an empty frame for a friend not met, and the name in the color of the gender
-static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WF_2DCSYS *charSys, WifiNoteDraw *draw,
-                                        WifiNoteScreens *screens, s32 friendPos, WifiList *wifiList, u32 index,
+static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *charSystem, WifiNoteDraw *draw,
+                                        WifiNoteScreens *screens, s32 friendPosition, WifiList *wifiList, u32 index,
                                         HeapID heapId) {
-    WF_2DC_WKDATA charData;
+    WIFI_2DC_WKDATA charData;
     u16 colors[3];
     u32 view;
     u32 gender;
     StrBuf *name;
-    u32 pos = friendPos;
+    u32 pos = friendPosition;
 
     colors[0] = 0x14c0;
     colors[1] = 0xc80;
@@ -2685,17 +2693,17 @@ static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WF_2DCSYS *charS
     if (gender == WIFI_LIST_GENDER_UNKNOWN) {
         WifiNoteListArea_DrawFrame(area, draw, screens, pos, heapId);
     } else {
-        charData.x = (area->area.x + sWifiNoteFriendListPos[pos].x) * 8 + 8;
-        charData.y = (area->area.y + sWifiNoteFriendListPos[pos].y) * 8 + 10;
+        charData.x = (area->area.x + sWifiNoteFriendListPosition[pos].x) * 8 + 8;
+        charData.y = (area->area.y + sWifiNoteFriendListPosition[pos].y) * 8 + 10;
         charData.priority = 8;
         charData.bgPriority = 1;
-        area->chars[pos] = WF_2DC_WkAdd(charSys, &charData, view, heapId);
-        WF_2DC_WkPatAnmStart(area->chars[pos], 0, 1);
+        area->chars[pos] = Wifi_2DC_WorkAdd(charSystem, &charData, view, heapId);
+        Wifi_2DC_WorkPatAnimStart(area->chars[pos], 0, 1);
     }
     name = GFL_StrBufCreate(128, heapId);
     GFL_StrBufLoadString(name, WifiList_GetFriendName(wifiList, index));
-    PrintStrAligned(area->nameWindow, draw->queue, sWifiNoteFriendListPos[pos].x * 8,
-                    sWifiNoteFriendListPos[pos].y * 8 - 24, name, draw->font, colors[gender], PRINT_ALIGN_LEFT);
+    PrintStrAligned(area->nameWindow, draw->queue, sWifiNoteFriendListPosition[pos].x * 8,
+                    sWifiNoteFriendListPosition[pos].y * 8 - 24, name, draw->font, colors[gender], PRINT_ALIGN_LEFT);
     GFL_StrBufFree(name);
 }
 
@@ -2703,8 +2711,8 @@ static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *dra
                                        HeapID heapId) {
     ClActorSetup setup;
 
-    setup.x = (area->area.x + sWifiNoteFriendListPos[pos].x) * 8 + 16;
-    setup.y = (area->area.y + sWifiNoteFriendListPos[pos].y) * 8 + 16;
+    setup.x = (area->area.x + sWifiNoteFriendListPosition[pos].x) * 8 + 16;
+    setup.y = (area->area.y + sWifiNoteFriendListPosition[pos].y) * 8 + 16;
     setup.sequence = 0;
     setup.priority = 8;
     setup.bgPriority = 1;
@@ -2714,14 +2722,14 @@ static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *dra
 
 // The name entry and then the code input for a new friend, or the name entry alone for a friend of the roster. The
 // screen's graphics and the menus' overlay make room for them
-static BOOL WifiNoteCodeIn_Main(WifiNoteCodeIn *codeIn, WifiNoteWork *wk, WifiNoteData *data, WifiNoteDraw *draw,
-                                HeapID heapId) {
+static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeIn, WifiNoteWork *wk, WifiNoteData *data, WifiNoteDraw *draw,
+                                   HeapID heapId) {
     switch (data->seq) {
-    case CODE_IN_SEQ_NEW_INIT: {
+    case CODE_INPUT_SEQUENCE_NEW_INIT: {
         int blocks[CODEIN_BLOCK_COUNT];
 
         GFL_OvlUnload(OVERLAY_APP_UI);
-        codeIn->nameParam = WifiNoteCodeIn_CreateNameParam(codeIn, data, TRUE, heapId);
+        codeIn->nameParam = WifiNoteCodeInput_CreateNameParam(codeIn, data, TRUE, heapId);
         blocks[0] = 4;
         blocks[1] = 4;
         blocks[2] = 4;
@@ -2729,58 +2737,58 @@ static BOOL WifiNoteCodeIn_Main(WifiNoteCodeIn *codeIn, WifiNoteWork *wk, WifiNo
         WifiNote_ExitDraw(wk);
         codeIn->procManager = CreateGameProcManager(heapId);
         QueueGameProc(codeIn->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeIn->nameParam);
-        data->seq = CODE_IN_SEQ_NEW_NAME;
+        data->seq = CODE_INPUT_SEQUENCE_NEW_NAME;
         break;
     }
-    case CODE_IN_SEQ_NEW_NAME:
+    case CODE_INPUT_SEQUENCE_NEW_NAME:
         if (!GFL_ProcMgrUpdate(codeIn->procManager)) {
             if (codeIn->nameParam->canceled == 0) {
                 QueueGameProc(codeIn->procManager, OVERLAY_CODEIN, &CODEIN_PROC_FUNCTIONS, codeIn->codeParam);
-                data->seq = CODE_IN_SEQ_NEW_CODE;
+                data->seq = CODE_INPUT_SEQUENCE_NEW_CODE;
             } else {
                 FreeGameProcManager(codeIn->procManager);
-                WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQ_INIT);
-                data->seq = CODE_IN_SEQ_NEW_END;
+                WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_INIT);
+                data->seq = CODE_INPUT_SEQUENCE_NEW_END;
             }
         }
         break;
-    case CODE_IN_SEQ_NEW_CODE:
+    case CODE_INPUT_SEQUENCE_NEW_CODE:
         if (!GFL_ProcMgrUpdate(codeIn->procManager)) {
             FreeGameProcManager(codeIn->procManager);
             WifiNoteData_SetEntered(data, codeIn->nameParam->name, codeIn->codeParam->str);
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQ_CODE_INIT);
-            data->seq = CODE_IN_SEQ_NEW_END;
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_CODE_INIT);
+            data->seq = CODE_INPUT_SEQUENCE_NEW_END;
         }
         break;
-    case CODE_IN_SEQ_NEW_END:
+    case CODE_INPUT_SEQUENCE_NEW_END:
         NameEntryParam_Free(codeIn->nameParam);
         CodeInParam_Free(codeIn->codeParam);
         GFL_OvlLoad(OVERLAY_APP_UI);
         WifiNote_InitDraw(wk, heapId);
         return TRUE;
-    case CODE_IN_SEQ_NAME_INIT:
+    case CODE_INPUT_SEQUENCE_NAME_INIT:
         GFL_OvlUnload(OVERLAY_APP_UI);
-        codeIn->nameParam = WifiNoteCodeIn_CreateNameParam(codeIn, data, FALSE, heapId);
+        codeIn->nameParam = WifiNoteCodeInput_CreateNameParam(codeIn, data, FALSE, heapId);
         WifiNote_ExitDraw(wk);
         codeIn->procManager = CreateGameProcManager(heapId);
         QueueGameProc(codeIn->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeIn->nameParam);
-        data->seq = CODE_IN_SEQ_NAME;
+        data->seq = CODE_INPUT_SEQUENCE_NAME;
         break;
-    case CODE_IN_SEQ_NAME:
+    case CODE_INPUT_SEQUENCE_NAME:
         if (!GFL_ProcMgrUpdate(codeIn->procManager)) {
             FreeGameProcManager(codeIn->procManager);
             data->touch = GCTX_HIDIsUsingTouch();
             if (codeIn->nameParam->canceled == 0) {
-                WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQ_NAME_RETURN);
+                WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQUENCE_NAME_RETURN);
                 WifiNoteData_SetEntered(data, codeIn->nameParam->name, NULL);
-                data->seq = CODE_IN_SEQ_NAME_END;
+                data->seq = CODE_INPUT_SEQUENCE_NAME_END;
             } else {
-                WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQ_NAME_CANCEL);
-                data->seq = CODE_IN_SEQ_NAME_END;
+                WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQUENCE_NAME_CANCEL);
+                data->seq = CODE_INPUT_SEQUENCE_NAME_END;
             }
         }
         break;
-    case CODE_IN_SEQ_NAME_END:
+    case CODE_INPUT_SEQUENCE_NAME_END:
         NameEntryParam_Free(codeIn->nameParam);
         GFL_OvlLoad(OVERLAY_APP_UI);
         WifiNote_InitDraw(wk, heapId);
@@ -2790,11 +2798,11 @@ static BOOL WifiNoteCodeIn_Main(WifiNoteCodeIn *codeIn, WifiNoteWork *wk, WifiNo
 }
 
 // The name entry of a friend, with the friend's trainer if the player has met them
-static NameEntryParam *WifiNoteCodeIn_CreateNameParam(WifiNoteCodeIn *codeIn, WifiNoteData *data, BOOL isNew,
-                                                      HeapID heapId) {
+static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeIn, WifiNoteData *data, BOOL isNew,
+                                                         HeapID heapId) {
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(data->gameData));
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
-    u32 index = data->friends.index[data->friendPos];
+    u32 index = data->friends.index[data->friendPosition];
     u32 gender = WifiList_GetFriendParam(wifiList, index, WIFI_LIST_FRIEND_GENDER);
     NameEntryParam *param;
 
@@ -2818,43 +2826,43 @@ static void WifiNoteMyCode_Init(WifiNoteMyCode *myCode, WifiNoteData *data, Wifi
 
 static BOOL WifiNoteMyCode_Main(WifiNoteMyCode *myCode, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
     switch (data->seq) {
-    case MY_CODE_SEQ_INIT:
+    case MY_CODE_SEQUENCE_INIT:
         WifiNoteMyCode_Init(myCode, data, draw, HEAPID_WIFI_NOTE);
         WifiNoteMyCode_Show(myCode, data, draw);
-        data->seq = MY_CODE_SEQ_MAIN;
+        data->seq = MY_CODE_SEQUENCE_MAIN;
         break;
-    case MY_CODE_SEQ_MAIN: {
+    case MY_CODE_SEQUENCE_MAIN: {
         s32 input = WifiNoteMyCode_Input(myCode, data);
 
         if (input == 0) {
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
             WifiNoteDraw_StartReturnAnim(draw);
-            data->seq = MY_CODE_SEQ_RETURN;
+            data->seq = MY_CODE_SEQUENCE_RETURN;
         } else if (input == 1) {
             GFL_SndSEPlay(SEQ_SE_CLOSE1);
             WifiNoteDraw_StartExitAnim(draw);
-            data->seq = MY_CODE_SEQ_EXIT;
+            data->seq = MY_CODE_SEQUENCE_EXIT;
         }
         break;
     }
-    case MY_CODE_SEQ_RETURN:
+    case MY_CODE_SEQUENCE_RETURN:
         if (ClActor_IsAnimActive(draw->returnButton) != TRUE) {
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQ_INIT_NO_FADE);
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_SELECT, MODE_SELECT_SEQUENCE_INIT_NO_FADE);
             WifiNoteMyCode_Hide(myCode, draw);
             WifiNoteMyCode_Exit(myCode, data, draw);
             return TRUE;
         }
         break;
-    case MY_CODE_SEQ_EXIT:
+    case MY_CODE_SEQUENCE_EXIT:
         if (ClActor_IsAnimActive(draw->exitButton) != TRUE) {
-            data->seq = MY_CODE_SEQ_FADE_OUT;
+            data->seq = MY_CODE_SEQUENCE_FADE_OUT;
         }
         break;
-    case MY_CODE_SEQ_FADE_OUT:
+    case MY_CODE_SEQUENCE_FADE_OUT:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, heapId);
-        data->seq = MY_CODE_SEQ_FADE_OUT_WAIT;
+        data->seq = MY_CODE_SEQUENCE_FADE_OUT_WAIT;
         break;
-    case MY_CODE_SEQ_FADE_OUT_WAIT:
+    case MY_CODE_SEQUENCE_FADE_OUT_WAIT:
         if (GFL_WipeIsFinished() == TRUE) {
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_EXIT, 0);
             WifiNoteMyCode_Exit(myCode, data, draw);
@@ -2970,36 +2978,36 @@ static void WifiNoteFriendInfo_Init(WifiNoteFriendInfo *info, WifiNoteData *data
 
 static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
     switch (data->seq) {
-    case FRIEND_INFO_SEQ_INIT:
+    case FRIEND_INFO_SEQUENCE_INIT:
         info->moved = FALSE;
         info->page = 0;
         // fallthrough
-    case FRIEND_INFO_SEQ_INIT_NEXT:
+    case FRIEND_INFO_SEQUENCE_INIT_NEXT:
         WifiNoteFriendInfo_Init(info, data, draw, heapId);
         WifiNoteFriendInfo_Show(info, data, draw, heapId);
-        data->seq = FRIEND_INFO_SEQ_MAIN;
+        data->seq = FRIEND_INFO_SEQUENCE_MAIN;
         break;
-    case FRIEND_INFO_SEQ_MAIN:
+    case FRIEND_INFO_SEQUENCE_MAIN:
         data->seq = WifiNoteFriendInfo_Input(info, data, draw);
         break;
-    case FRIEND_INFO_SEQ_SCROLL_START:
+    case FRIEND_INFO_SEQUENCE_SCROLL_START:
         WifiNoteFriendInfo_ScrollStart(info, data, draw, heapId);
         WifiNoteFriendInfo_Scroll(info, data, draw, heapId);
-        data->seq = FRIEND_INFO_SEQ_SCROLL;
+        data->seq = FRIEND_INFO_SEQUENCE_SCROLL;
         break;
-    case FRIEND_INFO_SEQ_SCROLL:
+    case FRIEND_INFO_SEQUENCE_SCROLL:
         if (WifiNoteFriendInfo_Scroll(info, data, draw, heapId) == TRUE) {
-            data->seq = FRIEND_INFO_SEQ_SCROLL_END;
+            data->seq = FRIEND_INFO_SEQUENCE_SCROLL_END;
         }
         break;
-    case FRIEND_INFO_SEQ_SCROLL_END:
+    case FRIEND_INFO_SEQUENCE_SCROLL_END:
         if (PrintQueue_IsEmpty(draw->queue) == TRUE) {
             GFL_BGSysMoveBGReq(2, BG_MOVE_SET_X, 0);
             GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, 0);
-            data->seq = FRIEND_INFO_SEQ_MAIN;
+            data->seq = FRIEND_INFO_SEQUENCE_MAIN;
         }
         break;
-    case FRIEND_INFO_SEQ_CHANGE:
+    case FRIEND_INFO_SEQUENCE_CHANGE:
         // The first change is at once; holding the key repeats it every four frames
         if (info->moved) {
             info->wait--;
@@ -3010,31 +3018,31 @@ static BOOL WifiNoteFriendInfo_Main(WifiNoteFriendInfo *info, WifiNoteData *data
         if (WifiNoteData_MoveFriend(data, info->scrollDir)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
             WifiNoteFriendInfo_HideForNext(info, draw);
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_INFO, FRIEND_INFO_SEQ_INIT_NEXT);
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_INFO, FRIEND_INFO_SEQUENCE_INIT_NEXT);
             info->moved = TRUE;
             WifiNoteFriendInfo_ExitDraw(info, data, draw);
             return TRUE;
         }
-        data->seq = FRIEND_INFO_SEQ_MAIN;
+        data->seq = FRIEND_INFO_SEQUENCE_MAIN;
         break;
-    case FRIEND_INFO_SEQ_RETURN:
+    case FRIEND_INFO_SEQUENCE_RETURN:
         if (ClActor_IsAnimActive(draw->returnButton) != TRUE) {
             WifiNoteFriendInfo_Hide(info, draw);
-            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQ_INFO_RETURN);
+            WifiNoteData_SetNext(data, WIFI_NOTE_MODE_FRIEND_LIST, FRIEND_LIST_SEQUENCE_INFO_RETURN);
             WifiNoteFriendInfo_ExitDraw(info, data, draw);
             return TRUE;
         }
         break;
-    case FRIEND_INFO_SEQ_EXIT:
+    case FRIEND_INFO_SEQUENCE_EXIT:
         if (ClActor_IsAnimActive(draw->exitButton) != TRUE) {
-            data->seq = FRIEND_INFO_SEQ_FADE_OUT;
+            data->seq = FRIEND_INFO_SEQUENCE_FADE_OUT;
         }
         break;
-    case FRIEND_INFO_SEQ_FADE_OUT:
+    case FRIEND_INFO_SEQUENCE_FADE_OUT:
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, heapId);
-        data->seq = FRIEND_INFO_SEQ_FADE_OUT_WAIT;
+        data->seq = FRIEND_INFO_SEQUENCE_FADE_OUT_WAIT;
         break;
-    case FRIEND_INFO_SEQ_FADE_OUT_WAIT:
+    case FRIEND_INFO_SEQUENCE_FADE_OUT_WAIT:
         if (GFL_WipeIsFinished()) {
             WifiNoteData_SetNext(data, WIFI_NOTE_MODE_EXIT, 0);
             WifiNoteFriendInfo_ExitDraw(info, data, draw);
@@ -3051,17 +3059,17 @@ static u32 WifiNoteFriendInfo_Decide(WifiNoteFriendInfo *info, WifiNoteData *dat
     case FRIEND_INFO_INPUT_RETURN:
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         WifiNoteDraw_StartReturnAnim(draw);
-        return FRIEND_INFO_SEQ_RETURN;
+        return FRIEND_INFO_SEQUENCE_RETURN;
     case FRIEND_INFO_INPUT_EXIT:
         GFL_SndSEPlay(SEQ_SE_CLOSE1);
         WifiNoteDraw_StartExitAnim(draw);
-        return FRIEND_INFO_SEQ_EXIT;
-    case FRIEND_INFO_INPUT_PREV:
+        return FRIEND_INFO_SEQUENCE_EXIT;
+    case FRIEND_INFO_INPUT_PREVIOUS:
         if (WifiNoteData_CanMoveFriend(data, 0) == TRUE) {
             info->wait = 4;
             info->scrollDir = 0;
             WifiNoteDraw_StartArrowAnim(draw, 1, 11);
-            return FRIEND_INFO_SEQ_CHANGE;
+            return FRIEND_INFO_SEQUENCE_CHANGE;
         }
         break;
     case FRIEND_INFO_INPUT_NEXT:
@@ -3069,11 +3077,11 @@ static u32 WifiNoteFriendInfo_Decide(WifiNoteFriendInfo *info, WifiNoteData *dat
             info->wait = 4;
             info->scrollDir = 1;
             WifiNoteDraw_StartArrowAnim(draw, 0, 10);
-            return FRIEND_INFO_SEQ_CHANGE;
+            return FRIEND_INFO_SEQUENCE_CHANGE;
         }
         break;
     }
-    return FRIEND_INFO_SEQ_MAIN;
+    return FRIEND_INFO_SEQUENCE_MAIN;
 }
 
 static u32 WifiNoteFriendInfo_Keys(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw) {
@@ -3090,26 +3098,26 @@ static u32 WifiNoteFriendInfo_Keys(WifiNoteFriendInfo *info, WifiNoteData *data,
         return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_EXIT);
     }
     if (GCTX_HIDGetHeldKeys() & PAD_KEY_UP) {
-        return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_PREV);
+        return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_PREVIOUS);
     }
     if (GCTX_HIDGetHeldKeys() & PAD_KEY_DOWN) {
         return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_NEXT);
     }
-    return FRIEND_INFO_SEQ_MAIN;
+    return FRIEND_INFO_SEQUENCE_MAIN;
 }
 
 static u32 WifiNoteFriendInfo_Touch(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw, BOOL *touched) {
     s32 hit = GFL_HIDGetTouchPressedRect(sWifiNoteFriendInfoTouchRects);
 
     if (hit == TOUCH_RECT_NONE) {
-        return FRIEND_INFO_SEQ_MAIN;
+        return FRIEND_INFO_SEQUENCE_MAIN;
     }
     *touched = TRUE;
     if (hit == FRIEND_INFO_TOUCH_NEXT) {
         return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_NEXT);
     }
-    if (hit == FRIEND_INFO_TOUCH_PREV) {
-        return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_PREV);
+    if (hit == FRIEND_INFO_TOUCH_PREVIOUS) {
+        return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_PREVIOUS);
     }
     if (hit == FRIEND_INFO_TOUCH_RETURN) {
         return WifiNoteFriendInfo_Decide(info, data, draw, FRIEND_INFO_INPUT_RETURN);
@@ -3123,7 +3131,7 @@ static u32 WifiNoteFriendInfo_Input(WifiNoteFriendInfo *info, WifiNoteData *data
     u32 seq;
 
     if (!PrintQueue_IsEmpty(draw->queue)) {
-        return FRIEND_INFO_SEQ_MAIN;
+        return FRIEND_INFO_SEQUENCE_MAIN;
     }
     seq = WifiNoteFriendInfo_Touch(info, data, draw, &touched);
     if (touched) {
@@ -3211,7 +3219,7 @@ static void WifiNoteFriendInfo_ExitDraw(WifiNoteFriendInfo *info, WifiNoteData *
 }
 
 static void WifiNoteFriendInfo_Show(WifiNoteFriendInfo *info, WifiNoteData *data, WifiNoteDraw *draw, HeapID heapId) {
-    WifiNoteDraw_SetFriendName(draw, data, data->friends.index[data->friendPos], heapId);
+    WifiNoteDraw_SetFriendName(draw, data, data->friends.index[data->friendPosition], heapId);
     WifiNoteDraw_PrintTitle(draw, &draw->title, WifiNote_Text_Record);
     WifiNote_LoadScreen(0, info->screens[0].screen);
     GFL_BGSysQueueScrLoad(0);
@@ -3256,27 +3264,28 @@ static void WifiNoteFriendInfo_Draw(WifiNoteFriendInfo *info, WifiNoteData *data
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
     u32 i;
 
-    WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPos], WIFI_LIST_FRIEND_GENDER);
+    WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_GENDER);
     for (i = 0; i < FRIEND_INFO_WINDOW_COUNT; i++) {
         GFL_BitmapFill(BmpWin_GetBitmap(info->windows[i].window), 0);
     }
     PrintFraction(&info->windows[0], draw->queue, draw->font, BmpWin_GetWidth1(info->windows[0].window) * 8 / 2, 0,
-                  WIFI_NOTE_COLOR_WHITE, data->friends.number[data->friendPos] + 1, data->friends.metCount, heapId);
+                  WIFI_NOTE_COLOR_WHITE, data->friends.number[data->friendPosition] + 1, data->friends.metCount,
+                  heapId);
     WifiNoteFriendInfo_Print(&info->windows[1], data, draw, WifiNote_Text_BattleRecord, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteFriendInfo_Print(&info->windows[2], data, draw, WifiNote_Text_Win, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteFriendInfo_Print(&info->windows[3], data, draw, WifiNote_Text_Lose, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteDraw_SetNumber(
-        draw, WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPos], WIFI_LIST_FRIEND_WINS));
+        draw, WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_WINS));
     WifiNoteFriendInfo_Print(&info->windows[4], data, draw, WifiNote_Text_Empty_9, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteDraw_SetNumber(
-        draw, WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPos], WIFI_LIST_FRIEND_LOSSES));
+        draw, WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_LOSSES));
     WifiNoteFriendInfo_Print(&info->windows[5], data, draw, WifiNote_Text_Empty_9, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteFriendInfo_Print(&info->windows[6], data, draw, WifiNote_Text_PokemonTrades, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteDraw_SetNumber(
-        draw, WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPos], WIFI_LIST_FRIEND_DRAWS));
+        draw, WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_DRAWS));
     WifiNoteFriendInfo_Print(&info->windows[7], data, draw, WifiNote_Text_Empty_10, 0, 0, WIFI_NOTE_COLOR_WHITE);
     WifiNoteFriendInfo_Print(&info->windows[8], data, draw, WifiNote_Text_DateLastPlayed, 0, 0, WIFI_NOTE_COLOR_WHITE);
-    if (WifiNoteDraw_SetLastDate(draw, data, data->friends.index[data->friendPos])) {
+    if (WifiNoteDraw_SetLastDate(draw, data, data->friends.index[data->friendPosition])) {
         WifiNoteFriendInfo_Print(&info->windows[9], data, draw, WifiNote_Text_Empty_13, 0, 0, WIFI_NOTE_COLOR_WHITE);
     } else {
         BmpWin_FlushChar(info->windows[9].window);
@@ -3286,8 +3295,8 @@ static void WifiNoteFriendInfo_Draw(WifiNoteFriendInfo *info, WifiNoteData *data
     }
     {
         ClActorSetup setup = { 56, 80, 0, 0, 0 };
-        u32 trainerClass = UnionView_GetTrainerClass(
-            WifiList_GetFriendParam(wifiList, data->friends.index[data->friendPos], WIFI_LIST_FRIEND_TRAINER_VIEW));
+        u32 trainerClass = UnionView_GetTrainerClass(WifiList_GetFriendParam(
+            wifiList, data->friends.index[data->friendPosition], WIFI_LIST_FRIEND_TRAINER_VIEW));
         ArcTool *arc = MakeTrGraArcHandle(heapId);
 
         info->trainerChars = TrGra_LoadClActChars(arc, trainerClass, CLACT_VRAM_MAIN, heapId);
@@ -3344,7 +3353,7 @@ static void WifiNoteFriendInfo_ClearTabs(WifiNoteFriendInfo *info, WifiNoteDraw 
 // Moves to the friend with a record before (dir 0) or after the current one, if there is another
 static BOOL WifiNoteData_MoveFriend(WifiNoteData *data, u32 dir) {
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
-    int pos = data->friendPos;
+    int pos = data->friendPosition;
     u32 i;
 
     if (dir == 0) {
@@ -3355,7 +3364,7 @@ static BOOL WifiNoteData_MoveFriend(WifiNoteData *data, u32 dir) {
             }
             if (WifiList_GetFriendParam(wifiList, data->friends.index[pos], WIFI_LIST_FRIEND_GENDER) !=
                 WIFI_LIST_GENDER_UNKNOWN) {
-                data->friendPos = pos;
+                data->friendPosition = pos;
                 return TRUE;
             }
         }
@@ -3364,7 +3373,7 @@ static BOOL WifiNoteData_MoveFriend(WifiNoteData *data, u32 dir) {
             pos = (pos + 1) % data->friends.count;
             if (WifiList_GetFriendParam(wifiList, data->friends.index[pos], WIFI_LIST_FRIEND_GENDER) !=
                 WIFI_LIST_GENDER_UNKNOWN) {
-                data->friendPos = pos;
+                data->friendPosition = pos;
                 return TRUE;
             }
         }
@@ -3374,7 +3383,7 @@ static BOOL WifiNoteData_MoveFriend(WifiNoteData *data, u32 dir) {
 
 static BOOL WifiNoteData_CanMoveFriend(WifiNoteData *data, u32 dir) {
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
-    int pos = data->friendPos;
+    int pos = data->friendPosition;
     u32 i;
 
     if (dir == 0) {
@@ -3383,7 +3392,7 @@ static BOOL WifiNoteData_CanMoveFriend(WifiNoteData *data, u32 dir) {
             if (pos < 0) {
                 pos += data->friends.count;
             }
-            if (data->friendPos == pos) {
+            if (data->friendPosition == pos) {
                 break;
             }
             if (WifiList_GetFriendParam(wifiList, data->friends.index[pos], WIFI_LIST_FRIEND_GENDER) !=
@@ -3394,7 +3403,7 @@ static BOOL WifiNoteData_CanMoveFriend(WifiNoteData *data, u32 dir) {
     } else {
         for (i = 0; i < data->friends.count - 1; i++) {
             pos = (pos + 1) % data->friends.count;
-            if (data->friendPos == pos) {
+            if (data->friendPosition == pos) {
                 break;
             }
             if (WifiList_GetFriendParam(wifiList, data->friends.index[pos], WIFI_LIST_FRIEND_GENDER) !=
@@ -3504,7 +3513,7 @@ static void WifiNoteFriendInfo_Print(PrintWindow *window, WifiNoteData *data, Wi
 }
 
 // Reads a Friend Code of ASCII or full-width digits. valid is whether the whole string was read
-static u64 WifiNote_StrToFriendKey(const StrBuf *str, BOOL *valid) {
+static u64 WifiNote_StringToFriendKey(const StrBuf *str, BOOL *valid) {
     u16 terminator = GFL_StrBufGetTerminator();
     const u16 *chars = GFL_StrBufGetStringPtr(str);
     u64 key = 0;
@@ -3573,8 +3582,8 @@ static void WifiNoteModeSelect_SetCursor(WifiNoteDraw *draw, u32 button) {
     BlinkPalAnm_InitAnime(draw->blink[0]);
 }
 
-static void WifiNoteModeSelect_MoveCursor(WifiNoteDraw *draw, u32 button, u32 prevButton) {
-    WifiNoteModeSelect_ClearCursor(draw, prevButton);
+static void WifiNoteModeSelect_MoveCursor(WifiNoteDraw *draw, u32 button, u32 previousButton) {
+    WifiNoteModeSelect_ClearCursor(draw, previousButton);
     WifiNoteModeSelect_SetCursor(draw, button);
 }
 
@@ -3600,12 +3609,12 @@ static void WifiNoteModeSelect_DrawCursor(WifiNoteModeSelect *select) {
 // Flashes the picked button twice. Returns FALSE once it is over
 static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
     switch (select->buttonSeq) {
-    case BUTTON_SEQ_START:
+    case BUTTON_SEQUENCE_START:
         WifiNoteModeSelect_SetButtonPalette(select->cursor, 1);
         select->buttonCount = 0;
         select->buttonSeq++;
         break;
-    case BUTTON_SEQ_DIM_FIRST:
+    case BUTTON_SEQUENCE_DIM_FIRST:
         select->buttonCount++;
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteModeSelect_SetButtonPalette(select->cursor, 2);
@@ -3613,7 +3622,7 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
             select->buttonSeq++;
         }
         break;
-    case BUTTON_SEQ_LIT_FIRST:
+    case BUTTON_SEQUENCE_LIT_FIRST:
         select->buttonCount++;
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteModeSelect_SetButtonPalette(select->cursor, 1);
@@ -3621,7 +3630,7 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
             select->buttonSeq++;
         }
         break;
-    case BUTTON_SEQ_DIM_SECOND:
+    case BUTTON_SEQUENCE_DIM_SECOND:
         select->buttonCount++;
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteModeSelect_SetButtonPalette(select->cursor, 2);
@@ -3629,7 +3638,7 @@ static BOOL WifiNoteModeSelect_UpdateButton(WifiNoteModeSelect *select) {
             select->buttonSeq++;
         }
         break;
-    case BUTTON_SEQ_LIT_SECOND:
+    case BUTTON_SEQUENCE_LIT_SECOND:
         select->buttonCount++;
         if (select->buttonCount == BUTTON_FLASH_FRAMES) {
             select->buttonSeq = 0;
@@ -3682,12 +3691,12 @@ static void WifiNoteFriendList_DrawCursor(WifiNoteFriendList *list) {
 
 static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
     switch (list->buttonSeq) {
-    case BUTTON_SEQ_START:
+    case BUTTON_SEQUENCE_START:
         WifiNoteFriendList_SetButtonPalette(list->pos, 1);
         list->buttonCount = 0;
         list->buttonSeq++;
         break;
-    case BUTTON_SEQ_DIM_FIRST:
+    case BUTTON_SEQUENCE_DIM_FIRST:
         list->buttonCount++;
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteFriendList_SetButtonPalette(list->pos, 2);
@@ -3695,7 +3704,7 @@ static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
             list->buttonSeq++;
         }
         break;
-    case BUTTON_SEQ_LIT_FIRST:
+    case BUTTON_SEQUENCE_LIT_FIRST:
         list->buttonCount++;
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteFriendList_SetButtonPalette(list->pos, 1);
@@ -3703,7 +3712,7 @@ static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
             list->buttonSeq++;
         }
         break;
-    case BUTTON_SEQ_DIM_SECOND:
+    case BUTTON_SEQUENCE_DIM_SECOND:
         list->buttonCount++;
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             WifiNoteFriendList_SetButtonPalette(list->pos, 2);
@@ -3711,7 +3720,7 @@ static BOOL WifiNoteFriendList_UpdateButton(WifiNoteFriendList *list) {
             list->buttonSeq++;
         }
         break;
-    case BUTTON_SEQ_LIT_SECOND:
+    case BUTTON_SEQUENCE_LIT_SECOND:
         list->buttonCount++;
         if (list->buttonCount == BUTTON_FLASH_FRAMES) {
             list->buttonSeq = 0;

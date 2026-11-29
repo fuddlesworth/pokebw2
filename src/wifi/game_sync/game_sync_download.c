@@ -13,9 +13,9 @@
 #include "wifi/game_sync/game_sync_download.h"
 
 // How long a call may take, in frames
-#define GSYNC_DOWNLOAD_TIMEOUT 3600
+#define GAME_SYNC_DOWNLOAD_TIMEOUT 3600
 // The buffer's room beyond the file's size
-#define GSYNC_DOWNLOAD_BUFFER_EXTRA 0x40
+#define GAME_SYNC_DOWNLOAD_BUFFER_EXTRA 0x40
 
 struct GSyncDownload {
     DWCNdFileInfo file;
@@ -32,13 +32,13 @@ struct GSyncDownload {
     BOOL timedOut;
 };
 
-static void GSyncDownload_OnNdEvent(DWCNdCallbackReason reason, DWCNdError error, int serverError);
-static u32 GSyncDownload_OnDwcError(void *work, int code, int errorType, int error);
-static BOOL GSyncDownload_UpdateTimer(GSyncDownload *dl);
+static void GameSyncDownload_OnNdEvent(DWCNdCallbackReason reason, DWCNdError error, int serverError);
+static u32 GameSyncDownload_OnDwcError(void *work, int code, int errorType, int error);
+static BOOL GameSyncDownload_UpdateTimer(GSyncDownload *dl);
 
 static GSyncDownload *_pDLWork;
 
-static void GSyncDownload_OnNdEvent(DWCNdCallbackReason reason, DWCNdError error, int serverError) {
+static void GameSyncDownload_OnNdEvent(DWCNdCallbackReason reason, DWCNdError error, int serverError) {
     u32 result = error;
 
     switch (error) {
@@ -58,17 +58,17 @@ static void GSyncDownload_OnNdEvent(DWCNdCallbackReason reason, DWCNdError error
     _pDLWork->error = result;
 }
 
-GSyncDownload *GSyncDownload_Create(HeapID heapId, u32 size) {
+GSyncDownload *GameSyncDownload_Create(HeapID heapId, u32 size) {
     GSyncDownload *dl = GFL_HeapAllocate(heapId, sizeof(GSyncDownload), TRUE, "gsync_download.c", 136);
 
     GFL_ASSERT(!_pDLWork);
     _pDLWork = dl;
-    dl->buffer = GFL_HeapAllocate(heapId, size + GSYNC_DOWNLOAD_BUFFER_EXTRA, FALSE, "gsync_download.c", 140);
+    dl->buffer = GFL_HeapAllocate(heapId, size + GAME_SYNC_DOWNLOAD_BUFFER_EXTRA, FALSE, "gsync_download.c", 140);
     dl->bufferSize = size;
     return dl;
 }
 
-void GSyncDownload_Free(GSyncDownload *dl) {
+void GameSyncDownload_Free(GSyncDownload *dl) {
     if (_pDLWork != NULL) {
         DWCRap_SetEventFunc(NULL, NULL);
         GFL_HeapFree(dl->buffer);
@@ -77,11 +77,11 @@ void GSyncDownload_Free(GSyncDownload *dl) {
     }
 }
 
-void *GSyncDownload_GetBuffer(GSyncDownload *dl) {
+void *GameSyncDownload_GetBuffer(GSyncDownload *dl) {
     return dl->buffer;
 }
 
-static u32 GSyncDownload_OnDwcError(void *work, int code, int errorType, int error) {
+static u32 GameSyncDownload_OnDwcError(void *work, int code, int errorType, int error) {
     GSyncDownload *dl = work;
 
     if (!dl->cleanedUp && DWC_NdCleanupAsync()) {
@@ -93,23 +93,23 @@ static u32 GSyncDownload_OnDwcError(void *work, int code, int errorType, int err
     return FALSE;
 }
 
-BOOL GSyncDownload_Init(GSyncDownload *dl) {
+BOOL GameSyncDownload_Init(GSyncDownload *dl) {
     dl->done = FALSE;
-    if (!DWC_NdInitAsync(GSyncDownload_OnNdEvent, "IRAO", "WX9x7Zh6J3aBC4zQ")) {
+    if (!DWC_NdInitAsync(GameSyncDownload_OnNdEvent, "IRAO", "WX9x7Zh6J3aBC4zQ")) {
         return FALSE;
     }
-    DWCRap_SetEventFunc(GSyncDownload_OnDwcError, dl);
+    DWCRap_SetEventFunc(GameSyncDownload_OnDwcError, dl);
     return TRUE;
 }
 
-BOOL GSyncDownload_IsSucceeded(GSyncDownload *dl) {
+BOOL GameSyncDownload_IsSucceeded(GSyncDownload *dl) {
     if (_pDLWork->done && dl->error == DWC_ND_ERROR_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL GSyncDownload_IsFailed(GSyncDownload *dl) {
+BOOL GameSyncDownload_IsFailed(GSyncDownload *dl) {
     if (dl->timedOut && dl->cancelled) {
         return TRUE;
     }
@@ -119,7 +119,7 @@ BOOL GSyncDownload_IsFailed(GSyncDownload *dl) {
     return FALSE;
 }
 
-BOOL GSyncDownload_SetAttr(GSyncDownload *dl, const char *attr1, int attr2) {
+BOOL GameSyncDownload_SetAttribute(GSyncDownload *dl, const char *attr1, int attr2) {
     BOOL result = FALSE;
     char buf[20];
 
@@ -131,19 +131,19 @@ BOOL GSyncDownload_SetAttr(GSyncDownload *dl, const char *attr1, int attr2) {
     return result;
 }
 
-void GSyncDownload_ResetTimer(GSyncDownload *dl) {
+void GameSyncDownload_ResetTimer(GSyncDownload *dl) {
     dl->timer = 0;
     dl->timedOut = FALSE;
 }
 
 // Counts a frame of the call, and cancels it once it takes too long. Returns whether it goes on
-static BOOL GSyncDownload_UpdateTimer(GSyncDownload *dl) {
+static BOOL GameSyncDownload_UpdateTimer(GSyncDownload *dl) {
     if (dl->timedOut) {
         return FALSE;
     }
     if (dl->timer != 0) {
         dl->timer++;
-        if (dl->timer > GSYNC_DOWNLOAD_TIMEOUT) {
+        if (dl->timer > GAME_SYNC_DOWNLOAD_TIMEOUT) {
             dl->timedOut = TRUE;
             if (!DWC_NdCancelAsync()) {
                 dl->cancelled = TRUE;
@@ -154,7 +154,7 @@ static BOOL GSyncDownload_UpdateTimer(GSyncDownload *dl) {
     return TRUE;
 }
 
-BOOL GSyncDownload_GetFileList(GSyncDownload *dl) {
+BOOL GameSyncDownload_GetFileList(GSyncDownload *dl) {
     BOOL result = TRUE;
 
     dl->done = FALSE;
@@ -166,19 +166,19 @@ BOOL GSyncDownload_GetFileList(GSyncDownload *dl) {
     return result;
 }
 
-BOOL GSyncDownload_GetFile(GSyncDownload *dl) {
+BOOL GameSyncDownload_GetFile(GSyncDownload *dl) {
     BOOL result = TRUE;
 
     dl->done = FALSE;
     dl->timer = 1;
     dl->timedOut = FALSE;
-    if (!DWC_NdGetFileAsync(&dl->file, dl->buffer, dl->bufferSize + GSYNC_DOWNLOAD_BUFFER_EXTRA)) {
+    if (!DWC_NdGetFileAsync(&dl->file, dl->buffer, dl->bufferSize + GAME_SYNC_DOWNLOAD_BUFFER_EXTRA)) {
         result = FALSE;
     }
     return result;
 }
 
-BOOL GSyncDownload_Cleanup(GSyncDownload *dl) {
+BOOL GameSyncDownload_Cleanup(GSyncDownload *dl) {
     if (!dl->cleanedUp) {
         dl->done = FALSE;
         if (!DWC_NdCleanupAsync()) {
@@ -188,12 +188,12 @@ BOOL GSyncDownload_Cleanup(GSyncDownload *dl) {
     return TRUE;
 }
 
-void GSyncDownload_Main(GSyncDownload *dl) {
-    if (GSyncDownload_UpdateTimer(dl)) {
+void GameSyncDownload_Main(GSyncDownload *dl) {
+    if (GameSyncDownload_UpdateTimer(dl)) {
         NdReportResults();
     }
 }
 
-u32 GSyncDownload_GetFileSize(GSyncDownload *dl) {
+u32 GameSyncDownload_GetFileSize(GSyncDownload *dl) {
     return dl->file.size;
 }
