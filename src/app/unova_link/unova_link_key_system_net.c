@@ -96,12 +96,6 @@ enum {
     KEY_NET_WIFI_STATUS_STEP_CLEANUP = 3,
 };
 
-// HTTP response status values, separate from wrapper result numbers.
-enum {
-    KEY_HTTP_STATUS_BAD_GATEWAY = 502,
-    KEY_HTTP_STATUS_SERVICE_UNAVAILABLE = 503,
-};
-
 // Unova Link's connections: the local wireless one of the Key System, the link of overlay 181 and Wi-Fi, each run as a
 // sequence of steps that the other files request
 
@@ -717,13 +711,13 @@ static void KeySystemNet_SequenceWifiPost(KeySystemSequence *seq, int *state, vo
     case KEY_NET_WIFI_SAVE_STEP_WAIT_RESPONSE:
         status = NHttpRap_GetStatus(net->http);
         switch (status) {
-        case KEY_HTTP_STATUS_SERVICE_UNAVAILABLE:
+        case HTTP_STATUS_SERVICE_UNAVAILABLE:
             net->error = TRUE;
             net->errorCode = 0x3e;
             request->wifi.result = KEY_NET_WIFI_RESULT_HTTP_ERROR;
             *state = KEY_NET_WIFI_SAVE_STEP_CLEANUP;
             return;
-        case KEY_HTTP_STATUS_BAD_GATEWAY:
+        case HTTP_STATUS_BAD_GATEWAY:
             net->error = TRUE;
             net->errorCode = 0x3f;
             request->wifi.result = KEY_NET_WIFI_RESULT_HTTP_ERROR;
@@ -816,13 +810,13 @@ static void KeySystemNet_SequenceWifiGet(KeySystemSequence *seq, int *state, voi
         if (status == 0) {
             response = NHttpRap_GetAnswer(net->http);
             switch (NHttpRap_GetStatus(net->http)) {
-            case KEY_HTTP_STATUS_SERVICE_UNAVAILABLE:
+            case HTTP_STATUS_SERVICE_UNAVAILABLE:
                 net->error = TRUE;
                 net->errorCode = 0x3e;
                 request->wifiGet.result = KEY_NET_WIFI_RESULT_HTTP_ERROR;
                 *state = KEY_NET_WIFI_STATUS_STEP_CLEANUP;
                 return;
-            case KEY_HTTP_STATUS_BAD_GATEWAY:
+            case HTTP_STATUS_BAD_GATEWAY:
                 net->error = TRUE;
                 net->errorCode = 0x3f;
                 request->wifiGet.result = KEY_NET_WIFI_RESULT_HTTP_ERROR;

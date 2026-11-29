@@ -55,7 +55,6 @@
 // The frames that the title scrolls in for, and the frames the connection is shown for
 #define SCROLL_FRAMES 120
 #define SCROLL_DISTANCE 0x58
-#define CONNECTED_FRAMES 60
 #define FINISH_FRAMES 30
 
 // The steps of the proc's main function
@@ -847,7 +846,7 @@ static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *work, u16
         *state = CONNECT_WAIT_CONNECTED;
         break;
     case CONNECT_WAIT_CONNECTED:
-        if (work->timer < CONNECTED_FRAMES) {
+        if (work->timer < IRC_CONNECTED_FRAMES) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_12);
@@ -863,7 +862,7 @@ static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *work, u16
         IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepFinish);
         return;
     }
-    if (*state >= CONNECT_PRINT_CHECKING && *state <= CONNECT_WAIT_CONNECTED && work->timer <= CONNECTED_FRAMES) {
+    if (*state >= CONNECT_PRINT_CHECKING && *state <= CONNECT_WAIT_CONNECTED && work->timer <= IRC_CONNECTED_FRAMES) {
         work->timer++;
     }
     if (*state < CONNECT_SEND_COUNT && CompatibleIrcSystem_GetPendingCount(work->param->sys) != 0) {

@@ -6,6 +6,7 @@
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "field/actor/actor.h"
+#include "field/field_grid.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_special_pokemon_gimmick.h"
 #include "field/map/map.h"
@@ -21,7 +22,6 @@
 #define WORK_SIZE 0x30
 
 // The center of a grid square, in fx32
-#define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 
 #define ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON 0x8000
 
@@ -204,10 +204,10 @@ static const s32 sActorAnimCounts[6] = { 3, 3, 2, 7, 7, 7 };
 static const VecFx32 sActorPositions[6] = {
     { 0, 0, 0 },
     { 0, 0, 0 },
-    { GRID_CENTER(15), 0, GRID_CENTER(13) },
-    { GRID_CENTER(17), 0, GRID_CENTER(13) },
-    { GRID_CENTER(15), 6 * FX32_CONST(8), GRID_CENTER(13) },
-    { GRID_CENTER(13), 0, GRID_CENTER(13) },
+    { FIELD_GRID_CENTER(15), 0, FIELD_GRID_CENTER(13) },
+    { FIELD_GRID_CENTER(17), 0, FIELD_GRID_CENTER(13) },
+    { FIELD_GRID_CENTER(15), 6 * FX32_CONST(8), FIELD_GRID_CENTER(13) },
+    { FIELD_GRID_CENTER(13), 0, FIELD_GRID_CENTER(13) },
 };
 
 // Sets up an animation of a scene 0 actor to start paused and not looping, at its first frame
@@ -395,9 +395,9 @@ static void SpecialPokemonGimmick_StartDrop(SpecialPokemonGimmickCurve *curve, F
 
     CopyActorWPosition(curve->actor, &pos);
     height = 0;
-    ground.x = GRID_CENTER(5);
+    ground.x = FIELD_GRID_CENTER(5);
     ground.y = 0;
-    ground.z = GRID_CENTER(7);
+    ground.z = FIELD_GRID_CENTER(7);
     GetHeightFromMap(curve->actor, &ground, &height);
     ground.y = height;
     taskManager = Field_GetTaskManager(field);

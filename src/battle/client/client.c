@@ -54,7 +54,6 @@
 
 // The slot BattleMon_FindMoveSlot returns for a move the mon doesn't have, past its four (move_handlers.c names the
 // same sentinel MOVE_SLOT_NONE)
-#define MOVE_SLOT_NONE 4
 
 // What drives a client, which picks its handler of each command
 enum {

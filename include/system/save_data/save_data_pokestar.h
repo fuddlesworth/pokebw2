@@ -172,4 +172,7 @@ void savePokestarBlk(PokestarBlock *dest);
 // Saves the Pokewood block to a slot, a step each call, with state starting at 0; 2 and 3 are the results once done
 u32 Pokestar_SaveDownloadedMovie(GameData *gameData, HeapID heapId, u32 slot, u16 *state);
 
+// The entries of the screens' movie tables, one more than the movies the save keeps (POKESTAR_MOVIE_COUNT)
+#define POKESTAR_MOVIE_TABLE_COUNT 41
+
 #endif // POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_POKESTAR_H

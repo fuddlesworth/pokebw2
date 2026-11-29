@@ -42,4 +42,7 @@ void GFL_StringBufAppend(StringBuf *stringBuffer, u16 c);
 void textCopy(const u16 *src, StringBuf *dest);
 StringBuf *copyTrainerNameToNewStringBuffer(const u16 *name, u32 heapId);
 
+// The character that breaks a line
+#define CHAR_NEWLINE 0xfffe
+
 #endif // POKEBW2_GFL_TEXT_TEXT_STRING_BUFFER_H

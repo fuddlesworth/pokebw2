@@ -36,7 +36,6 @@ typedef struct MoveEventAddEntry {
 } MoveEventAddEntry;
 
 // The slot BattleMon_FindMoveSlot returns for a move the mon doesn't have, past its four
-#define MOVE_SLOT_NONE 4
 
 // The states BattleMon_GetSemiInvulnFlag returns for a mon out of reach, which are also the additional-condition
 // flags that set them (btl_pokeparam.c: in the air, underground, under water and vanished, and 0x10 for none)

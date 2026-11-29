@@ -24,6 +24,7 @@
 #include "system/game/game_dsi.h"
 #include "system/game/game_main.h"
 #include "system/sound/sound_system.h"
+#include "system/ui/ui_error_screen.h"
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
@@ -49,13 +50,6 @@ enum {
 #define SAVED_PLTT_SIZE 0x20
 
 // The text area: the tiles from FIRST_TEXT_TILE, laid out in rows of the screen from TEXT_TOP, TEXT_LEFT
-#define TILE_SIZE 0x20
-#define FIRST_TEXT_TILE 0x20
-#define TEXT_LEFT 1
-#define TEXT_TOP 4
-#define TEXT_WIDTH 30
-#define TEXT_HEIGHT 16
-#define TEXT_BACKGROUND 7
 
 // The keys that close the screen
 #define CLOSE_KEYS (PAD_BUTTON_A | PAD_BUTTON_B)
@@ -84,7 +78,6 @@ enum {
 #define NET_ERROR_INFO_TYPE_FIRST 0x3ee
 
 // The buttons and keys that PAD_Read reports, X and Y among them
-#define PAD_ALL_MASK 0x2fff
 
 // NitroSDK's GXDispCnt, the display control register's fields, with GX_GetDispCnt, GXS_GetDispCnt and
 // GXS_GetVisibleWnd, and the readers of the OBJ window's planes, which nitro/gx.h lacks
@@ -718,17 +711,18 @@ static void GFL_NetErrorDisplayMessage(u32 fatal, BOOL disconnecting) {
     StringBuf *str;
 
     screen = G2_GetBG1ScrPtr();
-    tile = FIRST_TEXT_TILE;
-    for (y = TEXT_TOP; y < TEXT_TOP + TEXT_HEIGHT; y++) {
-        for (x = TEXT_LEFT; x < TEXT_LEFT + TEXT_WIDTH; x++) {
+    tile = ERROR_SCREEN_FIRST_TEXT_TILE;
+    for (y = ERROR_SCREEN_TEXT_TOP; y < ERROR_SCREEN_TEXT_TOP + ERROR_SCREEN_TEXT_HEIGHT; y++) {
+        for (x = ERROR_SCREEN_TEXT_LEFT; x < ERROR_SCREEN_TEXT_LEFT + ERROR_SCREEN_TEXT_WIDTH; x++) {
             screen[x + y * 32] = tile;
             tile++;
         }
     }
-    MIi_CpuClear16(TEXT_BACKGROUND * 0x1111, (u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE,
-                   TEXT_WIDTH * TEXT_HEIGHT * TILE_SIZE);
-    bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
-                                TILE_SIZE, HEAPID_USER);
+    MIi_CpuClear16(ERROR_SCREEN_TEXT_BACKGROUND * 0x1111,
+                   (u8 *)G2_GetBG1CharPtr() + ERROR_SCREEN_FIRST_TEXT_TILE * ERROR_SCREEN_TILE_SIZE,
+                   ERROR_SCREEN_TEXT_WIDTH * ERROR_SCREEN_TEXT_HEIGHT * ERROR_SCREEN_TILE_SIZE);
+    bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + ERROR_SCREEN_FIRST_TEXT_TILE * ERROR_SCREEN_TILE_SIZE,
+                                ERROR_SCREEN_TEXT_WIDTH, ERROR_SCREEN_TEXT_HEIGHT, ERROR_SCREEN_TILE_SIZE, HEAPID_USER);
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_USER);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_USER);
     if (disconnecting == TRUE) {
@@ -756,7 +750,7 @@ static void GFL_NetErrorDisplayMessage(u32 fatal, BOOL disconnecting) {
     src = GFL_MessageDataLoadStringBufferNew(messageData, message);
     str = GFL_StringBufCreate(0x189, HEAPID_USER);
     GFL_WordSetFormatStringBuffer(wordSet, str, src);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, ERROR_SCREEN_TEXT_BACKGROUND));
     GFL_StringBufFree(str);
     GFL_StringBufFree(src);
     GFL_MessageDataFree(messageData);

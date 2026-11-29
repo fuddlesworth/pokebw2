@@ -64,4 +64,6 @@ typedef struct {
 // The screens' procs, in overlays 176 to 180. Their owners' headers declare them once the overlays are done
 extern const GameProcFunctions IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS;
 
+#define IRC_CONNECTED_FRAMES 60
+
 #endif // POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBLE_H

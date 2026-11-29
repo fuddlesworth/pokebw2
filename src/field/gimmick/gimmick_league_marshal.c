@@ -3,6 +3,7 @@
 #include "constants/sound.h"
 #include "field/actor/actor.h"
 #include "field/camera/camera.h"
+#include "field/field_grid.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_league_marshal.h"
 #include "field/map/map.h"
@@ -30,8 +31,6 @@ enum {
 
 #define PLATFORM_TOP_Y FX32_CONST(352)
 #define PLATFORM_BOTTOM_Y FX32_CONST(192)
-
-#define POSITION_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
 
 // The steps of the platform's descent
 enum {
@@ -424,7 +423,7 @@ static void MarshalRoom_SetPlatformY(PlatformEventWork *work, fx32 y) {
     FieldExpObj_GetActorMatrixPtr(work->expObj, 0, MODEL_PLATFORM)->translation.y = y;
     pos = *GetMModelWPositionPtr(work->player);
     pos.y = y;
-    SetActorGPositionY(work->player, POSITION_TO_GRID(y));
+    SetActorGPositionY(work->player, FIELD_POSITION_TO_GRID(y));
     SetActorWPositionValue(work->player, &pos);
 }
 

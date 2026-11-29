@@ -86,11 +86,11 @@ const GameProcFunctions PDW_ACCOUNT_PROC_FUNCTIONS = {
 // Returns whether the HTTP status is an error, and shows it
 static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *work, int status) {
     switch (status) {
-    case GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
+    case HTTP_STATUS_SERVICE_UNAVAILABLE:
         work->error = GAME_SYNC_ERROR_SERVICE_UNAVAILABLE;
         PdwAcc_ChangeState(work, PdwAcc_StateError, 153);
         return TRUE;
-    case GAME_SYNC_HTTP_STATUS_BAD_GATEWAY:
+    case HTTP_STATUS_BAD_GATEWAY:
         work->error = GAME_SYNC_ERROR_BAD_GATEWAY;
         PdwAcc_ChangeState(work, PdwAcc_StateError, 157);
         return TRUE;

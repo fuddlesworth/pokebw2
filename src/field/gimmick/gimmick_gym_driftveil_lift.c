@@ -3,6 +3,7 @@
 #include "constants/sound.h"
 #include "field/actor/actor.h"
 #include "field/camera/camera.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_gym_driftveil_lift.h"
 #include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
@@ -13,8 +14,6 @@
 #include "system/game/game_event_work.h"
 #include "system/game/game_system.h"
 #include "system/sound/sound_system.h"
-
-#define POSITION_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
 
 // The height of the lift's lower stop; the upper one is 0
 #define LIFT_BOTTOM_Y FX32_CONST(-80)
@@ -181,7 +180,7 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
         if (work->rider != NULL) {
             riderPosition = *GetMModelWPositionPtr(work->rider);
             riderPosition.y = work->y;
-            SetActorGPositionY(work->rider, POSITION_TO_GRID(riderPosition.y));
+            SetActorGPositionY(work->rider, FIELD_POSITION_TO_GRID(riderPosition.y));
             SetActorWPositionValue(work->rider, &riderPosition);
         }
         break;
@@ -236,7 +235,7 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
         rider = GetFirstActorOnGPosition(Field_GetActorSystem(field), 7, 4, TRUE);
         riderPosition = *GetMModelWPositionPtr(rider);
         riderPosition.y = y;
-        SetActorGPositionY(rider, POSITION_TO_GRID(riderPosition.y));
+        SetActorGPositionY(rider, FIELD_POSITION_TO_GRID(riderPosition.y));
         SetActorWPositionValue(rider, &riderPosition);
     }
 }

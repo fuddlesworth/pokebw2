@@ -45,7 +45,6 @@
 // where the Pokémon lives in each season, and a cursor to pick a place for the Pokédex's habitat list
 
 // The Pokémon icons, and the habitats, a file per species
-#define ARCID_POKEICON 7
 
 // The event flags that show the water and fishing habitats
 #define FLAG_HABITAT_WATER 0x987

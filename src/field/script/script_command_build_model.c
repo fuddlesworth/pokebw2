@@ -6,6 +6,7 @@
 #include "field/event/event_hall_of_fame_machine.h"
 #include "field/event/event_pc.h"
 #include "field/event/event_pokemon_center.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/map/map_build_model.h"
 #include "field/map/map_g3d_mapper.h"
@@ -19,7 +20,6 @@
 u16 g_ScriptBMAnimWaitHandleID;
 
 // The world position of a tile
-#define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
 static FieldPropSystem *GetScriptEnvBMSystem(FieldScriptEnv *env);
 static FieldChunkPropHolder *FieldPropSystem_FindPropAtGPosition(FieldPropSystem *system, u32 propId, u16 x, u16 z);
@@ -78,9 +78,9 @@ static FieldPropSystem *GetScriptEnvBMSystem(FieldScriptEnv *env) {
 static FieldChunkPropHolder *FieldPropSystem_FindPropAtGPosition(FieldPropSystem *system, u32 propId, u16 x, u16 z) {
     VecFx32 pos;
 
-    pos.x = GRID_TO_FX32(x);
+    pos.x = FIELD_GRID_TO_FX32(x);
     pos.y = 0;
-    pos.z = GRID_TO_FX32(z);
+    pos.z = FIELD_GRID_TO_FX32(z);
     return FieldPropSystem_FindPropAtPosition(system, propId, &pos);
 }
 
@@ -147,9 +147,9 @@ BOOL ScriptCommand_Buildmodel_BMCreateHandleByGPosition(VM *vm, FieldScriptEnv *
     FieldPropSystem *system =
         FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
 
-    pos.x = GRID_TO_FX32(x);
+    pos.x = FIELD_GRID_TO_FX32(x);
     pos.y = 0;
-    pos.z = GRID_TO_FX32(z);
+    pos.z = FIELD_GRID_TO_FX32(z);
     *result = FieldPropSystem_GetHandleID(system, FieldPropSystem_CreateHandleAtPosition(system, propId, &pos));
     return FALSE;
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "field/field_grid.h"
 #include "field/join_avenue/join_avenue_map_create.h"
 #include "field/map/map_attribute.h"
 #include "field/map/map_build_model.h"
@@ -12,7 +13,6 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the types are ours
 
 // A tile is 16 units wide
-#define TILE_SIZE (16 * FX32_ONE)
 
 // The start of the file. Each offset is from the start of the file
 typedef struct {
@@ -115,17 +115,17 @@ void FieldChunkAccessor_RD_GetTerrain(MapTerrainSamplerOutput *out, const void *
     fx32 half = size / 2;
     fx32 z = pos->z + half;
     fx32 x = pos->x + half;
-    fx32 tileX = x % TILE_SIZE;
-    fx32 tileZ = z % TILE_SIZE;
+    fx32 tileX = x % FIELD_GRID_SIZE;
+    fx32 tileZ = z % FIELD_GRID_SIZE;
     const RDTerrain *terrain = (const RDTerrain *)((u8 *)file + file->terrainOffset);
-    const RDTile *tile = &terrain->tiles[x / TILE_SIZE + (FX_Whole(size) / 16) * (z / TILE_SIZE)];
+    const RDTile *tile = &terrain->tiles[x / FIELD_GRID_SIZE + (FX_Whole(size) / 16) * (z / FIELD_GRID_SIZE)];
     fx32 offset;
     fx32 ny;
     fx32 dz;
     fx32 dx;
 
     if (tile->diagonal == 0) {
-        if (tileX + tileZ < TILE_SIZE) {
+        if (tileX + tileZ < FIELD_GRID_SIZE) {
             VEC_Fx16Set(&out->layers[0].normal, tile->normal0.x, tile->normal0.y, -tile->normal0.z);
             offset = tile->offset0;
         } else {

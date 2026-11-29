@@ -5,6 +5,7 @@
 #include "types.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_special_pokemon_event.h"
 #include "field/map/map.h"
 #include "field/script/script.h"
@@ -23,7 +24,6 @@
 #define FORM_ANY 0xff
 
 // The center of a grid square, in fx32, and a height in half squares
-#define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 #define GRID_HEIGHT(n) ((n) * FX32_CONST(8))
 
 static BOOL FindSpecialTransferPkm(PokemonParty *party, u16 species, u16 move, u8 form, u32 kind, u16 *slot,
@@ -46,9 +46,9 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SpecialPokemonJump(VM *vm, FieldScriptE
     GameEvent *event;
 
     FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPosition);
-    pos.x = GRID_CENTER(x);
+    pos.x = FIELD_GRID_CENTER(x);
     pos.y = GRID_HEIGHT(y);
-    pos.z = GRID_CENTER(z);
+    pos.z = FIELD_GRID_CENTER(z);
     if (mode == 0) {
         start = &playerPosition;
         end = &pos;
@@ -72,9 +72,9 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SpecialPokemonAppear(VM *vm, FieldScrip
     u16 z = ScriptReadAny(vm, env);
     VecFx32 pos;
 
-    pos.x = GRID_CENTER(x);
+    pos.x = FIELD_GRID_CENTER(x);
     pos.y = GRID_HEIGHT(y);
-    pos.z = GRID_CENTER(z);
+    pos.z = FIELD_GRID_CENTER(z);
     SpecialPokemonEvent_Appear(gsys, mode, &pos);
     return FALSE;
 }

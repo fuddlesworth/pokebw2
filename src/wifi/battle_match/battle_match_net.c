@@ -40,15 +40,6 @@ enum {
 };
 
 enum {
-    WBM_HTTP_STATUS_OK = 200,
-    WBM_HTTP_STATUS_BAD_REQUEST = 400,
-    WBM_HTTP_STATUS_UNAUTHORIZED = 401,
-    WBM_HTTP_STATUS_REQUEST_TIMEOUT = 408,
-    WBM_HTTP_STATUS_BAD_GATEWAY = 502,
-    WBM_HTTP_STATUS_SERVICE_UNAVAILABLE = 503,
-};
-
-enum {
     WBM_GDB_STATE_ERROR = 4,
 };
 
@@ -2785,11 +2776,11 @@ u32 WifiBattleMatchNet_AccountRequestMain(WifiBattleMatchNet *p_work) {
             WifiBattleMatchNetAnswer *answer = NHttpRap_GetAnswer(p_work->p_nhttp);
 
             switch (status) {
-            case WBM_HTTP_STATUS_SERVICE_UNAVAILABLE:
+            case HTTP_STATUS_SERVICE_UNAVAILABLE:
                 p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrorRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
                 return WBM_NET_RUNNING;
-            case WBM_HTTP_STATUS_BAD_GATEWAY:
+            case HTTP_STATUS_BAD_GATEWAY:
                 p_work->state = WBM_ACCOUNT_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrorRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
                 return WBM_NET_RUNNING;
@@ -2879,11 +2870,11 @@ u32 WifiBattleMatchNet_PostRequestMain(WifiBattleMatchNet *p_work) {
             WifiBattleMatchNetAnswer *answer = NHttpRap_GetAnswer(p_work->p_nhttp);
 
             switch (status) {
-            case WBM_HTTP_STATUS_SERVICE_UNAVAILABLE:
+            case HTTP_STATUS_SERVICE_UNAVAILABLE:
                 p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrorRecordWifi(WifiError_Text_ServerExperiencingHighTraffic);
                 return WBM_NET_RUNNING;
-            case WBM_HTTP_STATUS_BAD_GATEWAY:
+            case HTTP_STATUS_BAD_GATEWAY:
                 p_work->state = WBM_POST_SEQUENCE_SERVER_ERROR;
                 GFL_NetErrorRecordWifi(WifiError_Text_ServerUndergoingMaintenanceCan);
                 return WBM_NET_RUNNING;
@@ -3019,7 +3010,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
 
         if (result == 0) {
             switch (status) {
-            case WBM_HTTP_STATUS_BAD_REQUEST:
+            case HTTP_STATUS_BAD_REQUEST:
                 GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_2);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
@@ -3029,7 +3020,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
                     p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
-            case WBM_HTTP_STATUS_UNAUTHORIZED:
+            case HTTP_STATUS_UNAUTHORIZED:
                 GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_3);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
@@ -3039,7 +3030,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
                     p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
-            case WBM_HTTP_STATUS_REQUEST_TIMEOUT:
+            case HTTP_STATUS_REQUEST_TIMEOUT:
                 GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHelpVisit_5);
                 if (p_work->p_nhttp != NULL) {
                     NHttpRap_FreePostData(p_work->p_nhttp);
@@ -3059,7 +3050,7 @@ u32 WifiBattleMatchNet_PokemonCheckMain(WifiBattleMatchNet *p_work, WifiBattleMa
                     p_work->state = WBM_CHECK_SEQUENCE_SEND;
                 }
                 return WBM_NET_SERVER_ERROR;
-            case WBM_HTTP_STATUS_OK:
+            case HTTP_STATUS_OK:
                 p_work->state++;
                 break;
             }

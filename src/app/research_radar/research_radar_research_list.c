@@ -66,9 +66,6 @@ enum {
 // and its text on BG 7, in front of the proc's BGs
 #define BG_MAIN_FRAME 0
 #define BG_MAIN_LIST 2
-#define BG_MAIN_TEXT 3
-#define BG_SUB_TITLE 6
-#define BG_SUB_TEXT 7
 
 // The objects' resources: the main engine's, the palette of the buttons, which comes from the graphics the apps
 // share, and the sub engine's
@@ -605,13 +602,13 @@ static const ResearchPaletteAnimSetup sListPaletteAnimes[ANIM_COUNT] = {
 };
 
 static const BGFontEntry sListBGFonts[BG_FONT_COUNT] = {
-    { { BG_SUB_TEXT, 2, 0, 28, 3, 0, 3, 15, 3, 4, 0 }, 0, 4, FALSE },
-    { { BG_SUB_TEXT, 0, 18, 32, 6, 0, 5, 15, 3, 4, 0 }, 0, 5, FALSE },
-    { { BG_SUB_TEXT, 0, 3, 32, 3, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
-    { { BG_SUB_TEXT, 0, 6, 32, 4, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
-    { { BG_SUB_TEXT, 3, 11, 30, 2, 0, 0, 15, 1, 2, 0 }, 1, 0, FALSE },
-    { { BG_SUB_TEXT, 3, 13, 30, 2, 0, 0, 15, 1, 2, 0 }, 1, 0, FALSE },
-    { { BG_SUB_TEXT, 3, 15, 30, 2, 0, 0, 15, 1, 2, 0 }, 1, 0, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 2, 0, 28, 3, 0, 3, 15, 3, 4, 0 }, 0, 4, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 0, 18, 32, 6, 0, 5, 15, 3, 4, 0 }, 0, 5, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 0, 3, 32, 3, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 0, 6, 32, 4, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 3, 11, 30, 2, 0, 0, 15, 1, 2, 0 }, 1, 0, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 3, 13, 30, 2, 0, 0, 15, 1, 2, 0 }, 1, 0, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 3, 15, 30, 2, 0, 0, 15, 1, 2, 0 }, 1, 0, FALSE },
 };
 
 static const BitmapEntry sListBitmaps[BMP_COUNT] = {
@@ -623,16 +620,16 @@ static const BitmapEntry sListBitmaps[BMP_COUNT] = {
 
 // The names of the surveys in the list
 static const BGFontEntry sListItemFonts[SURVEY_COUNT] = {
-    { { BG_MAIN_TEXT, 2, 0, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 0, FALSE },
-    { { BG_MAIN_TEXT, 2, 3, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 1, FALSE },
-    { { BG_MAIN_TEXT, 2, 6, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 2, FALSE },
-    { { BG_MAIN_TEXT, 2, 9, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 3, FALSE },
-    { { BG_MAIN_TEXT, 2, 12, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 4, FALSE },
-    { { BG_MAIN_TEXT, 2, 15, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 5, FALSE },
-    { { BG_MAIN_TEXT, 2, 18, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 6, FALSE },
-    { { BG_MAIN_TEXT, 2, 21, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 7, FALSE },
-    { { BG_MAIN_TEXT, 2, 24, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 8, FALSE },
-    { { BG_MAIN_TEXT, 2, 27, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 9, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 0, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 0, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 3, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 1, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 6, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 2, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 9, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 3, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 12, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 4, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 15, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 5, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 18, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 6, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 21, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 7, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 24, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 8, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 27, 28, 3, 8, 5, 15, 1, 2, 0 }, 1, 9, FALSE },
 };
 
 ResearchList *ResearchList_Create(ResearchCommon *common, ResearchListRecovery *recovery) {
@@ -1565,7 +1562,7 @@ static void ResearchList_HideCursor(ResearchList *work) {
 // Moves a survey's tiles a tile to the left, as the survey being run is drawn
 static void ResearchList_IndentItem(ResearchList *work, u8 index) {
     u16 *listScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_LIST);
-    u16 *textScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_TEXT);
+    u16 *textScreen = GFL_BGSystemIsScriptHeapExists(RESEARCH_RADAR_BG_MAIN_TEXT);
     int top;
     int i;
     int x;
@@ -1590,12 +1587,12 @@ static void ResearchList_IndentItem(ResearchList *work, u8 index) {
     listScreen[(top + 2) * 32 + 29] = listScreen[0];
     textScreen[(top + 2) * 32 + 29] = textScreen[0];
     GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
-    GFL_BGSystemQueueScriptLoad(BG_MAIN_TEXT);
+    GFL_BGSystemQueueScriptLoad(RESEARCH_RADAR_BG_MAIN_TEXT);
 }
 
 static void ResearchList_UnindentItem(ResearchList *work, u8 index) {
     u16 *listScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_LIST);
-    u16 *textScreen = GFL_BGSystemIsScriptHeapExists(BG_MAIN_TEXT);
+    u16 *textScreen = GFL_BGSystemIsScriptHeapExists(RESEARCH_RADAR_BG_MAIN_TEXT);
     int top;
     int i;
     int x;
@@ -1620,7 +1617,7 @@ static void ResearchList_UnindentItem(ResearchList *work, u8 index) {
     listScreen[(top + 2) * 32 + 1] = listScreen[0];
     textScreen[(top + 2) * 32 + 1] = textScreen[0];
     GFL_BGSystemQueueScriptLoad(BG_MAIN_LIST);
-    GFL_BGSystemQueueScriptLoad(BG_MAIN_TEXT);
+    GFL_BGSystemQueueScriptLoad(RESEARCH_RADAR_BG_MAIN_TEXT);
 }
 
 // The tile column of a survey in the list, a tile to the left for the survey being run
@@ -1866,11 +1863,11 @@ static void ResearchList_ScrollToView(ResearchList *work) {
     if (y < top) {
         bgY = y - VIEW_TOP;
         GFL_BGSystemMoveBGRequest(BG_MAIN_LIST, BG_MOVE_SET_Y, bgY);
-        GFL_BGSystemMoveBGRequest(BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
+        GFL_BGSystemMoveBGRequest(RESEARCH_RADAR_BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
     } else if (bottom < y) {
         bgY = y - VIEW_BOTTOM;
         GFL_BGSystemMoveBGRequest(BG_MAIN_LIST, BG_MOVE_SET_Y, bgY);
-        GFL_BGSystemMoveBGRequest(BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
+        GFL_BGSystemMoveBGRequest(RESEARCH_RADAR_BG_MAIN_TEXT, BG_MOVE_SET_Y, bgY);
     }
 }
 
@@ -1892,7 +1889,7 @@ static int ResearchList_GetBGScroll(void) {
 
 static void ResearchList_SetBGScroll(int y) {
     GFL_BGSystemMoveBG(BG_MAIN_LIST, BG_MOVE_SET_Y, y);
-    GFL_BGSystemMoveBG(BG_MAIN_TEXT, BG_MOVE_SET_Y, y);
+    GFL_BGSystemMoveBG(RESEARCH_RADAR_BG_MAIN_TEXT, BG_MOVE_SET_Y, y);
 }
 
 static int ResearchList_GetViewTop(void) {
@@ -2336,19 +2333,19 @@ static void ResearchList_InitTouchRects(ResearchList *work) {
 
 static void ResearchList_InitBG(ResearchList *work) {
     GFL_BGSystemSetLCDConfig(&sListLCDConfig);
-    GFL_BGSystemCreateBG(BG_SUB_TITLE, &sListBGSubTitle, BGMODE_TEXT);
-    GFL_BGSystemCreateBG(BG_SUB_TEXT, &sListBGSubText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_SUB_TITLE, &sListBGSubTitle, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_SUB_TEXT, &sListBGSubText, BGMODE_TEXT);
     GFL_BGSystemCreateBG(BG_MAIN_FRAME, &sListBGMainFrame, BGMODE_TEXT);
     GFL_BGSystemCreateBG(BG_MAIN_LIST, &sListBGMainList, BGMODE_TEXT);
-    GFL_BGSystemCreateBG(BG_MAIN_TEXT, &sListBGMainText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_MAIN_TEXT, &sListBGMainText, BGMODE_TEXT);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_SUB_TITLE, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_SUB_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_SUB_TITLE, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_SUB_TEXT, TRUE);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
     GFL_BGSystemSetBGEnabled(BG_MAIN_FRAME, TRUE);
     GFL_BGSystemSetBGEnabled(BG_MAIN_LIST, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_MAIN_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_MAIN_TEXT, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 16, 5);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG1, 16, 5);
     BmpWindow_InitAllocator(work->heapId);
@@ -2356,11 +2353,11 @@ static void ResearchList_InitBG(ResearchList *work) {
 
 static void ResearchList_ExitBG(ResearchList *work) {
     BmpWindow_FreeAllocator();
-    GFL_BGSystemReleaseBG(BG_MAIN_TEXT);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_MAIN_TEXT);
     GFL_BGSystemReleaseBG(BG_MAIN_LIST);
     GFL_BGSystemReleaseBG(BG_MAIN_FRAME);
-    GFL_BGSystemReleaseBG(BG_SUB_TEXT);
-    GFL_BGSystemReleaseBG(BG_SUB_TITLE);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_SUB_TEXT);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_SUB_TITLE);
 }
 
 static void ResearchList_LoadSubBG(ResearchList *work) {
@@ -2369,8 +2366,8 @@ static void ResearchList_LoadSubBG(ResearchList *work) {
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSystemLoadScriptAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSystemQueueScriptLoad(BG_SUB_TITLE);
+    GFL_BGSystemLoadScriptAreaAll(RESEARCH_RADAR_BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemQueueScriptLoad(RESEARCH_RADAR_BG_SUB_TITLE);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2379,12 +2376,12 @@ static void ResearchList_UnloadSubBG(ResearchList *work) {
 }
 
 static void ResearchList_InitSubText(ResearchList *work) {
-    GFL_BGSystemFillChar(BG_SUB_TEXT, 0, 1, 0);
-    GFL_BGSystemClearScript(BG_SUB_TEXT);
+    GFL_BGSystemFillChar(RESEARCH_RADAR_BG_SUB_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(RESEARCH_RADAR_BG_SUB_TEXT);
 }
 
 static void ResearchList_ExitSubText(ResearchList *work) {
-    GFL_BGSystemFreeFilledChar(BG_SUB_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(RESEARCH_RADAR_BG_SUB_TEXT, 1, 0);
 }
 
 static void ResearchList_LoadFrameBG(ResearchList *work) {
@@ -2420,12 +2417,12 @@ static void ResearchList_UnloadListBG(ResearchList *work) {
 }
 
 static void ResearchList_InitMainText(ResearchList *work) {
-    GFL_BGSystemFillChar(BG_MAIN_TEXT, 0, 1, 0);
-    GFL_BGSystemClearScript(BG_MAIN_TEXT);
+    GFL_BGSystemFillChar(RESEARCH_RADAR_BG_MAIN_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(RESEARCH_RADAR_BG_MAIN_TEXT);
 }
 
 static void ResearchList_ExitMainText(ResearchList *work) {
-    GFL_BGSystemFreeFilledChar(BG_MAIN_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(RESEARCH_RADAR_BG_MAIN_TEXT, 1, 0);
 }
 
 static void ResearchList_CreateBGFonts(ResearchList *work) {

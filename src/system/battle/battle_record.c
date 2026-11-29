@@ -33,7 +33,6 @@ static const u16 sBattleRecordModes[BATTLE_RECORD_MODE_MAX] = {
 BattleRecVideo *gBattleRecordVideo;
 
 // The key that a body is encrypted with, of its CRC
-#define BATTLE_RECORD_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
 
 static BattleRecVideo *BattleRecord_AllocVideo(HeapID heapId) {
     BattleRecVideo *video = GFL_HeapAllocate(heapId, BATTLE_RECORD_BLOCK_SIZE, TRUE, "battle_rec.c", 104);

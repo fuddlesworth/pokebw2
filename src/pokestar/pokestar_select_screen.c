@@ -53,7 +53,6 @@
 #define SCREEN_COUNT 8
 #define PAGE_SIZE 4
 #define CAST_COUNT 6
-#define MOVIE_COUNT 41
 #define MENU_ITEM_MAX 3
 #define MARK_COUNT 1
 
@@ -334,13 +333,13 @@ static const TouchRect sPokestarSelectScreenTouchRects[PAGE_SIZE + 1] = {
 };
 
 // The color of each movie's frame in the list, by its series
-static const u8 sPokestarSelectScreenFrameColors[MOVIE_COUNT] = {
+static const u8 sPokestarSelectScreenFrameColors[POKESTAR_MOVIE_TABLE_COUNT] = {
     0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2,
     2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0,
 };
 
 // The graphics of each movie's poster
-static const u8 sPokestarSelectScreenPosterGraphics[MOVIE_COUNT] = {
+static const u8 sPokestarSelectScreenPosterGraphics[POKESTAR_MOVIE_TABLE_COUNT] = {
     0, 11, 11, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3,  4,  4,  4,  5,  5, 5,
     6, 6,  6,  7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 12, 0,
 };
@@ -387,7 +386,7 @@ static const PokestarSelectScreenMenu sPokestarSelectScreenMenus[3] = {
 };
 
 // The lines that the upper screen shows under each movie's title for a boy and a girl, as in pkwd_count.c
-static const s16 sPokestarSelectScreenTaglines[MOVIE_COUNT][2] = {
+static const s16 sPokestarSelectScreenTaglines[POKESTAR_MOVIE_TABLE_COUNT][2] = {
     { PokewoodLines_Text_KidVsBrycenMan, PokewoodLines_Text_GirlVsBrycenMan },
     { PokewoodLines_Text_KidFacesReturnBrycen, PokewoodLines_Text_GirlFacesReturnBrycen },
     { PokewoodLines_Text_KidEndBrycenMan, PokewoodLines_Text_GirlEndBrycenMan },

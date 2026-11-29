@@ -58,7 +58,6 @@
 // whether to film it or to see its details, which are a page for the cast and a page for each of its Pokémon. The
 // ROM names only the overlay's other file, "pkwd_book_graphic.c", so the name of this one is our guess
 
-#define MOVIE_COUNT 41
 // The movies that the book can list
 #define LIST_MOVIE_COUNT 40
 #define LIST_ROWS 7
@@ -751,7 +750,7 @@ static const FrameListSetup sPokestarBookListSetup = {
 };
 
 // The series of each movie, which gives the color of its row and of the upper screen
-static const u8 sPokestarBookSeries[MOVIE_COUNT] = {
+static const u8 sPokestarBookSeries[POKESTAR_MOVIE_TABLE_COUNT] = {
     SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_0, SERIES_1, SERIES_1, SERIES_1, SERIES_1,
     SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_1, SERIES_2, SERIES_2, SERIES_2, SERIES_2,
     SERIES_2, SERIES_2, SERIES_2, SERIES_2, SERIES_2, SERIES_2, SERIES_3, SERIES_3, SERIES_3, SERIES_3, SERIES_3,
@@ -759,7 +758,7 @@ static const u8 sPokestarBookSeries[MOVIE_COUNT] = {
 };
 
 // The graphics of each movie's poster
-static const u8 sPokestarBookPosterGraphics[MOVIE_COUNT] = {
+static const u8 sPokestarBookPosterGraphics[POKESTAR_MOVIE_TABLE_COUNT] = {
     0, 11, 11, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3,  4,  4,  4,  5,  5, 5,
     6, 6,  6,  7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 12, 0,
 };
@@ -861,7 +860,7 @@ static const PokestarBookActorEntry sPokestarBookMarkActors[MARK_ACTOR_COUNT + 1
 
 // The scripts of each movie, for a boy and then for a girl
 // clang-format off
-static const u16 sPokestarBookScriptBanks[MOVIE_COUNT * 2] = {
+static const u16 sPokestarBookScriptBanks[POKESTAR_MOVIE_TABLE_COUNT * 2] = {
     TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_BOY, TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL,
     TEXT_BANK_POKEWOOD_BOOK_MOVIE_01_BOY, TEXT_BANK_POKEWOOD_BOOK_MOVIE_01_GIRL,
     TEXT_BANK_POKEWOOD_BOOK_MOVIE_02_BOY, TEXT_BANK_POKEWOOD_BOOK_MOVIE_02_GIRL,

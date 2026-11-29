@@ -98,4 +98,8 @@ void TouchBar_SetIconPressed(TouchBar *bar, u32 icon, BOOL pressed);
 BOOL TouchBar_IsIconPressed(TouchBar *bar, u32 icon);
 void TouchBar_Reset(TouchBar *bar, u32 icon);
 
+// Where the touch bar is on the screen, in tiles
+#define TOUCH_BAR_HEIGHT 3
+#define TOUCH_BAR_Y 21
+
 #endif // POKEBW2_APP_UI_UI_TOUCH_BAR_H

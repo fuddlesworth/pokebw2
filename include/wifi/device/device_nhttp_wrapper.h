@@ -66,4 +66,12 @@ u8 NHttpRap_GetCheckStatus(const void *body);
 u32 NHttpRap_GetCheckResult(const void *body, int index);
 void *NHttpRap_GetCheckSignature(void *body, int index);
 
+// The HTTP status codes the game's servers answer with
+#define HTTP_STATUS_BAD_REQUEST 400
+#define HTTP_STATUS_OK 200
+#define HTTP_STATUS_REQUEST_TIMEOUT 408
+#define HTTP_STATUS_BAD_GATEWAY 502
+#define HTTP_STATUS_SERVICE_UNAVAILABLE 503
+#define HTTP_STATUS_UNAUTHORIZED 401
+
 #endif // POKEBW2_WIFI_DEVICE_DEVICE_NHTTP_WRAPPER_H

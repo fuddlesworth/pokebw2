@@ -3,6 +3,7 @@
 #include "constants/obj_codes.h"
 #include "field/actor/actor.h"
 #include "field/effect/effect.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/player/player.h"
 #include "field/player/player_core.h"
@@ -17,9 +18,6 @@
 
 // The part of the field's player that grid and rail movement share: the player's actor, how it moves and which model
 // it wears, and the steps that change the model when the player starts or stops cycling, surfing or diving
-
-#define POSITION_TO_GRID_RAW(pos) (((pos) >> 4) / FX32_ONE)
-#define POSITION_TO_GRID(pos) ((s16)POSITION_TO_GRID_RAW(pos))
 
 #define OBJ_CODE_NONE 0xffff
 #define PLAYER_ACTOR_ID 0xff
@@ -130,8 +128,8 @@ FieldPlayerCore *FieldPlayerCore_Create(PlayerState *state, Field *field, const 
 
         ZoneNPCGridPosition *grid = &npc.pos.grid;
 
-        grid->x = POSITION_TO_GRID(pos->x);
-        grid->z = POSITION_TO_GRID(pos->z);
+        grid->x = FIELD_POSITION_TO_GRID(pos->x);
+        grid->z = FIELD_POSITION_TO_GRID(pos->z);
         grid->y = pos->y;
         if (objCode == OBJ_CODE_NONE) {
             npc.modelId = FieldPlayer_GetObjCodeByExState(sex, FieldPlayerCore_GetExState(core));
@@ -140,10 +138,10 @@ FieldPlayerCore *FieldPlayerCore_Create(PlayerState *state, Field *field, const 
         }
         core->actor = CreateNewActorByEntityNoWKOBJCODE(mmSystem, &npc, 0);
     } else {
-        s32 y = POSITION_TO_GRID_RAW(pos->y);
-        s32 z = POSITION_TO_GRID_RAW(pos->z);
+        s32 y = FIELD_POSITION_TO_GRID_RAW(pos->y);
+        s32 z = FIELD_POSITION_TO_GRID_RAW(pos->z);
 
-        SetActorGPositionX(actor, POSITION_TO_GRID(pos->x));
+        SetActorGPositionX(actor, FIELD_POSITION_TO_GRID(pos->x));
         SetActorGPositionY(actor, y);
         SetActorGPositionZ(actor, z);
         SetActorWPositionValue(actor, pos);
@@ -220,9 +218,9 @@ void FieldPlayerCore_GetWPosition(FieldPlayerCore *core, VecFx32 *pos) {
 }
 
 void FieldPlayerCore_SetWPosition(FieldPlayerCore *core, const VecFx32 *pos) {
-    s32 x = POSITION_TO_GRID_RAW(pos->x);
-    s32 y = POSITION_TO_GRID_RAW(pos->y);
-    s32 z = POSITION_TO_GRID_RAW(pos->z);
+    s32 x = FIELD_POSITION_TO_GRID_RAW(pos->x);
+    s32 y = FIELD_POSITION_TO_GRID_RAW(pos->y);
+    s32 z = FIELD_POSITION_TO_GRID_RAW(pos->z);
     FieldActor *actor = core->actor;
 
     SetActorInitialGPositionX(actor, GetGPositionX(actor));

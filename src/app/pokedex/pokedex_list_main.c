@@ -3,6 +3,7 @@
 #include "app/pokedex/pokedex_list_main.h"
 #include "app/pokedex/pokedex_list_obj.h"
 #include "app/ui/ui_frame_list.h"
+#include "app/ui/ui_touch_bar.h"
 #include "constants/arc.h"
 #include "constants/text_banks.h"
 #include "gfl/archive/archive_arc_tool.h"
@@ -33,8 +34,6 @@
 // ROM doesn't name this file; pokedex_list_main.c is a guess after the search screen's pokedex_search_main.c
 
 // The frame of the touch bar: where it is in BG 1's screen and how far it slides
-#define TOUCHBAR_Y 21
-#define TOUCHBAR_HEIGHT 3
 #define TOUCHBAR_SLIDE 48
 
 static void PokedexListMain_VBlankTask(TCB *tcb, void *data);
@@ -339,7 +338,7 @@ void PokedexListMain_LoadGraphics(void) {
                                 HEAPID_POKEDEX_LIST);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 1, 0, 0, FALSE,
                                               HEAPID_POKEDEX_LIST);
-    GFL_BGSystemSetScriptPaletteNumber(1, 0, TOUCHBAR_Y, 32, TOUCHBAR_HEIGHT, 14);
+    GFL_BGSystemSetScriptPaletteNumber(1, 0, TOUCH_BAR_Y, 32, TOUCH_BAR_HEIGHT, 14);
     GFL_BGSystemQueueScriptLoad(1);
     GFL_ArcToolFree(arc);
 

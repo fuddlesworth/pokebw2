@@ -7,7 +7,6 @@
 #include "nitro/os.h"
 
 // The buttons and keys that PAD_Read reports, X and Y among them
-#define PAD_ALL_MASK 0x2fff
 
 // What a remapping does to its keys
 enum {

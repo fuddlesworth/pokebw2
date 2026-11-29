@@ -69,7 +69,6 @@
 
 #define COUNTDOWN_FRAME_COUNT 60
 #define COUNTDOWN_COUNT 3
-#define CONNECTED_FRAMES 60
 #define SCORE_FRAMES 30
 
 // How well a tap kept the rhythm of the two before it, which picks the color of its sparkles
@@ -995,7 +994,7 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *work, u16 *state) {
         }
         break;
     case RESULT_WAIT_CONNECTED:
-        if (work->timer < CONNECTED_FRAMES) {
+        if (work->timer < IRC_CONNECTED_FRAMES) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_12);
@@ -1021,7 +1020,7 @@ static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *work, u16 *state) {
         IrcRhythmCheck_SetStepDone(work);
         return;
     }
-    if (*state >= RESULT_PRINT_CHECKING && *state <= RESULT_WAIT_CONNECTED && work->timer <= CONNECTED_FRAMES) {
+    if (*state >= RESULT_PRINT_CHECKING && *state <= RESULT_WAIT_CONNECTED && work->timer <= IRC_CONNECTED_FRAMES) {
         work->timer++;
     }
     if (*state < RESULT_SEND_COUNT) {

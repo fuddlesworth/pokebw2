@@ -38,4 +38,7 @@ void GFL_HIDSetPressedKeys(SystemUI *ui, u32 pressed, u32 pressed30);
 void GFL_HIDSetHeldKeys(SystemUI *ui, u32 held, u32 held30);
 void GFL_HIDSetTypedKeys(SystemUI *ui, u32 typed, u32 typed30);
 
+// Every key and button, the debug button included
+#define PAD_ALL_MASK 0x2fff
+
 #endif // POKEBW2_GFL_INPUT_INPUT_KEY_H

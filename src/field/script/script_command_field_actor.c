@@ -12,6 +12,7 @@
 #include "field/event/event_action_call.h"
 #include "field/event/event_actor_move.h"
 #include "field/event/event_dive.h"
+#include "field/field_grid.h"
 #include "field/field_task.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
@@ -32,11 +33,8 @@
 u8 g_ScriptEventActorFlags;
 
 // The world position of a tile's corner, and of its center
-#define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
-#define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 // The tile of a world position
 #define FX32_TO_GRID(x) (((x) >> FX32_SHIFT) / 16)
-#define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))
 
 // The actor IDs of the follower and of the script's own actor
 #define SCRIPT_ACTOR_FOLLOWER 0xf2
@@ -191,16 +189,16 @@ static void WriteWalkRouteActionCommandCore(WalkRouteActionCommand *actionComman
 static void AdjustVecByDirection(u32 dir, VecFx32 *pos, u16 tiles) {
     switch (dir) {
     case DIR_UP:
-        pos->z -= GRID_TO_FX32(tiles);
+        pos->z -= FIELD_GRID_TO_FX32(tiles);
         break;
     case DIR_DOWN:
-        pos->z += GRID_TO_FX32(tiles);
+        pos->z += FIELD_GRID_TO_FX32(tiles);
         break;
     case DIR_LEFT:
-        pos->x -= GRID_TO_FX32(tiles);
+        pos->x -= FIELD_GRID_TO_FX32(tiles);
         break;
     case DIR_RIGHT:
-        pos->x += GRID_TO_FX32(tiles);
+        pos->x += FIELD_GRID_TO_FX32(tiles);
         break;
     }
 }
@@ -417,8 +415,8 @@ static u16 CreateRouteActionQueue(WalkRouteActionCommand *actionCommand, FieldAc
     u16 index = 0;
 
     CopyActorWPosition(actor, &pos);
-    dest.x = GRID_TO_FX32(route->x);
-    dest.z = GRID_TO_FX32(route->z);
+    dest.x = FIELD_GRID_TO_FX32(route->x);
+    dest.z = FIELD_GRID_TO_FX32(route->z);
     // BUG: The original passes an unset destination Y to the tile and bounds checks
 #ifdef BUGFIX
     dest.y = pos.y;
@@ -738,7 +736,8 @@ BOOL ScriptCommand_FieldActor_ActorFindByGPosition(VM *vm, FieldScriptEnv *env) 
     u16 x = ScriptReadAny(vm, env);
     u16 y = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
-    FieldActor *actor = FindActorByGPosition(Field_GetActorSystem(field), x, z, GRID_TO_FX32(y), FX32_CONST(8), FALSE);
+    FieldActor *actor =
+        FindActorByGPosition(Field_GetActorSystem(field), x, z, FIELD_GRID_TO_FX32(y), FX32_CONST(8), FALSE);
 
     if (actor != NULL) {
         *found = TRUE;
@@ -932,9 +931,9 @@ BOOL ScriptCommand_FieldActor_ActorJumpToGPosition(VM *vm, FieldScriptEnv *env) 
     FieldActor *actor = FindFieldActor(mmSystem, id);
 
     CopyActorWPosition(actor, &start);
-    end.x = GRID_CENTER(x);
-    end.y = GRID_TO_FX32(y);
-    end.z = GRID_CENTER(z);
+    end.x = FIELD_GRID_CENTER(x);
+    end.y = FIELD_GRID_TO_FX32(y);
+    end.z = FIELD_GRID_CENTER(z);
     ScriptWork_CallEvent(work, EventActorJump_Create(gsys, actor, &start, &end));
     return TRUE;
 }
@@ -965,9 +964,9 @@ BOOL ScriptCommand_FieldActor_ActorMoveLinear(VM *vm, FieldScriptEnv *env) {
         return FALSE;
     }
     CopyActorWPosition(actor, &start);
-    end.x = GRID_CENTER(x);
-    end.y = GRID_TO_FX32(y);
-    end.z = GRID_CENTER(z);
+    end.x = FIELD_GRID_CENTER(x);
+    end.y = FIELD_GRID_TO_FX32(y);
+    end.z = FIELD_GRID_CENTER(z);
     event = EventActorLinearMove_Create(gsys, actor, &start, &end, frames);
     if (event == NULL) {
         return FALSE;
@@ -1074,12 +1073,12 @@ BOOL ScriptCommand_FieldActor_ActorFallDownToXZ(VM *vm, FieldScriptEnv *env) {
         return FALSE;
     }
     height = 0;
-    pos.x = GRID_CENTER(x);
+    pos.x = FIELD_GRID_CENTER(x);
     pos.y = FX32_CONST(250);
-    pos.z = GRID_CENTER(z);
+    pos.z = FIELD_GRID_CENTER(z);
     GetHeightFromMap(actor, &pos, &height);
     pos.y = height;
-    SetActorGPosition(actor, x, HEIGHT_TO_GRID(pos.y), z, dir);
+    SetActorGPosition(actor, x, FIELD_POSITION_TO_GRID(pos.y), z, dir);
     SetActorWPositionValue(actor, &pos);
     {
         VecFx32 offset = { 0, FX32_CONST(250), 0 };

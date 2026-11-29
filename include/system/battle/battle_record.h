@@ -282,4 +282,7 @@ void BattleRecord_UpdateBodyCRC(BattleRecordBody *body);
 // BattleRecord_IsSlotValid, BattleRecord_FinishAndSaveSlot, BattleRecord_IsVersionSupported,
 // BattleRecord_LoadToolOverlay and BattleRecord_UnloadToolOverlay of this file are declared in save/save_control.h
 
+// The key a battle record's body is encrypted with, from its checksum
+#define BATTLE_RECORD_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
+
 #endif // POKEBW2_SYSTEM_BATTLE_BATTLE_RECORD_H

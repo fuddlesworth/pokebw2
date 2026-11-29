@@ -31,6 +31,7 @@
 #include "field/event/event_map_change.h"
 #include "field/event/event_pleasure_boat.h"
 #include "field/event/event_trainer_eye.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_castelia_rush.h"
 #include "field/gimmick/gimmick_chargestone_cave.h"
 #include "field/gimmick/gimmick_gym_driftveil.h"
@@ -79,7 +80,6 @@
 #include "system/zone/zone_field_status.h"
 
 // The scripts that these events call
-#define SCRID_NONE 0xffff
 #define SCRID_EGG_HATCH 0x8ca
 #define SCRID_SURF 0x2712
 #define SCRID_WATERFALL 0x2716
@@ -103,8 +103,6 @@
 #define SCRID_VENDING_MACHINE 0x28a0
 
 // A grid tile's side, in world units and in fx32
-#define GRID_UNITS 16
-#define GRID_SIZE FX32_CONST(GRID_UNITS)
 
 // The steps that the step counter of the game data counts to
 #define STEP_TOTAL_MAX 9999
@@ -224,7 +222,7 @@ static BOOL IsSurfExitPathClear(FieldInteractWork *work, Field *field, int steps
 
 static const SpecialTileScript SPECIAL_TILE_SCRIPTS[] = {
     { MapTile_IsPC, DIR_UP, SCRID_PC },
-    { MapTile_IsUnused0xD7, PLAYER_DIRECTION_NONE, SCRID_NONE },
+    { MapTile_IsUnused0xD7, PLAYER_DIRECTION_NONE, SCRIPT_ID_NONE },
     { MapTile_IsTV, DIR_UP, SCRID_TV },
     { MapTile_IsBookcaseA, PLAYER_DIRECTION_NONE, SCRID_BOOKCASE_A },
     { MapTile_IsBookcaseB, PLAYER_DIRECTION_NONE, SCRID_BOOKCASE_B },
@@ -327,7 +325,7 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
         u16 scriptId;
 
         FieldPlayer_GetWPosition(work.player, &pos);
-        ExpandVecInGridDirection(faceDirection, &pos, GRID_SIZE);
+        ExpandVecInGridDirection(faceDirection, &pos, FIELD_GRID_SIZE);
         actor = FindActorForInteraction(&work, field);
         if (actor != NULL) {
             u32 actorScriptId = FieldActor_GetSCRID(actor);
@@ -341,11 +339,11 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
             }
         }
         scriptId = CheckProxyEntityEventGrid(work.eventData, GameData_GetEventWork(work.gameData), &pos, faceDirection);
-        if (scriptId != SCRID_NONE) {
+        if (scriptId != SCRIPT_ID_NONE) {
             return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
         scriptId = CheckFieldEnvInteraction(&work, field);
-        if (scriptId != SCRID_NONE) {
+        if (scriptId != SCRIPT_ID_NONE) {
             return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
         if (GetAbyssalRuinsDiveZoneID(field, &diveZoneId) == TRUE) {
@@ -353,7 +351,7 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
         }
         if (IsZoneAbyssalRuinsInside(work.zoneId)) {
             scriptId = GetSCRIDOfCollidingTriggerAtLocation(work.eventData, GameData_GetEventWork(work.gameData), &pos);
-            if (scriptId != SCRID_NONE) {
+            if (scriptId != SCRIPT_ID_NONE) {
                 return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
             }
         }
@@ -553,7 +551,7 @@ static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Fiel
 
         GetActorRailPosition(stepActor, &stepPosition);
         scriptId = GetTriggerSCRIDAtPositionRail(work.eventData, eventWork, &stepPosition);
-        if (scriptId != SCRID_NONE) {
+        if (scriptId != SCRIPT_ID_NONE) {
             return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
         event = CheckRailWarpMapChangeEvent(&work, gsys, field);
@@ -589,7 +587,7 @@ static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Fiel
         faceDirection = GetActorFaceDirection(actor);
         proxyPosition = frontPosition;
         scriptId = CheckProxyEntityEventRail(work.eventData, eventWork, &proxyPosition, faceDirection);
-        if (scriptId != SCRID_NONE) {
+        if (scriptId != SCRIPT_ID_NONE) {
             return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
     }
@@ -776,7 +774,7 @@ static GameEvent *CheckTriggerScriptEvent(FieldInteractWork *work, u16 dir) {
         return NULL;
     }
     scriptId = GetTriggerSCRIDAtPositionGrid(work->eventData, eventWork, &pos, dir);
-    if (scriptId != SCRID_NONE) {
+    if (scriptId != SCRIPT_ID_NONE) {
         return EventScriptCall_Create(work->gsys, scriptId, NULL, work->heapId);
     }
     return NULL;
@@ -849,7 +847,7 @@ static GameEvent *CheckQuicksandEvent(FieldInteractWork *work) {
     grid = &trigger->pos.grid;
     centerZ = grid->z + grid->height / 2;
     centerX = grid->x + grid->width / 2;
-    if (centerX == (pos.x >> FX32_SHIFT) / GRID_UNITS && centerZ == (pos.z >> FX32_SHIFT) / GRID_UNITS) {
+    if (centerX == (pos.x >> FX32_SHIFT) / FIELD_GRID_UNITS && centerZ == (pos.z >> FX32_SHIFT) / FIELD_GRID_UNITS) {
         return EventScriptCall_Create(work->gsys, trigger->scriptId, NULL, work->heapId);
     }
     exState = FieldPlayer_GetExState(player);
@@ -1172,16 +1170,16 @@ static void FieldInteractWork_CalculationPlayerFrontPosition(FieldInteractWork *
     *out = *work->pos;
     switch (work->faceDirection) {
     case DIR_UP:
-        out->z -= GRID_SIZE;
+        out->z -= FIELD_GRID_SIZE;
         break;
     case DIR_DOWN:
-        out->z += GRID_SIZE;
+        out->z += FIELD_GRID_SIZE;
         break;
     case DIR_LEFT:
-        out->x -= GRID_SIZE;
+        out->x -= FIELD_GRID_SIZE;
         break;
     case DIR_RIGHT:
-        out->x += GRID_SIZE;
+        out->x += FIELD_GRID_SIZE;
         break;
     }
 }
@@ -1249,7 +1247,7 @@ static GameEvent *CheckAutoTileEvents(FieldInteractWork *work, GameSystem *gsys,
 
         above = front;
         actor = FieldPlayer_GetActor(work->player);
-        ExpandVecInGridDirection(work->faceDirection, &above, GRID_SIZE);
+        ExpandVecInGridDirection(work->faceDirection, &above, FIELD_GRID_SIZE);
         if (GetHeightFromMap(actor, &above, &height) == TRUE && front.y > height) {
             return EventScriptCall_Create(work->gsys, SCRID_WATERFALL_CLIMB, NULL, work->heapId);
         }
@@ -1447,7 +1445,7 @@ static GameEvent *CheckSurfExitEvent(FieldInteractWork *work, GameSystem *gsys, 
             tileClass = GetTileClass(tileType);
             overEdge = FALSE;
             if (MapTile_IsSurfEdge(tileClass) == TRUE) {
-                ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
+                ExpandVecInGridDirection(dir, &pos, FIELD_GRID_SIZE);
                 tileFlags = GetTileFlags(GetTileTypeAtPosition(mapper, &pos));
                 overEdge = TRUE;
                 steps++;
@@ -1474,7 +1472,7 @@ static FieldActor *FindActorForInteraction(FieldInteractWork *work, Field *field
     if (MapTile_IsReceptionCounter(GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(field), &pos))) == TRUE) {
         AdjusGridXZByDirection(GetActorFaceDirection(actor), &x, &z, 1);
     }
-    found = FindActorByGPosition(Field_GetActorSystem(field), x, z, GetActorPositionY(actor), GRID_SIZE, FALSE);
+    found = FindActorByGPosition(Field_GetActorSystem(field), x, z, GetActorPositionY(actor), FIELD_GRID_SIZE, FALSE);
     if (found != NULL && IsActorFlag256Clear(found)) {
         return found;
     }
@@ -1499,7 +1497,7 @@ static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field) {
     u32 i;
 
     if (GameData_IsForceSeasonSync(work->gameData) == TRUE) {
-        return SCRID_NONE;
+        return SCRIPT_ID_NONE;
     }
     under = FieldPlayer_GetTileTypeUnder(work->player);
     front = FieldPlayer_GetTileTypeInDirection(work->player, work->faceDirection);
@@ -1513,7 +1511,7 @@ static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field) {
         }
     }
     if (!IsZoneNormal(work->zoneId) || GameData_IsForceSeasonSync(work->gameData) == TRUE) {
-        return SCRID_NONE;
+        return SCRIPT_ID_NONE;
     }
     if (CheckSurfHeightAllow(work->player, work->faceDirection) &&
         GameData_FindPartyPkmByMove(work->gameData, MOVE_SURF) != PARTY_SIZE) {
@@ -1522,7 +1520,7 @@ static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field) {
     if (CheckCanInteractWaterfall(work->player, under, front)) {
         return SCRID_WATERFALL;
     }
-    return SCRID_NONE;
+    return SCRIPT_ID_NONE;
 }
 
 // The first Pokémon of the party, not an egg, that knows the move, or PARTY_SIZE

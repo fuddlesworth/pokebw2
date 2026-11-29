@@ -433,4 +433,7 @@ u16 *ScriptWork_GetLocalWork(ScriptWork *work, u16 id);
 WordSet *ScriptWork_GetWordSet(ScriptWork *work);
 MMSystem *GetScriptEnvActorSystem(FieldScriptEnv *env);
 
+// No script
+#define SCRIPT_ID_NONE 0xffff
+
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_H

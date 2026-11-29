@@ -18,6 +18,7 @@
 #include "system/game/game_main.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_save_error.h"
+#include "system/ui/ui_error_screen.h"
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 
@@ -35,13 +36,6 @@ enum {
 #define MESSAGE_FILE_SAVE_ERROR TEXT_BANK_SAVE_ERROR
 
 // The text area: the tiles from FIRST_TEXT_TILE, laid out in rows of the screen from TEXT_TOP, TEXT_LEFT
-#define TILE_SIZE 0x20
-#define FIRST_TEXT_TILE 0x20
-#define TEXT_LEFT 1
-#define TEXT_TOP 4
-#define TEXT_WIDTH 30
-#define TEXT_HEIGHT 16
-#define TEXT_BACKGROUND 7
 
 static void playSavegameError(u32 message);
 static void displaySavegameError(u32 message);
@@ -143,21 +137,23 @@ static void loadDisplayPositionFont(u32 message) {
     StringBuf *str;
 
     screen = G2_GetBG1ScrPtr();
-    tile = FIRST_TEXT_TILE;
-    for (y = TEXT_TOP; y < TEXT_TOP + TEXT_HEIGHT; y++) {
-        for (x = TEXT_LEFT; x < TEXT_LEFT + TEXT_WIDTH; x++) {
+    tile = ERROR_SCREEN_FIRST_TEXT_TILE;
+    for (y = ERROR_SCREEN_TEXT_TOP; y < ERROR_SCREEN_TEXT_TOP + ERROR_SCREEN_TEXT_HEIGHT; y++) {
+        for (x = ERROR_SCREEN_TEXT_LEFT; x < ERROR_SCREEN_TEXT_LEFT + ERROR_SCREEN_TEXT_WIDTH; x++) {
             screen[y * 32 + x] = tile;
             tile++;
         }
     }
-    MIi_CpuClear16(TEXT_BACKGROUND * 0x1111, (u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE,
-                   TEXT_WIDTH * TEXT_HEIGHT * TILE_SIZE);
-    bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
-                                TILE_SIZE, HEAPID_SAVE_DATA);
+    MIi_CpuClear16(ERROR_SCREEN_TEXT_BACKGROUND * 0x1111,
+                   (u8 *)G2_GetBG1CharPtr() + ERROR_SCREEN_FIRST_TEXT_TILE * ERROR_SCREEN_TILE_SIZE,
+                   ERROR_SCREEN_TEXT_WIDTH * ERROR_SCREEN_TEXT_HEIGHT * ERROR_SCREEN_TILE_SIZE);
+    bitmap =
+        GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + ERROR_SCREEN_FIRST_TEXT_TILE * ERROR_SCREEN_TILE_SIZE,
+                           ERROR_SCREEN_TEXT_WIDTH, ERROR_SCREEN_TEXT_HEIGHT, ERROR_SCREEN_TILE_SIZE, HEAPID_SAVE_DATA);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SAVE_DATA);
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_SAVE_ERROR, HEAPID_SAVE_DATA);
     str = GFL_MessageDataLoadStringBufferNew(messageData, message);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, ERROR_SCREEN_TEXT_BACKGROUND));
     GFL_StringBufFree(str);
     GFL_MessageDataFree(messageData);
     GFL_FontFree(font);

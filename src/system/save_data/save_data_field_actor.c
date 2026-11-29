@@ -1,13 +1,12 @@
 #include "types.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_internal.h"
+#include "field/field_grid.h"
 #include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_field_actor.h"
 
 // The save block of the field's actors, and the index of an object code's record, which the actors' system reads its
 // configs with. The ROM has no string for the file, so the name is descriptive. Block 0x29.
-
-#define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 
 static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry);
 static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *entry, MMSystem *system);
@@ -84,11 +83,11 @@ static inline void ActorSave_SetActorPosition(FieldActor *actor, const FieldActo
     VecFx32 pos = { 0, 0, 0 };
 
     actor->initGPosition.x = actor->gPos.x;
-    pos.x = GRID_CENTER(actor->gPos.x);
+    pos.x = FIELD_GRID_CENTER(actor->gPos.x);
     actor->initGPosition.y = actor->gPos.y;
     pos.y = entry->wPositionY;
     actor->initGPosition.z = actor->gPos.z;
-    pos.z = GRID_CENTER(actor->gPos.z);
+    pos.z = FIELD_GRID_CENTER(actor->gPos.z);
     actor->wPosition = pos;
 }
 

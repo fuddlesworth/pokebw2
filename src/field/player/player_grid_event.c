@@ -10,6 +10,7 @@
 #include "field/actor/actor_action_command.h"
 #include "field/effect/effect.h"
 #include "field/encounter/encounter.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/map/map_tcb_camera_zoom.h"
@@ -24,8 +25,6 @@
 #include "system/game/game_event.h"
 #include "system/player/player_action_perms.h"
 #include "system/sound/sound_system.h"
-
-#define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))
 
 typedef struct {
     FieldPlayerGrid *grid;
@@ -377,9 +376,9 @@ static void FieldSurfTCB_Callback(TCB *tcb, void *work) {
                                             SURF_POKEMON_FOLLOW_NONE);
         FieldPlayer_SetRideEffect(surf->player, task);
         encounter = Field_GetEncounterSystem(surf->field);
-        gridPosition[0] = HEIGHT_TO_GRID(pos.x);
-        gridPosition[1] = HEIGHT_TO_GRID(pos.y);
-        gridPosition[2] = HEIGHT_TO_GRID(pos.z);
+        gridPosition[0] = FIELD_POSITION_TO_GRID(pos.x);
+        gridPosition[1] = FIELD_POSITION_TO_GRID(pos.y);
+        gridPosition[2] = FIELD_POSITION_TO_GRID(pos.z);
         if (EncounterState_CheckSpecialEncounterPosition(encounter, gridPosition)) {
             EffectEncounter_SetEffectHidden(encounter, TRUE);
         }
@@ -481,8 +480,8 @@ static BOOL FieldPlayerGrid_JumpUpStart(WaterfallTCB *waterfall) {
     positionC = positionA;
     ExpandVecInGridDirection(waterfall->dir, &positionB, FX32_CONST(16));
     ExpandVecInGridDirection(waterfall->dir, &positionC, FX32_CONST(32));
-    ConvGXZToVector(HEIGHT_TO_GRID(positionB.x), HEIGHT_TO_GRID(positionB.z), &positionB);
-    ConvGXZToVector(HEIGHT_TO_GRID(positionC.x), HEIGHT_TO_GRID(positionC.z), &waterfall->dest);
+    ConvGXZToVector(FIELD_POSITION_TO_GRID(positionB.x), FIELD_POSITION_TO_GRID(positionB.z), &positionB);
+    ConvGXZToVector(FIELD_POSITION_TO_GRID(positionC.x), FIELD_POSITION_TO_GRID(positionC.z), &waterfall->dest);
     waterfall->dest = positionC;
     GetHeightFromMap(actor, &positionC, &waterfall->dest.y);
     waterfall->stepX = (positionB.x - pos.x) / 2 / 16;
@@ -654,9 +653,9 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
         positionC = positionA;
         ExpandVecInGridDirection(waterfall->dir, &positionB, FX32_CONST(16));
         ExpandVecInGridDirection(waterfall->dir, &positionC, FX32_CONST(32));
-        ConvGXZToVector(HEIGHT_TO_GRID(positionB.x), HEIGHT_TO_GRID(positionB.z), &positionB);
+        ConvGXZToVector(FIELD_POSITION_TO_GRID(positionB.x), FIELD_POSITION_TO_GRID(positionB.z), &positionB);
         ExpandVecInGridDirection(waterfall->dir, &positionB, FX32_CONST(4));
-        ConvGXZToVector(HEIGHT_TO_GRID(positionC.x), HEIGHT_TO_GRID(positionC.z), &positionC);
+        ConvGXZToVector(FIELD_POSITION_TO_GRID(positionC.x), FIELD_POSITION_TO_GRID(positionC.z), &positionC);
         waterfall->dest = positionC;
         GetHeightFromMap(actor, &positionC, &waterfall->dest.y);
         waterfall->stepX = (positionB.x - startPosition.x) / 16;

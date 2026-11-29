@@ -1,6 +1,7 @@
 #include "types.h"
 #include "constants/sound.h"
 #include "field/actor/actor.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_humilau.h"
 #include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
@@ -16,7 +17,6 @@
 // jump up from under the map at grid square (791, 151) and land on another square
 
 // A grid square is 16 units
-#define GRID_SIZE FX32_CONST(16)
 
 typedef struct {
     FieldExpObjSystem *system;
@@ -91,9 +91,9 @@ void GimmickHumilau_ShowSplash(GameSystem *gsys, u16 x, u16 y, u16 z) {
     work = Field_GetGimmickWorkBlock(field, 1);
     system = Field_GetExpObjSystem(field);
     matrix = FieldExpObj_GetActorMatrixPtr(system, 0, 0);
-    matrix->translation.x = x * GRID_SIZE;
-    matrix->translation.y = y * GRID_SIZE;
-    matrix->translation.z = z * GRID_SIZE;
+    matrix->translation.x = x * FIELD_GRID_SIZE;
+    matrix->translation.y = y * FIELD_GRID_SIZE;
+    matrix->translation.z = z * FIELD_GRID_SIZE;
     FieldExpObj_SetActorHidden(system, 0, 0, FALSE);
     GimmickHumilau_PlayActor(work->system, 0);
     GFL_SoundSEPlay(SEQ_SE_SW_SHIZUI);
@@ -114,15 +114,15 @@ GameEvent *GimmickHumilau_CreateJumpEvent(GameSystem *gsys, u16 actorId, u16 x, 
     if (actor == NULL) {
         return NULL;
     }
-    start.x = 791 * GRID_SIZE + GRID_SIZE / 2;
-    start.y = -5 * GRID_SIZE;
-    start.z = 151 * GRID_SIZE + GRID_SIZE / 2;
+    start.x = 791 * FIELD_GRID_SIZE + FIELD_GRID_SIZE / 2;
+    start.y = -5 * FIELD_GRID_SIZE;
+    start.z = 151 * FIELD_GRID_SIZE + FIELD_GRID_SIZE / 2;
     SetActorWPositionValue(actor, &start);
 
     height = 0;
-    end.x = x * GRID_SIZE + GRID_SIZE / 2;
+    end.x = x * FIELD_GRID_SIZE + FIELD_GRID_SIZE / 2;
     end.y = FX32_CONST(250);
-    end.z = z * GRID_SIZE + GRID_SIZE / 2;
+    end.z = z * FIELD_GRID_SIZE + FIELD_GRID_SIZE / 2;
     GetHeightFromMap(actor, &end, &height);
     end.y = height;
 

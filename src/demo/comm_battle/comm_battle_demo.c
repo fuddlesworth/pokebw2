@@ -49,7 +49,6 @@
 // The Poké Balls of a trainer in a battle of four
 #define BALL_MAX_MULTI 3
 #define SIDE_COUNT 2
-#define PARTICLE_WORK_SIZE 0x4800
 
 // The scenes of the screen, steps of sCommBattleDemoSteps
 enum {

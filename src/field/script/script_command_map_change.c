@@ -6,6 +6,7 @@
 #include "field/effect/effect.h"
 #include "field/event/event_data.h"
 #include "field/event/event_map_change.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/map/map_no_grid_mapper.h"
 #include "field/script/script.h"
@@ -19,7 +20,6 @@
 #include "system/zone/zone_data.h"
 
 // The world position of a tile
-#define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
 BOOL ScriptCommand_MapChange_MapChangeWarp(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
@@ -31,9 +31,9 @@ BOOL ScriptCommand_MapChange_MapChangeWarp(VM *vm, FieldScriptEnv *env) {
     u16 dir = VM_Read16(vm);
     GameEvent *event;
 
-    pos.x = GRID_TO_FX32(x);
+    pos.x = FIELD_GRID_TO_FX32(x);
     pos.y = 0;
-    pos.z = GRID_TO_FX32(z);
+    pos.z = FIELD_GRID_TO_FX32(z);
     event = GSYS_GetNowEvent(gsys);
     GameEvent_ChainNext(event, EventMapChangeWarp_CreateGrid(gsys, field, zoneId, &pos, dir, FALSE));
     return TRUE;
@@ -49,9 +49,9 @@ BOOL ScriptCommand_MapChange_MapChangeFake(VM *vm, FieldScriptEnv *env) {
     u16 dir = VM_Read16(vm);
     GameEvent *event;
 
-    pos.x = GRID_TO_FX32(x);
+    pos.x = FIELD_GRID_TO_FX32(x);
     pos.y = 0;
-    pos.z = GRID_TO_FX32(z);
+    pos.z = FIELD_GRID_TO_FX32(z);
     event = GSYS_GetNowEvent(gsys);
     GameEvent_ChainNext(event, EventMapChangeFakeWarp_Create(gsys, field, zoneId, &pos, dir));
     return TRUE;
@@ -82,9 +82,9 @@ BOOL ScriptCommand_MapChange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
     if (trigger != NULL) {
         GetTriggerCenterPosition(trigger, &effectPosition);
     }
-    pos.x = GRID_TO_FX32(x);
+    pos.x = FIELD_GRID_TO_FX32(x);
     pos.y = 0;
-    pos.z = GRID_TO_FX32(z);
+    pos.z = FIELD_GRID_TO_FX32(z);
     event = GSYS_GetNowEvent(gsys);
     GameEvent_ChainNext(event, EventMapChangeQuicksand_Create(gsys, field, &effectPosition, zoneId, &pos));
     actor = FieldPlayer_GetActor(Field_GetPlayer(field));
@@ -102,9 +102,9 @@ BOOL ScriptCommand_MapChange_MapChangeWarpPad(VM *vm, FieldScriptEnv *env) {
     u16 dir = VM_Read16(vm);
     GameEvent *event;
 
-    pos.x = GRID_TO_FX32(x);
+    pos.x = FIELD_GRID_TO_FX32(x);
     pos.y = 0;
-    pos.z = GRID_TO_FX32(z);
+    pos.z = FIELD_GRID_TO_FX32(z);
     event = GSYS_GetNowEvent(gsys);
     GameEvent_ChainNext(event, EventMapChangeWarpPad_Create(gsys, field, zoneId, &pos, dir));
     return TRUE;
@@ -131,9 +131,9 @@ BOOL ScriptCommand_MapChange_MapChangeCore(VM *vm, FieldScriptEnv *env) {
     GameEvent *event;
 
     FieldPlayer_GetActor(Field_GetPlayer(field));
-    pos.x = GRID_TO_FX32(x);
-    pos.y = GRID_TO_FX32(y);
-    pos.z = GRID_TO_FX32(z);
+    pos.x = FIELD_GRID_TO_FX32(x);
+    pos.y = FIELD_GRID_TO_FX32(y);
+    pos.z = FIELD_GRID_TO_FX32(z);
     event = GSYS_GetNowEvent(gsys);
     GameEvent_ChainNext(event, EventMapChange_CreateGridDefault(gsys, field, zoneId, &pos, dir));
     return TRUE;

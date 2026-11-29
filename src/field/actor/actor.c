@@ -4,6 +4,7 @@
 #include "constants/obj_codes.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_internal.h"
+#include "field/field_grid.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
@@ -19,7 +20,6 @@
 // in English: its MMDL is FieldActor and its BlAct BillboardActor
 
 // The grid coordinate of a world coordinate
-#define POSITION_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
 
 // An object code of no actor
 #define OBJCODE_NONE 0xffff
@@ -1687,9 +1687,9 @@ BOOL FieldActor_CheckObjCodeShared(FieldActor *actor, u16 objCode) {
 }
 
 void SetActorWPositionAll(FieldActor *actor, const VecFx32 *pos, u16 dir) {
-    SetActorGPositionX(actor, POSITION_TO_GRID(pos->x));
-    SetActorGPositionY(actor, POSITION_TO_GRID(pos->y));
-    SetActorGPositionZ(actor, POSITION_TO_GRID(pos->z));
+    SetActorGPositionX(actor, FIELD_POSITION_TO_GRID(pos->x));
+    SetActorGPositionY(actor, FIELD_POSITION_TO_GRID(pos->y));
+    SetActorGPositionZ(actor, FIELD_POSITION_TO_GRID(pos->z));
     SetActorWPositionValue(actor, pos);
     SetActorInitialGPositionToNowGPosition(actor);
     SetActorFaceDirection(actor, dir);
@@ -2024,8 +2024,8 @@ void SaveActorStrengthRockPosition(FieldActor *actor) {
 }
 
 BOOL IsSavedStrengthRockAtPosition(MMSystem *actorSystem, const VecFx32 *position) {
-    FieldActor *actor = FindActorByGPosition(actorSystem, POSITION_TO_GRID(position->x), POSITION_TO_GRID(position->z),
-                                             position->y, 0x20000, FALSE);
+    FieldActor *actor = FindActorByGPosition(actorSystem, FIELD_POSITION_TO_GRID(position->x),
+                                             FIELD_POSITION_TO_GRID(position->z), position->y, 0x20000, FALSE);
 
     if (actor != NULL && IsActorLastPositionInSaveData(actor) == TRUE) {
         return TRUE;

@@ -7,6 +7,7 @@
 #include "field/actor/actor_action_command.h"
 #include "field/effect/effect.h"
 #include "field/event/event_data.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_gym_gimmick.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
@@ -76,9 +77,6 @@ enum {
 };
 
 #define SEASON_ANY 4
-
-#define GRID_SIZE FX32_CONST(16)
-#define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))
 
 // How far the player falls from a catwalk each frame
 #define FALL_SPEED FX32_CONST(8)
@@ -434,7 +432,7 @@ static void FieldPlayerGrid_UpdateTileSFX(FieldPlayerGrid *grid, u32 command, u1
     season = GameSystem_GetSeason(Field_GetGameSystem(grid->field));
     CopyActorWPosition(actor, &pos);
     if (!FieldPlayerGrid_PlaySFXByTile(grid, command, &pos, 0, season)) {
-        ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
+        ExpandVecInGridDirection(dir, &pos, FIELD_GRID_SIZE);
         FieldPlayerGrid_PlaySFXByTile(grid, command, &pos, 1, season);
     }
 }
@@ -1253,7 +1251,7 @@ static u32 PlayerMoveCollCheck(FieldPlayerGrid *grid, FieldActor *actor, u16 dir
     z += GetDirectionVectorCompZ(dir);
     hit = ActorRouteCollCheck(actor, x, y, z, dir);
     CopyActorWPosition(actor, &pos);
-    ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
+    ExpandVecInGridDirection(dir, &pos, FIELD_GRID_SIZE);
     if (GetTileTypeAtPositionByActor(actor, &pos, tileType) == FALSE) {
         *tileType = TILE_TYPE_NONE;
     }
@@ -1406,7 +1404,7 @@ void FieldPlayerGrid_SanitizeHeightMismatch(FieldPlayerGrid *grid) {
     SetActorMovementFlag(actor, 0x140);
     CheckRecalcActorY(actor);
     CopyActorWPosition(actor, &pos);
-    SetActorGPositionY(actor, HEIGHT_TO_GRID(pos.y));
+    SetActorGPositionY(actor, FIELD_POSITION_TO_GRID(pos.y));
     FieldActor_CacheTerrainInfo(actor);
     SetActorInitialGPositionToNowGPosition(actor);
 }
@@ -1582,7 +1580,7 @@ static BOOL FieldPlayerGrid_GetTileInDirection(FieldPlayerGrid *grid, u16 dir, u
 
     FieldPlayerCore_GetWPosition(grid->core, &pos);
     if (dir != PLAYER_DIRECTION_NONE) {
-        ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
+        ExpandVecInGridDirection(dir, &pos, FIELD_GRID_SIZE);
     }
     return GetTileTypeAtPositionByActor(FieldPlayerCore_GetActor(grid->core), &pos, tileType);
 }
@@ -1596,7 +1594,7 @@ static u32 FieldPlayerGrid_CompareHeightChange(FieldPlayerGrid *grid, u16 dir) {
 
     CopyActorWPosition(actor, &pos);
     y = pos.y;
-    ExpandVecInGridDirection(dir, &pos, GRID_SIZE);
+    ExpandVecInGridDirection(dir, &pos, FIELD_GRID_SIZE);
     if (GetHeightFromMap(actor, &pos, &height) == TRUE) {
         if (y < height) {
             return 1;

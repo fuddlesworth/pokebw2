@@ -20,7 +20,6 @@
 // The characters that end a string or a line, and that start a command: the command's index in its category and its
 // category in the next character, then the count of parameters and the parameters
 #define CHAR_EOM 0xffff
-#define CHAR_NEWLINE 0xfffe
 #define STRCMD_CHAR 0xf000
 
 // The stream commands, which only a stream carries out: page breaks that scroll or clear the window, waits, the

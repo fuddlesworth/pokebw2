@@ -3,6 +3,7 @@
 #include "constants/flags.h"
 #include "constants/obj_codes.h"
 #include "field/actor/actor.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/map/map_g3d_mapper.h"
@@ -31,8 +32,6 @@ struct FieldPlayer {
 
 // The controller types that Field_GetResolvedControllerTypeID returns
 #define CONTROLLER_GRID 0
-
-#define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
 // How far below the player the water may be for them to start surfing
 #define SURF_HEIGHT_MAX FX32_CONST(20)
@@ -352,7 +351,7 @@ FieldActor *FieldPlayer_GetActorInFrontEx(FieldPlayer *player, fx32 maxHeightDif
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         FieldPlayer_GetGPositionInFront(player, &x, &y, &z);
-        return FindActorByGPosition(system, x, z, GRID_TO_FX32(y), maxHeightDiff, FALSE);
+        return FindActorByGPosition(system, x, z, FIELD_GRID_TO_FX32(y), maxHeightDiff, FALSE);
     }
     RailActor_GetFrontLocation(FieldPlayerCore_GetActor(player->core), &railPosition);
     return FindActorByRailPosition(system, &railPosition, FALSE);
@@ -380,7 +379,7 @@ void FieldPlayer_GetWPositionInDirection(FieldPlayer *player, u16 direction, Vec
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         GetPlayerGPositionPlusDirection(player, direction, &x, &y, &z);
         ConvGXZToVector(x, z, position);
-        position->y = GRID_TO_FX32(y);
+        position->y = FIELD_GRID_TO_FX32(y);
     } else {
         FieldRailSystem *rail = FieldNoGridMapper_GetRailSystem(Field_GetNoGridMapper(player->field));
         fx32 step;
@@ -407,8 +406,8 @@ void FieldPlayer_GetMoveOffsetInDirection(FieldPlayer *player, u16 dir, VecFx32 
         vec->y = 0;
         vec->x = GetDirectionVectorCompX(dir);
         vec->z = GetDirectionVectorCompZ(dir);
-        vec->x = GRID_TO_FX32(vec->x);
-        vec->z = GRID_TO_FX32(vec->z);
+        vec->x = FIELD_GRID_TO_FX32(vec->x);
+        vec->z = FIELD_GRID_TO_FX32(vec->z);
         VEC_Normalize(vec, vec);
     } else {
         RailActor_GetDrawOffsetByDirection(actor, dir, &directionVec);

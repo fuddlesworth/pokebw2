@@ -27,7 +27,6 @@
 // their slots
 
 // The work that each particle system draws in
-#define PARTICLE_WORK_SIZE 0x4800
 
 // The cubes' textures, 32 by 32 pixels of 16 colours, from this address of texture VRAM on, and their palette
 #define CUBE_TEX_SIZE 0x200

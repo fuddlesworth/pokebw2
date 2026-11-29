@@ -5,6 +5,7 @@
 #include "entralink/funfest_mission/funfest_mission_sparkle.h"
 #include "field/actor/actor.h"
 #include "field/effect/effect.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/rail/rail_field_rail.h"
 #include "field/script/script.h"
@@ -15,12 +16,10 @@
 #include "system/system_link_festival.h"
 #include "system/zone/zone_data.h"
 
-#define POSITION_TO_GRID(pos) (((pos) >> 4) / FX32_ONE)
 // How far above or below a sparkle the player still finds it
 #define SPARKLE_HEIGHT_RANGE FX32_CONST(20)
 // The script that gives what a sparkle hides
 #define SCRID_FUNFEST_SPARKLE 0x2a21
-#define SCRID_NONE 0xffff
 
 static GameEvent *FunfestSparkle_PickUp(FunfestGimmick *gimmick, FunfestSparkleWork *work, u8 idx);
 static BOOL FunfestSparkle_ShowAll(FunfestGimmick *gimmick, FunfestSparkleWork *work);
@@ -102,7 +101,7 @@ BOOL FunfestSparkle_IsOnTile(FunfestGimmick *gimmick, u16 x, u16 z, fx32 height)
                 GetBGEntityPositionRail(place, &railPosition);
                 FieldRailSystem_GetLocationPosition(gimmick->railSystem, &railPosition, &pos);
             }
-            if (POSITION_TO_GRID(pos.x) == x && POSITION_TO_GRID(pos.z) == z &&
+            if (FIELD_POSITION_TO_GRID_RAW(pos.x) == x && FIELD_POSITION_TO_GRID_RAW(pos.z) == z &&
                 pos.y - SPARKLE_HEIGHT_RANGE <= height && pos.y + SPARKLE_HEIGHT_RANGE >= height) {
                 return TRUE;
             }
@@ -161,13 +160,14 @@ static BOOL FunfestSparkle_ShowAll(FunfestGimmick *gimmick, FunfestSparkleWork *
 
 // Whether something else is on the tile: an actor other than the player, or a trigger
 static BOOL FunfestSparkle_IsBlockedGrid(FunfestGimmick *gimmick, FunfestSparkleWork *work, const VecFx32 *position) {
-    FieldActor *actor = FindActorByGPosition(gimmick->actors, POSITION_TO_GRID(position->x),
-                                             POSITION_TO_GRID(position->z), position->y, SPARKLE_HEIGHT_RANGE, FALSE);
+    FieldActor *actor =
+        FindActorByGPosition(gimmick->actors, FIELD_POSITION_TO_GRID_RAW(position->x),
+                             FIELD_POSITION_TO_GRID_RAW(position->z), position->y, SPARKLE_HEIGHT_RANGE, FALSE);
 
     if (actor != NULL && actor != gimmick->playerActor) {
         return TRUE;
     }
-    if (GetTriggerSCRIDAtPositionGrid(gimmick->eventData, gimmick->eventWork, position, 8) != SCRID_NONE) {
+    if (GetTriggerSCRIDAtPositionGrid(gimmick->eventData, gimmick->eventWork, position, 8) != SCRIPT_ID_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -180,7 +180,7 @@ static BOOL FunfestSparkle_IsBlockedRail(FunfestGimmick *gimmick, FunfestSparkle
     if (actor != NULL && actor != gimmick->playerActor) {
         return TRUE;
     }
-    if (GetTriggerSCRIDAtPositionRail(gimmick->eventData, gimmick->eventWork, position) != SCRID_NONE) {
+    if (GetTriggerSCRIDAtPositionRail(gimmick->eventData, gimmick->eventWork, position) != SCRIPT_ID_NONE) {
         return TRUE;
     }
     return FALSE;

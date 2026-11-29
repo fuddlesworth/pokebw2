@@ -40,7 +40,6 @@ enum {
 
 // The characters that end a run of text
 #define CHAR_COMMAND 0xf000
-#define CHAR_NEWLINE 0xfffe
 #define CHAR_EOS 0xffff
 
 // The message file of the phrase input's texts

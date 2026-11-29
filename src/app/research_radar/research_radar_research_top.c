@@ -54,9 +54,6 @@ enum {
 // The BGs: the buttons on the main engine's BG 2 and their labels on BG 3, and the sub engine's title on BG 6 and its
 // text on BG 7, in front of the proc's BGs
 #define BG_MAIN_BUTTONS 2
-#define BG_MAIN_TEXT 3
-#define BG_SUB_TITLE 6
-#define BG_SUB_TEXT 7
 
 // The objects' resources, of the main engine and then of the sub engine
 enum {
@@ -297,10 +294,10 @@ static const BGSetup sTopBGMainButtons = { 0,
                                            FALSE };
 
 static const BGFontEntry sTopBGFonts[BG_FONT_COUNT] = {
-    { { BG_SUB_TEXT, 0, 17, 32, 6, 0, 16, 15, 3, 4, 0 }, 0, 1, FALSE },
-    { { BG_MAIN_TEXT, 2, 0, 28, 4, 0, 4, 14, 3, 4, 0 }, 0, 0, FALSE },
-    { { BG_MAIN_TEXT, 3, 5, 26, 5, 0, 16, 14, 1, 2, 0 }, 0, 2, FALSE },
-    { { BG_MAIN_TEXT, 3, 12, 26, 5, 0, 16, 14, 1, 2, 0 }, 0, 3, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 0, 17, 32, 6, 0, 16, 15, 3, 4, 0 }, 0, 1, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 0, 28, 4, 0, 4, 14, 3, 4, 0 }, 0, 0, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 3, 5, 26, 5, 0, 16, 14, 1, 2, 0 }, 0, 2, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 3, 12, 26, 5, 0, 16, 14, 1, 2, 0 }, 0, 3, FALSE },
 };
 
 static const ResearchPaletteAnimSetup sTopPaletteAnimes[ANIM_COUNT] = {
@@ -1011,17 +1008,17 @@ static void ResearchTop_DeleteQueue(ResearchTop *work) {
 
 static void ResearchTop_InitBG(ResearchTop *work) {
     GFL_BGSystemSetLCDConfig(&sTopLCDConfig);
-    GFL_BGSystemCreateBG(BG_SUB_TITLE, &sTopBGSubTitle, BGMODE_TEXT);
-    GFL_BGSystemCreateBG(BG_SUB_TEXT, &sTopBGSubText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_SUB_TITLE, &sTopBGSubTitle, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_SUB_TEXT, &sTopBGSubText, BGMODE_TEXT);
     GFL_BGSystemCreateBG(BG_MAIN_BUTTONS, &sTopBGMainButtons, BGMODE_TEXT);
-    GFL_BGSystemCreateBG(BG_MAIN_TEXT, &sTopBGMainText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_MAIN_TEXT, &sTopBGMainText, BGMODE_TEXT);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_SUB_TITLE, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_SUB_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_SUB_TITLE, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_SUB_TEXT, TRUE);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
     GFL_BGSystemSetBGEnabled(BG_MAIN_BUTTONS, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_MAIN_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_MAIN_TEXT, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 7, 15);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG1, 16, 5);
     BmpWindow_InitAllocator(work->heapId);
@@ -1029,10 +1026,10 @@ static void ResearchTop_InitBG(ResearchTop *work) {
 
 static void ResearchTop_ExitBG(ResearchTop *work) {
     BmpWindow_FreeAllocator();
-    GFL_BGSystemReleaseBG(BG_MAIN_TEXT);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_MAIN_TEXT);
     GFL_BGSystemReleaseBG(BG_MAIN_BUTTONS);
-    GFL_BGSystemReleaseBG(BG_SUB_TEXT);
-    GFL_BGSystemReleaseBG(BG_SUB_TITLE);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_SUB_TEXT);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_SUB_TITLE);
 }
 
 static void ResearchTop_LoadSubBG(ResearchTop *work) {
@@ -1041,8 +1038,8 @@ static void ResearchTop_LoadSubBG(ResearchTop *work) {
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSystemLoadScriptAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSystemLoadScript(BG_SUB_TITLE);
+    GFL_BGSystemLoadScriptAreaAll(RESEARCH_RADAR_BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(RESEARCH_RADAR_BG_SUB_TITLE);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -1051,12 +1048,12 @@ static void ResearchTop_UnloadSubBG(ResearchTop *work) {
 }
 
 static void ResearchTop_InitSubText(ResearchTop *work) {
-    GFL_BGSystemFillChar(BG_SUB_TEXT, 0, 1, 0);
-    GFL_BGSystemClearScript(BG_SUB_TEXT);
+    GFL_BGSystemFillChar(RESEARCH_RADAR_BG_SUB_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(RESEARCH_RADAR_BG_SUB_TEXT);
 }
 
 static void ResearchTop_ExitSubText(ResearchTop *work) {
-    GFL_BGSystemFreeFilledChar(BG_SUB_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(RESEARCH_RADAR_BG_SUB_TEXT, 1, 0);
 }
 
 static void ResearchTop_LoadMainBG(ResearchTop *work) {
@@ -1075,12 +1072,12 @@ static void ResearchTop_UnloadMainBG(ResearchTop *work) {
 }
 
 static void ResearchTop_InitMainText(ResearchTop *work) {
-    GFL_BGSystemFillChar(BG_MAIN_TEXT, 0, 1, 0);
-    GFL_BGSystemClearScript(BG_MAIN_TEXT);
+    GFL_BGSystemFillChar(RESEARCH_RADAR_BG_MAIN_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(RESEARCH_RADAR_BG_MAIN_TEXT);
 }
 
 static void ResearchTop_ExitMainText(ResearchTop *work) {
-    GFL_BGSystemFreeFilledChar(BG_MAIN_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(RESEARCH_RADAR_BG_MAIN_TEXT, 1, 0);
 }
 
 static void ResearchTop_ClearBGFonts(ResearchTop *work) {

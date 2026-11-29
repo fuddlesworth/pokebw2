@@ -1,6 +1,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/camera/camera.h"
+#include "field/field_grid.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_badge_gate.h"
 #include "field/map/map.h"
@@ -210,15 +211,18 @@ static const G3DSceneSetup sScene3 = { sScene3Resources, NELEMS(sScene3Resources
 static const u16 sGateWorks[9] = { 0x40e4, 0x40e5, 0x40e6, 0x40e7, 0x40e8, 0x40e9, 0x40ea, 0x40eb, 0x40ec };
 
 // The size of a grid square of the field
-#define GRID_SIZE FX32_CONST(16)
 
 // The position of each gate's actors, in grid squares
 static const VecFx32 sGatePositions[9] = {
-    { 77 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE }, { 72 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE },
-    { 67 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE }, { 62 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE },
-    { 57 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE }, { 52 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE },
-    { 47 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE }, { 42 * GRID_SIZE, 5 * GRID_SIZE, 53 * GRID_SIZE },
-    { 36 * GRID_SIZE, 5 * GRID_SIZE, 47 * GRID_SIZE },
+    { 77 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 72 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 67 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 62 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 57 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 52 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 47 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 42 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 53 * FIELD_GRID_SIZE },
+    { 36 * FIELD_GRID_SIZE, 5 * FIELD_GRID_SIZE, 47 * FIELD_GRID_SIZE },
 };
 
 void BadgeGate_Setup(Field *field) {

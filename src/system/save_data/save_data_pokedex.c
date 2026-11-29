@@ -18,7 +18,6 @@
 #define NATIONAL_DEX_COMPLETE 636
 #define UNOVA_DEX_COMPLETE 297
 // A species that isn't in the regional Pokédex, in its table
-#define REGIONAL_DEX_NONE 999
 
 // A species with forms and the count of them
 typedef struct {

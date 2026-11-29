@@ -17,7 +17,6 @@ enum {
 };
 
 // The key that a body is encrypted with, of its CRC
-#define BATTLE_RECORD_KEY(body) ((body)->crc + (((body)->crc ^ 0xffff) << 16))
 
 u32 BattleRecordOv_SaveVideo(GameData *gameData, u32 slot, BOOL secure, u16 *seq, u16 *saveSequence, HeapID heapId) {
     switch (*seq) {

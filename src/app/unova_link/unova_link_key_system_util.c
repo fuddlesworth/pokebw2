@@ -151,8 +151,6 @@ struct KeySystemScrollList {
     BOOL started;
 };
 
-#define PARTICLE_WORK_SIZE 0x4800
-
 struct KeySystemParticle {
     ParticleSystem *system;
     u32 padding4;

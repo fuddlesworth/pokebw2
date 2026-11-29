@@ -33,12 +33,6 @@ enum {
     GAME_SYNC_ERROR_HTTP,
 };
 
-// HTTP response codes, separate from the app error codes above.
-enum {
-    GAME_SYNC_HTTP_STATUS_BAD_GATEWAY = 502,
-    GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE = 503,
-};
-
 // Account-body states whose meaning is directly reported to the player.
 enum {
     GAME_SYNC_ACCOUNT_STATUS_NOT_DREAMING = 1,

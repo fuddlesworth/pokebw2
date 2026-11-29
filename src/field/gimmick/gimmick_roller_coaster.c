@@ -3,6 +3,7 @@
 #include "constants/directions.h"
 #include "constants/sound.h"
 #include "field/actor/actor.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_roller_coaster.h"
 #include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
@@ -71,7 +72,6 @@
 #define AMBIENCE_RANGE FX32_CONST(96)
 
 // A grid square is 16 units
-#define GRID_SIZE FX32_CONST(16)
 
 // The zone's scripts that the rides call
 #define SCRIPT_RIDE_START 10
@@ -577,7 +577,7 @@ GameEvent *RollerCoaster_CheckRide(GameSystem *gsys) {
         return NULL;
     }
     FieldPlayer_GetWPosition(player, &pos);
-    spot = RollerCoaster_FindSpot(pos.x / GRID_SIZE, pos.z / GRID_SIZE);
+    spot = RollerCoaster_FindSpot(pos.x / FIELD_GRID_SIZE, pos.z / FIELD_GRID_SIZE);
     if (spot == SPOT_NOT_FOUND) {
         return NULL;
     }
@@ -732,8 +732,8 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
                 VecFx32 pos = { 0, FX32_CONST(32), 0 };
                 u8 spot = work->stations[car];
 
-                pos.x = sSpots[spot].x * GRID_SIZE + GRID_SIZE / 2;
-                pos.z = (sSpots[spot].z - 2) * GRID_SIZE + GRID_SIZE / 2;
+                pos.x = sSpots[spot].x * FIELD_GRID_SIZE + FIELD_GRID_SIZE / 2;
+                pos.z = (sSpots[spot].z - 2) * FIELD_GRID_SIZE + FIELD_GRID_SIZE / 2;
                 FieldPlayer_SetWPosition(fieldPlayer, &pos);
             }
             work->riding = FALSE;

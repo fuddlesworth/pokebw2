@@ -292,11 +292,11 @@ const GameProcFunctions GAME_SYNC_PROC_FUNCTIONS = {
 // Returns whether the HTTP status is an error, and shows it
 static BOOL GameSync_CheckHttpStatus(GameSyncWork *work, int status) {
     switch (status) {
-    case GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
+    case HTTP_STATUS_SERVICE_UNAVAILABLE:
         work->error = GAME_SYNC_ERROR_SERVICE_UNAVAILABLE;
         GameSync_ChangeState(work, GameSync_StateError, 218);
         return TRUE;
-    case GAME_SYNC_HTTP_STATUS_BAD_GATEWAY:
+    case HTTP_STATUS_BAD_GATEWAY:
         work->error = GAME_SYNC_ERROR_BAD_GATEWAY;
         GameSync_ChangeState(work, GameSync_StateError, 222);
         return TRUE;

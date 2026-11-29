@@ -4,6 +4,7 @@
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "field/actor/actor.h"
+#include "field/script/script.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "nitro/fx.h"
@@ -17,7 +18,6 @@
 #define QUIZ_NO_ANSWER_CHOICE 0xff
 
 // What GetTriggerSCRIDAtPositionGrid and GetTriggerSCRIDAtPositionRail return where no trigger is
-#define SCRID_NONE 0xffff
 
 static BOOL FunfestMissionGimmick_IsInList(u16 value, const u16 *list, int count);
 static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count);
@@ -251,7 +251,7 @@ static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FunfestGimmick *gimmick, Fu
         return TRUE;
     }
     result = FALSE;
-    if (GetTriggerSCRIDAtPositionGrid(gimmick->eventData, gimmick->eventWork, position, 8) != SCRID_NONE) {
+    if (GetTriggerSCRIDAtPositionGrid(gimmick->eventData, gimmick->eventWork, position, 8) != SCRIPT_ID_NONE) {
         result = TRUE;
     }
     return result;
@@ -264,7 +264,7 @@ static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FunfestGimmick *gimmick, Fu
     if (FindActorByRailPositionExcluding(gimmick->actors, position, FALSE, work->actors[index]) != NULL) {
         return TRUE;
     }
-    if (GetTriggerSCRIDAtPositionRail(gimmick->eventData, gimmick->eventWork, position) != SCRID_NONE) {
+    if (GetTriggerSCRIDAtPositionRail(gimmick->eventData, gimmick->eventWork, position) != SCRIPT_ID_NONE) {
         result = TRUE;
     }
     return result;

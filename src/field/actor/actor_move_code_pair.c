@@ -12,13 +12,12 @@
 #include "field/actor/actor_move_code_pair.h"
 #include "field/effect/effect.h"
 #include "field/event/event_trainer_eye.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "nitro/fx.h"
 
 // A position in fx32 and the grid square that holds it
-#define FX32_TO_GRID(pos) ((s16)(((pos) >> 4) / FX32_ONE))
-#define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
 // The block of the codes that follow another actor or the player
 typedef struct {
@@ -685,13 +684,13 @@ static BOOL FieldActorMove_IsWallBesidePosition(FieldActor *actor, const VecFx32
     u32 tileType;
     BOOL blocked = FALSE;
     VecFx32 target = *pos;
-    s16 x = FX32_TO_GRID(pos->x);
-    s16 z = FX32_TO_GRID(pos->z);
+    s16 x = FIELD_POSITION_TO_GRID(pos->x);
+    s16 z = FIELD_POSITION_TO_GRID(pos->z);
 
     x += sWallBesideOffsetsX[dir][hand];
     z += sWallBesideOffsetsZ[dir][hand];
-    target.x = GRID_TO_FX32(x);
-    target.z = GRID_TO_FX32(z);
+    target.x = FIELD_GRID_TO_FX32(x);
+    target.z = FIELD_GRID_TO_FX32(z);
     if (GetTileTypeAtPositionByActor(actor, &target, &tileType) == TRUE) {
         if (MapTile_BlocksCollision(tileType)) {
             blocked = TRUE;
@@ -704,13 +703,13 @@ static BOOL FieldActorMove_IsWallBehindPosition(FieldActor *actor, const VecFx32
     u32 tileType;
     BOOL blocked = FALSE;
     VecFx32 target = *pos;
-    s16 x = FX32_TO_GRID(pos->x);
-    s16 z = FX32_TO_GRID(pos->z);
+    s16 x = FIELD_POSITION_TO_GRID(pos->x);
+    s16 z = FIELD_POSITION_TO_GRID(pos->z);
 
     x += sWallBehindOffsetsX[dir][hand];
     z += sWallBehindOffsetsZ[dir][hand];
-    target.x = GRID_TO_FX32(x);
-    target.z = GRID_TO_FX32(z);
+    target.x = FIELD_GRID_TO_FX32(x);
+    target.z = FIELD_GRID_TO_FX32(z);
     if (GetTileTypeAtPositionByActor(actor, &target, &tileType) == TRUE) {
         if (MapTile_BlocksCollision(tileType)) {
             blocked = TRUE;

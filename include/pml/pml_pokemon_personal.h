@@ -156,4 +156,7 @@ u16 *PML_PersonalLoadRegionalDexTable(HeapID heapId, u16 *count);
 ArcTool *loadEvolutionFile(HeapID heapId);
 BOOL getEvolutionInfoParam(ArcTool *evoFile, u16 species, u16 form, u16 index);
 
+// A species' regional Pokedex number when the regional Pokedex hasn't it
+#define REGIONAL_DEX_NONE 999
+
 #endif // POKEBW2_PML_PML_POKEMON_PERSONAL_H

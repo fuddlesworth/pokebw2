@@ -213,14 +213,6 @@ enum {
     LEADERS_WAIT_CANCEL_MENU = 22,
 };
 
-// HTTP response statuses returned by NHttpRap_GetStatus.
-enum {
-    HTTP_STATUS_OK = 200,
-    HTTP_STATUS_BAD_REQUEST = 400,
-    HTTP_STATUS_UNAUTHORIZED = 401,
-    HTTP_STATUS_REQUEST_TIMEOUT = 408,
-};
-
 // Results of WaitCheckName, separate from DWCProfState.
 enum {
     NAME_CHECK_WAIT = 0,

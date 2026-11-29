@@ -27,11 +27,6 @@
 #include "system/ui/ui_word_set.h"
 #include "wifi/device/device_nhttp_wrapper.h"
 
-#define HTTP_STATUS_OK 200
-#define HTTP_STATUS_BAD_REQUEST 400
-#define HTTP_STATUS_UNAUTHORIZED 401
-#define HTTP_STATUS_REQUEST_TIMEOUT 408
-
 // The server, and the frames to wait before a request with data is sent
 #define GDS_WRAPPER_SERVER_URL "pkgdsprod.nintendo.co.jp"
 #define GDS_WRAPPER_SERVER_PORT 12401

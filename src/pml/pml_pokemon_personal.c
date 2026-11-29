@@ -13,7 +13,6 @@
 
 // The file of ARCID_PERSONAL that holds the regional Pokédex numbers, and the number of a species that has none
 #define PERSONAL_FILE_REGIONAL_DEX 709
-#define REGIONAL_DEX_NONE 999
 
 static u16 PML_PersonalGetDataID(u16 species, u16 form);
 

@@ -42,8 +42,6 @@
 // compare them, with its icon, the names of the forms shown and a slider to pick the second one on the touch screen.
 // The one in front is the one that the Pokédex shows of the species
 
-#define ARCID_POKEICON 7
-
 enum {
     FORM_SEQUENCE_INIT,
     FORM_SEQUENCE_FADE_IN,

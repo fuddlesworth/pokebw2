@@ -81,4 +81,8 @@ void ResearchCommon_RestorePalette(ResearchCommon *common);
 BOOL ResearchCommon_IsForceExit(ResearchCommon *common);
 void ResearchCommon_SetForceExit(ResearchCommon *common);
 
+#define RESEARCH_RADAR_BG_MAIN_TEXT 3
+#define RESEARCH_RADAR_BG_SUB_TEXT 7
+#define RESEARCH_RADAR_BG_SUB_TITLE 6
+
 #endif // POKEBW2_APP_RESEARCH_RADAR_RESEARCH_RADAR_RESEARCH_COMMON_H

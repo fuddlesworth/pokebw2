@@ -56,7 +56,6 @@
 #define ARCID_POKEMON_FOOTPRINT_FORM 229
 
 // In the regional Pokédex table: a species that has no regional number
-#define REGIONAL_DEX_NONE 999
 
 // From PokedexInfo_GetFootprintFormFile: the form has no footprint of its own
 #define FOOTPRINT_FORM_NONE 0xffff

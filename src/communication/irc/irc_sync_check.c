@@ -60,7 +60,6 @@
 // The frames that a thumb is traced for, and how often a point of the trace is taken
 #define TRACE_FRAMES 150
 #define TRACE_INTERVAL 16
-#define CONNECTED_FRAMES 60
 #define HINT_FRAMES 180
 #define DONE_FRAMES 30
 
@@ -1229,7 +1228,7 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *work, u16 *state) {
         *state = RESULT_WAIT_CONNECTED;
         break;
     case RESULT_WAIT_CONNECTED:
-        if (work->timer < CONNECTED_FRAMES) {
+        if (work->timer < IRC_CONNECTED_FRAMES) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_12);
@@ -1258,7 +1257,7 @@ static void IrcSyncCheck_StepResult(IrcSyncCheckWork *work, u16 *state) {
             IrcSyncCheck_SetStep(work, IrcSyncCheck_StepInterrupted);
         }
     }
-    if (*state >= RESULT_PRINT_CHECKING && *state <= RESULT_WAIT_CONNECTED && work->timer <= CONNECTED_FRAMES) {
+    if (*state >= RESULT_PRINT_CHECKING && *state <= RESULT_WAIT_CONNECTED && work->timer <= IRC_CONNECTED_FRAMES) {
         work->timer++;
     }
 }

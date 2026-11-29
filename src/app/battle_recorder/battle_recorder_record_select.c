@@ -31,6 +31,7 @@
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/gx.h"
 #include "pml/pml_pokemon_icon.h"
+#include "pml/pml_pokemon_party.h"
 #include "system/battle/battle_record.h"
 #include "system/game/game_data.h"
 #include "system/player/player_my_status.h"
@@ -56,7 +57,6 @@
 
 #define TEXT_WINDOW_COUNT 4
 #define SIDE_COUNT 2
-#define PARTY_SIZE 6
 
 // The time to choose in when the other player is choosing too, in seconds
 #define TIME_LIMIT 60

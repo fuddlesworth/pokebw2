@@ -3,6 +3,7 @@
 #include "app/pokedex/pokedex_search_bmp.h"
 #include "app/pokedex/pokedex_search_main.h"
 #include "app/pokedex/pokedex_search_obj.h"
+#include "app/ui/ui_touch_bar.h"
 #include "constants/arc.h"
 #include "constants/text_banks.h"
 #include "gfl/archive/archive_arc_tool.h"
@@ -33,8 +34,6 @@
 // The Pokédex's search screen: its BGs and graphics, its fades and the touch bar that slides in
 
 // The frame of the touch bar: where it is in BG 0's screen and how far it slides
-#define TOUCHBAR_Y 21
-#define TOUCHBAR_HEIGHT 3
 #define TOUCHBAR_SLIDE 48
 
 // The screen of the search's progress bar
@@ -361,12 +360,12 @@ void PokedexSearchMain_LoadGraphics(void) {
                                 HEAPID_POKEDEX_SEARCH);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, AppMenuCommon_GetBarScreenFile(), 0, 0, 0, FALSE,
                                               HEAPID_POKEDEX_SEARCH);
-    GFL_BGSystemSetScriptPaletteNumber(0, 0, TOUCHBAR_Y, 32, TOUCHBAR_HEIGHT, 14);
+    GFL_BGSystemSetScriptPaletteNumber(0, 0, TOUCH_BAR_Y, 32, TOUCH_BAR_HEIGHT, 14);
     GFL_BGSystemQueueScriptLoad(0);
     GFL_ArcToolFree(arc);
     screen = GFL_BGSystemIsScriptHeapExists(0);
-    for (i = 0; i < 32 * TOUCHBAR_HEIGHT; i++) {
-        screen[TOUCHBAR_Y * 32 + i] += chars;
+    for (i = 0; i < 32 * TOUCH_BAR_HEIGHT; i++) {
+        screen[TOUCH_BAR_Y * 32 + i] += chars;
     }
     GFL_BGSystemQueueScriptLoad(0);
 
@@ -463,9 +462,9 @@ void PokedexSearchMain_InitBGWindowFrame(PokedexSearchWork *work) {
     u16 *screen = GFL_BGSystemIsScriptHeapExists(0);
 
     work->bgWindowFrame = BGWindowFrame_Create(2, 1, HEAPID_POKEDEX_SEARCH);
-    BGWindowFrame_InitFrame(work->bgWindowFrame, 0, 0, 32, TOUCHBAR_HEIGHT);
-    BGWindowFrame_SetScreen(work->bgWindowFrame, 0, &screen[TOUCHBAR_Y * 32]);
-    GFL_BGSystemFillScriptArea(0, 0, 0, TOUCHBAR_Y, 32, TOUCHBAR_HEIGHT, 0);
+    BGWindowFrame_InitFrame(work->bgWindowFrame, 0, 0, 32, TOUCH_BAR_HEIGHT);
+    BGWindowFrame_SetScreen(work->bgWindowFrame, 0, &screen[TOUCH_BAR_Y * 32]);
+    GFL_BGSystemFillScriptArea(0, 0, 0, TOUCH_BAR_Y, 32, TOUCH_BAR_HEIGHT, 0);
     GFL_BGSystemQueueScriptLoad(0);
 }
 
@@ -579,7 +578,7 @@ void PokedexSearchMain_ClearPage(PokedexSearchWork *work) {
     GFL_BGSystemQueueScriptLoad(1);
     GFL_BGSystemQueueScriptLoad(3);
     GFL_BGSystemQueueScriptLoad(5);
-    GFL_BGSystemFillScriptArea(0, 0, 0, 0, 32, TOUCHBAR_Y, 0);
+    GFL_BGSystemFillScriptArea(0, 0, 0, 0, 32, TOUCH_BAR_Y, 0);
     GFL_BGSystemQueueScriptLoad(0);
     GFL_BGSystemMoveBGRequest(1, BG_MOVE_SET_Y, 0);
     GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_Y, 0);
@@ -591,7 +590,7 @@ void PokedexSearchMain_InitFramePosition(PokedexSearchWork *work) {
 
     GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, TOUCHBAR_SLIDE);
     GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, TOUCHBAR_SLIDE);
-    BGWindowFrame_Put(work->bgWindowFrame, 0, 0, TOUCHBAR_Y + TOUCHBAR_SLIDE / 8);
+    BGWindowFrame_Put(work->bgWindowFrame, 0, 0, TOUCH_BAR_Y + TOUCHBAR_SLIDE / 8);
     BGWindowFrame_UpdateMoves(work->bgWindowFrame);
     for (i = POKEDEX_SEARCH_OBJ_RETURN; i <= POKEDEX_SEARCH_OBJ_SHORTCUT; i++) {
         PokedexSearchObj_GetPosition(work, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);

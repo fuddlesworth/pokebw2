@@ -49,7 +49,6 @@
 // The first of the positions of the list's marks
 #define POSITION_LIST_MARK 17
 
-#define MOVIE_COUNT 41
 #define CAST_COUNT 6
 #define STAR_COUNT 3
 #define WINDOW_MAX 13
@@ -593,7 +592,7 @@ static const PokestarRecordMonitorResourceSetup sPokestarRecordMonitorMarkResour
     { 39, -1, 0, 0 },
 };
 
-static const u8 sPokestarRecordMonitorSeries[MOVIE_COUNT] = {
+static const u8 sPokestarRecordMonitorSeries[POKESTAR_MOVIE_TABLE_COUNT] = {
     0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2,
     2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0,
 };

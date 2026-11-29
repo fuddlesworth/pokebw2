@@ -408,4 +408,7 @@ BOOL BattleMon_IsHp41(BattleMon *mon);
 // Overlay 169's, which ov167 calls through a linker veneer: whether a condition passes to the Pokémon that Baton Pass
 // brings in
 
+// No move slot: one past a Pokemon's four
+#define MOVE_SLOT_NONE 4
+
 #endif // POKEBW2_BATTLE_BATTLE_POKEMON_PARAM_H

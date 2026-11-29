@@ -128,4 +128,7 @@ u16 Particle_GetResourceEmitterCount(const void *resource);
 // The character base of a background layer of the main (0 to 3) or sub (4 to 7) engine
 void *Particle_GetBGCharPtr(u32 layer);
 
+// The work size the particle systems of the 3D demos and the trade are made with
+#define PARTICLE_WORK_SIZE 0x4800
+
 #endif // POKEBW2_GFL_G3D_G3D_PARTICLE_H

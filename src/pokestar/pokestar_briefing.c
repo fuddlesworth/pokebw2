@@ -48,12 +48,10 @@
 // one. Before the battle it shows the briefing of the scene a line at a time; after it, the movie's credits scroll
 // by while the audience reacts to how the movie went. Named after the ROM's "pkwd_briefing.c"
 
-#define MOVIE_COUNT 41
 // The movies from here on credit an actor rather than the player
 #define MOVIE_NO_PLAYER 40
 
 #define SEAT_COUNT POKESTAR_BRIEFING_SEAT_COUNT
-#define PARTY_SIZE 6
 
 // The lines of a briefing, which each bank has for a boy and then for a girl, and the message that ends them
 #define LINE_COUNT 10
@@ -897,7 +895,7 @@ static const G3DSceneActorSetup sPokestarBriefingSet28Actor = {
 };
 
 // The set of each movie
-static const G3DSceneSetup sPokestarBriefingScenes[MOVIE_COUNT] = {
+static const G3DSceneSetup sPokestarBriefingScenes[POKESTAR_MOVIE_TABLE_COUNT] = {
     { sPokestarBriefingSet00Resources, NELEMS(sPokestarBriefingSet00Resources), &sPokestarBriefingSet00Actor, 1 },
     { sPokestarBriefingSet01Resources, NELEMS(sPokestarBriefingSet01Resources), &sPokestarBriefingSet01Actor, 1 },
     { sPokestarBriefingSet02Resources, NELEMS(sPokestarBriefingSet02Resources), &sPokestarBriefingSet02Actor, 1 },

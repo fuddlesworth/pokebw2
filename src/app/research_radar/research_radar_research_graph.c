@@ -76,9 +76,6 @@ enum {
 // title on BG 6 and its text on BG 7, in front of the proc's BGs
 #define BG_MAIN_3D 0
 #define BG_MAIN_GRAPH 2
-#define BG_MAIN_TEXT 3
-#define BG_SUB_TITLE 6
-#define BG_SUB_TEXT 7
 
 // The palettes of the graph's BG for the areas of the cursor, and for the one the cursor is on
 #define BG_PALETTE_NORMAL 6
@@ -694,15 +691,15 @@ static const CursorEntry sGraphCursors[CURSOR_COUNT] = {
 };
 
 static const BGFontEntry sGraphBGFonts[BG_FONT_COUNT] = {
-    { { BG_SUB_TEXT, 2, 0, 28, 3, 0, 4, 15, 3, 4, 0 }, 0, 12, FALSE },
-    { { BG_SUB_TEXT, 0, 18, 32, 2, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
-    { { BG_SUB_TEXT, 0, 20, 32, 4, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
-    { { BG_MAIN_TEXT, 2, 0, 28, 4, 0, 5, 15, 1, 2, 0 }, 1, 0, TRUE },
-    { { BG_MAIN_TEXT, 13, 4, 19, 7, 0, 4, 15, 1, 2, 0 }, 1, 13, FALSE },
-    { { BG_MAIN_TEXT, 17, 11, 15, 5, 248, 4, 15, 1, 2, 0 }, 1, 14, FALSE },
-    { { BG_MAIN_TEXT, 13, 16, 19, 5, 38, 4, 15, 1, 2, 0 }, 0, 15, FALSE },
-    { { BG_MAIN_TEXT, 2, 10, 11, 4, 2, 0, 15, 1, 2, 0 }, 0, 10, FALSE },
-    { { BG_MAIN_TEXT, 12, 5, 20, 5, 15, 4, 15, 1, 2, 0 }, 0, 19, TRUE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 2, 0, 28, 3, 0, 4, 15, 3, 4, 0 }, 0, 12, FALSE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 0, 18, 32, 2, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
+    { { RESEARCH_RADAR_BG_SUB_TEXT, 0, 20, 32, 4, 0, 0, 15, 3, 4, 0 }, 1, 0, TRUE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 0, 28, 4, 0, 5, 15, 1, 2, 0 }, 1, 0, TRUE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 13, 4, 19, 7, 0, 4, 15, 1, 2, 0 }, 1, 13, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 17, 11, 15, 5, 248, 4, 15, 1, 2, 0 }, 1, 14, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 13, 16, 19, 5, 38, 4, 15, 1, 2, 0 }, 0, 15, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 2, 10, 11, 4, 2, 0, 15, 1, 2, 0 }, 0, 10, FALSE },
+    { { RESEARCH_RADAR_BG_MAIN_TEXT, 12, 5, 20, 5, 15, 4, 15, 1, 2, 0 }, 0, 19, TRUE },
 };
 
 ResearchGraph *ResearchGraph_Create(ResearchCommon *common) {
@@ -2815,18 +2812,18 @@ static void ResearchGraph_Init3D(void) {
 static void ResearchGraph_InitBG(ResearchGraph *work) {
     GFL_BGSystemSetLCDConfig(&sGraphLCDConfig);
     GFL_BGSystemSet3DBGPriority(2);
-    GFL_BGSystemCreateBG(BG_SUB_TITLE, &sGraphBGSubTitle, BGMODE_TEXT);
-    GFL_BGSystemCreateBG(BG_SUB_TEXT, &sGraphBGSubText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_SUB_TITLE, &sGraphBGSubTitle, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_SUB_TEXT, &sGraphBGSubText, BGMODE_TEXT);
     GFL_BGSystemCreateBG(BG_MAIN_GRAPH, &sGraphBGMainGraph, BGMODE_TEXT);
-    GFL_BGSystemCreateBG(BG_MAIN_TEXT, &sGraphBGMainText, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(RESEARCH_RADAR_BG_MAIN_TEXT, &sGraphBGMainText, BGMODE_TEXT);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_BACK, TRUE);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_SUB_PATTERN, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_SUB_TITLE, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_SUB_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_SUB_TITLE, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_SUB_TEXT, TRUE);
     GFL_BGSystemSetBGEnabled(BG_MAIN_3D, TRUE);
     GFL_BGSystemSetBGEnabled(RESEARCH_BG_MAIN_FRAME, TRUE);
     GFL_BGSystemSetBGEnabled(BG_MAIN_GRAPH, TRUE);
-    GFL_BGSystemSetBGEnabled(BG_MAIN_TEXT, TRUE);
+    GFL_BGSystemSetBGEnabled(RESEARCH_RADAR_BG_MAIN_TEXT, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 7, 15);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG1, 16, 5);
     BmpWindow_InitAllocator(work->heapId);
@@ -2835,10 +2832,10 @@ static void ResearchGraph_InitBG(ResearchGraph *work) {
 static void ResearchGraph_ExitBG(ResearchGraph *work) {
     BmpWindow_FreeAllocator();
     GFL_BGSystemReleaseBG(BG_MAIN_3D);
-    GFL_BGSystemReleaseBG(BG_MAIN_TEXT);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_MAIN_TEXT);
     GFL_BGSystemReleaseBG(BG_MAIN_GRAPH);
-    GFL_BGSystemReleaseBG(BG_SUB_TEXT);
-    GFL_BGSystemReleaseBG(BG_SUB_TITLE);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_SUB_TEXT);
+    GFL_BGSystemReleaseBG(RESEARCH_RADAR_BG_SUB_TITLE);
 }
 
 static void ResearchGraph_LoadSubBG(ResearchGraph *work) {
@@ -2847,8 +2844,8 @@ static void ResearchGraph_LoadSubBG(ResearchGraph *work) {
     NNSG2dScreenData *screen;
 
     NNS_G2dGetUnpackedScreenData(file, &screen);
-    GFL_BGSystemLoadScriptAreaAll(BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
-    GFL_BGSystemLoadScript(BG_SUB_TITLE);
+    GFL_BGSystemLoadScriptAreaAll(RESEARCH_RADAR_BG_SUB_TITLE, screen->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScript(RESEARCH_RADAR_BG_SUB_TITLE);
     GFL_HeapFree(file);
     GFL_ArcToolFree(handle);
 }
@@ -2857,12 +2854,12 @@ static void ResearchGraph_UnloadSubBG(ResearchGraph *work) {
 }
 
 static void ResearchGraph_InitSubText(ResearchGraph *work) {
-    GFL_BGSystemFillChar(BG_SUB_TEXT, 0, 1, 0);
-    GFL_BGSystemClearScript(BG_SUB_TEXT);
+    GFL_BGSystemFillChar(RESEARCH_RADAR_BG_SUB_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(RESEARCH_RADAR_BG_SUB_TEXT);
 }
 
 static void ResearchGraph_ExitSubText(ResearchGraph *work) {
-    GFL_BGSystemFreeFilledChar(BG_SUB_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(RESEARCH_RADAR_BG_SUB_TEXT, 1, 0);
 }
 
 static void ResearchGraph_LoadMainBG(ResearchGraph *work) {
@@ -2881,12 +2878,12 @@ static void ResearchGraph_UnloadMainBG(ResearchGraph *work) {
 }
 
 static void ResearchGraph_InitMainText(ResearchGraph *work) {
-    GFL_BGSystemFillChar(BG_MAIN_TEXT, 0, 1, 0);
-    GFL_BGSystemClearScript(BG_MAIN_TEXT);
+    GFL_BGSystemFillChar(RESEARCH_RADAR_BG_MAIN_TEXT, 0, 1, 0);
+    GFL_BGSystemClearScript(RESEARCH_RADAR_BG_MAIN_TEXT);
 }
 
 static void ResearchGraph_ExitMainText(ResearchGraph *work) {
-    GFL_BGSystemFreeFilledChar(BG_MAIN_TEXT, 1, 0);
+    GFL_BGSystemFreeFilledChar(RESEARCH_RADAR_BG_MAIN_TEXT, 1, 0);
 }
 
 static void ResearchGraph_ClearBGFonts(ResearchGraph *work) {

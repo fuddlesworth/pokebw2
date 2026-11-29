@@ -134,10 +134,6 @@ enum {
 #define UPLOAD_TIMEOUT (30 * 60 * 2)
 
 // The HTTP statuses of the server's check
-#define HTTP_STATUS_OK 200
-#define HTTP_STATUS_BAD_REQUEST 400
-#define HTTP_STATUS_UNAUTHORIZED 401
-#define HTTP_STATUS_REQUEST_TIMEOUT 408
 
 static void Upload_BgInit(void);
 static void Upload_BgExit(void);

@@ -2,6 +2,7 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_internal.h"
 #include "field/effect/effect.h"
+#include "field/field_grid.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/map/map_g3d_mapper.h"
@@ -12,7 +13,6 @@
 #include "system/zone/zone_season.h"
 
 // The grid height of a height on the map
-#define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))
 
 static BOOL (*const TILE_EXIT_BLOCK_CHECKS[4])(u16 tileClass) = {
     TileExitBlockCheck_Up,
@@ -514,7 +514,7 @@ u32 ActorRouteCollCheckCore(FieldActor *actor, const VecFx32 *position, s16 x, s
         if (diff >= FX32_CONST(20)) {
             result |= 8;
         }
-        y = HEIGHT_TO_GRID(height);
+        y = FIELD_POSITION_TO_GRID(height);
     } else {
         result |= 8;
     }
@@ -719,7 +719,7 @@ void FieldActor_StepGPositionInDirection(FieldActor *actor, u16 dir) {
     ConvGXZToVector(GetGPositionX(actor), GetGPositionZ(actor), &position);
     position.y = GetActorPositionY(actor);
     GetHeightFromMap(actor, &position, &height);
-    SetActorGPositionY(actor, HEIGHT_TO_GRID(height));
+    SetActorGPositionY(actor, FIELD_POSITION_TO_GRID(height));
 }
 
 void SetActorInitialGPositionToNowGPosition(FieldActor *actor) {
@@ -791,7 +791,7 @@ BOOL CheckRecalcActorY(FieldActor *actor) {
         position.y = height;
         SetActorWPositionValue(actor, &position);
         SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
-        SetActorGPositionY(actor, HEIGHT_TO_GRID(height));
+        SetActorGPositionY(actor, FIELD_POSITION_TO_GRID(height));
         ClearActorMovementFlag(actor, 0x1000);
     } else {
         SetActorMovementFlag(actor, 0x1000);

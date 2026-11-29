@@ -10,6 +10,7 @@
 #include "constants/pokemon.h"
 #include "field/event/event_ev_time.h"
 #include "field/event/event_map_change.h"
+#include "field/field_grid.h"
 #include "field/gimmick/gimmick_castelia_rush.h"
 #include "field/map/map.h"
 #include "field/map/map_function.h"
@@ -35,7 +36,6 @@
 #define ITEM_COLLECTOR_GROUP_COUNT 8
 
 // The world position of a tile
-#define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
 // The groups bought by the collectors, identified by their price lists and script dialogue.
 // The last three table slots also use the gourmet price list.
@@ -201,9 +201,9 @@ BOOL ScriptCommand_Misc_ElevatorChangeMap(VM *vm, FieldScriptEnv *env) {
         u16 y = floor->y;
         u16 z = floor->z;
 
-        pos.x = GRID_TO_FX32(x);
-        pos.y = GRID_TO_FX32(y);
-        pos.z = GRID_TO_FX32(z);
+        pos.x = FIELD_GRID_TO_FX32(x);
+        pos.y = FIELD_GRID_TO_FX32(y);
+        pos.z = FIELD_GRID_TO_FX32(z);
         ScriptWork_CallEvent(work, EventMapChange_CreateGridDefault(gsys, field, zoneId, &pos, DIR_DOWN));
     }
     return TRUE;
