@@ -146,7 +146,7 @@ typedef struct {
     // Whether the touch screen was used last, which hides the keys' cursor
     BOOL touchMode;
     BmpOamSys *bmpOam;
-    BmpOamActor *btnText[CODE_INPUT_BUTTON_COUNT];
+    BmpOamActor *buttonText[CODE_INPUT_BUTTON_COUNT];
     u32 buttonTextPltt;
     BmpWin *window;
     Font *font;

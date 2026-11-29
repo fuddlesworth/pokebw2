@@ -1102,7 +1102,7 @@ static void RollerCoaster_UpdateAmbience(Field *field, RollerCoasterWork *work) 
     FieldExpObjSystem *expObj;
     int i;
     VecFx32 pos;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 diff;
     VecFx32 trans;
     VecFx32 nextTrans;
@@ -1128,8 +1128,8 @@ static void RollerCoaster_UpdateAmbience(Field *field, RollerCoasterWork *work) 
         frame = RollerCoaster_GetAnimFrame(expObj, carActor, anm);
         RollerCoaster_GetJointTrans(GFL_G3DAnimGetRenderObj(GFL_G3DActorGetAnim(actor, anm))->resAnm, 0, frame, &pos);
         VEC_Add(&pos, &sCarOrigins[car], &pos);
-        FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
-        VEC_Subtract(&pos, &playerPos, &diff);
+        FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPosition);
+        VEC_Subtract(&pos, &playerPosition, &diff);
         dist = VEC_Mag(&diff);
         // The original compares nearestDistance before testing first, so the first car reads it before it is set
         if (nearestDistance > dist || first) {

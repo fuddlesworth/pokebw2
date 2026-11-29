@@ -276,7 +276,7 @@ typedef struct {
     MsgData *msgData;
     ArcTool *arc;
     PrintWindow title;
-    StrBuf *titleStr;
+    StrBuf *titleString;
     StrBuf *titleTemp;
     StrBuf *str;
     StrBuf *temp;
@@ -316,7 +316,7 @@ typedef struct {
     NNSG2dScreenData *screen;
     PrintWindow msgWindow;
     u32 padding24[2];
-    StrBuf *msgStr;
+    StrBuf *messageString;
     AppTaskMenuItem yesNoItems[2];
     AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
@@ -353,7 +353,7 @@ typedef struct {
     u16 scrollDirection;
     WIFI_2DCSYS *charSystem;
     PrintWindow msgWindow;
-    StrBuf *msgStr;
+    StrBuf *messageString;
     u32 padding114;
     // The menus of a friend met, and of one only registered by code
     AppTaskMenuItem menuItems[2][4];
@@ -1269,7 +1269,7 @@ static void WifiNoteDraw_InitTitle(WifiNoteDraw *draw, const WifiNoteData *data,
     LoadSystemMessageBox(1, 70, 11, data->frameType, heapId);
     BmpWindow_InitAllocator(heapId);
     WifiNote_CreateWindow(draw, &draw->title, 1, 1, 0, 24, 3, 10, 100, 0);
-    draw->titleStr = GFL_StringBufCreate(128, heapId);
+    draw->titleString = GFL_StringBufCreate(128, heapId);
     draw->titleTemp = GFL_StringBufCreate(128, heapId);
     draw->str = GFL_StringBufCreate(128, heapId);
     draw->temp = GFL_StringBufCreate(128, heapId);
@@ -1278,7 +1278,7 @@ static void WifiNoteDraw_InitTitle(WifiNoteDraw *draw, const WifiNoteData *data,
 static void WifiNoteDraw_ExitTitle(WifiNoteDraw *draw) {
     GFL_StringBufFree(draw->str);
     GFL_StringBufFree(draw->temp);
-    GFL_StringBufFree(draw->titleStr);
+    GFL_StringBufFree(draw->titleString);
     GFL_StringBufFree(draw->titleTemp);
     BmpWindow_Free(draw->title.window);
     BmpWindow_FreeAllocator();
@@ -1305,8 +1305,9 @@ static void WifiNoteDraw_PrintTitle(WifiNoteDraw *draw, PrintWindow *window, u32
     GFL_BitmapFill(BmpWindow_GetBitmap(window->window), 0);
     BmpWindow_FlushChar(window->window);
     GFL_MessageDataLoadStringBuffer(draw->msgData, msg, draw->titleTemp);
-    GFL_WordSetFormatStringBuffer(draw->wordSet, draw->titleStr, draw->titleTemp);
-    PrintStringAligned(window, draw->queue, 0, 4, draw->titleStr, draw->font, WIFI_NOTE_COLOR_WHITE, PRINT_ALIGN_LEFT);
+    GFL_WordSetFormatStringBuffer(draw->wordSet, draw->titleString, draw->titleTemp);
+    PrintStringAligned(window, draw->queue, 0, 4, draw->titleString, draw->font, WIFI_NOTE_COLOR_WHITE,
+                       PRINT_ALIGN_LEFT);
     WifiNote_ShowWindow(window->window);
 }
 
@@ -1596,7 +1597,7 @@ static void WifiNoteModeSelect_InitDraw(WifiNoteModeSelect *select, WifiNoteData
 
     WifiNote_CreateWindow(draw, &select->menuWindow, 3, 4, 5, 24, 20, 10, 1, 0);
     WifiNote_CreateWindow(draw, &select->msgWindow, 1, 2, 19, 27, 4, 10, 172, 0);
-    select->msgStr = GFL_StringBufCreate(128, heapId);
+    select->messageString = GFL_StringBufCreate(128, heapId);
     str = GFL_StringBufCreate(128, heapId);
     temp = GFL_StringBufCreate(128, heapId);
     copyVarForText(draw->wordSet, 0, GetGameDataPlayerInfo(data->gameData));
@@ -1628,7 +1629,7 @@ static void WifiNoteModeSelect_ExitDraw(WifiNoteModeSelect *select, WifiNoteData
     AppTaskMenuResource_Free(select->menuResource);
     GFL_StringBufFree(select->yesNoItems[0].str);
     GFL_StringBufFree(select->yesNoItems[1].str);
-    GFL_StringBufFree(select->msgStr);
+    GFL_StringBufFree(select->messageString);
     BmpWindow_Free(select->msgWindow.window);
     BmpWindow_Free(select->menuWindow.window);
     GFL_HeapFree(select->screenBuffer);
@@ -1747,8 +1748,8 @@ static void WifiNoteModeSelect_StartMessage(WifiNoteModeSelect *select, WifiNote
     temp = GFL_StringBufCreate(128, heapId);
     GFL_BitmapFill(BmpWindow_GetBitmap(select->msgWindow.window), 15);
     GFL_MessageDataLoadStringBuffer(draw->msgData, msg, temp);
-    GFL_WordSetFormatStringBuffer(draw->wordSet, select->msgStr, temp);
-    draw->stream = PrintStream_Create(select->msgWindow.window, 0, 0, select->msgStr, draw->font,
+    GFL_WordSetFormatStringBuffer(draw->wordSet, select->messageString, temp);
+    draw->stream = PrintStream_Create(select->msgWindow.window, 0, 0, select->messageString, draw->font,
                                       TextSpeed_GetCurrentWait(), draw->tcbManager, 10, draw->heapId, 0);
     BmpWindow_DrawFrame(select->msgWindow.window, 2, 70, 11);
     WifiNote_ShowWindowNow(select->msgWindow.window);
@@ -2070,7 +2071,7 @@ static void WifiNoteFriendList_InitDraw(WifiNoteFriendList *list, WifiNoteData *
     list->yesNoItems[1].type = 0;
     list->menuResource = AppTaskMenuResource_Create(1, 14, draw->font, draw->queue, heapId);
     WifiNote_CreateWindow(draw, &list->msgWindow, 1, 2, 1, 27, 4, 10, 0, 15);
-    list->msgStr = GFL_StringBufCreate(128, heapId);
+    list->messageString = GFL_StringBufCreate(128, heapId);
     {
         CellActorSetup setup = { 0, 0, 1, 0, 0 };
 
@@ -2094,7 +2095,7 @@ static void WifiNoteFriendList_ExitDraw(WifiNoteFriendList *list, WifiNoteData *
     CellActor_Delete(list->pageCursor);
     CellActor_Delete(list->eraser);
     BmpWindow_Free(list->msgWindow.window);
-    GFL_StringBufFree(list->msgStr);
+    GFL_StringBufFree(list->messageString);
     AppTaskMenuResource_Free(list->menuResource);
     GFL_StringBufFree(list->yesNoItems[0].str);
     GFL_StringBufFree(list->yesNoItems[1].str);
@@ -2531,8 +2532,8 @@ static void WifiNoteFriendList_StartMessage(WifiNoteFriendList *list, WifiNoteDr
     GFL_BitmapFill(BmpWindow_GetBitmap(list->msgWindow.window), 15);
     temp = GFL_StringBufCreate(128, heapId);
     GFL_MessageDataLoadStringBuffer(draw->msgData, msg, temp);
-    GFL_WordSetFormatStringBuffer(draw->wordSet, list->msgStr, temp);
-    draw->stream = PrintStream_Create(list->msgWindow.window, 0, 0, list->msgStr, draw->font,
+    GFL_WordSetFormatStringBuffer(draw->wordSet, list->messageString, temp);
+    draw->stream = PrintStream_Create(list->msgWindow.window, 0, 0, list->messageString, draw->font,
                                       TextSpeed_GetCurrentWait(), draw->tcbManager, 10, draw->heapId, 0);
     BmpWindow_DrawFrame(list->msgWindow.window, 2, 70, 11);
     WifiNote_ShowWindowNow(list->msgWindow.window);

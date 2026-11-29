@@ -1049,10 +1049,10 @@ static void BattleChampionshipFlow_MenuOpenList(BattleChampionshipMenu *menu, u3
     param.printQueue = menu->param.printQueue;
     switch (kind) {
     case LIST_TOP:
-        param.msgIds[0] = 2;
-        param.msgIds[1] = 3;
-        param.msgIds[2] = 5;
-        param.msgIds[3] = 6;
+        param.messageIds[0] = 2;
+        param.messageIds[1] = 3;
+        param.messageIds[2] = 5;
+        param.messageIds[3] = 6;
         param.count = 4;
         param.canCancel = 1;
         param.cancelValue = 3;
@@ -1060,14 +1060,14 @@ static void BattleChampionshipFlow_MenuOpenList(BattleChampionshipMenu *menu, u3
         break;
     case LIST_WIFI:
         entry = TournamentBlock_GetEntry(tournament, 0);
-        param.msgIds[0] = 7;
-        param.msgIds[1] = 5;
+        param.messageIds[0] = 7;
+        param.messageIds[1] = 5;
         if (entry->registrationState == 1 || entry->registrationState == 2) {
-            param.msgIds[2] = 13;
+            param.messageIds[2] = 13;
         } else {
-            param.msgIds[2] = 4;
+            param.messageIds[2] = 4;
         }
-        param.msgIds[3] = 6;
+        param.messageIds[3] = 6;
         param.count = 4;
         param.canCancel = 1;
         param.cancelValue = 3;
@@ -1075,22 +1075,22 @@ static void BattleChampionshipFlow_MenuOpenList(BattleChampionshipMenu *menu, u3
         break;
     case LIST_LIVE_MENU:
         entry = TournamentBlock_GetEntry(tournament, 1);
-        param.msgIds[0] = 7;
-        param.msgIds[1] = 5;
+        param.messageIds[0] = 7;
+        param.messageIds[1] = 5;
         if (entry->registrationState == 1 || entry->registrationState == 2) {
-            param.msgIds[2] = 13;
+            param.messageIds[2] = 13;
         } else {
-            param.msgIds[2] = 4;
+            param.messageIds[2] = 4;
         }
-        param.msgIds[3] = 6;
+        param.messageIds[3] = 6;
         param.count = 4;
         param.canCancel = 1;
         param.cancelValue = 3;
         layout = CHAMP_LAYOUT_CENTER;
         break;
     case LIST_LIVE:
-        param.msgIds[0] = 11;
-        param.msgIds[1] = 12;
+        param.messageIds[0] = 11;
+        param.messageIds[1] = 12;
         param.count = 2;
         param.canCancel = 1;
         param.cancelValue = 1;

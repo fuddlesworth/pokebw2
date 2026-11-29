@@ -98,7 +98,7 @@ GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys) {
     work->player = Field_GetPlayer(field);
     work->actor = FieldPlayer_GetActor(work->player);
     work->faceDirection = GetActorFaceDirection(work->actor);
-    FieldPlayer_GetWPosition(work->player, &work->playerPos);
+    FieldPlayer_GetWPosition(work->player, &work->playerPosition);
     work->playerExState = FieldPlayer_DeriveExState(work->player);
     if (!CreateSurfPosition(work->gameData, work->field, &work->fishingPosition)) {
         work->noFishing = 1;
@@ -106,7 +106,7 @@ GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys) {
     work->gridX = (work->fishingPosition.x >> 4) / 4096;
     work->gridY = (work->fishingPosition.y >> 4) / 4096;
     work->gridZ = (work->fishingPosition.z >> 4) / 4096;
-    position = work->playerPos;
+    position = work->playerPosition;
     ExpandVecInGridDirection(1, &position, 0x10000);
     hideReflection = 1;
     if (!FieldG3DMapper_GetTerrain(Field_GetG3DMapper(field), &position, &terrain)) {
@@ -299,7 +299,7 @@ void Fishing_StartLine(FishingEventWork *work) {
 
     effects = Field_GetFieldEffects(work->field);
     sameHeight = 1;
-    if (work->fishingPosition.y != work->playerPos.y) {
+    if (work->fishingPosition.y != work->playerPosition.y) {
         sameHeight = 0;
     }
     work->line = FieldEffectFishing_Start(effects, &work->fishingPosition, work->faceDirection, sameHeight);

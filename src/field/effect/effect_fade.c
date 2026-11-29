@@ -721,14 +721,14 @@ static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *
         break;
     }
     case QUICKSAND_DRAW_IN_CHECK_DISTANCE: {
-        VecFx32 playerPos;
+        VecFx32 playerPosition;
         s32 dx;
         s32 dz;
         s32 duration;
 
-        FieldPlayer_GetWPosition(player, &playerPos);
-        dx = (playerPos.x >> 12) / 16 - (wk->pos.x >> 12) / 16;
-        dz = (playerPos.z >> 12) / 16 - (wk->pos.z >> 12) / 16;
+        FieldPlayer_GetWPosition(player, &playerPosition);
+        dx = (playerPosition.x >> 12) / 16 - (wk->pos.x >> 12) / 16;
+        dz = (playerPosition.z >> 12) / 16 - (wk->pos.z >> 12) / 16;
         if (dx < 0) {
             dx = -dx;
         }

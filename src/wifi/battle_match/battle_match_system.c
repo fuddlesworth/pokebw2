@@ -736,7 +736,7 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
 
     sys->battleResult.battleStyle = setup->battleStyle;
     sys->battleResult.result = setup->result;
-    sys->battleResult.ownCommandCheckError = setup->cmdCheckError;
+    sys->battleResult.ownCommandCheckError = setup->commandCheckError;
     sys->battleResult.result = setup->result;
     WifiBattleMatchSystem_CountAlive(battle->setup, &aliveOwn, &aliveOther);
     sys->battleResult.aliveOwn = aliveOwn;

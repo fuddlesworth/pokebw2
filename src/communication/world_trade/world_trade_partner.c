@@ -100,15 +100,15 @@ int WorldTrade_Partner_Init(WorldTradeWork *wk, int seq) {
     Partner_SetCellActor(wk);
 
     WorldTrade_MyPokemonInfoPrint(
-        wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWin[0],
+        wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0],
         PokemonParty_ToBoxPkm((PartyPkm *)wk->downloadPokemonData[wk->touchTrainerPosition].postData),
         &wk->downloadPokemonData[wk->touchTrainerPosition].postSimple, &wk->print);
     WorldTrade_PokemonInfoPrint2(
-        wk->messageManager, &wk->infoWin[7], wk->downloadPokemonData[wk->touchTrainerPosition].name,
-        (PartyPkm *)wk->downloadPokemonData[wk->touchTrainerPosition].postData, &wk->infoWin[12], &wk->print);
+        wk->messageManager, &wk->infoWindow[7], wk->downloadPokemonData[wk->touchTrainerPosition].name,
+        (PartyPkm *)wk->downloadPokemonData[wk->touchTrainerPosition].postData, &wk->infoWindow[12], &wk->print);
     WorldTrade_TransPokemonGraphic((PartyPkm *)wk->downloadPokemonData[wk->touchTrainerPosition].postData);
-    Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWin[14], 0x53, &wk->print, 0x440);
-    Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWin[9], 0x57, &wk->print, 0x3c40);
+    Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWindow[14], 0x53, &wk->print, 0x440);
+    Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWindow[9], 0x57, &wk->print, 0x3c40);
     if (wk->partnerChange == 0) {
         Partner_TouchPrint(wk->messageManager, &wk->menuWin[0], 0x5e, &wk->print);
         Partner_TouchPrint(wk->messageManager, &wk->menuWin[1], 0x73, &wk->print);
@@ -243,7 +243,7 @@ static void Partner_SetCellActor(WorldTradeWork *wk) {
     setup.x = 208;
     setup.y = 58;
     wk->pokemonActor = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
     CellActor_SetAutoAnim(wk->pokemonActor, TRUE);
@@ -275,15 +275,15 @@ static void Partner_BmpWindowInit(WorldTradeWork *wk) {
 
     for (i = 0; i < PARTNER_INFOWIN_NUMBER; i++) {
         if (sPartnerInfoWindowPosition[i].bg == 2) {
-            wk->infoWin[i] = BmpWindow_CreateDynamic(sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x,
-                                                     sPartnerInfoWindowPosition[i].y, sPartnerInfoWindowPosition[i].w,
-                                                     sPartnerInfoWindowPosition[i].h, 13, TRUE);
+            wk->infoWindow[i] = BmpWindow_CreateDynamic(
+                sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x, sPartnerInfoWindowPosition[i].y,
+                sPartnerInfoWindowPosition[i].w, sPartnerInfoWindowPosition[i].h, 13, TRUE);
         } else {
-            wk->infoWin[i] = BmpWindow_CreateDynamic(sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x,
-                                                     sPartnerInfoWindowPosition[i].y, sPartnerInfoWindowPosition[i].w,
-                                                     sPartnerInfoWindowPosition[i].h, 1, TRUE);
+            wk->infoWindow[i] = BmpWindow_CreateDynamic(
+                sPartnerInfoWindowPosition[i].bg, sPartnerInfoWindowPosition[i].x, sPartnerInfoWindowPosition[i].y,
+                sPartnerInfoWindowPosition[i].w, sPartnerInfoWindowPosition[i].h, 1, TRUE);
         }
-        BmpWindow_Transfer(wk->infoWin[i]);
+        BmpWindow_Transfer(wk->infoWindow[i]);
     }
 }
 
@@ -304,10 +304,10 @@ static void Partner_BmpWindowDelete(WorldTradeWork *wk) {
         BmpWindow_Free(wk->menuWin[0]);
     }
     for (i = 0; i < PARTNER_INFOWIN_NUMBER; i++) {
-        win = wk->infoWin[i];
+        win = wk->infoWindow[i];
         BmpWindow_ClearScreen(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-        BmpWindow_Free(wk->infoWin[i]);
+        BmpWindow_Free(wk->infoWindow[i]);
     }
 }
 
@@ -436,8 +436,8 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *wk) {
         WorldTrade_TouchWindowYesNoDel(wk);
         wk->subprocessSequence = PARTNER_SEQUENCE_END;
         WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, WT_MODE_EXCHANGE_SELECT);
-        Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWin[14], 0x53, &wk->print, 0x440);
-        Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWin[9], 0x57, &wk->print, 0x3c40);
+        Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWindow[14], 0x53, &wk->print, 0x440);
+        Partner_PokemonLabelPrint(wk->messageManager, &wk->infoWindow[9], 0x57, &wk->print, 0x3c40);
         Partner_ChangePage(wk);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(wk);
@@ -451,8 +451,8 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *wk) {
 
 static void Partner_ChangePage(WorldTradeWork *wk) {
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_WORLDTRADE, 30, 1, 0, 0x800, TRUE, HEAPID_WORLDTRADE);
-    Partner_TrainerInfoPrint(&wk->infoWin[10], wk->infoString[0], wk->infoString[1], &wk->print);
-    Partner_WantPokemonInfoPrint(&wk->infoWin[15], wk->messageManager, wk->monsNameManager,
+    Partner_TrainerInfoPrint(&wk->infoWindow[10], wk->infoString[0], wk->infoString[1], &wk->print);
+    Partner_WantPokemonInfoPrint(&wk->infoWindow[15], wk->messageManager, wk->monsNameManager,
                                  &wk->downloadPokemonData[wk->touchTrainerPosition].wantSimple, &wk->print);
 }
 

@@ -93,7 +93,7 @@ struct StaActing {
     u16 scrollTarget;
     u16 curtainOffset;
     // The position of the player's Pokémon
-    u8 playerPos;
+    u8 playerPosition;
     // Until the curtain is open, the stage doesn't follow the Pokémon
     BOOL curtainClosed;
     BOOL scrollFixed;
@@ -110,7 +110,7 @@ struct StaActing {
     StaActBg *bg;
     StaActPokeSys *pokemonSystem;
     StaActPoke *pokes[4];
-    StaActObjSys *objSys;
+    StaActObjSys *objSystem;
     StageObj *objs[5];
     StaActEffectSys *effectSystem;
     StaActEffect *effects[8];
@@ -125,12 +125,12 @@ struct StaActing {
     StaActEffect *appealEffect;
     // Removed fields, never read
     u32 paddingC0[3];
-    TCBExManager *tcbExMgr;
+    TCBExManager *tcbExManager;
     BmpWin *msgWin;
     Font *font;
     PrintStream *printStream;
     MsgData *msgData;
-    StrBuf *msgStr;
+    StrBuf *messageString;
     // Whether a message waits in the print queue
     BOOL printing;
     PrintQueue *printQueue;
@@ -350,15 +350,15 @@ StaActing *StageActing_Init(MusicalStageParam *param, HeapID heapId) {
     if (stage->param->comm == NULL) {
         for (i = 0; i < 4; i++) {
             if (stage->param->pokes[i]->owner == MUSICAL_POKEMON_OWNER_EVENT) {
-                stage->playerPos = i;
+                stage->playerPosition = i;
                 break;
             }
         }
         if (i == 4) {
-            stage->playerPos = 1;
+            stage->playerPosition = 1;
         }
     } else {
-        stage->playerPos = MusicalComm_GetSelfPosition(stage->param->comm);
+        stage->playerPosition = MusicalComm_GetSelfPosition(stage->param->comm);
     }
     for (i = 0; i < 4; i++) {
         stage->bonusPoints[i] = 0;
@@ -387,7 +387,7 @@ StaActing *StageActing_Init(MusicalStageParam *param, HeapID heapId) {
     StageActing_InitEffect(stage);
     stage->lightSystem = StageLight_InitSystem(stage->heapId, stage);
     stage->audience = StageAudience_InitSystem(stage->heapId, stage, stage->param);
-    stage->button = StageButton_InitSystem(stage->heapId, stage, stage->param->pokes[stage->playerPos]);
+    stage->button = StageButton_InitSystem(stage->heapId, stage, stage->param->pokes[stage->playerPosition]);
     stage->scriptSystem = StageScript_InitSystem(stage->heapId, stage);
     StageActing_InitAppealEffect(stage);
     GFL_NetSetIconScreen(FALSE, stage->heapId);
@@ -415,21 +415,21 @@ void StageActing_Term(StaActing *stage) {
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     StageActing_TermAppealEffect(stage);
     StageScript_TermSystem(stage->scriptSystem);
-    if (stage->msgStr != NULL) {
-        GFL_StringBufFree(stage->msgStr);
+    if (stage->messageString != NULL) {
+        GFL_StringBufFree(stage->messageString);
     }
     PrintQueue_Clear(stage->printQueue);
     PrintQueue_Free(stage->printQueue);
     GFL_MessageDataFree(stage->msgData);
     BmpWindow_Free(stage->msgWin);
     GFL_FontFree(stage->font);
-    GFL_TCBExManagerFree(stage->tcbExMgr);
+    GFL_TCBExManagerFree(stage->tcbExManager);
     StageButton_TermSystem(stage->button);
     StageAudience_TermSystem(stage->audience);
     StageBg_TermSystem(stage->bg);
     StageLight_TermSystem(stage->lightSystem);
     StageEffect_TermSystem(stage->effectSystem);
-    StageObj_TermSystem(stage->objSys);
+    StageObj_TermSystem(stage->objSystem);
     StagePokemon_TermSystem(stage->pokemonSystem);
     MusicalPokemonDraw_TermSystem(stage->pokemonDraw);
     MusicalItemDraw_TermSystem(stage->itemDraw);
@@ -518,7 +518,7 @@ BOOL StageActing_Main(StaActing *stage) {
     }
     StageBg_UpdateSystem(stage->bg);
     StagePokemon_UpdateSystem(stage->pokemonSystem);
-    StageObj_UpdateSystem(stage->objSys);
+    StageObj_UpdateSystem(stage->objSystem);
     StageEffect_UpdateSystem(stage->effectSystem);
     StageActing_UpdateMessage(stage);
     MusicalPokemonDraw_UpdateSystem(stage->pokemonDraw);
@@ -672,7 +672,7 @@ static void StageActing_InitObj(StaActing *stage) {
     for (i = 0; i < 5; i++) {
         stage->objs[i] = NULL;
     }
-    stage->objSys = StageObj_InitSystem(stage->heapId, stage->billboardActor);
+    stage->objSystem = StageObj_InitSystem(stage->heapId, stage->billboardActor);
 }
 
 static void StageActing_InitEffect(StaActing *stage) {
@@ -710,7 +710,7 @@ static void StageActing_UpdateScroll(StaActing *stage) {
             u8 followPosition = stage->followPosition;
 
             if (followPosition == STAGE_ACTING_NO_POKEMON) {
-                followPosition = stage->playerPos;
+                followPosition = stage->playerPosition;
             }
             if (stage->pokes[followPosition] != NULL) {
                 StagePokemon_GetPosition(stage->pokemonSystem, stage->pokes[followPosition], &pos);
@@ -754,7 +754,7 @@ static void StageActing_UpdateScroll(StaActing *stage) {
         GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, stage->scrollOffset);
         StageBg_SetScrollOffset(stage->bg, stage->scrollOffset);
         StagePokemon_SetScrollOffset(stage->pokemonSystem, stage->scrollOffset);
-        StageObj_SetScrollOffset(stage->objSys, stage->scrollOffset);
+        StageObj_SetScrollOffset(stage->objSystem, stage->scrollOffset);
         StageAudience_SetScrollOffset(stage->audience, stage->scrollOffset);
     }
     if (stage->curtainOffset == STAGE_ACTING_CURTAIN_OPEN) {
@@ -828,15 +828,15 @@ static void StageActing_InitMessage(StaActing *stage) {
     stage->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, stage->heapId);
     stage->msgData = GFL_MessageDataCreateFromHandle(stage->param->ov210->messageArc, stage->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, stage->heapId);
-    stage->tcbExMgr = GFL_TCBExManagerCreate(stage->heapId, stage->heapId, 3, 0x100);
+    stage->tcbExManager = GFL_TCBExManagerCreate(stage->heapId, stage->heapId, 3, 0x100);
     stage->printStream = NULL;
-    stage->msgStr = NULL;
+    stage->messageString = NULL;
     stage->printing = FALSE;
     stage->printQueue = PrintQueue_CreateDefault(stage->heapId);
 }
 
 static void StageActing_UpdateMessage(StaActing *stage) {
-    GFL_TCBExManagerUpdate(stage->tcbExMgr);
+    GFL_TCBExManagerUpdate(stage->tcbExManager);
     if (stage->printStream != NULL && PrintStream_GetState(stage->printStream) == PRINT_STREAM_DONE) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
@@ -855,20 +855,21 @@ void StageActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
     }
-    if (stage->msgStr != NULL) {
-        GFL_StringBufFree(stage->msgStr);
-        stage->msgStr = NULL;
+    if (stage->messageString != NULL) {
+        GFL_StringBufFree(stage->messageString);
+        stage->messageString = NULL;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(stage->msgWin), 0);
-    stage->msgStr = GFL_MessageDataLoadStringBufferNew(stage->msgData, msgId);
+    stage->messageString = GFL_MessageDataLoadStringBufferNew(stage->msgData, msgId);
     if (wait != STAGE_ACTING_PRINT_NOW) {
-        stage->printStream = PrintStream_Create(stage->msgWin, 0, 0, stage->msgStr, stage->font, wait, stage->tcbExMgr,
-                                                2, stage->heapId, 0);
+        stage->printStream = PrintStream_Create(stage->msgWin, 0, 0, stage->messageString, stage->font, wait,
+                                                stage->tcbExManager, 2, stage->heapId, 0);
     } else {
-        PrintQueue_Print(stage->printQueue, BmpWindow_GetBitmap(stage->msgWin), 0, 0, stage->msgStr, stage->font);
+        PrintQueue_Print(stage->printQueue, BmpWindow_GetBitmap(stage->msgWin), 0, 0, stage->messageString,
+                         stage->font);
         stage->printing = TRUE;
-        GFL_StringBufFree(stage->msgStr);
-        stage->msgStr = NULL;
+        GFL_StringBufFree(stage->messageString);
+        stage->messageString = NULL;
     }
 }
 
@@ -877,9 +878,9 @@ void StageActing_ClearMessage(StaActing *stage) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
     }
-    if (stage->msgStr != NULL) {
-        GFL_StringBufFree(stage->msgStr);
-        stage->msgStr = NULL;
+    if (stage->messageString != NULL) {
+        GFL_StringBufFree(stage->messageString);
+        stage->messageString = NULL;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(stage->msgWin), 0);
     BmpWindow_FlushChar(stage->msgWin);
@@ -1006,7 +1007,7 @@ void StageActing_PlayApplause(StaActing *stage) {
 
 void StageActing_UseItem(StaActing *stage, u32 equipPosition) {
     if (stage->param->comm == NULL) {
-        StageActing_RequestItemUse(stage, stage->playerPos, equipPosition);
+        StageActing_RequestItemUse(stage, stage->playerPosition, equipPosition);
     } else {
         stage->commSendPending = TRUE;
         stage->commSendEquip = equipPosition;
@@ -1019,7 +1020,7 @@ static void StageActing_RequestItemUse(StaActing *stage, u8 pos, u32 equip) {
 }
 
 BOOL StageActing_IsUsingItem(StaActing *stage) {
-    return StageActing_IsPokemonUsingItem(stage, stage->playerPos);
+    return StageActing_IsPokemonUsingItem(stage, stage->playerPosition);
 }
 
 static BOOL StageActing_IsPokemonUsingItem(StaActing *stage, u8 pos) {
@@ -1267,7 +1268,7 @@ StaActPoke *StageActing_GetPokemon(StaActing *stage, u8 pos) {
 }
 
 StaActObjSys *StageActing_GetObjSystem(StaActing *stage) {
-    return stage->objSys;
+    return stage->objSystem;
 }
 
 StageObj *StageActing_GetObj(StaActing *stage, u8 index) {

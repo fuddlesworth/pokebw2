@@ -136,7 +136,7 @@ struct BattleRecorderCodeInputWork {
     // Set at the start and never cleared: there is no input by keys
     BOOL touchMode;
     BmpOamSys *bmpOam;
-    BmpOamActor *btnText[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
+    BmpOamActor *buttonText[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
     u32 padding30C;
     Font *font;
     TCB *vblankTask;

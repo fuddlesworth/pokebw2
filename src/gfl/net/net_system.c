@@ -939,11 +939,11 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
                 continue;
             }
         }
-        savedStart = ring->startPos;
+        savedStart = ring->startPosition;
         state->command = command;
         if (state->size == NET_RECV_SIZE_UNKNOWN) {
             if (NetRingBuff_GetUsedSize(ring) < 3) {
-                ring->startPos = savedStart;
+                ring->startPosition = savedStart;
                 return;
             }
             u16 commandSize = NetRingBuff_ReadU16(ring);
@@ -953,7 +953,7 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
             state->netId = netId;
             state->sender = NetRingBuff_ReadByte(ring);
         }
-        start = ring->startPos;
+        start = ring->startPosition;
         if (NetCommand_HasBufferFunction(command) && NetCommand_IsForThisMachine(state->sender)) {
             if (state->buffer == NULL) {
                 state->buffer = NetCommand_GetRecvBuffer(command, state->netId, state->size);
@@ -990,7 +990,7 @@ static void NetSystem_ReadCommands(NetRingBuff *ring, int netId, u8 *temp, NetRe
         if (NetCommand_HasCallback(command) && !NetCommand_HasBufferFunction(command) &&
             NetCommand_IsForThisMachine(state->sender)) {
             state->remaining += (u16)read;
-            ring->startPos = start;
+            ring->startPosition = start;
         }
         return;
     } while (NetRingBuff_GetUsedSize(ring) != 0);

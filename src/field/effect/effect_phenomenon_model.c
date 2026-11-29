@@ -50,8 +50,8 @@ typedef struct {
 typedef struct {
     FieldEffects *effects;
     u32 unk04;
-    G3DResource *mdlRes[4];
-    G3DResource *anmRes[4];
+    G3DResource *mdlResource[4];
+    G3DResource *animResource[4];
     EncounterEffectObj objs[4];
     EncounterEffectSpec spec;
 } FieldEffectEncounter;
@@ -60,7 +60,7 @@ typedef struct {
 typedef struct {
     EncountSystem *system;
     FieldEffectEncounter *effect;
-    MMSys *actorSys;
+    MMSys *actorSystem;
     u32 unk0C;
     u16 x;
     u16 z;
@@ -177,9 +177,9 @@ static void EncounterTask_LoadKind(FieldEffectEncounter *effect, u32 kind) {
 static void EncounterEffectObj_Create(EncounterEffectObj *obj, FieldEffectEncounter *effect, u8 variant) {
     int i;
 
-    obj->mdl = GFL_G3DMdlCreate(effect->mdlRes[variant], 0, effect->mdlRes[variant]);
+    obj->mdl = GFL_G3DMdlCreate(effect->mdlResource[variant], 0, effect->mdlResource[variant]);
     for (i = 0; i < effect->spec.anmCount; i++) {
-        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->anmRes[variant * effect->spec.anmCount + i], 0);
+        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->animResource[variant * effect->spec.anmCount + i], 0);
     }
     obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.anmCount);
     for (i = 0; i < effect->spec.anmCount; i++) {
@@ -201,18 +201,18 @@ static void EncounterEffectObj_Free(EncounterEffectObj *obj, FieldEffectEncounte
 static void EncounterTask_LoadKind0Models(FieldEffectEncounter *effect, EncounterEffectSpec *spec, ArcTool *arc) {
     u32 season = FieldEffects_GetSeason(effect->effects);
 
-    effect->mdlRes[0] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + season);
-    GFL_G3DResourceUploadTexData(effect->mdlRes[0]);
-    effect->anmRes[0] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0] + season);
+    effect->mdlResource[0] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + season);
+    GFL_G3DResourceUploadTexData(effect->mdlResource[0]);
+    effect->animResource[0] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0] + season);
     EncounterEffectObj_Create(&effect->objs[0], effect, 0);
     season += spec->variantStep;
-    effect->mdlRes[1] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + season);
-    GFL_G3DResourceUploadTexData(effect->mdlRes[1]);
-    effect->anmRes[1] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0] + season);
+    effect->mdlResource[1] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + season);
+    GFL_G3DResourceUploadTexData(effect->mdlResource[1]);
+    effect->animResource[1] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0] + season);
     EncounterEffectObj_Create(&effect->objs[1], effect, 1);
-    effect->mdlRes[2] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId);
-    GFL_G3DResourceUploadTexData(effect->mdlRes[2]);
-    effect->anmRes[2] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0]);
+    effect->mdlResource[2] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId);
+    GFL_G3DResourceUploadTexData(effect->mdlResource[2]);
+    effect->animResource[2] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[0]);
     EncounterEffectObj_Create(&effect->objs[2], effect, 2);
 }
 
@@ -229,10 +229,10 @@ static void EncounterTask_LoadModels(FieldEffectEncounter *effect, EncounterEffe
     }
     for (i = 0; i < spec->variantCount; i++) {
         fileOffset = offset + i * spec->variantStep;
-        effect->mdlRes[i] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + fileOffset);
-        GFL_G3DResourceUploadTexData(effect->mdlRes[i]);
+        effect->mdlResource[i] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + fileOffset);
+        GFL_G3DResourceUploadTexData(effect->mdlResource[i]);
         for (j = 0; j < spec->anmCount; j++) {
-            effect->anmRes[i * spec->anmCount + j] =
+            effect->animResource[i * spec->anmCount + j] =
                 GFL_G3DSystemReadArcToolResource(arc, fileOffset + spec->animIds[j]);
         }
         EncounterEffectObj_Create(&effect->objs[i], effect, i);
@@ -246,11 +246,11 @@ static void EncounterEffect_FreeResources(FieldEffectEncounter *effect) {
         EncounterEffectObj_Free(&effect->objs[i], effect);
     }
     for (i = 0; i < effect->spec.anmCount * effect->spec.variantCount; i++) {
-        GFL_G3DResourceFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->animResource[i]);
     }
     for (i = 0; i < effect->spec.variantCount; i++) {
-        GFL_G3DResourceFreeTexData(effect->mdlRes[i]);
-        GFL_G3DResourceFree(effect->mdlRes[i]);
+        GFL_G3DResourceFreeTexData(effect->mdlResource[i]);
+        GFL_G3DResourceFree(effect->mdlResource[i]);
     }
 }
 
@@ -273,7 +273,7 @@ FieldEffectTask *EncounterTask_Start(EncountSystem *system, FieldEffects *effect
     MI_CpuFill8(&params, 0, sizeof(EncounterTaskParams));
     params.system = system;
     params.effect = effect;
-    params.actorSys = Field_GetActorSystem(field);
+    params.actorSystem = Field_GetActorSystem(field);
     params.x = x;
     params.z = z;
     params.effectIndex = effectIndex;

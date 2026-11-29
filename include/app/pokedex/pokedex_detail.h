@@ -280,26 +280,26 @@ typedef struct {
 } PokedexDetailTouchBarParam;
 
 PokedexDetailTouchBar *PokedexDetailTouchBar_Create(PokedexDetailTouchBarParam *param, HeapID heapId);
-void PokedexDetailTouchBar_Free(PokedexDetailTouchBar *tbar);
-void PokedexDetailTouchBar_Main(PokedexDetailTouchBar *tbar);
+void PokedexDetailTouchBar_Free(PokedexDetailTouchBar *touchBar);
+void PokedexDetailTouchBar_Main(PokedexDetailTouchBar *touchBar);
 // The icon that was touched, once its animation has played, and as it is touched, or -1
-int PokedexDetailTouchBar_GetTrigger(PokedexDetailTouchBar *tbar);
-int PokedexDetailTouchBar_GetTouch(PokedexDetailTouchBar *tbar);
-void PokedexDetailTouchBar_SetVisibleAll(PokedexDetailTouchBar *tbar, BOOL visible);
-void PokedexDetailTouchBar_SetActiveAll(PokedexDetailTouchBar *tbar, BOOL active);
-BOOL PokedexDetailTouchBar_GetActiveAll(PokedexDetailTouchBar *tbar);
-void PokedexDetailTouchBar_Unlock(PokedexDetailTouchBar *tbar);
-void PokedexDetailTouchBar_SetActive(PokedexDetailTouchBar *tbar, int icon, BOOL active);
-void PokedexDetailTouchBar_SetVisible(PokedexDetailTouchBar *tbar, int icon, BOOL visible);
-BOOL PokedexDetailTouchBar_GetVisible(PokedexDetailTouchBar *tbar, int icon);
-void PokedexDetailTouchBar_SetKey(PokedexDetailTouchBar *tbar, int icon, u32 key);
-void PokedexDetailTouchBar_SetFlip(PokedexDetailTouchBar *tbar, int icon, BOOL flip);
-BOOL PokedexDetailTouchBar_GetFlip(PokedexDetailTouchBar *tbar, int icon);
-CellActor *PokedexDetailTouchBar_GetActor(PokedexDetailTouchBar *tbar, int icon);
-void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *tbar, int icon, const CellActorPosition *pos);
+int PokedexDetailTouchBar_GetTrigger(PokedexDetailTouchBar *touchBar);
+int PokedexDetailTouchBar_GetTouch(PokedexDetailTouchBar *touchBar);
+void PokedexDetailTouchBar_SetVisibleAll(PokedexDetailTouchBar *touchBar, BOOL visible);
+void PokedexDetailTouchBar_SetActiveAll(PokedexDetailTouchBar *touchBar, BOOL active);
+BOOL PokedexDetailTouchBar_GetActiveAll(PokedexDetailTouchBar *touchBar);
+void PokedexDetailTouchBar_Unlock(PokedexDetailTouchBar *touchBar);
+void PokedexDetailTouchBar_SetActive(PokedexDetailTouchBar *touchBar, int icon, BOOL active);
+void PokedexDetailTouchBar_SetVisible(PokedexDetailTouchBar *touchBar, int icon, BOOL visible);
+BOOL PokedexDetailTouchBar_GetVisible(PokedexDetailTouchBar *touchBar, int icon);
+void PokedexDetailTouchBar_SetKey(PokedexDetailTouchBar *touchBar, int icon, u32 key);
+void PokedexDetailTouchBar_SetFlip(PokedexDetailTouchBar *touchBar, int icon, BOOL flip);
+BOOL PokedexDetailTouchBar_GetFlip(PokedexDetailTouchBar *touchBar, int icon);
+CellActor *PokedexDetailTouchBar_GetActor(PokedexDetailTouchBar *touchBar, int icon);
+void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *touchBar, int icon, const CellActorPosition *pos);
 // Acts as if the icon were touched
-void PokedexDetailTouchBar_Push(PokedexDetailTouchBar *tbar, int icon);
-BOOL PokedexDetailTouchBar_IsTriggered(PokedexDetailTouchBar *tbar, int icon);
+void PokedexDetailTouchBar_Push(PokedexDetailTouchBar *touchBar, int icon);
+BOOL PokedexDetailTouchBar_IsTriggered(PokedexDetailTouchBar *touchBar, int icon);
 
 // pokedex_detail_touchbar.c: the bar at the bottom of the touch screen
 

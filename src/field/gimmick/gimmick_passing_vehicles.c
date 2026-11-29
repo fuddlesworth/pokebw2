@@ -45,8 +45,8 @@ typedef struct {
     Vehicle vehicles[2];
 } GimmickWork;
 
-static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *playerPos, Vehicle *vehicle, fx32 vehicleX,
-                                          u32 se);
+static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *playerPosition, Vehicle *vehicle,
+                                          fx32 vehicleX, u32 se);
 static void PassingVehicles_PlaceAll(GimmickWork *work, Field *field);
 static void PassingVehicles_PlaceVehicle(GimmickWork *work, Field *field, u32 first, u32 second);
 
@@ -85,18 +85,18 @@ void PassingVehicles_End(Field *field) {
 }
 
 // Plays the sound of a vehicle when it passes the player
-static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *playerPos, Vehicle *vehicle, fx32 vehicleX,
-                                          u32 se) {
-    if (playerPos->z < FX32_CONST(8224)) {
+static void PassingVehicles_PlayPassSound(FieldSound *sound, const VecFx32 *playerPosition, Vehicle *vehicle,
+                                          fx32 vehicleX, u32 se) {
+    if (playerPosition->z < FX32_CONST(8224)) {
         return;
     }
-    if (playerPos->z > FX32_CONST(8512)) {
+    if (playerPosition->z > FX32_CONST(8512)) {
         return;
     }
-    if (playerPos->x - vehicleX < 0) {
+    if (playerPosition->x - vehicleX < 0) {
         return;
     }
-    if (playerPos->x - vehicleX > FX32_CONST(64)) {
+    if (playerPosition->x - vehicleX > FX32_CONST(64)) {
         return;
     }
     if (vehicle->soundPlayed != FALSE) {
@@ -114,7 +114,7 @@ void PassingVehicles_Update(Field *field) {
     FieldExpObjSystem *expObj;
     GimmickWork *work;
     FieldSound *sound;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     Vehicle *vehicle;
     SRTMatrix *matrix;
     int model;
@@ -126,7 +126,7 @@ void PassingVehicles_Update(Field *field) {
     expObj = Field_GetExpObjSystem(field);
     work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     sound = GameData_GetFieldSoundSystem(gameData);
-    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPosition);
 
     vehicle = &work->vehicles[0];
     if (vehicle->wait != 0) {
@@ -143,7 +143,7 @@ void PassingVehicles_Update(Field *field) {
             vehicle->wait = 30 + GFL_RandomLC(30);
             vehicle->lane = GFL_RandomLC(LANE_COUNT);
         } else {
-            PassingVehicles_PlayPassSound(sound, &playerPos, vehicle, x, SEQ_SE_FLD_140);
+            PassingVehicles_PlayPassSound(sound, &playerPosition, vehicle, x, SEQ_SE_FLD_140);
         }
         matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, model + 1);
         x = ROAD_START_X + VEHICLE_LENGTH + vehicle->distance * FX32_CONST(16);
@@ -169,7 +169,7 @@ void PassingVehicles_Update(Field *field) {
         down->wait = GFL_RandomLC(30);
         down->lane = GFL_RandomLC(LANE_COUNT);
     } else {
-        PassingVehicles_PlayPassSound(sound, &playerPos, down, x, SEQ_SE_FLD_141);
+        PassingVehicles_PlayPassSound(sound, &playerPosition, down, x, SEQ_SE_FLD_141);
     }
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, downModel + 1);
     x = ROAD_END_X - VEHICLE_LENGTH - down->distance * FX32_CONST(16);

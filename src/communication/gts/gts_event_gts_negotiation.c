@@ -24,7 +24,7 @@ typedef struct {
     u8 buffer[0x174];
     GameSystem *gsys;
     u32 unk180;
-    GtsNegotiationParam nego;
+    GtsNegotiationParam negotiation;
     PokemonTradeParam trade;
     WifiLoginParam login;
     WifiLogoutParam logout;
@@ -90,15 +90,15 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         }
         break;
     case STEP_NEGOTIATE:
-        wk->nego.result = 0;
-        GSYS_QueueProc(gsys, OVERLAY_GTS_NEGOTIATION, &GTS_NEGOTIATION_PROC_FUNCTIONS, &wk->nego);
+        wk->negotiation.result = 0;
+        GSYS_QueueProc(gsys, OVERLAY_GTS_NEGOTIATION, &GTS_NEGOTIATION_PROC_FUNCTIONS, &wk->negotiation);
         (*state)++;
         break;
     case STEP_NEGOTIATE_WAIT:
         if (!GSYS_GetProcManagerState(gsys)) {
-            if (wk->nego.result == GTS_NEGOTIATION_RESULT_EXIT) {
+            if (wk->negotiation.result == GTS_NEGOTIATION_RESULT_EXIT) {
                 *state = STEP_LOGOUT;
-            } else if (wk->nego.result == GTS_NEGOTIATION_RESULT_RETRY_LOGIN) {
+            } else if (wk->negotiation.result == GTS_NEGOTIATION_RESULT_RETRY_LOGIN) {
                 wk->login.mode = WIFILOGIN_MODE_RETRY;
                 *state = STEP_LOGIN;
             } else {
@@ -109,7 +109,7 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         break;
     case STEP_TRADE:
         wk->trade.gameData = gameData;
-        wk->trade.nego = &wk->nego;
+        wk->trade.negotiation = &wk->negotiation;
         wk->trade.buffer = wk->buffer;
         GSYS_QueueProc(gsys, OVERLAY_POKEMON_TRADE, &POKEMON_TRADE_PROC_FUNCTIONS, &wk->trade);
         (*state)++;
@@ -183,8 +183,8 @@ GameEventReturnCode EventGtsNegotiation_Callback(GameEvent *event, u32 *state, v
         }
         break;
     case STEP_CLEANUP:
-        GFL_HeapFree(wk->nego.playerInfo);
-        GFL_HeapFree(wk->nego.playerInfo2);
+        GFL_HeapFree(wk->negotiation.playerInfo);
+        GFL_HeapFree(wk->negotiation.playerInfo2);
         GFL_HeapFree(wk->party);
         GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
         GFL_SoundBGMFadeIn(60);
@@ -213,12 +213,13 @@ EventGtsNegotiation *EventGtsNegotiation_Init(GameEvent *event, GameSystem *gsys
     wk->unk3B0 = unk3B0;
     wk->party = PokemonParty_Create(HEAPID_GAMEEVENT);
     wk->trade.party = wk->party;
-    MI_CpuFill8(&wk->nego, 0, sizeof(GtsNegotiationParam));
-    wk->nego.gameData = GSYS_GetGameData(gsys);
-    wk->nego.playerInfo = GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 291);
-    wk->nego.playerInfo2 = GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 292);
+    MI_CpuFill8(&wk->negotiation, 0, sizeof(GtsNegotiationParam));
+    wk->negotiation.gameData = GSYS_GetGameData(gsys);
+    wk->negotiation.playerInfo = GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 291);
+    wk->negotiation.playerInfo2 =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, PlayerInfo_GetSize(), TRUE, "event_gtsnego.c", 292);
     playerInfo = GetGameDataPlayerInfo(GSYS_GetGameData(gsys));
-    MI_CpuCopy8(playerInfo, wk->nego.playerInfo, PlayerInfo_GetSize());
+    MI_CpuCopy8(playerInfo, wk->negotiation.playerInfo, PlayerInfo_GetSize());
 
     MI_CpuFill8(&wk->login, 0, sizeof(WifiLoginParam));
     wk->login.gameData = GSYS_GetGameData(gsys);

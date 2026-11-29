@@ -82,7 +82,7 @@ typedef struct {
     CellActor *actors[ACTOR_COUNT];
     u32 charResource[CHAR_RESOURCE_COUNT];
     u32 palRes[PLTT_RESOURCE_COUNT];
-    u32 cellRes[CELL_RESOURCE_COUNT];
+    u32 cellResource[CELL_RESOURCE_COUNT];
     PartyPkm *pkm[POKEMON_COUNT];
     int slideStep;
     int waitNext;
@@ -607,22 +607,22 @@ static void VsMultiList_LoadObjResource(VsMultiListWork *wk) {
     }
     wk->palRes[0] =
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[0] = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(),
-                                                   HEAPID_VS_MULTI_LIST);
+    wk->cellResource[0] = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(),
+                                                        HEAPID_VS_MULTI_LIST);
     GFL_ArcToolFree(arc);
     uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), BG_HEAP);
     wk->charResource[7] = CellActorSystem_LoadChars(uiArc, 12, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
     wk->palRes[2] = CellActorSystem_LoadPltt(uiArc, 11, CELL_ACTOR_VRAM_MAIN, 96, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[2] = CellActorSystem_LoadCellAnims(uiArc, 15, 18, HEAPID_VS_MULTI_LIST);
+    wk->cellResource[2] = CellActorSystem_LoadCellAnims(uiArc, 15, 18, HEAPID_VS_MULTI_LIST);
     wk->charResource[6] = CellActorSystem_LoadChars(uiArc, 65, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
     wk->palRes[1] = CellActorSystem_LoadPltt(uiArc, 66, CELL_ACTOR_VRAM_MAIN, 128, HEAPID_VS_MULTI_LIST);
-    wk->cellRes[1] = CellActorSystem_LoadCellAnims(uiArc, 69, 72, HEAPID_VS_MULTI_LIST);
+    wk->cellResource[1] = CellActorSystem_LoadCellAnims(uiArc, 69, 72, HEAPID_VS_MULTI_LIST);
     wk->charResource[8] = CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetHpBarCharFile(2), FALSE,
                                                     CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
     wk->palRes[3] = CellActorSystem_LoadPltt(uiArc, AppMenuCommon_GetHpBarPaletteFile(), CELL_ACTOR_VRAM_MAIN, 160,
                                              HEAPID_VS_MULTI_LIST);
-    wk->cellRes[3] = CellActorSystem_LoadCellAnims(uiArc, AppMenuCommon_GetHpBarCellFile(2),
-                                                   AppMenuCommon_GetHpBarAnimFile(2), HEAPID_VS_MULTI_LIST);
+    wk->cellResource[3] = CellActorSystem_LoadCellAnims(uiArc, AppMenuCommon_GetHpBarCellFile(2),
+                                                        AppMenuCommon_GetHpBarAnimFile(2), HEAPID_VS_MULTI_LIST);
     GFL_ArcToolFree(uiArc);
 }
 
@@ -636,7 +636,7 @@ static void VsMultiList_FreeObjResource(VsMultiListWork *wk) {
         CellActorSystem_FreePltt(wk->palRes[i]);
     }
     for (i = 0; i < CELL_RESOURCE_COUNT; i++) {
-        CellActorSystem_FreeCellAnims(wk->cellRes[i]);
+        CellActorSystem_FreeCellAnims(wk->cellResource[i]);
     }
 }
 
@@ -648,7 +648,7 @@ static void VsMultiList_CreateActors(VsMultiListWork *wk) {
         const VsMultiListActor *def = &sVsMultiListActors[i];
 
         wk->actors[i] = CellActor_Create(wk->cellUnit, wk->charResource[def->charIndex], wk->palRes[def->palIndex],
-                                         wk->cellRes[def->cellIndex], &def->setup, 0, HEAPID_VS_MULTI_LIST);
+                                         wk->cellResource[def->cellIndex], &def->setup, 0, HEAPID_VS_MULTI_LIST);
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
         if (wk->pkm[i] == NULL) {

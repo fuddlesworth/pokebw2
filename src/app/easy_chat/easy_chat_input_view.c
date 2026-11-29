@@ -43,7 +43,7 @@ struct PMSInputView {
     TCB *commandTask[EASY_CHAT_INPUT_VIEW_COMMAND_MAX];
     const PMSInputWork *mwk;
     const PMSInputData *dwk;
-    CellActorUnit *actUnit;
+    CellActorUnit *actorUnit;
     // The OBJ graphics, for each screen
     EasyChatInputViewObjResource objResource[2];
     EasyChatInputViewObjResource objResource2[2];
@@ -143,7 +143,7 @@ PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputDa
         vwk->keyMode = EasyChatInput_GetKeyModePtr(mwk);
         CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sEasyChatInputViewVRAMConfig,
                                HEAPID_EASY_CHAT_INPUT);
-        vwk->actUnit = CellActorUnit_Create(128, 0, HEAPID_EASY_CHAT_INPUT);
+        vwk->actorUnit = CellActorUnit_Create(128, 0, HEAPID_EASY_CHAT_INPUT);
         GFL_BGSystemCreate(HEAPID_EASY_CHAT_INPUT);
         BmpWindow_InitAllocator(HEAPID_EASY_CHAT_INPUT);
         GX_SetMasterBrightness(-16);
@@ -175,7 +175,7 @@ void EasyChatInputView_Delete(PMSInputView *vwk) {
         GFL_TCBRemove(vwk->mainTask);
         GFL_TCBRemove(vwk->vintrTask);
         EasyChatInputViewMenu_Delete(vwk->menu);
-        CellActorUnit_Delete(vwk->actUnit);
+        CellActorUnit_Delete(vwk->actorUnit);
         for (i = 0; i < 2; i++) {
             CellActorSystem_FreePltt(vwk->objResource[i].palette);
             CellActorSystem_FreeChars(vwk->objResource[i].chars);
@@ -1320,7 +1320,7 @@ PMSIVMenu *EasyChatInputView_GetMenu(PMSInputView *vwk) {
 }
 
 CellActorUnit *EasyChatInputView_GetActorUnit(PMSInputView *vwk) {
-    return vwk->actUnit;
+    return vwk->actorUnit;
 }
 
 Font *EasyChatInputView_GetFont(PMSInputView *vwk) {
@@ -1357,7 +1357,7 @@ CellActor *EasyChatInputView_AddActor(PMSInputView *vwk, const EasyChatInputView
         surface = CELL_ACTOR_SURFACE_MAIN;
     }
     irq = OS_DisableInterrupts();
-    actor = CellActor_Create(vwk->actUnit, res->chars, res->palette, res->cellAnims, &setup, surface,
+    actor = CellActor_Create(vwk->actorUnit, res->chars, res->palette, res->cellAnims, &setup, surface,
                              HEAPID_EASY_CHAT_INPUT);
     OS_RestoreInterrupts(irq);
     if (actor) {
@@ -1409,14 +1409,14 @@ void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
 }
 
 static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg) {
-    u32 msgIds[] = { 22, 23, 27, 24, 25, 26 };
+    u32 messageIds[] = { 22, 23, 27, 24, 25, 26 };
     MsgData *msgData;
     StrBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->msgWin), 7);
     msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE,
                                         HEAPID_EASY_CHAT_INPUT);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, msgIds[msg]);
+    str = GFL_MessageDataLoadStringBufferNew(msgData, messageIds[msg]);
     PrintQueue_PrintColor(cwk->vwk->printQueue, BmpWindow_GetBitmap(cwk->vwk->msgWin), 2, 4, str, cwk->vwk->font,
                           PRINT_COLOR(14, 15, 7));
     cwk->vwk->messagePrinting = TRUE;

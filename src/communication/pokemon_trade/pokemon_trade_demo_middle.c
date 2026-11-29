@@ -157,7 +157,7 @@ static void PokemonTradeDemoMiddle_CreateSprite(PokemonTradeWork *wk) {
         setup.sequence = 0;
         setup.priority = 0;
         setup.bgPriority = 0;
-        wk->work3D->actor = CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_DEMO],
+        wk->work3D->actor = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_DEMO],
                                              wk->objResource[TRADE_OBJRES_PLTT_DEMO],
                                              wk->objResource[TRADE_OBJRES_CELL_DEMO], &setup, 0, wk->heapId);
         CellActor_SetAutoAnim(wk->work3D->actor, TRUE);
@@ -509,7 +509,7 @@ static void PokemonTradeDemoMiddle_Init(PokemonTradeWork *wk) {
     PokemonTrade_DeleteAllResources(wk);
     CellActorSystem_Delete();
     PokemonTrade2D_InitCellActorSystemMain(wk);
-    wk->clactUnit = CellActorUnit_Create(3, 0, wk->heapId);
+    wk->cellActorUnit = CellActorUnit_Create(3, 0, wk->heapId);
     wk->work3D = GFL_HeapAllocate(wk->heapId, sizeof(PokemonTrade3DWork), TRUE, "pokemontrade_demo_middle.c", 157);
     wk->work3D->heapId = wk->heapId;
     PokemonTrade2D_SetupSummaryBgs(wk, FALSE);

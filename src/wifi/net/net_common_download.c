@@ -560,7 +560,7 @@ static BOOL NetCommonDownload_ReceiveBeacons(NetCommonDownload *download, u32 *s
         init.data[0].pData = download->data;
         init.data[0].region = args->region;
         init.data[0].mask = args->mask;
-        init.dataNum = 1;
+        init.dataNumber = 1;
         init.flag4 = 0;
         init.heapId = download->param.heapId;
         download->beacon = DeliveryBeacon_Init(&init);

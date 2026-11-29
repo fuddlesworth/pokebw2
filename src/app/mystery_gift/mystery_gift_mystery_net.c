@@ -493,7 +493,7 @@ static void MysteryNet_BeaconStart(MysteryNetSequence *seq, int *state, void *wo
         init.data[0].pData = net->buffer;
         init.data[0].region = region;
         init.data[0].mask = 1 << GAME_VERSION;
-        init.dataNum = 1;
+        init.dataNumber = 1;
         init.flag4 = 0;
         init.heapId = net->heapId;
         net->beacon = DeliveryBeacon_Init(&init);
@@ -557,7 +557,7 @@ static void MysteryNet_IrcStart(MysteryNetSequence *seq, int *state, void *work)
         init.unk04 = 0;
         init.heapId = net->heapId;
         init.data[0].region = region;
-        init.dataNum = 1;
+        init.dataNumber = 1;
         init.data[0].mask = 1 << GAME_VERSION;
         net->irc = DeliveryIrc_Init(&init);
         DeliveryIrc_RecvStart(net->irc);

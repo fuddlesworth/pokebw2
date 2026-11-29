@@ -405,7 +405,7 @@ typedef struct {
 typedef struct {
     s16 paletteRes;
     s16 charsResource;
-    s16 cellRes;
+    s16 cellResource;
     s16 count;
     s16 group;
 } PokestarRecordMonitorActorGroup;
@@ -997,7 +997,7 @@ static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *wk, u3
     CellActorSetup actorSetup;
     CellActor **actors;
     s16 paletteRes;
-    s16 cellRes;
+    s16 cellResource;
     s16 count;
     s16 kind;
     u32 position;
@@ -1007,7 +1007,7 @@ static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *wk, u3
 
     MI_CpuFill8(&actorSetup, 0, sizeof(CellActorSetup));
     paletteRes = group->paletteRes;
-    cellRes = group->cellRes;
+    cellResource = group->cellResource;
     count = group->count;
     kind = group->group;
     if (kind == ACTOR_GROUP_BUTTON) {
@@ -1032,7 +1032,7 @@ static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *wk, u3
         actorSetup.priority = setup->priority;
         actorSetup.bgPriority = setup->bgPriority;
         actors[i] = CellActor_Create(unit, wk->res.all[setup->charsResource], wk->res.all[paletteRes],
-                                     wk->res.all[cellRes], &actorSetup, surface, wk->heapId);
+                                     wk->res.all[cellResource], &actorSetup, surface, wk->heapId);
         flag = FALSE;
         if (setup->visible == TRUE) {
             flag = TRUE;

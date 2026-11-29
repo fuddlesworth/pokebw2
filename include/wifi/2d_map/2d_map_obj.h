@@ -32,7 +32,7 @@ typedef struct {
     u16 playId;
     u16 status;
     u16 way;
-    u16 charaId;
+    u16 characterId;
 } WIFI_2D_MAP_OBJDATA;
 
 typedef struct WIFI_2D_MAP_OBJSYS WIFI_2D_MAP_OBJSYS;

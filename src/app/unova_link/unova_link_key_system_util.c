@@ -532,7 +532,7 @@ KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 
     menu->printWindow.flushPending = FALSE;
     menu->options = ListMenuCore_CreateOptionList(setup->count, heapId);
     for (i = 0; i < setup->count; i++) {
-        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->msgIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->messageIds[i], i, heapId);
     }
     header = sMenuListHeader;
     header.options = menu->options;
@@ -1126,7 +1126,7 @@ static void KeySystemScrollList_PrintItem(void *work, u32 index, PrintWindow *pr
     PrintQueue *queue = FrameList_GetPrintQueue(list->list);
     CellActorPosition pos;
 
-    GFL_MessageDataLoadStringBuffer(list->setup.msgData, list->setup.msgIds[index], list->str);
+    GFL_MessageDataLoadStringBuffer(list->setup.msgData, list->setup.messageIds[index], list->str);
     PrintWindow_Print(printWindow, queue, 0, 0, list->str, list->setup.font, PRINT_COLOR(14, 15, 1));
     if (list->setup.icons[index] != NULL) {
         pos.x = 224;

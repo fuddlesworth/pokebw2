@@ -903,14 +903,14 @@ static void PokemonStatusSub_CreateSprites(PStatusWork *wk, PStaSubWork *sub, Bo
 
     PokemonStatusSub_AdjustForSpecies(wk, sub, &size, &scale);
     sub->multiCellSprite[0] =
-        MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 0, FX32_CONST(216), FX32_CONST(72), 0);
+        MultiCellSpriteSystem_AddPartyPkm(wk->multiCellSpriteSystem, pkm, 0, FX32_CONST(216), FX32_CONST(72), 0);
     MultiCellSprite_SetShadowAlpha(sub->multiCellSprite[0], 2);
     MultiCellSprite_SetShadowRotX(sub->multiCellSprite[0], DEG_TO_IDX(300));
     MultiCellSprite_SetShadowScale(sub->multiCellSprite[0], &scale);
     MultiCellSprite_SetLoopAnimation(sub->multiCellSprite[0]);
     MultiCellSprite_SetScaleOffset(sub->multiCellSprite[0], &size);
     sub->multiCellSprite[1] =
-        MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 1, FX32_CONST(216), FX32_CONST(72), 0);
+        MultiCellSpriteSystem_AddPartyPkm(wk->multiCellSpriteSystem, pkm, 1, FX32_CONST(216), FX32_CONST(72), 0);
     MultiCellSprite_SetShadowAlpha(sub->multiCellSprite[1], 2);
     MultiCellSprite_SetShadowRotX(sub->multiCellSprite[1], DEG_TO_IDX(300));
     MultiCellSprite_SetShadowScale(sub->multiCellSprite[1], &backScale);
@@ -930,8 +930,8 @@ static void PokemonStatusSub_CreateSprites(PStatusWork *wk, PStaSubWork *sub, Bo
 static void PokemonStatusSub_RemoveSprites(PStatusWork *wk, PStaSubWork *sub) {
     MultiCellSprite_Hide(sub->multiCellSprite[0]);
     MultiCellSprite_Hide(sub->multiCellSprite[1]);
-    MultiCellSpriteSystem_Remove(wk->mcssSys, sub->multiCellSprite[0]);
-    MultiCellSpriteSystem_Remove(wk->mcssSys, sub->multiCellSprite[1]);
+    MultiCellSpriteSystem_Remove(wk->multiCellSpriteSystem, sub->multiCellSprite[0]);
+    MultiCellSpriteSystem_Remove(wk->multiCellSpriteSystem, sub->multiCellSprite[1]);
     sub->multiCellSprite[0] = NULL;
     sub->multiCellSprite[1] = NULL;
 }

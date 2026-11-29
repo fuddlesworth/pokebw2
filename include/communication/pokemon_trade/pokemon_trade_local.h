@@ -297,7 +297,7 @@ struct PokemonTradeWork {
     PokeParty *party;
     // The scene's camera
     G3DCamera *sceneCamera;
-    MultiCellSpriteSystem *mcssSys;
+    MultiCellSpriteSystem *multiCellSpriteSystem;
     MULTI_CELL_SPRITE *multiCellSprite[4];
     // Set once the demo's first sprite has finished its animation, which the wait-demo states wait for
     u32 demoAnimDone;
@@ -320,7 +320,7 @@ struct PokemonTradeWork {
     // The icons of the summary's markings and of its rare and Pokérus flags
     TradeMarkIcons markIcons;
     TouchBar *touchBar;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     TCB *vblankTcb;
     // The Pokémon icons of the twelve columns of the strip that are set up, five to a column: their characters, their
     // sprites and the cursors under them

@@ -14,9 +14,9 @@
 
 // Animates count colors from offset in the palette
 BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID heapId);
-// Loads the two sets of colors from offsets startPos and endPosition of a palette file
-void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPos, u32 endPosition);
-void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPos,
+// Loads the two sets of colors from offsets startPosition and endPosition of a palette file
+void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPosition, u32 endPosition);
+void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPosition,
                                               u32 endPosition);
 void BlinkPaletteAnim_Free(BlinkPalAnm *anm);
 // Steps the animation and queues the colors for the next V-blank

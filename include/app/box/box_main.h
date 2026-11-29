@@ -340,7 +340,7 @@ typedef struct {
     u8 mode : 1;
     u8 id : 7;
     u8 palette1 : 4;
-    u8 pal2 : 4;
+    u8 palette2 : 4;
     u8 seq;
     u8 cnt;
     u8 px;
@@ -400,7 +400,7 @@ typedef struct {
 typedef struct {
     CellActor *cap;
     // The next box slot whose Pokémon's moves to check
-    u16 checkCnt;
+    u16 checkCount;
     u8 checkFlag;
     u8 scaleCount;
     f32 scale;
@@ -468,7 +468,7 @@ typedef struct {
     u16 anmCnt;
     u8 anm;
     u8 previousAnim;
-    u8 startPos;
+    u8 startPosition;
     u8 endPosition;
 } Box2RangeSelect;
 
@@ -480,7 +480,7 @@ struct Box2AppWork {
     TCB *vtask;
     Box2IrqWork vfunk;
     int vfuncNextSequence;
-    PaletteFade *palFade;
+    PaletteFade *paletteFade;
     CursorMove *cursorMove;
     BGWinFrame *bgWindowFrame;
     Font *font;
@@ -502,7 +502,7 @@ struct Box2AppWork {
     Box2ButtonAnim bawk;
     ArcTool *pokemonIconArc;
     u8 pokemonIconChar[30][0x200];
-    u8 pokeIconPal[30];
+    u8 pokemonIconPalette[30];
     u8 pokemonIconId[BOX2_POKEMON_ICON_COUNT];
     BOOL pokemonIconExist[30];
     u8 trayIconChar[BOX2_TRAY_MAX][0x400];
@@ -511,7 +511,7 @@ struct Box2AppWork {
     u32 characterResource[BOX2_CHAR_RESOURCE_MAX];
     u8 unkA2E0[0x204];
     u32 palRes[BOX2_PALETTE_RESOURCE_MAX];
-    u32 cellRes[BOX2_CELL_RESOURCE_MAX];
+    u32 cellResource[BOX2_CELL_RESOURCE_MAX];
     u16 pokemonGraphicSwap;
     u16 paddingA546;
     u32 oldCurPosition;
@@ -546,7 +546,7 @@ struct Box2AppWork {
     // The work of the current sequence, such as a Box2PokemonFreeWork
     void *subWork;
     int subSequence;
-    int msgNextSeq;
+    int messageNextSequence;
     u8 rangeFlags[30];
     u8 rangeWidth;
     u8 rangeHeight;

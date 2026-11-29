@@ -662,7 +662,7 @@ static void MedalBoxApp_InitObj(MedalBoxApp *work) {
     ArcTool *arcs[3];
     CellActorPosition pos;
     CellActorSetup actorSetup;
-    CellActorPosition windowPos;
+    CellActorPosition windowPosition;
     CellActorSetup windowSetup;
     u32 *resources;
     int paletteOffset;
@@ -742,9 +742,9 @@ static void MedalBoxApp_InitObj(MedalBoxApp *work) {
 
     MI_CpuFill8(&windowSetup, 0, sizeof(CellActorSetup));
     for (j = ACTOR_MEDAL_WINDOW; j <= ACTOR_MEDAL_WINDOW + MEDAL_ACTOR_COUNT - 1; j++) {
-        MedalBoxApp_GetMedalPosition(j - ACTOR_MEDAL_WINDOW, &windowPos);
-        windowSetup.x = windowPos.x;
-        windowSetup.y = windowPos.y;
+        MedalBoxApp_GetMedalPosition(j - ACTOR_MEDAL_WINDOW, &windowPosition);
+        windowSetup.x = windowPosition.x;
+        windowSetup.y = windowPosition.y;
         windowSetup.bgPriority = 3;
         windowSetup.priority = 3;
         work->actors[j] =

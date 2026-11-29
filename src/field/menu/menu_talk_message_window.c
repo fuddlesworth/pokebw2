@@ -82,7 +82,7 @@ typedef struct {
     u8 frameType;
     u32 shape;
     PrintStream *stream;
-    BmpWin *bmpWin;
+    BmpWin *bmpWindow;
     const VecFx32 *target;
     StrBuf *stringBuffer;
     u16 color;
@@ -154,14 +154,14 @@ static u32 TalkMessageWindowSystem_LoadFrameResources(TalkMsgWinSys *sys, TalkMe
 static void loadTexture(TalkMsgWinSys *sys);
 // The frames, drawn in the BG's screen around a window except at the screen's edges, with the tail's tile on one side.
 // A tile number's 0x400 and 0x800 flip it horizontally and vertically
-static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 tail);
-static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 tail);
-static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 tail);
-static void TalkMessageWindow_DrawFrameByType(TalkMsgWinSys *sys, BmpWin *bmpWin, u8 frameType, u32 tail);
+static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 tail);
+static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 tail);
+static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 tail);
+static void TalkMessageWindow_DrawFrameByType(TalkMsgWinSys *sys, BmpWin *bmpWindow, u8 frameType, u32 tail);
 static void TalkMessageWindow_DrawFrameWithoutTail(TalkMsgWinSys *sys, TalkMessageWindow *win);
 static void TalkMessageWindow_DrawFrameWithTail(TalkMsgWinSys *sys, TalkMessageWindow *win);
 // Clears the frame around a window
-static void TalkMessageWindow_ClearFrame(TalkMsgWinSys *sys, BmpWin *bmpWin);
+static void TalkMessageWindow_ClearFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow);
 
 // The tails' texture, 8x8 texels of 16 colors, and its palette
 static u8 TALKMSG_WINDOW_TEX[] = {
@@ -332,7 +332,7 @@ PrintStream *TalkMessageWindow_GetPrintStream(TalkMsgWinSys *sys, u32 index) {
 }
 
 BmpWin *TalkMessageWindow_GetBmpWindow(TalkMsgWinSys *sys, u32 index) {
-    return sys->windows[index].bmpWin;
+    return sys->windows[index].bmpWindow;
 }
 
 void TalkMessageWindow_Reprint(TalkMsgWinSys *sys, u32 index, StrBuf *stringBuffer, u32 wait) {
@@ -345,31 +345,31 @@ void TalkMessageWindow_Reprint(TalkMsgWinSys *sys, u32 index, StrBuf *stringBuff
     if (stringBuffer != NULL) {
         win->wait = wait;
         win->stringBuffer = stringBuffer;
-        win->stream = PrintStream_Create(win->bmpWin, win->textX, win->textY, win->stringBuffer, sys->setup.font, wait,
-                                         sys->tcbMgr, 0, sys->setup.heapId, 15);
+        win->stream = PrintStream_Create(win->bmpWindow, win->textX, win->textY, win->stringBuffer, sys->setup.font,
+                                         wait, sys->tcbMgr, 0, sys->setup.heapId, 15);
         win->state = TALKMSG_WINDOW_STATE_SHOWN;
     }
 }
 
 BmpWin *TalkMessageWindow_AddFrameWindow(TalkMsgWinSys *sys, u8 x, u8 y, u8 width, u8 height, u32 frameType) {
-    BmpWin *bmpWin = TalkMessageWindowSystem_CreateBmpWindow(sys, x, y, width, height);
+    BmpWin *bmpWindow = TalkMessageWindowSystem_CreateBmpWindow(sys, x, y, width, height);
 
-    TalkMessageWindow_DrawFrameByType(sys, bmpWin, frameType, TALKMSG_WINDOW_TAIL_NONE);
-    return bmpWin;
+    TalkMessageWindow_DrawFrameByType(sys, bmpWindow, frameType, TALKMSG_WINDOW_TAIL_NONE);
+    return bmpWindow;
 }
 
-void TalkMessageWindow_DrawWindowFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 frameType) {
-    TalkMessageWindow_DrawFrameByType(sys, bmpWin, frameType, TALKMSG_WINDOW_TAIL_NONE);
+void TalkMessageWindow_DrawWindowFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 frameType) {
+    TalkMessageWindow_DrawFrameByType(sys, bmpWindow, frameType, TALKMSG_WINDOW_TAIL_NONE);
 }
 
-void TalkMessageWindow_ClearWindowFrame(TalkMsgWinSys *sys, BmpWin *bmpWin) {
-    TalkMessageWindow_ClearFrame(sys, bmpWin);
+void TalkMessageWindow_ClearWindowFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow) {
+    TalkMessageWindow_ClearFrame(sys, bmpWindow);
     GFL_BGSystemLoadScript(sys->setup.bg);
 }
 
-void TalkMessageWindow_DeleteFrameWindow(TalkMsgWinSys *sys, BmpWin *bmpWin) {
-    TalkMessageWindow_ClearFrame(sys, bmpWin);
-    BmpWindow_Free(bmpWin);
+void TalkMessageWindow_DeleteFrameWindow(TalkMsgWinSys *sys, BmpWin *bmpWindow) {
+    TalkMessageWindow_ClearFrame(sys, bmpWindow);
+    BmpWindow_Free(bmpWindow);
 }
 
 static void TalkMessageWindow_Reset(TalkMessageWindow *win) {
@@ -395,11 +395,11 @@ static BOOL TalkMessageWindow_IsShown(TalkMessageWindow *win) {
 }
 
 static BmpWin *TalkMessageWindowSystem_CreateBmpWindow(TalkMsgWinSys *sys, u8 x, u8 y, u8 width, u8 height) {
-    BmpWin *bmpWin = BmpWindow_CreateDynamic(sys->setup.bg, x, y, width, height, sys->setup.winPalette, TRUE);
+    BmpWin *bmpWindow = BmpWindow_CreateDynamic(sys->setup.bg, x, y, width, height, sys->setup.windowPalette, TRUE);
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(bmpWin), 15);
-    BmpWindow_FlushChar(bmpWin);
-    return bmpWin;
+    GFL_BitmapFill(BmpWindow_GetBitmap(bmpWindow), 15);
+    BmpWindow_FlushChar(bmpWindow);
+    return bmpWindow;
 }
 
 static void ActorMessageWindow_CreateCore(TalkMsgWinSys *sys, TalkMessageWindow *win, const VecFx32 *target,
@@ -424,7 +424,7 @@ static void ActorMessageWindow_CreateCore(TalkMsgWinSys *sys, TalkMessageWindow 
     if (y + height > TALKMSG_WINDOW_SCREEN_HEIGHT) {
         y = TALKMSG_WINDOW_SCREEN_HEIGHT - height;
     }
-    win->bmpWin = TalkMessageWindowSystem_CreateBmpWindow(sys, x, y, width, height);
+    win->bmpWindow = TalkMessageWindowSystem_CreateBmpWindow(sys, x, y, width, height);
     win->poly.tail = param->tail;
     win->textX = 8;
     win->textY = 0;
@@ -437,8 +437,8 @@ static void TalkMessageWindow_Free(TalkMsgWinSys *sys, TalkMessageWindow *win) {
             PrintStream_Delete(win->stream);
             win->stream = NULL;
         }
-        TalkMessageWindow_ClearFrame(sys, win->bmpWin);
-        BmpWindow_Free(win->bmpWin);
+        TalkMessageWindow_ClearFrame(sys, win->bmpWindow);
+        BmpWindow_Free(win->bmpWindow);
         win->skipAnim = 0;
         win->state = TALKMSG_WINDOW_STATE_FREE;
     }
@@ -470,7 +470,7 @@ static void TalkMessageWindow_UpdateAnimated(TalkMsgWinSys *sys, TalkMessageWind
             win->state = TALKMSG_WINDOW_STATE_SHOWN;
             wait = win->wait;
             TalkMessageWindow_DrawFrameWithTail(sys, win);
-            win->stream = PrintStream_Create(win->bmpWin, win->textX, win->textY, win->stringBuffer, sys->setup.font,
+            win->stream = PrintStream_Create(win->bmpWindow, win->textX, win->textY, win->stringBuffer, sys->setup.font,
                                              wait, sys->tcbMgr, 0, sys->setup.heapId, 15);
         }
         break;
@@ -503,8 +503,8 @@ static void TalkMessageWindow_UpdateImmediate(TalkMsgWinSys *sys, TalkMessageWin
         win->state = TALKMSG_WINDOW_STATE_SHOWN;
         wait = win->wait;
         TalkMessageWindow_DrawFrameWithoutTail(sys, win);
-        win->stream = PrintStream_Create(win->bmpWin, win->textX, win->textY, win->stringBuffer, sys->setup.font, wait,
-                                         sys->tcbMgr, 0, sys->setup.heapId, 15);
+        win->stream = PrintStream_Create(win->bmpWindow, win->textX, win->textY, win->stringBuffer, sys->setup.font,
+                                         wait, sys->tcbMgr, 0, sys->setup.heapId, 15);
         break;
     }
     case TALKMSG_WINDOW_STATE_CLOSING:
@@ -582,25 +582,25 @@ static void TalkMessageWindow_ProjectTarget(const VecFx32 *world, int *x, int *y
 
 static void TalkMessageWindow_GetWindowAnchor(TalkMessageWindow *win, TalkMessageWindow *other, int *outX, int *outY,
                                               VecFx32 *out) {
-    int winX = (BmpWindow_GetPositionX(win->bmpWin) - 1) * 8;
-    int winY = (BmpWindow_GetPositionY(win->bmpWin) - 1) * 8;
-    int windowW = (BmpWindow_GetWidth1(win->bmpWin) + 2) * 8;
-    int windowH = (BmpWindow_GetHeight2(win->bmpWin) + 2) * 8;
-    int otherX = (BmpWindow_GetPositionX(other->bmpWin) - 1) * 8;
-    int otherY = (BmpWindow_GetPositionY(other->bmpWin) - 1) * 8;
-    int otherW = (BmpWindow_GetWidth1(other->bmpWin) + 2) * 8;
-    int otherH = (BmpWindow_GetHeight2(other->bmpWin) + 2) * 8;
+    int windowX = (BmpWindow_GetPositionX(win->bmpWindow) - 1) * 8;
+    int windowY = (BmpWindow_GetPositionY(win->bmpWindow) - 1) * 8;
+    int windowW = (BmpWindow_GetWidth1(win->bmpWindow) + 2) * 8;
+    int windowH = (BmpWindow_GetHeight2(win->bmpWindow) + 2) * 8;
+    int otherX = (BmpWindow_GetPositionX(other->bmpWindow) - 1) * 8;
+    int otherY = (BmpWindow_GetPositionY(other->bmpWindow) - 1) * 8;
+    int otherW = (BmpWindow_GetWidth1(other->bmpWindow) + 2) * 8;
+    int otherH = (BmpWindow_GetHeight2(other->bmpWindow) + 2) * 8;
 
-    if (winX + windowW < otherX) {
+    if (windowX + windowW < otherX) {
         *outX = otherX;
-    } else if (winX > otherX + otherW) {
+    } else if (windowX > otherX + otherW) {
         *outX = otherX + otherW;
     } else {
         *outX = otherX + otherW / 2;
     }
-    if (winY + windowH < otherY) {
+    if (windowY + windowH < otherY) {
         *outY = otherY;
-    } else if (winY > otherY + otherH) {
+    } else if (windowY > otherY + otherH) {
         *outY = otherY + otherH;
     } else {
         *outY = otherY + otherH / 2;
@@ -620,10 +620,10 @@ static void TalkMessageWindow_GetBarTailBounds(int x, int width, BOOL right, u16
 
 static u32 TalkMessageWindow_CalculationTailBase(TalkMessageWindow *win, int targetX, int targetY, VecFx32 *start,
                                                  VecFx32 *end) {
-    int x = (BmpWindow_GetPositionX(win->bmpWin) - 1) * 8;
-    int y = (BmpWindow_GetPositionY(win->bmpWin) - 1) * 8;
-    int width = (BmpWindow_GetWidth1(win->bmpWin) + 2) * 8;
-    int height = (BmpWindow_GetHeight2(win->bmpWin) + 2) * 8;
+    int x = (BmpWindow_GetPositionX(win->bmpWindow) - 1) * 8;
+    int y = (BmpWindow_GetPositionY(win->bmpWindow) - 1) * 8;
+    int width = (BmpWindow_GetWidth1(win->bmpWindow) + 2) * 8;
+    int height = (BmpWindow_GetHeight2(win->bmpWindow) + 2) * 8;
     u16 startY;
     u16 endY;
     u16 startX;
@@ -631,7 +631,7 @@ static u32 TalkMessageWindow_CalculationTailBase(TalkMessageWindow *win, int tar
     u32 result;
     BOOL right;
 
-    y += GFL_BGSystemGetBGOffsetY(BmpWindow_GetBGIndex(win->bmpWin));
+    y += GFL_BGSystemGetBGOffsetY(BmpWindow_GetBGIndex(win->bmpWindow));
     switch (win->shape) {
     case TALKMSG_WINDOW_SHAPE_FREE:
     default: {
@@ -717,10 +717,10 @@ static u32 TalkMessageWindow_CalculationTailBase(TalkMessageWindow *win, int tar
 
 static void TalkMessageWindow_GetNearPlaneCorners(TalkMessageWindow *win, VecFx32 *topLeft, VecFx32 *topRight,
                                                   VecFx32 *bottomLeft, VecFx32 *bottomRight) {
-    int x = BmpWindow_GetPositionX(win->bmpWin) * 8;
-    int y = (BmpWindow_GetPositionY(win->bmpWin) - 1) * 8;
-    int width = BmpWindow_GetWidth1(win->bmpWin) * 8;
-    int height = (BmpWindow_GetHeight2(win->bmpWin) + 2) * 8;
+    int x = BmpWindow_GetPositionX(win->bmpWindow) * 8;
+    int y = (BmpWindow_GetPositionY(win->bmpWindow) - 1) * 8;
+    int width = BmpWindow_GetWidth1(win->bmpWindow) * 8;
+    int height = (BmpWindow_GetHeight2(win->bmpWindow) + 2) * 8;
 
     NNS_G3dScrPosToWorldLine(x, y, topLeft, NULL);
     NNS_G3dScrPosToWorldLine(x + width, y, topRight, NULL);
@@ -858,19 +858,19 @@ static void TalkMessageWindowSystem_RestoreCamera(TalkMsgWinSys *sys) {
 }
 
 static u32 TalkMessageWindowSystem_LoadFrameResources(TalkMsgWinSys *sys, TalkMessageWindowSetup *setup) {
-    u32 palType;
+    u32 paletteType;
 
     GFL_BGSystemClearScript(setup->bg);
-    palType = PALTYPE_MAIN_BG;
+    paletteType = PALTYPE_MAIN_BG;
     switch (setup->bg) {
     case BGSYS_BG_SUB:
     case BGSYS_BG_SUB + 1:
     case BGSYS_BG_SUB + 2:
     case BGSYS_BG_SUB + 3:
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
         break;
     }
-    GFL_BGSystemLoadNCLRDefault(ARCID_WINFRAME, 0, palType, setup->framePalette * 0x20, 0x20, setup->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_WINFRAME, 0, paletteType, setup->framePalette * 0x20, 0x20, setup->heapId);
     return GFL_BGSystemLoadNCGRStatic(ARCID_WINFRAME, 5, setup->bg, setup->frameChar, 0, FALSE, setup->heapId);
 }
 
@@ -886,27 +886,28 @@ static void loadTexture(TalkMsgWinSys *sys) {
 }
 
 void TalkMessageWindow_ReloadFrameGraphics(TalkMsgWinSys *sys) {
-    u32 palType;
+    u32 paletteType;
 
     GFL_BGSystemClearScript(sys->setup.bg);
-    palType = PALTYPE_MAIN_BG;
+    paletteType = PALTYPE_MAIN_BG;
     switch (sys->setup.bg) {
     case BGSYS_BG_SUB:
     case BGSYS_BG_SUB + 1:
     case BGSYS_BG_SUB + 2:
     case BGSYS_BG_SUB + 3:
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
         break;
     }
-    GFL_BGSystemLoadNCLRDefault(ARCID_WINFRAME, 0, palType, sys->setup.framePalette * 0x20, 0x20, sys->setup.heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_WINFRAME, 0, paletteType, sys->setup.framePalette * 0x20, 0x20,
+                                sys->setup.heapId);
     GFL_BGSystemLoadNCGRStatic(ARCID_WINFRAME, 5, sys->setup.bg, sys->setup.frameChar, 0, FALSE, sys->setup.heapId);
 }
 
-static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 tail) {
-    int x = BmpWindow_GetPositionX(bmpWin);
-    int y = BmpWindow_GetPositionY(bmpWin);
-    u16 width = BmpWindow_GetWidth1(bmpWin);
-    u16 height = BmpWindow_GetHeight2(bmpWin);
+static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 tail) {
+    int x = BmpWindow_GetPositionX(bmpWindow);
+    int y = BmpWindow_GetPositionY(bmpWindow);
+    u16 width = BmpWindow_GetWidth1(bmpWindow);
+    u16 height = BmpWindow_GetHeight2(bmpWindow);
     int atTop = 0;
     int atBottom = 0;
     int atLeft = 0;
@@ -933,7 +934,7 @@ static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin
     if (bottom == TALKMSG_WINDOW_SCREEN_HEIGHT) {
         atBottom = 1;
     }
-    BmpWindow_FlushMap(bmpWin);
+    BmpWindow_FlushMap(bmpWindow);
     if (atTop == 0) {
         if (atLeft == 0) {
             GFL_BGSystemFillScriptArea(bg, (base + 1) | pal, x - 1, y - 1, 1, 1, BGSYS_FILL_TILE_PALETTE);
@@ -1026,7 +1027,7 @@ static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin
     GFL_BGSystemLoadScript(bg);
 }
 
-static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 tail) {
+static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 tail) {
     // The order of these declarations, with the values assigned after them, sets the locals' registers and stack
     // slots
     int atTop;
@@ -1052,10 +1053,10 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin,
     int topLeftY;
     u16 tileTail;
 
-    x = BmpWindow_GetPositionX(bmpWin);
-    y = BmpWindow_GetPositionY(bmpWin);
-    width = BmpWindow_GetWidth1(bmpWin);
-    height = BmpWindow_GetHeight2(bmpWin);
+    x = BmpWindow_GetPositionX(bmpWindow);
+    y = BmpWindow_GetPositionY(bmpWindow);
+    width = BmpWindow_GetWidth1(bmpWindow);
+    height = BmpWindow_GetHeight2(bmpWindow);
     atTop = 0;
     atBottom = 0;
     atLeft = 0;
@@ -1078,7 +1079,7 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin,
     if (bottomEdge == TALKMSG_WINDOW_SCREEN_HEIGHT) {
         atBottom = 1;
     }
-    BmpWindow_FlushMap(bmpWin);
+    BmpWindow_FlushMap(bmpWindow);
     if (atTop == 0) {
         if (atLeft == 0) {
             topLeftX = x - 1;
@@ -1203,7 +1204,7 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin,
     GFL_BGSystemLoadScript(bg);
 }
 
-static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin, u32 tail) {
+static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow, u32 tail) {
     // The order of these declarations, with the values assigned after them, sets the locals' registers and stack
     // slots
     int atTop;
@@ -1229,10 +1230,10 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin,
     int topLeftY;
     u16 tileTail;
 
-    x = BmpWindow_GetPositionX(bmpWin);
-    y = BmpWindow_GetPositionY(bmpWin);
-    width = BmpWindow_GetWidth1(bmpWin);
-    height = BmpWindow_GetHeight2(bmpWin);
+    x = BmpWindow_GetPositionX(bmpWindow);
+    y = BmpWindow_GetPositionY(bmpWindow);
+    width = BmpWindow_GetWidth1(bmpWindow);
+    height = BmpWindow_GetHeight2(bmpWindow);
     atTop = 0;
     atBottom = 0;
     atLeft = 0;
@@ -1255,7 +1256,7 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin,
     if (bottomEdge == TALKMSG_WINDOW_SCREEN_HEIGHT) {
         atBottom = 1;
     }
-    BmpWindow_FlushMap(bmpWin);
+    BmpWindow_FlushMap(bmpWindow);
     if (atTop == 0) {
         if (atLeft == 0) {
             topLeftX = x - 1;
@@ -1382,29 +1383,29 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWin,
     GFL_BGSystemLoadScript(bg);
 }
 
-static void TalkMessageWindow_DrawFrameByType(TalkMsgWinSys *sys, BmpWin *bmpWin, u8 frameType, u32 tail) {
+static void TalkMessageWindow_DrawFrameByType(TalkMsgWinSys *sys, BmpWin *bmpWindow, u8 frameType, u32 tail) {
     switch (frameType) {
     case TALKMSG_WINDOW_FRAME_NORMAL:
-        TalkMessageWindow_DrawNormalFrame(sys, bmpWin, tail);
+        TalkMessageWindow_DrawNormalFrame(sys, bmpWindow, tail);
         break;
     case TALKMSG_WINDOW_FRAME_SPIKY:
-        TalkMessageWindow_DrawSpikyFrame(sys, bmpWin, tail);
+        TalkMessageWindow_DrawSpikyFrame(sys, bmpWindow, tail);
         break;
     case TALKMSG_WINDOW_FRAME_BUMPY:
-        TalkMessageWindow_DrawBumpyFrame(sys, bmpWin, tail);
+        TalkMessageWindow_DrawBumpyFrame(sys, bmpWindow, tail);
         break;
     }
 }
 
 static void TalkMessageWindow_DrawFrameWithoutTail(TalkMsgWinSys *sys, TalkMessageWindow *win) {
-    TalkMessageWindow_DrawFrameByType(sys, win->bmpWin, win->frameType, TALKMSG_WINDOW_TAIL_NONE);
+    TalkMessageWindow_DrawFrameByType(sys, win->bmpWindow, win->frameType, TALKMSG_WINDOW_TAIL_NONE);
 }
 
 static void TalkMessageWindow_DrawFrameWithTail(TalkMsgWinSys *sys, TalkMessageWindow *win) {
-    TalkMessageWindow_DrawFrameByType(sys, win->bmpWin, win->frameType, win->poly.tail);
+    TalkMessageWindow_DrawFrameByType(sys, win->bmpWindow, win->frameType, win->poly.tail);
 }
 
-static void TalkMessageWindow_ClearFrame(TalkMsgWinSys *sys, BmpWin *bmpWin) {
+static void TalkMessageWindow_ClearFrame(TalkMsgWinSys *sys, BmpWin *bmpWindow) {
     // The order of these declarations sets the locals' registers
     int y;
     int x;
@@ -1419,16 +1420,16 @@ static void TalkMessageWindow_ClearFrame(TalkMsgWinSys *sys, BmpWin *bmpWin) {
     int atRight;
     u8 bg;
 
-    x = BmpWindow_GetPositionX(bmpWin);
-    y = BmpWindow_GetPositionY(bmpWin);
-    width = BmpWindow_GetWidth1(bmpWin);
-    height = BmpWindow_GetHeight2(bmpWin);
+    x = BmpWindow_GetPositionX(bmpWindow);
+    y = BmpWindow_GetPositionY(bmpWindow);
+    width = BmpWindow_GetWidth1(bmpWindow);
+    height = BmpWindow_GetHeight2(bmpWindow);
     atTop = 0;
     atBottom = 0;
     atLeft = 0;
     atRight = 0;
     bg = sys->setup.bg;
-    BmpWindow_ClearScreen(bmpWin);
+    BmpWindow_ClearScreen(bmpWindow);
     if (x == 0) {
         atLeft = 1;
     }

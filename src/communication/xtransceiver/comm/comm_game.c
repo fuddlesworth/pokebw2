@@ -224,7 +224,7 @@ struct CtvtGame {
     u32 unk524;
     // The palettes, characters and cells of the sub screen, then the main screen
     u32 cellActorResource[6];
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *introActors[3];
     CellActor *targetSigns[2];
     CellActor *scoreFrame;
@@ -1539,14 +1539,14 @@ static void XtransceiverCommGame_InitCommon(CommTvtWork *sys, CtvtGame *game) {
     setup.y = 168;
     setup.sequence = 0;
     setup.bgPriority = 1;
-    game->scoreFrame = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+    game->scoreFrame = CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
                                         game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
     CellActor_SetVisible(game->scoreFrame, FALSE);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 2;
     setup.bgPriority = 1;
-    game->hurrySign = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+    game->hurrySign = CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
                                        game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
     CellActor_SetVisible(game->hurrySign, FALSE);
     game->playerTcbBuffer =
@@ -1629,8 +1629,9 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     for (i = 0; i < 3; i++) {
         setup.sequence = i + 4;
         setup.priority = i;
-        game->introActors[i] = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
-                                                game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        game->introActors[i] =
+            CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
+                             game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
         CellActor_SetVisible(game->introActors[i], TRUE);
         CellActor_SetAutoAnim(game->introActors[i], TRUE);
     }
@@ -1646,16 +1647,18 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     setupEx.scaleY = FX32_ONE;
     setupEx.rotation = 0;
     setupEx.affineMode = 2;
-    game->targetSigns[0] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                              game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->targetSigns[0] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->targetSigns[0], FALSE);
     CellActor_SetAutoAnim(game->targetSigns[0], TRUE);
     setupEx.base.x = 200;
     setupEx.base.y = 90;
     setupEx.base.sequence = 14;
     setupEx.base.bgPriority = 3;
-    game->targetSigns[1] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                              game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->targetSigns[1] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->targetSigns[1], FALSE);
     CellActor_SetAutoAnim(game->targetSigns[1], TRUE);
     game->tcbBuffer = GFL_HeapAllocate(game->heapId, GFL_TCBManagerCalculationAllocSize(8), FALSE, "ctvt_game.c", 2945);
@@ -1735,8 +1738,9 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     for (i = 0; i < 3; i++) {
         setup.sequence = i + 7;
         setup.priority = i;
-        game->introActors[i] = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
-                                                game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
+        game->introActors[i] =
+            CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
+                             game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
         CellActor_SetVisible(game->introActors[i], TRUE);
         CellActor_SetAutoAnim(game->introActors[i], TRUE);
     }
@@ -1745,7 +1749,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     setup.priority = 4;
     setup.bgPriority = 1;
     setup.sequence = 41;
-    game->pump = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->pump = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                   game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->pump, FALSE);
     setup.x = 128;
@@ -1753,7 +1757,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     setup.priority = 5;
     setup.bgPriority = 1;
     setup.sequence = 38;
-    game->pumpBase = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->pumpBase = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                       game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->pumpBase, FALSE);
     setup.x = 128;
@@ -1761,7 +1765,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     setup.priority = 6;
     setup.bgPriority = 1;
     setup.sequence = 39;
-    game->pumpAir = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->pumpAir = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                      game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->pumpAir, FALSE);
     CellActor_SetAutoAnim(game->pumpAir, TRUE);
@@ -1770,7 +1774,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     setup.priority = 3;
     setup.bgPriority = 1;
     setup.sequence = 47;
-    game->startSign = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->startSign = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                        game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->startSign, FALSE);
     setup.x = 234;
@@ -1779,8 +1783,9 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     setup.bgPriority = 1;
     setup.sequence = 50;
     for (i = 0; i < 3; i++) {
-        game->rightPuffs[i] = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                               game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        game->rightPuffs[i] =
+            CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                             game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
         CellActor_SetVisible(game->rightPuffs[i], FALSE);
         CellActor_SetAutoAnim(game->rightPuffs[i], TRUE);
     }
@@ -1788,8 +1793,9 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     setup.y = 170;
     setup.sequence = 49;
     for (i = 0; i < 3; i++) {
-        game->leftPuffs[i] = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                              game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
+        game->leftPuffs[i] =
+            CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                             game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
         CellActor_SetVisible(game->leftPuffs[i], FALSE);
         CellActor_SetAutoAnim(game->leftPuffs[i], TRUE);
     }
@@ -2192,7 +2198,7 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     setup.priority = 0;
     setup.bgPriority = 1;
     setup.sequence = 3;
-    game->resultFrame = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+    game->resultFrame = CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
                                          game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, heapId);
     CellActor_SetVisible(game->resultFrame, TRUE);
     setup.priority = 1;
@@ -2204,32 +2210,32 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
             setup.sequence = 32;
         }
         game->windowFlashes[i] =
-            CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+            CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                              game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
         CellActor_SetVisible(game->windowFlashes[i], FALSE);
     }
     setup.priority = 2;
     setup.bgPriority = 3;
     setup.sequence = type + 26;
-    game->windowBanner = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->windowBanner = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                           game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->windowBanner, FALSE);
     setup.priority = 0;
     setup.bgPriority = 3;
     setup.sequence = type + 28;
-    game->windowGlow = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->windowGlow = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                         game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->windowGlow, FALSE);
     setup.priority = 1;
     setup.bgPriority = 1;
     setup.sequence = 33;
-    game->rankSign = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->rankSign = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                       game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->rankSign, FALSE);
     setup.priority = 1;
     setup.bgPriority = 1;
     setup.sequence = 37;
-    game->tryAgainSign = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->tryAgainSign = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                           game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->tryAgainSign, FALSE);
     MI_CpuFill8(&setupEx, 0, sizeof(CellActorSetupEx));
@@ -2244,7 +2250,7 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     setupEx.scaleY = FX32_ONE;
     setupEx.rotation = 0;
     setupEx.affineMode = 2;
-    game->crown = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+    game->crown = CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                      game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crown, FALSE);
     setupEx.base.x = 59;
@@ -2252,48 +2258,54 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
     setupEx.base.sequence = 16;
     setupEx.base.priority = 2;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[0] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->crownSparkles[0] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crownSparkles[0], FALSE);
     setupEx.base.x = 90;
     setupEx.base.y = 80;
     setupEx.base.sequence = 17;
     setupEx.base.priority = 3;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[1] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->crownSparkles[1] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crownSparkles[1], FALSE);
     setupEx.base.x = 120;
     setupEx.base.y = 80;
     setupEx.base.sequence = 18;
     setupEx.base.priority = 4;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[2] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->crownSparkles[2] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crownSparkles[2], FALSE);
     setupEx.base.x = 150;
     setupEx.base.y = 80;
     setupEx.base.sequence = 19;
     setupEx.base.priority = 5;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[3] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->crownSparkles[3] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crownSparkles[3], FALSE);
     setupEx.base.x = 177;
     setupEx.base.y = 80;
     setupEx.base.sequence = 20;
     setupEx.base.priority = 6;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[4] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->crownSparkles[4] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crownSparkles[4], FALSE);
     setupEx.base.x = 200;
     setupEx.base.y = 80;
     setupEx.base.sequence = 21;
     setupEx.base.priority = 6;
     setupEx.base.bgPriority = 1;
-    game->crownSparkles[5] = CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
-                                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
+    game->crownSparkles[5] =
+        CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
+                           game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetVisible(game->crownSparkles[5], FALSE);
     setupEx.base.x = 128;
     setupEx.base.y = 96;
@@ -2305,7 +2317,7 @@ static void XtransceiverCommGame_InitResults(CommTvtWork *sys, CtvtGame *game) {
             setupEx.base.sequence = i + 30;
         }
         game->windowBursts[i] =
-            CellActor_CreateEx(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+            CellActor_CreateEx(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                game->cellActorResource[5], &setupEx, CELL_ACTOR_SURFACE_MAIN, heapId);
         CellActor_SetVisible(game->windowBursts[i], FALSE);
     }
@@ -2656,15 +2668,15 @@ static void XtransceiverCommGame_InitGraphics(CtvtGame *game, HeapID heapId) {
     }
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    game->clactUnit = CellActorUnit_Create(64, 0, heapId);
-    CellActorUnit_UseSystemRenderer(game->clactUnit);
+    game->cellActorUnit = CellActorUnit_Create(64, 0, heapId);
+    CellActorUnit_UseSystemRenderer(game->cellActorUnit);
     game->vblankTcb = GFL_VBlankTCBAdd(XtransceiverCommGame_VBlank, game, 1);
     game->g3dActive = TRUE;
 }
 
 static void XtransceiverCommGame_FreeGraphics(CtvtGame *game) {
     GFL_TCBRemove(game->vblankTcb);
-    CellActorUnit_Delete(game->clactUnit);
+    CellActorUnit_Delete(game->cellActorUnit);
     CellActorSystem_Delete();
     XtransceiverCommGame_Free3D(game);
     XtransceiverCommGame_FreeBGs(game);
@@ -3284,7 +3296,7 @@ static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork
     setup.sequence = 1;
     setup.priority = 3;
     setup.bgPriority = 1;
-    player->icon = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+    player->icon = CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
                                     game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, game->heapId);
     CellActor_SetVisible(player->icon, FALSE);
     CellActor_SetPalette(player->icon, netId, 1);
@@ -3293,7 +3305,7 @@ static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork
     setup.sequence = 10;
     setup.priority = 1;
     setup.bgPriority = 1;
-    player->frame = CellActor_Create(game->clactUnit, game->cellActorResource[0], game->cellActorResource[2],
+    player->frame = CellActor_Create(game->cellActorUnit, game->cellActorResource[0], game->cellActorResource[2],
                                      game->cellActorResource[4], &setup, CELL_ACTOR_SURFACE_SUB, game->heapId);
     CellActor_SetVisible(player->frame, FALSE);
     tileX = x / 8;
@@ -3684,7 +3696,7 @@ static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, Xtransceiver
         setup.sequence = 12;
         setup.priority = 3;
         setup.bgPriority = 1;
-        player->icon = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+        player->icon = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                         game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, game->heapId);
         CellActor_SetVisible(player->icon, TRUE);
         CellActor_SetPalette(player->icon, player->netId, 1);
@@ -3693,7 +3705,7 @@ static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, Xtransceiver
         setup.sequence = 10;
         setup.priority = 1;
         setup.bgPriority = 1;
-        player->frame = CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+        player->frame = CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                          game->cellActorResource[5], &setup, CELL_ACTOR_SURFACE_MAIN, game->heapId);
         CellActor_SetVisible(player->frame, TRUE);
         for (i = 0; i < 3; i++) {
@@ -3703,7 +3715,7 @@ static void XtransceiverCommGamePlayer_InitResult(CommTvtWork *sys, Xtransceiver
             digitSetup.priority = 0;
             digitSetup.bgPriority = 1;
             player->digits[i] =
-                CellActor_Create(game->clactUnit, game->cellActorResource[1], game->cellActorResource[3],
+                CellActor_Create(game->cellActorUnit, game->cellActorResource[1], game->cellActorResource[3],
                                  game->cellActorResource[5], &digitSetup, CELL_ACTOR_SURFACE_MAIN, game->heapId);
             CellActor_SetAutoAnim(player->digits[i], TRUE);
             CellActor_SetAnimFrame(player->digits[i], i * 3);

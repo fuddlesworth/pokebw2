@@ -41,8 +41,8 @@ enum {
 
 typedef struct {
     FieldEffects *effects;
-    G3DResource *mdlRes;
-    G3DResource *anmRes[CUT_ANIM_COUNT];
+    G3DResource *mdlResource;
+    G3DResource *animResource[CUT_ANIM_COUNT];
     u32 unk14;
     u32 unk18;
 } FieldEffectCut;
@@ -86,10 +86,10 @@ static void FieldEffectCut_LoadResources(FieldEffectCut *effect) {
     int i;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
-    effect->mdlRes = GFL_G3DSystemReadArcToolResource(arc, 0x52);
-    GFL_G3DResourceUploadTexData(effect->mdlRes);
+    effect->mdlResource = GFL_G3DSystemReadArcToolResource(arc, 0x52);
+    GFL_G3DResourceUploadTexData(effect->mdlResource);
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, CUT_ANIM_FILE_IDS[i]);
+        effect->animResource[i] = GFL_G3DSystemReadArcToolResource(arc, CUT_ANIM_FILE_IDS[i]);
     }
 }
 
@@ -97,10 +97,10 @@ static void FieldEffectCut_FreeResources(FieldEffectCut *effect) {
     int i;
 
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        GFL_G3DResourceFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->animResource[i]);
     }
-    GFL_G3DResourceFreeTexData(effect->mdlRes);
-    GFL_G3DResourceFree(effect->mdlRes);
+    GFL_G3DResourceFreeTexData(effect->mdlResource);
+    GFL_G3DResourceFree(effect->mdlResource);
 }
 
 void FieldEffectCut_Start(FieldActor *actor, FieldEffects *effects) {
@@ -134,9 +134,9 @@ static void FieldEffectCut_Init(FieldEffectTask *task, void *data) {
 
     work->effect = params->effect;
     FieldEffects_SetObjectPosition(task, &params->pos);
-    work->mdl = GFL_G3DMdlCreate(work->effect->mdlRes, 0, work->effect->mdlRes);
+    work->mdl = GFL_G3DMdlCreate(work->effect->mdlResource, 0, work->effect->mdlResource);
     for (i = 0; i < CUT_ANIM_COUNT; i++) {
-        work->anms[i] = GFL_G3DAnimCreate(work->mdl, work->effect->anmRes[i], 0);
+        work->anms[i] = GFL_G3DAnimCreate(work->mdl, work->effect->animResource[i], 0);
     }
     work->actor = GFL_G3DActorCreate(work->mdl, work->anms, CUT_ANIM_COUNT);
     for (i = 0; i < CUT_ANIM_COUNT; i++) {

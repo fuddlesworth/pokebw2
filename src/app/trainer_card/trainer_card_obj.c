@@ -17,7 +17,7 @@ typedef struct {
     // Which of the work's resources the actor uses: the card's own (0) or the touch bar's (1)
     u8 charResource;
     u8 paletteRes;
-    u8 cellRes;
+    u8 cellResource;
     u8 bgPriority;
     u32 sequence;
 } TrainerCardObjActorDef;
@@ -64,11 +64,11 @@ void TrainerCardObj_AddActors(TrainerCardObjWork *obj) {
 #ifdef BUGFIX
         obj->actors[i] =
             CellActor_Create(obj->unit, obj->res[defs[i].charResource].chars, obj->res[defs[i].paletteRes].palette,
-                             obj->res[defs[i].cellRes].cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, obj->heapId);
+                             obj->res[defs[i].cellResource].cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, obj->heapId);
 #else
         obj->actors[i] =
             CellActor_Create(obj->unit, obj->res[defs[i].paletteRes].palette, obj->res[defs[i].charResource].chars,
-                             obj->res[defs[i].cellRes].cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, obj->heapId);
+                             obj->res[defs[i].cellResource].cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, obj->heapId);
 #endif
         CellActor_SetVisible(obj->actors[i], TRUE);
         CellActor_SetAutoAnimSpeed(obj->actors[i], FX32_ONE);

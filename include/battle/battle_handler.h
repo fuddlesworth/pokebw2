@@ -162,7 +162,7 @@ typedef struct {
     BattleFlowHitWork hitWork;
     BattleFlowReactionList reactionLists[2];
     BattleFlowDamageList damageLists[2];
-    u8 targetPos;
+    u8 targetPosition;
     u8 onceFlag;
     u8 failMessageShown;
 } BattleFlowWorkFrame;
@@ -198,7 +198,7 @@ struct BtlServerFlow {
     u8 unusedFlag;
     u8 turnCheckSequence;
     // The position of the move's one target, BATTLE_POSITION_NONE when it has several or none
-    u8 targetPos;
+    u8 targetPosition;
     HeapID heapId;
     u8 actionOrderCount;
     // The index of the action order's next entry to run

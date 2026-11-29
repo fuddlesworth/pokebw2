@@ -205,7 +205,7 @@ BOOL ScriptCommand_Message_MoneyWindowDisplay(VM *vm, FieldScriptEnv *env) {
     GameData_GetPlayerState(gameData);
     Field *field = GSYS_GetField(gsys);
     FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
-    MoneyWin *moneyWin = Field_GetMoneyWindow(field);
+    MoneyWin *moneyWindow = Field_GetMoneyWindow(field);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStringBuf(work);
@@ -214,15 +214,15 @@ BOOL ScriptCommand_Message_MoneyWindowDisplay(VM *vm, FieldScriptEnv *env) {
     StrBuf *stringBuffer = GFL_StringBufCreate(0x80, heapId);
     u32 cash = getCash(getTrainerCardDataBlkAddress(gameData));
 
-    if (moneyWin != NULL) {
-        MessageBGPrinter_DeleteMessageWindow(moneyWin);
+    if (moneyWindow != NULL) {
+        MessageBGPrinter_DeleteMessageWindow(moneyWindow);
     }
-    moneyWin = FieldMessageBG_CreateMoneyWindow(messageBGSystem, msgData, x - 9, y, 9, 2);
-    Field_SetMoneyWindow(field, moneyWin);
+    moneyWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, msgData, x - 9, y, 9, 2);
+    Field_SetMoneyWindow(field, moneyWindow);
     WordSetNumber(wordSet, 2, cash, 7, 1, TRUE);
     GFL_MessageDataLoadStringBuffer(msgData, Global10520_Text_Empty_2, text);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, text);
-    MessageBGPrinter_MessageWindowPrintString(moneyWin, 0, 0, stringBuffer);
+    MessageBGPrinter_MessageWindowPrintString(moneyWindow, 0, 0, stringBuffer);
     GFL_StringBufFree(stringBuffer);
     GFL_MessageDataFree(msgData);
     return FALSE;
@@ -233,7 +233,7 @@ BOOL ScriptCommand_Message_MoneyWindowUpdate(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(gsys);
     GameData_GetPlayerState(gameData);
     Field *field = GSYS_GetField(gsys);
-    MoneyWin *moneyWin = Field_GetMoneyWindow(field);
+    MoneyWin *moneyWindow = Field_GetMoneyWindow(field);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStringBuf(work);
@@ -244,8 +244,8 @@ BOOL ScriptCommand_Message_MoneyWindowUpdate(VM *vm, FieldScriptEnv *env) {
     WordSetNumber(wordSet, 2, getCash(getTrainerCardDataBlkAddress(gameData)), 7, 1, TRUE);
     GFL_MessageDataLoadStringBuffer(msgData, Global10520_Text_Empty_2, text);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, text);
-    MessageBGPrinter_ClearMessageWindow(moneyWin);
-    MessageBGPrinter_MessageWindowPrintString(moneyWin, 0, 0, stringBuffer);
+    MessageBGPrinter_ClearMessageWindow(moneyWindow);
+    MessageBGPrinter_MessageWindowPrintString(moneyWindow, 0, 0, stringBuffer);
     GFL_StringBufFree(stringBuffer);
     GFL_MessageDataFree(msgData);
     return FALSE;
@@ -253,10 +253,10 @@ BOOL ScriptCommand_Message_MoneyWindowUpdate(VM *vm, FieldScriptEnv *env) {
 
 BOOL ScriptCommand_Message_MoneyWindowClose(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
-    MoneyWin *moneyWin = Field_GetMoneyWindow(field);
+    MoneyWin *moneyWindow = Field_GetMoneyWindow(field);
 
-    if (moneyWin != NULL) {
-        MessageBGPrinter_DeleteMessageWindow(moneyWin);
+    if (moneyWindow != NULL) {
+        MessageBGPrinter_DeleteMessageWindow(moneyWindow);
         Field_SetMoneyWindow(field, NULL);
     }
     return FALSE;
@@ -331,11 +331,11 @@ static void ActorMessageWindow_MulVecInvCameraRot(VecFx32 *vec, G3DCamera *camer
 }
 
 static void ActorMessageWindow_GetAttachmentOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera,
-                                                   FieldCamera *camera, u8 winPos) {
+                                                   FieldCamera *camera, u8 windowPosition) {
     u32 column = 0;
     u32 half = 0;
 
-    switch (winPos) {
+    switch (windowPosition) {
     case MESSAGE_WINDOW_POSITION_TOP_LEFT:
         column = 1;
         break;
@@ -362,15 +362,15 @@ static void ActorMessageWindow_GetAttachmentOffset(const VecFx32 *pos, VecFx32 *
 }
 
 void ActorMessageWindow_GetBalloonOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera, FieldCamera *camera,
-                                         u8 winPos) {
-    ActorMessageWindow_GetAttachmentOffset(pos, offset, g3dCamera, camera, winPos);
+                                         u8 windowPosition) {
+    ActorMessageWindow_GetAttachmentOffset(pos, offset, g3dCamera, camera, windowPosition);
 }
 
 // The balloon (ACTOR_MSG_WIN_) and the side of its tail (TALKMSG_WIN_TAIL_) of a position
-void ActorMessageWindow_GetBalloonTailParams(u32 winPos, u32 *type, u32 *tail) {
+void ActorMessageWindow_GetBalloonTailParams(u32 windowPosition, u32 *type, u32 *tail) {
     *type = ACTOR_MESSAGE_WINDOW_TOP;
     *tail = TALKMSG_WINDOW_TAIL_NONE;
-    switch (winPos) {
+    switch (windowPosition) {
     case MESSAGE_WINDOW_POSITION_TOP_LEFT:
         *tail = TALKMSG_WINDOW_TAIL_BOTTOM_LEFT;
         break;
@@ -396,14 +396,14 @@ void ActorMessageWindow_GetBalloonTailParams(u32 winPos, u32 *type, u32 *tail) {
 }
 
 u8 ActorMessageWindow_CalculationWindowPositionAuto(FieldActor *player, const VecFx32 *pos) {
-    VecFx32 playerPos;
-    u8 winPos = MESSAGE_WINDOW_POSITION_BOTTOM;
+    VecFx32 playerPosition;
+    u8 windowPosition = MESSAGE_WINDOW_POSITION_BOTTOM;
 
-    CopyActorWPosition(player, &playerPos);
-    if (pos->z < playerPos.z) {
-        winPos = MESSAGE_WINDOW_POSITION_TOP;
+    CopyActorWPosition(player, &playerPosition);
+    if (pos->z < playerPosition.z) {
+        windowPosition = MESSAGE_WINDOW_POSITION_TOP;
     }
-    return winPos;
+    return windowPosition;
 }
 
 static BOOL ScriptNative_ActorMessageWindowWaitClosed(VM *vm, void *env) {
@@ -449,29 +449,29 @@ static void ActorMessageWindow_CalculationAttachmentPosition(FieldScriptEnv *env
     if (actor != NULL) {
         GetActorFaceDirection(actor);
         CopyActorWPosition(actor, &pos);
-        if (force == TRUE || pos.x != actorWork->actorPos.x || pos.y != actorWork->actorPos.y ||
-            pos.z != actorWork->actorPos.z) {
-            actorWork->actorPos = pos;
+        if (force == TRUE || pos.x != actorWork->actorPosition.x || pos.y != actorWork->actorPosition.y ||
+            pos.z != actorWork->actorPosition.z) {
+            actorWork->actorPosition = pos;
             camera = Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
             g3dCamera = FieldCamera_GetG3DCamera(camera);
-            ActorMessageWindow_GetAttachmentOffset(&actorWork->actorPos, &actorWork->offset, g3dCamera, camera,
+            ActorMessageWindow_GetAttachmentOffset(&actorWork->actorPosition, &actorWork->offset, g3dCamera, camera,
                                                    ActorMessageWindow_GetPosition(env));
         }
-        actorWork->pos.x = actorWork->actorPos.x + actorWork->offset.x;
-        actorWork->pos.y = actorWork->actorPos.y + actorWork->offset.y;
-        actorWork->pos.z = actorWork->actorPos.z + actorWork->offset.z;
+        actorWork->pos.x = actorWork->actorPosition.x + actorWork->offset.x;
+        actorWork->pos.y = actorWork->actorPosition.y + actorWork->offset.y;
+        actorWork->pos.z = actorWork->actorPosition.z + actorWork->offset.z;
     }
 }
 
 // Shows strbuf in a balloon over the actor, at pos, or where CalcWinPosAuto puts it for MESSAGE_WINDOW_POSITION_AUTO
 static BOOL SetupActorMessageWindow(FieldScriptEnv *env, StrBuf *stringBuffer, u16 actorId, u16 pos, u32 frameType) {
-    u16 winPos = pos;
+    u16 windowPosition = pos;
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     MMSys *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *player = FindFieldActor(mmSystem, ACTOR_UID_PLAYER);
     FieldActor *actor = FindFieldActor(mmSystem, actorId);
     ScriptActorWork *actorWork;
-    VecFx32 actorPos;
+    VecFx32 actorPosition;
     u32 type;
     u32 tail;
 
@@ -485,12 +485,12 @@ static BOOL SetupActorMessageWindow(FieldScriptEnv *env, StrBuf *stringBuffer, u
         MI_CpuFill8(actorWork, 0, sizeof(ScriptActorWork));
         actorWork->actorId = actorId;
         if (pos == MESSAGE_WINDOW_POSITION_AUTO) {
-            CopyActorWPosition(actor, &actorPos);
-            winPos = ActorMessageWindow_CalculationWindowPositionAuto(player, &actorPos);
+            CopyActorWPosition(actor, &actorPosition);
+            windowPosition = ActorMessageWindow_CalculationWindowPositionAuto(player, &actorPosition);
         }
-        ActorMessageWindow_GetBalloonTailParams(winPos, &type, &tail);
-        actorWork->winType = type;
-        ActorMessageWindow_SetPositionActual(env, winPos);
+        ActorMessageWindow_GetBalloonTailParams(windowPosition, &type, &tail);
+        actorWork->windowType = type;
+        ActorMessageWindow_SetPositionActual(env, windowPosition);
         ActorMessageWindow_SetPosition(env, pos);
         ActorMessageWindow_CalculationAttachmentPosition(env, TRUE);
         ActorMessageWindow_CreateWindow(env, fieldWork->messageBGSystem, type, &actorWork->pos, stringBuffer, frameType,
@@ -603,7 +603,7 @@ BOOL ScriptCommand_Message_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     u16 trainerId = ScriptReadAny(vm, env);
-    u16 msgType = ScriptReadAny(vm, env);
+    u16 messageType = ScriptReadAny(vm, env);
     u16 actorId = ScriptReadAny(vm, env);
     u16 scriptId = FieldActor_GetSCRID(ScriptWork_GetParentActor(work));
     StrBuf *stringBuffer = ScriptWork_GetMainStringBuf(work);
@@ -611,8 +611,8 @@ BOOL ScriptCommand_Message_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
     FieldPlayer *player;
     MMSys *mmSystem;
     FieldActor *playerActor;
-    VecFx32 actorPos;
-    u8 winPos;
+    VecFx32 actorPosition;
+    u8 windowPosition;
     u16 type;
 
     if (scriptId == SCRID_SPECIAL_TRAINER) {
@@ -621,7 +621,7 @@ BOOL ScriptCommand_Message_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
     if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
         return TRUE;
     }
-    TrainerMessage_Load(trainerId, msgType, stringBuffer, FieldScriptEnv_GetHeapID(env));
+    TrainerMessage_Load(trainerId, messageType, stringBuffer, FieldScriptEnv_GetHeapID(env));
     if (FindFieldActor(GetScriptEnvActorSystem(env), actorId) == NULL) {
         actorId = ACTOR_UID_PLAYER;
     }
@@ -632,16 +632,16 @@ BOOL ScriptCommand_Message_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
     player = Field_GetPlayer(fieldWork->field);
     mmSystem = GetScriptEnvActorSystem(env);
     playerActor = FieldPlayer_GetActor(player);
-    CopyActorWPosition(FindFieldActor(mmSystem, actorWork->actorId), &actorPos);
-    winPos = ActorMessageWindow_CalculationWindowPositionAuto(playerActor, &actorPos);
-    if (winPos != MESSAGE_WINDOW_POSITION_TOP) {
+    CopyActorWPosition(FindFieldActor(mmSystem, actorWork->actorId), &actorPosition);
+    windowPosition = ActorMessageWindow_CalculationWindowPositionAuto(playerActor, &actorPosition);
+    if (windowPosition != MESSAGE_WINDOW_POSITION_TOP) {
         type = ACTOR_MESSAGE_WINDOW_BOTTOM;
     }
-    actorWork->winType = type;
+    actorWork->windowType = type;
     ActorMessageWindow_CalculationAttachmentPosition(env, TRUE);
     ActorMessageWindow_CreateWindow(env, fieldWork->messageBGSystem, type, &actorWork->pos, stringBuffer,
                                     TALKMSG_WINDOW_FRAME_NORMAL, TALKMSG_WINDOW_TAIL_NONE);
-    ActorMessageWindow_SetPositionActual(env, winPos);
+    ActorMessageWindow_SetPositionActual(env, windowPosition);
     VM_SetNativeCallback(vm, ScriptNative_ActorMessageWindowWait);
     return TRUE;
 }

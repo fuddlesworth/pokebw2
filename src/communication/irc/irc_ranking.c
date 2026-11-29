@@ -149,7 +149,7 @@ typedef struct {
     s16 topRow;
     // How far the last scroll went
     s16 delta;
-    s16 prevDirection;
+    s16 previousDirection;
     s16 flag;
     // Where the BGs are scrolled to, which wraps around
     s16 offsetA;
@@ -977,31 +977,31 @@ static void IrcRankingList_VBlank(TCB *tcb, void *data) {
         if (rem == 0) {
             x = list->offsetA + rem;
             y = list->offsetB + rem;
-            list->prevDirection = list->delta;
+            list->previousDirection = list->delta;
             list->flag = 1;
-        } else if ((list->delta >= 0 && list->prevDirection >= 0) || (list->delta < 0 && list->prevDirection < 0) ||
-                   list->flag != 0) {
+        } else if ((list->delta >= 0 && list->previousDirection >= 0) ||
+                   (list->delta < 0 && list->previousDirection < 0) || list->flag != 0) {
             // The list goes on the way it went, or has just stood on a row: the way it goes now decides
             list->flag = 0;
             if (list->delta >= 0) {
                 x = list->offsetA + rem;
                 y = list->offsetB + rem;
-                list->prevDirection = 1;
+                list->previousDirection = 1;
             } else {
                 x = list->offsetA - (ROW_HEIGHT - 1 - rem);
                 y = list->offsetB - (ROW_HEIGHT - 1 - rem);
-                list->prevDirection = -1;
+                list->previousDirection = -1;
             }
         } else {
             // It has turned around within a row: the way it went before stays
-            if (list->prevDirection >= 0) {
+            if (list->previousDirection >= 0) {
                 x = list->offsetA + rem;
                 y = list->offsetB + rem;
-                list->prevDirection = 1;
+                list->previousDirection = 1;
             } else {
                 x = list->offsetA - (ROW_HEIGHT - 1 - rem);
                 y = list->offsetB - (ROW_HEIGHT - 1 - rem);
-                list->prevDirection = -1;
+                list->previousDirection = -1;
             }
         }
         GFL_BGSystemMoveBG(list->bgs[0], BG_MOVE_SET_Y, x);

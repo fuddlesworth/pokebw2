@@ -481,9 +481,9 @@ GameEventReturnCode BadgeGate_LastGateEvent(GameEvent *event, u32 *state, void *
         setup.targetCoords.pitch = 0x1dd8;
         setup.targetCoords.yaw = 0;
         setup.targetCoords.distance = 0x18d000;
-        setup.targetCoords.targetPos.x = 0x1f8000;
-        setup.targetCoords.targetPos.y = 0x6005f;
-        setup.targetCoords.targetPos.z = 0x26e000;
+        setup.targetCoords.targetPosition.x = 0x1f8000;
+        setup.targetCoords.targetPosition.y = 0x6005f;
+        setup.targetCoords.targetPosition.z = 0x26e000;
         setup.flags.animatePitch = TRUE;
         setup.flags.animateYaw = TRUE;
         setup.flags.animateTargetDistance = TRUE;

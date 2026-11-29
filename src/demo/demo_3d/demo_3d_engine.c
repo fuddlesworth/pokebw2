@@ -69,15 +69,15 @@ Demo3DEngine *Demo3DEngine_Create(Demo3DGraphic *graphic, Demo3DParam *param, He
     engine->scenes = GFL_HeapAllocate(heapId, engine->unitCount * sizeof(u16), TRUE, "demo3d_engine.c", 192);
     engine->cameraAnim = Demo3DData_LoadCamera(engine->demoId, heapId, 10);
     GFL_G3DCurveFrameSet(engine->cameraAnim, FX32_CONST(engine->scene.startFrame));
-    engine->g3dMgr = GFL_G3DManagerCreate(engine->unitCount * 6, engine->unitCount * 6, heapId);
+    engine->g3dManager = GFL_G3DManagerCreate(engine->unitCount * 6, engine->unitCount * 6, heapId);
     sceneSetup = Demo3DData_CreateSceneSetup(heapId);
     for (i = 0; i < engine->unitCount; i++) {
         Demo3DData_SetSceneSetup(sceneSetup, &engine->scene, i);
-        engine->scenes[i] = GFL_G3DManagerNewScene(engine->g3dMgr, sceneSetup);
+        engine->scenes[i] = GFL_G3DManagerNewScene(engine->g3dManager, sceneSetup);
     }
     Demo3DData_FreeSceneSetup(sceneSetup);
     for (i = 0; i < engine->unitCount; i++) {
-        G3DActor *actor = GFL_G3DManagerGetActor(engine->g3dMgr, engine->scenes[i]);
+        G3DActor *actor = GFL_G3DManagerGetActor(engine->g3dManager, engine->scenes[i]);
         int count = GFL_G3DActorGetAnimCount(actor);
 
         for (j = 0; j < count; j++) {
@@ -102,9 +102,9 @@ void Demo3DEngine_Free(Demo3DEngine *engine) {
     }
     GFL_G3DCurveFree(engine->cameraAnim);
     for (i = 0; i < engine->unitCount; i++) {
-        GFL_G3DManagerDeleteScene(engine->g3dMgr, engine->scenes[i]);
+        GFL_G3DManagerDeleteScene(engine->g3dManager, engine->scenes[i]);
     }
-    GFL_G3DManagerFree(engine->g3dMgr);
+    GFL_G3DManagerFree(engine->g3dManager);
     GFL_HeapFree(engine->scenes);
     GFL_HeapFree(engine);
 }
@@ -140,7 +140,7 @@ BOOL Demo3DEngine_Main(Demo3DEngine *engine, u32 droppedFrames) {
     for (i = 0; i < engine->unitCount; i++) {
         int count;
 
-        actor = GFL_G3DManagerGetActor(engine->g3dMgr, engine->scenes[i]);
+        actor = GFL_G3DManagerGetActor(engine->g3dManager, engine->scenes[i]);
         count = GFL_G3DActorGetAnimCount(actor);
         for (j = 0; j < count; j++) {
             GFL_G3DActorStepAnimFrameLoop(actor, j, step);
@@ -152,7 +152,7 @@ BOOL Demo3DEngine_Main(Demo3DEngine *engine, u32 droppedFrames) {
     GFL_G3DCameraFlush(engine->camera);
     Demo3DGraphic_Begin3D(engine->graphic);
     for (i = 0; i < engine->unitCount; i++) {
-        GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(engine->g3dMgr, engine->scenes[i]), &engine->srt);
+        GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(engine->g3dManager, engine->scenes[i]), &engine->srt);
     }
     Demo3DGraphic_End3D(engine->graphic);
     if (engine->dual3D) {

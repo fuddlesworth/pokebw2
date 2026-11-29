@@ -29,8 +29,8 @@ enum {
 // Where a balloon over an actor goes: the offset and window position of a MSG_WIN_POS_, and the position away from
 // where the player stands
 void ActorMessageWindow_GetBalloonOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera, FieldCamera *camera,
-                                         u8 winPos);
-void ActorMessageWindow_GetBalloonTailParams(u32 winPos, u32 *type, u32 *tail);
+                                         u8 windowPosition);
+void ActorMessageWindow_GetBalloonTailParams(u32 windowPosition, u32 *type, u32 *tail);
 u8 ActorMessageWindow_CalculationWindowPositionAuto(FieldActor *player, const VecFx32 *pos);
 // Show a message, and have the script wait for it
 BOOL CallFieldActorMessageDisplayStringBuf(VM *vm, FieldScriptEnv *env, StrBuf *message, u16 actorId, u16 pos,

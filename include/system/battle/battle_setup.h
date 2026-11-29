@@ -207,7 +207,7 @@ struct BtlSetup {
     u8 playerFaintedCount;
     u8 usedMoveKindCount;
     // Set when a link battle's check of the commands found an error (SetCommandCheckError)
-    u8 cmdCheckError : 1;
+    u8 commandCheckError : 1;
     // Whether a played recording was read to its end on every client (BattleMain_IsRecordReadComplete)
     u8 recordReadComplete : 1;
     // Shows the other players' names as the hidden trainer name

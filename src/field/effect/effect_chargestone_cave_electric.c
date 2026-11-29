@@ -15,8 +15,8 @@
 
 typedef struct {
     FieldEffects *effects;
-    G3DResource *mdlRes[D06ELECTRIC_MDL_COUNT];
-    G3DResource *anmRes[D06ELECTRIC_ANIM_COUNT];
+    G3DResource *mdlResource[D06ELECTRIC_MDL_COUNT];
+    G3DResource *animResource[D06ELECTRIC_ANIM_COUNT];
     G3DAnimation *anm;
     G3DModel *mdl;
     G3DActor *actor;
@@ -102,14 +102,14 @@ static void D06Electric_LoadResources(FieldEffectD06Electric *effect) {
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
     for (i = 0; i < D06ELECTRIC_MDL_COUNT; i++) {
-        effect->mdlRes[i] = GFL_G3DSystemReadArcToolResource(arc, mdlIds[i]);
-        GFL_G3DResourceUploadTexData(effect->mdlRes[i]);
+        effect->mdlResource[i] = GFL_G3DSystemReadArcToolResource(arc, mdlIds[i]);
+        GFL_G3DResourceUploadTexData(effect->mdlResource[i]);
     }
     for (i = 0; i < D06ELECTRIC_ANIM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, animIds[i]);
+        effect->animResource[i] = GFL_G3DSystemReadArcToolResource(arc, animIds[i]);
     }
-    effect->mdl = GFL_G3DMdlCreate(effect->mdlRes[0], 0, effect->mdlRes[0]);
-    effect->anm = GFL_G3DAnimCreate(effect->mdl, effect->anmRes[0], 0);
+    effect->mdl = GFL_G3DMdlCreate(effect->mdlResource[0], 0, effect->mdlResource[0]);
+    effect->anm = GFL_G3DAnimCreate(effect->mdl, effect->animResource[0], 0);
     effect->actor = GFL_G3DActorCreate(effect->mdl, &effect->anm, 1);
     GFL_G3DActorBindAnim(effect->actor, 0);
 }
@@ -121,11 +121,11 @@ static void D06Electric_FreeResources(FieldEffectD06Electric *effect) {
     GFL_G3DActorFree(effect->actor);
     GFL_G3DMdlFree(effect->mdl);
     for (i = 0; i < D06ELECTRIC_MDL_COUNT; i++) {
-        GFL_G3DResourceFreeTexData(effect->mdlRes[i]);
-        GFL_G3DResourceFree(effect->mdlRes[i]);
+        GFL_G3DResourceFreeTexData(effect->mdlResource[i]);
+        GFL_G3DResourceFree(effect->mdlResource[i]);
     }
     for (i = 0; i < D06ELECTRIC_ANIM_COUNT; i++) {
-        GFL_G3DResourceFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->animResource[i]);
     }
 }
 
@@ -234,13 +234,13 @@ static void StoneTask_Init(FieldEffectTask *task, void *work) {
 
     *(StoneTaskParams *)stoneTask = *params;
     FieldEffects_SetObjectPosition(task, &stoneTask->pos);
-    stoneTask->stoneMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlRes[1], 0, stoneTask->effect->mdlRes[1]);
-    stoneTask->anms[0] = GFL_G3DAnimCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[1], 0);
-    stoneTask->anms[1] = GFL_G3DAnimCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[2], 0);
+    stoneTask->stoneMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlResource[1], 0, stoneTask->effect->mdlResource[1]);
+    stoneTask->anms[0] = GFL_G3DAnimCreate(stoneTask->stoneMdl, stoneTask->effect->animResource[1], 0);
+    stoneTask->anms[1] = GFL_G3DAnimCreate(stoneTask->stoneMdl, stoneTask->effect->animResource[2], 0);
     stoneTask->stoneActor = GFL_G3DActorCreate(stoneTask->stoneMdl, stoneTask->anms, 2);
     GFL_G3DActorBindAnim(stoneTask->stoneActor, 0);
     GFL_G3DActorBindAnim(stoneTask->stoneActor, 1);
-    stoneTask->glowMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlRes[3], 0, stoneTask->effect->mdlRes[3]);
+    stoneTask->glowMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlResource[3], 0, stoneTask->effect->mdlResource[3]);
     stoneTask->glowActor = GFL_G3DActorCreate(stoneTask->glowMdl, NULL, 0);
 }
 
@@ -315,9 +315,9 @@ static void MarkTask_Init(FieldEffectTask *task, void *work) {
 
     *(SparkTaskParams *)markTask = *params;
     FieldEffects_SetObjectPosition(task, &markTask->pos);
-    markTask->mdl = GFL_G3DMdlCreate(markTask->effect->mdlRes[2], 0, markTask->effect->mdlRes[2]);
-    markTask->anms[0] = GFL_G3DAnimCreate(markTask->mdl, markTask->effect->anmRes[3], 0);
-    markTask->anms[1] = GFL_G3DAnimCreate(markTask->mdl, markTask->effect->anmRes[4], 0);
+    markTask->mdl = GFL_G3DMdlCreate(markTask->effect->mdlResource[2], 0, markTask->effect->mdlResource[2]);
+    markTask->anms[0] = GFL_G3DAnimCreate(markTask->mdl, markTask->effect->animResource[3], 0);
+    markTask->anms[1] = GFL_G3DAnimCreate(markTask->mdl, markTask->effect->animResource[4], 0);
     markTask->actor = GFL_G3DActorCreate(markTask->mdl, markTask->anms, 2);
     GFL_G3DActorBindAnim(markTask->actor, 0);
     GFL_G3DActorBindAnim(markTask->actor, 1);

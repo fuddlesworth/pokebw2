@@ -88,9 +88,9 @@ BOOL MailView_Load(MailSystemWork *work) {
 }
 
 static void MailView_InitFade(MailSystemWork *work) {
-    PaletteFade_BlendBuffer(work->palFade, 0, 0, 0x70, 16, 0);
-    PaletteFade_SetTransferAll(work->palFade, TRUE);
-    PaletteFade_Transfer(work->palFade);
+    PaletteFade_BlendBuffer(work->paletteFade, 0, 0, 0x70, 16, 0);
+    PaletteFade_SetTransferAll(work->paletteFade, TRUE);
+    PaletteFade_Transfer(work->paletteFade);
     work->blinkLevel = 0;
     work->blinkFalling = 0;
     work->tcbBuffer = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(3), FALSE, "mailview.c", 0x4fd);
@@ -190,14 +190,14 @@ static void MailView_LoadGraphics(MailSystemWork *work) {
     loadBGScreenToVramByFileNoReserveNegAlign(arc, screenFile, 4, 0, screenSize, TRUE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, design, PALTYPE_SUB_BG, 0, 0, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0xa0, 0x20, work->heapId);
-    work->palFade = PaletteFade_Create(work->heapId);
-    PaletteFade_AllocBuffer(work->palFade, 0, 0xe0, work->heapId);
-    PaletteFade_LoadArcNCLR(work->palFade, arc, design, work->heapId, 0, 0x60, 0);
-    PaletteFade_LoadNCLR(work->palFade, ARCID_FONT, 7, work->heapId, 0, 0x20, 0x30);
-    PaletteFade_LoadNCLR(work->palFade, ARCID_FONT, 5, work->heapId, 0, 0x20, 0x50);
-    PaletteFade_LoadNCLR(work->palFade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), work->heapId, 0, 0x20,
+    work->paletteFade = PaletteFade_Create(work->heapId);
+    PaletteFade_AllocBuffer(work->paletteFade, 0, 0xe0, work->heapId);
+    PaletteFade_LoadArcNCLR(work->paletteFade, arc, design, work->heapId, 0, 0x60, 0);
+    PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 7, work->heapId, 0, 0x20, 0x30);
+    PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 5, work->heapId, 0, 0x20, 0x50);
+    PaletteFade_LoadNCLR(work->paletteFade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), work->heapId, 0, 0x20,
                          0x40);
-    PaletteFade_LoadNCLR(work->palFade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(1), work->heapId, 0, 0x20,
+    PaletteFade_LoadNCLR(work->paletteFade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(1), work->heapId, 0, 0x20,
                          0x60);
     GFL_TextRndResetColorIndexLUT();
     GFL_ArcToolFree(arc);
@@ -217,9 +217,9 @@ static void MailView_LoadGraphics(MailSystemWork *work) {
 }
 
 static void MailView_ExitFade(MailSystemWork *work) {
-    PaletteFade_FreeBuffer(work->palFade, 0);
-    PaletteFade_Free(work->palFade);
-    work->palFade = NULL;
+    PaletteFade_FreeBuffer(work->paletteFade, 0);
+    PaletteFade_Free(work->paletteFade);
+    work->paletteFade = NULL;
     GFL_TCBRemove(work->blinkTask);
     GFL_TCBManagerDelete(work->tcbMgr);
     GFL_HeapFree(work->tcbBuffer);

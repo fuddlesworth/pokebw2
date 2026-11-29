@@ -35,7 +35,7 @@ typedef struct {
 
 typedef struct {
     FieldEffectLeaves *effect;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
     u16 objIdx;
     u16 dir;
 } LeavesTask;
@@ -92,14 +92,14 @@ void FieldEffectLeaves_Delete(FieldEffects *effects, void *data) {
 
 static void FieldEffectLeaves_LoadResource(FieldEffectLeaves *effect) {
     FieldG3DObjResourceRequest request;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(effect->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(effect->effects);
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 0x60);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 0x84);
-    effect->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    effect->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 }
 
 static void FieldEffectLeaves_FreeResource(FieldEffectLeaves *effect) {
@@ -132,28 +132,28 @@ static void FieldEffectLeaves_Init(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
     LeavesTaskParams *params = FieldEffects_GetObjectParam(task);
     FieldEffectLeaves *effect = params->effect;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
 
     leavesTask->effect = effect;
-    objSys = FieldEffects_GetFieldMapData(effect->effects);
+    objSystem = FieldEffects_GetFieldMapData(effect->effects);
     leavesTask->dir = params->dir;
-    leavesTask->objSys = objSys;
+    leavesTask->objSystem = objSystem;
     FieldEffects_SetObjectPosition(task, &params->pos);
-    leavesTask->objIdx = FieldG3DObjSystem_AddObj(objSys, leavesTask->effect->resourceGroup, 0, &params->pos);
-    FieldG3DObjSystem_SetObjectManualDraw(objSys, leavesTask->objIdx, TRUE);
+    leavesTask->objIdx = FieldG3DObjSystem_AddObj(objSystem, leavesTask->effect->resourceGroup, 0, &params->pos);
+    FieldG3DObjSystem_SetObjectManualDraw(objSystem, leavesTask->objIdx, TRUE);
 }
 
 static void FieldEffectLeaves_Exit(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
 
-    FieldG3DObjSystem_FreeObj(leavesTask->objSys, leavesTask->objIdx);
+    FieldG3DObjSystem_FreeObj(leavesTask->objSystem, leavesTask->objIdx);
 }
 
 // End when the animation does
 static void FieldEffectLeaves_Update(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
 
-    if (!FieldG3DObjSystem_StepObjAnim(leavesTask->objSys, leavesTask->objIdx, FX32_ONE)) {
+    if (!FieldG3DObjSystem_StepObjAnim(leavesTask->objSystem, leavesTask->objIdx, FX32_ONE)) {
         FieldEffects_DeleteObject(task);
     }
 }
@@ -162,11 +162,11 @@ static void FieldEffectLeaves_Draw(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
     u16 rotations[4][3] = { { 0, 0xc000, 0 }, { 0, 0x4000, 0 }, { 0, 0, 0 }, { 0, 0x8000, 0 } };
     u16 *rot = rotations[leavesTask->dir];
-    SRTMatrix *srt = FieldG3DObjSystem_GetObjTransform(leavesTask->objSys, leavesTask->objIdx);
+    SRTMatrix *srt = FieldG3DObjSystem_GetObjTransform(leavesTask->objSystem, leavesTask->objIdx);
 
     MAT3_RotationEulerZYX(rot[0], rot[1], rot[2], &srt->rotation);
     FieldEffects_GetObjectPosition(task, &srt->translation);
-    FieldG3DObjSystem_DrawObj(leavesTask->objSys, leavesTask->objIdx);
+    FieldG3DObjSystem_DrawObj(leavesTask->objSystem, leavesTask->objIdx);
 }
 
 BOOL ScriptCommand_FieldEffectLeaves_CallLeafPileStuck(VM *vm, FieldScriptEnv *env) {

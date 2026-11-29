@@ -236,7 +236,7 @@ typedef struct {
     EventWork *eventWork;
     KeyInfoSave *keyInfo;
     TCB *vblankTask;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *actors[ACTOR_COUNT];
     u32 chars[OBJ_RESOURCE_COUNT];
     u32 palettes[OBJ_RESOURCE_COUNT];
@@ -1364,23 +1364,23 @@ static void StartMenu_InitObj(StartMenuWork *wk) {
     wk->palettes[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadPltt(arc, 15, 1, 0x20, HEAPID_STARTMENU);
     wk->cellAnims[OBJ_RESOURCE_KEYS] = CellActorSystem_LoadCellAnims(arc, 16, 17, HEAPID_STARTMENU);
     GFL_ArcToolFree(arc);
-    wk->clactUnit = CellActorUnit_Create(ACTOR_COUNT, 0, HEAPID_STARTMENU);
+    wk->cellActorUnit = CellActorUnit_Create(ACTOR_COUNT, 0, HEAPID_STARTMENU);
     wk->actors[ACTOR_PLAYER] =
-        CellActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_PLAYER], wk->palettes[OBJ_RESOURCE_PLAYER],
+        CellActor_Create(wk->cellActorUnit, wk->chars[OBJ_RESOURCE_PLAYER], wk->palettes[OBJ_RESOURCE_PLAYER],
                          wk->cellAnims[OBJ_RESOURCE_PLAYER], &sPlayerActorSetup, 1, HEAPID_STARTMENU);
     CellActor_SetVisible(wk->actors[ACTOR_PLAYER], FALSE);
     for (i = 0; i <= 3; i++) {
-        wk->actors[i] = CellActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_NEW], wk->palettes[OBJ_RESOURCE_NEW],
+        wk->actors[i] = CellActor_Create(wk->cellActorUnit, wk->chars[OBJ_RESOURCE_NEW], wk->palettes[OBJ_RESOURCE_NEW],
                                          wk->cellAnims[OBJ_RESOURCE_NEW], &sNewActorSetup, 0, HEAPID_STARTMENU);
         CellActor_SetAutoAnim(wk->actors[i], TRUE);
         CellActor_SetVisible(wk->actors[i], FALSE);
     }
-    wk->actors[ACTOR_WFC_SETTINGS] =
-        CellActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_WFC_SETTINGS], wk->palettes[OBJ_RESOURCE_WFC_SETTINGS],
-                         wk->cellAnims[OBJ_RESOURCE_WFC_SETTINGS], &sWFCSettingsActorSetup, 0, HEAPID_STARTMENU);
+    wk->actors[ACTOR_WFC_SETTINGS] = CellActor_Create(
+        wk->cellActorUnit, wk->chars[OBJ_RESOURCE_WFC_SETTINGS], wk->palettes[OBJ_RESOURCE_WFC_SETTINGS],
+        wk->cellAnims[OBJ_RESOURCE_WFC_SETTINGS], &sWFCSettingsActorSetup, 0, HEAPID_STARTMENU);
     for (i = ACTOR_KEYS; i <= ACTOR_KEYS + 2; i++) {
         wk->actors[i] =
-            CellActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_KEYS], wk->palettes[OBJ_RESOURCE_KEYS],
+            CellActor_Create(wk->cellActorUnit, wk->chars[OBJ_RESOURCE_KEYS], wk->palettes[OBJ_RESOURCE_KEYS],
                              wk->cellAnims[OBJ_RESOURCE_KEYS], &sKeyActorSetups[i - ACTOR_KEYS], 1, HEAPID_STARTMENU);
         CellActor_SetVisible(wk->actors[i], FALSE);
     }
@@ -1394,7 +1394,7 @@ static void StartMenu_FreeObj(StartMenuWork *wk) {
     for (i = 0; i < ACTOR_COUNT; i++) {
         CellActor_Delete(wk->actors[i]);
     }
-    CellActorUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
     for (i = 0; i < OBJ_RESOURCE_COUNT; i++) {
         CellActorSystem_FreeChars(wk->chars[i]);
     }

@@ -189,7 +189,7 @@ struct MailBoxView {
     u32 yesNoIndex;
     u32 padding1E4;
     u32 padding1E8;
-    CellActorUnit *clActUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *actors[MAILBOX_ACTOR_COUNT];
     u32 chars[8];
     u32 palettes[8];

@@ -776,12 +776,12 @@ BOOL CellActor_IsVisible(CellActor *actor) {
 
 void CellActor_SetSurfacePosition(CellActor *actor, const CellActorPosition *pos, u16 surface) {
     CellActorPosition offset;
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
     CellActor_GetSurfaceOffset(actor, surface, &offset);
-    actorPos.x = pos->x + offset.x;
-    actorPos.y = pos->y + offset.y;
-    CellActor_SetPosition(actor, &actorPos);
+    actorPosition.x = pos->x + offset.x;
+    actorPosition.y = pos->y + offset.y;
+    CellActor_SetPosition(actor, &actorPosition);
 }
 
 void CellActor_GetSurfacePosition(CellActor *actor, CellActorPosition *pos, u16 surface) {

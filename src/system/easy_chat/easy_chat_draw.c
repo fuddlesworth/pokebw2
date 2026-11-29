@@ -331,14 +331,14 @@ static CellActor *EasyChatDrawResource_CreateIcon(EasyChatDrawResource *res, Hea
 static void EasyChatDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word,
                                  const EasyChatDrawPosition *offset) {
     EasyChatDrawPosition pos;
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
     u8 bg;
 
     EasyChatDraw_GetIconPosition(window, width, lines, offset, &pos);
-    actorPos.x = pos.x;
-    actorPos.y = pos.y;
+    actorPosition.x = pos.x;
+    actorPosition.y = pos.y;
     bg = BmpWindow_GetBGIndex(window);
-    CellActor_SetSurfacePosition(icon, &actorPos, EasyChatDraw_GetSurface(bg));
+    CellActor_SetSurfacePosition(icon, &actorPosition, EasyChatDraw_GetSurface(bg));
     CellActor_SetBgPriority(icon, GFL_BGSystemGetBGPriority(bg));
     CellActor_SetSequence(icon, word - 1);
 }

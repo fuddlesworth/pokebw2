@@ -218,7 +218,7 @@ typedef struct BeaconViewWork {
     GameData *gameData;
     Field *field;
     FieldSubscreen *parent;
-    FieldDispControl *dispControl;
+    FieldDispControl *displayControl;
     TrainerCardSave *trainerCard;
     BagSave *bag;
     GameCommSys *commSystem;

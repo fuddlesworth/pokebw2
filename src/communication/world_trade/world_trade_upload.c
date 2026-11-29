@@ -169,7 +169,8 @@ static int Upload_SubSequenceServerTradeCheckEnd(WorldTradeWork *wk);
 static int Upload_SubSequenceServerDownload(WorldTradeWork *wk);
 static int Upload_SubSequenceServerDownloadResult(WorldTradeWork *wk);
 static void Upload_ReturnProcess(WorldTradeWork *wk);
-static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received, Dpw_Tr_Data *trData, PartyPkm *sent);
+static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received, Dpw_Tr_Data *trainerData,
+                                         PartyPkm *sent);
 static int Upload_SubSequenceCancel(WorldTradeWork *wk);
 static int Upload_SubSequenceCancelWait(WorldTradeWork *wk);
 static int Upload_SubSequenceServerServiceEnd(WorldTradeWork *wk);
@@ -203,8 +204,8 @@ static void Upload_DownloadPokemonDataAdd(WorldTradeWork *wk, PartyPkm *pkm, int
 static void Upload_ExchangePokemonDataAdd(WorldTradeWork *wk, PartyPkm *pkm, Dpw_Tr_Data *upload, Dpw_Tr_Data *exchange,
                                           int boxNumber);
 static void Upload_TradeDateUpDate(WorldTradeData *data, int type);
-static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *trData);
-static int Upload_MyPokemonPocketFullCheck(WorldTradeWork *wk, Dpw_Tr_Data *trData);
+static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *trainerData);
+static int Upload_MyPokemonPocketFullCheck(WorldTradeWork *wk, Dpw_Tr_Data *trainerData);
 static void Upload_SetSaveNextSequence(WorldTradeWork *wk, u16 nextSequence1st, u16 nextSequence2nd);
 static BOOL Upload_DuplicateCheck(WorldTradeWork *wk);
 static void Upload_ReplaceBadName(PartyPkm *pkm, HeapID heapId);
@@ -1089,7 +1090,8 @@ static void Upload_ReturnProcess(WorldTradeWork *wk) {
     }
 }
 
-static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received, Dpw_Tr_Data *trData, PartyPkm *sent) {
+static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received, Dpw_Tr_Data *trainerData,
+                                         PartyPkm *sent) {
     PlayerInfo *partner;
     PlayerInfo *visitorInfo;
     GameData *gameData;
@@ -1100,27 +1102,27 @@ static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received,
     BOOL otherColor;
 
     RecordAddOne(wk->param->record, 0x10);
-    Misc_AddMetTrainer(getHollow_RivalData(wk->param->savedata), trData->trainerID);
+    Misc_AddMetTrainer(getHollow_RivalData(wk->param->savedata), trainerData->trainerID);
 
-    partner = WorldTrade_MakePartnerStatus(trData);
+    partner = WorldTrade_MakePartnerStatus(trainerData);
     PalettePadFriendList_AddPlayer(getPalettePadFriendListAddress(wk->param->savedata), partner);
     GFL_HeapFree(partner);
 
-    visitorInfo = WorldTrade_MakePartnerStatus(trData);
+    visitorInfo = WorldTrade_MakePartnerStatus(trainerData);
     MI_CpuFill8(&visitor, 0, sizeof(UnityTowerVisitor));
     PlayerInfo_Copy(visitorInfo, &visitor.info);
-    visitor.sentSpecies =
-        sent != NULL ? (u16)PokemonParty_GetParam(sent, PKM_PARAM_SPECIES, NULL) : (u16)trData->postSimple.characterNo;
+    visitor.sentSpecies = sent != NULL ? (u16)PokemonParty_GetParam(sent, PKM_PARAM_SPECIES, NULL)
+                                       : (u16)trainerData->postSimple.characterNo;
     otherColor = FALSE;
     visitor.receivedSpecies = PokemonParty_GetParam(received, PKM_PARAM_SPECIES, NULL);
-    visitor.hobby = trData->hobby;
-    visitor.ratingLevel = trData->ratingLevel;
-    visitor.countryCount = trData->countryCount;
+    visitor.hobby = trainerData->hobby;
+    visitor.ratingLevel = trainerData->ratingLevel;
+    visitor.countryCount = trainerData->countryCount;
     UnityTowerSurvey_RegisterTrade(wk->param->wifihistory, &visitor);
     GFL_HeapFree(visitorInfo);
 
     gameData = GSYS_GetGameData(wk->param->gsys);
-    avenuePartner = WorldTrade_MakePartnerStatus(trData);
+    avenuePartner = WorldTrade_MakePartnerStatus(trainerData);
     joinAvenue = SaveControl_GetJoinAvenue(wk->param->savedata);
     entry = JoinAvenueEntry_Create(HEAPID_TAIL(HEAPID_WORLDTRADE));
     JoinAvenueEntry_Init(entry, avenuePartner, PokemonParty_GetParam(received, PKM_PARAM_SPECIES, NULL), 6);
@@ -1129,7 +1131,7 @@ static void Upload_MakeTradeExchangeInfo(WorldTradeWork *wk, PartyPkm *received,
     GFL_HeapFree(avenuePartner);
 
     // A trade with the other color earns a medal
-    if (trData->versionCode == OTHER_COLOR || trData->versionCode == OTHER_COLOR_2) {
+    if (trainerData->versionCode == OTHER_COLOR || trainerData->versionCode == OTHER_COLOR_2) {
         otherColor = TRUE;
     }
     if (otherColor) {
@@ -1591,9 +1593,9 @@ static void Upload_TradeDateUpDate(WorldTradeData *data, int type) {
     }
 }
 
-static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *trData) {
-    u8 region = trData->localCode;
-    u8 country = trData->countryCode;
+static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *trainerData) {
+    u8 region = trainerData->localCode;
+    u8 country = trainerData->countryCode;
 
     if (!UnityTower_GetRegionState(save, country, region)) {
         UnityTower_SetRegionState(save, country, region, UNITY_TOWER_REGION_TODAY);
@@ -1601,8 +1603,8 @@ static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *t
 }
 
 // Whether the Pokémon received has no room: 2 for a Pokémon with mail and a full party, 1 for full boxes and party
-static int Upload_MyPokemonPocketFullCheck(WorldTradeWork *wk, Dpw_Tr_Data *trData) {
-    if (WorldTrade_PokemonMailCheck((PartyPkm *)trData->postData) &&
+static int Upload_MyPokemonPocketFullCheck(WorldTradeWork *wk, Dpw_Tr_Data *trainerData) {
+    if (WorldTrade_PokemonMailCheck((PartyPkm *)trainerData->postData) &&
         PokemonParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
         return UPLOAD_STORAGE_MAIL_PARTY_FULL;
     }

@@ -23,7 +23,7 @@ typedef struct {
     BOOL dual3D;
     fx32 frameStep;
     G3DCurve *cameraAnim;
-    G3DManager *g3dMgr;
+    G3DManager *g3dManager;
     G3DCamera *camera;
     fx32 fovySin;
     fx32 fovyCos;

@@ -176,7 +176,7 @@ struct BSubwayScrWork {
     u8 nameInputEncounterWork[0x58];
     IrcBattleMatchParam ircMatchParam;
     PokeParty *allocatedBuffer;
-    BtlSetup *btlSetup;
+    BtlSetup *battleSetup;
     BattleRecordSelectParam ov306Param;
     // BattleRecord_FinishAndSaveSlot's steps
     u16 videoSequence;
@@ -201,13 +201,14 @@ void BattleInst_MakeParty(PokeParty *party, const BSubwayPokemon *pkms, u16 leve
 // is 0, the IVs and, when rentalItem is set, the rental item of the index. Returns the personality
 u32 BattleInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32 pid, u8 iv, u8 index,
                               BOOL rentalItem, HeapID heapId);
-void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 msgFile, HeapID heapId);
+void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 messageFile, HeapID heapId);
 // Overlay 12's event_bsubway.c
 // The party screen for picking the Pokémon to enter, from the rental party when rental is set
 GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScrWork *bsw, GameSystem *gsys, u8 rental);
 GameEvent *EventBSubwayBattle_Create(BSubwayScrWork *bsw, GameSystem *gsys, Field *field);
 // The message of a trainer of the train in a balloon over the actor
-GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId, u8 winPos);
+GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId,
+                                             u8 windowPosition);
 GameEvent *EventBSubwayRecords_Create(GameSystem *gsys);
 // The message of a saved leader in a balloon over the actor
 GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 actorId);

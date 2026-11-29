@@ -71,7 +71,7 @@ struct LocalTvtFace {
     u8 unk5;
     u8 frameTimer;
     u8 nameWidth;
-    u16 nameMsg;
+    u16 nameMessage;
     u16 object;
     u32 state;
     NNSG2dCharacterData *charData;
@@ -411,7 +411,7 @@ static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *chara, const Lo
     face->person = setup->person;
     face->background = setup->background;
     face->object = setup->object;
-    face->nameMsg = setup->nameMsg;
+    face->nameMessage = setup->nameMessage;
     face->frame = 0;
     face->unk5 = 0;
     face->namePending = FALSE;
@@ -630,8 +630,8 @@ static void LocalXtransceiverFace_CreateName(LocalTvtFace *face, LocalTvtChara *
     messageId = face->person;
     font = LocalXtransceiverMessage_GetFont(chara->setup.message);
     queue = LocalXtransceiverMessage_GetPrintQueue(chara->setup.message);
-    if (face->nameMsg != LOCAL_XTRANSCEIVER_NAME_DEFAULT) {
-        messageId = face->nameMsg;
+    if (face->nameMessage != LOCAL_XTRANSCEIVER_NAME_DEFAULT) {
+        messageId = face->nameMessage;
     }
     name = GFL_MessageDataLoadStringBufferNew(chara->nameMessageData, messageId);
     // The names of the player and the rival are words of their messages

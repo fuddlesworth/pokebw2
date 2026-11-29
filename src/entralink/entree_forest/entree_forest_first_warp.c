@@ -13,7 +13,7 @@ static const VecFx32 sWarpPosition = { FX32_CONST(248), 0, FX32_CONST(376) };
 
 GameEvent *CheckEntralinkForestFirstWarpEvent(Field *field, GameSystem *gsys, FieldPlayer *player) {
     u16 zoneId;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 warpPosition;
     s32 i;
     fx32 startX;
@@ -23,18 +23,18 @@ GameEvent *CheckEntralinkForestFirstWarpEvent(Field *field, GameSystem *gsys, Fi
     if (!IsZoneEntralinkHub(zoneId)) {
         return NULL;
     }
-    FieldPlayer_GetWPosition(player, &playerPos);
+    FieldPlayer_GetWPosition(player, &playerPosition);
     for (i = 0; i < 3; i++) {
-        if (playerPos.x >= (0x7e << 14) + (i << 22) && playerPos.x <= (0x7e << 14) + (i << 22) &&
-            playerPos.z >= (0xb2 << 14) && playerPos.z <= (0xb2 << 14)) {
+        if (playerPosition.x >= (0x7e << 14) + (i << 22) && playerPosition.x <= (0x7e << 14) + (i << 22) &&
+            playerPosition.z >= (0xb2 << 14) && playerPosition.z <= (0xb2 << 14)) {
             return EventScriptCall_Create(gsys, 0xe, NULL, Field_GetHeapID(field));
         }
     }
     startX = (0x7e << 14);
     for (i = 0; i < 3; i++, startX += (1 << 22)) {
-        if (playerPos.x >= startX && playerPos.x < startX + (2 << 16) && playerPos.z == (0x56 << 14)) {
+        if (playerPosition.x >= startX && playerPosition.x < startX + (2 << 16) && playerPosition.z == (0x56 << 14)) {
             warpPosition = sWarpPosition;
-            warpPosition.x += playerPos.x - startX;
+            warpPosition.x += playerPosition.x - startX;
             return EventEntreeForestWarp_Create(gsys, 1, &warpPosition, 0, 4);
         }
     }

@@ -28,7 +28,7 @@
 struct BrMsgWin {
     PrintWindow print;
     PrintQueue *que;
-    BmpWin *bmpwin;
+    BmpWin *bmpWindow;
     StrBuf *str;
     u16 clear_color;
     u16 frame;
@@ -46,7 +46,7 @@ struct BrList {
     BattleRecorderListParam param;
     // The scroll arrows, then the sidebar's arrows
     CellActor *cellActorWork[4];
-    BmpWin *bmpwin;
+    BmpWin *bmpWindow;
     // Set to 0 and never read
     u16 unused3C;
     u16 list_max;
@@ -244,16 +244,16 @@ BrMsgWin *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8
     p_work->que = que;
     p_work->frame = frame;
     p_work->str = GFL_StringBufCreate(255, heapId);
-    p_work->bmpwin = BmpWindow_CreateDynamic(frame, x, y, w, h, plt, TRUE);
-    PrintWindow_Init(&p_work->print, p_work->bmpwin);
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpwin), p_work->clear_color);
-    BmpWindow_TransferNow(p_work->bmpwin);
+    p_work->bmpWindow = BmpWindow_CreateDynamic(frame, x, y, w, h, plt, TRUE);
+    PrintWindow_Init(&p_work->print, p_work->bmpWindow);
+    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), p_work->clear_color);
+    BmpWindow_TransferNow(p_work->bmpWindow);
     return p_work;
 }
 
 void BattleRecorderMessageWindow_Exit(BrMsgWin *p_work) {
-    BmpWindow_ClearScreen(p_work->bmpwin);
-    BmpWindow_Free(p_work->bmpwin);
+    BmpWindow_ClearScreen(p_work->bmpWindow);
+    BmpWindow_Free(p_work->bmpWindow);
     GFL_StringBufFree(p_work->str);
     GFL_HeapFree(p_work);
 }
@@ -261,20 +261,20 @@ void BattleRecorderMessageWindow_Exit(BrMsgWin *p_work) {
 void BattleRecorderMessageWindow_Print(BrMsgWin *p_work, MsgData *msg, u32 stringID, Font *font, u16 color) {
     BattleRecorderPoint pos;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpwin), p_work->clear_color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), p_work->clear_color);
     GFL_MessageDataLoadStringBuffer(msg, stringID, p_work->str);
     BattleRecorderMessageWindow_GetPrintPosition(p_work->position_type, &p_work->pos,
-                                                 BmpWindow_GetBitmap(p_work->bmpwin), p_work->str, font, &pos);
+                                                 BmpWindow_GetBitmap(p_work->bmpWindow), p_work->str, font, &pos);
     PrintWindow_Print(&p_work->print, p_work->que, pos.x, pos.y, p_work->str, font, color);
 }
 
 void BattleRecorderMessageWindow_PrintBuf(BrMsgWin *p_work, const StrBuf *str, Font *font, u16 color) {
     BattleRecorderPoint pos;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpwin), p_work->clear_color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), p_work->clear_color);
     GFL_StringBufCopy(p_work->str, str);
     BattleRecorderMessageWindow_GetPrintPosition(p_work->position_type, &p_work->pos,
-                                                 BmpWindow_GetBitmap(p_work->bmpwin), p_work->str, font, &pos);
+                                                 BmpWindow_GetBitmap(p_work->bmpWindow), p_work->str, font, &pos);
     PrintWindow_Print(&p_work->print, p_work->que, pos.x, pos.y, p_work->str, font, color);
 }
 
@@ -365,10 +365,10 @@ BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID 
         }
     }
 
-    p_work->bmpwin = BmpWindow_CreateDynamic(cp_param->frame, cp_param->x, cp_param->y, cp_param->w, cp_param->h,
-                                             cp_param->plt, TRUE);
-    BmpWindow_FlushMap(p_work->bmpwin);
-    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(p_work->bmpwin));
+    p_work->bmpWindow = BmpWindow_CreateDynamic(cp_param->frame, cp_param->x, cp_param->y, cp_param->w, cp_param->h,
+                                                cp_param->plt, TRUE);
+    BmpWindow_FlushMap(p_work->bmpWindow);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(p_work->bmpWindow));
 
     {
         CellActorSetup setup;
@@ -470,8 +470,8 @@ void BattleRecorderList_Exit(BrList *p_work) {
             GFL_BitmapFree(p_work->bmp[i]);
         }
     }
-    BmpWindow_ClearScreen(p_work->bmpwin);
-    BmpWindow_Free(p_work->bmpwin);
+    BmpWindow_ClearScreen(p_work->bmpWindow);
+    BmpWindow_Free(p_work->bmpWindow);
     if (p_work->param.frame < BGSYS_BG_SUB) {
         BattleRecorderResource_UnloadOBJ(p_work->param.res, BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_M);
     } else {
@@ -551,15 +551,15 @@ void BattleRecorderList_Write(BrList *p_work) {
 static void BattleRecorderList_WriteCore(BrList *p_work, u16 list) {
     int i;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpwin), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->bmpWindow), 0);
     for (i = list; i < list + p_work->line_max; i++) {
         if (i < p_work->param.list_max && p_work->bmp[i] != NULL) {
-            BattleRecorderList_BlitBmp(p_work->bmp[i], BmpWindow_GetBitmap(p_work->bmpwin), 0, 0, 0,
+            BattleRecorderList_BlitBmp(p_work->bmp[i], BmpWindow_GetBitmap(p_work->bmpWindow), 0, 0, 0,
                                        (i - list) * p_work->param.string_line, p_work->param.w,
                                        p_work->param.string_line);
         }
     }
-    BmpWindow_FlushChar(p_work->bmpwin);
+    BmpWindow_FlushChar(p_work->bmpWindow);
 }
 
 // The direction the list is dragged in, a step each time the touch moves 8 pixels
@@ -800,7 +800,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
 
                 EasyChatDraw_SetBackColor(p_work->easyChat, 0);
                 EasyChatDraw_SetColor(p_work->easyChat, 0x3da0);
-                EasyChatDraw_PrintEx(p_work->easyChat, p_work->msgwin[i]->bmpwin, &easyChat, 0, &pos);
+                EasyChatDraw_PrintEx(p_work->easyChat, p_work->msgwin[i]->bmpWindow, &easyChat, 0, &pos);
                 isPrint = FALSE;
             }
             break;

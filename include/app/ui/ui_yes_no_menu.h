@@ -30,7 +30,7 @@ struct TwoChoiceMenu {
     Font *font;
     PrintQueue *queue;
     // The type of VRAM of the BGs and their palettes: 0 for the main screen, 4 for the sub screen
-    u32 palType;
+    u32 paletteType;
     // The BG of the frames' art and the BG of the text, then their priorities, which are one above and equal to
     // the ones given
     u8 frameBg;

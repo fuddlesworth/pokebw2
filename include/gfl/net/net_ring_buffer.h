@@ -12,7 +12,7 @@ typedef struct {
     // Set by net_system.c when data from a machine arrives
     BOOL received;
     // Where reading and writing continue
-    s16 startPos;
+    s16 startPosition;
     // volatile: the original reloads it at each use; the receive path advances it while the main loop reads the buffer
     volatile s16 endPosition;
 } NetRingBuff;

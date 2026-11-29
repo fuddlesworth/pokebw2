@@ -75,7 +75,7 @@ struct WIFI_2DCSYS {
     WIFI_2DCWK *objs;
     u32 objNumber;
     WIFI_2DCRES res[WIFI_2DC_CHARACTER_NUMBER];
-    WIFI_2DCANMRES anmRes[WIFI_2DC_CHARACTER_NUMBER];
+    WIFI_2DCANMRES animResource[WIFI_2DC_CHARACTER_NUMBER];
     WIFI_2DCSHRES shadowResource;
     u32 unk2ec;
     u32 shadowPriority;
@@ -88,16 +88,16 @@ struct WIFI_2DCSYS {
 
 static void Wifi_2DC_AnimResourceLoad(WIFI_2DCSYS *sys, u32 unused, u32 heapId);
 static void Wifi_2DC_AnimResourceDel(WIFI_2DCSYS *sys, u32 unused);
-static u32 Wifi_2DC_CharNoGet(u32 charaId);
-static BOOL Wifi_2DC_CharNoCheck(u32 charaId, u32 moveType);
-static void Wifi_2DC_CharResourceLoad(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId,
+static u32 Wifi_2DC_CharNoGet(u32 characterId);
+static BOOL Wifi_2DC_CharNoCheck(u32 characterId, u32 moveType);
+static void Wifi_2DC_CharResourceLoad(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId,
                                       BOOL unionCharacter);
-static void Wifi_2DC_CharResourceLoadNormal(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId);
-static void Wifi_2DC_CharResourceLoadUnion(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId);
-static void Wifi_2DC_CharResourceDel(WIFI_2DCSYS *sys, u32 charaId);
-static void Wifi_2DC_CharResourceDelNormal(WIFI_2DCSYS *sys, u32 charaId);
-static void Wifi_2DC_CharResourceDelUnion(WIFI_2DCSYS *sys, u32 charaId);
-static BOOL Wifi_2DC_CharResourceCheck(const WIFI_2DCSYS *sys, u32 charaId);
+static void Wifi_2DC_CharResourceLoadNormal(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId);
+static void Wifi_2DC_CharResourceLoadUnion(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId);
+static void Wifi_2DC_CharResourceDel(WIFI_2DCSYS *sys, u32 characterId);
+static void Wifi_2DC_CharResourceDelNormal(WIFI_2DCSYS *sys, u32 characterId);
+static void Wifi_2DC_CharResourceDelUnion(WIFI_2DCSYS *sys, u32 characterId);
+static BOOL Wifi_2DC_CharResourceCheck(const WIFI_2DCSYS *sys, u32 characterId);
 static void Wifi_2DC_ShResourceLoad(WIFI_2DCSYS *sys, u32 vramType, u32 heapId);
 static void Wifi_2DC_ShResourceDel(WIFI_2DCSYS *sys);
 static BOOL Wifi_2DC_ShResourceCheck(const WIFI_2DCSHRES *res);
@@ -191,11 +191,11 @@ void Wifi_2DC_SystemExit(WIFI_2DCSYS *sys) {
     GFL_HeapFree(sys);
 }
 
-void Wifi_2DC_ResourceSet(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId) {
+void Wifi_2DC_ResourceSet(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId) {
     u32 charNo;
 
-    Wifi_2DC_CharNoCheck(charaId, moveType);
-    charNo = Wifi_2DC_CharNoGet(charaId);
+    Wifi_2DC_CharNoCheck(characterId, moveType);
+    charNo = Wifi_2DC_CharNoGet(characterId);
     Wifi_2DC_CharResourceLoad(sys, charNo, vramType, moveType, heapId, FALSE);
 }
 
@@ -241,13 +241,13 @@ void Wifi_2DC_ShadowResourceDel(WIFI_2DCSYS *sys) {
     Wifi_2DC_ShResourceDel(sys);
 }
 
-WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 charaId, u32 heapId) {
+WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 characterId, u32 heapId) {
     WIFI_2DCWK *wk;
     u32 charNo;
     CellActorSetup setup;
 
     wk = Wifi_2DC_WorkCleanGet(sys);
-    charNo = Wifi_2DC_CharNoGet(charaId);
+    charNo = Wifi_2DC_CharNoGet(characterId);
 
     setup.x = data->x;
     setup.y = data->y;
@@ -255,7 +255,7 @@ WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 
     setup.priority = data->priority;
     setup.bgPriority = data->bgPriority;
     wk->actor = CellActor_Create(sys->unit, sys->res[charNo].chars, sys->res[charNo].palette,
-                                 sys->anmRes[charNo].cellAnims, &setup, 0, heapId);
+                                 sys->animResource[charNo].cellAnims, &setup, 0, heapId);
     CellActor_SetBgPriority(wk->actor, (u8)data->bgPriority);
 
     if (sys->res[charNo].moveType == WIFI_2DC_MOVENORMAL) {
@@ -383,7 +383,7 @@ static void Wifi_2DC_AnimResourceLoad(WIFI_2DCSYS *sys, u32 unused, u32 heapId) 
     int i;
 
     for (i = WIFI_2DC_CHARACTER_HERO; i < WIFI_2DC_CHARACTER_NUMBER; i++) {
-        sys->anmRes[i].cellAnims =
+        sys->animResource[i].cellAnims =
             CellActorSystem_LoadCellAnims(sys->handles[0], WIFI_2DC_ARC_ANIM(i), WIFI_2DC_ARC_ANIM(i) + 1, heapId);
     }
 }
@@ -392,69 +392,69 @@ static void Wifi_2DC_AnimResourceDel(WIFI_2DCSYS *sys, u32 unused) {
     int i;
 
     for (i = WIFI_2DC_CHARACTER_HERO; i < WIFI_2DC_CHARACTER_NUMBER; i++) {
-        CellActorSystem_FreeCellAnims(sys->anmRes[i].cellAnims);
-        sys->anmRes[i].cellAnims = 0;
+        CellActorSystem_FreeCellAnims(sys->animResource[i].cellAnims);
+        sys->animResource[i].cellAnims = 0;
     }
 }
 
-static u32 Wifi_2DC_CharNoGet(u32 charaId) {
-    return charaId;
+static u32 Wifi_2DC_CharNoGet(u32 characterId) {
+    return characterId;
 }
 
-static BOOL Wifi_2DC_CharNoCheck(u32 charaId, u32 moveType) {
+static BOOL Wifi_2DC_CharNoCheck(u32 characterId, u32 moveType) {
     return TRUE;
 }
 
-static void Wifi_2DC_CharResourceLoad(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId,
+static void Wifi_2DC_CharResourceLoad(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId,
                                       BOOL unionCharacter) {
     if (unionCharacter == FALSE) {
-        Wifi_2DC_CharResourceLoadNormal(sys, charaId, vramType, moveType, heapId);
+        Wifi_2DC_CharResourceLoadNormal(sys, characterId, vramType, moveType, heapId);
     } else {
-        Wifi_2DC_CharResourceLoadUnion(sys, charaId, vramType, moveType, heapId);
+        Wifi_2DC_CharResourceLoadUnion(sys, characterId, vramType, moveType, heapId);
     }
 }
 
-static void Wifi_2DC_CharResourceLoadNormal(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId) {
-    sys->res[charaId].chars =
-        CellActorSystem_LoadChars(sys->handles[0], WIFI_2DC_ARC_CHAR(charaId), FALSE, vramType, heapId);
-    sys->res[charaId].palette =
-        CellActorSystem_LoadPlttRange(sys->handles[0], WIFI_2DC_ARC_PLTT(charaId), vramType, 0x100, 0, 2, heapId);
-    sys->res[charaId].vramType = vramType;
-    sys->res[charaId].moveType = moveType;
-    sys->res[charaId].unionCharacter = FALSE;
+static void Wifi_2DC_CharResourceLoadNormal(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId) {
+    sys->res[characterId].chars =
+        CellActorSystem_LoadChars(sys->handles[0], WIFI_2DC_ARC_CHAR(characterId), FALSE, vramType, heapId);
+    sys->res[characterId].palette =
+        CellActorSystem_LoadPlttRange(sys->handles[0], WIFI_2DC_ARC_PLTT(characterId), vramType, 0x100, 0, 2, heapId);
+    sys->res[characterId].vramType = vramType;
+    sys->res[characterId].moveType = moveType;
+    sys->res[characterId].unionCharacter = FALSE;
 }
 
-static void Wifi_2DC_CharResourceLoadUnion(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId) {
-    sys->res[charaId].chars =
-        CellActorSystem_LoadChars(sys->handles[1], WIFI_2DC_ARC_UNIONCHAR(charaId), FALSE, vramType, heapId);
-    sys->res[charaId].palette = sys->unionPltt;
-    sys->res[charaId].vramType = vramType;
-    sys->res[charaId].moveType = moveType;
-    sys->res[charaId].unionCharacter = TRUE;
+static void Wifi_2DC_CharResourceLoadUnion(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId) {
+    sys->res[characterId].chars =
+        CellActorSystem_LoadChars(sys->handles[1], WIFI_2DC_ARC_UNIONCHAR(characterId), FALSE, vramType, heapId);
+    sys->res[characterId].palette = sys->unionPltt;
+    sys->res[characterId].vramType = vramType;
+    sys->res[characterId].moveType = moveType;
+    sys->res[characterId].unionCharacter = TRUE;
 }
 
-static void Wifi_2DC_CharResourceDel(WIFI_2DCSYS *sys, u32 charaId) {
-    if (sys->res[charaId].unionCharacter == FALSE) {
-        Wifi_2DC_CharResourceDelNormal(sys, charaId);
+static void Wifi_2DC_CharResourceDel(WIFI_2DCSYS *sys, u32 characterId) {
+    if (sys->res[characterId].unionCharacter == FALSE) {
+        Wifi_2DC_CharResourceDelNormal(sys, characterId);
     } else {
-        Wifi_2DC_CharResourceDelUnion(sys, charaId);
+        Wifi_2DC_CharResourceDelUnion(sys, characterId);
     }
 }
 
-static void Wifi_2DC_CharResourceDelNormal(WIFI_2DCSYS *sys, u32 charaId) {
-    CellActorSystem_FreeChars(sys->res[charaId].chars);
-    CellActorSystem_FreePltt(sys->res[charaId].palette);
-    sys->res[charaId].chars = WIFI_2DC_RESOURCE_NONE;
-    sys->res[charaId].palette = WIFI_2DC_RESOURCE_NONE;
+static void Wifi_2DC_CharResourceDelNormal(WIFI_2DCSYS *sys, u32 characterId) {
+    CellActorSystem_FreeChars(sys->res[characterId].chars);
+    CellActorSystem_FreePltt(sys->res[characterId].palette);
+    sys->res[characterId].chars = WIFI_2DC_RESOURCE_NONE;
+    sys->res[characterId].palette = WIFI_2DC_RESOURCE_NONE;
 }
 
-static void Wifi_2DC_CharResourceDelUnion(WIFI_2DCSYS *sys, u32 charaId) {
-    CellActorSystem_FreeChars(sys->res[charaId].chars);
-    sys->res[charaId].chars = WIFI_2DC_RESOURCE_NONE;
+static void Wifi_2DC_CharResourceDelUnion(WIFI_2DCSYS *sys, u32 characterId) {
+    CellActorSystem_FreeChars(sys->res[characterId].chars);
+    sys->res[characterId].chars = WIFI_2DC_RESOURCE_NONE;
 }
 
-static BOOL Wifi_2DC_CharResourceCheck(const WIFI_2DCSYS *sys, u32 charaId) {
-    if (sys->res[charaId].chars != WIFI_2DC_RESOURCE_NONE) {
+static BOOL Wifi_2DC_CharResourceCheck(const WIFI_2DCSYS *sys, u32 characterId) {
+    if (sys->res[characterId].chars != WIFI_2DC_RESOURCE_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -507,7 +507,7 @@ static void Wifi_2DC_UnionAnimResourceLoad(WIFI_2DCSYS *sys, u32 heapId) {
     int i;
 
     for (i = 0; i < WIFI_2DC_UNIONCHARA_NUMBER; i++) {
-        sys->anmRes[i].cellAnims =
+        sys->animResource[i].cellAnims =
             CellActorSystem_LoadCellAnims(sys->handles[1], WIFI_2DC_ARC_UNIONCELL(i), WIFI_2DC_ARC_UNIONANM(i), heapId);
     }
 }
@@ -516,8 +516,8 @@ static void Wifi_2DC_UnionAnimResourceDel(WIFI_2DCSYS *sys) {
     int i;
 
     for (i = 0; i < WIFI_2DC_UNIONCHARA_NUMBER; i++) {
-        CellActorSystem_FreeCellAnims(sys->anmRes[i].cellAnims);
-        sys->anmRes[i].cellAnims = WIFI_2DC_RESOURCE_NONE;
+        CellActorSystem_FreeCellAnims(sys->animResource[i].cellAnims);
+        sys->animResource[i].cellAnims = WIFI_2DC_RESOURCE_NONE;
     }
 }
 

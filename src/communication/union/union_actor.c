@@ -65,7 +65,7 @@ static UnionActorSlot *UnionOneself_CreateActorSlot(UnionSystem *unisys, UnionBe
                                                     int memberIndex, BOOL visible, FieldActor **outActor);
 static void UnionOneself_FreeActorSlot(UnionSystem *unisys, UnionBeaconEntry *entry, UnionActorSlot *slot);
 static void UnionOneself_UpdateEntryActors(UnionSystem *unisys, RivalDataSave *rival, WifiList *wifiList,
-                                           UnionEffect *effWork, UnionBeaconEntry *entry);
+                                           UnionEffect *effectWork, UnionBeaconEntry *entry);
 static BOOL UnionOneself_IsMemberNew(UnionSystem *unisys, UnionBeaconEntry *entry, const u8 *mac);
 static BOOL UnionOneself_ShowFocus(UnionSystem *unisys, UnionBeaconEntry *entry);
 static BOOL UnionOneself_RunActor(UnionSystem *unisys, UnionActorSlot *slot, Field *field);
@@ -222,7 +222,7 @@ static void UnionOneself_FreeActorSlot(UnionSystem *unisys, UnionBeaconEntry *en
 }
 
 static void UnionOneself_UpdateEntryActors(UnionSystem *unisys, RivalDataSave *rival, WifiList *wifiList,
-                                           UnionEffect *effWork, UnionBeaconEntry *entry) {
+                                           UnionEffect *effectWork, UnionBeaconEntry *entry) {
     FieldActor *actor;
     u8 ownMac[6];
     int i;
@@ -240,9 +240,9 @@ static void UnionOneself_UpdateEntryActors(UnionSystem *unisys, RivalDataSave *r
             UnionOneself_SetActorNextStep(entry->actor[i], UNION_ACTOR_STEP_IDLE);
             if (i == 0) {
                 if (UnionEffect_IsFriendBeacon(wifiList, &entry->beacon) == TRUE) {
-                    UnionEffect_AddMark(effWork, actor, 0);
+                    UnionEffect_AddMark(effectWork, actor, 0);
                 } else if (Misc_IsMetTrainer(rival, entry->beacon.trainerId) == TRUE) {
-                    UnionEffect_AddMark(effWork, actor, 1);
+                    UnionEffect_AddMark(effectWork, actor, 1);
                 }
             }
         }
@@ -279,14 +279,14 @@ static BOOL UnionOneself_ShowFocus(UnionSystem *unisys, UnionBeaconEntry *entry)
         if (slot != NULL && entry->beacon.members[i].used == 1 &&
             GFL_STD_MemCmp(entry->beacon.members[i].mac, unisys->situ.mac78, 6) == 0) {
             if (GSYS_CheckField(unisys->param->gsys) == TRUE) {
-                UnionEffect *effWork = Field_GetUnionEffect(GSYS_GetField(unisys->param->gsys));
+                UnionEffect *effectWork = Field_GetUnionEffect(GSYS_GetField(unisys->param->gsys));
 
-                if (effWork != NULL) {
+                if (effectWork != NULL) {
                     u16 id = UnionOneself_GetActorId(entry, slot);
                     FieldActor *actor = FindFieldActor(GameData_GetMMSystem(unisys->param->gameData), id);
 
                     if (actor != NULL) {
-                        UnionEffect_AddFocus(effWork, actor);
+                        UnionEffect_AddFocus(effectWork, actor);
                     }
                 }
             }
@@ -303,13 +303,13 @@ void UnionOneself_UpdateActors(UnionSystem *unisys, GameData *gameData, Field *f
     BOOL focus = FALSE;
     RivalDataSave *rival;
     WifiList *wifiList;
-    UnionEffect *effWork;
+    UnionEffect *effectWork;
     MMSys *mmsys;
     UnionBeaconEntry *entry;
 
     rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
     wifiList = GameData_GetWifiList(gameData);
-    effWork = Field_GetUnionEffect(field);
+    effectWork = Field_GetUnionEffect(field);
     mmsys = GameData_GetMMSystem(gameData);
     if (GFL_STD_MemCmp(zero, unisys->situ.mac78, 6) != 0) {
         focus = TRUE;
@@ -321,7 +321,7 @@ void UnionOneself_UpdateActors(UnionSystem *unisys, GameData *gameData, Field *f
             int j;
 
             UnionOneself_UpdateTimeout(unisys, entry);
-            UnionOneself_UpdateEntryActors(unisys, rival, wifiList, effWork, entry);
+            UnionOneself_UpdateEntryActors(unisys, rival, wifiList, effectWork, entry);
             if (focus == TRUE && UnionOneself_ShowFocus(unisys, entry) == TRUE) {
                 focus = FALSE;
             }
@@ -400,7 +400,7 @@ static BOOL UnionOneself_UpdateTimeout(UnionSystem *unisys, UnionBeaconEntry *en
 void UnionOneself_UpdateMarks(UnionSystem *unisys, GameData *gameData, Field *field) {
     RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(gameData));
     WifiList *wifiList = GameData_GetWifiList(gameData);
-    UnionEffect *effWork = Field_GetUnionEffect(field);
+    UnionEffect *effectWork = Field_GetUnionEffect(field);
     UnionBeaconEntry *entry = unisys->found;
     int i;
 
@@ -410,9 +410,9 @@ void UnionOneself_UpdateMarks(UnionSystem *unisys, GameData *gameData, Field *fi
 
             if (actor != NULL) {
                 if (UnionEffect_IsFriendBeacon(wifiList, &entry->beacon) == TRUE) {
-                    UnionEffect_AddMark(effWork, actor, 0);
+                    UnionEffect_AddMark(effectWork, actor, 0);
                 } else if (Misc_IsMetTrainer(rival, entry->beacon.trainerId) == TRUE) {
-                    UnionEffect_AddMark(effWork, actor, 1);
+                    UnionEffect_AddMark(effectWork, actor, 1);
                 }
             }
         }
@@ -463,16 +463,16 @@ static BOOL UnionOneself_ActorIdle(UnionSystem *unisys, UnionActorSlot *slot, Fi
 }
 
 BOOL UnionActor_StepAppear(UnionSystem *unisys, UnionActorSlot *slot, Field *field, u8 *seq) {
-    GridPosition actorPos;
-    GridPosition playerPos;
+    GridPosition actorPosition;
+    GridPosition playerPosition;
     FieldActor *actor = UnionOneself_FindActor(unisys, slot->entry, slot);
 
     switch (*seq) {
     case UNION_ACTOR_APPEAR_SEQUENCE_SHOW:
         if (IsAllActorActionCommandFinished(actor) == TRUE) {
-            FieldActor_GetGPosition(FieldPlayer_GetActor(Field_GetPlayer(field)), &playerPos);
-            FieldActor_GetGPosition(actor, &actorPos);
-            if (actorPos.x != playerPos.x || actorPos.z != playerPos.z) {
+            FieldActor_GetGPosition(FieldPlayer_GetActor(Field_GetPlayer(field)), &playerPosition);
+            FieldActor_GetGPosition(actor, &actorPosition);
+            if (actorPosition.x != playerPosition.x || actorPosition.z != playerPosition.z) {
                 FieldActor_SetActionCommand(actor, 0x44);
                 SetActorHidden(actor, FALSE);
                 (*seq)++;

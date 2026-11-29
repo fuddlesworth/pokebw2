@@ -52,7 +52,7 @@ struct RailSlipdown {
     VecFx32 eyeDelta;
     VecFx32 targetDelta;
     // Where the slide lands on the rail
-    RailPosition railPos;
+    RailPosition railPosition;
     TCB *task;
 };
 
@@ -102,7 +102,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         VecFx32 pos;
         VecFx32 diff;
         FieldRailSystem *rail;
-        RailPosition railPos;
+        RailPosition railPosition;
         fx32 height;
         fx32 len;
         fx32 dist;
@@ -127,28 +127,28 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         work->end.z = work->start.z + FX_Mul(dir.z, len);
 
         rail = FieldNoGridMapper_GetRailSystem(work->mapper);
-        if (!CalculateRailCurves(rail, &work->start, &work->end, &work->railPos, &work->end)) {
+        if (!CalculateRailCurves(rail, &work->start, &work->end, &work->railPosition, &work->end)) {
             work->state = SLIPDOWN_STATE_DONE;
             return;
         }
 
         // From two steps to the side, step across the rail and land on the last free tile before a blocked one
-        railPos = work->railPos;
-        maxSide = FieldRailSystem_GetLocationWidthGrid(rail, &work->railPos);
-        if (!(GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPos)) & 1)) {
+        railPosition = work->railPosition;
+        maxSide = FieldRailSystem_GetLocationWidthGrid(rail, &work->railPosition);
+        if (!(GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPosition)) & 1)) {
             found = TRUE;
         }
-        railPos.positionSide += 2;
-        if (railPos.positionSide > maxSide) {
-            railPos.positionSide = maxSide;
+        railPosition.positionSide += 2;
+        if (railPosition.positionSide > maxSide) {
+            railPosition.positionSide = maxSide;
         }
-        count = maxSide + railPos.positionSide;
+        count = maxSide + railPosition.positionSide;
         for (i = 0; i < count; i++) {
-            railPos.positionSide--;
-            if (GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPos)) & 1) {
+            railPosition.positionSide--;
+            if (GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPosition)) & 1) {
                 break;
             }
-            work->railPos = railPos;
+            work->railPosition = railPosition;
             found = TRUE;
         }
         if (!found) {
@@ -156,7 +156,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
             return;
         }
 
-        FieldRailSystem_GetLocationPosition(rail, &work->railPos, &work->end);
+        FieldRailSystem_GetLocationPosition(rail, &work->railPosition, &work->end);
         VEC_Subtract(&work->end, &work->start, &diff);
         dist = VEC_Mag(&diff);
         VEC_Normalize(&diff, &diff);
@@ -184,7 +184,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         FieldCamera_ChangeTransformType(work->camera, 2);
         FieldCamera_CoordsGetEye(work->camera, &work->eye);
         FieldCamera_CoordsGetTarget(work->camera, &work->target);
-        FieldNoGridMapper_SetPlayerPosition(work->mapper, &work->railPos);
+        FieldNoGridMapper_SetPlayerPosition(work->mapper, &work->railPosition);
         if (FieldCamera_GetBind(work->camera) != NULL) {
             FieldCamera_CoordsSetTarget(work->camera, &work->end);
             FieldCamera_ClearBind(work->camera);
@@ -248,13 +248,13 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
 
         GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_92));
         if (work->player != NULL) {
-            FieldPlayer_SetRailPosition(work->player, &work->railPos);
+            FieldPlayer_SetRailPosition(work->player, &work->railPosition);
             FieldPlayer_GetRailWorldPosition(work->player, &pos);
             FieldPlayer_SetWPosition(work->player, &pos);
             FieldNoGridMapper_SetCameraAreaEnabled(work->mapper, TRUE);
             FieldNoGridMapper_ForceUpdateCamera(work->mapper);
         } else {
-            SetActorInitedPositionRail(work->actor, &work->railPos);
+            SetActorInitedPositionRail(work->actor, &work->railPosition);
         }
         ClearActorMovementFlag(work->actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
         FieldActor_SetHeightCalculationDisabled(work->actor, FALSE);

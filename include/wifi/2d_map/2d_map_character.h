@@ -51,14 +51,14 @@ typedef struct WIFI_2DCWK WIFI_2DCWK;
 // unused is never read
 WIFI_2DCSYS *Wifi_2DC_SystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 heapId);
 void Wifi_2DC_SystemExit(WIFI_2DCSYS *sys);
-void Wifi_2DC_ResourceSet(WIFI_2DCSYS *sys, u32 charaId, u32 vramType, u32 moveType, u32 heapId);
+void Wifi_2DC_ResourceSet(WIFI_2DCSYS *sys, u32 characterId, u32 vramType, u32 moveType, u32 heapId);
 void Wifi_2DC_AllResourceDel(WIFI_2DCSYS *sys);
 // Loads the Union Room characters, whose palettes go to plttOffset
 void Wifi_2DC_UnionResourceSet(WIFI_2DCSYS *sys, u32 vramType, u32 moveType, u32 plttOffset, u32 heapId);
 void Wifi_2DC_UnionResourceDel(WIFI_2DCSYS *sys);
 void Wifi_2DC_ShadowResourceSet(WIFI_2DCSYS *sys, u32 vramType, u32 priority, u32 heapId);
 void Wifi_2DC_ShadowResourceDel(WIFI_2DCSYS *sys);
-WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 charaId, u32 heapId);
+WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 characterId, u32 heapId);
 void Wifi_2DC_WorkDel(WIFI_2DCWK *wk);
 void Wifi_2DC_WorkMatrixSet(WIFI_2DCWK *wk, s16 x, s16 y);
 void Wifi_2DC_WorkDrawPriSet(WIFI_2DCWK *wk, u16 priority);

@@ -17,7 +17,7 @@ struct AreaData {
     u16 propBundleId;
     u16 texSetId;
     u8 srtAnmId;
-    u8 patAnmId;
+    u8 patAnimId;
     u8 isExterior;
     u8 lightsId;
     u8 edgeColorTableId;

@@ -149,7 +149,7 @@ struct PokedexInfo {
     /* 0x03c */ u32 extraChars;
     /* 0x040 */ BOOL hasExtraChars;
     /* 0x044 */ BOOL hidden;
-    /* 0x048 */ u32 palType;
+    /* 0x048 */ u32 paletteType;
     /* 0x04c */ u8 frontBG;
     /* 0x04d */ u8 midBG;
     /* 0x04e */ u8 backBG;
@@ -350,12 +350,12 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
     info->givenMsgs[2] = messageData2;
 
     if (info->engine == 0) {
-        info->palType = PALTYPE_MAIN_BG;
+        info->paletteType = PALTYPE_MAIN_BG;
         info->frontBG = 3;
         info->midBG = 2;
         info->backBG = 0;
     } else {
-        info->palType = PALTYPE_SUB_BG;
+        info->paletteType = PALTYPE_SUB_BG;
         info->frontBG = 7;
         info->midBG = 6;
         info->backBG = 4;
@@ -395,7 +395,7 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
     }
 
     arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
-    GFL_G2DIOLoadArcNCLRDefault(arc, POKEDEX_GRAPHIC_PALETTE, info->palType, 0, 0x60, info->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, POKEDEX_GRAPHIC_PALETTE, info->paletteType, 0, 0x60, info->heapId);
     info->midChars =
         GFL_BGSystemLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS, info->midBG, 0x1000, FALSE, info->heapId);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, POKEDEX_GRAPHIC_SCREEN_MID, info->midBG,
@@ -410,7 +410,7 @@ PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u
     if (info->mode == POKEDEX_INFO_MODE_DETAIL && info->engine == 1) {
         GFL_BGSystemFillScriptArea(info->midBG, 0, 0, 0, 0x20, 3, 0x11);
         arc = info->arcs[POKEDEX_INFO_ARC_POKEDEX_GRAPHIC];
-        GFL_G2DIOLoadArcNCLR(arc, POKEDEX_GRAPHIC_PALETTE_EXTRA, info->palType, 0, 0x80, 0x40, info->heapId);
+        GFL_G2DIOLoadArcNCLR(arc, POKEDEX_GRAPHIC_PALETTE_EXTRA, info->paletteType, 0, 0x80, 0x40, info->heapId);
         info->extraChars =
             GFL_BGSystemLoadArcNCGRDynamic(arc, POKEDEX_GRAPHIC_CHARS_EXTRA, info->backBG, 0x2000, FALSE, info->heapId);
         info->hasExtraChars = TRUE;
@@ -799,16 +799,16 @@ static void PokedexInfo_VBlankTask(TCB *tcb, void *data) {
 }
 
 static void PokedexInfo_InitWindows(PokedexInfo *info) {
-    u32 palType = PALTYPE_MAIN_BG;
+    u32 paletteType = PALTYPE_MAIN_BG;
     u32 size;
     int i;
 
     info->formNameTable =
         GFL_ArcToolReadHeapNewLZGetLen(info->arcs[POKEDEX_INFO_ARC_FORM_NAME_TABLE], 0, FALSE, info->heapId, &size);
     if (info->engine != 0) {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     }
-    GFL_G2DIOLoadArcNCLRDefault(info->arcs[POKEDEX_INFO_ARC_FONT], 5, palType, 0x60, 0x20, info->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(info->arcs[POKEDEX_INFO_ARC_FONT], 5, paletteType, 0x60, 0x20, info->heapId);
     {
         // The position and size of each window
         u8 rects[POKEDEX_INFO_WINDOW_COUNT][4] = {

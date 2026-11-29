@@ -212,7 +212,7 @@ void BattlePartyListAnim_StartButtonAnim(BPlistWork *work, u8 button) {
         BattlePartyListMain_CheckPosition(work, button) == BATTLE_PARTY_LIST_POSITION_RESERVE) {
         work->animMode = BATTLE_PARTY_LIST_PLATE_RESERVE;
     }
-    work->animSeq = 0;
+    work->animSequence = 0;
     work->animCount = 0;
     work->animButton = button;
     work->animActive = TRUE;
@@ -229,16 +229,16 @@ void BattlePartyListAnim_MainButtonAnim(BPlistWork *work) {
         return;
     }
 
-    switch (work->animSeq) {
+    switch (work->animSequence) {
     case STEP_BUTTON_LIGHT:
         BattlePartyListAnim_PutButton(work, work->animButton, BATTLE_PARTY_LIST_BUTTON_PRESSED, work->animMode);
-        work->animSeq++;
+        work->animSequence++;
         break;
     case STEP_BUTTON_UNLIGHT:
         if (work->animCount == 4) {
             BattlePartyListAnim_PutButton(work, work->animButton, BATTLE_PARTY_LIST_BUTTON_NORMAL, work->animMode);
             work->animCount = 0;
-            work->animSeq++;
+            work->animSequence++;
         } else {
             work->animCount++;
         }
@@ -246,7 +246,7 @@ void BattlePartyListAnim_MainButtonAnim(BPlistWork *work) {
     case STEP_BUTTON_END:
         if (work->animCount == 1) {
             work->animCount = 0;
-            work->animSeq = STEP_BUTTON_LIGHT;
+            work->animSequence = STEP_BUTTON_LIGHT;
             work->animActive = FALSE;
         } else {
             work->animCount++;

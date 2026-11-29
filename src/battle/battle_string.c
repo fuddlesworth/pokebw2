@@ -136,7 +136,7 @@ static inline void LoadMovieMessageData(BtlMainModule *mainModule, u32 mode, Hea
         sWork.msgData[9] =
             GFL_MessageSystemLoadData(FALSE, 2, GetMovieScriptMessageFile(GetStudioMovieId(mainModule), male), heapId);
         if (mode == BTL_STUDIO_MODE_FILM) {
-            sWork.msgData[10] = GFL_MessageSystemLoadData(FALSE, 2, sMovieMessageFiles[rules->msgFile], heapId);
+            sWork.msgData[10] = GFL_MessageSystemLoadData(FALSE, 2, sMovieMessageFiles[rules->messageFile], heapId);
         }
     }
 }

@@ -273,7 +273,7 @@ WifiBattleMatchMenu *WifiBattleMatchMenu_Create(const WifiBattleMatchMenuParam *
     PrintWindow_Init(&menu->printWindow, menu->window);
     menu->options = ListMenuCore_CreateOptionList(param->count, heapId);
     for (i = 0; i < param->count; i++) {
-        ListMenuCore_AppendMessageOption(menu->options, param->msgData, param->msgIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, param->msgData, param->messageIds[i], i, heapId);
     }
     header = sMenuListHeader;
     header.options = menu->options;

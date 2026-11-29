@@ -158,7 +158,7 @@ static BOOL WorldTradeProc_Main(GameProc *proc, u32 *state, void *param, void *w
     }
 
     WorldTrade_ServerWaitTimeFunction(wk);
-    if (wk->clactUnit != NULL) {
+    if (wk->cellActorUnit != NULL) {
         CellActorSystem_Draw();
     }
     if (wk->searchResultDelay > 0) {
@@ -275,7 +275,7 @@ static void WorldTrade_InitCellActor(WorldTradeWork *wk, const BGSystemVRAMConfi
 
     arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
     CellActorSystem_Create(&sCellActorSystemSetup, vramConfig, HEAPID_WORLDTRADE);
-    wk->clactUnit = CellActorUnit_Create(96, 0, HEAPID_WORLDTRADE);
+    wk->cellActorUnit = CellActorUnit_Create(96, 0, HEAPID_WORLDTRADE);
 
     wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR] =
         CellActorSystem_LoadChars(arc, 0x11, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_WORLDTRADE);
@@ -529,8 +529,8 @@ static void WorldTrade_FreeCellActor(WorldTradeWork *wk) {
     CellActorSystem_FreeCellAnims(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL]);
     CellActorSystem_FreeChars(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR]);
     CellActorSystem_FreeCellAnims(wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL]);
-    CellActorUnit_Delete(wk->clactUnit);
-    wk->clactUnit = NULL;
+    CellActorUnit_Delete(wk->cellActorUnit);
+    wk->cellActorUnit = NULL;
     CellActorSystem_Delete();
 }
 

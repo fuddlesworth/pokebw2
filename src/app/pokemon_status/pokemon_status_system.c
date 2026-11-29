@@ -253,10 +253,10 @@ int PokemonStatus_Main(PStatusWork *wk) {
     }
     PrintQueue_Main(wk->printQueue);
     CellActorSystem_Draw();
-    MultiCellSpriteSystem_Update(wk->mcssSys);
+    MultiCellSpriteSystem_Update(wk->multiCellSpriteSystem);
     GFL_G3DSystemReset();
     GFL_G3DSystemMtxViewFlush();
-    MultiCellSpriteSystem_Draw(wk->mcssSys);
+    MultiCellSpriteSystem_Draw(wk->multiCellSpriteSystem);
     GFL_G3DSystemRequestSwapBuffers();
     vblankCount = OS_GetVBlankCount();
     wk->bgScrollFrames += (u8)(vblankCount - wk->lastVBlankCount);
@@ -293,7 +293,7 @@ static void PokemonStatus_VBlank(TCB *tcb, void *data) {
 }
 
 static void PokemonStatus_InitGraphics(PStatusWork *wk) {
-    CellActorSystemSetup clactSetup;
+    CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemDisableAllA();
     GFL_BGSystemDisableAllB();
@@ -321,9 +321,9 @@ static void PokemonStatus_InitGraphics(PStatusWork *wk) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2,
                        GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 13, 16);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 13, 16);
-    clactSetup = gCellActorSystemSetupSplitScreens;
-    clactSetup.charCount = 110;
-    CellActorSystem_Create(&clactSetup, &sPokemonStatusVRAMConfig, wk->heapId);
+    cellActorSetup = gCellActorSystemSetupSplitScreens;
+    cellActorSetup.charCount = 110;
+    CellActorSystem_Create(&cellActorSetup, &sPokemonStatusVRAMConfig, wk->heapId);
     wk->actorUnit = CellActorUnit_Create(96, 0, wk->heapId);
     CellActorUnit_UseSystemRenderer(wk->actorUnit);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -337,14 +337,14 @@ static void PokemonStatus_InitGraphics(PStatusWork *wk) {
     G3X_EdgeMarking(FALSE);
     GFL_G3DSystemSetSwapBufferParams(0, 0);
     GFL_BGSystemSet3DBGPriority(0);
-    wk->mcssSys = MultiCellSpriteSystem_Create(2, wk->heapId);
-    MultiCellSpriteSystem_SetTexBase(wk->mcssSys, 0);
-    MultiCellSpriteSystem_SetOffsetScale(wk->mcssSys, 0x10000);
+    wk->multiCellSpriteSystem = MultiCellSpriteSystem_Create(2, wk->heapId);
+    MultiCellSpriteSystem_SetTexBase(wk->multiCellSpriteSystem, 0);
+    MultiCellSpriteSystem_SetOffsetScale(wk->multiCellSpriteSystem, 0x10000);
 }
 
 static void PokemonStatus_ExitGraphics(PStatusWork *wk) {
     NNS_GfdClearVramTransferManagerTask();
-    MultiCellSpriteSystem_Free(wk->mcssSys);
+    MultiCellSpriteSystem_Free(wk->multiCellSpriteSystem);
     GFL_G3DCameraFree(wk->camera);
     GFL_G3DSystemFree();
     CellActorUnit_Delete(wk->actorUnit);

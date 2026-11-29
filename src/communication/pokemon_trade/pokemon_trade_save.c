@@ -105,10 +105,10 @@ static void PokemonTradeSave_PopBgmFadeIn24(PokemonTradeWork *wk) {
 
 // After the trade's animation
 void PokemonTradeSave_ResetCellActorAndBeginEvent(PokemonTradeWork *wk) {
-    CellActorUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
     CellActorSystem_Delete();
     PokemonTrade2D_InitCellActorSystemSub(wk);
-    wk->clactUnit = CellActorUnit_Create(340, 0, wk->heapId);
+    wk->cellActorUnit = CellActorUnit_Create(340, 0, wk->heapId);
     if (wk->type == 5) {
         PokemonTradeSave_PopBgmFadeIn60(wk);
         wk->param->next = 3;
@@ -691,8 +691,8 @@ static void PokemonTradeSave_StepRebuildSceneAfterWipe(PokemonTradeWork *wk) {
         wk->cursorImage = 0;
         GFL_BGSystemSetEnabledBGsA(0);
         GFL_BGSystemSetEnabledBGsB(0);
-        CellActorUnit_Delete(wk->clactUnit);
-        wk->clactUnit = CellActorUnit_Create(340, 0, wk->heapId);
+        CellActorUnit_Delete(wk->cellActorUnit);
+        wk->cellActorUnit = CellActorUnit_Create(340, 0, wk->heapId);
         PokemonTradeSave_CloseMessageWindow(wk);
         PokemonTrade2D_ExitSubBgs(wk);
         PokemonTrade2D_ExitSummaryBgs(wk);

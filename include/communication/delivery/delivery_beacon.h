@@ -28,7 +28,7 @@ typedef struct {
     u8 pad5;
     HeapID heapId;
     DeliveryData data[7];
-    u32 dataNum;
+    u32 dataNumber;
 } DeliveryInit;
 
 DeliveryBeaconWork *DeliveryBeacon_Init(const DeliveryInit *init);

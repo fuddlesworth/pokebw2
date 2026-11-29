@@ -18,7 +18,7 @@
 typedef struct BattleViewMoveEffectParam {
     u16 move;             // 0x00
     u32 attackerPosition; // 0x04
-    u32 targetPos;        // 0x08
+    u32 targetPosition;   // 0x08
     u8 variant;           // 0x0C which of the script's variants runs, the turn of a two-turn move
     u8 effectParam2;      // 0x0D effectParam2 of BattleViewUpperScreen_StartMoveEffect, the effect VM's second script
                           // parameter
@@ -77,9 +77,9 @@ void BattleViewEffect_Exit(void);
 void BattleViewEffect_Main(void);
 
 // Effects started by number, at positions or for a move; one started while another runs waits in a task
-void BattleViewEffect_Start(u32 effNo);
-void BattleViewEffect_StartPosition(u32 pos, u32 effNo);
-void BattleViewEffect_StartAtkDef(u32 atkPosition, u32 defPosition, u32 effNo);
+void BattleViewEffect_Start(u32 effectNumber);
+void BattleViewEffect_StartPosition(u32 pos, u32 effectNumber);
+void BattleViewEffect_StartAtkDef(u32 atkPosition, u32 defPosition, u32 effectNumber);
 void BattleViewEffect_StartMove(const BattleViewMoveEffectParam *param);
 void BattleViewEffect_Resume(void);
 void BattleViewEffect_StartDamage(u32 pos, u16 move);

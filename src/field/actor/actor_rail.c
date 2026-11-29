@@ -330,10 +330,10 @@ BOOL RailActor_GetFrontLocation(FieldActor *actor, RailPosition *position) {
 BOOL GetActorRailPositionForDirection(FieldActor *actor, u16 dir, RailPosition *position) {
     FieldRailSystem *railSystem =
         FieldNoGridMapper_GetRailSystem(FieldActorSystem_GetNoGridMapper(GetActorMModelSystem(actor)));
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
     ActorRailWork *rail = RAIL_WORK(actor);
 
-    if (faceDir != dir) {
+    if (faceDirection != dir) {
         GetActorRailPosition(actor, position);
         return FieldRailSystem_TryStepLocation(railSystem, position, ConvDirectionToRailDirection(dir), position);
     }

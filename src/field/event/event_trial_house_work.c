@@ -186,7 +186,7 @@ GameEvent *TrialHouse_CreateDeliveryTask(GameSystem *gsys, TrialHouseWork *work,
 #else
     data->init.data[0].mask = 0x400000;
 #endif
-    data->init.dataNum = 1;
+    data->init.dataNumber = 1;
     data->init.flag4 = 0;
     data->init.heapId = HEAPID_TAIL(HEAPID_FIELD_MAP);
     return event;

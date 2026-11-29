@@ -28,11 +28,11 @@ enum {
 typedef struct {
     GameData *gameData;
     EncountSave *encounterSave;
-    int encType;
+    int encounterType;
     u32 mode;
     u32 slotFunctionIndex;
     u8 slotCount;
-    u8 pokeCount;
+    u8 pokemonCount;
     u16 leadSpecies;
     u16 leadItem;
     u8 leadIsEgg;
@@ -98,7 +98,7 @@ enum {
     WILD_SEX_FEMALE,
 };
 
-void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encType, u32 mode, u16 weather);
+void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encounterType, u32 mode, u16 weather);
 u32 FieldEncounter_CalculationEncounterRate(EncounterManager *manager, GameData *gameData, u32 rate);
 int FieldEncounter_GenWilds(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params);
 RoamingPkm *FieldEncounter_RndCheckRoaming(EncounterManager *manager, u32 zoneId);

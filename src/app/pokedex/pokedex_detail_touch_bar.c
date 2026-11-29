@@ -94,7 +94,7 @@ struct PokedexDetailTouchbar {
     u8 wait;
     CellActorUnit *unit;
     TCB *vblankTcb;
-    PokedexDetailTouchBar *tbar;
+    PokedexDetailTouchBar *touchBar;
     BOOL active;
     u8 bgPriority;
     BOOL bgPriorityChanged;
@@ -233,9 +233,9 @@ PokedexDetailTouchbar *PokedexDetailTouchbar_Create(HeapID heapId, BOOL showForm
     touchbar->bgPriorityChanged = FALSE;
     touchbar->unit = CellActorUnit_Create(16, 0, touchbar->heapId);
     CellActorUnit_UseSystemRenderer(touchbar->unit);
-    touchbar->tbar = NULL;
+    touchbar->touchBar = NULL;
     PokedexDetailTouchbar_CreateType(touchbar);
-    PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, FALSE);
+    PokedexDetailTouchBar_SetActiveAll(touchbar->touchBar, FALSE);
     touchbar->scrollY = HIDDEN_Y;
     PokedexDetailTouchbar_SetItemsY(touchbar, touchbar->scrollY);
     touchbar->vblankTcb = GFL_VBlankTCBAdd(PokedexDetailTouchbar_VBlank, touchbar, 1);
@@ -262,7 +262,7 @@ void PokedexDetailTouchbar_Update(PokedexDetailTouchbar *touchbar) {
                 PokedexDetailTouchbar_SetItemsY(touchbar, touchbar->scrollY);
                 touchbar->state = POKEDEX_DETAIL_TOUCHBAR_SHOWN;
                 if (touchbar->active) {
-                    PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, TRUE);
+                    PokedexDetailTouchBar_SetActiveAll(touchbar->touchBar, TRUE);
                 }
             } else {
                 GFL_BGSystemMoveBGRequest(1, BG_MOVE_DOWN, sPokedexDetailTouchbarSpeeds[touchbar->speed]);
@@ -293,7 +293,7 @@ void PokedexDetailTouchbar_Update(PokedexDetailTouchbar *touchbar) {
         break;
     }
 
-    PokedexDetailTouchBar_Main(touchbar->tbar);
+    PokedexDetailTouchBar_Main(touchbar->touchBar);
     if (touchbar->type == POKEDEX_DETAIL_TOUCHBAR_GENERAL) {
         PokedexDetailTouchbar_UpdateGeneral(touchbar);
         PokedexDetailTouchbar_UpdateGlow(touchbar);
@@ -328,7 +328,7 @@ void PokedexDetailTouchbar_Disappear(PokedexDetailTouchbar *touchbar, u32 speed)
     if (touchbar->state != POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
         touchbar->state = POKEDEX_DETAIL_TOUCHBAR_DISAPPEARING;
         touchbar->wait = 0;
-        PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, FALSE);
+        PokedexDetailTouchBar_SetActiveAll(touchbar->touchBar, FALSE);
     }
 }
 
@@ -337,7 +337,7 @@ int PokedexDetailTouchbar_GetTrigger(PokedexDetailTouchbar *touchbar) {
     int icon;
     u8 i;
 
-    icon = PokedexDetailTouchBar_GetTrigger(touchbar->tbar);
+    icon = PokedexDetailTouchBar_GetTrigger(touchbar->touchBar);
     command = POKEDEX_DETAIL_COMMAND_NONE;
     if (icon != -1) {
         switch (touchbar->type) {
@@ -361,7 +361,7 @@ int PokedexDetailTouchbar_GetTouch(PokedexDetailTouchbar *touchbar) {
     int icon;
     u8 i;
 
-    icon = PokedexDetailTouchBar_GetTouch(touchbar->tbar);
+    icon = PokedexDetailTouchBar_GetTouch(touchbar->touchBar);
     command = POKEDEX_DETAIL_COMMAND_NONE;
     if (icon != -1) {
         switch (touchbar->type) {
@@ -381,11 +381,11 @@ int PokedexDetailTouchbar_GetTouch(PokedexDetailTouchbar *touchbar) {
 }
 
 void PokedexDetailTouchbar_Unlock(PokedexDetailTouchbar *touchbar) {
-    PokedexDetailTouchBar_Unlock(touchbar->tbar);
+    PokedexDetailTouchBar_Unlock(touchbar->touchBar);
 }
 
 void PokedexDetailTouchbar_SetVisibleAll(PokedexDetailTouchbar *touchbar, BOOL visible) {
-    PokedexDetailTouchBar_SetVisibleAll(touchbar->tbar, visible);
+    PokedexDetailTouchBar_SetVisibleAll(touchbar->touchBar, visible);
 }
 
 void PokedexDetailTouchbar_SetPage(PokedexDetailTouchbar *touchbar, int page) {
@@ -409,20 +409,20 @@ void PokedexDetailTouchbar_SetPage(PokedexDetailTouchbar *touchbar, int page) {
 
 void PokedexDetailTouchbar_SetFormArrowsVisible(PokedexDetailTouchbar *touchbar, BOOL visible) {
     if (touchbar->type == POKEDEX_DETAIL_TOUCHBAR_FORM) {
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[FORM_CUR_R].icon->icon, visible);
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[FORM_CUR_L].icon->icon, visible);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[FORM_CUR_R].icon->icon, visible);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[FORM_CUR_L].icon->icon, visible);
     }
 }
 
 void PokedexDetailTouchbar_SetCheck(PokedexDetailTouchbar *touchbar, BOOL check) {
     if (touchbar->type == POKEDEX_DETAIL_TOUCHBAR_GENERAL) {
-        PokedexDetailTouchBar_SetFlip(touchbar->tbar, touchbar->items[GENERAL_CHECK].icon->icon, check);
+        PokedexDetailTouchBar_SetFlip(touchbar->touchBar, touchbar->items[GENERAL_CHECK].icon->icon, check);
     }
 }
 
 BOOL PokedexDetailTouchbar_GetCheck(PokedexDetailTouchbar *touchbar) {
     if (touchbar->type == POKEDEX_DETAIL_TOUCHBAR_GENERAL) {
-        return PokedexDetailTouchBar_GetFlip(touchbar->tbar, touchbar->items[GENERAL_CHECK].icon->icon);
+        return PokedexDetailTouchBar_GetFlip(touchbar->touchBar, touchbar->items[GENERAL_CHECK].icon->icon);
     }
     return FALSE;
 }
@@ -430,12 +430,13 @@ BOOL PokedexDetailTouchbar_GetCheck(PokedexDetailTouchbar *touchbar) {
 void PokedexDetailTouchbar_SetActive(PokedexDetailTouchbar *touchbar, BOOL active) {
     touchbar->active = active;
     if (active) {
-        if (!PokedexDetailTouchBar_GetActiveAll(touchbar->tbar) && touchbar->state == POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
-            PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, TRUE);
+        if (!PokedexDetailTouchBar_GetActiveAll(touchbar->touchBar) &&
+            touchbar->state == POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
+            PokedexDetailTouchBar_SetActiveAll(touchbar->touchBar, TRUE);
         }
     } else {
-        if (PokedexDetailTouchBar_GetActiveAll(touchbar->tbar)) {
-            PokedexDetailTouchBar_SetActiveAll(touchbar->tbar, FALSE);
+        if (PokedexDetailTouchBar_GetActiveAll(touchbar->touchBar)) {
+            PokedexDetailTouchBar_SetActiveAll(touchbar->touchBar, FALSE);
         }
     }
 }
@@ -581,49 +582,49 @@ static void PokedexDetailTouchbar_CreateGeneral(PokedexDetailTouchbar *touchbar)
     param.bgPalette = 13;
     param.objPalette = 8;
     param.mapping = 2;
-    touchbar->tbar = PokedexDetailTouchBar_Create(&param, touchbar->heapId);
+    touchbar->touchBar = PokedexDetailTouchBar_Create(&param, touchbar->heapId);
     for (i = 0; i < touchbar->itemCount; i++) {
-        touchbar->items[i].actor = PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[i].icon->icon);
+        touchbar->items[i].actor = PokedexDetailTouchBar_GetActor(touchbar->touchBar, touchbar->items[i].icon->icon);
     }
 
     if (!touchbar->showFormTab) {
         for (i = 0; i < ITEM_MAX; i++) {
-            PokedexDetailTouchBar_SetPosition(touchbar->tbar, touchbar->items[i].icon->icon,
+            PokedexDetailTouchBar_SetPosition(touchbar->touchBar, touchbar->items[i].icon->icon,
                                               &sPokedexDetailTouchbarNoFormPositions[i]);
         }
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[GENERAL_FORM].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[GENERAL_FORM].icon->icon, FALSE);
     }
     if (touchbar->mode != 0) {
         for (i = 0; i < ITEM_MAX; i++) {
-            PokedexDetailTouchBar_SetPosition(touchbar->tbar, touchbar->items[i].icon->icon,
+            PokedexDetailTouchBar_SetPosition(touchbar->touchBar, touchbar->items[i].icon->icon,
                                               &sPokedexDetailTouchbarModePositions[i]);
         }
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[GENERAL_MAP].icon->icon, FALSE);
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[GENERAL_CHECK].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[GENERAL_MAP].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[GENERAL_CHECK].icon->icon, FALSE);
     }
 
     i = PokedexDetailTouchbar_GetPageItem(touchbar->page);
     if (i != ITEM_NONE) {
-        PokedexDetailTouchBar_SetActive(touchbar->tbar, touchbar->items[i].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetActive(touchbar->touchBar, touchbar->items[i].icon->icon, FALSE);
     }
     PokedexDetailTouchbar_InitGlow(touchbar);
     PokedexDetailTouchbar_StartGlow(touchbar);
     if (!touchbar->showArrows) {
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[GENERAL_CUR_U].icon->icon, FALSE);
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[GENERAL_CUR_D].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[GENERAL_CUR_U].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[GENERAL_CUR_D].icon->icon, FALSE);
     }
 }
 
 static void PokedexDetailTouchbar_FreeGeneral(PokedexDetailTouchbar *touchbar) {
-    if (touchbar->tbar != NULL) {
+    if (touchbar->touchBar != NULL) {
         PokedexDetailTouchbar_StopGlow(touchbar);
         PokedexDetailTouchbar_FreeGlow(touchbar);
-        PokedexDetailTouchBar_Free(touchbar->tbar);
+        PokedexDetailTouchBar_Free(touchbar->touchBar);
         CellActorSystem_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].palette);
         CellActorSystem_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].chars);
         CellActorSystem_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_GENERAL].cellAnims);
     }
-    touchbar->tbar = NULL;
+    touchbar->touchBar = NULL;
 }
 
 // The left and right keys move between the pages' tabs, skipping hidden ones, and the up and down keys repeat the
@@ -638,7 +639,7 @@ static void PokedexDetailTouchbar_UpdateGeneral(PokedexDetailTouchbar *touchbar)
     if (typed & PAD_KEY_LEFT) {
         switch (touchbar->page) {
         case POKEDEX_DETAIL_PAGE_INFO - 1:
-            if (PokedexDetailTouchBar_GetVisible(touchbar->tbar, touchbar->items[GENERAL_FORM].icon->icon)) {
+            if (PokedexDetailTouchBar_GetVisible(touchbar->touchBar, touchbar->items[GENERAL_FORM].icon->icon)) {
                 item = GENERAL_FORM;
             } else {
                 item = GENERAL_VOICE;
@@ -648,7 +649,7 @@ static void PokedexDetailTouchbar_UpdateGeneral(PokedexDetailTouchbar *touchbar)
             item = GENERAL_INFO;
             break;
         case POKEDEX_DETAIL_PAGE_VOICE - 1:
-            if (PokedexDetailTouchBar_GetVisible(touchbar->tbar, touchbar->items[GENERAL_MAP].icon->icon)) {
+            if (PokedexDetailTouchBar_GetVisible(touchbar->touchBar, touchbar->items[GENERAL_MAP].icon->icon)) {
                 item = GENERAL_MAP;
             } else {
                 item = GENERAL_INFO;
@@ -661,7 +662,7 @@ static void PokedexDetailTouchbar_UpdateGeneral(PokedexDetailTouchbar *touchbar)
     } else if (typed & PAD_KEY_RIGHT) {
         switch (touchbar->page) {
         case POKEDEX_DETAIL_PAGE_INFO - 1:
-            if (PokedexDetailTouchBar_GetVisible(touchbar->tbar, touchbar->items[GENERAL_MAP].icon->icon)) {
+            if (PokedexDetailTouchBar_GetVisible(touchbar->touchBar, touchbar->items[GENERAL_MAP].icon->icon)) {
                 item = GENERAL_MAP;
             } else {
                 item = GENERAL_VOICE;
@@ -671,7 +672,7 @@ static void PokedexDetailTouchbar_UpdateGeneral(PokedexDetailTouchbar *touchbar)
             item = GENERAL_VOICE;
             break;
         case POKEDEX_DETAIL_PAGE_VOICE - 1:
-            if (PokedexDetailTouchBar_GetVisible(touchbar->tbar, touchbar->items[GENERAL_FORM].icon->icon)) {
+            if (PokedexDetailTouchBar_GetVisible(touchbar->touchBar, touchbar->items[GENERAL_FORM].icon->icon)) {
                 item = GENERAL_FORM;
             } else {
                 item = GENERAL_INFO;
@@ -683,14 +684,14 @@ static void PokedexDetailTouchbar_UpdateGeneral(PokedexDetailTouchbar *touchbar)
         }
     }
     if (item != ITEM_NONE) {
-        PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[item].icon->icon);
+        PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[item].icon->icon);
     }
 
     if (!(pressed & (PAD_KEY_UP | PAD_KEY_DOWN))) {
         if (typed & PAD_KEY_UP) {
-            PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[GENERAL_CUR_U].icon->icon);
+            PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[GENERAL_CUR_U].icon->icon);
         } else if (typed & PAD_KEY_DOWN) {
-            PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[GENERAL_CUR_D].icon->icon);
+            PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[GENERAL_CUR_D].icon->icon);
         }
     }
 
@@ -702,7 +703,7 @@ static void PokedexDetailTouchbar_UpdateGeneral(PokedexDetailTouchbar *touchbar)
 
         if (pageItem != ITEM_NONE && page != POKEDEX_DETAIL_PAGE_FORM) {
             for (item = GENERAL_FORM; item <= GENERAL_INFO; item++) {
-                PokedexDetailTouchBar_SetActive(touchbar->tbar, touchbar->items[item].icon->icon,
+                PokedexDetailTouchBar_SetActive(touchbar->touchBar, touchbar->items[item].icon->icon,
                                                 item == pageItem ? FALSE : TRUE);
             }
             touchbar->selectedPage = page;
@@ -754,7 +755,8 @@ static void PokedexDetailTouchbar_StartGlow(PokedexDetailTouchbar *touchbar) {
         break;
     }
     if (item != ITEM_NONE) {
-        CellActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[item].icon->icon), 2, 0);
+        CellActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->touchBar, touchbar->items[item].icon->icon), 2,
+                             0);
     }
 }
 
@@ -776,7 +778,8 @@ static void PokedexDetailTouchbar_StopGlow(PokedexDetailTouchbar *touchbar) {
         break;
     }
     if (item != ITEM_NONE) {
-        CellActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[item].icon->icon), 0, 0);
+        CellActor_SetPalette(PokedexDetailTouchBar_GetActor(touchbar->touchBar, touchbar->items[item].icon->icon), 0,
+                             0);
         touchbar->selectedPage = POKEDEX_DETAIL_PAGE_FORM;
     }
 }
@@ -903,21 +906,21 @@ static void PokedexDetailTouchbar_CreateMap(PokedexDetailTouchbar *touchbar) {
     param.bgPalette = 13;
     param.objPalette = 8;
     param.mapping = 2;
-    touchbar->tbar = PokedexDetailTouchBar_Create(&param, touchbar->heapId);
+    touchbar->touchBar = PokedexDetailTouchBar_Create(&param, touchbar->heapId);
     for (i = 0; i < touchbar->itemCount; i++) {
-        touchbar->items[i].actor = PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[i].icon->icon);
+        touchbar->items[i].actor = PokedexDetailTouchBar_GetActor(touchbar->touchBar, touchbar->items[i].icon->icon);
     }
-    PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[MAP_PLACE].icon->icon, TRUE);
+    PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[MAP_PLACE].icon->icon, TRUE);
 }
 
 static void PokedexDetailTouchbar_FreeMap(PokedexDetailTouchbar *touchbar) {
-    if (touchbar->tbar != NULL) {
-        PokedexDetailTouchBar_Free(touchbar->tbar);
+    if (touchbar->touchBar != NULL) {
+        PokedexDetailTouchBar_Free(touchbar->touchBar);
         CellActorSystem_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].palette);
         CellActorSystem_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].chars);
         CellActorSystem_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_MAP].cellAnims);
     }
-    touchbar->tbar = NULL;
+    touchbar->touchBar = NULL;
 }
 
 static void PokedexDetailTouchbar_CreateForm(PokedexDetailTouchbar *touchbar) {
@@ -963,26 +966,28 @@ static void PokedexDetailTouchbar_CreateForm(PokedexDetailTouchbar *touchbar) {
     param.bgPalette = 13;
     param.objPalette = 8;
     param.mapping = 2;
-    touchbar->tbar = PokedexDetailTouchBar_Create(&param, touchbar->heapId);
+    touchbar->touchBar = PokedexDetailTouchBar_Create(&param, touchbar->heapId);
     for (i = 0; i < touchbar->itemCount; i++) {
-        touchbar->items[i].actor = PokedexDetailTouchBar_GetActor(touchbar->tbar, touchbar->items[i].icon->icon);
+        touchbar->items[i].actor = PokedexDetailTouchBar_GetActor(touchbar->touchBar, touchbar->items[i].icon->icon);
     }
-    PokedexDetailTouchBar_SetKey(touchbar->tbar, touchbar->items[FORM_CUR_R].icon->icon, PAD_BUTTON_R | PAD_KEY_RIGHT);
-    PokedexDetailTouchBar_SetKey(touchbar->tbar, touchbar->items[FORM_CUR_L].icon->icon, PAD_BUTTON_L | PAD_KEY_LEFT);
+    PokedexDetailTouchBar_SetKey(touchbar->touchBar, touchbar->items[FORM_CUR_R].icon->icon,
+                                 PAD_BUTTON_R | PAD_KEY_RIGHT);
+    PokedexDetailTouchBar_SetKey(touchbar->touchBar, touchbar->items[FORM_CUR_L].icon->icon,
+                                 PAD_BUTTON_L | PAD_KEY_LEFT);
     if (!touchbar->showArrows) {
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[FORM_CUR_U].icon->icon, FALSE);
-        PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[FORM_CUR_D].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[FORM_CUR_U].icon->icon, FALSE);
+        PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[FORM_CUR_D].icon->icon, FALSE);
     }
 }
 
 static void PokedexDetailTouchbar_FreeForm(PokedexDetailTouchbar *touchbar) {
-    if (touchbar->tbar != NULL) {
-        PokedexDetailTouchBar_Free(touchbar->tbar);
+    if (touchbar->touchBar != NULL) {
+        PokedexDetailTouchBar_Free(touchbar->touchBar);
         CellActorSystem_FreePltt(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].palette);
         CellActorSystem_FreeChars(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].chars);
         CellActorSystem_FreeCellAnims(touchbar->res[POKEDEX_DETAIL_TOUCHBAR_FORM].cellAnims);
     }
-    touchbar->tbar = NULL;
+    touchbar->touchBar = NULL;
 }
 
 // The up and down keys and the arrows' keys repeat
@@ -992,39 +997,39 @@ static void PokedexDetailTouchbar_UpdateForm(PokedexDetailTouchbar *touchbar) {
 
     if (!(pressed & (PAD_PLUS_KEY_MASK | PAD_BUTTON_R | PAD_BUTTON_L))) {
         if (typed & PAD_KEY_UP) {
-            PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[FORM_CUR_U].icon->icon);
+            PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[FORM_CUR_U].icon->icon);
         } else if (typed & PAD_KEY_DOWN) {
-            PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[FORM_CUR_D].icon->icon);
+            PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[FORM_CUR_D].icon->icon);
         } else if (typed & (PAD_BUTTON_L | PAD_KEY_LEFT)) {
-            PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[FORM_CUR_L].icon->icon);
+            PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[FORM_CUR_L].icon->icon);
         } else if (typed & (PAD_BUTTON_R | PAD_KEY_RIGHT)) {
-            PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[FORM_CUR_R].icon->icon);
+            PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[FORM_CUR_R].icon->icon);
         }
     }
 }
 
 void PokedexDetailTouchbar_SetMapPlaceActive(PokedexDetailTouchbar *touchbar, BOOL active) {
-    PokedexDetailTouchBar_SetActive(touchbar->tbar, touchbar->items[MAP_PLACE].icon->icon, active);
+    PokedexDetailTouchBar_SetActive(touchbar->touchBar, touchbar->items[MAP_PLACE].icon->icon, active);
 }
 
 void PokedexDetailTouchbar_SetMapPlaceVisible(PokedexDetailTouchbar *touchbar, BOOL visible) {
-    PokedexDetailTouchBar_SetVisible(touchbar->tbar, touchbar->items[MAP_PLACE].icon->icon, visible);
+    PokedexDetailTouchBar_SetVisible(touchbar->touchBar, touchbar->items[MAP_PLACE].icon->icon, visible);
 }
 
 void PokedexDetailTouchbar_PushMapPlace(PokedexDetailTouchbar *touchbar) {
-    PokedexDetailTouchBar_Push(touchbar->tbar, touchbar->items[MAP_PLACE].icon->icon);
+    PokedexDetailTouchBar_Push(touchbar->touchBar, touchbar->items[MAP_PLACE].icon->icon);
 }
 
 BOOL PokedexDetailTouchbar_IsMapPlaceTriggered(PokedexDetailTouchbar *touchbar) {
     if (touchbar->type == POKEDEX_DETAIL_TOUCHBAR_MAP) {
-        return PokedexDetailTouchBar_IsTriggered(touchbar->tbar, touchbar->items[MAP_PLACE].icon->icon);
+        return PokedexDetailTouchBar_IsTriggered(touchbar->touchBar, touchbar->items[MAP_PLACE].icon->icon);
     }
     return FALSE;
 }
 
 BOOL PokedexDetailTouchbar_IsArrowTriggered(PokedexDetailTouchbar *touchbar) {
-    BOOL down = PokedexDetailTouchBar_IsTriggered(touchbar->tbar, touchbar->items[GENERAL_CUR_D].icon->icon);
-    BOOL up = PokedexDetailTouchBar_IsTriggered(touchbar->tbar, touchbar->items[GENERAL_CUR_U].icon->icon);
+    BOOL down = PokedexDetailTouchBar_IsTriggered(touchbar->touchBar, touchbar->items[GENERAL_CUR_D].icon->icon);
+    BOOL up = PokedexDetailTouchBar_IsTriggered(touchbar->touchBar, touchbar->items[GENERAL_CUR_U].icon->icon);
 
     if (down || up) {
         return TRUE;
@@ -1034,7 +1039,7 @@ BOOL PokedexDetailTouchbar_IsArrowTriggered(PokedexDetailTouchbar *touchbar) {
 
 BOOL PokedexDetailTouchbar_IsFormButtonTriggered(PokedexDetailTouchbar *touchbar) {
     if (touchbar->type == POKEDEX_DETAIL_TOUCHBAR_FORM) {
-        return PokedexDetailTouchBar_IsTriggered(touchbar->tbar, touchbar->items[FORM_BUTTON].icon->icon);
+        return PokedexDetailTouchBar_IsTriggered(touchbar->touchBar, touchbar->items[FORM_BUTTON].icon->icon);
     }
     return FALSE;
 }

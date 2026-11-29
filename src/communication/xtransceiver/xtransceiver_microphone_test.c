@@ -558,12 +558,12 @@ static void MicrophoneTest_InitBG(MicrophoneTestBG *bg, u32 heapId) {
     GFL_BGSystemSetLCDConfig(&sMicrophoneTestLCDConfig);
     bg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     for (i = 0; i < BG_COUNT; i++) {
-        u8 bgNum = sMicrophoneTestBGSetups[i].bg;
+        u8 bgNumber = sMicrophoneTestBGSetups[i].bg;
 
-        GFL_BGSystemCreateBG(bgNum, &sMicrophoneTestBGSetups[i].setup, sMicrophoneTestBGSetups[i].mode);
-        GFL_BGSystemClearScript(bgNum);
-        GFL_BGSystemClearCharCore(bgNum, 0x20, 0, heapId);
-        GFL_BGSystemSetBGEnabled(bgNum, TRUE);
+        GFL_BGSystemCreateBG(bgNumber, &sMicrophoneTestBGSetups[i].setup, sMicrophoneTestBGSetups[i].mode);
+        GFL_BGSystemClearScript(bgNumber);
+        GFL_BGSystemClearCharCore(bgNumber, 0x20, 0, heapId);
+        GFL_BGSystemSetBGEnabled(bgNumber, TRUE);
     }
 }
 

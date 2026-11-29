@@ -76,7 +76,7 @@ void MonolithTool_CreateText(MonolithWork *wk, MonolithTextActor *text, int sub,
     vramType = sub == 0 ? CELL_ACTOR_VRAM_MAIN : CELL_ACTOR_VRAM_SUB;
     textSetup.vramType = vramType;
     textSetup.surface = vramType;
-    text->frame = CellActor_Create(wk->clactUnit, wk->actorResource[sub].chars, wk->actorResource[sub].palette,
+    text->frame = CellActor_Create(wk->cellActorUnit, wk->actorResource[sub].chars, wk->actorResource[sub].palette,
                                    wk->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
     text->text = BmpOam_ActorAdd(wk->bmpOam, &textSetup);
     str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
@@ -130,7 +130,7 @@ void MonolithTool_CreateTextCentered(MonolithWork *wk, MonolithTextActor *text, 
     vramType = sub == 0 ? CELL_ACTOR_VRAM_MAIN : CELL_ACTOR_VRAM_SUB;
     textSetup.vramType = vramType;
     textSetup.surface = vramType;
-    text->frame = CellActor_Create(wk->clactUnit, wk->actorResource[sub].chars, wk->actorResource[sub].palette,
+    text->frame = CellActor_Create(wk->cellActorUnit, wk->actorResource[sub].chars, wk->actorResource[sub].palette,
                                    wk->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
     text->text = BmpOam_ActorAdd(wk->bmpOam, &textSetup);
     str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
@@ -230,14 +230,14 @@ u8 MonolithTool_GetPanelMode(MonolithScreenParam *param, int panel) {
 void MonolithTool_UpdatePanel(MonolithScreenParam *param, int req) {
     MonolithPanelControl *panel = &param->panels[req];
     int colorPosition;
-    int targetPos;
+    int targetPosition;
     int count;
     int i;
     int fraction;
 
     GFL_ASSERT(req < PANEL_CONTROL_MAX);
     colorPosition = MonolithTool_GetPanelColorPosition(req);
-    targetPos = MonolithTool_GetPanelTargetPosition(req);
+    targetPosition = MonolithTool_GetPanelTargetPosition(req);
     count = MonolithTool_GetPanelColorCount(req);
     switch (panel->mode) {
     case PANEL_MODE_PULSE:
@@ -258,7 +258,7 @@ void MonolithTool_UpdatePanel(MonolithScreenParam *param, int req) {
         panel->fraction = fraction;
         for (i = 0; i < count; i++) {
             PaletteFade_BlendBuffer(param->work->fade, req, colorPosition + i, 1, fraction >> 8,
-                                    PaletteFade_GetColor(param->work->fade, req, 1, targetPos + i));
+                                    PaletteFade_GetColor(param->work->fade, req, 1, targetPosition + i));
         }
         break;
     case PANEL_MODE_FLASH:
@@ -275,7 +275,7 @@ void MonolithTool_UpdatePanel(MonolithScreenParam *param, int req) {
             }
             for (i = 0; i < count; i++) {
                 PaletteFade_BlendBuffer(param->work->fade, req, colorPosition + i, 1, panel->fraction >> 8,
-                                        PaletteFade_GetColor(param->work->fade, req, 1, targetPos + i));
+                                        PaletteFade_GetColor(param->work->fade, req, 1, targetPosition + i));
             }
         } else {
             panel->wait--;
@@ -323,7 +323,7 @@ PassPowerLevel *MonolithTool_GetLevels(MonolithScreenParam *param) {
 
 void MonolithTool_CreateReturnButton(MonolithWork *wk, MonolithReturnButton *button) {
     CellActorSetup setup = { 240, 180, 6, 0, 2 };
-    CellActor *actor = CellActor_Create(wk->clactUnit, wk->actorResource[1].chars, wk->actorResource[1].palette,
+    CellActor *actor = CellActor_Create(wk->cellActorUnit, wk->actorResource[1].chars, wk->actorResource[1].palette,
                                         wk->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
 
     CellActor_SetAutoAnim(actor, TRUE);
@@ -361,7 +361,7 @@ CellActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence
     CellActorSetup setup = { x, y, sequence, 0, 1 };
     CellActor *actor;
 
-    actor = CellActor_Create(wk->clactUnit, wk->actorResource[1].chars, wk->actorResource[1].palette,
+    actor = CellActor_Create(wk->cellActorUnit, wk->actorResource[1].chars, wk->actorResource[1].palette,
                              wk->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
     CellActor_SetAutoAnim(actor, TRUE);
     return actor;

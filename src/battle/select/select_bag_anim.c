@@ -130,7 +130,7 @@ void BattleBagAnim_PutPageButtons(BBagWork *work, u8 page) {
 }
 
 void BattleBagAnim_StartButtonAnim(BBagWork *work, u8 button) {
-    work->animSeq = BATTLE_BAG_BUTTON_ANIM_PRESS;
+    work->animSequence = BATTLE_BAG_BUTTON_ANIM_PRESS;
     work->animCount = 0;
     work->animButton = button;
     work->animActive = TRUE;
@@ -145,7 +145,7 @@ void BattleBagAnim_MainButtonAnim(BBagWork *work) {
         return;
     }
 
-    switch (work->animSeq) {
+    switch (work->animSequence) {
     case BATTLE_BAG_BUTTON_ANIM_PRESS:
         if (work->animButton >= BATTLE_BAG_BUTTON_BACK) {
             palette = BATTLE_BAG_CONTROL_PALETTE_PRESSED;
@@ -155,7 +155,7 @@ void BattleBagAnim_MainButtonAnim(BBagWork *work) {
         BGWindowFrame_SetPalette(work->buttons, work->animButton, 0, 0, sBattleBagButtonLayouts[work->animButton].width,
                                  sBattleBagButtonLayouts[work->animButton].height, palette);
         BGWindowFrame_Show(work->buttons, work->animButton);
-        work->animSeq++;
+        work->animSequence++;
         break;
     case BATTLE_BAG_BUTTON_ANIM_WAIT_PRESS:
         if (work->animCount == 4) {
@@ -169,7 +169,7 @@ void BattleBagAnim_MainButtonAnim(BBagWork *work) {
                                      sBattleBagButtonLayouts[work->animButton].height, palette);
             BGWindowFrame_Show(work->buttons, work->animButton);
             work->animCount = 0;
-            work->animSeq++;
+            work->animSequence++;
         } else {
             work->animCount++;
         }
@@ -177,7 +177,7 @@ void BattleBagAnim_MainButtonAnim(BBagWork *work) {
     case BATTLE_BAG_BUTTON_ANIM_WAIT_RELEASE:
         if (work->animCount == 1) {
             work->animCount = 0;
-            work->animSeq = BATTLE_BAG_BUTTON_ANIM_PRESS;
+            work->animSequence = BATTLE_BAG_BUTTON_ANIM_PRESS;
             work->animActive = FALSE;
         } else {
             work->animCount++;

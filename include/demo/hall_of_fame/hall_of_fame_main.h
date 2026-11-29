@@ -124,9 +124,9 @@ typedef struct {
     // HALL_OF_FAME_DEMO_SCENE_*
     u32 scene;
     u32 seHandle;
-    G3DManager *g3dMgr;
+    G3DManager *g3dManager;
     u32 padding14;
-    MultiCellSpriteSystem *mcssSys;
+    MultiCellSpriteSystem *multiCellSpriteSystem;
     MULTI_CELL_SPRITE *multiCellSprite;
     G3DCamera *camera;
     // Set once the Pokémon's animation has played to its end

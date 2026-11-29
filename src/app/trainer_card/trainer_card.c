@@ -538,7 +538,7 @@ static void TrainerCard_LoadCardPalette(TrainerCardWork *wk, int stars, u32 hasP
     }
     file = sTrainerCardPalettes[stars][color];
     GFL_BGSystemLoadNCLRDefault(ARCID_TRAINER_CARD_GRA, file, 4, 0, 0x200, wk->heapId);
-    wk->palRes = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, file, &wk->palData, wk->heapId);
+    wk->palRes = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, file, &wk->paletteData, wk->heapId);
 }
 
 static void TrainerCard_LoadUnionPalette(TrainerCardWork *wk, u32 view) {
@@ -615,15 +615,15 @@ static void TrainerCard_LoadGraphics(TrainerCardWork *wk) {
     if (!wk->data->isOtherCard) {
         wk->charResource = GFL_G2DIOReadBGNCGR(ARCID_TRAINER_CARD_GRA, 36, FALSE, &wk->charData, wk->heapId);
         if (!wk->data->gender) {
-            wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_GRA, 50, FALSE, &wk->scrData, wk->heapId);
+            wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_GRA, 50, FALSE, &wk->screenData, wk->heapId);
         } else {
-            wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_GRA, 51, FALSE, &wk->scrData, wk->heapId);
+            wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_GRA, 51, FALSE, &wk->screenData, wk->heapId);
         }
     } else {
         wk->charResource =
             GFL_G2DIOReadBGNCGR(ARCID_TRAINER_CARD_UNION_GRA, sTrainerCardUnionGraphic[wk->data->unionView].chars,
                                 FALSE, &wk->charData, wk->heapId);
-        wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_UNION_GRA, 32, FALSE, &wk->scrData, wk->heapId);
+        wk->scriptResource = GFL_G2DIOReadNSCR(ARCID_TRAINER_CARD_UNION_GRA, 32, FALSE, &wk->screenData, wk->heapId);
         TrainerCard_LoadUnionPalette(wk, wk->data->unionView);
     }
     TrainerCard_DrawTrainer(wk);
@@ -1600,8 +1600,8 @@ static void TrainerCard_ResetAffine(void) {
 // The trainer's picture on the front
 static void TrainerCard_DrawTrainer(TrainerCardWork *wk) {
     GFL_BGSystemLoadChar(7, wk->charData->pRawData, wk->charData->szByte, 0);
-    GFL_BGSystemLoadScriptArea(7, 21, 2, 10, 11, wk->scrData->rawData, 21, 2, wk->scrData->screenWidth / 8,
-                               wk->scrData->screenHeight / 8);
+    GFL_BGSystemLoadScriptArea(7, 21, 2, 10, 11, wk->screenData->rawData, 21, 2, wk->screenData->screenWidth / 8,
+                               wk->screenData->screenHeight / 8);
     GFL_BGSystemLoadScript(7);
 }
 
@@ -1700,15 +1700,15 @@ static void TrainerCard_UpdateSignBlink(TrainerCardWork *wk) {
 }
 
 static void TrainerCard_AnimatePalette(TrainerCardWork *wk) {
-    u16 *colors = wk->palData->pRawData;
+    u16 *colors = wk->paletteData->pRawData;
 
-    wk->palFrame++;
-    if (wk->palFrame > 8) {
-        wk->palFrame = 0;
+    wk->paletteFrame++;
+    if (wk->paletteFrame > 8) {
+        wk->paletteFrame = 0;
     }
-    if (wk->palFrame == 0) {
+    if (wk->paletteFrame == 0) {
         GXS_LoadBGPltt(colors + 3, 6, 4);
-    } else if (wk->palFrame == 4) {
+    } else if (wk->paletteFrame == 4) {
         GXS_LoadBGPltt(colors + 5, 6, 4);
     }
 }
@@ -2017,12 +2017,12 @@ static void TrainerCard_AnimateRankPalette(TrainerCardWork *wk) {
             u8 r = from & 0x1f;
             u8 g = (from & 0x3e0) >> 5;
             u8 b = (from & 0x7c00) >> 10;
-            u8 tr = to & 0x1f;
+            u8 trainer = to & 0x1f;
             u8 tg = (to & 0x3e0) >> 5;
             u8 tb = (to & 0x7c00) >> 10;
 
             if (i == 12 || i == 13) {
-                r = r + ((tr - r) * ratio >> 12);
+                r = r + ((trainer - r) * ratio >> 12);
                 g = g + ((tg - g) * ratio >> 12);
                 b = b + ((tb - b) * ratio >> 12);
             }

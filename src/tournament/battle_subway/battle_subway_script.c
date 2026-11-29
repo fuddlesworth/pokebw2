@@ -120,9 +120,9 @@ void BattleSubwayScript_DeleteWork(GameSystem *gsys, BSubwayScrWork *bsw) {
             GFL_HeapFree(bsw->allocatedBuffer);
             bsw->allocatedBuffer = NULL;
         }
-        if (bsw->btlSetup != NULL) {
-            BattleSetup_Free(bsw->btlSetup);
-            bsw->btlSetup = NULL;
+        if (bsw->battleSetup != NULL) {
+            BattleSetup_Free(bsw->battleSetup);
+            bsw->battleSetup = NULL;
         }
         MI_CpuFill8(bsw, 0, sizeof(BSubwayScrWork));
         GFL_HeapFree(bsw);

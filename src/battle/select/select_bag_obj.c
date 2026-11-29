@@ -149,8 +149,8 @@ static void BattleBagObj_ClearResources(BBagWork *wk) {
     for (i = 0; i < NELEMS(wk->plttResource); i++) {
         wk->plttResource[i] = BATTLE_BAG_RESOURCE_NONE;
     }
-    for (i = 0; i < NELEMS(wk->cellRes); i++) {
-        wk->cellRes[i] = BATTLE_BAG_RESOURCE_NONE;
+    for (i = 0; i < NELEMS(wk->cellResource); i++) {
+        wk->cellResource[i] = BATTLE_BAG_RESOURCE_NONE;
     }
 }
 
@@ -177,7 +177,7 @@ static void BattleBagObj_LoadItemIconResource(BBagWork *wk) {
         wk->plttResource[i] = CellActorSystem_LoadPltt(arc, GetItemGraphicsDataID(item, plttType), CELL_ACTOR_VRAM_SUB,
                                                        i * 0x20, wk->param->heapId);
     }
-    wk->cellRes[BATTLE_BAG_CELL_RESOURCE_ITEM] =
+    wk->cellResource[BATTLE_BAG_CELL_RESOURCE_ITEM] =
         CellActorSystem_LoadCellAnims(arc, PML_ItemGetIconCellDataID(), PML_ItemGetIconAnimDataID(), wk->param->heapId);
     GFL_ArcToolFree(arc);
 }
@@ -225,7 +225,7 @@ static void BattleBagObj_LoadGaugeResource(BBagWork *wk) {
         CellActorSystem_LoadChars(arc, 14, TRUE, CELL_ACTOR_VRAM_SUB, wk->param->heapId);
     wk->plttResource[BATTLE_BAG_RESOURCE_GAUGE] =
         CellActorSystem_LoadPltt(arc, 15, CELL_ACTOR_VRAM_SUB, 0xe0, wk->param->heapId);
-    wk->cellRes[BATTLE_BAG_CELL_RESOURCE_GAUGE] = CellActorSystem_LoadCellAnims(arc, 16, 17, wk->param->heapId);
+    wk->cellResource[BATTLE_BAG_CELL_RESOURCE_GAUGE] = CellActorSystem_LoadCellAnims(arc, 16, 17, wk->param->heapId);
     PaletteFade_LoadArcNCLR(wk->paletteFade, arc, 15, wk->param->heapId, PALFADE_BUFFER_SUB_OBJ, 0x20, 0x70);
     GFL_ArcToolFree(arc);
 }
@@ -239,7 +239,7 @@ static void BattleBagObj_LoadCursorResource(BBagWork *wk) {
         CellActorSystem_LoadChars(arc, 424, FALSE, CELL_ACTOR_VRAM_SUB, wk->param->heapId);
     wk->plttResource[BATTLE_BAG_RESOURCE_CURSOR] =
         CellActorSystem_LoadPlttRange(arc, 421, CELL_ACTOR_VRAM_SUB, 0x100, 4, 1, wk->param->heapId);
-    wk->cellRes[BATTLE_BAG_CELL_RESOURCE_CURSOR] = CellActorSystem_LoadCellAnims(arc, 425, 426, wk->param->heapId);
+    wk->cellResource[BATTLE_BAG_CELL_RESOURCE_CURSOR] = CellActorSystem_LoadCellAnims(arc, 425, 426, wk->param->heapId);
     file = GFL_G2DIOReadNCLRArc(arc, 421, &palette, HEAPID_TAIL(wk->param->heapId));
     PaletteFade_LoadData(wk->paletteFade, (u16 *)palette->pRawData + 4 * 16, PALFADE_BUFFER_SUB_OBJ, 0x80, 0x20);
     GFL_HeapFree(file);
@@ -255,7 +255,7 @@ static CellActor *BattleBagObj_CreateActor(BBagWork *wk, const BattleBagActorSet
     setup.priority = 1;
     setup.bgPriority = 1;
     return CellActor_Create(wk->actorUnit, wk->charResource[data->chars], wk->plttResource[data->palette],
-                            wk->cellRes[data->cellAnims], &setup, CELL_ACTOR_SURFACE_SUB, wk->param->heapId);
+                            wk->cellResource[data->cellAnims], &setup, CELL_ACTOR_SURFACE_SUB, wk->param->heapId);
 }
 
 static void BattleBagObj_CreateActors(BBagWork *wk) {
@@ -285,9 +285,9 @@ void BattleBagObj_Exit(BBagWork *wk) {
             CellActorSystem_FreePltt(wk->plttResource[i]);
         }
     }
-    for (i = 0; i < NELEMS(wk->cellRes); i++) {
-        if (wk->cellRes[i] != BATTLE_BAG_RESOURCE_NONE) {
-            CellActorSystem_FreeCellAnims(wk->cellRes[i]);
+    for (i = 0; i < NELEMS(wk->cellResource); i++) {
+        if (wk->cellResource[i] != BATTLE_BAG_RESOURCE_NONE) {
+            CellActorSystem_FreeCellAnims(wk->cellResource[i]);
         }
     }
     CellActorUnit_Delete(wk->actorUnit);
@@ -369,7 +369,7 @@ static void BattleBagObj_ShowItem(BBagWork *wk) {
 static void BattleBagObj_InitCursor(BBagWork *wk) {
     BattleAppCursor_CreateActors(wk->cursor, wk->actorUnit, wk->charResource[BATTLE_BAG_RESOURCE_CURSOR],
                                  wk->plttResource[BATTLE_BAG_RESOURCE_CURSOR],
-                                 wk->cellRes[BATTLE_BAG_CELL_RESOURCE_CURSOR]);
+                                 wk->cellResource[BATTLE_BAG_CELL_RESOURCE_CURSOR]);
     BattleAppCursor_SetVisible(wk->cursor, FALSE);
 }
 

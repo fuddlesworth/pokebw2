@@ -85,7 +85,7 @@ struct FieldPropResBundle {
 
 // Field names from swan's field_static_prop.h.
 struct FieldPropResInfo {
-    u16 resId;
+    u16 resourceId;
     u16 type;
     u16 doorResourceId;
     s16 doorX;
@@ -183,11 +183,11 @@ struct FieldPropHandle {
 u32 FieldPropResourceAnimHeader_GetAnimCount(const FieldPropResAnmHeader *header);
 FieldPropResAnmHeader *FieldPropResourceInfo_GetAnimHeader(FieldPropResInfo *resourceInfo);
 u8 FieldPropResourceInfo_GetTypeConv(const FieldPropResInfo *resourceInfo);
-u32 FieldPropSystem_ConvResourceIDToIndex(const FieldPropSystem *system, u32 resId);
+u32 FieldPropSystem_ConvResourceIDToIndex(const FieldPropSystem *system, u32 resourceId);
 void *FieldPropResourceBundle_GetResourceInfo(FieldPropResBundle *bundle, u32 index);
 void *FieldPropResourceBundle_GetModelData(FieldPropResBundle *bundle, u32 index);
 void *FieldPropResourceAnimHeader_GetAnimData(FieldPropResAnmHeader *header, u32 index);
-FieldPropResInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resId);
+FieldPropResInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resourceId);
 FieldPropResInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 index);
 FieldPropResBank *FieldPropSystem_GetResourceBank(FieldPropSystem *system);
 FieldPropSystem *FieldPropSystem_Create(HeapID heapId, FieldG3DMapper *mapper, u16 season);
@@ -218,7 +218,8 @@ void FieldPropSystem_DrawAllHandles(FieldPropSystem *system);
 void FieldPropSystem_UnlinkChunk(FieldPropSystem *system, FieldChunk *chunk);
 s32 FieldPropSystem_InstantiateProps(FieldPropSystem *system, FieldChunk *chunk, const FieldPropSourceInfo *infos,
                                      s32 count);
-BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resId, VecFx32 *position, u32 *resourceIndex);
+BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resourceId, VecFx32 *position,
+                                            u32 *resourceIndex);
 void FieldPropSystem_InstantiateFromInfo(FieldPropSystem *system, FieldChunk *chunk, const FieldPropSourceInfo *info,
                                          u32 propIndex);
 void FieldPropSystem_FreeResourceInstances(FieldPropSystem *system, FieldPropResBank *bank);
@@ -234,7 +235,7 @@ void FieldPropSystem_ReleaseChunkPropHolder(FieldPropSystem *system, FieldChunkP
 u8 FieldChunkPropHolder_GetResourceIndex(FieldChunkPropHolder *holder);
 u8 FieldChunkPropHolder_GetPropType(FieldPropSystem *system, FieldChunkPropHolder *holder);
 void FieldChunkPropHolder_SetVisible(FieldChunkPropHolder *holder, BOOL visible);
-void FieldChunkPropHolder_ChangeResourceID(FieldPropSystem *system, FieldChunkPropHolder *holder, u32 resId);
+void FieldChunkPropHolder_ChangeResourceID(FieldPropSystem *system, FieldChunkPropHolder *holder, u32 resourceId);
 void FieldPropRTCState_Init(FieldPropRTCState *state, u8 season);
 void FieldPropAnimController_Static_Update(FieldPropSystem *system, FieldPropResInstance *instance);
 void FieldPropAnimController_Static_Init(FieldPropSystem *system, FieldPropResInstance *instance);

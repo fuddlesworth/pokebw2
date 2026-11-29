@@ -71,7 +71,7 @@ typedef struct {
     BmpOamSys *bmpoam;
     BrBtn *btn;
     BrMsgWin *captionWindow;
-    BrMsgWin *titleWin;
+    BrMsgWin *titleWindow;
     BrSeq *seq;
     PrintQueue *que;
     HeapID heapId;
@@ -158,9 +158,9 @@ static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, v
         BattleRecorderBattleVideoRankList_Exit(&p_work->list);
         p_work->isListCreated = FALSE;
     }
-    if (p_work->titleWin != NULL) {
-        BattleRecorderMessageWindow_Exit(p_work->titleWin);
-        p_work->titleWin = NULL;
+    if (p_work->titleWindow != NULL) {
+        BattleRecorderMessageWindow_Exit(p_work->titleWindow);
+        p_work->titleWindow = NULL;
     }
     if (p_work->captionWindow != NULL) {
         BattleRecorderMessageWindow_Exit(p_work->captionWindow);
@@ -210,8 +210,8 @@ static BOOL BattleRecorderBattleVideoRank_ProcMain(GameProc *proc, u32 *state, v
     if (p_work->captionWindow != NULL) {
         BattleRecorderMessageWindow_Main(p_work->captionWindow);
     }
-    if (p_work->titleWin != NULL) {
-        BattleRecorderMessageWindow_Main(p_work->titleWin);
+    if (p_work->titleWindow != NULL) {
+        BattleRecorderMessageWindow_Main(p_work->titleWindow);
     }
     if (p_work->text != NULL) {
         BattleRecorderText_Main(p_work->text);
@@ -252,9 +252,9 @@ static void BattleRecorderBattleVideoRank_SequenceCreate(BrSeq *p_seqwk, u32 *p_
     BattleRecorderMessageWindow_Print(p_work->captionWindow, msg, 0x55, font,
                                       BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
 
-    p_work->titleWin = BattleRecorderMessageWindow_Init(1, 3, 3, 26, 4, 14, p_work->que, p_work->heapId);
-    BattleRecorderMessageWindow_SetPosition(p_work->titleWin, 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
-    BattleRecorderMessageWindow_Print(p_work->titleWin, msg, 0x57 + p_work->p_param->mode, font,
+    p_work->titleWindow = BattleRecorderMessageWindow_Init(1, 3, 3, 26, 4, 14, p_work->que, p_work->heapId);
+    BattleRecorderMessageWindow_SetPosition(p_work->titleWindow, 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+    BattleRecorderMessageWindow_Print(p_work->titleWindow, msg, 0x57 + p_work->p_param->mode, font,
                                       BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
 
     BattleRecorderBattleVideoRankList_Init(&p_work->list, p_work->p_param->p_outline, p_work->p_param->res,
@@ -272,8 +272,8 @@ static void BattleRecorderBattleVideoRank_SequenceDelete(BrSeq *p_seqwk, u32 *p_
     BattleRecorderBattleVideoRankList_Exit(&p_work->list);
     p_work->isListCreated = FALSE;
 
-    BattleRecorderMessageWindow_Exit(p_work->titleWin);
-    p_work->titleWin = NULL;
+    BattleRecorderMessageWindow_Exit(p_work->titleWindow);
+    p_work->titleWindow = NULL;
     BattleRecorderMessageWindow_Exit(p_work->captionWindow);
     p_work->captionWindow = NULL;
     GFL_BGSystemLoadScript(4);

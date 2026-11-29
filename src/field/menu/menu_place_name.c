@@ -83,7 +83,7 @@ struct PlaceName {
     u32 cellAnims;
     u32 palettes[2];
     BmpOamSys *bmpOam;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActorRenderer *renderer;
     u32 mode;
     u8 state;
@@ -461,17 +461,17 @@ void PlaceName_FreeCellActorResources(PlaceName *wk) {
 }
 
 void PlaceName_CreateCellActorUnit(PlaceName *wk) {
-    wk->clactUnit = CellActorUnit_Create(0x20, 1, FieldPlaceName_GetHeapID(wk));
-    CellActorUnit_SetActive(wk->clactUnit, TRUE);
+    wk->cellActorUnit = CellActorUnit_Create(0x20, 1, FieldPlaceName_GetHeapID(wk));
+    CellActorUnit_SetActive(wk->cellActorUnit, TRUE);
 }
 
 void PlaceName_FreeCellActorUnit(PlaceName *wk) {
-    CellActorUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
 }
 
 void PlaceName_SetCellActorUnitRenderer(PlaceName *wk, u32 index) {
     if (wk->renderer != NULL) {
-        CellActorUnit_SetRenderer((&wk->clactUnit)[index], wk->renderer);
+        CellActorUnit_SetRenderer((&wk->cellActorUnit)[index], wk->renderer);
     }
 }
 
@@ -498,7 +498,7 @@ void PlaceName_CreateLetters(PlaceName *wk) {
     text.printQueue = wk->printQueue;
     heapId = FieldPlaceName_GetHeapID(wk);
     arc = FieldPlaceName_GetArc(wk);
-    wk->objects[0] = PlaceNameLetter_Create(heapId, PLACE_NAME_LETTER_TEXT, &text, wk->clactUnit, arc, 0,
+    wk->objects[0] = PlaceNameLetter_Create(heapId, PLACE_NAME_LETTER_TEXT, &text, wk->cellActorUnit, arc, 0,
                                             wk->palettes[0], wk->chars, wk->cellAnims);
     MI_CpuFill8(&frame, 0, sizeof(frame));
     frame.palette = wk->palettes[1];
@@ -506,7 +506,7 @@ void PlaceName_CreateLetters(PlaceName *wk) {
     frame.cellAnims = wk->cellAnims;
     heapId = FieldPlaceName_GetHeapID(wk);
     arc = FieldPlaceName_GetArc(wk);
-    wk->objects[1] = PlaceNameLetter_Create(heapId, PLACE_NAME_LETTER_FRAME, &frame, wk->clactUnit, arc, 0,
+    wk->objects[1] = PlaceNameLetter_Create(heapId, PLACE_NAME_LETTER_FRAME, &frame, wk->cellActorUnit, arc, 0,
                                             wk->palettes[0], wk->chars, wk->cellAnims);
 }
 
@@ -576,7 +576,7 @@ void PlaceName_SlideOutLetters(PlaceName *wk) {
 }
 
 void PlaceName_CreateBmpOam(PlaceName *wk) {
-    wk->bmpOam = BmpOam_Init(FieldPlaceName_GetHeapID(wk), wk->clactUnit);
+    wk->bmpOam = BmpOam_Init(FieldPlaceName_GetHeapID(wk), wk->cellActorUnit);
 }
 
 void PlaceName_FreeBmpOam(PlaceName *wk) {

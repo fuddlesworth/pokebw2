@@ -856,7 +856,7 @@ BOOL ScriptCommand_FieldActor_PlayerTurnByTrigger(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
     u32 dir;
     u32 trigDirection;
-    u32 faceDir;
+    u32 faceDirection;
     const u32 *action;
 
     FieldPlayer_GetWPosition(player, &pos);
@@ -872,11 +872,11 @@ BOOL ScriptCommand_FieldActor_PlayerTurnByTrigger(VM *vm, FieldScriptEnv *env) {
     if (i == NELEMS(dirs)) {
         return FALSE;
     }
-    faceDir = FieldPlayer_GetFaceDirection(player);
+    faceDirection = FieldPlayer_GetFaceDirection(player);
 #else
-    faceDir = FieldPlayer_GetFaceDirection(player);
+    faceDirection = FieldPlayer_GetFaceDirection(player);
 #endif
-    if (faceDir != dir) {
+    if (faceDirection != dir) {
         if (dir == DIR_UP) {
             action = ACTION_COMMAND_QUEUE_TURN_N_8F;
         } else if (dir == DIR_DOWN) {
@@ -1009,7 +1009,7 @@ BOOL ScriptCommand_FieldActor_ActorPlayRailSlipdown(VM *vm, FieldScriptEnv *env)
 }
 
 BOOL ScriptCommand_FieldActor_PlayerSetRailPosition(VM *vm, FieldScriptEnv *env) {
-    RailPosition railPos;
+    RailPosition railPosition;
     FieldActor *actor = FindScriptEnvPlayerActor(env);
     u16 lineIndex = ScriptReadAny(vm, env);
     u16 front = ScriptReadAny(vm, env);
@@ -1017,13 +1017,13 @@ BOOL ScriptCommand_FieldActor_PlayerSetRailPosition(VM *vm, FieldScriptEnv *env)
     RailUnit *unit = FieldActor_GetRailUnit(actor);
 
     RailUnit_SetLineLocation(unit, lineIndex, front, side);
-    RailUnit_GetRailPosition(unit, &railPos);
-    SetActorInitedPositionRail(actor, &railPos);
+    RailUnit_GetRailPosition(unit, &railPosition);
+    SetActorInitedPositionRail(actor, &railPosition);
     return FALSE;
 }
 
 BOOL ScriptCommand_FieldActor_ActorSetRailPosition(VM *vm, FieldScriptEnv *env) {
-    RailPosition railPos;
+    RailPosition railPosition;
     MMSys *mmSystem = GetScriptEnvActorSystem(env);
     FieldActor *actor = FindFieldActor(mmSystem, ScriptReadAny(vm, env));
     u16 lineIndex = ScriptReadAny(vm, env);
@@ -1032,8 +1032,8 @@ BOOL ScriptCommand_FieldActor_ActorSetRailPosition(VM *vm, FieldScriptEnv *env) 
     RailUnit *unit = FieldActor_GetRailUnit(actor);
 
     RailUnit_SetLineLocation(unit, lineIndex, front, side);
-    RailUnit_GetRailPosition(unit, &railPos);
-    SetActorInitedPositionRail(actor, &railPos);
+    RailUnit_GetRailPosition(unit, &railPosition);
+    SetActorInitedPositionRail(actor, &railPosition);
     return FALSE;
 }
 

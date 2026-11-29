@@ -334,7 +334,7 @@ static void Box2Main_VBlank(TCB *tcb, void *data) {
     Box2Bmp_FlushChars(syswk->app);
     GFL_BGSystemUpdate();
     CellActorSystem_VBlank();
-    PaletteFade_Transfer(syswk->app->palFade);
+    PaletteFade_Transfer(syswk->app->paletteFade);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -583,13 +583,13 @@ void Box2Main_LoadBgGraphics(Box2SysWork *syswk) {
 }
 
 void Box2Main_InitPaletteFade(Box2SysWork *syswk) {
-    syswk->app->palFade = PaletteFade_Create(HEAPID_BOX2_APP);
-    PaletteFade_AllocBuffer(syswk->app->palFade, 0, 0x200, HEAPID_BOX2_APP);
+    syswk->app->paletteFade = PaletteFade_Create(HEAPID_BOX2_APP);
+    PaletteFade_AllocBuffer(syswk->app->paletteFade, 0, 0x200, HEAPID_BOX2_APP);
 }
 
 void Box2Main_ExitPaletteFade(Box2SysWork *syswk) {
-    PaletteFade_FreeBuffer(syswk->app->palFade, 0);
-    PaletteFade_Free(syswk->app->palFade);
+    PaletteFade_FreeBuffer(syswk->app->paletteFade, 0);
+    PaletteFade_Free(syswk->app->paletteFade);
 }
 
 void Box2Main_SetBlendAlpha(BOOL enabled) {
@@ -677,7 +677,7 @@ BOOL Box2Main_ButtonAnimMain(Box2SysWork *syswk) {
         } else {
             bawk->cnt++;
             if (bawk->cnt == 4) {
-                GFL_BGSystemSetScriptPaletteNumber(bawk->id, bawk->px, bawk->py, bawk->sx, bawk->sy, bawk->pal2);
+                GFL_BGSystemSetScriptPaletteNumber(bawk->id, bawk->px, bawk->py, bawk->sx, bawk->sy, bawk->palette2);
                 GFL_BGSystemQueueScriptLoad(bawk->id);
                 bawk->cnt = 0;
                 bawk->seq++;
@@ -703,7 +703,7 @@ void Box2Main_SetFrameButtonAnim(Box2SysWork *syswk, u32 frame) {
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_BG;
     syswk->app->bawk.id = BGWindowFrame_GetBG(syswk->app->bgWindowFrame, frame);
     syswk->app->bawk.palette1 = 13;
-    syswk->app->bawk.pal2 = 12;
+    syswk->app->bawk.palette2 = 12;
     syswk->app->bawk.seq = 0;
     syswk->app->bawk.cnt = 0;
     syswk->app->bawk.px = px;
@@ -2313,7 +2313,7 @@ void Box2Main_PokemonFreeCreate(Box2SysWork *syswk) {
         GFL_HeapAllocate(HEAPID_TAIL(HEAPID_BOX2_APP), sizeof(Box2PokemonFreeWork), FALSE, "box2_main.c", 3460);
     work = syswk->app->subWork;
     work->cap = syswk->app->actors[syswk->app->pokemonIconId[syswk->pos]];
-    work->checkCnt = 0;
+    work->checkCount = 0;
     work->checkFlag = 0;
     pkm = Box2Main_GetBoxPkm(syswk, syswk->tray, syswk->pos);
     for (i = 0; i < 4; i++) {
@@ -2333,7 +2333,7 @@ void Box2Main_PokemonFreeExit(Box2SysWork *syswk) {
 // checked
 BOOL Box2Main_PokemonFreeMoveCheck(Box2SysWork *syswk) {
     Box2PokemonFreeWork *work = syswk->app->subWork;
-    u16 pos = work->checkCnt;
+    u16 pos = work->checkCount;
     u32 n;
     u32 i;
     BoxPkm *pkm;
@@ -2364,8 +2364,8 @@ BOOL Box2Main_PokemonFreeMoveCheck(Box2SysWork *syswk) {
                 }
             }
         }
-        work->checkCnt++;
-        pos = work->checkCnt;
+        work->checkCount++;
+        pos = work->checkCount;
         if (pos == BOX2_TRAY_MAX * BOX2_TRAY_POKEMON_MAX + 6) {
             return FALSE;
         }
@@ -2530,15 +2530,15 @@ static void WallPaletteLoad(Box2SysWork *syswk, u32 wallpaper, u32 palette) {
 }
 
 static void WallScreenLoad(Box2SysWork *syswk, u32 wallpaper, u32 x, u32 charOffset, u32 palette) {
-    NNSG2dScreenData *scr;
+    NNSG2dScreenData *script;
     void *buf;
     u16 *raw;
     u32 px;
     u8 y, i;
     u16 tile;
 
-    buf = GFL_G2DIOReadNSCR(ARCID_BOX2, 13, TRUE, &scr, HEAPID_BOX2_APP);
-    raw = (u16 *)scr->rawData;
+    buf = GFL_G2DIOReadNSCR(ARCID_BOX2, 13, TRUE, &script, HEAPID_BOX2_APP);
+    raw = (u16 *)script->rawData;
     for (y = 0; y < 20; y++) {
         u16 *row = &raw[y * 21];
         px = x;
@@ -2617,7 +2617,7 @@ void Box2Main_WallPaperChange(Box2SysWork *syswk, u32 wallpaper) {
     }
     syswk->app->wallArea ^= 1;
     WallCharLoad(syswk, wallpaper, charOffset);
-    PaletteFade_LoadNCLR(syswk->app->palFade, ARCID_BOX2, wallpaper + 38, HEAPID_BOX2_APP, 0, 0x20, palette << 4);
+    PaletteFade_LoadNCLR(syswk->app->paletteFade, ARCID_BOX2, wallpaper + 38, HEAPID_BOX2_APP, 0, 0x20, palette << 4);
     WallScreenLoad(syswk, wallpaper, syswk->app->wallPx, charOffset, palette);
     GFL_BGSystemQueueScriptLoad(3);
 }
@@ -3968,7 +3968,8 @@ BOOL Box2Main_VFunctionPokemonMoveGetKey(Box2SysWork *syswk) {
         if (vf->cnt == 4) {
             Box2Obj_MoveHeldIcons(syswk);
             if (syswk->moveMode == BOX2_MOVE_MODE_RANGE) {
-                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 1);
+                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition,
+                                     1);
             }
             vf->cnt = 0;
             vf->seq = BOX2_POKEMON_PICK_KEY_START;

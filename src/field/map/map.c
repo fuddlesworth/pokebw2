@@ -295,7 +295,7 @@ u32 FieldRoutine_Open(GameSystem *gsys, Field *field) {
         GFL_HeapAllocate(heapId, GFL_TCBManagerCalculationAllocSize(0x20), FALSE, "fieldmap.c", 0x2bf);
     field->tcbManager = GFL_TCBManagerCreate(0x20, field->tcbManagerHeap);
     field->taskManager = FieldTaskManager_Create(10, field->heapId);
-    field->dispControl = FieldDisplayControl_Create(field->heapId);
+    field->displayControl = FieldDisplayControl_Create(field->heapId);
     if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
         GFL_OvlLoad(OVERLAY_ID(34));
     } else {
@@ -313,13 +313,13 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
     case MAP_LOAD_CAMERA:
         ZoneChange_OnFieldLoad(gameData, field->zoneId);
         field->messageBGSystem = CreateFieldMessageBGSystem(field->heapId, field->g3dCamera);
-        field->moneyWin = NULL;
+        field->moneyWindow = NULL;
         field->placeName = FieldPlaceName_Create(gsys, HEAPID_FIELD_PLACE_NAME, field->messageBGSystem);
         field->funfestMissionInfo = FieldFunfestMissionInfo_Create(gsys, field->heapId);
         field->skillMapEffect = FieldSkillMapEffect_Create(
             FieldStatus_GetFlashPerms(GameData_GetFieldStatus(field->gameData)), field->heapId);
         field->cameraSystem = FieldCamera_Create(GetZoneDefaultCameraIndex(field->zoneId), 0, field->g3dCamera,
-                                                 &field->playerPos, field->heapId);
+                                                 &field->playerPosition, field->heapId);
         field->sceneArea = FieldSceneArea_Create(field->heapId, field->cameraSystem, field);
         field->sceneAreaLoader = FieldSceneAreaLoader_Create(field->heapId);
         break;
@@ -343,8 +343,8 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
     case MAP_LOAD_MAP: {
         u32 railId;
 
-        SetupZoneWarpArrivalGrid(&field->playerZoneState, field->zoneId, 0, 0, 0, field->playerPos.x,
-                                 field->playerPos.y, field->playerPos.z);
+        SetupZoneWarpArrivalGrid(&field->playerZoneState, field->zoneId, 0, 0, 0, field->playerPosition.x,
+                                 field->playerPosition.y, field->playerPosition.z);
         FieldG3DMapper_CreateMap(field->g3DMapper, &field->mapperConfig, &field->colorPostFX);
         railId = GetRailIDForZone(field->zoneId);
         if (railId != ZONE_RAIL_NONE) {
@@ -377,9 +377,9 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         }
         field->player = FieldPlayer_Create(playerState, field, pos, getTrainerGender(GetGameDataPlayerInfo(gameData)),
                                            field->heapId);
-        field->playerPos = *pos;
-        field->controlVTable->create(field, &field->playerPos, dir);
-        FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPos);
+        field->playerPosition = *pos;
+        field->controlVTable->create(field, &field->playerPosition, dir);
+        FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPosition);
         Field_InitCommonWork(&field->gimmickWork);
         field->expObjSystem = FieldExpObj_Create(0x3c, 0x60, field->heapId);
         Field_LoadEdgeColorTable(field->areaData, Field_GetPlayerStateZoneID(field));
@@ -500,7 +500,7 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     GCTX_HIDResetFrameCount();
     Field_CheckDoRealTimeLoad(field);
     if (!GSYS_GetEventRunningFlag(gsys)) {
-        field->controlVTable->update(field, &field->playerPos);
+        field->controlVTable->update(field, &field->playerPosition);
         EvTime_Update(field->gameData);
     }
     if (field->placeName != NULL) {
@@ -532,9 +532,9 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     GFL_TCBManagerUpdate(field->tcbManager);
     FieldTaskManager_Update(field->taskManager);
     if (field->playerPositionPtr != NULL) {
-        field->playerPos = *field->playerPositionPtr;
+        field->playerPosition = *field->playerPositionPtr;
     }
-    FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPos);
+    FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPosition);
     FieldG3D_Update(field);
     PleasureBoat_AckEvent(*GameData_GetPleasureBoatPtr(field->gameData));
     CellActorSystem_Draw();
@@ -621,8 +621,8 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     FunfestGimmick_Free(field->funfestGimmick);
     FieldPlayer_Free(field->player);
     FieldG3DMapper_FreeMap(field->g3DMapper);
-    if (field->moneyWin != NULL) {
-        MessageBGPrinter_DeleteMessageWindow(field->moneyWin);
+    if (field->moneyWindow != NULL) {
+        MessageBGPrinter_DeleteMessageWindow(field->moneyWindow);
     }
     if (field->messageBGSystem != NULL) {
         MessageBGPrinter_Delete(field->messageBGSystem);
@@ -637,8 +637,8 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
 u32 FieldRoutine_Close(GameSystem *gsys, Field *field) {
     GFL_TCBManagerDelete(field->tcbManager);
     GFL_HeapFree(field->tcbManagerHeap);
-    FieldDisplayControl_Free(field->dispControl);
-    field->dispControl = NULL;
+    FieldDisplayControl_Free(field->displayControl);
+    field->displayControl = NULL;
     FieldTaskManager_Free(field->taskManager);
     GFL_TCBRemove(field->asyncActorMatLoadTCB);
     FieldG3DMapper_Free(field->g3DMapper);
@@ -844,11 +844,11 @@ void Field_SetPlayerPositionPtr(Field *field, VecFx32 *position) {
 }
 
 MoneyWin *Field_GetMoneyWindow(Field *field) {
-    return field->moneyWin;
+    return field->moneyWindow;
 }
 
-void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWin) {
-    field->moneyWin = moneyWin;
+void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWindow) {
+    field->moneyWindow = moneyWindow;
 }
 
 DayCare *Field_GetDayCare(Field *field) {
@@ -891,7 +891,7 @@ void FieldG2D_Prepare3DSurfaceDelayed(Field *field) {
 }
 
 FieldDispControl *FieldG2D_GetDisplayControl(Field *field) {
-    return field->dispControl;
+    return field->displayControl;
 }
 
 void Field_FreeGraphicsSystems(Field *field) {
@@ -961,7 +961,7 @@ void FieldG3D_Update(Field *field) {
     BillboardActorSystem_UpdateActors(field->effectBillboardActor);
     BillboardActorSystem_UpdateActors(field->wildEffectBillboardActor);
     FieldNoGridMapper_UpdateCamera(field->noGridMapper);
-    FieldCameraArea_Update(field->sceneArea, &field->playerPos);
+    FieldCameraArea_Update(field->sceneArea, &field->playerPosition);
     FieldFogControl_Update(field->fogControl, field->heapId);
     FieldWeather_Update(field->weatherSystem, HEAPID_FIELD_WEATHER);
     FieldLensFlare_Update(field->lensFlare, field->cameraSystem);
@@ -1012,8 +1012,8 @@ void FieldActorSystem_AsyncMatLoadTCBFunction(TCB *tcb, void *data) {
         }
     }
     CellActorSystem_VBlank();
-    if (field->dispControl != NULL) {
-        FieldDisplayControl_Update(field->dispControl);
+    if (field->displayControl != NULL) {
+        FieldDisplayControl_Update(field->displayControl);
     }
 }
 
@@ -1091,12 +1091,12 @@ BOOL Field_CheckDoRealTimeLoad(Field *field) {
 
 BOOL Field_UpdateZoneStatePosition(Field *field) {
     ZoneSpawnInfo *zoneState = &field->playerZoneState;
-    VecFx32 *playerPos = PlayerState_GetWPosition(GameData_GetPlayerState(GSYS_GetGameData(field->gameSystem)));
+    VecFx32 *playerPosition = PlayerState_GetWPosition(GameData_GetPlayerState(GSYS_GetGameData(field->gameSystem)));
     VecFx32 statePosition;
 
     GetPlayerZoneStateWPosition(zoneState, &statePosition);
-    if (playerPos->x != statePosition.x || playerPos->z != statePosition.z) {
-        SetPlayerZoneStateWPosition(zoneState, playerPos);
+    if (playerPosition->x != statePosition.x || playerPosition->z != statePosition.z) {
+        SetPlayerZoneStateWPosition(zoneState, playerPosition);
         return TRUE;
     }
     return FALSE;
@@ -1574,7 +1574,7 @@ void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *
     config->textures.arcId = ARCID_AREA_MAP_TEX;
     config->textures.fileId = AreaData_GetTexSetID(area);
     config->terrainAnimInfo.srtAnimeId = AreaData_GetSRTAnimID(area);
-    config->terrainAnimInfo.patAnimeId = AreaData_GetPatAnimID(area);
+    config->terrainAnimInfo.patAnimId = AreaData_GetPatAnimID(area);
 }
 
 const FieldmapCtrlVTable *GetZoneFieldMapControlVTable(u16 zoneId) {

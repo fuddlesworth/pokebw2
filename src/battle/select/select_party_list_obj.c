@@ -130,8 +130,8 @@ static void BattlePartyListObj_ClearResources(BPlistWork *wk) {
     for (i = 0; i < NELEMS(wk->plttResource); i++) {
         wk->plttResource[i] = -1;
     }
-    for (i = 0; i < NELEMS(wk->cellRes); i++) {
-        wk->cellRes[i] = -1;
+    for (i = 0; i < NELEMS(wk->cellResource); i++) {
+        wk->cellResource[i] = -1;
     }
 }
 
@@ -151,8 +151,8 @@ static void BattlePartyListObj_LoadPokemonIconResource(BPlistWork *wk) {
     }
     wk->plttResource[0] =
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_SUB, 0, wk->param->heapId);
-    wk->cellRes[0] = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(),
-                                                   wk->param->heapId);
+    wk->cellResource[0] = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(),
+                                                        wk->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -161,7 +161,7 @@ static void BattlePartyListObj_LoadStatusIconResource(BPlistWork *wk) {
 
     wk->charResource[6] = CellActorSystem_LoadChars(arc, 12, FALSE, CELL_ACTOR_VRAM_SUB, wk->param->heapId);
     wk->plttResource[1] = CellActorSystem_LoadPltt(arc, 11, CELL_ACTOR_VRAM_SUB, 0x60, wk->param->heapId);
-    wk->cellRes[1] = CellActorSystem_LoadCellAnims(arc, 13, 16, wk->param->heapId);
+    wk->cellResource[1] = CellActorSystem_LoadCellAnims(arc, 13, 16, wk->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -170,7 +170,7 @@ static void BattlePartyListObj_LoadTypeIconResource(BPlistWork *wk) {
     u32 i;
 
     wk->plttResource[3] = CellActorSystem_LoadPltt(arc, 33, CELL_ACTOR_VRAM_SUB, 0xa0, wk->param->heapId);
-    wk->cellRes[3] = CellActorSystem_LoadCellAnims(arc, 59, 62, wk->param->heapId);
+    wk->cellResource[3] = CellActorSystem_LoadCellAnims(arc, 59, 62, wk->param->heapId);
     for (i = 8; i <= 21; i++) {
         wk->charResource[i] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(0), FALSE,
                                                         CELL_ACTOR_VRAM_SUB, wk->param->heapId);
@@ -187,7 +187,7 @@ static void BattlePartyListObj_LoadItemIconResource(BPlistWork *wk) {
 
     wk->charResource[7] = CellActorSystem_LoadChars(arc, 65, FALSE, CELL_ACTOR_VRAM_SUB, wk->param->heapId);
     wk->plttResource[2] = CellActorSystem_LoadPltt(arc, 66, CELL_ACTOR_VRAM_SUB, 0x80, wk->param->heapId);
-    wk->cellRes[2] = CellActorSystem_LoadCellAnims(arc, 67, 70, wk->param->heapId);
+    wk->cellResource[2] = CellActorSystem_LoadCellAnims(arc, 67, 70, wk->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -196,7 +196,7 @@ static void BattlePartyListObj_LoadCursorResource(BPlistWork *wk) {
 
     wk->charResource[24] = CellActorSystem_LoadChars(arc, 424, FALSE, CELL_ACTOR_VRAM_SUB, wk->param->heapId);
     wk->plttResource[4] = CellActorSystem_LoadPlttRange(arc, 421, CELL_ACTOR_VRAM_SUB, 0x100, 4, 1, wk->param->heapId);
-    wk->cellRes[4] = CellActorSystem_LoadCellAnims(arc, 425, 426, wk->param->heapId);
+    wk->cellResource[4] = CellActorSystem_LoadCellAnims(arc, 425, 426, wk->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -207,8 +207,8 @@ static void BattlePartyListObj_LoadHpBarResource(BPlistWork *wk) {
                                                      wk->param->heapId);
     wk->plttResource[5] = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetHpBarPaletteFile(), CELL_ACTOR_VRAM_SUB, 0x120,
                                                    wk->param->heapId);
-    wk->cellRes[5] = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetHpBarCellFile(0),
-                                                   AppMenuCommon_GetHpBarAnimFile(0), wk->param->heapId);
+    wk->cellResource[5] = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetHpBarCellFile(0),
+                                                        AppMenuCommon_GetHpBarAnimFile(0), wk->param->heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -221,7 +221,7 @@ static CellActor *BattlePartyListObj_CreateActor(BPlistWork *wk, const BattlePar
     setup.priority = data->priority;
     setup.bgPriority = data->bgPriority;
     return CellActor_Create(wk->actorUnit, wk->charResource[data->chars], wk->plttResource[data->palette],
-                            wk->cellRes[data->cellAnims], &setup, CELL_ACTOR_SURFACE_SUB, wk->param->heapId);
+                            wk->cellResource[data->cellAnims], &setup, CELL_ACTOR_SURFACE_SUB, wk->param->heapId);
 }
 
 static void BattlePartyListObj_CreateActors(BPlistWork *wk) {
@@ -249,8 +249,8 @@ void BattlePartyListObj_Exit(BPlistWork *wk) {
     for (i = 0; i < NELEMS(wk->plttResource); i++) {
         CellActorSystem_FreePltt(wk->plttResource[i]);
     }
-    for (i = 0; i < NELEMS(wk->cellRes); i++) {
-        CellActorSystem_FreeCellAnims(wk->cellRes[i]);
+    for (i = 0; i < NELEMS(wk->cellResource); i++) {
+        CellActorSystem_FreeCellAnims(wk->cellResource[i]);
     }
     CellActorUnit_Delete(wk->actorUnit);
 }
@@ -601,7 +601,8 @@ void BattlePartyListObj_UpdatePokemonIconAnims(BPlistWork *wk) {
 }
 
 static void BattlePartyListObj_InitCursor(BPlistWork *wk) {
-    BattleAppCursor_CreateActors(wk->cursor, wk->actorUnit, wk->charResource[24], wk->plttResource[4], wk->cellRes[4]);
+    BattleAppCursor_CreateActors(wk->cursor, wk->actorUnit, wk->charResource[24], wk->plttResource[4],
+                                 wk->cellResource[4]);
     BattleAppCursor_SetVisible(wk->cursor, FALSE);
 }
 
@@ -623,9 +624,9 @@ void BattlePartyListObj_MovePlate(BPlistWork *wk, int pos, s16 dx) {
     CellActor_SetSurfacePosition(wk->hpBarActors[slot], &p, CELL_ACTOR_SURFACE_SUB);
 }
 
-void BattlePartyListObj_SwapPlates(BPlistWork *wk, int posA, int posB) {
-    u8 slotA = BattlePartyListMain_GetPartySlot(wk, posA);
-    u8 slotB = BattlePartyListMain_GetPartySlot(wk, posB);
+void BattlePartyListObj_SwapPlates(BPlistWork *wk, int positionA, int positionB) {
+    u8 slotA = BattlePartyListMain_GetPartySlot(wk, positionA);
+    u8 slotB = BattlePartyListMain_GetPartySlot(wk, positionB);
     CellActorPosition a;
     CellActorPosition b;
 

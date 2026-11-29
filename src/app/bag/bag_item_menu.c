@@ -688,15 +688,15 @@ static u32 ItemMenu_GetFieldEffect(u16 item) {
 }
 
 static void ItemMenu_StateUseRepel(ItemMenuWork *work) {
-    EncountSave *encount;
+    EncountSave *encounter;
 
     if (ItemMenu_IsRepel(work->item)) {
-        encount = SaveControl_GetEncounterSave(GameData_GetSaveControl(work->gameData));
-        if (EncounterSave_IsRepelDepleted(encount)) {
+        encounter = SaveControl_GetEncounterSave(GameData_GetSaveControl(work->gameData));
+        if (EncounterSave_IsRepelDepleted(encounter)) {
             u8 steps = GetItemParam(work->item, ITEM_PARAM_HOLD_PARAM, work->heapId);
 
-            EncounterSave_SetRepelSteps(encount, steps);
-            EncounterSave_SetUsedRepelItemID(encount, work->item);
+            EncounterSave_SetRepelSteps(encounter, steps);
+            EncounterSave_SetUsedRepelItemID(encounter, work->item);
             ItemMenu_SubItem(work, 1);
             GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Used, work->stringBuffer);
             copyVarForText(work->wordSet, 0, work->playerInfo);
@@ -2006,10 +2006,10 @@ static void ItemMenu_GetItemActions(ItemMenuWork *work, u8 *actions) {
 
 // Opens the item menu
 static void ItemMenu_OpenItemMenu(ItemMenuWork *work) {
-    u32 msgIds[] = { BagMenu_Text_Use,       BagMenu_Text_Walk,       BagMenu_Text_Check,  BagMenu_Text_Trash,
-                     BagMenu_Text_Register,  BagMenu_Text_Deselect,   BagMenu_Text_Give,   BagMenu_Text_Confirm,
-                     BagMenu_Text_FreeSpace, BagMenu_Text_ReturnCase, BagMenu_Text_Cancel, BagMenu_Text_Empty_59,
-                     BagMenu_Text_Use };
+    u32 messageIds[] = { BagMenu_Text_Use,       BagMenu_Text_Walk,       BagMenu_Text_Check,  BagMenu_Text_Trash,
+                         BagMenu_Text_Register,  BagMenu_Text_Deselect,   BagMenu_Text_Give,   BagMenu_Text_Confirm,
+                         BagMenu_Text_FreeSpace, BagMenu_Text_ReturnCase, BagMenu_Text_Cancel, BagMenu_Text_Empty_59,
+                         BagMenu_Text_Use };
     u32 menuMessageIds[5];
     u8 actions[5] = { ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE,
                       ITEM_MENU_ACTION_NONE };
@@ -2020,7 +2020,7 @@ static void ItemMenu_OpenItemMenu(ItemMenuWork *work) {
     for (i = 0, count = 0; i < 5; i++) {
         if (actions[i] != ITEM_MENU_ACTION_NONE) {
             work->itemMenuActions[count] = actions[i];
-            menuMessageIds[count] = msgIds[actions[i]];
+            menuMessageIds[count] = messageIds[actions[i]];
             count++;
         }
     }
@@ -2573,8 +2573,8 @@ static void ItemMenu_StateOpenSortMenu(ItemMenuWork *work) {
 }
 
 static void ItemMenu_OpenSortMenu(ItemMenuWork *work) {
-    u32 msgIds[] = { BagMenu_Text_ByType,   BagMenu_Text_ByNumber,   BagMenu_Text_ByName,
-                     BagMenu_Text_FromMost, BagMenu_Text_FromFewest, BagMenu_Text_Cancel };
+    u32 messageIds[] = { BagMenu_Text_ByType,   BagMenu_Text_ByNumber,   BagMenu_Text_ByName,
+                         BagMenu_Text_FromMost, BagMenu_Text_FromFewest, BagMenu_Text_Cancel };
     u32 menuMessageIds[5];
     u8 actions[5] = { ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE, ITEM_MENU_ACTION_NONE,
                       ITEM_MENU_ACTION_NONE };
@@ -2585,7 +2585,7 @@ static void ItemMenu_OpenSortMenu(ItemMenuWork *work) {
     for (i = 0, count = 0; i < 5; i++) {
         if (actions[i] != ITEM_MENU_ACTION_NONE) {
             work->sortMenuActions[count] = actions[i];
-            menuMessageIds[count] = msgIds[actions[i]];
+            menuMessageIds[count] = messageIds[actions[i]];
             count++;
         }
     }

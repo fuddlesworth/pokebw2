@@ -13,8 +13,8 @@
 
 typedef struct {
     FieldEffects *effects;
-    G3DResource *mdlRes[BTRAIN_COUNT];
-    G3DResource *anmRes[BTRAIN_ANIM_COUNT];
+    G3DResource *mdlResource[BTRAIN_COUNT];
+    G3DResource *animResource[BTRAIN_ANIM_COUNT];
     G3DModel *mdl[BTRAIN_COUNT];
 } FieldEffectBTrain;
 
@@ -71,15 +71,15 @@ static void FieldEffectBtrain_LoadResources(FieldEffectBTrain *effect, u32 train
     const u16 *animIds;
     int i;
 
-    if (effect->mdlRes[trainIdx] == NULL) {
-        effect->mdlRes[trainIdx] = GFL_G3DSystemReadArcToolResource(arc, trainIds[trainIdx]);
-        GFL_G3DResourceUploadTexData(effect->mdlRes[trainIdx]);
-        effect->mdl[trainIdx] = GFL_G3DMdlCreate(effect->mdlRes[trainIdx], 0, effect->mdlRes[trainIdx]);
+    if (effect->mdlResource[trainIdx] == NULL) {
+        effect->mdlResource[trainIdx] = GFL_G3DSystemReadArcToolResource(arc, trainIds[trainIdx]);
+        GFL_G3DResourceUploadTexData(effect->mdlResource[trainIdx]);
+        effect->mdl[trainIdx] = GFL_G3DMdlCreate(effect->mdlResource[trainIdx], 0, effect->mdlResource[trainIdx]);
     }
     animIds = BTRAIN_ANIM_DATIDS;
     for (i = 0; i < BTRAIN_ANIM_COUNT; i++, animIds++) {
-        if (effect->anmRes[i] == NULL) {
-            effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, *animIds);
+        if (effect->animResource[i] == NULL) {
+            effect->animResource[i] = GFL_G3DSystemReadArcToolResource(arc, *animIds);
         }
     }
 }
@@ -88,15 +88,15 @@ static void FieldEffectBtrain_FreeResources(FieldEffectBTrain *effect) {
     int i;
 
     for (i = 0; i < BTRAIN_COUNT; i++) {
-        if (effect->mdlRes[i] != NULL) {
+        if (effect->mdlResource[i] != NULL) {
             GFL_G3DMdlFree(effect->mdl[i]);
-            GFL_G3DResourceFreeTexData(effect->mdlRes[i]);
-            GFL_G3DResourceFree(effect->mdlRes[i]);
+            GFL_G3DResourceFreeTexData(effect->mdlResource[i]);
+            GFL_G3DResourceFree(effect->mdlResource[i]);
         }
     }
     for (i = 0; i < BTRAIN_ANIM_COUNT; i++) {
-        if (effect->anmRes[i] != NULL) {
-            GFL_G3DResourceFree(effect->anmRes[i]);
+        if (effect->animResource[i] != NULL) {
+            GFL_G3DResourceFree(effect->animResource[i]);
         }
     }
 }
@@ -149,7 +149,7 @@ static void FieldEffectBtrain_Init(FieldEffectTask *task, void *work) {
     trainTask->effect = effect;
     trainTask->trainIdx = trainIdx;
     for (i = 0; i < BTRAIN_ANIM_COUNT; i++) {
-        trainTask->anm[i] = GFL_G3DAnimCreate(effect->mdl[trainIdx], effect->anmRes[i], 0);
+        trainTask->anm[i] = GFL_G3DAnimCreate(effect->mdl[trainIdx], effect->animResource[i], 0);
     }
     trainTask->animIdx = BTRAIN_ANIM_COUNT;
     trainTask->actor = GFL_G3DActorCreate(effect->mdl[trainIdx], trainTask->anm, BTRAIN_ANIM_COUNT);

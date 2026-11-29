@@ -137,7 +137,7 @@ void PokemonTradeDemo_ShowActor(PokemonTradeWork *wk) {
         setup.sequence = 0;
         setup.priority = 0;
         setup.bgPriority = 0;
-        wk->work3D->actor = CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_DEMO],
+        wk->work3D->actor = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_DEMO],
                                              wk->objResource[TRADE_OBJRES_PLTT_DEMO],
                                              wk->objResource[TRADE_OBJRES_CELL_DEMO], &setup, 0, wk->heapId);
         CellActor_SetAutoAnim(wk->work3D->actor, TRUE);

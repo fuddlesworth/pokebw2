@@ -75,7 +75,7 @@ typedef struct {
 struct FieldChunk {
     u16 active;
     u16 disableStreamer;
-    VecFx32 worldPos;
+    VecFx32 worldPosition;
     ArcTool *arc;
     u32 requestLoadDataID;
     u32 vtableIndex;

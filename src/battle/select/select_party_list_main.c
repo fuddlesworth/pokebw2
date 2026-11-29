@@ -221,7 +221,7 @@ void BattlePartyListMain_Start(BattlePartyListParam *param) {
     }
     work->paletteFade = param->paletteFade;
     work->seq = BATTLE_PARTY_LIST_STATE_INIT;
-    work->startPos = param->partyIndex;
+    work->startPosition = param->partyIndex;
     work->initialized = FALSE;
 }
 
@@ -238,7 +238,7 @@ static void BattlePartyListMain_Task(TCB *tcb, void *data) {
     if (work->seq == BATTLE_PARTY_LIST_STATE_EXIT && BattlePartyListMain_Exit(tcb, work) == TRUE) {
         return;
     }
-    GFL_TCBExManagerUpdate(work->tcbExMgr);
+    GFL_TCBExManagerUpdate(work->tcbExManager);
     BattlePartyListObj_UpdatePokemonIconAnims(work);
     BattlePartyListAnim_MainButtonAnim(work);
     BattlePartyListBmp_FlushWindows(work);
@@ -247,7 +247,7 @@ static void BattlePartyListMain_Task(TCB *tcb, void *data) {
 static int BattlePartyListMain_StateInit(BPlistWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbExMgr = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbExManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     if (work->param->mode == BATTLE_PARTY_LIST_MODE_FORGET_MOVE) {
         work->page = BATTLE_PARTY_LIST_PAGE_FORGET_MOVE;
     } else if (work->param->mode == BATTLE_PARTY_LIST_MODE_MOVE_INFO) {
@@ -336,7 +336,7 @@ static int BattlePartyListMain_StatePartyPage(BPlistWork *work) {
                     }
                     work->swapAnimPosition[0] = position1;
                     work->swapAnimPosition[1] = pos2;
-                    work->animSeq = 0;
+                    work->animSequence = 0;
                     BattlePartyListMain_PlaySE(work, SEQ_SE_CANCEL2);
                     return BATTLE_PARTY_LIST_STATE_SWAP_ANIM;
                 }
@@ -974,7 +974,7 @@ static BOOL BattlePartyListMain_Exit(TCB *tcb, BPlistWork *work) {
         BattlePartyListObj_Exit(work);
         BattlePartyListBmp_Exit(work);
         BattlePartyListMain_ExitBG();
-        GFL_TCBExManagerFree(work->tcbExMgr);
+        GFL_TCBExManagerFree(work->tcbExManager);
         BattlePartyListCursor_Delete(work);
         BattleAppCursor_Delete(work->cursor);
         if (work->cursorVisible == TRUE) {
@@ -1697,7 +1697,7 @@ static int BattlePartyListMain_StatePositionPage(BPlistWork *work) {
             BattlePartyListMain_SetChosenSlot(work, work->param->partyIndex, work->swapPosition);
             work->swapAnimPosition[0] = work->param->partyIndex;
             work->swapAnimPosition[1] = work->swapPosition;
-            work->animSeq = 0;
+            work->animSequence = 0;
             return BATTLE_PARTY_LIST_STATE_SWAP_ANIM;
         }
         BattlePartyListBmp_OpenMessage(work);
@@ -1772,7 +1772,7 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
     s8 x4;
     s8 y4;
 
-    switch (work->animSeq) {
+    switch (work->animSequence) {
     case STEP_SWAP_CREATE:
         work->plateFrames = BGWindowFrame_Create(BGWINFRAME_TRANSFER_VBLANK, 4, work->param->heapId);
         BGWindowFrame_InitFrame(work->plateFrames, 0, 5, 16, 6);
@@ -1796,7 +1796,7 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
         BGWindowFrame_Put(work->plateFrames, 2, x, y);
         BGWindowFrame_Put(work->plateFrames, 3, x, y);
         BGWindowFrame_UpdateMoves(work->plateFrames);
-        work->animSeq++;
+        work->animSequence++;
         break;
     case STEP_SWAP_START_MOVE:
         if (work->swapAnimPosition[0] & 1) {
@@ -1813,7 +1813,7 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
             BGWindowFrame_StartMove(work->plateFrames, 2, -1, 0, 16);
             BGWindowFrame_StartMove(work->plateFrames, 3, -1, 0, 16);
         }
-        work->animSeq++;
+        work->animSequence++;
         break;
     case STEP_SWAP_WAIT_MOVE:
         BGWindowFrame_UpdateMoves(work->plateFrames);
@@ -1830,7 +1830,7 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
         BGWindowFrame_Put(work->plateFrames, 2, x1, y1);
         BGWindowFrame_Put(work->plateFrames, 3, x1, y1);
         BattlePartyListObj_SwapPlates(work, work->swapAnimPosition[0], work->swapAnimPosition[1]);
-        work->animSeq++;
+        work->animSequence++;
         break;
     case STEP_SWAP_START_RETURN:
         BGWindowFrame_UpdateMoves(work->plateFrames);
@@ -1848,7 +1848,7 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
             BGWindowFrame_StartMove(work->plateFrames, 2, 1, 0, 16);
             BGWindowFrame_StartMove(work->plateFrames, 3, 1, 0, 16);
         }
-        work->animSeq++;
+        work->animSequence++;
         break;
     case STEP_SWAP_WAIT_RETURN:
         BGWindowFrame_UpdateMoves(work->plateFrames);
@@ -1859,12 +1859,12 @@ static BOOL BattlePartyListMain_SwapPlatesAnim(BPlistWork *work) {
         if (BGWindowFrame_IsMoving(work->plateFrames, 0)) {
             break;
         }
-        work->animSeq++;
+        work->animSequence++;
         break;
     case STEP_SWAP_DELETE:
         BGWindowFrame_Delete(work->plateFrames);
         work->plateFrames = NULL;
-        work->animSeq = STEP_SWAP_CREATE;
+        work->animSequence = STEP_SWAP_CREATE;
         return FALSE;
     }
     return TRUE;

@@ -1009,7 +1009,7 @@ static void PokemonTradeNegotiation_StepRebuildSceneAfterWipe(PokemonTradeWork *
         PokemonTrade_DeleteAllResources(wk);
         PokemonTrade2D_SetDisplayConfig(0);
         PokemonTrade2D_SetupSubBgs(wk);
-        wk->clactUnit = CellActorUnit_Create(340, 0, wk->heapId);
+        wk->cellActorUnit = CellActorUnit_Create(340, 0, wk->heapId);
         PokemonTradeSave_CreateMessageResources(wk);
         PokemonTrade2D_RegisterIconSpriteResources(wk);
         PokemonTrade2D_CreateBoxIconActors(wk);

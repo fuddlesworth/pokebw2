@@ -33,7 +33,7 @@ FieldG3DMapper *FieldG3DMapper_Create(HeapID heapId, u16 season) {
     FieldG3DMapper *mapper = GFL_HeapAllocate(heapId, sizeof(FieldG3DMapper), TRUE, "field_g3d_mapper.c", 0x100);
 
     mapper->heapId = heapId;
-    VEC_Set(&mapper->playerPos, 0, 0, 0);
+    VEC_Set(&mapper->playerPosition, 0, 0, 0);
     mapper->matrixWidth = 0;
     mapper->matrixHeight = 0;
     mapper->chunkIdCount = 0;
@@ -74,17 +74,17 @@ void FieldG3DMapper_UpdateSync(FieldG3DMapper *mapper) {
     }
     switch (mapper->locatorGenType) {
     case FIELD_G3D_MAPPER_LOCATORS_ALL:
-        FieldG3DMapper_GenLocators0(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators0(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     case FIELD_G3D_MAPPER_LOCATORS_AROUND:
     default:
-        FieldG3DMapper_GenLocators1(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators1(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     case FIELD_G3D_MAPPER_LOCATORS_WRAP:
-        FieldG3DMapper_GenLocators2(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators2(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     case FIELD_G3D_MAPPER_LOCATORS_LAYERS:
-        FieldG3DMapper_GenLocators3(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators3(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     }
     FieldG3DMapper_UpdateChunkLoad(mapper, mapper->chunkLocators);
@@ -92,8 +92,8 @@ void FieldG3DMapper_UpdateSync(FieldG3DMapper *mapper) {
         FieldChunk_LoadFullSync(mapper->chunkHandles[i].chunk);
     }
     {
-        fx32 x = FX_Div(mapper->playerPos.x, mapper->chunkSpan);
-        fx32 z = FX_Div(mapper->playerPos.z, mapper->chunkSpan);
+        fx32 x = FX_Div(mapper->playerPosition.x, mapper->chunkSpan);
+        fx32 z = FX_Div(mapper->playerPosition.z, mapper->chunkSpan);
 
         mapper->chunkIdOfPlayer = (x >> FX32_SHIFT) + (z >> FX32_SHIFT) * mapper->matrixWidth;
     }
@@ -111,17 +111,17 @@ BOOL FieldG3DMapper_Update(FieldG3DMapper *mapper) {
     }
     switch (mapper->locatorGenType) {
     case FIELD_G3D_MAPPER_LOCATORS_ALL:
-        FieldG3DMapper_GenLocators0(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators0(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     case FIELD_G3D_MAPPER_LOCATORS_AROUND:
     default:
-        FieldG3DMapper_GenLocators1(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators1(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     case FIELD_G3D_MAPPER_LOCATORS_WRAP:
-        FieldG3DMapper_GenLocators2(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators2(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     case FIELD_G3D_MAPPER_LOCATORS_LAYERS:
-        FieldG3DMapper_GenLocators3(mapper, &mapper->playerPos, mapper->chunkLocators);
+        FieldG3DMapper_GenLocators3(mapper, &mapper->playerPosition, mapper->chunkLocators);
         break;
     }
     FieldG3DMapper_UpdateChunkLoad(mapper, mapper->chunkLocators);
@@ -139,8 +139,8 @@ BOOL FieldG3DMapper_Update(FieldG3DMapper *mapper) {
     }
     FieldG3DMapper_CalculationRenderPassSplit(mapper);
     {
-        fx32 x = FX_Div(mapper->playerPos.x, mapper->chunkSpan);
-        fx32 z = FX_Div(mapper->playerPos.z, mapper->chunkSpan);
+        fx32 x = FX_Div(mapper->playerPosition.x, mapper->chunkSpan);
+        fx32 z = FX_Div(mapper->playerPosition.z, mapper->chunkSpan);
 
         mapper->chunkIdOfPlayer = (x >> FX32_SHIFT) + (z >> FX32_SHIFT) * mapper->matrixWidth;
     }
@@ -314,7 +314,7 @@ void FieldG3DMapper_FreeMapTextures(FieldG3DMapper *mapper) {
 }
 
 void FieldG3DMapper_SetPlayerPosition(FieldG3DMapper *mapper, const VecFx32 *position) {
-    VEC_Set(&mapper->playerPos, position->x, position->y, position->z);
+    VEC_Set(&mapper->playerPosition, position->x, position->y, position->z);
 }
 
 // The chunk handle that the player is in
@@ -336,8 +336,8 @@ u32 FieldG3DMapper_GetBasePositionChunkHandleIdx(FieldG3DMapper *mapper) {
             minZ = pos.z - half;
             maxX = pos.x + half;
             maxZ = pos.z + half;
-            if (mapper->playerPos.x >= minX && mapper->playerPos.x < maxX && mapper->playerPos.z >= minZ &&
-                mapper->playerPos.z < maxZ) {
+            if (mapper->playerPosition.x >= minX && mapper->playerPosition.x < maxX &&
+                mapper->playerPosition.z >= minZ && mapper->playerPosition.z < maxZ) {
                 return i;
             }
         }
@@ -346,7 +346,7 @@ u32 FieldG3DMapper_GetBasePositionChunkHandleIdx(FieldG3DMapper *mapper) {
 }
 
 // Every chunk of the matrix, in layers
-void FieldG3DMapper_GenLocators0(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators) {
+void FieldG3DMapper_GenLocators0(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators) {
     u32 layers;
     u32 matrixSize;
     fx32 halfSpan;
@@ -385,7 +385,7 @@ void FieldG3DMapper_GenLocators0(FieldG3DMapper *mapper, const VecFx32 *playerPo
 }
 
 // The chunks around the player, within the matrix
-void FieldG3DMapper_GenLocators1(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators) {
+void FieldG3DMapper_GenLocators1(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators) {
     s32 z;
     s32 height;
     s32 width;
@@ -400,14 +400,14 @@ void FieldG3DMapper_GenLocators1(FieldG3DMapper *mapper, const VecFx32 *playerPo
     span = mapper->chunkSpan;
     halfSpan = FX_Div(mapper->chunkSpan, FX32_CONST(2));
     if (mapper->chunkLoadDiameterX % 2 == 0) {
-        startX = FieldG3DMapper_GetWindowStartEven(mapper->chunkLoadDiameterX, span, playerPos->x);
+        startX = FieldG3DMapper_GetWindowStartEven(mapper->chunkLoadDiameterX, span, playerPosition->x);
     } else {
-        startX = FieldG3DMapper_GetWindowStartOdd(mapper->chunkLoadDiameterX, span, playerPos->x);
+        startX = FieldG3DMapper_GetWindowStartOdd(mapper->chunkLoadDiameterX, span, playerPosition->x);
     }
     if (mapper->chunkLoadDiameterZ % 2 == 0) {
-        startZ = FieldG3DMapper_GetWindowStartEven(mapper->chunkLoadDiameterZ, span, playerPos->z);
+        startZ = FieldG3DMapper_GetWindowStartEven(mapper->chunkLoadDiameterZ, span, playerPosition->z);
     } else {
-        startZ = FieldG3DMapper_GetWindowStartOdd(mapper->chunkLoadDiameterZ, span, playerPos->z);
+        startZ = FieldG3DMapper_GetWindowStartOdd(mapper->chunkLoadDiameterZ, span, playerPosition->z);
     }
     for (z = 0; z < mapper->chunkLoadDiameterZ; z++) {
         s32 chunkZ = startZ + z;
@@ -431,7 +431,7 @@ void FieldG3DMapper_GenLocators1(FieldG3DMapper *mapper, const VecFx32 *playerPo
 }
 
 // The chunks around the player, wrapping around the matrix
-void FieldG3DMapper_GenLocators2(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators) {
+void FieldG3DMapper_GenLocators2(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators) {
     s32 z;
     s32 x;
     s32 startX;
@@ -451,8 +451,8 @@ void FieldG3DMapper_GenLocators2(FieldG3DMapper *mapper, const VecFx32 *playerPo
     height = mapper->matrixHeight;
     span = mapper->chunkSpan;
     halfSpan = FX_Div(mapper->chunkSpan, FX32_CONST(2));
-    startX = FieldG3DMapper_CalculationChunkLoadAreaStart(mapper->chunkLoadDiameterX, span, playerPos->x);
-    startZ = FieldG3DMapper_CalculationChunkLoadAreaStart(mapper->chunkLoadDiameterZ, span, playerPos->z);
+    startX = FieldG3DMapper_CalculationChunkLoadAreaStart(mapper->chunkLoadDiameterX, span, playerPosition->x);
+    startZ = FieldG3DMapper_CalculationChunkLoadAreaStart(mapper->chunkLoadDiameterZ, span, playerPosition->z);
     for (z = 0; z < mapper->chunkLoadDiameterZ; z++) {
         chunkZ = startZ + z;
         wrappedZ = chunkZ % height;
@@ -474,7 +474,7 @@ void FieldG3DMapper_GenLocators2(FieldG3DMapper *mapper, const VecFx32 *playerPo
 }
 
 // The player's layer of the matrix and the nearer of the layers above and below it
-void FieldG3DMapper_GenLocators3(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators) {
+void FieldG3DMapper_GenLocators3(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators) {
     u32 layer;
     u32 chunksPerLayer;
     fx32 layerHeight;
@@ -494,8 +494,8 @@ void FieldG3DMapper_GenLocators3(FieldG3DMapper *mapper, const VecFx32 *playerPo
     span = mapper->chunkSpan;
     halfSpan = FX_Div(mapper->chunkSpan, FX32_CONST(2));
     layerHeight = mapper->layerHeight;
-    layer = FX_Div(playerPos->y, layerHeight) >> FX32_SHIFT;
-    if (playerPos->y - layer * layerHeight > layerHeight / 2) {
+    layer = FX_Div(playerPosition->y, layerHeight) >> FX32_SHIFT;
+    if (playerPosition->y - layer * layerHeight > layerHeight / 2) {
         adjacentLayerOffset = 1;
     } else {
         adjacentLayerOffset = -1;
@@ -537,7 +537,7 @@ BOOL FieldG3DMapper_UpdateChunkLoad(FieldG3DMapper *mapper, FieldChunkLocator *l
     BOOL loaded;
     BOOL result = FALSE;
     u32 chunkId;
-    u32 datId;
+    u32 dataId;
     int i;
     int j;
 
@@ -568,10 +568,10 @@ BOOL FieldG3DMapper_UpdateChunkLoad(FieldG3DMapper *mapper, FieldChunkLocator *l
             placed = FALSE;
             for (j = 0; j < mapper->chunkCapacity; j++) {
                 if (!FieldChunkLocator_IsActive(&mapper->chunkHandles[j].locator) && !placed) {
-                    datId = mapper->chunkDataIds[FieldChunkLocator_GetChunkID(&locators[i])];
+                    dataId = mapper->chunkDataIds[FieldChunkLocator_GetChunkID(&locators[i])];
                     FieldChunkLocator_GetPosition(&locators[i], &newPosition);
-                    if (datId != FIELD_CHUNK_DATA_NONE) {
-                        FieldChunk_ChangeDataID(mapper->chunkHandles[j].chunk, datId);
+                    if (dataId != FIELD_CHUNK_DATA_NONE) {
+                        FieldChunk_ChangeDataID(mapper->chunkHandles[j].chunk, dataId);
                         FieldChunk_SetWorldPosition(mapper->chunkHandles[j].chunk, &newPosition);
                         FieldChunk_SetActive(mapper->chunkHandles[j].chunk, TRUE);
                     }
@@ -793,11 +793,11 @@ FieldTerrainAnimator *FieldG3DMapper_CreateTerrainAnimator(u16 chunkCapacity, G3
         GND_ANIM_WORK.hasSRT = TRUE;
         GND_ANIM_WORK.idSRT = animInfo->srtAnimeId;
     }
-    if (animInfo->patAnimeId == FIELD_TERRAIN_ANIM_NONE) {
+    if (animInfo->patAnimId == FIELD_TERRAIN_ANIM_NONE) {
         GND_ANIM_WORK.hasPat = FALSE;
     } else {
         GND_ANIM_WORK.hasPat = TRUE;
-        GND_ANIM_WORK.idPat = animInfo->patAnimeId;
+        GND_ANIM_WORK.idPat = animInfo->patAnimId;
     }
     return FieldTerrainAnimator_Create(&GND_ANIM_WORK, mapTextures, heapId);
 }

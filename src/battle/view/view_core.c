@@ -1168,14 +1168,14 @@ BOOL BattleViewCore_WaitChoice(BtlvCore *core) {
     return FALSE;
 }
 
-void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPos, u16 move, s32 moveTarget,
+void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPosition, u16 move, s32 moveTarget,
                                     u32 variant, u8 effectParam2) {
     u8 attacker;
     u8 target;
 
     attacker = BattlePositionToViewPosition(core->mainModule, attackerPosition);
-    if (targetPos != BATTLE_POSITION_NONE) {
-        target = BattlePositionToViewPosition(core->mainModule, targetPos);
+    if (targetPosition != BATTLE_POSITION_NONE) {
+        target = BattlePositionToViewPosition(core->mainModule, targetPosition);
     } else {
         target = 0xff;
     }
@@ -1630,8 +1630,8 @@ BOOL BattleViewCore_WaitFormChange(BtlvCore *core) {
     return BattleViewUpperScreen_WaitChangeSprite(core->upperScreen);
 }
 
-void BattleViewCore_StartTransform(BtlvCore *core, u32 pos, u32 targetPos) {
-    BattleViewUpperScreen_StartTransform(core->upperScreen, pos, targetPos,
+void BattleViewCore_StartTransform(BtlvCore *core, u32 pos, u32 targetPosition) {
+    BattleViewUpperScreen_StartTransform(core->upperScreen, pos, targetPosition,
                                          BattleClient_IsChapterSkipping(core->client));
 }
 

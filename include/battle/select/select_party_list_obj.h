@@ -12,6 +12,6 @@ void BattlePartyListObj_SetPage(BPlistWork *wk, u8 page);
 void BattlePartyListObj_ShowMoveTypes(BPlistWork *wk);
 void BattlePartyListObj_UpdatePokemonIconAnims(BPlistWork *wk);
 void BattlePartyListObj_MovePlate(BPlistWork *wk, int pos, s16 dx);
-void BattlePartyListObj_SwapPlates(BPlistWork *wk, int posA, int posB);
+void BattlePartyListObj_SwapPlates(BPlistWork *wk, int positionA, int positionB);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_PARTY_LIST_OBJ_H

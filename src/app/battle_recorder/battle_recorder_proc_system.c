@@ -28,7 +28,7 @@ typedef struct {
 struct BrProcSys {
     GameProcManager *procMgr;
     const BattleRecorderProcData *tbl;
-    u16 tbl_max;
+    u16 table_max;
     void *work;
     HeapID heapId;
     BOOL isEnd;
@@ -47,7 +47,7 @@ static void BattleRecorderProcSystem_SetStack(BattleRecorderProcStack *p_stack, 
                                               const BattleRecorderProcData *cp_data);
 static void BattleRecorderProcSystem_ClearStack(BattleRecorderProcStack *p_stack);
 
-BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 tbl_max, void *work,
+BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 table_max, void *work,
                                          BattleRecorderProcSystemRecovery *recovery, HeapID heapId) {
     BrProcSys *p_work;
     u32 i = 0;
@@ -55,7 +55,7 @@ BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcDat
     p_work = GFL_HeapAllocate(heapId, sizeof(BrProcSys), FALSE, "br_proc_sys.c", 119);
     MI_CpuFill8(p_work, 0, sizeof(BrProcSys));
     p_work->heapId = heapId;
-    p_work->tbl_max = tbl_max;
+    p_work->table_max = table_max;
     p_work->work = work;
     p_work->tbl = tbl;
     p_work->recovery = recovery;
@@ -171,7 +171,7 @@ void BattleRecorderProcSystem_Push(BrProcSys *p_work, u16 procID) {
     const BattleRecorderProcData *cp_data = &p_work->tbl[procID];
 
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
-    if (!(procID < p_work->tbl_max)) {
+    if (!(procID < p_work->table_max)) {
         GFL_DebugAssertFail("", 0, "procID < p_wk->tbl_max");
     }
     BattleRecorderProcSystem_SetStack(&stack, procID, cp_data);

@@ -23,7 +23,7 @@ void PokemonTrade_CreateTouchBar(PokemonTradeWork *wk) {
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.items = items;
     setup.count = NELEMS(items);
-    setup.unit = wk->clactUnit;
+    setup.unit = wk->cellActorUnit;
     setup.noBg = TRUE;
     setup.bgPalette = 7;
     setup.objPalette = 0;
@@ -32,7 +32,7 @@ void PokemonTrade_CreateTouchBar(PokemonTradeWork *wk) {
 
     items[1].charResource = wk->objResource[TRADE_OBJRES_CHAR_SUB];
     items[1].plttResource = wk->objResource[TRADE_OBJRES_PLTT_SUB];
-    items[1].cellRes = wk->objResource[TRADE_OBJRES_CELL_SUB];
+    items[1].cellResource = wk->objResource[TRADE_OBJRES_CELL_SUB];
     items[1].anims[0] = 6;
     items[1].anims[1] = 5;
     items[1].anims[2] = 4;
@@ -41,7 +41,7 @@ void PokemonTrade_CreateTouchBar(PokemonTradeWork *wk) {
 
     items[2].charResource = wk->objResource[TRADE_OBJRES_CHAR_SUB];
     items[2].plttResource = wk->objResource[TRADE_OBJRES_PLTT_SUB];
-    items[2].cellRes = wk->objResource[TRADE_OBJRES_CELL_SUB];
+    items[2].cellResource = wk->objResource[TRADE_OBJRES_CELL_SUB];
     items[2].anims[0] = 9;
     items[2].anims[1] = 8;
     items[2].anims[2] = 7;
@@ -50,7 +50,7 @@ void PokemonTrade_CreateTouchBar(PokemonTradeWork *wk) {
 
     items[3].charResource = wk->objResource[TRADE_OBJRES_CHAR_SUB];
     items[3].plttResource = wk->objResource[TRADE_OBJRES_PLTT_SUB];
-    items[3].cellRes = wk->objResource[TRADE_OBJRES_CELL_SUB];
+    items[3].cellResource = wk->objResource[TRADE_OBJRES_CELL_SUB];
     items[3].anims[0] = 22;
     items[3].anims[1] = 21;
     items[3].anims[2] = 20;

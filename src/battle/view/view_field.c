@@ -37,15 +37,15 @@ typedef struct {
 
 // The field's work, 0x7c bytes
 struct BtlvField {
-    G3DResource *res;                 // 0x00  the model and its textures
-    s32 anmCount;                     // 0x04
-    BattleViewFieldAnim *animParams;  // 0x08
-    G3DResource **anmRes;             // 0x0c
-    G3DAnimation **anms;              // 0x10
-    G3DModel *mdl;                    // 0x14
-    G3DActor *actor;                  // 0x18
-    SRTMatrix status;                 // 0x1c
-    BattleViewTexPaletteFade palFade; // 0x58
+    G3DResource *res;                     // 0x00  the model and its textures
+    s32 anmCount;                         // 0x04
+    BattleViewFieldAnim *animParams;      // 0x08
+    G3DResource **animResource;           // 0x0c
+    G3DAnimation **anms;                  // 0x10
+    G3DModel *mdl;                        // 0x14
+    G3DActor *actor;                      // 0x18
+    SRTMatrix status;                     // 0x1c
+    BattleViewTexPaletteFade paletteFade; // 0x58
     // 0x68
     u32 hidden : 1;
     u32 pauseAnim : 1; // skips one animation step
@@ -113,7 +113,7 @@ BtlvField *BattleViewField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID he
     j = 0;
     field->mdl = GFL_G3DMdlCreate(field->res, 0, field->res);
     if (field->anmCount != 0) {
-        field->anmRes =
+        field->animResource =
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DResource *), FALSE, "btlv_field.c", 0xc0);
         field->anms =
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DAnimation *), FALSE, "btlv_field.c", 0xc1);
@@ -121,8 +121,8 @@ BtlvField *BattleViewField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID he
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(BattleViewFieldAnim), TRUE, "btlv_field.c", 0xc2);
         for (i = 1; i < 4; i++) {
             if (table[fieldId][i][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
-                field->anmRes[j] = GFL_G3DSystemReadArcSystemResource(ARCID_BTLV, table[fieldId][i][variant]);
-                field->anms[j] = GFL_G3DAnimCreate(field->mdl, field->anmRes[j], 0);
+                field->animResource[j] = GFL_G3DSystemReadArcSystemResource(ARCID_BTLV, table[fieldId][i][variant]);
+                field->anms[j] = GFL_G3DAnimCreate(field->mdl, field->animResource[j], 0);
                 field->animParams[j].mode = FIELD_ANIM_LOOP;
                 j++;
             }
@@ -145,12 +145,12 @@ BtlvField *BattleViewField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID he
     MTX_Identity33_(&field->status.rotation);
 
     palSize = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(field->res))->plttInfo.sizePltt << 3;
-    field->palFade.resources = GFL_HeapAllocate(field->heapId, sizeof(G3DResource *), FALSE, "btlv_field.c", 0xea);
-    field->palFade.palettes = GFL_HeapAllocate(field->heapId, sizeof(void *), FALSE, "btlv_field.c", 0xeb);
-    field->palFade.resources[0] = field->res;
-    field->palFade.palettes[0] = GFL_HeapAllocate(field->heapId, palSize, FALSE, "btlv_field.c", 0xee);
-    field->palFade.active = FALSE;
-    field->palFade.count = 1;
+    field->paletteFade.resources = GFL_HeapAllocate(field->heapId, sizeof(G3DResource *), FALSE, "btlv_field.c", 0xea);
+    field->paletteFade.palettes = GFL_HeapAllocate(field->heapId, sizeof(void *), FALSE, "btlv_field.c", 0xeb);
+    field->paletteFade.resources[0] = field->res;
+    field->paletteFade.palettes[0] = GFL_HeapAllocate(field->heapId, palSize, FALSE, "btlv_field.c", 0xee);
+    field->paletteFade.active = FALSE;
+    field->paletteFade.count = 1;
 
     GFL_HeapFree(table);
     return field;
@@ -163,11 +163,11 @@ static void BattleViewField_FreeAnms(BtlvField *field) {
     if (field->anmCount != 0) {
         for (i = 0; i < field->anmCount; i++) {
             GFL_G3DAnimFree(field->anms[i]);
-            GFL_G3DResourceFree(field->anmRes[i]);
+            GFL_G3DResourceFree(field->animResource[i]);
         }
         GFL_HeapFree(field->animParams);
         GFL_HeapFree(field->anms);
-        GFL_HeapFree(field->anmRes);
+        GFL_HeapFree(field->animResource);
     }
 }
 
@@ -197,7 +197,7 @@ void BattleViewField_Reload(BtlvField *field, s32 fieldParam) {
     j = 0;
     field->mdl = GFL_G3DMdlCreate(field->res, 0, field->res);
     if (field->anmCount != 0) {
-        field->anmRes =
+        field->animResource =
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DResource *), FALSE, "btlv_field.c", 0x1ca);
         field->anms =
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DAnimation *), FALSE, "btlv_field.c", 0x1cb);
@@ -205,8 +205,9 @@ void BattleViewField_Reload(BtlvField *field, s32 fieldParam) {
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(BattleViewFieldAnim), TRUE, "btlv_field.c", 0x1cc);
         for (i = 1; i < 4; i++) {
             if (table[fieldParam & 0xff][i][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
-                field->anmRes[j] = GFL_G3DSystemReadArcSystemResource(ARCID_BTLV, table[fieldParam & 0xff][i][variant]);
-                field->anms[j] = GFL_G3DAnimCreate(field->mdl, field->anmRes[j], 0);
+                field->animResource[j] =
+                    GFL_G3DSystemReadArcSystemResource(ARCID_BTLV, table[fieldParam & 0xff][i][variant]);
+                field->anms[j] = GFL_G3DAnimCreate(field->mdl, field->animResource[j], 0);
                 field->animParams[j].mode = FIELD_ANIM_LOOP;
                 j++;
             }
@@ -228,12 +229,12 @@ void BattleViewField_Reload(BtlvField *field, s32 fieldParam) {
     MTX_Identity33_(&field->status.rotation);
 
     palSize = NNS_G3dGetTex(GFL_G3DResourceGetResourceData(field->res))->plttInfo.sizePltt << 3;
-    field->palFade.resources = GFL_HeapAllocate(field->heapId, sizeof(G3DResource *), FALSE, "btlv_field.c", 0x1f4);
-    field->palFade.palettes = GFL_HeapAllocate(field->heapId, sizeof(void *), FALSE, "btlv_field.c", 0x1f5);
-    field->palFade.resources[0] = field->res;
-    field->palFade.palettes[0] = GFL_HeapAllocate(field->heapId, palSize, FALSE, "btlv_field.c", 0x1f8);
-    field->palFade.active = FALSE;
-    field->palFade.count = 1;
+    field->paletteFade.resources = GFL_HeapAllocate(field->heapId, sizeof(G3DResource *), FALSE, "btlv_field.c", 0x1f4);
+    field->paletteFade.palettes = GFL_HeapAllocate(field->heapId, sizeof(void *), FALSE, "btlv_field.c", 0x1f5);
+    field->paletteFade.resources[0] = field->res;
+    field->paletteFade.palettes[0] = GFL_HeapAllocate(field->heapId, palSize, FALSE, "btlv_field.c", 0x1f8);
+    field->paletteFade.active = FALSE;
+    field->paletteFade.count = 1;
 
     GFL_HeapFree(table);
     field->fieldParam = fieldParam;
@@ -247,9 +248,9 @@ static void BattleViewField_UploadTexTask(TCB *tcb, void *data) {
 }
 
 static void BattleViewField_FreeResources(BtlvField *field) {
-    GFL_HeapFree(field->palFade.palettes[0]);
-    GFL_HeapFree(field->palFade.palettes);
-    GFL_HeapFree(field->palFade.resources);
+    GFL_HeapFree(field->paletteFade.palettes[0]);
+    GFL_HeapFree(field->paletteFade.palettes);
+    GFL_HeapFree(field->paletteFade.resources);
     BattleViewField_FreeAnms(field);
     GFL_G3DResourceFreeTexData(field->res);
     GFL_G3DMdlFree(field->mdl);
@@ -260,9 +261,9 @@ void BattleViewField_Delete(BtlvField *field) {
     BattleViewField_FreeAnms(field);
     GFL_G3DMdlFree(field->mdl);
     GFL_G3DResourceFree(field->res);
-    GFL_HeapFree(field->palFade.palettes[0]);
-    GFL_HeapFree(field->palFade.palettes);
-    GFL_HeapFree(field->palFade.resources);
+    GFL_HeapFree(field->paletteFade.palettes[0]);
+    GFL_HeapFree(field->paletteFade.palettes);
+    GFL_HeapFree(field->paletteFade.resources);
     GFL_HeapFree(field);
 }
 
@@ -296,7 +297,7 @@ void BattleViewField_Main(BtlvField *field) {
             }
         }
     }
-    BattleViewEffect_UpdateTexPaletteFade(&field->palFade);
+    BattleViewEffect_UpdateTexPaletteFade(&field->paletteFade);
 }
 
 void BattleViewField_Draw(BtlvField *field) {
@@ -306,16 +307,16 @@ void BattleViewField_Draw(BtlvField *field) {
 }
 
 void BattleViewField_StartPaletteFade(BtlvField *field, u8 evy, u8 targetEvy, u8 waitFrames, u16 color) {
-    field->palFade.active = TRUE;
-    field->palFade.evy = evy;
-    field->palFade.targetEvy = targetEvy;
-    field->palFade.wait = 0;
-    field->palFade.waitFrames = waitFrames;
-    field->palFade.color = color;
+    field->paletteFade.active = TRUE;
+    field->paletteFade.evy = evy;
+    field->paletteFade.targetEvy = targetEvy;
+    field->paletteFade.wait = 0;
+    field->paletteFade.waitFrames = waitFrames;
+    field->paletteFade.color = color;
 }
 
 BOOL BattleViewField_IsPaletteFading(BtlvField *field) {
-    if (field->palFade.active) {
+    if (field->paletteFade.active) {
         return TRUE;
     }
     return FALSE;

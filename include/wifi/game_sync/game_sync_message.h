@@ -12,7 +12,7 @@
 #define GAME_SYNC_YESNO_POSITION_UPPER 0
 #define GAME_SYNC_YESNO_POSITION_LOWER 1
 
-GSyncMessage *GameSyncMessage_Create(HeapID heapId, u32 msgFile);
+GSyncMessage *GameSyncMessage_Create(HeapID heapId, u32 messageFile);
 void GameSyncMessage_Main(GSyncMessage *msg);
 void GameSyncMessage_Free(GSyncMessage *msg);
 // Prints the loaded string, at once or a character at a time

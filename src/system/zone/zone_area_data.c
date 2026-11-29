@@ -41,7 +41,7 @@ u32 AreaData_GetSRTAnimID(AreaData *areaData) {
 }
 
 u32 AreaData_GetPatAnimID(AreaData *areaData) {
-    u32 id = areaData->patAnmId;
+    u32 id = areaData->patAnimId;
 
     if (id == AREA_ANIM_NONE) {
         return 0xffffffff;

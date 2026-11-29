@@ -936,9 +936,9 @@ static BOOL StageScriptCommand_ObjDel(VM *vm, void *work) {
     StageScript *script = work;
     StaActScriptSys *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActObjSys *objSys = StageActing_GetObjSystem(sys->stage);
+    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
 
-    StageObj_DelObj(objSys, StageActing_GetObj(sys->stage, index));
+    StageObj_DelObj(objSystem, StageActing_GetObj(sys->stage, index));
     StageActing_SetObj(sys->stage, NULL, index);
     return FALSE;
 }
@@ -947,9 +947,9 @@ static BOOL StageScriptCommand_ObjShow(VM *vm, void *work) {
     StageScript *script = work;
     StaActScriptSys *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActObjSys *objSys = StageActing_GetObjSystem(sys->stage);
+    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
 
-    StageObj_SetShowFlag(objSys, StageActing_GetObj(sys->stage, index), TRUE);
+    StageObj_SetShowFlag(objSystem, StageActing_GetObj(sys->stage, index), TRUE);
     return FALSE;
 }
 
@@ -957,9 +957,9 @@ static BOOL StageScriptCommand_ObjHide(VM *vm, void *work) {
     StageScript *script = work;
     StaActScriptSys *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    StaActObjSys *objSys = StageActing_GetObjSystem(sys->stage);
+    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
 
-    StageObj_SetShowFlag(objSys, StageActing_GetObj(sys->stage, index), FALSE);
+    StageObj_SetShowFlag(objSystem, StageActing_GetObj(sys->stage, index), FALSE);
     return FALSE;
 }
 
@@ -971,7 +971,7 @@ static BOOL StageScriptCommand_ObjMove(VM *vm, void *work) {
     fx32 x = VM_Read32(script->vm);
     fx32 y = VM_Read32(script->vm);
     fx32 z = VM_Read32(script->vm);
-    StaActObjSys *objSys = StageActing_GetObjSystem(sys->stage);
+    StaActObjSys *objSystem = StageActing_GetObjSystem(sys->stage);
     StageObj *obj = StageActing_GetObj(sys->stage, index);
 
     if (frames == 0) {
@@ -980,7 +980,7 @@ static BOOL StageScriptCommand_ObjMove(VM *vm, void *work) {
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        StageObj_SetPosition(objSys, obj, &pos);
+        StageObj_SetPosition(objSystem, obj, &pos);
     } else {
         VecFx32 diff;
         StageScriptMoveWork *move = GFL_HeapAllocate(sys->heapId, sizeof(StageScriptMoveWork), FALSE, sFile, 1541);
@@ -989,7 +989,7 @@ static BOOL StageScriptCommand_ObjMove(VM *vm, void *work) {
         move->target = obj;
         move->move.stage = sys->stage;
         move->move.count = 0;
-        StageObj_GetPosition(objSys, obj, &move->move.start);
+        StageObj_GetPosition(objSystem, obj, &move->move.start);
         move->move.end.x = x;
         move->move.end.y = y;
         move->move.end.z = z;
@@ -1005,11 +1005,11 @@ static BOOL StageScriptCommand_ObjMove(VM *vm, void *work) {
 
 static void StageScript_ObjMoveTask(TCB *tcb, void *data) {
     StageScriptMoveWork *move = data;
-    StaActObjSys *objSys = StageActing_GetObjSystem(move->move.stage);
+    StaActObjSys *objSystem = StageActing_GetObjSystem(move->move.stage);
     VecFx32 pos;
     BOOL end = StageScript_UpdateMoveVec(&move->move, &pos);
 
-    StageObj_SetPosition(objSys, move->target, &pos);
+    StageObj_SetPosition(objSystem, move->target, &pos);
     if (end == TRUE) {
         StageScript_DelTask(move->sys, move->task);
     }
@@ -1019,9 +1019,9 @@ static BOOL StageScriptCommand_EffectAdd(VM *vm, void *work) {
     StageScript *script = work;
     StaActScriptSys *sys = script->sys;
     u32 index = VM_Read32(script->vm);
-    u32 effectNo = VM_Read32(script->vm);
+    u32 effectNumber = VM_Read32(script->vm);
 
-    StageActing_SetEffect(sys->stage, StageEffect_AddEffect(StageActing_GetEffectSystem(sys->stage), effectNo + 51),
+    StageActing_SetEffect(sys->stage, StageEffect_AddEffect(StageActing_GetEffectSystem(sys->stage), effectNumber + 51),
                           index);
     return FALSE;
 }

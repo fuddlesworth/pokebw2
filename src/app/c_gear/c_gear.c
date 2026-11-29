@@ -229,7 +229,7 @@ struct CGearSw {
     u8 newNotice;
     CGearSwCallback callback;
     void *callbackWork;
-    TCBExManager *tcbExMgr;
+    TCBExManager *tcbExManager;
     TCBManager *tcbMgr;
     TCB *vblankTcb;
     TCBEx *noticeTask;
@@ -1519,7 +1519,7 @@ static void CGearSw_HidePanels(CGearSw *work) {
 
 static void CGearSw_ShowPanels(CGearSw *work) {
     CGearSw_SetNotice(work, NOTICE_NONE);
-    GFL_TCBExManagerFreeTasks(work->tcbExMgr);
+    GFL_TCBExManagerFreeTasks(work->tcbExManager);
     CGearSw_SetActorsVisible(work, TRUE);
     CGearSw_LoadColors(work);
 }
@@ -1575,7 +1575,7 @@ static BOOL CGearSw_OpenPanels(CGearSw *work) {
 
 static void CGearSw_AddPanelTask(CGearSw *work, u8 appear, u8 panel, u8 color, u8 delay, u32 *counter) {
     CGearSwPanelTask *task =
-        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbExMgr, CGearSw_PanelTask, sizeof(CGearSwPanelTask), 0));
+        GFL_TCBExGetData(GFL_TCBExManagerAddTask(work->tcbExManager, CGearSw_PanelTask, sizeof(CGearSwPanelTask), 0));
 
     MI_CpuFill8(task, 0, sizeof(CGearSwPanelTask));
     task->work = work;
@@ -1659,7 +1659,7 @@ static void CGearSw_StartNoticeGlow(CGearSw *work) {
         work->newNotice = TRUE;
         return;
     }
-    task = GFL_TCBExManagerAddTask(work->tcbExMgr, CGearSw_NoticeTask, sizeof(CGearSwNoticeTask), 0);
+    task = GFL_TCBExManagerAddTask(work->tcbExManager, CGearSw_NoticeTask, sizeof(CGearSwNoticeTask), 0);
     noticeTask = GFL_TCBExGetData(task);
     MI_CpuFill8(noticeTask, 0, sizeof(CGearSwNoticeTask));
     noticeTask->work = work;
@@ -2146,7 +2146,7 @@ static void CGearSw_SleepCallback(void *data) {
     CGearSw *work = data;
 
     CGearSw_SetNotice(work, NOTICE_NONE);
-    GFL_TCBExManagerFreeTasks(work->tcbExMgr);
+    GFL_TCBExManagerFreeTasks(work->tcbExManager);
     CGearSw_StopFade(work);
     if (work->tcbMgr != NULL) {
         GFL_TCBManagerUpdate(work->tcbMgr);
@@ -2185,7 +2185,7 @@ static void CGearSw_Init(CGearSw *work, CGearSettings *settings, FieldSubscreen 
     work->touchAction = ACTION_NONE;
     work->action = ACTION_NONE;
     work->arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, work->heapId);
-    work->tcbExMgr = GFL_TCBExManagerCreate(work->heapId, work->heapId, 16, 0x80);
+    work->tcbExManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 16, 0x80);
     work->tcbManagerBuffer =
         GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(4), TRUE, "c_gear_sw.c", 4088);
     work->tcbMgr = GFL_TCBManagerCreate(4, work->tcbManagerBuffer);
@@ -2246,8 +2246,8 @@ static void CGearSw_Exit(CGearSw *work) {
     GFL_TCBRemove(work->vblankTcb);
     GFL_TCBManagerDelete(work->tcbMgr);
     GFL_HeapFree(work->tcbManagerBuffer);
-    GFL_TCBExManagerFreeTasks(work->tcbExMgr);
-    GFL_TCBExManagerFree(work->tcbExMgr);
+    GFL_TCBExManagerFreeTasks(work->tcbExManager);
+    GFL_TCBExManagerFree(work->tcbExManager);
     PaletteFade_FreeBuffer(work->fade, PALFADE_BUFFER_SUB_OBJ);
     PaletteFade_FreeBuffer(work->fade, PALFADE_BUFFER_SUB_BG);
     PaletteFade_Free(work->fade);
@@ -2312,8 +2312,8 @@ void CGearSw_Update(CGearSw *work, BOOL active) {
     if (work->state != NULL) {
         work->state(work);
     }
-    if (work->tcbExMgr != NULL) {
-        GFL_TCBExManagerUpdate(work->tcbExMgr);
+    if (work->tcbExManager != NULL) {
+        GFL_TCBExManagerUpdate(work->tcbExManager);
     }
     if (work->tcbMgr != NULL) {
         GFL_TCBManagerUpdate(work->tcbMgr);

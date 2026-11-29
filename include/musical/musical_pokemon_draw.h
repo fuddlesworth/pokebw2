@@ -52,7 +52,7 @@ typedef struct {
 
 struct MusPokeDrawSys {
     HeapID heapId;
-    MusicalMcssSys *mcssSys;
+    MusicalMcssSys *multiCellSpriteSystem;
     MusicalPokemonDraw pokes[8];
 };
 

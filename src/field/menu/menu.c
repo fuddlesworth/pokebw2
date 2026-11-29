@@ -113,7 +113,7 @@ struct FieldMenu {
     u32 commonPalette;
     u32 commonChars;
     u32 commonCellAnims;
-    CellActorUnit *actUnit;
+    CellActorUnit *actorUnit;
     CellActorRenderer *renderer;
     CellActor *cursor;
     CellActor *returnButton;
@@ -127,8 +127,8 @@ typedef struct {
     u32 itemId;
     u8 x;
     u8 y;
-    u8 winX;
-    u8 winY;
+    u8 windowX;
+    u8 windowY;
     u8 iconX;
     u8 iconY;
     StrBuf *name;
@@ -330,7 +330,7 @@ void FieldMenu_Free(FieldMenu *menu) {
     CellActor_Delete(menu->returnButton);
     CellActor_Delete(menu->cursor);
     CellActorRenderer_Delete(menu->renderer);
-    CellActorUnit_Delete(menu->actUnit);
+    CellActorUnit_Delete(menu->actorUnit);
     CellActorSystem_FreeCellAnims(menu->menuCellAnims);
     CellActorSystem_FreeChars(menu->menuChars);
     CellActorSystem_FreePltt(menu->menuPalette);
@@ -530,27 +530,27 @@ static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, 
                                                           AppMenuCommon_GetTouchBarAnimFile(0), menu->heapId);
     GFL_ArcToolFree(common);
     GFL_BGSystemLoadScript(5);
-    menu->actUnit = CellActorUnit_Create(8, 0, menu->heapId);
+    menu->actorUnit = CellActorUnit_Create(8, 0, menu->heapId);
     {
         CellActorSurfaceSetup surface = { 0, 0, 0x100, 0xbf, 1, 0 };
 
         menu->renderer = CellActorRenderer_Create(&surface, 1, menu->heapId);
     }
-    CellActorUnit_SetRenderer(menu->actUnit, menu->renderer);
+    CellActorUnit_SetRenderer(menu->actorUnit, menu->renderer);
     setup.x = 0x40;
     setup.y = 0x2c;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    menu->cursor = CellActor_Create(menu->actUnit, menu->menuChars, menu->menuPalette, menu->menuCellAnims, &setup, 0,
+    menu->cursor = CellActor_Create(menu->actorUnit, menu->menuChars, menu->menuPalette, menu->menuCellAnims, &setup, 0,
                                     menu->heapId);
     CellActor_SetAutoAnimSpeed(menu->cursor, FX32_ONE);
     CellActor_SetAutoAnim(menu->cursor, TRUE);
     CellActor_SetBgPriority(menu->cursor, 2);
     setup.x = 0xe0;
     setup.y = 0xa8;
-    menu->returnButton = CellActor_Create(menu->actUnit, menu->commonChars, menu->commonPalette, menu->commonCellAnims,
-                                          &setup, 0, menu->heapId);
+    menu->returnButton = CellActor_Create(menu->actorUnit, menu->commonChars, menu->commonPalette,
+                                          menu->commonCellAnims, &setup, 0, menu->heapId);
     CellActor_SetAutoAnimSpeed(menu->returnButton, FX32_ONE);
     CellActor_SetAutoAnim(menu->returnButton, TRUE);
     CellActor_SetVisible(menu->returnButton, TRUE);
@@ -657,8 +657,8 @@ static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
             setup.cellFile = 0;
             setup.animFile = 0;
         }
-        setup.winX = FIELD_MENU_NAME_WINDOW_POSITIONS[i][0];
-        setup.winY = FIELD_MENU_NAME_WINDOW_POSITIONS[i][1];
+        setup.windowX = FIELD_MENU_NAME_WINDOW_POSITIONS[i][0];
+        setup.windowY = FIELD_MENU_NAME_WINDOW_POSITIONS[i][1];
         FieldMenu_CreateItem(menu, &menu->items[i], &setup);
         GFL_StringBufFree(setup.name);
     }
@@ -867,7 +867,7 @@ static void FieldMenu_CreateItem(FieldMenu *menu, FieldMenuItem *item, const Fie
     item->itemId = setup->itemId;
     item->cursorX = setup->x;
     item->cursorY = setup->y;
-    item->win = BmpWindow_CreateDynamic(6, setup->winX, setup->winY, 8, 2, 13, TRUE);
+    item->win = BmpWindow_CreateDynamic(6, setup->windowX, setup->windowY, 8, 2, 13, TRUE);
     BmpWindow_FlushMap(item->win);
     GFL_BitmapFill(BmpWindow_GetBitmap(item->win), 0);
     PrintQueue_PrintColor(menu->printQueue, BmpWindow_GetBitmap(item->win), 2, 1, setup->name, font, 0x440);
@@ -885,8 +885,8 @@ static void FieldMenu_CreateItem(FieldMenu *menu, FieldMenuItem *item, const Fie
         actorSetup.scaleY = FX32_ONE;
         actorSetup.rotation = 0;
         actorSetup.affineMode = 2;
-        item->icon = CellActor_CreateEx(menu->actUnit, item->chars, menu->menuPalette, item->cellAnims, &actorSetup, 0,
-                                        menu->heapId);
+        item->icon = CellActor_CreateEx(menu->actorUnit, item->chars, menu->menuPalette, item->cellAnims, &actorSetup,
+                                        0, menu->heapId);
         CellActor_SetAutoAnimSpeed(item->icon, FX32_ONE);
         CellActor_SetAutoAnim(item->icon, TRUE);
         CellActor_SetSequence(item->icon, 0);

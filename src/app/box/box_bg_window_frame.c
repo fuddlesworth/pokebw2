@@ -14,7 +14,7 @@
 // marking frame. The ROM doesn't name this file; box2_bgwfrm.c is a guess after box2_main.c. None of these functions
 // has a name yet
 
-static void LoadFrameScreen(BGWinFrame *frames, u32 index, u32 datId);
+static void LoadFrameScreen(BGWinFrame *frames, u32 index, u32 dataId);
 static void PutMenuOffscreen(BGWinFrame *frames);
 static void InitMessageFrame(Box2SysWork *syswk);
 
@@ -48,8 +48,8 @@ void Box2Frame_Delete(Box2AppWork *app) {
     BGWindowFrame_Delete(app->bgWindowFrame);
 }
 
-static void LoadFrameScreen(BGWinFrame *frames, u32 index, u32 datId) {
-    BGWindowFrame_LoadScreen(frames, index, ARCID_BOX2, datId, TRUE);
+static void LoadFrameScreen(BGWinFrame *frames, u32 index, u32 dataId) {
+    BGWindowFrame_LoadScreen(frames, index, ARCID_BOX2, dataId, TRUE);
 }
 
 void Box2Frame_PutPartyLeft(BGWinFrame *frames) {

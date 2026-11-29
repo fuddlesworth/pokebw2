@@ -120,13 +120,13 @@ typedef struct {
 
 struct CasteliaRush {
     FieldPlayer *player;
-    MMSys *actorSys;
+    MMSys *actorSystem;
     CasteliaRushPasserby passersby[PASSERBY_COUNT];
     CasteliaRushConfig config;
     CasteliaRushBalloons balloons;
 };
 
-typedef void (*PasserbyUpdateFunction)(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player);
+typedef void (*PasserbyUpdateFunction)(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player);
 typedef void (*PasserbyStartFunction)(CasteliaRushPasserby *passerby);
 
 static void CasteliaRush_Init(FieldAsyncProc *proc, Field *field, void *data);
@@ -135,12 +135,12 @@ static void CasteliaRush_Update(FieldAsyncProc *proc, Field *field, void *data);
 static CasteliaRushPasserby *CasteliaRush_FindFreePasserby(CasteliaRush *rush);
 static const CasteliaRushPasserby *CasteliaRush_FindTalkerAhead(const CasteliaRush *rush, u16 x, u16 z, u16 dir,
                                                                 BOOL unused, BOOL *occupied);
-static void Passerby_Init(CasteliaRushPasserby *passerby, MMSys *actorSys, u16 zoneId, const CasteliaRushConfig *config,
-                          u32 index);
+static void Passerby_Init(CasteliaRushPasserby *passerby, MMSys *actorSystem, u16 zoneId,
+                          const CasteliaRushConfig *config, u32 index);
 static void Passerby_Free(CasteliaRushPasserby *passerby);
-static void Passerby_Update(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player);
-static void Passerby_Start(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player, u8 type, u16 x, u16 z,
-                           u16 dir, u16 steps, const CasteliaRushLane *lane);
+static void Passerby_Update(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player);
+static void Passerby_Start(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player, u8 type, u16 x,
+                           u16 z, u16 dir, u16 steps, const CasteliaRushLane *lane);
 static void Passerby_StopTalker(CasteliaRushPasserby *passerby);
 static void Passerby_End(CasteliaRushPasserby *passerby);
 static void Passerby_StepAside(CasteliaRushPasserby *passerby, FieldActor *obstacle);
@@ -153,9 +153,9 @@ static void CasteliaRush_FillLanes(CasteliaRushConfig *config, CasteliaRush *rus
 static u16 CasteliaRushConfig_GetWalkActionCommand(const CasteliaRushConfig *config);
 static void Passerby_StartWalker(CasteliaRushPasserby *passerby);
 static void Passerby_StartTalker(CasteliaRushPasserby *passerby);
-static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player);
-static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player);
-static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldActor **found,
+static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player);
+static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player);
+static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldActor **found,
                                     u16 maxDistance, u16 minDistance);
 static BOOL Passerby_IsActorAhead(const CasteliaRushPasserby *passerby, FieldActor *actor, u16 maxDistance,
                                   u16 minDistance);
@@ -197,14 +197,14 @@ static void CasteliaRush_Init(FieldAsyncProc *proc, Field *field, void *data) {
     u16 dayPeriod;
 
     rush->player = Field_GetPlayer(field);
-    rush->actorSys = Field_GetActorSystem(field);
+    rush->actorSystem = Field_GetActorSystem(field);
     zoneId = Field_GetPlayerStateZoneID(field);
     dayPeriod = GameData_GetDayPeriod(gameData);
     heapId = Field_GetHeapID(field);
 
     CasteliaRushConfig_Load(&rush->config, dayPeriod, zoneId, heapId);
     for (i = 0; i < PASSERBY_COUNT; i++) {
-        Passerby_Init(&rush->passersby[i], rush->actorSys, zoneId, &rush->config, i);
+        Passerby_Init(&rush->passersby[i], rush->actorSystem, zoneId, &rush->config, i);
     }
     CasteliaRush_FillLanes(&rush->config, rush, dayPeriod);
     CasteliaRushBalloons_Init(&rush->balloons, messageBGSystem, &rush->config, dayPeriod, heapId);
@@ -222,7 +222,7 @@ static void CasteliaRush_Free(FieldAsyncProc *proc, Field *field, void *data) {
     CasteliaRushConfig_Free(&rush->config);
     CasteliaRushBalloons_Free(&rush->balloons);
     rush->player = NULL;
-    rush->actorSys = NULL;
+    rush->actorSystem = NULL;
 }
 
 static void CasteliaRush_Update(FieldAsyncProc *proc, Field *field, void *data) {
@@ -236,7 +236,7 @@ static void CasteliaRush_Update(FieldAsyncProc *proc, Field *field, void *data) 
         }
     }
     for (i = 0; i < PASSERBY_COUNT; i++) {
-        Passerby_Update(&rush->passersby[i], rush->actorSys, rush->player);
+        Passerby_Update(&rush->passersby[i], rush->actorSystem, rush->player);
     }
     CasteliaRushBalloons_Update(&rush->balloons, &rush->config, field);
 }
@@ -310,8 +310,8 @@ static const CasteliaRushPasserby *CasteliaRush_FindTalkerAhead(const CasteliaRu
     return NULL;
 }
 
-static void Passerby_Init(CasteliaRushPasserby *passerby, MMSys *actorSys, u16 zoneId, const CasteliaRushConfig *config,
-                          u32 index) {
+static void Passerby_Init(CasteliaRushPasserby *passerby, MMSys *actorSystem, u16 zoneId,
+                          const CasteliaRushConfig *config, u32 index) {
     u32 i = 0;
     u16 objCode;
     u32 rand;
@@ -327,7 +327,7 @@ static void Passerby_Init(CasteliaRushPasserby *passerby, MMSys *actorSys, u16 z
         }
     }
 
-    passerby->actor = CreateNewActorByEntityNoWKOBJCODE(actorSys, &sPasserbyTemplate, zoneId);
+    passerby->actor = CreateNewActorByEntityNoWKOBJCODE(actorSystem, &sPasserbyTemplate, zoneId);
     passerby->active = FALSE;
     passerby->state = PASSERBY_STATE_WAIT;
     passerby->type = PASSERBY_WALKER;
@@ -349,14 +349,14 @@ static void Passerby_Free(CasteliaRushPasserby *passerby) {
     passerby->actor = NULL;
 }
 
-static void Passerby_Update(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player) {
+static void Passerby_Update(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player) {
     if (passerby->active) {
-        sPasserbyUpdateFuncs[passerby->type](passerby, actorSys, player);
+        sPasserbyUpdateFuncs[passerby->type](passerby, actorSystem, player);
     }
 }
 
-static void Passerby_Start(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player, u8 type, u16 x, u16 z,
-                           u16 dir, u16 steps, const CasteliaRushLane *lane) {
+static void Passerby_Start(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player, u8 type, u16 x,
+                           u16 z, u16 dir, u16 steps, const CasteliaRushLane *lane) {
     ZoneNPC npc;
 
     passerby->active = TRUE;
@@ -508,7 +508,7 @@ static void CasteliaRush_SpawnPasserby(const CasteliaRush *rush, CasteliaRushCon
         talker = TRUE;
     }
     if (!occupied) {
-        Passerby_Start(passerby, rush->actorSys, rush->player, talker, x, z, lane->dir, lane->steps - offset, lane);
+        Passerby_Start(passerby, rush->actorSystem, rush->player, talker, x, z, lane->dir, lane->steps - offset, lane);
     }
 }
 
@@ -568,7 +568,7 @@ static void Passerby_StartTalker(CasteliaRushPasserby *passerby) {
     SetActorSCRID(passerby->actor, SCRID_PASSERBY_NONE);
 }
 
-static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player) {
+static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player) {
     FieldActor *obstacle;
 
     switch (passerby->state) {
@@ -582,7 +582,7 @@ static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSy
             passerby->state = PASSERBY_STATE_END;
             return;
         }
-        if (Passerby_FindActorAhead(passerby, actorSys, &obstacle, 2, 0)) {
+        if (Passerby_FindActorAhead(passerby, actorSystem, &obstacle, 2, 0)) {
             Passerby_StepAside(passerby, obstacle);
         } else {
             FieldActor_SetActionCommand(passerby->actor, passerby->walkActionCommand + passerby->dir);
@@ -596,7 +596,7 @@ static void Passerby_UpdateWalker(CasteliaRushPasserby *passerby, MMSys *actorSy
     }
 }
 
-static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldPlayer *player) {
+static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldPlayer *player) {
     FieldActor *obstacle;
 
     switch (passerby->state) {
@@ -614,7 +614,7 @@ static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSy
             SetActorSCRID(passerby->actor, passerby->scrId);
             return;
         }
-        if (Passerby_FindActorAhead(passerby, actorSys, &obstacle, 1, 0)) {
+        if (Passerby_FindActorAhead(passerby, actorSystem, &obstacle, 1, 0)) {
             Passerby_StepAside(passerby, obstacle);
             SetActorSCRID(passerby->actor, SCRID_PASSERBY_NONE);
             Passerby_StopTalker(passerby);
@@ -632,12 +632,12 @@ static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSy
 }
 
 // The first other visible actor ahead of the passer-by
-static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actorSys, FieldActor **found,
+static BOOL Passerby_FindActorAhead(CasteliaRushPasserby *passerby, MMSys *actorSystem, FieldActor **found,
                                     u16 maxDistance, u16 minDistance) {
     u32 index = 0;
     FieldActor *actor;
 
-    while (NextActor(actorSys, &actor, &index) == TRUE) {
+    while (NextActor(actorSystem, &actor, &index) == TRUE) {
         if (passerby->actor != actor && !CheckActorFlag(actor, 0x80) && !IsActorHidden(actor) &&
             Passerby_IsActorAhead(passerby, actor, maxDistance, minDistance)) {
             *found = actor;

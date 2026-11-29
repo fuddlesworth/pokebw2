@@ -160,7 +160,7 @@ typedef struct {
     // Whether stopping the time limit clears BG2
     BOOL clearBGOnStop;
     // The message SEQUENCE_MESSAGE prints and the step after it
-    u32 messageNextSeq;
+    u32 messageNextSequence;
     u32 message;
     // Where SEQUENCE_HIDE_PREVIOUS goes on to
     u32 hideNextSequence;
@@ -177,7 +177,7 @@ typedef struct {
     BmpWin *messageWindow;
     BmpWin *blankWindow;
     u32 frameChars;
-    StrBuf *messageStr;
+    StrBuf *messageString;
     BOOL messagePrinted;
     ConfirmDialogSetup yesNoSetup;
     BmpMenu *yesNumber;
@@ -504,7 +504,7 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
         break;
     case SEQUENCE_MESSAGE:
         BattleRecordSelect_StartStream(prm, wk, wk->message, FALSE);
-        *state = wk->messageNextSeq;
+        *state = wk->messageNextSequence;
         break;
     case SEQUENCE_SAVE_YESNO: {
         u32 choice = ConfirmDialog_Update(wk->yesNumber);
@@ -810,7 +810,7 @@ static void BattleRecordSelect_ShowMessage(u32 *state, BattleRecordSelectParam *
 
 static void BattleRecordSelect_SetMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work,
                                           u32 nextSequence, u32 message) {
-    work->messageNextSeq = nextSequence;
+    work->messageNextSequence = nextSequence;
     work->message = message;
 }
 
@@ -841,15 +841,15 @@ static void BattleRecordSelect_InitMessage(BattleRecordSelectParam *param, Battl
     work->stream = NULL;
     work->waitKey = FALSE;
     work->waitTimer = 0;
-    work->messageStr = NULL;
+    work->messageString = NULL;
 }
 
 static void BattleRecordSelect_FreeMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
-    if (work->messageStr != NULL) {
-        GFL_StringBufFree(work->messageStr);
+    if (work->messageString != NULL) {
+        GFL_StringBufFree(work->messageString);
     }
     GFL_TCBExManagerFree(work->tcbExManager);
     GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
@@ -890,11 +890,11 @@ static void BattleRecordSelect_StartStream(BattleRecordSelectParam *param, Battl
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
-    if (work->messageStr != NULL) {
-        GFL_StringBufFree(work->messageStr);
+    if (work->messageString != NULL) {
+        GFL_StringBufFree(work->messageString);
     }
-    work->messageStr = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
-    work->stream = PrintStream_Create(work->messageWindow, 0, 0, work->messageStr, work->font,
+    work->messageString = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
+    work->stream = PrintStream_Create(work->messageWindow, 0, 0, work->messageString, work->font,
                                       TextSpeed_GetCurrentWait(), work->tcbExManager, 2, work->heapId, 15);
     work->waitKey = waitKey;
 }
@@ -964,12 +964,13 @@ static void BattleRecordSelect_PrintMessage(BattleRecordSelectParam *param, Batt
         PrintStream_Delete(work->stream);
     }
     work->stream = NULL;
-    if (work->messageStr != NULL) {
-        GFL_StringBufFree(work->messageStr);
+    if (work->messageString != NULL) {
+        GFL_StringBufFree(work->messageString);
     }
-    work->messageStr = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
+    work->messageString = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
     work->messagePrinted = FALSE;
-    PrintQueue_Print(work->messageQueue, BmpWindow_GetBitmap(work->messageWindow), 0, 0, work->messageStr, work->font);
+    PrintQueue_Print(work->messageQueue, BmpWindow_GetBitmap(work->messageWindow), 0, 0, work->messageString,
+                     work->font);
     BattleRecordSelect_IsMessagePrinted(param, work);
 }
 

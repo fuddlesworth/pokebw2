@@ -21,7 +21,7 @@ typedef struct FieldLensFlareData {
 } FieldLensFlareData;
 
 struct FieldLensFlare {
-    FieldExpObjSystem *expObjSys;
+    FieldExpObjSystem *expObjSystem;
     u32 requested;
     u32 active;
     u32 available;
@@ -35,12 +35,12 @@ struct FieldLensFlare {
 };
 
 FieldLensFlareData *FieldLensFlareData_Create(HeapID heapId);
-FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData, FieldExpObjSystem *expObjSys,
+FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData, FieldExpObjSystem *expObjSystem,
                                       u8 effectIndex, u32 dayPeriod, HeapID heapId);
 void FieldLensFlareData_Free(FieldLensFlareData *data);
 void FieldLensFlare_Free(FieldLensFlare *lensFlare);
 void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera);
-void FieldLensFlare_Load(FieldExpObjSystem *expObjSys, FieldLensFlareData *data, u16 effectId);
+void FieldLensFlare_Load(FieldExpObjSystem *expObjSystem, FieldLensFlareData *data, u16 effectId);
 void FieldLensFlare_CalculationPosition(FieldLensFlare *lensFlare, G3DCamera *camera);
 void FieldLensFlare_RequestStart(FieldLensFlare *lensFlare);
 void FieldLensFlare_GreenlightStart(FieldLensFlare *lensFlare);

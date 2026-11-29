@@ -649,9 +649,11 @@ void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BO
         DWCRap_SetMic(TRUE);
     }
     if (front) {
-        wk->multiCellSprite[side] = MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 0, x[side], FX32_CONST(-28), 0);
+        wk->multiCellSprite[side] =
+            MultiCellSpriteSystem_AddPartyPkm(wk->multiCellSpriteSystem, pkm, 0, x[side], FX32_CONST(-28), 0);
     } else {
-        wk->multiCellSprite[side] = MultiCellSpriteSystem_AddPartyPkm(wk->mcssSys, pkm, 1, x[side], FX32_CONST(-28), 0);
+        wk->multiCellSprite[side] =
+            MultiCellSpriteSystem_AddPartyPkm(wk->multiCellSpriteSystem, pkm, 1, x[side], FX32_CONST(-28), 0);
     }
     if (wk->type == TRADE_TYPE_WIFICLUB) {
         DWCRap_SetMic(FALSE);
@@ -679,7 +681,7 @@ void PokemonTrade3D_AddPokemonMultiCellSpritePlain(PokemonTradeWork *wk, int sid
 void PokemonTrade3D_DeleteMultiCellSpriteSlot(PokemonTradeWork *wk, int side) {
     if (wk->multiCellSprite[side] != NULL) {
         MultiCellSprite_Hide(wk->multiCellSprite[side]);
-        MultiCellSpriteSystem_Remove(wk->mcssSys, wk->multiCellSprite[side]);
+        MultiCellSpriteSystem_Remove(wk->multiCellSpriteSystem, wk->multiCellSprite[side]);
         wk->multiCellSprite[side] = NULL;
     }
 }

@@ -47,7 +47,7 @@ typedef struct {
 
 static void Footmark_LoadTextures(FieldEffectFootmark *footmark);
 static void Footmark_FreeTextures(FieldEffectFootmark *footmark);
-static u32 Footmark_GetTexture(FieldEffectFootmark *footmark, u32 kind, u32 dir, u32 prevDir);
+static u32 Footmark_GetTexture(FieldEffectFootmark *footmark, u32 kind, u32 dir, u32 previousDirection);
 static void FootmarkTask_Init(FieldEffectTask *task, void *work);
 static void FootmarkTask_Delete(FieldEffectTask *task, void *work);
 static void FootmarkTask_Update(FieldEffectTask *task, void *work);
@@ -121,7 +121,7 @@ static void Footmark_FreeTextures(FieldEffectFootmark *footmark) {
 }
 
 // The texture of a mark of a kind, which the caller picks by the ground and the footprint type of the actor's model
-static u32 Footmark_GetTexture(FieldEffectFootmark *footmark, u32 kind, u32 dir, u32 prevDir) {
+static u32 Footmark_GetTexture(FieldEffectFootmark *footmark, u32 kind, u32 dir, u32 previousDirection) {
     u32 texture = 0;
     u32 track;
 
@@ -130,17 +130,17 @@ static u32 Footmark_GetTexture(FieldEffectFootmark *footmark, u32 kind, u32 dir,
         texture = dir;
         break;
     case FOOTMARK_KIND_SAND_TRACKS:
-        texture = FOOTMARK_TRACK_TEXTURES[prevDir][dir];
+        texture = FOOTMARK_TRACK_TEXTURES[previousDirection][dir];
         break;
     case FOOTMARK_KIND_SNOW:
         texture = dir + 10;
         break;
     case FOOTMARK_KIND_SNOW_TRACKS:
-        track = FOOTMARK_TRACK_TEXTURES[prevDir][dir] - 4;
+        track = FOOTMARK_TRACK_TEXTURES[previousDirection][dir] - 4;
         texture = track + 14;
         break;
     case FOOTMARK_KIND_DEEP_SAND_TRACKS:
-        track = FOOTMARK_TRACK_TEXTURES[prevDir][dir] - 4;
+        track = FOOTMARK_TRACK_TEXTURES[previousDirection][dir] - 4;
         texture = track + 20;
         break;
     }

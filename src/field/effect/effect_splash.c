@@ -59,23 +59,23 @@ void FieldEffectSplash_DeleteModelResource(FieldEffects *effects, void *data) {
 
 static void FieldEffectSplash_LoadModel(FieldEffectSplash *splash) {
     FieldG3DObjResourceRequest request;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(splash->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(splash->effects);
     ArcTool *arc = FieldEffects_GetArc(splash->effects);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 95);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 110);
-    splash->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
-    splash->obj = FieldG3DObjSystem_AddObj(objSys, splash->resourceGroup, 0, NULL);
-    FieldG3DObjSystem_SetObjectManualDraw(objSys, splash->obj, TRUE);
+    splash->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
+    splash->obj = FieldG3DObjSystem_AddObj(objSystem, splash->resourceGroup, 0, NULL);
+    FieldG3DObjSystem_SetObjectManualDraw(objSystem, splash->obj, TRUE);
 }
 
 static void FieldEffectSplash_UnloadModel(FieldEffectSplash *splash) {
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(splash->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(splash->effects);
 
-    FieldG3DObjSystem_FreeObj(objSys, splash->obj);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, splash->resourceGroup);
+    FieldG3DObjSystem_FreeObj(objSystem, splash->obj);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, splash->resourceGroup);
 }
 
 void FieldEffectSplash_AddModel(FieldEffects *effects, FieldActor *actor) {
@@ -104,7 +104,7 @@ static void FieldEffectSplash_ExitModelObj(FieldEffectTask *task, void *work) {
 
 static void FieldEffectSplash_UpdateModelObj(FieldEffectTask *task, void *work) {
     SplashTask *splashTask = work;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
     u16 obj;
     VecFx32 pos;
 
@@ -117,11 +117,11 @@ static void FieldEffectSplash_UpdateModelObj(FieldEffectTask *task, void *work) 
         return;
     }
     obj = splashTask->obj;
-    objSys = FieldEffects_GetFieldMapData(splashTask->splash->effects);
-    FieldG3DObjSystem_GetObjTransform(objSys, obj);
-    if (FieldG3DObjSystem_GetObjectRedrawFlag(objSys, obj) == FALSE) {
-        FieldG3DObjSystem_StepObjAnimLoop(objSys, obj, FX32_ONE);
-        FieldG3DObjSystem_SetObjectRedrawFlag(objSys, obj, TRUE);
+    objSystem = FieldEffects_GetFieldMapData(splashTask->splash->effects);
+    FieldG3DObjSystem_GetObjTransform(objSystem, obj);
+    if (FieldG3DObjSystem_GetObjectRedrawFlag(objSystem, obj) == FALSE) {
+        FieldG3DObjSystem_StepObjAnimLoop(objSystem, obj, FX32_ONE);
+        FieldG3DObjSystem_SetObjectRedrawFlag(objSystem, obj, TRUE);
     }
     CopyActorWPosition(splashTask->actor, &pos);
     pos.z += FX32_CONST(8);
@@ -131,11 +131,11 @@ static void FieldEffectSplash_UpdateModelObj(FieldEffectTask *task, void *work) 
 static void FieldEffectSplash_DrawModelObj(FieldEffectTask *task, void *work) {
     SplashTask *splashTask = work;
     u16 obj = splashTask->obj;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(splashTask->splash->effects);
-    SRTMatrix *transform = FieldG3DObjSystem_GetObjTransform(objSys, obj);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(splashTask->splash->effects);
+    SRTMatrix *transform = FieldG3DObjSystem_GetObjTransform(objSystem, obj);
     VecFx32 pos;
 
     FieldEffects_GetObjectPosition(task, &pos);
     transform->translation = pos;
-    FieldG3DObjSystem_DrawObj(objSys, obj);
+    FieldG3DObjSystem_DrawObj(objSystem, obj);
 }

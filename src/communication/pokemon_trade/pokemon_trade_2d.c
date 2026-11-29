@@ -466,12 +466,12 @@ void PokemonTrade2D_CreateBoxIconActors(PokemonTradeWork *wk) {
             setup.bgPriority = 3;
             wk->iconChars[i][j] = CellActorSystem_LoadChars(arc, 0x55e, FALSE, CELL_ACTOR_VRAM_SUB, wk->heapId);
             wk->icons[i][j] =
-                CellActor_Create(wk->clactUnit, wk->iconChars[i][j], wk->objResource[TRADE_OBJRES_PLTT_ICON],
+                CellActor_Create(wk->cellActorUnit, wk->iconChars[i][j], wk->objResource[TRADE_OBJRES_PLTT_ICON],
                                  wk->objResource[TRADE_OBJRES_CELL_ICON], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
             setup.sequence = 0;
             setup.priority = 15;
             wk->iconCursors[i][j] = CellActor_Create(
-                wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
+                wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
                 wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
             CellActor_SetAutoAnim(wk->icons[i][j], FALSE);
             CellActor_SetVisible(wk->icons[i][j], FALSE);
@@ -1310,9 +1310,9 @@ void PokemonTrade2D_RegisterIconSpriteResources(PokemonTradeWork *wk) {
     setup.sequence = 2;
     setup.priority = 14;
     setup.bgPriority = 0;
-    wk->actors[2] =
-        CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
-                         wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
+    wk->actors[2] = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB],
+                                     wk->objResource[TRADE_OBJRES_PLTT_SUB], wk->objResource[TRADE_OBJRES_CELL_SUB],
+                                     &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[2], FALSE);
     CellActor_SetVisible(wk->actors[2], TRUE);
 }
@@ -1336,9 +1336,9 @@ void PokemonTrade2D_CreateTouchbarActors(PokemonTradeWork *wk) {
     setup.sequence = 19;
     setup.priority = 14;
     setup.bgPriority = 1;
-    wk->actors[3] =
-        CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
-                         wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
+    wk->actors[3] = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB],
+                                     wk->objResource[TRADE_OBJRES_PLTT_SUB], wk->objResource[TRADE_OBJRES_CELL_SUB],
+                                     &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[3], TRUE);
     CellActor_SetVisible(wk->actors[3], TRUE);
     setup.x = 96;
@@ -1346,9 +1346,9 @@ void PokemonTrade2D_CreateTouchbarActors(PokemonTradeWork *wk) {
     setup.sequence = 0;
     setup.priority = 11;
     setup.bgPriority = 1;
-    wk->actors[4] =
-        CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
-                         wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
+    wk->actors[4] = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB],
+                                     wk->objResource[TRADE_OBJRES_PLTT_SUB], wk->objResource[TRADE_OBJRES_CELL_SUB],
+                                     &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[4], TRUE);
     if (GCTX_HIDIsUsingTouch()) {
         CellActor_SetVisible(wk->actors[4], FALSE);
@@ -1366,14 +1366,14 @@ void PokemonTrade2D_CreateTouchbarActors(PokemonTradeWork *wk) {
     iconSetup.sequence = 0;
     iconSetup.priority = 12;
     iconSetup.bgPriority = 1;
-    wk->actors[5] = CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_ICON0],
+    wk->actors[5] = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_ICON0],
                                      wk->objResource[TRADE_OBJRES_PLTT_ICON], wk->objResource[TRADE_OBJRES_CELL_ICON],
                                      &iconSetup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[5], FALSE);
     CellActor_SetVisible(wk->actors[5], TRUE);
     CellActor_SetPalette(wk->actors[5], PokemonIcon_GetPaletteOfPkm(pkm0), CELL_ACTOR_VRAM_SUB);
     iconSetup.x = 160;
-    wk->actors[6] = CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_ICON1],
+    wk->actors[6] = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_ICON1],
                                      wk->objResource[TRADE_OBJRES_PLTT_ICON], wk->objResource[TRADE_OBJRES_CELL_ICON],
                                      &iconSetup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[6], FALSE);
@@ -1532,8 +1532,8 @@ void PokemonTrade2D_CreateMarkingIcon(PokemonTradeWork *wk, int side, PartyPkm *
         setup.animFile = AppMenuCommon_GetItemIconAnimFile(2);
         setup.paletteStart = 0;
         setup.paletteCount = 1;
-        UIObjResource_Load(&sprite->res, &setup, wk->clactUnit, wk->heapId);
-        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->clactUnit, x, y, mail, wk->heapId);
+        UIObjResource_Load(&sprite->res, &setup, wk->cellActorUnit, wk->heapId);
+        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->cellActorUnit, x, y, mail, wk->heapId);
     }
 }
 
@@ -1581,11 +1581,11 @@ void PokemonTrade2D_CreatePokerusIcon(PokemonTradeWork *wk, int side, BOOL summa
     setup.animFile = AppMenuCommon_GetStatusIconAnimFile(2);
     setup.paletteStart = 0;
     setup.paletteCount = 1;
-    UIObjResource_Load(&sprite->res, &setup, wk->clactUnit, wk->heapId);
+    UIObjResource_Load(&sprite->res, &setup, wk->cellActorUnit, wk->heapId);
     if (summary) {
-        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->clactUnit, 244, 104, 0, wk->heapId);
+        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->cellActorUnit, 244, 104, 0, wk->heapId);
     } else {
-        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->clactUnit, side * 128 + 108, 24, 0, wk->heapId);
+        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->cellActorUnit, side * 128 + 108, 24, 0, wk->heapId);
     }
 }
 
@@ -1615,8 +1615,9 @@ static void PokemonTrade2D_CreateCuredPokerusIcon(PokemonTradeWork *wk, int side
         setup.animFile = AppMenuCommon_GetMarkingIconAnimFile(2);
         setup.paletteStart = 0;
         setup.paletteCount = 1;
-        UIObjResource_Load(&sprite->res, &setup, wk->clactUnit, wk->heapId);
-        sprite->actor = UIObjResource_CreateActor(&sprite->res, wk->clactUnit, side * 128 + 108, 20, 13, wk->heapId);
+        UIObjResource_Load(&sprite->res, &setup, wk->cellActorUnit, wk->heapId);
+        sprite->actor =
+            UIObjResource_CreateActor(&sprite->res, wk->cellActorUnit, side * 128 + 108, 20, 13, wk->heapId);
     }
 }
 
@@ -1653,7 +1654,7 @@ void PokemonTrade2D_CreateSummaryIcons(PokemonTradeWork *wk, PartyPkm *pkm, BOOL
         marks |= 1 << SUMMARY_ICON_POKERUS;
     }
     if (!wk->markIcons.loaded) {
-        UIObjResource_Load(&wk->markIcons.res, &setup, wk->clactUnit, wk->heapId);
+        UIObjResource_Load(&wk->markIcons.res, &setup, wk->cellActorUnit, wk->heapId);
         wk->markIcons.loaded = TRUE;
     }
     for (i = 0; i < 8; i++) {
@@ -1675,7 +1676,7 @@ void PokemonTrade2D_CreateSummaryIcons(PokemonTradeWork *wk, PartyPkm *pkm, BOOL
                 CellActor_SetVisible(icon, TRUE);
             }
         } else {
-            wk->markIcons.icons[i] = UIObjResource_CreateActor(&wk->markIcons.res, wk->clactUnit, xs[i] * 8, 101,
+            wk->markIcons.icons[i] = UIObjResource_CreateActor(&wk->markIcons.res, wk->cellActorUnit, xs[i] * 8, 101,
                                                                anim == -1 ? anims[i * 2] : anim, wk->heapId);
             icon = wk->markIcons.icons[i];
             if (anim == -1) {
@@ -1760,7 +1761,7 @@ void PokemonTrade2D_CreateOfferIconActor(PokemonTradeWork *wk, int side, int ind
     wk->negotiationIconChars[side][index] =
         CellActorSystem_LoadChars(arc, PokemonIcon_GetFileOfPkm(boxPkm), FALSE, vramType, wk->heapId);
     wk->negotiationIcons[side][index] = CellActor_Create(
-        wk->clactUnit, wk->negotiationIconChars[side][index], wk->objResource[TRADE_OBJRES_PLTT_NEGOTIATION],
+        wk->cellActorUnit, wk->negotiationIconChars[side][index], wk->objResource[TRADE_OBJRES_PLTT_NEGOTIATION],
         wk->objResource[TRADE_OBJRES_CELL_NEGOTIATION], &setup, vramType, wk->heapId);
     CellActor_SetPalette(wk->negotiationIcons[side][index], PokemonIcon_GetPaletteOfPkm(boxPkm), CELL_ACTOR_VRAM_SUB);
     CellActor_SetAutoAnim(wk->negotiationIcons[side][index], FALSE);
@@ -1806,8 +1807,9 @@ void PokemonTrade2D_CreateFloatingIconActor(PokemonTradeWork *wk, int column, in
     setup.sequence = 1;
     setup.priority = 0;
     setup.bgPriority = 0;
-    wk->actors[9] = CellActor_Create(wk->clactUnit, wk->iconChars[column][row], wk->objResource[TRADE_OBJRES_PLTT_ICON],
-                                     wk->objResource[TRADE_OBJRES_CELL_ICON], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
+    wk->actors[9] =
+        CellActor_Create(wk->cellActorUnit, wk->iconChars[column][row], wk->objResource[TRADE_OBJRES_PLTT_ICON],
+                         wk->objResource[TRADE_OBJRES_CELL_ICON], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetPalette(wk->actors[9], PokemonIcon_GetPaletteOfPkm(pkm), CELL_ACTOR_VRAM_SUB);
 }
 
@@ -1887,7 +1889,7 @@ void PokemonTrade2D_CreateMarkerActor(PokemonTradeWork *wk, int index) {
         setup.priority = 50;
         setup.bgPriority = 1;
         wk->stampButtons[index] = CellActor_Create(
-            wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
+            wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
             wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     }
     CellActor_SetAutoAnim(wk->stampButtons[index], TRUE);
@@ -1921,7 +1923,7 @@ void PokemonTrade2D_CreateMarkerButtonActor(PokemonTradeWork *wk, u32 index, int
     setup.bgPriority = 0;
     if (wk->stamps[side * 2] == NULL) {
         wk->stamps[side * 2] = CellActor_Create(
-            wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_MAIN], wk->objResource[TRADE_OBJRES_PLTT_MAIN],
+            wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_MAIN], wk->objResource[TRADE_OBJRES_PLTT_MAIN],
             wk->objResource[TRADE_OBJRES_CELL_MAIN], &setup, CELL_ACTOR_VRAM_MAIN, wk->heapId);
         CellActor_SetAutoAnim(wk->stamps[side * 2], TRUE);
         CellActor_SetVisible(wk->stamps[side * 2], TRUE);
@@ -1932,7 +1934,7 @@ void PokemonTrade2D_CreateMarkerButtonActor(PokemonTradeWork *wk, u32 index, int
         setup.priority = 0;
         setup.sequence = index;
         wk->stamps[side * 2 + 1] = CellActor_Create(
-            wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_MAIN], wk->objResource[TRADE_OBJRES_PLTT_MAIN],
+            wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_MAIN], wk->objResource[TRADE_OBJRES_PLTT_MAIN],
             wk->objResource[TRADE_OBJRES_CELL_MAIN], &setup, CELL_ACTOR_VRAM_MAIN, wk->heapId);
         CellActor_SetAutoAnim(wk->stamps[side * 2 + 1], TRUE);
         CellActor_SetVisible(wk->stamps[side * 2 + 1], TRUE);
@@ -1972,7 +1974,7 @@ void PokemonTrade2D_MovePickedIconActor(PokemonTradeWork *wk, int cursor) {
         setup.priority = 0;
         setup.bgPriority = 1;
         wk->negotiationCursor = CellActor_Create(
-            wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
+            wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
             wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     }
     CellActor_SetAutoAnim(wk->negotiationCursor, TRUE);
@@ -2124,7 +2126,7 @@ void PokemonTrade2D_CreateOfferWindows(PokemonTradeWork *wk) {
         setup.priority = 0;
         setup.bgPriority = 1;
         wk->negotiationPanels[i] =
-            CellActor_Create(wk->clactUnit, wk->negotiationPanelChars[i], wk->negotiationPanelPltt,
+            CellActor_Create(wk->cellActorUnit, wk->negotiationPanelChars[i], wk->negotiationPanelPltt,
                              wk->negotiationPanelCells, &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
         CellActor_SetVisible(wk->negotiationPanels[i], TRUE);
     }
@@ -2229,9 +2231,9 @@ void PokemonTrade2D_CreateCursorActor(PokemonTradeWork *wk, u8 x, u8 y) {
     setup.priority = 0;
     setup.bgPriority = 0;
     PokemonTrade2D_DeleteCursorActor(wk);
-    wk->boxCursor =
-        CellActor_Create(wk->clactUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB], wk->objResource[TRADE_OBJRES_PLTT_SUB],
-                         wk->objResource[TRADE_OBJRES_CELL_SUB], &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
+    wk->boxCursor = CellActor_Create(wk->cellActorUnit, wk->objResource[TRADE_OBJRES_CHAR_SUB],
+                                     wk->objResource[TRADE_OBJRES_PLTT_SUB], wk->objResource[TRADE_OBJRES_CELL_SUB],
+                                     &setup, CELL_ACTOR_VRAM_SUB, wk->heapId);
     CellActor_SetVisible(wk->boxCursor, TRUE);
     CellActor_SetAutoAnim(wk->boxCursor, TRUE);
     wk->boxCursorDone = FALSE;

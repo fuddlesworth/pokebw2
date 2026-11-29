@@ -31,7 +31,7 @@ struct StaActLightSys {
     BOOL followActive;
     u8 unk8C[0x18];
     CellActor *followActor;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     u32 palette;
     u32 chars;
     u32 cellAnims;

@@ -15,7 +15,7 @@ struct LocalTvtFaceSetup {
     u16 background;
     u16 object;
     // A message of the names' bank, or LOCAL_XTRANSCEIVER_NAME_DEFAULT
-    u16 nameMsg;
+    u16 nameMessage;
 };
 
 struct LocalTvtCharaSetup {

@@ -16,8 +16,8 @@ struct StaActBg {
     u16 scroll;
     u8 unkA[0x12];
     // The model's resource, NULL until a background is loaded
-    G3DResource *mdlRes;
-    G3DResource *anmRes[3];
+    G3DResource *mdlResource;
+    G3DResource *animResource[3];
     G3DModel *mdl;
     G3DAnimation *anms[3];
     G3DActor *actor;
@@ -27,7 +27,7 @@ StaActBg *StageBg_InitSystem(HeapID heapId, StaActing *stage);
 void StageBg_TermSystem(StaActBg *bg);
 void StageBg_UpdateSystem(StaActBg *bg);
 void StageBg_DrawSystem(StaActBg *bg);
-void StageBg_LoadBg(StaActBg *bg, u8 bgNo);
+void StageBg_LoadBg(StaActBg *bg, u8 bgNumber);
 void StageBg_SetScrollOffset(StaActBg *bg, u16 scroll);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_BG_H

@@ -194,14 +194,14 @@ BOOL FieldRailSystem_UpdateCamera(FieldRailSystem *rail, BOOL force) {
     return TRUE;
 }
 
-BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecFx32 *end, RailPosition *railPos,
+BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecFx32 *end, RailPosition *railPosition,
                          VecFx32 *hit) {
     VecFx32 cross;
     VecFx32 diff;
     VecFx32 normal;
     VecFx32 up = { 0, FX32_ONE, 0 };
     VecFx32 bestHit;
-    VecFx32 startPos = *start;
+    VecFx32 startPosition = *start;
     VecFx32 endPosition = *end;
     RailPosition bestRailPosition;
     s32 i;
@@ -223,33 +223,34 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
         curve = GetRailCurve(&rail->data, line->curveId);
         VEC_Subtract(&pointA->pos, &pointB->pos, &diff);
         VEC_CrossProduct(&diff, &up, &normal);
-        if (!FieldRailSystem_IntersectSegmentPlane(&diff, &normal, &pointB->pos, &startPos, &endPosition, &cross)) {
+        if (!FieldRailSystem_IntersectSegmentPlane(&diff, &normal, &pointB->pos, &startPosition, &endPosition,
+                                                   &cross)) {
             continue;
         }
         handler = GetHandler2CurveFunction(&rail->data, curve->handlerId);
         if (handler == NULL) {
             continue;
         }
-        if (!handler(i, rail, &cross, railPos, hit)) {
+        if (!handler(i, rail, &cross, railPosition, hit)) {
             continue;
         }
         if (!found) {
-            bestRailPosition = *railPos;
+            bestRailPosition = *railPosition;
             bestHit = *hit;
-            bestDistance = VEC_Distance(&startPos, hit);
+            bestDistance = VEC_Distance(&startPosition, hit);
             found = TRUE;
         } else {
-            fx32 dist = VEC_Distance(&startPos, hit);
+            fx32 dist = VEC_Distance(&startPosition, hit);
 
             if (dist < bestDistance) {
-                bestRailPosition = *railPos;
+                bestRailPosition = *railPosition;
                 bestHit = *hit;
                 bestDistance = dist;
             }
         }
     }
     if (found) {
-        *railPos = bestRailPosition;
+        *railPosition = bestRailPosition;
         *hit = bestHit;
     }
     return found;
@@ -289,17 +290,17 @@ BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos
     RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, arg);
     RailUnit_UpdateMove(rail->playerUnit);
     RailUnit_GetCalculationPosition(rail->playerUnit, calculationPosition);
-    if (GFL_STD_MemCmp(pos, &rail->playerUnit->railPos, sizeof(RailPosition)) == 0) {
+    if (GFL_STD_MemCmp(pos, &rail->playerUnit->railPosition, sizeof(RailPosition)) == 0) {
         return FALSE;
     }
-    return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPos);
+    return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPosition);
 }
 
-BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPos, u32 railDir,
+BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPosition, u32 railDir,
                                      RailPosition *next) {
-    RailPosition start = *railPos;
+    RailPosition start = *railPosition;
 
-    RailUnit_SetRailPosition(rail->playerUnit, railPos);
+    RailUnit_SetRailPosition(rail->playerUnit, railPosition);
     RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, railDir);
     RailUnit_UpdateMove(rail->playerUnit);
     RailUnit_GetRailPosition(rail->playerUnit, next);
@@ -309,8 +310,8 @@ BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *
     return RailUnit_IsRailPositionInBounds(rail->playerUnit, next);
 }
 
-void FieldRailSystem_GetLocationPosition(FieldRailSystem *rail, const RailPosition *railPos, VecFx32 *pos) {
-    RailUnit_SetRailPosition(rail->playerUnit, railPos);
+void FieldRailSystem_GetLocationPosition(FieldRailSystem *rail, const RailPosition *railPosition, VecFx32 *pos) {
+    RailUnit_SetRailPosition(rail->playerUnit, railPosition);
     RailUnit_GetCalculationPosition(rail->playerUnit, pos);
 }
 
@@ -350,7 +351,7 @@ void FieldRailSystem_SetPlayerPosition(FieldRailSystem *rail, const RailPosition
 }
 
 void RailUnit_GetRailPosition(const RailUnit *unit, RailPosition *pos) {
-    *pos = unit->railPos;
+    *pos = unit->railPosition;
 }
 
 BOOL RailUnit_IsRailPositionInBounds(RailUnit *unit, const RailPosition *pos) {
@@ -387,7 +388,7 @@ BOOL RailUnit_IsRailPositionInBounds(RailUnit *unit, const RailPosition *pos) {
 
 u8 RailUnit_PredictNextPosition(RailUnit *unit, u32 dir, RailPosition *outPosition, VecFx32 *outVec) {
     if (!unit->nextCached || dir != unit->nextDirection) {
-        unit->nextOk = FieldRailSystem_TryStepLocation(unit->rail, &unit->railPos, dir, &unit->nextPosition);
+        unit->nextOk = FieldRailSystem_TryStepLocation(unit->rail, &unit->railPosition, dir, &unit->nextPosition);
         FieldRailSystem_GetLocationPosition(unit->rail, &unit->nextPosition, &unit->nextVec);
         unit->nextCached = 1;
         unit->nextDirection = dir;
@@ -457,7 +458,7 @@ void RailUnit_SetRailPosition(RailUnit *unit, const RailPosition *pos) {
     unit->direction = dir;
     unit->positionInitialized = 1;
     RailUnit_GetSpotPosition(unit, &unit->calculationPosition);
-    unit->railPos = *pos;
+    unit->railPosition = *pos;
     unit->previousRailPosition = *pos;
     unit->previousCalculationPosition = unit->calculationPosition;
 }
@@ -561,8 +562,8 @@ void RailUnit_UpdateMove(RailUnit *unit) {
     }
     unit->movePending = 0;
     unit->nextCached = 0;
-    unit->previousRailPosition = unit->railPos;
-    RailUnit_GetLocationFromSpot(unit, &unit->railPos);
+    unit->previousRailPosition = unit->railPosition;
+    RailUnit_GetLocationFromSpot(unit, &unit->railPosition);
     unit->previousCalculationPosition = unit->calculationPosition;
     rem = unit->front % 16;
     if (rem == 0) {
@@ -752,7 +753,7 @@ void RailUnit_SetLineLocation(RailUnit *unit, u16 lineIndex, u16 front, u16 side
     RailUnit_SetRailPosition(unit, &pos);
     pos.positionSide = side - unit->width / 16;
     RailUnit_GetSpotPosition(unit, &unit->calculationPosition);
-    unit->railPos = pos;
+    unit->railPosition = pos;
     unit->previousRailPosition = pos;
     unit->previousCalculationPosition = unit->calculationPosition;
 }
@@ -1420,10 +1421,10 @@ static BOOL FieldRailSystem_ProbeStep(FieldRailSystem *rail, RailPosition *pos, 
         }
         RailUnit_UpdateMove(rail->playerUnit);
     }
-    if (GFL_STD_MemCmp(pos, &rail->playerUnit->railPos, sizeof(RailPosition)) == 0) {
+    if (GFL_STD_MemCmp(pos, &rail->playerUnit->railPosition, sizeof(RailPosition)) == 0) {
         return FALSE;
     }
-    return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPos);
+    return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPosition);
 }
 
 static u32 RailDirection_GetOpposite(u32 dir) {

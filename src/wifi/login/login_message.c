@@ -47,12 +47,12 @@ WifiLoginMessage *WifiLoginMessage_Create(HeapID heapId, u32 bank, u32 style) {
     msg->menu.res = AppTaskMenuResource_Create(5, 9, msg->font, msg->printQueue, msg->heapId);
     msg->frameChars = LoadCursorImageEndOfHeap(WifiLoginMessage_GetMessageBG(msg->style), 12, 0, msg->heapId);
     msg->frameCharsOther = LoadCursorImageEndOfHeap(WifiLoginMessage_GetNoticeBG(msg->style), 12, 0, msg->heapId);
-    u32 palType = PALTYPE_MAIN_BG;
+    u32 paletteType = PALTYPE_MAIN_BG;
 
     if (msg->style == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     }
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, palType, 0x160, 0x20, msg->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, paletteType, 0x160, 0x20, msg->heapId);
     return msg;
 }
 
@@ -182,10 +182,10 @@ void WifiLoginMessage_ClearWindow(WifiLoginMessage *msg) {
 void WifiLoginMessage_PrintTitle(WifiLoginMessage *msg, u32 messageNumber) {
     BmpWin *window;
 
-    if (msg->titleWin == NULL) {
-        msg->titleWin = BmpWindow_CreateDynamic(WIFILOGIN_MESSAGE_TITLE_BG, 4, 7, 24, 2, 11, TRUE);
+    if (msg->titleWindow == NULL) {
+        msg->titleWindow = BmpWindow_CreateDynamic(WIFILOGIN_MESSAGE_TITLE_BG, 4, 7, 24, 2, 11, TRUE);
     }
-    window = msg->titleWin;
+    window = msg->titleWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font,
@@ -196,10 +196,10 @@ void WifiLoginMessage_PrintTitle(WifiLoginMessage *msg, u32 messageNumber) {
 }
 
 void WifiLoginMessage_ClearTitle(WifiLoginMessage *msg) {
-    if (msg->titleWin != NULL) {
-        BmpWindow_ClearScreen(msg->titleWin);
-        BmpWindow_Free(msg->titleWin);
-        msg->titleWin = NULL;
+    if (msg->titleWindow != NULL) {
+        BmpWindow_ClearScreen(msg->titleWindow);
+        BmpWindow_Free(msg->titleWindow);
+        msg->titleWindow = NULL;
         GFL_BGSystemQueueScriptLoad(WIFILOGIN_MESSAGE_TITLE_BG);
     }
 }

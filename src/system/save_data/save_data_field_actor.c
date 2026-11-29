@@ -61,7 +61,7 @@ static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry) {
     entry->spawnFlag = actor->spawnFlag;
     entry->scrId = actor->scrId;
     entry->defaultDirection = actor->defaultDirection;
-    entry->faceDir = actor->faceDir;
+    entry->faceDirection = actor->faceDirection;
     entry->motionDirection = actor->motionDirection;
     entry->userParam0 = actor->userParam0;
     entry->userParam1 = actor->userParam1;
@@ -75,7 +75,7 @@ static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry) {
     entry->gPositionY = actor->gPos.y;
     entry->gPositionZ = actor->gPos.z;
     entry->wPositionY = actor->wPosition.y;
-    MI_CpuCopy8(&actor->defaultRailPosition, entry->railPos, sizeof(entry->railPos));
+    MI_CpuCopy8(&actor->defaultRailPosition, entry->railPosition, sizeof(entry->railPosition));
     MI_CpuCopy8(actor->moveSubProcWork, entry->moveSubProcWork, sizeof(entry->moveSubProcWork));
 }
 
@@ -107,7 +107,7 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
     actor->spawnFlag = entry->spawnFlag;
     actor->scrId = entry->scrId;
     actor->defaultDirection = entry->defaultDirection;
-    actor->faceDir = entry->faceDir;
+    actor->faceDirection = entry->faceDirection;
     actor->motionDirection = entry->motionDirection;
     actor->userParam0 = entry->userParam0;
     actor->userParam1 = entry->userParam1;
@@ -120,7 +120,7 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
     actor->gPos.x = entry->gPositionX;
     actor->gPos.y = entry->gPositionY;
     actor->gPos.z = entry->gPositionZ;
-    MI_CpuCopy8(entry->railPos, &actor->defaultRailPosition, sizeof(entry->railPos));
+    MI_CpuCopy8(entry->railPosition, &actor->defaultRailPosition, sizeof(entry->railPosition));
     MI_CpuCopy8(entry->moveSubProcWork, actor->moveSubProcWork, sizeof(entry->moveSubProcWork));
     actor->actorSystem = system;
 

@@ -152,7 +152,7 @@ static void GameSyncMenu_StateWifiSettingsAnswer(GameSyncMenuWork *wk);
 static void GameSyncMenu_StateWifiSettingsYesNumber(GameSyncMenuWork *wk);
 static void GameSyncMenu_OnButtonAnimEnd(u32 param, fx32 frame);
 static void GameSyncMenu_StateWaitButtonAnim(GameSyncMenuWork *wk);
-static void GameSyncMenu_CreateButtons(int count, const u32 *msgIds, GameSyncMenuWork *wk,
+static void GameSyncMenu_CreateButtons(int count, const u32 *messageIds, GameSyncMenuWork *wk,
                                        GameSyncMenuWindowRect *rects, const s32 *centerX, const s32 *centerY);
 static void GameSyncMenu_FreeButtons(GameSyncMenuWork *wk);
 static void GameSyncMenu_ButtonCallback(u32 button, u32 event, void *work);
@@ -421,7 +421,7 @@ static void GameSyncMenu_StateWaitButtonAnim(GameSyncMenuWork *wk) {
 }
 
 // Creates the buttons' windows, with their messages centered on centerX and centerY where they are given
-static void GameSyncMenu_CreateButtons(int count, const u32 *msgIds, GameSyncMenuWork *wk,
+static void GameSyncMenu_CreateButtons(int count, const u32 *messageIds, GameSyncMenuWork *wk,
                                        GameSyncMenuWindowRect *rects, const s32 *centerX, const s32 *centerY) {
     int i;
 
@@ -443,7 +443,7 @@ static void GameSyncMenu_CreateButtons(int count, const u32 *msgIds, GameSyncMen
         wk->buttonWins[i] =
             BmpWindow_CreateDynamic(7, rects[i].x, rects[i].y, rects[i].width, rects[i].height, 8, FALSE);
         GFL_BitmapFill(BmpWindow_GetBitmap(wk->buttonWins[i]), 0);
-        GFL_MessageDataLoadStringBuffer(wk->msgData, msgIds[i], wk->stringBuf);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, messageIds[i], wk->stringBuf);
         GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
         if (centerX != NULL) {
             x = centerX[i] - GFL_FontGetBlockWidth(wk->stringBuf, wk->font, 0) / 2;
@@ -566,9 +566,9 @@ static void GameSyncMenu_StateShowButtons(GameSyncMenuWork *wk) {
     static GameSyncMenuWindowRect sButtonWindowRects[] = {
         { 7, 12, 18, 5 },
     };
-    u32 msgIds[] = { 0 };
+    u32 messageIds[] = { 0 };
 
-    GameSyncMenu_CreateButtons(1, msgIds, wk, sButtonWindowRects, sButtonTextX, sButtonTextY);
+    GameSyncMenu_CreateButtons(1, messageIds, wk, sButtonWindowRects, sButtonTextX, sButtonTextY);
     wk->buttonManager = GFL_BMN_Create(sTouchRects, GameSyncMenu_ButtonCallback, wk, wk->heapId);
     wk->touchFunction = GameSyncMenu_OnTouch;
     GameSyncMenu_ChangeState(wk, GameSyncMenu_StateSelect, 801);

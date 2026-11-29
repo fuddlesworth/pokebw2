@@ -96,7 +96,7 @@ typedef struct {
     CellActor *actors[POKEDEX_LIST_OBJ_COUNT];
     u32 charResource[POKEDEX_LIST_CHAR_RESOURCE_COUNT];
     u32 paletteRes[POKEDEX_LIST_PALETTE_RESOURCE_COUNT];
-    u32 cellRes[POKEDEX_LIST_CELL_RESOURCE_COUNT];
+    u32 cellResource[POKEDEX_LIST_CELL_RESOURCE_COUNT];
     // Which of the two pictures the next species loads into
     u16 monIndex : 1;
     // The actor whose animation the sequence waits for

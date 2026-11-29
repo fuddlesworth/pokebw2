@@ -13,7 +13,7 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 typedef struct {
     VecFx32 cameraPos;
-    VecFx32 targetPos;
+    VecFx32 targetPosition;
     VecFx32 extraTranslation;
     u16 pitch;
     u16 yaw;

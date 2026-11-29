@@ -2130,7 +2130,7 @@ static void MessageBGPrinter_InitBgTwoLayerTalk(FieldMsgBG *sys, BOOL loadFrame)
         init.frameChar = MESSAGE_BG_CHAR_TALK_FRAME;
         init.bg = MESSAGE_BG_BG;
         init.framePalette = MESSAGE_BG_PLTT_TALK_FRAME;
-        init.winPalette = MESSAGE_BG_PLTT_TALK;
+        init.windowPalette = MESSAGE_BG_PLTT_TALK;
         sys->talk = TalkMessageWindowSystem_Create(&init);
         loadTexture_wrapper(sys->talk);
     }
@@ -2192,7 +2192,7 @@ static void MessageBGPrinter_InitBgTwoLayer(FieldMsgBG *sys, BOOL loadFrame) {
         init.frameChar = MESSAGE_BG_CHAR_TALK_FRAME;
         init.bg = MESSAGE_BG_BG;
         init.framePalette = MESSAGE_BG_PLTT_TALK_FRAME;
-        init.winPalette = MESSAGE_BG_PLTT_TALK;
+        init.windowPalette = MESSAGE_BG_PLTT_TALK;
         sys->talk = TalkMessageWindowSystem_Create(&init);
     }
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, MESSAGE_BG_BLEND_PLANES_UNDER, 16, 4);
@@ -2232,7 +2232,7 @@ static void MessageBGPrinter_InitBgOneLayer(FieldMsgBG *sys) {
         init.frameChar = MESSAGE_BG_CHAR_TALK_FRAME;
         init.bg = MESSAGE_BG_BG;
         init.framePalette = MESSAGE_BG_PLTT_TALK_FRAME;
-        init.winPalette = MESSAGE_BG_PLTT_TALK;
+        init.windowPalette = MESSAGE_BG_PLTT_TALK;
         sys->talk = TalkMessageWindowSystem_Create(&init);
     }
     GFL_BGSystemSetBGEnabled(sys->bg, 1);

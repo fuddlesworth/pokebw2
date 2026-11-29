@@ -138,7 +138,7 @@ static void BattleBagMain_Task(TCB *tcb, void *data) {
     if (work->seq == BATTLE_BAG_STATE_EXIT && BattleBagMain_Exit(tcb, work) == TRUE) {
         return;
     }
-    GFL_TCBExManagerUpdate(work->tcbExMgr);
+    GFL_TCBExManagerUpdate(work->tcbExManager);
     BattleBagAnim_MainButtonAnim(work);
     BGWindowFrame_UpdateMoves(work->buttons);
     BattleBagBmp_FlushWindows(work);
@@ -147,7 +147,7 @@ static void BattleBagMain_Task(TCB *tcb, void *data) {
 static int BattleBagMain_StateInit(BBagWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbExMgr = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbExManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->cursor = BattleAppCursor_Create(work->param->heapId);
     BattleBagMain_InitBG(work);
     BattleBagMain_LoadGraphics(work);
@@ -188,7 +188,7 @@ static int BattleBagMain_StateInit(BBagWork *work) {
 static int BattleBagMain_StateInitLauncher(BBagWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
-    work->tcbExMgr = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
+    work->tcbExManager = GFL_TCBExManagerCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->cursor = BattleAppCursor_Create(work->param->heapId);
     BattleBagMain_InitBG(work);
     BattleBagMain_LoadGraphics(work);
@@ -622,7 +622,7 @@ static BOOL BattleBagMain_Exit(TCB *tcb, BBagWork *work) {
         BattleBagBmp_Exit(work);
         BattleBagMain_ExitText(work);
         BattleBagMain_ExitBG();
-        GFL_TCBExManagerFree(work->tcbExMgr);
+        GFL_TCBExManagerFree(work->tcbExManager);
         BattleBagUi_DeleteCursor(work);
         BattleAppCursor_Delete(work->cursor);
         if (work->cursorVisible == TRUE) {

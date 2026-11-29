@@ -231,20 +231,20 @@ void FieldEffectBubble_DrawBubble(Bubble *bubble, G3DActor *actor) {
 }
 
 u16 FieldEffectBubble_GetFacingVector(FieldActor *actor, VecFx16 *dir) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
     if (!CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
         dir->y = 0;
-        dir->x = GetDirectionVectorCompX(faceDir);
-        dir->z = GetDirectionVectorCompZ(faceDir);
+        dir->x = GetDirectionVectorCompX(faceDirection);
+        dir->z = GetDirectionVectorCompZ(faceDirection);
         dir->x = dir->x << 16;
         dir->z = dir->z << 16;
     } else {
-        RailActor_GetDrawOffsetByDirection(actor, faceDir, dir);
+        RailActor_GetDrawOffsetByDirection(actor, faceDirection, dir);
         dir->y = 0;
     }
     VEC_Fx16Normalize(dir, dir);
-    return faceDir;
+    return faceDirection;
 }
 
 static const u32 BUBBLE_MDL_INDEX[1] = { 0 };

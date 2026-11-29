@@ -79,7 +79,7 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk) {
     setup.priority = 0;
     setup.bgPriority = 0;
     wk->subActor[0] = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_HERO][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
     CellActor_SetAutoAnim(wk->subActor[0], TRUE);
@@ -89,7 +89,7 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk) {
 
     for (i = 0; i < 7; i++) {
         wk->subActor[1 + i] = CellActor_Create(
-            wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
+            wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1,
             HEAPID_WORLDTRADE);
@@ -102,7 +102,7 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk) {
     }
 
     wk->partnerCursorActor = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
     CellActor_SetAutoAnim(wk->partnerCursorActor, TRUE);
@@ -112,7 +112,7 @@ void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk) {
     CellActor_SetBgPriority(wk->partnerCursorActor, 1);
 
     wk->promptDsActor = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_SUB][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 1, HEAPID_WORLDTRADE);
     CellActor_SetAutoAnim(wk->promptDsActor, TRUE);

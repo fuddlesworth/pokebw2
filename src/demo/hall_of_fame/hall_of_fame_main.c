@@ -303,11 +303,11 @@ static void HallOfFameDemoMain_Setup3D(void) {
 
 void HallOfFameDemoMain_Init3D(HallOfFameDemoWork *wk) {
     GFL_G3DSystemCreate(FALSE, 1, FALSE, 1, 0x1000, HEAPID_HALL_OF_FAME_DEMO, HallOfFameDemoMain_Setup3D);
-    wk->g3dMgr = GFL_G3DManagerCreate(32, 32, HEAPID_HALL_OF_FAME_DEMO);
+    wk->g3dManager = GFL_G3DManagerCreate(32, 32, HEAPID_HALL_OF_FAME_DEMO);
 }
 
 void HallOfFameDemoMain_Exit3D(HallOfFameDemoWork *wk) {
-    GFL_G3DManagerFree(wk->g3dMgr);
+    GFL_G3DManagerFree(wk->g3dManager);
     GFL_G3DSystemFree();
 }
 
@@ -315,8 +315,8 @@ void HallOfFameDemoMain_Exit3D(HallOfFameDemoWork *wk) {
 void HallOfFameDemoMain_Main3D(HallOfFameDemoWork *wk) {
     GFL_G3DSystemReset();
     GFL_G3DSystemMtxViewFlush();
-    MultiCellSpriteSystem_Update(wk->mcssSys);
-    MultiCellSpriteSystem_Draw(wk->mcssSys);
+    MultiCellSpriteSystem_Update(wk->multiCellSpriteSystem);
+    MultiCellSpriteSystem_Draw(wk->multiCellSpriteSystem);
     GFL_G3DSystemRequestSwapBuffers();
 }
 
@@ -417,9 +417,9 @@ static void HallOfFameDemoMain_SetParticleCamera(HallOfFameDemoWork *wk, Particl
 }
 
 void HallOfFameDemoMain_InitMultiCellSprite(HallOfFameDemoWork *wk) {
-    wk->mcssSys = MultiCellSpriteSystem_Create(1, HEAPID_HALL_OF_FAME_DEMO);
-    MultiCellSpriteSystem_SetTexBase(wk->mcssSys, 0);
-    MultiCellSpriteSystem_EnableOrtho(wk->mcssSys);
+    wk->multiCellSpriteSystem = MultiCellSpriteSystem_Create(1, HEAPID_HALL_OF_FAME_DEMO);
+    MultiCellSpriteSystem_SetTexBase(wk->multiCellSpriteSystem, 0);
+    MultiCellSpriteSystem_EnableOrtho(wk->multiCellSpriteSystem);
     wk->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(96), -FX32_CONST(96), -FX32_CONST(128),
                                      FX32_CONST(128), FX32_ONE, FX32_CONST(1024), 0, &sHallOfFameDemoCameraPosition,
                                      &sHallOfFameDemoCameraTarget, &sHallOfFameDemoCameraUp, HEAPID_HALL_OF_FAME_DEMO);
@@ -429,7 +429,7 @@ void HallOfFameDemoMain_InitMultiCellSprite(HallOfFameDemoWork *wk) {
 void HallOfFameDemoMain_ExitMultiCellSprite(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_DelMultiCellSprite(wk);
     GFL_G3DCameraFree(wk->camera);
-    MultiCellSpriteSystem_Free(wk->mcssSys);
+    MultiCellSpriteSystem_Free(wk->multiCellSpriteSystem);
 }
 
 // Adds the sprite of the Pokémon being shown to the right of the screen, still
@@ -438,14 +438,15 @@ void HallOfFameDemoMain_AddMultiCellSprite(HallOfFameDemoWork *wk) {
     VecFx32 scale = { FX32_CONST(16), FX32_CONST(16), FX32_ONE };
 
     SetupPokemonLoaderByPartyPkm(wk->mons[wk->monIndex], &info, 0);
-    wk->multiCellSprite = MultiCellSpriteSystem_Add(wk->mcssSys, FX32_CONST(176), -FX32_CONST(48), 0, &info);
+    wk->multiCellSprite =
+        MultiCellSpriteSystem_Add(wk->multiCellSpriteSystem, FX32_CONST(176), -FX32_CONST(48), 0, &info);
     MultiCellSprite_SetScale(wk->multiCellSprite, &scale);
     MultiCellSprite_PauseAnimation(wk->multiCellSprite);
 }
 
 void HallOfFameDemoMain_DelMultiCellSprite(HallOfFameDemoWork *wk) {
     if (wk->multiCellSprite != NULL) {
-        MultiCellSpriteSystem_Remove(wk->mcssSys, wk->multiCellSprite);
+        MultiCellSpriteSystem_Remove(wk->multiCellSpriteSystem, wk->multiCellSprite);
         wk->multiCellSprite = NULL;
     }
 }

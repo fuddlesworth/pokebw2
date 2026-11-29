@@ -148,7 +148,7 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
     LiftWork *work;
     FieldCamera *camera;
     FieldPlayer *player;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 riderPosition;
 
     field = GSYS_GetField(GameEvent_GetGameSystem(event));
@@ -175,9 +175,9 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
         }
         FieldExpObj_GetActorMatrixPtr(system, 0, work->lift)->translation.y = work->y;
         player = Field_GetPlayer(field);
-        FieldPlayer_GetWPosition(player, &playerPos);
-        playerPos.y = work->y;
-        FieldPlayer_SetWPosition(player, &playerPos);
+        FieldPlayer_GetWPosition(player, &playerPosition);
+        playerPosition.y = work->y;
+        FieldPlayer_SetWPosition(player, &playerPosition);
         if (work->rider != NULL) {
             riderPosition = *GetMModelWPositionPtr(work->rider);
             riderPosition.y = work->y;
@@ -212,7 +212,7 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     FieldCamera *camera;
     fx32 y;
     FieldPlayer *player;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     FieldActor *rider;
     VecFx32 riderPosition;
 
@@ -229,9 +229,9 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     y = LIFT_BOTTOM_Y;
     FieldExpObj_GetActorMatrixPtr(system, 0, withRider == TRUE)->translation.y = y;
     player = Field_GetPlayer(field);
-    FieldPlayer_GetWPosition(player, &playerPos);
-    playerPos.y = y;
-    FieldPlayer_SetWPosition(player, &playerPos);
+    FieldPlayer_GetWPosition(player, &playerPosition);
+    playerPosition.y = y;
+    FieldPlayer_SetWPosition(player, &playerPosition);
     if (withRider == TRUE) {
         rider = GetFirstActorOnGPosition(Field_GetActorSystem(field), 7, 4, TRUE);
         riderPosition = *GetMModelWPositionPtr(rider);

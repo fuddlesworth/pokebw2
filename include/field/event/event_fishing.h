@@ -21,7 +21,7 @@ struct FishingEventWork {
     // The emotion bubble of a bite, and the line in the water
     FieldEffectTask *bubble;
     FieldEffectTask *line;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 fishingPosition;
     u8 padding4c[12];
     u8 faceDirection;

@@ -30,7 +30,7 @@ typedef struct {
     MsgData *msgData;
     Font *font;
     PrintQueue *queue;
-    u32 msgIds[3];
+    u32 messageIds[3];
     u32 count;
     u16 bg;
     u16 palette;
@@ -126,7 +126,7 @@ void MysteryTextWindow_Clear(MysteryTextWin *win);
 BOOL MysteryTextWindow_Update(MysteryTextWin *win);
 void MysteryTextWindow_ClearLine(MysteryTextWin *win, u32 index);
 void MysteryTextWindow_Flush(MysteryTextWin *win);
-MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWin, HeapID heapId);
+MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWindow, HeapID heapId);
 void MysteryTextWindowCopy_Delete(MysteryTextWinCopy *copy);
 void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWindowUpdate *updates, PrintQueue *queue);
 void MysteryTextWindowCopy_Apply(MysteryTextWinCopy *copy);

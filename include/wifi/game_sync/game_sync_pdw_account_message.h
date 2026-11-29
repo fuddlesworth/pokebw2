@@ -13,7 +13,7 @@
 #define PDW_ACCOUNT_YESNO_POSITION_UPPER 0
 #define PDW_ACCOUNT_YESNO_POSITION_LOWER 1
 
-PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 msgFile);
+PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 messageFile);
 void PdwAccMessage_Main(PdwAccMessage *msg);
 void PdwAccMessage_Free(PdwAccMessage *msg);
 // Prints a message a character at a time

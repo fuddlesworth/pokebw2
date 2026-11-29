@@ -33,7 +33,7 @@ struct BtlAdapter {
     // A BTL_ADAPTER_STATE_*
     u8 state;
     u8 cmd;
-    BattleAdapterCommand sendCmd;
+    BattleAdapterCommand sendCommand;
 };
 
 static BOOL SendCommand(BtlAdapter *adapter);
@@ -100,9 +100,9 @@ void BattleAdapter_Idle(void) {
 void BattleAdapter_SetCommand(BtlAdapter *adapter, u32 cmd, const void *data, u32 size) {
     adapter->state = BATTLE_ADAPTER_STATE_SEND;
     adapter->cmd = cmd;
-    adapter->sendCmd.cmd = cmd;
-    adapter->sendCmd.size = size;
-    MI_CpuCopy8(data, adapter->sendCmd.data, size);
+    adapter->sendCommand.cmd = cmd;
+    adapter->sendCommand.size = size;
+    MI_CpuCopy8(data, adapter->sendCommand.data, size);
     adapter->returnData = NULL;
     adapter->returnSize = 0;
     adapter->returned = 0;
@@ -144,7 +144,7 @@ void BattleAdapter_SetIdle(BtlAdapter *adapter) {
 
 static BOOL SendCommand(BtlAdapter *adapter) {
     if (adapter->isNet) {
-        BattleAdapterCommand *cmd = &adapter->sendCmd;
+        BattleAdapterCommand *cmd = &adapter->sendCommand;
         return BattleNet_SendServerCommand(adapter->clientId, cmd, cmd->size + 4);
     }
     return TRUE;
@@ -163,8 +163,8 @@ static BOOL IsReplyReceived(BtlAdapter *adapter) {
 }
 
 void BattleAdapter_ClearSendCommand(BtlAdapter *adapter) {
-    adapter->sendCmd.cmd = 0;
-    adapter->sendCmd.size = 4;
+    adapter->sendCommand.cmd = 0;
+    adapter->sendCommand.size = 4;
 }
 
 u8 BattleAdapter_GetRecvCommand(BtlAdapter *adapter) {
@@ -179,7 +179,7 @@ u8 BattleAdapter_GetRecvCommand(BtlAdapter *adapter) {
         return 0;
     }
     if (adapter->returned == 0) {
-        return adapter->sendCmd.cmd;
+        return adapter->sendCommand.cmd;
     }
     return 0;
 }
@@ -193,8 +193,8 @@ u16 BattleAdapter_GetRecvData(BtlAdapter *adapter, const void **data) {
         *data = recv->data;
         return recv->size;
     }
-    *data = adapter->sendCmd.data;
-    return adapter->sendCmd.size;
+    *data = adapter->sendCommand.data;
+    return adapter->sendCommand.size;
 }
 
 BOOL BattleAdapter_SetReturnData(BtlAdapter *adapter, const void *data, u32 size) {

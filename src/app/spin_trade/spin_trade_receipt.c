@@ -117,7 +117,7 @@ struct SpinTradeReceiptWork {
     SpinTradeProcWork *g2p;
     SpinTradeCommWork *g2c;
     u8 padding14[4];
-    SpinTradeReceiptPaletteAnim palAnim;
+    SpinTradeReceiptPaletteAnim paletteAnim;
     u8 padding2C[4];
     TCB *vblankTcb;
     ArcTool *trainerArc;
@@ -437,7 +437,7 @@ static const SpinTradeReceiptPaletteAnimStep sPaletteAnimSteps[] = {
 // clang-format on
 
 static void SpinTradeReceipt_UpdatePaletteAnim(TCB *tcb, SpinTradeReceiptWork *wk) {
-    SpinTradeReceiptPaletteAnim *anim = &wk->palAnim;
+    SpinTradeReceiptPaletteAnim *anim = &wk->paletteAnim;
 
     if (anim->active) {
         if (anim->counter > sPaletteAnimSteps[anim->index].wait) {
@@ -448,7 +448,7 @@ static void SpinTradeReceipt_UpdatePaletteAnim(TCB *tcb, SpinTradeReceiptWork *w
             }
             GX_LoadOBJPltt((u8 *)anim->palette->pRawData + sPaletteAnimSteps[anim->index].palette * 0x20, 0, 0x20);
         } else {
-            wk->palAnim.counter++;
+            wk->paletteAnim.counter++;
         }
     }
 }
@@ -598,10 +598,10 @@ static void SpinTradeReceipt_InitWork(SpinTradeReceiptWork *wk, ArcTool *arc) {
     wk->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
     GFL_MessageDataLoadStringBuffer(wk->msgData, SpinTradeReceipt_Text_SeekingSpinTrade, wk->titleBuf);
     SpinTradeReceipt_LoadTrainerPalette(wk, arc);
-    wk->palAnim.active = FALSE;
-    wk->palAnim.counter = 0;
-    wk->palAnim.index = 0;
-    wk->palAnim.file = GFL_G2DIOReadNCLRArc(arc, 2, &wk->palAnim.palette, HEAPID_SPIN_TRADE);
+    wk->paletteAnim.active = FALSE;
+    wk->paletteAnim.counter = 0;
+    wk->paletteAnim.index = 0;
+    wk->paletteAnim.file = GFL_G2DIOReadNCLRArc(arc, 2, &wk->paletteAnim.palette, HEAPID_SPIN_TRADE);
     wk->memberCount = 0;
     wk->yesNumber = NULL;
     wk->g2c->joinCount = 2;
@@ -611,7 +611,7 @@ static void SpinTradeReceipt_FreeWork(SpinTradeReceiptWork *wk) {
     int i;
 
     SpinTradeReceipt_FreeTrainerPalette(wk);
-    GFL_HeapFree(wk->palAnim.file);
+    GFL_HeapFree(wk->paletteAnim.file);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         GFL_StringBufFree(wk->names[i]);
     }

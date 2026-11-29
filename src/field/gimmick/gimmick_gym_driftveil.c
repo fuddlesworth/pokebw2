@@ -873,7 +873,7 @@ static GameEventReturnCode DriftveilGym_FreightEventCallback(GameEvent *event, u
     FieldCamera *camera = Field_GetCameraSystem(field);
     SRTMatrix *matrix;
     VecFx32 pos;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 riderPosition;
     u32 model;
     FieldPlayer *player;
@@ -931,9 +931,9 @@ static GameEventReturnCode DriftveilGym_FreightEventCallback(GameEvent *event, u
         matrix->translation.y = ev->height;
         if (ev->hasRider == 0) {
             player = Field_GetPlayer(field);
-            FieldPlayer_GetWPosition(player, &playerPos);
-            playerPos.y = ev->height;
-            FieldPlayer_SetWPosition(player, &playerPos);
+            FieldPlayer_GetWPosition(player, &playerPosition);
+            playerPosition.y = ev->height;
+            FieldPlayer_SetWPosition(player, &playerPosition);
             if (ev->rider != NULL) {
                 riderPosition = *GetMModelWPositionPtr(ev->rider);
                 riderPosition.y = ev->height;

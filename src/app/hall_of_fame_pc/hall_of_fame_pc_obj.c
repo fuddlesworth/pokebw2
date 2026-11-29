@@ -320,7 +320,7 @@ void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *wk) {
         wk->angle[i] = sHallOfFamePCObjPlaces[team->count - 1][i].angle;
     }
 
-    PaletteFade_LoadFromVRAM(wk->palFade, PALFADE_VRAM_MAIN_OBJ, 0, 0x200);
+    PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_VRAM_MAIN_OBJ, 0, 0x200);
     GFL_ArcToolFree(arc);
 
     // Free the set that the last page used

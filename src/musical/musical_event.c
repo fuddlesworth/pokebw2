@@ -61,7 +61,7 @@ struct MusicalEventWork {
     // The stage positions, from the most points to the fewest
     u8 ranking[4];
     // The stage position of the player's Pokémon
-    u8 playerPos;
+    u8 playerPosition;
     BOOL error;
 };
 
@@ -199,7 +199,7 @@ GameEvent *MusicalEvent_Create(GameSystem *gsys, GameData *gameData, u8 slot, BO
                 work->order[other] = temp;
             }
         }
-        work->playerPos = work->order[0];
+        work->playerPosition = work->order[0];
         work->program = MusicalProgram_Create(HEAPID_GAMEEVENT, work->ov210, shots);
         work->state = MUSICAL_STATE_WARP_TO_DRESSING_ROOM;
         work->subState = 0;
@@ -250,7 +250,7 @@ static GameEventReturnCode MusicalEvent_Callback(GameEvent *event, u32 *state, v
             for (i = 0; i < 4; i++) {
                 work->order[i] = MusicalComm_GetPlayerPosition(work->commWork->comm, i);
             }
-            work->playerPos = MusicalComm_GetSelfPosition(work->commWork->comm);
+            work->playerPosition = MusicalComm_GetSelfPosition(work->commWork->comm);
             MusicalEvent_SetReceivedProgram(work);
         } else if (work->error == TRUE) {
             work->state = MUSICAL_STATE_ERROR;
@@ -535,7 +535,7 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
     shot->unk0_29 = 0;
     shot->unk1AE = 23;
     shot->unk1AF = 1;
-    shot->player = work->playerPos;
+    shot->player = work->playerPosition;
     for (i = 0; i < 4; i++) {
         value = work->stage->pokes[i]->points;
         if (max < value) {
@@ -554,7 +554,7 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
         shot->pokes[pos].rare = poke->rare;
         shot->pokes[pos].form = poke->form;
         shot->pokes[pos].personality = poke->personality;
-        if (pos == work->playerPos) {
+        if (pos == work->playerPosition) {
             info = GetGameDataPlayerInfo(work->gameData);
         } else if (work->online == TRUE) {
             info = MusicalComm_GetPlayerInfo(work->comm, MusicalEvent_GetEntryIndex(work, pos));
@@ -615,7 +615,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
     GameRecords *records;
     u16 zoneId;
 
-    points = MusicalEvent_GetPoints(work, work->playerPos);
+    points = MusicalEvent_GetPoints(work, work->playerPosition);
     topPoints = MusicalEvent_GetPoints(work, work->ranking[0]);
     MusicalSave_IncShowCount(work->musicalSave);
     if (points == topPoints && points != 0) {
@@ -627,7 +627,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
         u8 counts[4] = { 0 };
 
         items = MusicalItemData_Init(HEAPID_GAMEEVENT);
-        poke = work->stage->pokes[work->playerPos];
+        poke = work->stage->pokes[work->playerPosition];
         for (i = 0; i < 9; i++) {
             if (poke->equips[i].itemId != MUSICAL_ITEM_NONE) {
                 counts[(u8)MusicalItemData_GetKind(items, poke->equips[i].itemId)]++;
@@ -682,7 +682,7 @@ static void MusicalEvent_DrawAudienceGifts(MusicalEventWork *work) {
         entry->prop = 0;
     }
     if (work->online == FALSE) {
-        total = MusicalSave_GetTotalPoints(work->musicalSave) + MusicalEvent_GetPoints(work, work->playerPos);
+        total = MusicalSave_GetTotalPoints(work->musicalSave) + MusicalEvent_GetPoints(work, work->playerPosition);
     } else {
         for (i = 0; i < 4; i++) {
             otherTotal = MusicalComm_GetPlayerMusicalId(work->comm, MusicalEvent_GetEntryIndex(work, i));
@@ -723,7 +723,7 @@ static void MusicalEvent_DrawAudienceGifts(MusicalEventWork *work) {
     }
     for (i = 0; i < count; i++) {
         entry = MusicalSave_GetAudienceGift(work->musicalSave, order[i]);
-        chance = MusicalEvent_GetPoints(work, work->playerPos);
+        chance = MusicalEvent_GetPoints(work, work->playerPosition);
         entry->topKind = winner;
         if ((u8)GFL_RandomLCAlt(100) < chance && numberProps != 0) {
             index = GFL_RandomLCAlt(numberProps);
@@ -815,7 +815,7 @@ static void MusicalEvent_WarpToDressingRoom(GameEvent *event, MusicalEventWork *
     Field *field = GSYS_GetField(work->gsys);
     VecFx32 pos = sDressingRoomPosition;
 
-    pos.x += work->playerPos * FX32_CONST(32);
+    pos.x += work->playerPosition * FX32_CONST(32);
     GameEvent_ChainNext(event, EventMapChange_CreateGridDefault(work->gsys, field, ZONE_MUSICAL_THEATER_2, &pos, 0));
 }
 
@@ -875,7 +875,7 @@ static u32 MusicalEvent_GetPlayerTrainerClass(PlayerInfo *info) {
 }
 
 u8 MusicalEvent_GetPlayerPosition(MusicalEventWork *work) {
-    return work->playerPos;
+    return work->playerPosition;
 }
 
 u8 MusicalEvent_GetEntryIndex(MusicalEventWork *work, u8 pos) {
@@ -971,7 +971,7 @@ u8 MusicalEvent_GetOwnerTrainerClass(MusicalEventWork *work, u8 pos) {
     u8 index = MusicalEvent_GetEntryIndex(work, pos);
     PlayerInfo *info;
 
-    if (pos == work->playerPos) {
+    if (pos == work->playerPosition) {
         return 0;
     }
     if (work->online == TRUE) {
@@ -991,7 +991,7 @@ void MusicalEvent_WordSetOwnerName(MusicalEventWork *work, u8 pos, WordSet *word
     MsgData *msgData;
     StrBuf *name;
 
-    if (pos == work->playerPos) {
+    if (pos == work->playerPosition) {
         copyVarForText(wordSet, wordIndex, GetGameDataPlayerInfo(work->gameData));
         done = TRUE;
     } else if (work->online == TRUE) {
@@ -1019,7 +1019,7 @@ void MusicalEvent_WordSetPokemonName(MusicalEventWork *work, u8 pos, WordSet *wo
     MsgData *msgData;
     StrBuf *name;
 
-    if (pos == work->playerPos) {
+    if (pos == work->playerPosition) {
         GetGameDataPlayerInfo(work->gameData);
         loadPokemonNicknameToStringBuffer(wordSet, wordIndex, work->pkm);
         done = TRUE;

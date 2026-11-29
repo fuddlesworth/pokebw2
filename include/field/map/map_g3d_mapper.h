@@ -102,7 +102,7 @@ struct FieldG3DMapper {
     u8 chunkLoadDiameterZ;
     u16 chunkCapacity;
     u32 chunkIdOfPlayer;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     u8 phase1MaxChunkCount;
     u8 drawnChunkCount;
     u8 lastDrawnCount;
@@ -140,10 +140,10 @@ void FieldG3DMapper_LoadMapTextures(FieldG3DMapper *mapper, const FieldG3DMapper
 void FieldG3DMapper_FreeMapTextures(FieldG3DMapper *mapper);
 void FieldG3DMapper_SetPlayerPosition(FieldG3DMapper *mapper, const VecFx32 *position);
 u32 FieldG3DMapper_GetBasePositionChunkHandleIdx(FieldG3DMapper *mapper);
-void FieldG3DMapper_GenLocators0(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators);
-void FieldG3DMapper_GenLocators1(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators);
-void FieldG3DMapper_GenLocators2(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators);
-void FieldG3DMapper_GenLocators3(FieldG3DMapper *mapper, const VecFx32 *playerPos, FieldChunkLocator *locators);
+void FieldG3DMapper_GenLocators0(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators);
+void FieldG3DMapper_GenLocators1(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators);
+void FieldG3DMapper_GenLocators2(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators);
+void FieldG3DMapper_GenLocators3(FieldG3DMapper *mapper, const VecFx32 *playerPosition, FieldChunkLocator *locators);
 BOOL FieldG3DMapper_UpdateChunkLoad(FieldG3DMapper *mapper, FieldChunkLocator *locators);
 s32 FieldG3DMapper_GetWindowStartEven(u32 diameter, fx32 chunkSpan, fx32 pos);
 s32 FieldG3DMapper_GetWindowStartOdd(u32 diameter, fx32 chunkSpan, fx32 pos);

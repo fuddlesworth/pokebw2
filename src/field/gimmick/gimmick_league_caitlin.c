@@ -359,17 +359,17 @@ static GameEventReturnCode GimmickCaitlin_Model1Event(GameEvent *event, u32 *sta
 // Drops the actor, speed a frame, from where it is to the player's height
 static void GimmickCaitlin_StartActorDrop(CaitlinRoomWork *work, FieldActor *actor, fx32 speed) {
     HeapID heapId = Field_GetHeapID(work->field);
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     FieldTaskManager *manager;
     FieldTask *task;
     ActorDropTaskWork *drop;
 
-    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(work->field), &playerPosition);
     manager = Field_GetTaskManager(work->field);
     task = FieldTask_Create(heapId, sizeof(ActorDropTaskWork), GimmickCaitlin_ActorDropTask);
     drop = FieldTask_GetData(task);
     drop->actor = actor;
-    drop->targetY = playerPos.y;
+    drop->targetY = playerPosition.y;
     drop->speed = speed;
     drop->room = work;
     FieldTaskManager_AddTask(manager, task, 0);

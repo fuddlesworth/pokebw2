@@ -503,7 +503,7 @@ static void EasyChatInputViewEdit_PrintWord(PMSIVEdit *wk, BmpWin *win, const Ce
                                             CellActor *numberActor) {
     Font *font = EasyChatInputView_GetFont(wk->vwk);
     CellActorPosition rectPosition;
-    CellActorPosition actPos;
+    CellActorPosition actorPosition;
 
     if (word == EASY_CHAT_WORD_NULL) {
         return;
@@ -513,13 +513,13 @@ static void EasyChatInputViewEdit_PrintWord(PMSIVEdit *wk, BmpWin *win, const Ce
         u32 number = EasyChatWord_GetNumber(word) - 1;
         u32 engine = EasyChatInputViewEdit_GetBGEngine(BmpWindow_GetBGIndex(win));
 
-        actPos.x = rectPosition.x + BmpWindow_GetPositionX(win) * 8;
-        actPos.y = rectPosition.y + BmpWindow_GetPositionY(win) * 8;
+        actorPosition.x = rectPosition.x + BmpWindow_GetPositionX(win) * 8;
+        actorPosition.y = rectPosition.y + BmpWindow_GetPositionY(win) * 8;
         if (engine == 1) {
-            actPos.y += 192;
+            actorPosition.y += 192;
         }
         CellActor_SetSequence(numberActor, number);
-        CellActor_SetSurfacePosition(numberActor, &actPos, engine);
+        CellActor_SetSurfacePosition(numberActor, &actorPosition, engine);
         CellActor_SetVisible(numberActor, TRUE);
         CellActor_SetBgPriority(numberActor, GFL_BGSystemGetBGPriority(BmpWindow_GetBGIndex(win)));
     } else {
@@ -581,19 +581,19 @@ void EasyChatInputViewEdit_ActiveArrow(PMSIVEdit *wk) {
 }
 
 void EasyChatInputViewEdit_MoveCursor(PMSIVEdit *wk, u32 pos) {
-    CellActorPosition actPos;
+    CellActorPosition actorPosition;
     CellActorPosition cursorPos;
 
     if (wk->wordCount) {
         EasyChatInputViewEdit_GetWordCursorPosition(&wk->wordPosition[pos], &cursorPos);
-        actPos.x = cursorPos.x;
-        actPos.y = cursorPos.y;
+        actorPosition.x = cursorPos.x;
+        actorPosition.y = cursorPos.y;
     } else {
-        actPos.x = 128;
-        actPos.y = 24;
+        actorPosition.x = 128;
+        actorPosition.y = 24;
     }
-    CellActor_SetSurfacePosition(wk->cursor[0], &actPos, CELL_ACTOR_SURFACE_MAIN);
-    actPos.y += 192;
-    CellActor_SetSurfacePosition(wk->cursor[1], &actPos, CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetSurfacePosition(wk->cursor[0], &actorPosition, CELL_ACTOR_SURFACE_MAIN);
+    actorPosition.y += 192;
+    CellActor_SetSurfacePosition(wk->cursor[1], &actorPosition, CELL_ACTOR_SURFACE_SUB);
     EasyChatInputViewEdit_SetCursorActive(wk, TRUE);
 }

@@ -10,7 +10,7 @@
 #include "wifi/2d_map/2d_map_obj.h"
 
 // Fills act and returns TRUE when the request is granted
-BOOL Wifi2DMap_JUDGESystemCommandJudge(const WIFI_2D_MAP_MAPSYS *mapSystem, const WIFI_2D_MAP_OBJSYS *objSys,
+BOOL Wifi2DMap_JUDGESystemCommandJudge(const WIFI_2D_MAP_MAPSYS *mapSystem, const WIFI_2D_MAP_OBJSYS *objSystem,
                                        const WIFI_2D_MAP_REQCMD *req, WIFI_2D_MAP_ACTCMD *act);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_JUDGE_H

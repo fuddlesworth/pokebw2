@@ -39,22 +39,22 @@ BOOL ScriptCommand_SpecialPokemonGimmick_SpecialPokemonJump(VM *vm, FieldScriptE
     u16 z = ScriptReadAny(vm, env);
     u16 height = ScriptReadAny(vm, env);
     u16 frames = ScriptReadAny(vm, env);
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 pos;
     VecFx32 *start;
     VecFx32 *end;
     GameEvent *event;
 
-    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPosition);
     pos.x = GRID_CENTER(x);
     pos.y = GRID_HEIGHT(y);
     pos.z = GRID_CENTER(z);
     if (mode == 0) {
-        start = &playerPos;
+        start = &playerPosition;
         end = &pos;
     } else {
         start = &pos;
-        end = &playerPos;
+        end = &playerPosition;
     }
     event = SpecialPokemonEvent_CreateJump(gsys, mode, start, end, GRID_HEIGHT(height), frames);
     if (event == NULL) {

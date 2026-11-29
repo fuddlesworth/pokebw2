@@ -128,12 +128,12 @@ BOOL ScriptCommand_Buildmodel_BMChangeMdlID(VM *vm, FieldScriptEnv *env) {
     u16 propId = ScriptReadAny(vm, env);
     u16 x = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
-    u16 resId = ScriptReadAny(vm, env);
+    u16 resourceId = ScriptReadAny(vm, env);
     FieldPropSystem *system = GetScriptEnvBMSystem(env);
     FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPosition(system, propId, x, z);
 
     if (prop != NULL) {
-        FieldChunkPropHolder_ChangeResourceID(system, prop, resId);
+        FieldChunkPropHolder_ChangeResourceID(system, prop, resourceId);
     }
     return FALSE;
 }

@@ -72,7 +72,7 @@ struct FieldActor {
     u16 spawnFlag;
     u16 scrId;
     u16 defaultDirection;
-    u16 faceDir;
+    u16 faceDirection;
     u16 motionDirection;
     u16 lastFaceDirection;
     u16 lastMotionDirection;
@@ -129,7 +129,7 @@ struct MMSys {
     ArcTool *dataArc;
     ArcTool *actorConfigArc;
     FieldActor *actorHeap;
-    void *tcbMgrHeap;
+    void *tcbManagerHeap;
     TCBManager *tcbMgr;
     FieldBillboardActor *fieldBillboardActor;
     ActorG3DSystem *actorG3DSystem;

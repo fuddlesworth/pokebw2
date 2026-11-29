@@ -67,7 +67,7 @@ void StageButton_TermSystem(StaActButton *sys) {
     CellActorSystem_FreePltt(sys->palettes[2]);
     CellActorSystem_FreeChars(sys->chars[2]);
     CellActorSystem_FreeCellAnims(sys->cellAnims[2]);
-    CellActorUnit_Delete(sys->clactUnit);
+    CellActorUnit_Delete(sys->cellActorUnit);
     GFL_HeapFree(sys);
 }
 
@@ -126,8 +126,8 @@ static void StageButton_InitGraphic(StaActButton *sys) {
     CellActorSetup setup;
     CellActorSetup effectSetup;
 
-    sys->clactUnit = CellActorUnit_Create(5, 0, sys->heapId);
-    CellActorUnit_UseSystemRenderer(sys->clactUnit);
+    sys->cellActorUnit = CellActorUnit_Create(5, 0, sys->heapId);
+    CellActorUnit_UseSystemRenderer(sys->cellActorUnit);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL, sys->heapId);
     sys->palettes[0] = CellActorSystem_LoadPlttRange(arc, 0, CELL_ACTOR_VRAM_SUB, 0, 0, 2, sys->heapId);
     sys->chars[0] = CellActorSystem_LoadChars(arc, 6, FALSE, CELL_ACTOR_VRAM_SUB, sys->heapId);
@@ -154,11 +154,11 @@ static void StageButton_InitGraphic(StaActButton *sys) {
             setup.sequence = i;
             setup.priority = 10;
             setup.bgPriority = 0;
-            sys->buttons[i] = CellActor_Create(sys->clactUnit, sys->chars[0], sys->palettes[0], sys->cellAnims[0],
+            sys->buttons[i] = CellActor_Create(sys->cellActorUnit, sys->chars[0], sys->palettes[0], sys->cellAnims[0],
                                                &setup, CELL_ACTOR_SURFACE_SUB, sys->heapId);
             setup.sequence = 0;
-            sys->items[i] = CellActor_Create(sys->clactUnit, sys->chars[1], sys->palettes[1], sys->cellAnims[1], &setup,
-                                             CELL_ACTOR_SURFACE_SUB, sys->heapId);
+            sys->items[i] = CellActor_Create(sys->cellActorUnit, sys->chars[1], sys->palettes[1], sys->cellAnims[1],
+                                             &setup, CELL_ACTOR_SURFACE_SUB, sys->heapId);
             CellActor_SetVisible(sys->buttons[i], FALSE);
             CellActor_SetVisible(sys->items[i], FALSE);
             StageButton_LoadItemTexture(sys, i, sys->itemIds[i], size);
@@ -169,7 +169,7 @@ static void StageButton_InitGraphic(StaActButton *sys) {
     effectSetup.sequence = 0;
     effectSetup.priority = 0;
     effectSetup.bgPriority = 0;
-    sys->effect = CellActor_Create(sys->clactUnit, sys->chars[2], sys->palettes[2], sys->cellAnims[2], &effectSetup,
+    sys->effect = CellActor_Create(sys->cellActorUnit, sys->chars[2], sys->palettes[2], sys->cellAnims[2], &effectSetup,
                                    CELL_ACTOR_SURFACE_SUB, sys->heapId);
     CellActor_SetVisible(sys->effect, FALSE);
     CellActor_SetAutoAnim(sys->effect, TRUE);

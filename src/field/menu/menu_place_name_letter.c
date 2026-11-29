@@ -462,16 +462,16 @@ static u32 PlaceNameText_Hide(PlaceNameLetter *letter, PlaceNameTextWork *wk, s3
 static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *wk, const CellActorPosition *pos) {
     CellActorPosition letterPosition;
     CellActorPosition oamPosition;
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
     letterPosition = PLACE_NAME_LETTER_POSITIONS[4];
     oamPosition = PLACE_NAME_LETTER_POSITIONS[2];
-    actorPos = PLACE_NAME_LETTER_POSITIONS[0];
+    actorPosition = PLACE_NAME_LETTER_POSITIONS[0];
     letterPosition.x += pos->x;
     letterPosition.y += pos->y;
     CellActor_SetSurfacePosition(letter->actor, &letterPosition, letter->bgPriority);
-    actorPos.x += pos->x;
-    actorPos.y += pos->y;
-    CellActor_SetSurfacePosition(wk->actor, &actorPos, letter->bgPriority);
+    actorPosition.x += pos->x;
+    actorPosition.y += pos->y;
+    CellActor_SetSurfacePosition(wk->actor, &actorPosition, letter->bgPriority);
     oamPosition.x += pos->x;
     oamPosition.y += pos->y;
     BmpOam_ActorSetPosition(wk->oamActor, oamPosition.x, oamPosition.y);
@@ -597,16 +597,16 @@ static u32 PlaceNameFrame_Hide(PlaceNameLetter *letter, PlaceNameFrameWork *wk, 
 
 static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const CellActorPosition *pos) {
     CellActorPosition letterPosition;
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
     letterPosition = PLACE_NAME_LETTER_POSITIONS[1];
-    actorPos = PLACE_NAME_LETTER_POSITIONS[3];
+    actorPosition = PLACE_NAME_LETTER_POSITIONS[3];
     letterPosition.x += pos->x;
     letterPosition.y += pos->y;
     CellActor_SetSurfacePosition(letter->actor, &letterPosition, letter->bgPriority);
-    actorPos.x += pos->x;
-    actorPos.y += pos->y;
-    CellActor_SetSurfacePosition(wk->actor, &actorPos, letter->bgPriority);
+    actorPosition.x += pos->x;
+    actorPosition.y += pos->y;
+    CellActor_SetSurfacePosition(wk->actor, &actorPosition, letter->bgPriority);
 }
 
 static void PlaceNameMover_Init(Mover *mover, const MoveSpec *spec) {

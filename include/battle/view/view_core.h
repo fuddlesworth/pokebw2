@@ -97,7 +97,7 @@ void BattleViewUpperScreen_StartMessage(BtlvScu *upperScreen, const StrBuf *stri
                                         BattleViewMessageCallback callback);
 BOOL BattleViewUpperScreen_IsMessageFinished(BtlvScu *upperScreen);
 BOOL BattleViewUpperScreen_WaitMessage(BtlvScu *upperScreen);
-void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPosition, u8 targetPos, u16 move,
+void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPosition, u8 targetPosition, u16 move,
                                            s32 moveTarget, u32 variant, u8 effectParam2);
 BOOL BattleViewUpperScreen_WaitMoveEffect(BtlvScu *upperScreen);
 void BattleViewUpperScreen_StartDamage(BtlvScu *upperScreen, u8 pos, u16 move, BOOL immediate);
@@ -222,7 +222,7 @@ void BattleViewCore_StartChoice(BtlvCore *core);
 void BattleViewCore_SetupChoice(BtlvCore *core, u32 count, u32 *result);
 void BattleViewCore_SetChoiceString(BtlvCore *core, u32 index, StrBuf *value);
 BOOL BattleViewCore_WaitChoice(BtlvCore *core);
-void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPos, u16 move, s32 moveTarget,
+void BattleViewCore_StartMoveEffect(BtlvCore *core, u8 attackerPosition, u8 targetPosition, u16 move, s32 moveTarget,
                                     u32 variant, u8 effectParam2);
 BOOL BattleViewCore_WaitMoveEffect(BtlvCore *core);
 void BattleViewCore_StartDamage(BtlvCore *core, u16 move, u8 pos, u8 type);
@@ -285,7 +285,7 @@ void BattleViewCore_StartIllusionBreak(BtlvCore *core, u8 pos, u32 skip);
 BOOL BattleViewCore_WaitIllusionBreak(BtlvCore *core);
 void BattleViewCore_StartFormChange(BtlvCore *core, u32 pos);
 BOOL BattleViewCore_WaitFormChange(BtlvCore *core);
-void BattleViewCore_StartTransform(BtlvCore *core, u32 pos, u32 targetPos);
+void BattleViewCore_StartTransform(BtlvCore *core, u32 pos, u32 targetPosition);
 BOOL BattleViewCore_WaitTransform(BtlvCore *core);
 void BattleViewCore_StartHideMessageWindow(BtlvCore *core);
 BOOL BattleViewCore_WaitHideMessageWindow(BtlvCore *core);

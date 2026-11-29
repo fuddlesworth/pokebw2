@@ -24,7 +24,7 @@ typedef struct {
 // What a hiding object starts from
 typedef struct {
     FieldEffectHide *effect;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
     FieldActor *actor;
     u32 kind;
 } HideTaskParams;
@@ -36,12 +36,12 @@ typedef struct {
     u16 objIdx;
     u16 soundPlayed;
     u16 animDone;
-    fx32 anmFrame;
+    fx32 animFrame;
 } HideTask;
 
 typedef struct {
     u16 modelId;
-    u16 anmId;
+    u16 animId;
 } HideResourceIds;
 
 static void Hide_LoadObjects(FieldEffectHide *effect);
@@ -77,26 +77,26 @@ static void Hide_LoadObjects(FieldEffectHide *effect) {
     int i = 0;
     const HideResourceIds *ids = HIDE_RESOURCE_IDS;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(effect->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(effect->effects);
 
     for (; i < HIDE_KIND_COUNT; i++, ids++) {
         FieldG3DObjResourceRequest_Clear(&request);
         FieldG3DObjResourceRequest_SetModel(&request, arc, ids->modelId);
         FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
-        FieldG3DObjResourceRequest_AddAnim(&request, ids->anmId);
-        effect->resourceGroup[i] = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
-        effect->objIdx[i] = FieldG3DObjSystem_AddObj(objSys, effect->resourceGroup[i], 0, NULL);
-        FieldG3DObjSystem_SetObjectManualDraw(objSys, effect->objIdx[i], TRUE);
+        FieldG3DObjResourceRequest_AddAnim(&request, ids->animId);
+        effect->resourceGroup[i] = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
+        effect->objIdx[i] = FieldG3DObjSystem_AddObj(objSystem, effect->resourceGroup[i], 0, NULL);
+        FieldG3DObjSystem_SetObjectManualDraw(objSystem, effect->objIdx[i], TRUE);
     }
 }
 
 static void Hide_FreeObjects(FieldEffectHide *effect) {
     int i = 0;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(effect->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(effect->effects);
 
     for (; i < HIDE_KIND_COUNT; i++) {
-        FieldG3DObjSystem_FreeObj(objSys, effect->objIdx[i]);
-        FieldG3DObjSystem_FreeResourceGroup(objSys, effect->resourceGroup[i]);
+        FieldG3DObjSystem_FreeObj(objSystem, effect->objIdx[i]);
+        FieldG3DObjSystem_FreeResourceGroup(objSystem, effect->resourceGroup[i]);
     }
 }
 
@@ -105,7 +105,7 @@ FieldEffectTask *HideTask_Start(FieldEffects *effects, FieldActor *actor, u32 ki
     HideTaskParams params;
 
     params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_HIDE);
-    params.objSys = FieldEffects_GetFieldMapData(effects);
+    params.objSystem = FieldEffects_GetFieldMapData(effects);
     params.actor = actor;
     params.kind = kind;
     return FieldEffects_TCBCreate(effects, &HIDE_TASK_VTABLE, NULL, 0, &params, 0);
@@ -169,15 +169,15 @@ static void HideTask_Draw(FieldEffectTask *task, void *work) {
     VecFx32 pos;
 
     if (hideTask->soundPlayed == TRUE && hideTask->animDone == FALSE) {
-        FieldG3DObjSystem_SetAnimFrame(hideTask->params.objSys, hideTask->objIdx, 0, hideTask->anmFrame);
-        if (!FieldG3DObjSystem_StepObjAnim(hideTask->params.objSys, hideTask->objIdx, FX32_ONE)) {
+        FieldG3DObjSystem_SetAnimFrame(hideTask->params.objSystem, hideTask->objIdx, 0, hideTask->animFrame);
+        if (!FieldG3DObjSystem_StepObjAnim(hideTask->params.objSystem, hideTask->objIdx, FX32_ONE)) {
             hideTask->animDone = TRUE;
         }
-        hideTask->anmFrame = FieldG3DObjSystem_GetAnimFrame(hideTask->params.objSys, hideTask->objIdx, 0);
+        hideTask->animFrame = FieldG3DObjSystem_GetAnimFrame(hideTask->params.objSystem, hideTask->objIdx, 0);
     } else {
-        FieldG3DObjSystem_SetAnimFrame(hideTask->params.objSys, hideTask->objIdx, 0, hideTask->anmFrame);
+        FieldG3DObjSystem_SetAnimFrame(hideTask->params.objSystem, hideTask->objIdx, 0, hideTask->animFrame);
     }
     FieldEffects_GetObjectPosition(task, &pos);
-    FieldG3DObjSystem_SetObjPosition(hideTask->params.objSys, hideTask->objIdx, &pos);
-    FieldG3DObjSystem_DrawObj(hideTask->params.objSys, hideTask->objIdx);
+    FieldG3DObjSystem_SetObjPosition(hideTask->params.objSystem, hideTask->objIdx, &pos);
+    FieldG3DObjSystem_DrawObj(hideTask->params.objSystem, hideTask->objIdx);
 }

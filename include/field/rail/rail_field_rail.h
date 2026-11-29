@@ -80,7 +80,7 @@ struct RailCurve {
 
 typedef void (*RailCameraFunction)(FieldRailSystem *rail);
 typedef void (*RailToWorldFunction)(RailUnit *unit, VecFx32 *pos);
-typedef BOOL (*WorldToRailFunction)(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *railPos,
+typedef BOOL (*WorldToRailFunction)(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *railPosition,
                                     VecFx32 *alignedPosition);
 
 // The points, lines, cameras and curves of a map's rails, and the function tables that the cameras and curves index
@@ -144,7 +144,7 @@ struct RailUnit {
     VecFx32 calculationPosition;
     VecFx32 previousCalculationPosition;
     VecFx32 nextVec;
-    RailPosition railPos;
+    RailPosition railPosition;
     RailPosition previousRailPosition;
     RailPosition nextPosition;
     u8 nextCached;
@@ -202,7 +202,7 @@ void FieldRailSystem_Update(FieldRailSystem *rail);
 // Updates the camera from its parent unit when the unit asks for it, the camera is dirty or force is set
 BOOL FieldRailSystem_UpdateCamera(FieldRailSystem *rail, BOOL force);
 // Finds where the segment from start to end meets a rail
-BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecFx32 *end, RailPosition *railPos,
+BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecFx32 *end, RailPosition *railPosition,
                          VecFx32 *hit);
 // Turns a line on or off: the system keeps up to 18 lines that are off, and finds no line where one of them is
 void FieldRailSystem_SetLineEnabled(FieldRailSystem *rail, u32 lineId, BOOL enabled);
@@ -214,11 +214,11 @@ void FieldRailSystem_NormalizePosition(FieldRailSystem *rail, RailDataHandle *da
 // The world position a step from the rail position in a direction, and whether that step stays on the rails
 BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 railDir,
                                   VecFx32 *calculationPosition);
-// The rail position a step from railPos in a direction, and whether that step stays on the rails
-BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPos, u32 railDir,
+// The rail position a step from railPosition in a direction, and whether that step stays on the rails
+BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPosition, u32 railDir,
                                      RailPosition *next);
 // The world position of the rail position
-void FieldRailSystem_GetLocationPosition(FieldRailSystem *rail, const RailPosition *railPos, VecFx32 *pos);
+void FieldRailSystem_GetLocationPosition(FieldRailSystem *rail, const RailPosition *railPosition, VecFx32 *pos);
 s32 FieldRailSystem_GetLocationWidthGrid(FieldRailSystem *rail, const RailPosition *pos);
 void FieldRailSystem_SetPlayerPosition(FieldRailSystem *rail, const RailPosition *pos);
 void RailUnit_GetRailPosition(const RailUnit *unit, RailPosition *pos);

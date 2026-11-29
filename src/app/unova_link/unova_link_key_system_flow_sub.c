@@ -688,23 +688,23 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         anim->state++;
     case KEY_UNLOCK_STEP_MOVE_PLATE_UP: {
         CellActorPosition pos;
-        CellActorPosition actorPos;
+        CellActorPosition actorPosition;
         BmpOamActor *actor;
 
         if (KeySystemAccelMove_Update(&anim->move)) {
             anim->state++;
         }
         KeySystemAccelMove_GetPosition(&anim->move, &pos);
-        actorPos = pos;
-        CellActor_SetSurfacePosition(anim->plateActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
-        actorPos = pos;
-        actorPos.x += 56;
-        CellActor_SetSurfacePosition(anim->lockActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
+        actorPosition = pos;
+        CellActor_SetSurfacePosition(anim->plateActor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
+        actorPosition = pos;
+        actorPosition.x += 56;
+        CellActor_SetSurfacePosition(anim->lockActor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
         actor = KeySystemOamText_GetActor(anim->text);
-        actorPos = pos;
-        actorPos.x -= 64;
-        actorPos.y -= 8;
-        BmpOam_ActorSetPosition(actor, actorPos.x, actorPos.y);
+        actorPosition = pos;
+        actorPosition.x -= 64;
+        actorPosition.y -= 8;
+        BmpOam_ActorSetPosition(actor, actorPosition.x, actorPosition.y);
         break;
     }
     case KEY_UNLOCK_STEP_WAIT_PLATE:
@@ -799,7 +799,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         anim->state++;
     case KEY_UNLOCK_STEP_MOVE_PLATE_DOWN: {
         CellActorPosition pos;
-        CellActorPosition actorPos;
+        CellActorPosition actorPosition;
         BmpOamActor *actor;
 
         if (KeySystemTween_Update(&anim->tween)) {
@@ -809,16 +809,16 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
             anim->state++;
         }
         KeySystemTween_GetPosition(&anim->tween, &pos);
-        actorPos = pos;
-        CellActor_SetSurfacePosition(anim->plateActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
-        actorPos = pos;
-        actorPos.x += 56;
-        CellActor_SetSurfacePosition(anim->lockActor, &actorPos, CELL_ACTOR_SURFACE_MAIN);
+        actorPosition = pos;
+        CellActor_SetSurfacePosition(anim->plateActor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
+        actorPosition = pos;
+        actorPosition.x += 56;
+        CellActor_SetSurfacePosition(anim->lockActor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
         actor = KeySystemOamText_GetActor(anim->text);
-        actorPos = pos;
-        actorPos.x -= 64;
-        actorPos.y -= 8;
-        BmpOam_ActorSetPosition(actor, actorPos.x, actorPos.y);
+        actorPosition = pos;
+        actorPosition.x -= 64;
+        actorPosition.y -= 8;
+        BmpOam_ActorSetPosition(actor, actorPosition.x, actorPosition.y);
         break;
     }
     case KEY_UNLOCK_STEP_DONE:

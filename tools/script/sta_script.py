@@ -71,7 +71,7 @@ COMMANDS = [
     ([("index", "value")], "Shows the object of a slot"),
     ([("index", "value")], "Hides the object of a slot"),
     ([("index", "value"), ("frames", "value"), *XYZ], "Moves the object of a slot"),
-    ([("index", "value"), ("effectNo", "value")], "Adds a particle effect in a slot"),
+    ([("index", "value"), ("effectNumber", "value")], "Adds a particle effect in a slot"),
     ([("index", "value")], "Removes the effect of a slot"),
     ([("index", "value"), ("emitterNumber", "value"), *XYZ], "Creates an emitter of a slot's effect at a position"),
     ([("index", "value"), ("emitterNumber", "value")], "Deletes an emitter of a slot's effect"),

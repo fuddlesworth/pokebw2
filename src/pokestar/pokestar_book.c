@@ -379,7 +379,7 @@ typedef union {
         u32 barPalette;
         u32 barChars;
         u32 barCells;
-        u32 pokeIconPalette;
+        u32 pokemonIconPalette;
         u32 pokemonIconChars[POKEMON_ICON_COUNT];
         u32 pokemonIconCells;
         u32 typeIconPalette;
@@ -1295,7 +1295,7 @@ static void PokestarBook_LoadPokemonIconResource(PokestarBookWork *wk) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(wk->heapId));
     u32 i;
 
-    wk->resources.named.pokeIconPalette =
+    wk->resources.named.pokemonIconPalette =
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_SUB, 0, wk->heapId);
     wk->resources.named.pokemonIconCells =
         CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), wk->heapId);
@@ -1486,7 +1486,7 @@ static void PokestarBook_FreeActors(PokestarBookWork *wk) {
     CellActorSystem_FreePltt(wk->resources.named.barPalette);
     CellActorSystem_FreeChars(wk->resources.named.barChars);
     CellActorSystem_FreeCellAnims(wk->resources.named.barCells);
-    CellActorSystem_FreePltt(wk->resources.named.pokeIconPalette);
+    CellActorSystem_FreePltt(wk->resources.named.pokemonIconPalette);
     for (i = 0; i < POKEMON_ICON_COUNT; i++) {
         CellActorSystem_FreeChars(wk->resources.named.pokemonIconChars[i]);
     }

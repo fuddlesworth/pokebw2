@@ -513,8 +513,8 @@ void PokemonTradeSave_DrawOfferCardWindow(PokemonTradeWork *wk, int side, PartyP
         GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
         PokemonTradeSave_PrintLevel(pkm, BmpWindow_GetBitmap(wk->sideWindows[side]), 16, 19, wk);
         PokemonTradeSave_PrintHeldItem(pkm, wk->sideWindows[side], 16, 128, wk);
-        PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[side + 1], pkm, wk->clactUnit, ballX[side] + 16, 16, 0,
-                                               wk->heapId, ballPalette[side]);
+        PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[side + 1], pkm, wk->cellActorUnit, ballX[side] + 16, 16,
+                                               0, wk->heapId, ballPalette[side]);
         CellActor_SetBgPriority(wk->ballIcons[side + 1].actor, 1);
     } else {
         PokemonTradeSave_DeleteStatusIconActor(&wk->ballIcons[side + 1]);
@@ -608,7 +608,7 @@ void PokemonTradeSave_DrawSummaryPage(PokemonTradeWork *wk, int page, PartyPkm *
             PokemonTradeSave_PrintGender(pkm, BmpWindow_GetBitmap(wk->summaryWindow), 96, 0, wk, FALSE, FALSE);
             PokemonTrade2D_CreateMarkingIcon(wk, side, pkm);
             PokemonTrade2D_CreatePokerusIcon(wk, side, 0, pkm);
-            PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[0], pkm, wk->clactUnit, ballX[side] + 16, 16, 1,
+            PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[0], pkm, wk->cellActorUnit, ballX[side] + 16, 16, 1,
                                                    wk->heapId, 13);
         } else {
             PokemonTradeSave_DeleteStatusIconActor(&wk->ballIcons[0]);
@@ -646,9 +646,10 @@ static void PokemonTradeSave_PrepareSummaryWindow(PokemonTradeWork *wk, PartyPkm
 static void PokemonTradeSave_CreateTypeIcons(PokemonTradeWork *wk, PartyPkm *pkm, int *icons) {
     PokemonTradeSave_DeleteTypeIconActor(&wk->typeIcons[icons[0]]);
     PokemonTradeSave_DeleteTypeIconActor(&wk->typeIcons[icons[1]]);
-    PokemonTradeSave_CreateTypeIconActor(&wk->typeIcons[icons[0]], pkm, 0, wk->clactUnit, 176, 95, 0, wk->heapId);
+    PokemonTradeSave_CreateTypeIconActor(&wk->typeIcons[icons[0]], pkm, 0, wk->cellActorUnit, 176, 95, 0, wk->heapId);
     if (PokemonParty_GetParam(pkm, PKM_PARAM_TYPE1, NULL) != PokemonParty_GetParam(pkm, PKM_PARAM_TYPE2, NULL)) {
-        PokemonTradeSave_CreateTypeIconActor(&wk->typeIcons[icons[1]], pkm, 1, wk->clactUnit, 210, 95, 0, wk->heapId);
+        PokemonTradeSave_CreateTypeIconActor(&wk->typeIcons[icons[1]], pkm, 1, wk->cellActorUnit, 210, 95, 0,
+                                             wk->heapId);
     }
     if (wk->typeIcons[icons[2]].actor != NULL) {
         CellActor_SetVisible(wk->typeIcons[icons[2]].actor, FALSE);
@@ -714,7 +715,7 @@ void PokemonTradeSave_ShowSummaryMon(PokemonTradeWork *wk, PartyPkm *pkm, int si
         PokemonTradeSave_PrintMoveNames(pkm, wk->summaryWindow, 152, 128, wk);
         PokemonTradeSave_ToggleTypeIconSet(wk, pkm);
         PokemonTrade2D_CreateMarkingIcon(wk, 2, pkm);
-        PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[0], pkm, wk->clactUnit, 12, 7, 0, wk->heapId, 12);
+        PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[0], pkm, wk->cellActorUnit, 12, 7, 0, wk->heapId, 12);
     } else {
         if (wk->infoIcons[0].actor != NULL) {
             CellActor_SetVisible(wk->infoIcons[0].actor, FALSE);
@@ -840,8 +841,8 @@ void PokemonTradeSave_DrawPartnerOfferCard(PokemonTradeWork *wk, int side, Party
         PokemonTradeSave_PrintLevel(pkm, BmpWindow_GetBitmap(wk->cardWindows[side]), 16, 19, wk);
         GFL_TextRndUpdateColorIndexLUT(1, 2, colors[side * 2 + 1]);
         PokemonTradeSave_PrintHeldItem(pkm, wk->cardItemWindows[side], 0, 0, wk);
-        PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[side + 1], pkm, wk->clactUnit, ballX[side] + 16, 16, 0,
-                                               wk->heapId, ballPalette[side]);
+        PokemonTradeSave_CreateStatusIconActor(&wk->ballIcons[side + 1], pkm, wk->cellActorUnit, ballX[side] + 16, 16,
+                                               0, wk->heapId, ballPalette[side]);
     } else {
         PokemonTradeSave_DeleteOfferStatusIcons(wk);
     }

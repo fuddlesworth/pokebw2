@@ -466,8 +466,8 @@ static void Waterfall_SetShakeOffset(FieldActor *actor, const VecFx32 *shake) {
 static BOOL FieldPlayerGrid_JumpUpStart(WaterfallTCB *waterfall) {
     FieldActor *actor = FieldPlayer_GetActor(waterfall->player);
     VecFx32 pos;
-    VecFx32 posA;
-    VecFx32 posB;
+    VecFx32 positionA;
+    VecFx32 positionB;
     VecFx32 positionC;
     FieldEffectTask *task;
     FieldEffects *effects;
@@ -476,17 +476,17 @@ static BOOL FieldPlayerGrid_JumpUpStart(WaterfallTCB *waterfall) {
 
     FieldActor_SetHeightCalculationDisabled(actor, TRUE);
     CopyActorWPosition(actor, &pos);
-    posA = pos;
-    posB = posA;
-    positionC = posA;
-    ExpandVecInGridDirection(waterfall->dir, &posB, FX32_CONST(16));
+    positionA = pos;
+    positionB = positionA;
+    positionC = positionA;
+    ExpandVecInGridDirection(waterfall->dir, &positionB, FX32_CONST(16));
     ExpandVecInGridDirection(waterfall->dir, &positionC, FX32_CONST(32));
-    ConvGXZToVector(HEIGHT_TO_GRID(posB.x), HEIGHT_TO_GRID(posB.z), &posB);
+    ConvGXZToVector(HEIGHT_TO_GRID(positionB.x), HEIGHT_TO_GRID(positionB.z), &positionB);
     ConvGXZToVector(HEIGHT_TO_GRID(positionC.x), HEIGHT_TO_GRID(positionC.z), &waterfall->dest);
     waterfall->dest = positionC;
     GetHeightFromMap(actor, &positionC, &waterfall->dest.y);
-    waterfall->stepX = (posB.x - pos.x) / 2 / 16;
-    waterfall->stepZ = (posB.z - pos.z) / 2 / 16;
+    waterfall->stepX = (positionB.x - pos.x) / 2 / 16;
+    waterfall->stepZ = (positionB.z - pos.z) / 2 / 16;
     waterfall->stepY = FX32_CONST(6);
     waterfall->shake.y = FX32_ONE;
     task = FieldPlayer_GetRideEffect(waterfall->player);
@@ -636,10 +636,10 @@ enum {
 static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
     FieldActor *actor = FieldPlayer_GetActor(waterfall->player);
     VecFx32 pos;
-    VecFx32 startPos;
-    VecFx32 posB;
+    VecFx32 startPosition;
+    VecFx32 positionB;
     VecFx32 positionC;
-    VecFx32 posA;
+    VecFx32 positionA;
     FieldEffectTask *task;
     FieldEffects *effects;
     u32 kind;
@@ -648,19 +648,19 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
     switch (waterfall->state) {
     case WATERFALL_DOWN_START:
         FieldActor_SetHeightCalculationDisabled(actor, TRUE);
-        CopyActorWPosition(actor, &startPos);
-        posA = startPos;
-        posB = posA;
-        positionC = posA;
-        ExpandVecInGridDirection(waterfall->dir, &posB, FX32_CONST(16));
+        CopyActorWPosition(actor, &startPosition);
+        positionA = startPosition;
+        positionB = positionA;
+        positionC = positionA;
+        ExpandVecInGridDirection(waterfall->dir, &positionB, FX32_CONST(16));
         ExpandVecInGridDirection(waterfall->dir, &positionC, FX32_CONST(32));
-        ConvGXZToVector(HEIGHT_TO_GRID(posB.x), HEIGHT_TO_GRID(posB.z), &posB);
-        ExpandVecInGridDirection(waterfall->dir, &posB, FX32_CONST(4));
+        ConvGXZToVector(HEIGHT_TO_GRID(positionB.x), HEIGHT_TO_GRID(positionB.z), &positionB);
+        ExpandVecInGridDirection(waterfall->dir, &positionB, FX32_CONST(4));
         ConvGXZToVector(HEIGHT_TO_GRID(positionC.x), HEIGHT_TO_GRID(positionC.z), &positionC);
         waterfall->dest = positionC;
         GetHeightFromMap(actor, &positionC, &waterfall->dest.y);
-        waterfall->stepX = (posB.x - startPos.x) / 16;
-        waterfall->stepZ = (posB.z - startPos.z) / 16;
+        waterfall->stepX = (positionB.x - startPosition.x) / 16;
+        waterfall->stepZ = (positionB.z - startPosition.z) / 16;
         waterfall->stepY = -0x6000;
         waterfall->shake.y = FX32_ONE;
         task = FieldPlayer_GetRideEffect(waterfall->player);

@@ -170,7 +170,7 @@ struct FunfestMissionView {
     GameData *gameData;
     Field *field;
     FieldSubscreen *subscreen;
-    FieldDispControl *dispControl;
+    FieldDispControl *displayControl;
     TrainerCardSave *trainerCard;
     BagSave *bag;
     GameCommSys *commSystem;

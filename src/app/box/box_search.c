@@ -1894,7 +1894,7 @@ static int BoxSearch_SequenceListArrowWait(BoxSearchWork *wk, int seq) {
         MoveScrollBar(wk);
         break;
     case BOX_SEARCH_ARROW_WAIT_ANIMATION:
-        if (CellActor_IsAnimActive(wk->actors[wk->btnActor]) == FALSE) {
+        if (CellActor_IsAnimActive(wk->actors[wk->buttonActor]) == FALSE) {
             wk->buttonAnimSequence = BOX_SEARCH_ARROW_WAIT_LIST;
             ShowListArrows(wk, FALSE);
             return wk->nextSequence;
@@ -1910,11 +1910,11 @@ static int BoxSearch_SequenceUnused3(BoxSearchWork *wk, int seq) {
 
 // Waits for a button to be animated
 static int BoxSearch_SequenceButtonAnimWait(BoxSearchWork *wk, int seq) {
-    if (wk->btnActor == BOX_SEARCH_ACTOR_RETURN) {
+    if (wk->buttonActor == BOX_SEARCH_ACTOR_RETURN) {
         if (TouchBar_GetDecided(wk->touchBar) == TOUCHBAR_ICON_RETURN) {
             return wk->nextSequence;
         }
-    } else if (CellActor_IsAnimActive(wk->actors[wk->btnActor]) == FALSE) {
+    } else if (CellActor_IsAnimActive(wk->actors[wk->buttonActor]) == FALSE) {
         return wk->nextSequence;
     }
     return seq;
@@ -1933,14 +1933,14 @@ static int BoxSearch_StartTouchBarAnim(BoxSearchWork *wk, int actor, u32 anim, i
     if (actor != -1) {
         SetActorAnim(wk, actor, anim);
     }
-    wk->btnActor = actor;
+    wk->buttonActor = actor;
     BoxSearch_SetNextSequence(wk, next);
     return BOX_SEARCH_SEQUENCE_BUTTON_ANIM_WAIT;
 }
 
 static int BoxSearch_StartButtonAnim(BoxSearchWork *wk, int actor, u32 anim, int next) {
     SetActorAnim(wk, actor, anim);
-    wk->btnActor = actor;
+    wk->buttonActor = actor;
     wk->buttonAnimSequence = BOX_SEARCH_ARROW_WAIT_LIST;
     BoxSearch_SetNextSequence(wk, next);
     return BOX_SEARCH_SEQUENCE_LIST_ARROW_WAIT;
@@ -2513,10 +2513,10 @@ static u16 *LoadSpeciesOrder(u32 heapId, u32 *count) {
 }
 
 static void LoadBg3Screen(BoxSearchWork *wk, u32 screen) {
-    NNSG2dScreenData *scr;
-    void *buf = GFL_G2DIOReadNSCR(ARCID_BOX2, sBg3Screens[screen], FALSE, &scr, wk->heapId);
+    NNSG2dScreenData *script;
+    void *buf = GFL_G2DIOReadNSCR(ARCID_BOX2, sBg3Screens[screen], FALSE, &script, wk->heapId);
 
-    GFL_BGSystemLoadScriptAreaAll(3, scr->rawData, 0, 0, 32, 24);
+    GFL_BGSystemLoadScriptAreaAll(3, script->rawData, 0, 0, 32, 24);
     GFL_HeapFree(buf);
     GFL_BGSystemQueueScriptLoad(3);
 }

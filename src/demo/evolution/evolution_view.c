@@ -208,7 +208,7 @@ struct EvolutionDemoView {
     f32 scale;
     // Which of the sprites is shown
     u8 current;
-    MultiCellSpriteSystem *mcssSystem;
+    MultiCellSpriteSystem *multiCellSpriteSystem;
     // The old and new forms
     MULTI_CELL_SPRITE *multiCellSprite[2];
     PiecesManager *pieces;
@@ -481,14 +481,14 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         break;
     }
     if (view->multiCellSpriteVisible) {
-        MultiCellSpriteSystem_Update(view->mcssSystem);
+        MultiCellSpriteSystem_Update(view->multiCellSpriteSystem);
     }
     EvolutionDemoView_UpdatePieces(view);
 }
 
 void EvolutionDemoView_Draw(EvolutionDemoView *view) {
     if (view->multiCellSpriteVisible) {
-        MultiCellSpriteSystem_Draw(view->mcssSystem);
+        MultiCellSpriteSystem_Draw(view->multiCellSpriteSystem);
     } else {
         EvolutionDemoView_DrawPieces(view);
     }
@@ -541,13 +541,13 @@ BOOL EvolutionDemoView_Cancel(EvolutionDemoView *view) {
 }
 
 static void EvolutionDemoView_InitMultiCellSprite(EvolutionDemoView *view) {
-    view->mcssSystem = MultiCellSpriteSystem_Create(2, view->heapId);
-    MultiCellSpriteSystem_SetTexBase(view->mcssSystem, 0x30000);
-    MultiCellSpriteSystem_EnableOrtho(view->mcssSystem);
+    view->multiCellSpriteSystem = MultiCellSpriteSystem_Create(2, view->heapId);
+    MultiCellSpriteSystem_SetTexBase(view->multiCellSpriteSystem, 0x30000);
+    MultiCellSpriteSystem_EnableOrtho(view->multiCellSpriteSystem);
 }
 
 static void EvolutionDemoView_FreeMultiCellSprite(EvolutionDemoView *view) {
-    MultiCellSpriteSystem_Free(view->mcssSystem);
+    MultiCellSpriteSystem_Free(view->multiCellSpriteSystem);
 }
 
 static fx32 EvolutionDemoView_GetSpriteY(PartyPkm *pkm) {
@@ -581,13 +581,13 @@ static void EvolutionDemoView_AddMultiCellSprite(EvolutionDemoView *view) {
     if (view->played == FALSE) {
         for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
             if (i == SPRITE_BEFORE) {
-                view->multiCellSprite[i] =
-                    MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0,
-                                                      EvolutionDemoView_GetSpriteY(view->pkm), 0);
+                view->multiCellSprite[i] = MultiCellSpriteSystem_AddPartyPkm(
+                    view->multiCellSpriteSystem, view->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0,
+                    EvolutionDemoView_GetSpriteY(view->pkm), 0);
             } else {
-                view->multiCellSprite[i] =
-                    MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->evolved, POKEMON_GRAPHIC_DIRECTION_FRONT,
-                                                      0, EvolutionDemoView_GetSpriteY(view->evolved), 0);
+                view->multiCellSprite[i] = MultiCellSpriteSystem_AddPartyPkm(
+                    view->multiCellSpriteSystem, view->evolved, POKEMON_GRAPHIC_DIRECTION_FRONT, 0,
+                    EvolutionDemoView_GetSpriteY(view->evolved), 0);
             }
             MultiCellSprite_SetNoShadow(view->multiCellSprite[i], 1);
             MultiCellSprite_SetLoopAnimation(view->multiCellSprite[i]);
@@ -599,8 +599,8 @@ static void EvolutionDemoView_AddMultiCellSprite(EvolutionDemoView *view) {
         }
     } else {
         view->multiCellSprite[SPRITE_AFTER] =
-            MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 0,
-                                              EvolutionDemoView_GetSpriteY(view->pkm), 0);
+            MultiCellSpriteSystem_AddPartyPkm(view->multiCellSpriteSystem, view->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT,
+                                              0, EvolutionDemoView_GetSpriteY(view->pkm), 0);
         MultiCellSprite_SetNoShadow(view->multiCellSprite[SPRITE_AFTER], 1);
         MultiCellSprite_SetLoopAnimation(view->multiCellSprite[SPRITE_AFTER]);
         MultiCellSprite_SetScale(view->multiCellSprite[SPRITE_AFTER], &scale);
@@ -614,7 +614,7 @@ static void EvolutionDemoView_RemoveMultiCellSprite(EvolutionDemoView *view) {
     for (i = 0; i < NELEMS(view->multiCellSprite); i++) {
         if (view->multiCellSprite[i] != NULL) {
             MultiCellSprite_Hide(view->multiCellSprite[i]);
-            MultiCellSpriteSystem_Remove(view->mcssSystem, view->multiCellSprite[i]);
+            MultiCellSpriteSystem_Remove(view->multiCellSpriteSystem, view->multiCellSprite[i]);
         }
     }
 }
@@ -906,7 +906,7 @@ static SpritePieces *EvolutionDemoPieces_Create(u32 species, u32 form, u32 sex, 
                                                 u32 texAddr, u32 plttAddr, HeapID heapId) {
     SpritePieces *pieces = GFL_HeapAllocate(heapId, sizeof(SpritePieces), TRUE, "shinka_demo_view.c", 1824);
     u32 characterNo;
-    u32 paletteNo;
+    u32 paletteNumber;
     u8 *src;
     u8 *pixels;
     int character;
@@ -918,13 +918,13 @@ static SpritePieces *EvolutionDemoPieces_Create(u32 species, u32 form, u32 sex, 
     pieces->plttAddr = plttAddr;
     characterNo =
         GetPokemonSingleCellCharacterDataNumber(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
-    paletteNo = GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
+    paletteNumber = GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), species, form, sex, rare, dir, egg);
     character = 0;
     pieces->character = NULL;
     pieces->palette = NULL;
     pieces->characterFile =
         GFL_G2DIOReadOBJNCGR(GetPokemonGraphicsARCID(), characterNo, TRUE, &pieces->character, heapId);
-    pieces->paletteFile = GFL_G2DIOReadNCLR(GetPokemonGraphicsARCID(), paletteNo, &pieces->palette, heapId);
+    pieces->paletteFile = GFL_G2DIOReadNCLR(GetPokemonGraphicsARCID(), paletteNumber, &pieces->palette, heapId);
     src = pieces->character->pRawData;
     pixels = GFL_BitmapGetPixelData(pieces->bitmap);
     MIi_CpuClear32(0, pixels, 16 * 16 * 32);

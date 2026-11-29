@@ -131,7 +131,7 @@ typedef struct {
 } ActorDirectionTableEntry;
 
 static void FieldActorMovecode_InitTurnRandom(FieldActor *actor, u32 mask);
-static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceDir);
+static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceDirection);
 static void FieldActorMovecode_InitWalkRandom(FieldActor *actor, u32 actionCommandBase, u32 directionMask, u32 mode);
 static void FieldActorMovecode_GetMoveRect(FieldActor *actor, WalkRect *rect);
 static BOOL FieldActorMovecode_IsDirectionInsideMoveRect(FieldActor *actor, u32 dir);
@@ -364,8 +364,8 @@ void FieldActorMovecode_MoveTurnRandom(FieldActor *actor) {
     RailWanderWork *work = GetNPCRailPositionPtrAddr(actor);
     if (GetActorEvType(actor) == ACTOR_EVENT_TYPE_TRAINER_TURN_ON_B_PRESS) {
         if (FieldActor_IsNearPlayer(actor) == TRUE && FieldActorMovecode_IsBButtonPressed() == TRUE) {
-            u16 faceDir = GetActorFaceDirection(actor);
-            u16 dir = FieldActorMovecode_GetNextDirectionInRotation(GetActorMoveCode(actor), faceDir);
+            u16 faceDirection = GetActorFaceDirection(actor);
+            u16 dir = FieldActorMovecode_GetNextDirectionInRotation(GetActorMoveCode(actor), faceDirection);
             if (dir != DIR_NONE) {
                 CheckSetActorFaceDirection(actor, dir);
             }
@@ -386,7 +386,7 @@ void FieldActorMovecode_MoveTurnRandom(FieldActor *actor) {
     SetActorInitialGPositionToNowGPosition(actor);
 }
 
-static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceDir) {
+static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceDirection) {
     s32 i = 0;
     do {
         if (moveCode == sMoveCodeTurnDirs[i][0]) {
@@ -396,7 +396,7 @@ static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceD
             entry = sMoveCodeTurnDirs[i];
             if (entry[1] != DIR_NONE) {
                 while (TRUE) {
-                    if (faceDir == entry[j]) {
+                    if (faceDirection == entry[j]) {
                         j++;
                         if (entry[j] == DIR_NONE) {
                             j = 1;

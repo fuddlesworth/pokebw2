@@ -5345,11 +5345,11 @@ enum {
 static BOOL BattleClient_ScSendOut(BtlClient *client, s32 *seq, const u32 *args) {
     u8 clientId = args[0];
     u8 slot = args[1];
-    u8 showMsg = args[3];
+    u8 showMessage = args[3];
 
     switch (*seq) {
     case SEND_OUT_SEQUENCE_SHOW_MESSAGE:
-        if (showMsg) {
+        if (showMessage) {
             u8 monId = GetMonID(GetClientMonData(client->pokemonCon, clientId, slot));
 
             if (!AreClientsOnOppositeSides(client->mainModule, client->clientId, clientId)) {
@@ -5579,16 +5579,17 @@ static BOOL BattleClient_ScMoveAnim(BtlClient *client, s32 *seq, const u32 *args
         if (IsBattleSceneOff(client->mainModule)) {
             u16 move;
             u8 attackerPosition;
-            u8 targetPos;
+            u8 targetPosition;
             u8 variant;
             s32 animType;
 
             attackerPosition = args[0];
-            targetPos = args[1];
+            targetPosition = args[1];
             move = args[2];
             variant = args[3];
             animType = BattleClient_GetMoveAnimType(client, move, attackerPosition);
-            BattleViewCore_StartMoveEffect(client->viewCore, attackerPosition, targetPos, move, animType, variant, 0);
+            BattleViewCore_StartMoveEffect(client->viewCore, attackerPosition, targetPosition, move, animType, variant,
+                                           0);
             (*seq)++;
             break;
         }
@@ -6169,10 +6170,10 @@ static BOOL BattleClient_ScTransform(BtlClient *client, s32 *seq, const u32 *arg
         BattleMon *mon = GetPokemonParam(client->pokemonCon, args[0]);
         BattleMon *target = GetPokemonParam(client->pokemonCon, args[1]);
         u8 pos = MonIDToViewPosition(client->mainModule, client->pokemonCon, args[0]);
-        u8 targetPos = MonIDToViewPosition(client->mainModule, client->pokemonCon, args[1]);
+        u8 targetPosition = MonIDToViewPosition(client->mainModule, client->pokemonCon, args[1]);
 
         TransformSet(mon, target);
-        BattleViewCore_StartTransform(client->viewCore, pos, targetPos);
+        BattleViewCore_StartTransform(client->viewCore, pos, targetPosition);
         (*seq)++;
         break;
     }

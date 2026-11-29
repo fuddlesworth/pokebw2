@@ -133,7 +133,7 @@ BeaconViewWork *BeaconView_Create(GameSystem *gsys, FieldSubscreen *parent) {
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
     work->field = GSYS_GetField(gsys);
-    work->dispControl = FieldG2D_GetDisplayControl(work->field);
+    work->displayControl = FieldG2D_GetDisplayControl(work->field);
     work->festival = GSYS_GetLinkFestival(gsys);
     work->missionConfig = GetFunfestMissionCfg(work->festival);
     work->parent = parent;

@@ -448,18 +448,18 @@ static void GameSync_StateWaitDownloadsShown(GameSyncWork *wk) {
 
 // Shows what was downloaded: the C-Gear skin, the musical and the Pokédex skin
 static void GameSync_StateShowDownloads(GameSyncWork *wk) {
-    u32 msgIds[] = { GameSyncMenu_Text_GameSync,
-                     GameSyncMenu_Text_CGearSkinHas_2,
-                     GameSyncMenu_Text_MusicalShowHasChanged,
-                     GameSyncMenu_Text_CGearSkinHas_3,
-                     GameSyncMenu_Text_PokedexSkinHasChanged,
-                     GameSyncMenu_Text_CGearSkinHas_4,
-                     GameSyncMenu_Text_MusicalShowHasChanged_2,
-                     GameSyncMenu_Text_CGearSkinHas };
+    u32 messageIds[] = { GameSyncMenu_Text_GameSync,
+                         GameSyncMenu_Text_CGearSkinHas_2,
+                         GameSyncMenu_Text_MusicalShowHasChanged,
+                         GameSyncMenu_Text_CGearSkinHas_3,
+                         GameSyncMenu_Text_PokedexSkinHasChanged,
+                         GameSyncMenu_Text_CGearSkinHas_4,
+                         GameSyncMenu_Text_MusicalShowHasChanged_2,
+                         GameSyncMenu_Text_CGearSkinHas };
 
     if (wk->downloadFlags) {
         GameSyncMessage_ClearMessage(wk->msg);
-        GameSyncMessage_LoadString(wk->msg, msgIds[wk->downloadFlags]);
+        GameSyncMessage_LoadString(wk->msg, messageIds[wk->downloadFlags]);
         GameSyncMessage_PrintInfoAt(wk->msg, 1, 8);
         GameSync_ChangeState(wk, GameSync_StateWaitDownloadsShown, 512);
     } else {

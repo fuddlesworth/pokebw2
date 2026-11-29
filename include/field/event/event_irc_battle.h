@@ -29,7 +29,7 @@ struct EventIRCWork {
     GameSystem *ov175Param;
     IrcBattleMatchParam ircMatch;
     u32 unk88;
-    BtlSetup *btlSetup;
+    BtlSetup *battleSetup;
     BattlePlayers players;
     u8 paddinge0[4];
     GameRecords *records;

@@ -247,7 +247,7 @@ typedef struct WorldTradeNumberFont WorldTradeNumberFont;
 typedef struct {
     BmpWin **menuWin;
     BmpWin **backWindow;
-    CellActor *cursorAct;
+    CellActor *cursorActor;
     CellActor *arrowActor[2];
     // Only for the search screen
     CellActor *searchCursorActor;
@@ -330,9 +330,9 @@ struct WorldTradeWork {
     StrBuf *titleString;
     StrBuf *infoString[10];
     u8 paddingBB8[0x8];
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     u32 cellActorResource[WT_CELL_ACTOR_RESOURCE_SETS][WT_CELL_ACTOR_RESOURCE_KINDS];
-    CellActor *cursorAct;
+    CellActor *cursorActor;
     CellActor *subCursorActor;
     // The finger that points at the Quit button
     CellActor *fingerActor;
@@ -353,11 +353,11 @@ struct WorldTradeWork {
     BmpWin *msgWin;
     u8 paddingD44[0x4];
     // The title of the screen, on the main screen's top
-    BmpWin *titleWin;
-    BmpWin *subWin;
+    BmpWin *titleWindow;
+    BmpWin *subWindow;
     BmpWin *menuWin[16];
-    BmpWin *infoWin[16];
-    BmpWin *talkWin;
+    BmpWin *infoWindow[16];
+    BmpWin *talkWindow;
     // "Back"
     BmpWin *backWindow;
     // The search's country, its label and its value

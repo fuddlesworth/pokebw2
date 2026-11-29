@@ -32,7 +32,7 @@ typedef struct {
     MsgData *msgData;
     Font *font;
     PrintQueue *printQueue;
-    u32 msgIds[4];
+    u32 messageIds[4];
     u32 count;
     u16 bg;
     u16 palette;

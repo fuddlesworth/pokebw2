@@ -488,7 +488,7 @@ void BattleMain_SetupPlayerAndParties(BtlMainModule *mainModule, BtlSetup *setup
 
     mainModule->playerClientId = setup->fieldSituation.playerClientId;
     i = 0;
-    mainModule->playerPos = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
+    mainModule->playerPosition = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
     BattleMain_LoadSetupParties(mainModule, setup);
     if (!IsRecordPlayMode(mainModule)) {
         chatter = getChatterBlockAddress(GameData_GetSaveControl(setup->gameData));
@@ -869,7 +869,7 @@ BOOL BattleMain_SetupCommSingle(u32 *state, BtlMainModule *mainModule) {
         mainModule->positionClientIds[0] = 0;
         mainModule->positionClientIds[1] = 1;
         mainModule->playerClientId = mainModule->setup->fieldSituation.playerClientId;
-        mainModule->playerPos = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
+        mainModule->playerPosition = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
         (*state)++;
         return FALSE;
     }
@@ -916,7 +916,7 @@ BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule) {
             break;
         }
         mainModule->playerClientId = mainModule->setup->fieldSituation.playerClientId;
-        mainModule->playerPos = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
+        mainModule->playerPosition = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
         (*state)++;
         return FALSE;
     }
@@ -951,7 +951,7 @@ BOOL BattleMain_SetupCommRotation(u32 *state, BtlMainModule *mainModule) {
         mainModule->positionClientIds[4] = 0;
         mainModule->positionClientIds[5] = 1;
         mainModule->playerClientId = mainModule->setup->fieldSituation.playerClientId;
-        mainModule->playerPos = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
+        mainModule->playerPosition = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
         (*state)++;
         return FALSE;
     }
@@ -986,7 +986,7 @@ BOOL BattleMain_SetupCommTriple(u32 *state, BtlMainModule *mainModule) {
         mainModule->positionClientIds[4] = 0;
         mainModule->positionClientIds[5] = 1;
         mainModule->playerClientId = mainModule->setup->fieldSituation.playerClientId;
-        mainModule->playerPos = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
+        mainModule->playerPosition = GetClientBattlePosition(mainModule, mainModule->playerClientId, 0);
         (*state)++;
         return FALSE;
     }
@@ -2205,7 +2205,7 @@ u8 BattlePositionToViewPosition(BtlMainModule *mainModule, u8 pos) {
     u8 side;
     u32 battleStyle;
 
-    if ((mainModule->playerPos & 1) != (pos & 1)) {
+    if ((mainModule->playerPosition & 1) != (pos & 1)) {
         sameSide = FALSE;
     }
     side = sameSide;
@@ -2230,11 +2230,11 @@ u8 ViewPositionToBattlePosition(BtlMainModule *mainModule, u8 index) {
 
     if (mainModule->setup->battleStyle == BTL_STYLE_SINGLE) {
         if (isEnemy) {
-            return mainModule->playerPos == 0 ? 1 : 0;
+            return mainModule->playerPosition == 0 ? 1 : 0;
         }
-        return mainModule->playerPos;
+        return mainModule->playerPosition;
     }
-    playerSide = mainModule->playerPos & 1;
+    playerSide = mainModule->playerPosition & 1;
     if (isEnemy) {
         return (playerSide ^ 1) + (index - 3);
     }
@@ -2423,7 +2423,7 @@ u32 GetBattleResult(BtlMainModule *mainModule) {
 }
 
 void SetCommandCheckError(BtlMainModule *mainModule) {
-    mainModule->setup->cmdCheckError = 1;
+    mainModule->setup->commandCheckError = 1;
 }
 
 u32 FixPrizeMoney(BtlMainModule *mainModule) {

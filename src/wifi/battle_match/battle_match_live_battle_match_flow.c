@@ -1499,8 +1499,8 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
     case LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER:
         param.cursorRow = 1;
     case LIVE_FLOW_MENU_YES_NUMBER:
-        param.msgIds[0] = 6;
-        param.msgIds[1] = 7;
+        param.messageIds[0] = 6;
+        param.messageIds[1] = 7;
         param.count = 2;
         param.canCancel = 1;
         param.cancelValue = 1;
@@ -1509,14 +1509,14 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
     case LIVE_FLOW_MENU_ACTIVE:
         param.canCancel = 0;
         if (wk->hasVideo && !wk->param.matchResult->disconnected) {
-            param.msgIds[0] = 13;
-            param.msgIds[1] = 14;
-            param.msgIds[2] = 40;
-            param.msgIds[3] = 15;
+            param.messageIds[0] = 13;
+            param.messageIds[1] = 14;
+            param.messageIds[2] = 40;
+            param.messageIds[3] = 15;
             param.count = 4;
         } else {
-            param.msgIds[0] = 13;
-            param.msgIds[1] = 15;
+            param.messageIds[0] = 13;
+            param.messageIds[1] = 15;
             param.count = 2;
         }
         corner = LIVE_FLOW_LAYOUT_CENTER;
@@ -1524,12 +1524,12 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
     case LIVE_FLOW_MENU_FINISHED:
         param.canCancel = 0;
         if (wk->hasVideo && !wk->param.matchResult->disconnected) {
-            param.msgIds[0] = 14;
-            param.msgIds[1] = 40;
-            param.msgIds[2] = 30;
+            param.messageIds[0] = 14;
+            param.messageIds[1] = 40;
+            param.messageIds[2] = 30;
             param.count = 3;
         } else {
-            param.msgIds[0] = 30;
+            param.messageIds[0] = 30;
             param.count = 1;
         }
         corner = LIVE_FLOW_LAYOUT_CENTER;

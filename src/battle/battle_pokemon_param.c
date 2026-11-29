@@ -1457,13 +1457,13 @@ u16 GetConsumedItem(BattleMon *mon) {
     return mon->core.consumedItem;
 }
 
-void BattleMon_SetPreviousMove(BattleMon *mon, u8 targetPos, BOOL success, u8 previousMoveType, u16 moveId,
+void BattleMon_SetPreviousMove(BattleMon *mon, u8 targetPosition, BOOL success, u8 previousMoveType, u16 moveId,
                                u16 moveUsed) {
     u16 previousMoveId = mon->previousMoveId;
 
     mon->previousMoveUsed = moveUsed;
     mon->previousMoveId = moveId;
-    mon->previousTargetPosition = targetPos;
+    mon->previousTargetPosition = targetPosition;
     mon->previousMoveType = previousMoveType;
     if (previousMoveId == moveId) {
         if (success) {

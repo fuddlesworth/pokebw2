@@ -1042,7 +1042,7 @@ void ItemMenuDisplay_ClearMessageWindow(ItemMenuWork *work) {
 }
 
 // Opens the item menu with the messages of its entries
-void ItemMenuDisplay_OpenItemMenu(ItemMenuWork *work, u32 *msgIds, s32 count) {
+void ItemMenuDisplay_OpenItemMenu(ItemMenuWork *work, u32 *messageIds, s32 count) {
     AppTaskMenuInit init;
     int i;
 
@@ -1056,7 +1056,7 @@ void ItemMenuDisplay_OpenItemMenu(ItemMenuWork *work, u32 *msgIds, s32 count) {
     init.height = 3;
     for (i = 0; i < count; i++) {
         work->menuItems[i].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, msgIds[i], work->menuItems[i].str);
+        GFL_MessageDataLoadStringBuffer(work->msgData, messageIds[i], work->menuItems[i].str);
         work->menuItems[i].color = ITEM_MENU_MENU_COLOR;
         work->menuItems[i].type = 0;
     }
@@ -1069,7 +1069,7 @@ void ItemMenuDisplay_OpenItemMenu(ItemMenuWork *work, u32 *msgIds, s32 count) {
 }
 
 // Opens the sort menu with the messages of its entries
-void ItemMenuDisplay_OpenSortMenu(ItemMenuWork *work, u32 *msgIds, s32 count) {
+void ItemMenuDisplay_OpenSortMenu(ItemMenuWork *work, u32 *messageIds, s32 count) {
     AppTaskMenuInit init;
     int i;
 
@@ -1083,7 +1083,7 @@ void ItemMenuDisplay_OpenSortMenu(ItemMenuWork *work, u32 *msgIds, s32 count) {
     init.height = 3;
     for (i = 0; i < count; i++) {
         work->menuItems[i].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, msgIds[i], work->menuItems[i].str);
+        GFL_MessageDataLoadStringBuffer(work->msgData, messageIds[i], work->menuItems[i].str);
         work->menuItems[i].color = ITEM_MENU_MENU_COLOR;
         work->menuItems[i].type = 0;
     }

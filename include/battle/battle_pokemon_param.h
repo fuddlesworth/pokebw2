@@ -378,7 +378,7 @@ void BattleMon_EndTurn(BattleMon *mon);
 void Clear_ForFainted(BattleMon *mon);
 void Clear_ForSwitch(BattleMon *mon);
 void BattleMon_ClearForSwitchIn(BattleMon *mon);
-void BattleMon_SetPreviousMove(BattleMon *mon, u8 targetPos, BOOL success, u8 previousMoveType, u16 moveId,
+void BattleMon_SetPreviousMove(BattleMon *mon, u8 targetPosition, BOOL success, u8 previousMoveType, u16 moveId,
                                u16 moveUsed);
 BOOL BattleMon_HasAppeared(BattleMon *mon);
 void BattleMon_ClearDamageRecords(BattleMon *mon);

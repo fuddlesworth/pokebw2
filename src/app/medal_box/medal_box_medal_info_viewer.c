@@ -116,7 +116,7 @@ typedef struct {
 struct MedalInfoViewer {
     HeapID heapId;
     TCB *vblankTask;
-    CellActorUnit *clActUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *actors[MEDAL_INFO_ACTOR_COUNT];
     // The graphics of the medal, and of the touch buttons
     MedalInfoCellActorResource res[2];
@@ -745,8 +745,8 @@ static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
     int i;
 
     CellActorSystem_Create(&setup, &sMedalInfoVRAMConfig, heapId);
-    viewer->clActUnit = CellActorUnit_Create(128, 1, heapId);
-    CellActorUnit_UseSystemRenderer(viewer->clActUnit);
+    viewer->cellActorUnit = CellActorUnit_Create(128, 1, heapId);
+    CellActorUnit_UseSystemRenderer(viewer->cellActorUnit);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 
@@ -775,7 +775,7 @@ static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
     actorSetup.bgPriority = 1;
     actorSetup.priority = 0;
     viewer->actors[MEDAL_INFO_ACTOR_MEDAL] =
-        CellActor_Create(viewer->clActUnit, viewer->res[0].chars, viewer->res[0].palette, viewer->res[0].cellAnims,
+        CellActor_Create(viewer->cellActorUnit, viewer->res[0].chars, viewer->res[0].palette, viewer->res[0].cellAnims,
                          &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_MEDAL], data.sequence);
     GFL_ArcToolFree(medalArc);
@@ -791,7 +791,7 @@ static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
     actorSetup.x = 232;
     actorSetup.y = 168;
     viewer->actors[MEDAL_INFO_ACTOR_BACK] =
-        CellActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
+        CellActor_Create(viewer->cellActorUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
                          &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_BACK], MEDAL_INFO_SEQUENCE_BACK);
 
@@ -801,7 +801,7 @@ static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
     actorSetup.x = 200;
     actorSetup.y = 168;
     viewer->actors[MEDAL_INFO_ACTOR_EXIT] =
-        CellActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
+        CellActor_Create(viewer->cellActorUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
                          &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
     CellActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_EXIT], 0);
     CellActor_SetVisible(viewer->actors[MEDAL_INFO_ACTOR_EXIT], TRUE);
@@ -818,8 +818,8 @@ static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
         actorSetup.x = 168;
         actorSetup.y = 168;
         viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS] =
-            CellActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
-                             &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
+            CellActor_Create(viewer->cellActorUnit, viewer->res[1].chars, viewer->res[1].palette,
+                             viewer->res[1].cellAnims, &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
         if (viewer->index == 0) {
             CellActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_PREVIOUS], MEDAL_INFO_SEQUENCE_PREVIOUS_OFF);
         } else {
@@ -833,8 +833,8 @@ static void MedalInfoViewer_CellActorInit(MedalInfoViewer *viewer) {
         actorSetup.x = 200;
         actorSetup.y = 168;
         viewer->actors[MEDAL_INFO_ACTOR_NEXT] =
-            CellActor_Create(viewer->clActUnit, viewer->res[1].chars, viewer->res[1].palette, viewer->res[1].cellAnims,
-                             &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
+            CellActor_Create(viewer->cellActorUnit, viewer->res[1].chars, viewer->res[1].palette,
+                             viewer->res[1].cellAnims, &actorSetup, CELL_ACTOR_SURFACE_MAIN, heapId);
         if (viewer->param->count == viewer->index + 1) {
             CellActor_SetSequence(viewer->actors[MEDAL_INFO_ACTOR_NEXT], MEDAL_INFO_SEQUENCE_NEXT_OFF);
         } else {
@@ -858,8 +858,8 @@ static void MedalInfoViewer_CellActorExit(MedalInfoViewer *viewer) {
     CellActorSystem_FreeCellAnims(viewer->res[1].cellAnims);
     CellActorSystem_FreeChars(viewer->res[1].chars);
     CellActorSystem_FreePltt(viewer->res[1].palette);
-    if (viewer->clActUnit != NULL) {
-        CellActorUnit_Delete(viewer->clActUnit);
+    if (viewer->cellActorUnit != NULL) {
+        CellActorUnit_Delete(viewer->cellActorUnit);
     }
     CellActorSystem_Delete();
 }

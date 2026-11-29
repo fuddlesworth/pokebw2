@@ -352,20 +352,20 @@ PokedexDetailBackground *PokedexDetailBackground_Create(HeapID heapId, u32 page,
         GFL_HeapAllocate(heapId, sizeof(PokedexDetailBackground), TRUE, "zukan_detail_common.c", 803);
     ArcTool *arc;
     u32 screen = 1;
-    u32 palType;
+    u32 paletteType;
     u32 nscr;
 
     if (bg < 4) {
         screen = 0;
-        palType = PALTYPE_MAIN_BG;
+        paletteType = PALTYPE_MAIN_BG;
     } else {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     }
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, heapId);
-    GFL_G2DIOLoadArcNCLR(arc, sBackgroundFiles[screen].nclr, palType, sBottomPalettes[screen][page] * 32,
+    GFL_G2DIOLoadArcNCLR(arc, sBackgroundFiles[screen].nclr, paletteType, sBottomPalettes[screen][page] * 32,
                          bottomPalette * 32, 32, heapId);
-    GFL_G2DIOLoadArcNCLR(arc, sBackgroundFiles[screen].nclr, palType, sTopPalettes[screen][page] * 32, topPalette * 32,
-                         32, heapId);
+    GFL_G2DIOLoadArcNCLR(arc, sBackgroundFiles[screen].nclr, paletteType, sTopPalettes[screen][page] * 32,
+                         topPalette * 32, 32, heapId);
     background->chars = GFL_BGSystemLoadArcNCGRDynamic(arc, sBackgroundFiles[screen].ncgr, bg, 0, FALSE, heapId);
     nscr = sBackgroundFiles[screen].nscr;
     if (page == POKEDEX_DETAIL_PAGE_FORM - 1 && screen == 0) {
@@ -400,15 +400,15 @@ void PokedexDetailBackground_Update(PokedexDetailBackground *background) {
 // loaded is FALSE; otherwise chars gives them
 u32 PokedexDetail_LoadBG(BOOL loaded, HeapID heapId, u8 bg, u32 palettes, u8 palette, u8 srcPalette, u32 arcId,
                          u32 nclr, u32 ncgr, u32 nscr, u32 chars) {
-    u32 palType = PALTYPE_MAIN_BG;
+    u32 paletteType = PALTYPE_MAIN_BG;
     ArcTool *arc;
 
     if (bg >= 4) {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     }
     arc = GFL_ArcSystemCreateFileHandle(arcId, heapId);
     if (!loaded) {
-        GFL_G2DIOLoadArcNCLR(arc, nclr, palType, srcPalette * 32, palette * 32, palettes * 32, heapId);
+        GFL_G2DIOLoadArcNCLR(arc, nclr, paletteType, srcPalette * 32, palette * 32, palettes * 32, heapId);
     }
     if (!loaded) {
         chars = GFL_BGSystemLoadArcNCGRDynamic(arc, ncgr, bg, 0, FALSE, heapId);

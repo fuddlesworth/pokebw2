@@ -20,7 +20,7 @@ struct PlayerState {
     u16 zoneId;
     u16 padding2;
     VecFx32 position;
-    RailPosition railPos;
+    RailPosition railPosition;
     u16 rotation;
     u8 unk1A;
     u8 isRail;

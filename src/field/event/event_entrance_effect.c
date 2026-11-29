@@ -452,14 +452,14 @@ static void EntranceEffect_GetFrontPosition(Field *field, VecFx32 *pos) {
 static void EntranceEffect_GetGridFrontPosition(Field *field, VecFx32 *pos) {
     FieldPlayer *player = Field_GetPlayer(field);
     u16 dir = FieldPlayer_GetFaceDirection(player);
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     VecFx32 directionVec;
     VecFx32 front;
     fx32 height;
 
-    FieldPlayer_GetWPosition(player, &playerPos);
+    FieldPlayer_GetWPosition(player, &playerPosition);
     FieldPlayer_GetMoveOffsetInDirection(player, dir, &directionVec);
-    VEC_MultAdd(FX32_CONST(16), &directionVec, &playerPos, &front);
+    VEC_MultAdd(FX32_CONST(16), &directionVec, &playerPosition, &front);
     GetHeightFromMap(FieldPlayer_GetActor(player), &front, &height);
     front.y = height;
     *pos = front;
@@ -471,10 +471,10 @@ static void EntranceEffect_GetRailFrontPosition(Field *field, VecFx32 *pos) {
     u16 dir = FieldPlayer_GetFaceDirection(player);
     FieldRailSystem *rail = FieldNoGridMapper_GetRailSystem(Field_GetNoGridMapper(field));
     VecFx32 front;
-    RailPosition railPos;
+    RailPosition railPosition;
 
-    FieldPlayer_GetNoGridLocationByDirection(player, dir, &railPos);
-    FieldRailSystem_GetLocationPosition(rail, &railPos, &front);
+    FieldPlayer_GetNoGridLocationByDirection(player, dir, &railPosition);
+    FieldRailSystem_GetLocationPosition(rail, &railPosition, &front);
     *pos = front;
 }
 

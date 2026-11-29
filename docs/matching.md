@@ -3109,8 +3109,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `NNS_G3dGetMdlByIdx`'s result does the same.
 - A duplicated compare with a `blt` to a lone `b` can be two arms that each hold the same bodies written out: the
   ranking list's `IrcRankingList_VBlank` has the full forward and backward scroll bodies (with their
-  `list->prevDirection = 1;` and `= -1;`) both in the arm that tests `list->delta` and in the arm that tests
-  `list->prevDirection`, and MWCC merges the equal bodies; a `direction` variable set first does not give it. In the
+  `list->previousDirection = 1;` and `= -1;`) both in the arm that tests `list->delta` and in the arm that tests
+  `list->previousDirection`, and MWCC merges the equal bodies; a `direction` variable set first does not give it. In the
   same file a clamp matched only as `MATH_MAX`, and the operand order matters: `target = MATH_MAX(target, 0);` in
   `IrcRanking_StepScrollToSelf` but `list->scrollMax = MATH_MAX(0, list->scrollMax);` in `IrcRankingList_Init`.
 - Arms that each end in the same calls plus `*state = N; break;` are tail-merged, calls included, with the odd arm

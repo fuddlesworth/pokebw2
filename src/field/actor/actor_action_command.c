@@ -298,8 +298,8 @@ static BOOL FieldActionCommandTCB_StayIdle8F(FieldActor *actor);
 static BOOL FieldActionCommandTCB_StayWalkBobInit(FieldActor *actor);
 static BOOL FieldActionCommandTCB_StayWalkBobMove(FieldActor *actor);
 
-static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDir, u32 motionDirection,
-                                           u32 value, u8 param);
+static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDirection,
+                                           u32 motionDirection, u32 value, u8 param);
 
 static BOOL FieldActionCommandTCB_StepMove(FieldActor *actor);
 static BOOL FieldActionCommandTCB_StepUpFaceLeft8F(FieldActor *actor);
@@ -335,8 +335,8 @@ static BOOL FieldActionCommandTCB_DashStepDownFaceUp4F(FieldActor *actor);
 static BOOL FieldActionCommandTCB_DashStepLeftFaceRight4F(FieldActor *actor);
 static BOOL FieldActionCommandTCB_DashStepRightFaceLeft4F(FieldActor *actor);
 
-static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDir, u32 motionDirection, u8 frames,
-                                          u8 anim, u8 axis, u8 bobAxis, u8 bobNegate);
+static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDirection, u32 motionDirection,
+                                          u8 frames, u8 anim, u8 axis, u8 bobAxis, u8 bobNegate);
 
 static BOOL FieldActionCommandTCB_HopMove(FieldActor *actor);
 static BOOL FieldActionCommandTCB_HopUpFaceLeft8F(FieldActor *actor);
@@ -1658,13 +1658,13 @@ static BOOL FieldActionCommandTCB_StayWalkBobMove(FieldActor *actor) {
     return FALSE;
 }
 
-static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDir, u32 motionDirection,
-                                           u32 value, u8 param) {
+static void FieldActionCommandTCB_StepInit(FieldActor *actor, const VecFx32 *delta, u32 faceDirection,
+                                           u32 motionDirection, u32 value, u8 param) {
     ActionCommandShiftWork *work = FieldActor_InitMoveCommandWork(actor, 16);
 
     work->frames = value;
     work->delta = *delta;
-    CheckSetActorFaceDirection(actor, faceDir);
+    CheckSetActorFaceDirection(actor, faceDirection);
     SetActorMotionDirection(actor, motionDirection);
     FieldActor_SetDrawStatus(actor, param);
     FieldActor_SetMoveStart(actor);
@@ -1916,8 +1916,8 @@ static BOOL FieldActionCommandTCB_DashStepRightFaceLeft4F(FieldActor *actor) {
     return TRUE;
 }
 
-static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDir, u32 motionDirection, u8 frames,
-                                          u8 anim, u8 axis, u8 bobAxis, u8 bobNegate) {
+static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceDirection, u32 motionDirection,
+                                          u8 frames, u8 anim, u8 axis, u8 bobAxis, u8 bobNegate) {
     s32 sign = 1;
     SlideBobWork *work = FieldActor_InitMoveCommandWork(actor, sizeof(SlideBobWork));
     work->frames = frames;
@@ -1926,7 +1926,7 @@ static void FieldActionCommandTCB_HopInit(FieldActor *actor, s32 step, u32 faceD
     work->bobAxis = bobAxis;
     work->bobNegate = bobNegate;
     work->angleStep = 0x1000 / work->frames;
-    CheckSetActorFaceDirection(actor, faceDir);
+    CheckSetActorFaceDirection(actor, faceDirection);
     SetActorMotionDirection(actor, motionDirection);
     FieldActor_SetDrawStatus(actor, anim);
     FieldActor_SetMoveStart(actor);

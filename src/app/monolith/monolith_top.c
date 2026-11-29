@@ -69,7 +69,7 @@ typedef struct {
     // A message window, which nothing in the ROM prints into: MONOLITH_TOP_SEQUENCE_MESSAGE is never reached
     BmpWin *msgWindow;
     PrintStream *print_stream;
-    StrBuf *msgStr;
+    StrBuf *messageString;
 } MonolithTopWork;
 
 // An item: its frame's width, its position and its text
@@ -221,8 +221,8 @@ static BOOL MonolithTop_Exit(GameProc *proc, u32 *state, void *param, void *work
     if (mtw->print_stream != NULL) {
         PrintStream_Delete(mtw->print_stream);
     }
-    if (mtw->msgStr != NULL) {
-        GFL_StringBufFree(mtw->msgStr);
+    if (mtw->messageString != NULL) {
+        GFL_StringBufFree(mtw->messageString);
     }
     MonolithTop_DeleteTexts(mtw);
     MonolithTop_DeleteReturnButton(mtw);
@@ -317,8 +317,8 @@ static void MonolithTop_ClearMessage(MonolithTopWork *mtw) {
     GFL_ASSERT(mtw->print_stream != NULL);
     PrintStream_Delete(mtw->print_stream);
     mtw->print_stream = NULL;
-    GFL_StringBufFree(mtw->msgStr);
-    mtw->msgStr = NULL;
+    GFL_StringBufFree(mtw->messageString);
+    mtw->messageString = NULL;
     GFL_BGSystemSetBGEnabled(MONOLITH_TOP_BG, FALSE);
     GFL_BitmapFill(bitmap, 0xff);
     BmpWindow_FlushChar(mtw->msgWindow);

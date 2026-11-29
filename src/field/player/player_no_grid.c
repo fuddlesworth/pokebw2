@@ -529,9 +529,9 @@ static u32 FieldPlayerRail_CheckWalkFromTurn(FieldPlayerNoGrid *noGrid, FieldAct
 
 static u32 FieldPlayerRail_CheckWalkFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
-    if (dir != DIR_NONE && dir != faceDir) {
+    if (dir != DIR_NONE && dir != faceDirection) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerRail_CheckWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
@@ -718,9 +718,9 @@ static u32 FieldPlayerRail_CheckSlowFromTurn(FieldPlayerNoGrid *noGrid, FieldAct
 
 static u32 FieldPlayerRail_CheckSlowFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
-    if (dir != DIR_NONE && dir != faceDir) {
+    if (dir != DIR_NONE && dir != faceDirection) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerRail_CheckSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
@@ -928,9 +928,9 @@ static u32 FieldPlayerRail_CheckRailFromTurn(FieldPlayerNoGrid *noGrid, FieldAct
 
 static u32 FieldPlayerRail_CheckRailFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
-    if (dir != DIR_NONE && dir != faceDir) {
+    if (dir != DIR_NONE && dir != faceDirection) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerRail_CheckRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }

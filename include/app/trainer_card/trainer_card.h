@@ -140,11 +140,11 @@ typedef struct {
     u32 counter;
     u8 padding31E4[0x10];
     void *scriptResource;
-    NNSG2dScreenData *scrData;
+    NNSG2dScreenData *screenData;
     u8 padding31FC[8];
     void *palRes;
-    NNSG2dPaletteData *palData;
-    int palFrame;
+    NNSG2dPaletteData *paletteData;
+    int paletteFrame;
     TCB *vblankTask;
     TCBExManager *tcbList;
     Font *font;

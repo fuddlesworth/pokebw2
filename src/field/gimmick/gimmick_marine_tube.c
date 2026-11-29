@@ -154,27 +154,27 @@ static void MarineTube_PlaceModels(MarineTubeWork *work) {
         { FX32_CONST(256), FX32_CONST(0), FX32_CONST(2304) }, { FX32_CONST(256), FX32_CONST(0), FX32_CONST(2816) },
         { FX32_CONST(256), FX32_CONST(0), FX32_CONST(3328) },
     };
-    VecFx32 posA;
-    VecFx32 posB;
+    VecFx32 positionA;
+    VecFx32 positionB;
     VecFx32 positionC;
 
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
-    posA = positions[3];
-    MarineTube_InitModel(work->expObj, 0, 1, posA);
-    posB = positions[1];
-    MarineTube_InitModel(work->expObj, 1, 1, posB);
-    MarineTube_InitModel(work->expObj, 2, 1, posA);
-    MarineTube_InitModel(work->expObj, 3, 1, posB);
-    MarineTube_InitModel(work->expObj, 4, 2, posA);
+    positionA = positions[3];
+    MarineTube_InitModel(work->expObj, 0, 1, positionA);
+    positionB = positions[1];
+    MarineTube_InitModel(work->expObj, 1, 1, positionB);
+    MarineTube_InitModel(work->expObj, 2, 1, positionA);
+    MarineTube_InitModel(work->expObj, 3, 1, positionB);
+    MarineTube_InitModel(work->expObj, 4, 2, positionA);
     positionC = positions[4];
     MarineTube_InitModel(work->expObj, 5, 1, positionC);
-    MarineTube_InitModel(work->expObj, 6, 1, posB);
+    MarineTube_InitModel(work->expObj, 6, 1, positionB);
     MarineTube_InitModel(work->expObj, 7, 2, positionC);
-    MarineTube_InitModel(work->expObj, 8, 2, posB);
-    MarineTube_InitModel(work->expObj, 9, 1, posA);
-    MarineTube_InitModel(work->expObj, 10, 1, posB);
-    MarineTube_InitModel(work->expObj, 11, 1, posA);
-    MarineTube_InitModel(work->expObj, 12, 1, posB);
+    MarineTube_InitModel(work->expObj, 8, 2, positionB);
+    MarineTube_InitModel(work->expObj, 9, 1, positionA);
+    MarineTube_InitModel(work->expObj, 10, 1, positionB);
+    MarineTube_InitModel(work->expObj, 11, 1, positionA);
+    MarineTube_InitModel(work->expObj, 12, 1, positionB);
 }
 
 static void MarineTube_FreeScene(MarineTubeWork *work) {

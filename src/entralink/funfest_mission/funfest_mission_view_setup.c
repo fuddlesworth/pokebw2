@@ -148,7 +148,7 @@ FunfestMissionView *FunfestMissionViewSetup_Create(GameSystem *gsys, FieldSubscr
     view->gsys = gsys;
     view->gameData = GSYS_GetGameData(gsys);
     view->field = GSYS_GetField(gsys);
-    view->dispControl = FieldG2D_GetDisplayControl(view->field);
+    view->displayControl = FieldG2D_GetDisplayControl(view->field);
     view->festival = GSYS_GetLinkFestival(gsys);
     view->config = GetFunfestMissionCfg(view->festival);
     view->subscreen = subscreen;

@@ -233,12 +233,12 @@ void EasyChatInputViewWordWindow_VisibleCursor(PMSIVWordWin *wk, BOOL visible) {
 }
 
 void EasyChatInputViewWordWindow_MoveCursor(PMSIVWordWin *wk, u32 pos) {
-    CellActorPosition actPos;
+    CellActorPosition actorPosition;
 
     if (pos != -1) {
-        actPos.x = (pos & 1) * 112 + 62;
-        actPos.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
-        CellActor_SetSurfacePosition(wk->cursor, &actPos, CELL_ACTOR_SURFACE_MAIN);
+        actorPosition.x = (pos & 1) * 112 + 62;
+        actorPosition.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
+        CellActor_SetSurfacePosition(wk->cursor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
         CellActor_SetSequence(wk->cursor, CURSOR_ANIM);
     }
 }
@@ -429,14 +429,14 @@ static void EasyChatInputViewWordWindow_PrintWord(PMSIVWordWin *wk, unsigned int
 }
 
 void EasyChatInputViewWordWindow_StartCursorDecide(PMSIVWordWin *wk, u32 pos) {
-    CellActorPosition actPos;
+    CellActorPosition actorPosition;
 
     wk->cursorVisible = CellActor_IsVisible(wk->cursor);
     CellActor_SetVisible(wk->cursor, TRUE);
     if (pos != -1) {
-        actPos.x = (pos & 1) * 112 + 62;
-        actPos.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
-        CellActor_SetSurfacePosition(wk->cursor, &actPos, CELL_ACTOR_SURFACE_MAIN);
+        actorPosition.x = (pos & 1) * 112 + 62;
+        actorPosition.y = (pos / 2 + 1) * WORDWIN_LINE_HEIGHT;
+        CellActor_SetSurfacePosition(wk->cursor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
         CellActor_SetSequence(wk->cursor, CURSOR_ANIM_DECIDE);
     }
 }

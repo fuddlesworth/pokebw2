@@ -327,7 +327,7 @@ static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarG
     if (item->icon >= TOUCHBAR_ICON_CUSTOM) {
         chars = item->charResource;
         palette = item->plttResource;
-        cellAnims = item->cellRes;
+        cellAnims = item->cellResource;
         icon->kind = TOUCHBAR_KIND_PRESS;
     } else {
         chars = TouchBarGfx_GetResource(gfx, TOUCHBAR_RESOURCE_CHARS);

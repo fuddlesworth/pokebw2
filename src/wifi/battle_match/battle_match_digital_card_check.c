@@ -820,8 +820,8 @@ static void DigitalCardCheck_OpenMenu(DigitalCardCheck *check, u32 kind) {
     param.frameChar = 1;
     switch (kind) {
     case MENU_YES_NUMBER:
-        param.msgIds[0] = WifiBattleMatch_Text_Yes_4;
-        param.msgIds[1] = WifiBattleMatch_Text_No_4;
+        param.messageIds[0] = WifiBattleMatch_Text_Yes_4;
+        param.messageIds[1] = WifiBattleMatch_Text_No_4;
         param.count = 2;
         param.canCancel = 1;
         param.cancelValue = 1;
@@ -829,15 +829,15 @@ static void DigitalCardCheck_OpenMenu(DigitalCardCheck *check, u32 kind) {
         param.cursorRow = 1;
         break;
     case MENU_BACK:
-        param.msgIds[0] = WifiBattleMatch_Text_Back;
+        param.messageIds[0] = WifiBattleMatch_Text_Back;
         param.count = 1;
         param.canCancel = 1;
         param.cancelValue = 0;
         layout = CARD_MENU_LAYOUT_NARROW;
         break;
     case MENU_UNREGISTER_BACK:
-        param.msgIds[0] = WifiBattleMatch_Text_Unregister;
-        param.msgIds[1] = WifiBattleMatch_Text_Back;
+        param.messageIds[0] = WifiBattleMatch_Text_Unregister;
+        param.messageIds[1] = WifiBattleMatch_Text_Back;
         param.count = 2;
         param.canCancel = 1;
         param.cancelValue = 1;

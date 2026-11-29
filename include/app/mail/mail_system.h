@@ -106,7 +106,7 @@ struct MailSystemWork {
     Font *font;
     u32 unk28[3];
     StrBuf *messageBuf;
-    PaletteFade *palFade;
+    PaletteFade *paletteFade;
     MailSystemModeFunction onKeyMode;
     MailSystemModeFunction onTouchMode;
     BmpWin *windows[7];

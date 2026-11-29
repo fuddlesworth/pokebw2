@@ -359,8 +359,8 @@ void BattleRecorderCodeInputDisplay_InitBmpOam(BattleRecorderCodeInputWork *wk) 
 }
 
 static void BattleRecorderCodeInputDisplay_FreeBmpOam(BattleRecorderCodeInputWork *wk) {
-    BmpOam_ActorDel(wk->btnText[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK]);
-    BmpOam_ActorDel(wk->btnText[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK]);
+    BmpOam_ActorDel(wk->buttonText[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK]);
+    BmpOam_ActorDel(wk->buttonText[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK]);
     BmpOam_Exit(wk->bmpOam);
 }
 
@@ -400,9 +400,9 @@ static void BattleRecorderCodeInputDisplay_AddButtonText(BattleRecorderCodeInput
     setup.bgPriority = 0;
     setup.surface = CELL_ACTOR_SURFACE_SUB;
     setup.vramType = CELL_ACTOR_VRAM_SUB;
-    wk->btnText[button] = BmpOam_ActorAdd(wk->bmpOam, &setup);
-    BmpOam_ActorBmpTrans(wk->btnText[button]);
-    BmpOam_ActorSetObjMode(wk->btnText[button], GX_OAM_MODE_XLU);
+    wk->buttonText[button] = BmpOam_ActorAdd(wk->bmpOam, &setup);
+    BmpOam_ActorBmpTrans(wk->buttonText[button]);
+    BmpOam_ActorSetObjMode(wk->buttonText[button], GX_OAM_MODE_XLU);
     GFL_BitmapFree(bitmap);
     GFL_StringBufFree(str);
 }

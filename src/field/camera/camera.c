@@ -1034,7 +1034,7 @@ static BOOL FieldCameraBoundary_RepealRect(const FieldCameraBoundary *bound, con
 
 void FieldCamera_BackupCoords(FieldCamera *camera, FieldEvCameraAnimationCoords *coords) {
     coords->cameraPos = camera->eye;
-    coords->targetPos = camera->target;
+    coords->targetPosition = camera->target;
     coords->pitch = camera->pitch;
     coords->yaw = camera->yaw;
     coords->distance = camera->zoom;
@@ -1044,7 +1044,7 @@ void FieldCamera_BackupCoords(FieldCamera *camera, FieldEvCameraAnimationCoords 
 
 void FieldCamera_BackupCoordsRealTime(FieldCamera *camera, FieldEvCameraAnimationCoords *coords) {
     coords->cameraPos = camera->eye;
-    FieldCamera_GetTarget(camera, &coords->targetPos);
+    FieldCamera_GetTarget(camera, &coords->targetPosition);
     coords->pitch = camera->pitch;
     coords->yaw = camera->yaw;
     coords->distance = camera->zoom;

@@ -212,13 +212,13 @@ BOOL ScriptCommand_EntreeForest_MapChangeEntreeForest(VM *vm, FieldScriptEnv *en
     GameEvent *event;
     Field *field;
     VecFx32 pos;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
 
     if (dir == DIR_DOWN && SymbolMap_IsEntranceArea(area)) {
         field = GSYS_GetField(gsys);
-        FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
+        FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPosition);
         pos = sEntralinkArrivalPosition;
-        pos.x += playerPos.x - FX32_CONST(248);
+        pos.x += playerPosition.x - FX32_CONST(248);
         event = EventMapChangeWarp_CreateGrid(gsys, field, ZONE_ENTRALINK, &pos, 1, 0);
     } else {
         if (dir != ENTREE_FOREST_DIRECTION_EXIT) {

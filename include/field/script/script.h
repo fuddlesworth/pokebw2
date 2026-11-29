@@ -74,10 +74,10 @@ typedef struct {
 typedef struct {
     u16 actorId;
     // An ACTOR_MSG_WIN_ type
-    u16 winType;
+    u16 windowType;
     // The actor's position plus offset
     VecFx32 pos;
-    VecFx32 actorPos;
+    VecFx32 actorPosition;
     VecFx32 offset;
 } ScriptActorWork;
 

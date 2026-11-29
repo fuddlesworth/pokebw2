@@ -30,7 +30,7 @@ typedef struct {
     CellActorPosition pos;
     u16 charResource;
     u16 plttResource;
-    u16 cellRes;
+    u16 cellResource;
     // The animations of the icon at rest, inactive, pressed and, for an icon that toggles, toggled
     u16 anims[4];
     u16 padding16;

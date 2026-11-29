@@ -47,7 +47,7 @@ typedef struct {
 // shops and starts its texture animation. Returns FALSE once the chunk is loaded
 BOOL FieldChunkAccessor_RD_Update(FieldChunk *chunk, FieldChunkContext *context) {
     FieldChunkLoader *loader;
-    u32 datId;
+    u32 dataId;
     void *container;
     u32 propCount;
 
@@ -56,8 +56,8 @@ BOOL FieldChunkAccessor_RD_Update(FieldChunk *chunk, FieldChunkContext *context)
     switch (loader->state) {
     case FIELD_CHUNK_LOAD_START:
         FieldChunk_ResetStreamer(chunk);
-        FieldChunk_GetDataID(chunk, &datId);
-        FieldChunk_BeginLoad(chunk, datId);
+        FieldChunk_GetDataID(chunk, &dataId);
+        FieldChunk_BeginLoad(chunk, dataId);
         loader->state = FIELD_CHUNK_LOAD_READ;
         break;
     case FIELD_CHUNK_LOAD_READ:

@@ -84,7 +84,7 @@ BOOL FunfestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height) {
     FunfestSparkleWork *work = &gimmick->work->sparkle;
     FunfestSparkleZone *zone;
     ZoneBGEntity *place;
-    RailPosition railPos;
+    RailPosition railPosition;
     VecFx32 pos;
 
     Field_GetResolvedControllerTypeID(gimmick->field);
@@ -98,8 +98,8 @@ BOOL FunfestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height) {
             if (place->isRail == FALSE) {
                 GetBGEntityCenterPositionGrid(place, &pos);
             } else {
-                GetBGEntityPositionRail(place, &railPos);
-                FieldRailSystem_GetLocationPosition(gimmick->railSystem, &railPos, &pos);
+                GetBGEntityPositionRail(place, &railPosition);
+                FieldRailSystem_GetLocationPosition(gimmick->railSystem, &railPosition, &pos);
             }
             if (POSITION_TO_GRID(pos.x) == x && POSITION_TO_GRID(pos.z) == z &&
                 pos.y - SPARKLE_HEIGHT_RANGE <= height && pos.y + SPARKLE_HEIGHT_RANGE >= height) {
@@ -128,7 +128,7 @@ static GameEvent *FunfestSparkle_PickUp(FesGimmick *gimmick, FunfestSparkleWork 
 static BOOL FunfestSparkle_ShowAll(FesGimmick *gimmick, FunfestSparkleWork *work) {
     FunfestSparkleZone *zone;
     ZoneBGEntity *place;
-    RailPosition railPos;
+    RailPosition railPosition;
     VecFx32 pos;
     int i;
 
@@ -146,12 +146,12 @@ static BOOL FunfestSparkle_ShowAll(FesGimmick *gimmick, FunfestSparkleWork *work
                 continue;
             }
         } else {
-            GetBGEntityPositionRail(place, &railPos);
-            if (FunfestSparkle_IsBlockedRail(gimmick, work, &railPos)) {
+            GetBGEntityPositionRail(place, &railPosition);
+            if (FunfestSparkle_IsBlockedRail(gimmick, work, &railPosition)) {
                 zone->found[i] = TRUE;
                 continue;
             }
-            FieldRailSystem_GetLocationPosition(gimmick->railSystem, &railPos, &pos);
+            FieldRailSystem_GetLocationPosition(gimmick->railSystem, &railPosition, &pos);
         }
         FieldEffectFunfestSparkle_Show(gimmick->sparkles, i, work->values[i], &pos);
     }

@@ -494,7 +494,7 @@ static void PokemonList_InitGraphics(PokeListWork *wk) {
         GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_NONE,        GX_VRAM_SUB_OBJEXTPLTT_NONE,
         GX_VRAM_TEX_0_D,   GX_VRAM_TEXPLTT_0_F,     GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
     };
-    CellActorSystemSetup clactSetup;
+    CellActorSystemSetup cellActorSetup;
 
     if (PokemonList_IsBattle(wk) == TRUE) {
         vramConfig.objSub = GX_VRAM_SUB_OBJ_128_D;
@@ -527,8 +527,8 @@ static void PokemonList_InitGraphics(PokeListWork *wk) {
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 16, 10);
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, 128);
     GFL_BGSystemMoveBG(1, BG_MOVE_SET_X, 128);
-    clactSetup = gCellActorSystemSetupSplitScreens;
-    CellActorSystem_Create(&clactSetup, &vramConfig, wk->heapId);
+    cellActorSetup = gCellActorSystemSetupSplitScreens;
+    CellActorSystem_Create(&cellActorSetup, &vramConfig, wk->heapId);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
     NNS_GfdClearVramTransferManagerTask();
@@ -2064,10 +2064,10 @@ static void PokemonList_HandleTouch(PokeListWork *wk) {
 
 // Shows the cursor on a plate
 static void PokemonList_ShowCursor(PokeListWork *wk, s32 pos) {
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
-    PokemonListPlate_GetCursorPosition(wk, wk->plates[pos], &actorPos);
-    CellActor_SetSurfacePosition(wk->cursor, &actorPos, 0);
+    PokemonListPlate_GetCursorPosition(wk, wk->plates[pos], &actorPosition);
+    CellActor_SetSurfacePosition(wk->cursor, &actorPosition, 0);
     CellActor_SetVisible(wk->cursor, TRUE);
     CellActor_SetBgPriority(wk->cursor, 3);
     if (pos == 0) {
@@ -2079,10 +2079,10 @@ static void PokemonList_ShowCursor(PokeListWork *wk, s32 pos) {
 
 // Shows the second cursor on a plate, which marks the Pokémon picked first
 static void PokemonList_ShowSubCursor(PokeListWork *wk, s32 pos) {
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
-    PokemonListPlate_GetCursorPosition(wk, wk->plates[pos], &actorPos);
-    CellActor_SetSurfacePosition(wk->subCursor, &actorPos, 0);
+    PokemonListPlate_GetCursorPosition(wk, wk->plates[pos], &actorPosition);
+    CellActor_SetSurfacePosition(wk->subCursor, &actorPosition, 0);
     CellActor_SetVisible(wk->subCursor, TRUE);
     CellActor_SetBgPriority(wk->subCursor, 2);
     if (pos == 0) {

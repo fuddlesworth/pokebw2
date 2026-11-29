@@ -230,11 +230,11 @@ GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScrWork *bsw, GameSystem *gsy
 
 GameEvent *EventBSubwayBattle_Create(BSubwayScrWork *bsw, GameSystem *gsys, Field *field) {
     BattleRecord_Init(HEAPID_GAMEEVENT);
-    bsw->btlSetup = BattleSubwayScript_CreateBattleSetup(bsw, gsys);
+    bsw->battleSetup = BattleSubwayScript_CreateBattleSetup(bsw, gsys);
     if (bsw->playMode == BATTLE_SUBWAY_MODE_COMM_MULTI || bsw->playMode == BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI) {
         return EventBSubwayCommBattle_CreateFromScriptWork(bsw, gsys, field);
     }
-    return EventBSubwayBattleCall_Create(gsys, field, bsw->btlSetup);
+    return EventBSubwayBattleCall_Create(gsys, field, bsw->battleSetup);
 }
 
 // The steps of the trainer's and the leader's message events: the message, the input that closes it, and its close
@@ -272,7 +272,8 @@ static GameEventReturnCode EventBSubwayTrainerMessage_Callback(GameEvent *event,
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId, u8 winPos) {
+GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gsys, int index, u16 actorId,
+                                             u8 windowPosition) {
     GameEvent *event;
     GameData *gameData;
     FieldMsgBG *messageBGSystem;
@@ -283,8 +284,8 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gs
     u16 messageId;
     FieldCamera *camera;
     VecFx32 offset;
-    u32 winX;
-    u32 winY;
+    u32 windowX;
+    u32 windowY;
 
     gameData = GSYS_GetGameData(gsys);
     field = GSYS_GetField(gsys);
@@ -309,12 +310,13 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gs
     }
     CopyActorWPosition(FindFieldActor(GameData_GetMMSystem(gameData), data->actorId), &data->pos);
     camera = Field_GetCameraSystem(field);
-    ActorMessageWindow_GetBalloonOffset(&data->pos, &offset, FieldCamera_GetG3DCamera(camera), camera, winPos);
+    ActorMessageWindow_GetBalloonOffset(&data->pos, &offset, FieldCamera_GetG3DCamera(camera), camera, windowPosition);
     data->pos.x += offset.x;
     data->pos.y += offset.y;
     data->pos.z += offset.z;
-    ActorMessageWindow_GetBalloonTailParams(winPos, &winX, &winY);
-    data->msgWin = ActorMessageWindow_CheckAndCreate(messageBGSystem, winX, &data->pos, data->stringBuffer, 0, winY);
+    ActorMessageWindow_GetBalloonTailParams(windowPosition, &windowX, &windowY);
+    data->msgWin =
+        ActorMessageWindow_CheckAndCreate(messageBGSystem, windowX, &data->pos, data->stringBuffer, 0, windowY);
     return event;
 }
 
@@ -542,7 +544,8 @@ static GameEvent *EventBSubwayCommBattle_Create(GameSystem *gsys, Field *field, 
 }
 
 static GameEvent *EventBSubwayCommBattle_CreateFromScriptWork(BSubwayScrWork *bsw, GameSystem *gsys, Field *field) {
-    return EventBSubwayCommBattle_Create(gsys, field, bsw->btlSetup, BattleSubwayScript_GetNameInputEncounterWork(bsw));
+    return EventBSubwayCommBattle_Create(gsys, field, bsw->battleSetup,
+                                         BattleSubwayScript_GetNameInputEncounterWork(bsw));
 }
 
 static GameEventReturnCode EventBSubwayLeaderMessage_Callback(GameEvent *event, u32 *state, void *work) {
@@ -579,20 +582,20 @@ GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 act
     BSubwayLeaderMessageData *data = GameEvent_GetData(event);
     MMSys *actorSystem;
     FieldActor *player;
-    u8 winPos;
+    u8 windowPosition;
     FieldCamera *camera;
     VecFx32 offset;
     BSubwayWifiLeader *leaders;
-    u32 winX;
-    u32 winY;
+    u32 windowX;
+    u32 windowY;
 
     data->gsys = gsys;
     actorSystem = GameData_GetMMSystem(gameData);
     player = FindPlayerFieldActor(actorSystem);
     CopyActorWPosition(FindFieldActor(actorSystem, actorId), &data->pos);
-    winPos = ActorMessageWindow_CalculationWindowPositionAuto(player, &data->pos);
+    windowPosition = ActorMessageWindow_CalculationWindowPositionAuto(player, &data->pos);
     camera = Field_GetCameraSystem(field);
-    ActorMessageWindow_GetBalloonOffset(&data->pos, &offset, FieldCamera_GetG3DCamera(camera), camera, winPos);
+    ActorMessageWindow_GetBalloonOffset(&data->pos, &offset, FieldCamera_GetG3DCamera(camera), camera, windowPosition);
     data->pos.x += offset.x;
     data->pos.y += offset.y;
     data->pos.z += offset.z;
@@ -600,7 +603,8 @@ GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 act
         SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAMEEVENT);
     data->stringBuffer = EasyChatData_ToString(&leaders[index].message, HEAPID_GAMEEVENT);
     GFL_HeapFree(leaders);
-    ActorMessageWindow_GetBalloonTailParams(winPos, &winX, &winY);
-    data->msgWin = ActorMessageWindow_CheckAndCreate(messageBGSystem, winX, &data->pos, data->stringBuffer, 0, winY);
+    ActorMessageWindow_GetBalloonTailParams(windowPosition, &windowX, &windowY);
+    data->msgWin =
+        ActorMessageWindow_CheckAndCreate(messageBGSystem, windowX, &data->pos, data->stringBuffer, 0, windowY);
     return event;
 }

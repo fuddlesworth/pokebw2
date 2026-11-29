@@ -274,7 +274,7 @@ struct BPlistWork {
     BattlePartyListParam *param; // 0x0000
     BPlistPokemon pokemon[6];    // 0x0004
     u8 partyOrder[6];            // 0x01cc  the party slot at each list position
-    TCBExManager *tcbExMgr;      // 0x01d4
+    TCBExManager *tcbExManager;  // 0x01d4
     PaletteFade *paletteFade;    // 0x01d8
     // Screen pieces cut from the list's tilemaps, by button
     u16 plateScrn[2][4][16 * 6];   // 0x01dc  buttons 0-5: [source column][state]
@@ -287,7 +287,7 @@ struct BPlistWork {
     u16 button27Scrn[3][26 * 5];   // 0x1b30
     u16 button28Scrn[3][5 * 2];    // 0x1e3c  buttons 28-31
     u16 savedPalette[16];          // 0x1e78
-    u8 animSeq;                    // 0x1e98  also the swap animation's
+    u8 animSequence;               // 0x1e98  also the swap animation's
     u8 animCount;                  // 0x1e99
     u8 animButton;                 // 0x1e9a
     u8 : 4;                        // 0x1e9b
@@ -321,7 +321,7 @@ struct BPlistWork {
     u8 pokemonTypeIconBuf : 1;  // which pair of Pokémon type icons
     u8 typeIconBuf : 1;         // which set of move type icons
     u8 categoryIconBuf : 1;     // which category icon
-    u8 startPos;                // 0x2176  the party index at entry
+    u8 startPosition;           // 0x2176  the party index at entry
     u8 pageChangeSequence : 4;  // 0x2177
     u8 infoWindowFramePending : 4;
     int seq;                 // 0x2178  the state, 0x21 ends
@@ -341,7 +341,7 @@ struct BPlistWork {
     u16 swaps[2][2];         // 0x249c  swapped position pairs, 0xff when empty
     u32 charResource[26];    // 0x24a4
     u32 plttResource[6];     // 0x250c
-    u32 cellRes[6];          // 0x2524
+    u32 cellResource[6];     // 0x2524
     const u8 *flushList;     // 0x253c  window indices ending in 0xff
     BOOL initialized;        // 0x2540
 }; // 0x2544

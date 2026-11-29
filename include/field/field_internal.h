@@ -30,7 +30,7 @@ struct Field {
     FieldWeather *weatherSystem;
     FieldSubscreen *subscreen;
     FieldMsgBG *messageBGSystem;
-    MoneyWin *moneyWin;
+    MoneyWin *moneyWindow;
     PlaceName *placeName;
     FieldFMissionInfo *funfestMissionInfo;
     FesGimmick *funfestGimmick;
@@ -67,7 +67,7 @@ struct Field {
     u16 padE2;
     ZoneSpawnInfo playerZoneState;
     VecFx32 *playerPositionPtr;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     fx32 actorYOffset;
     fx32 objectProjectionMatrixOffset;
     const FieldmapCtrlVTable *controlVTable;
@@ -88,7 +88,7 @@ struct Field {
     BOOL seasonBannerOverdrawFlag;
     // The face-up of the scenes with N (fld_faceup.c)
     FaceUpWork *nDemoData;
-    FieldDispControl *dispControl;
+    FieldDispControl *displayControl;
     CasteliaRush *casteliaRush;
     FieldLensFlare *lensFlare;
 };

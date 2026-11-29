@@ -353,7 +353,7 @@ void BattleBagBmp_OpenMessage(BBagWork *work) {
 static void BattleBagBmp_StartMessageStream(BBagWork *work) {
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
     work->printStream = PrintStream_Create(work->msgWin, 0, 0, work->stringBuf, work->param->font,
-                                           TextSpeed_GetCurrentWait(), work->tcbExMgr, 10, work->param->heapId, 15);
+                                           TextSpeed_GetCurrentWait(), work->tcbExManager, 10, work->param->heapId, 15);
     BmpWindow_Transfer(work->msgWin);
 }
 

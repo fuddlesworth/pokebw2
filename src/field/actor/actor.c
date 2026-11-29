@@ -212,9 +212,9 @@ void FieldActorSystem_AttachField(MMSys *system, HeapID heapId, GameData *gameDa
     system->colorPostFx = colorPostFx;
     system->gameData = gameData;
     system->field = field;
-    system->tcbMgrHeap =
+    system->tcbManagerHeap =
         GFL_HeapAllocate(heapId, GFL_TCBManagerCalculationAllocSize(system->actorCapacity), FALSE, "fldmmdl.c", 274);
-    system->tcbMgr = GFL_TCBManagerCreate(system->actorCapacity, system->tcbMgrHeap);
+    system->tcbMgr = GFL_TCBManagerCreate(system->actorCapacity, system->tcbManagerHeap);
     system->dataArc = GFL_ArcSystemCreateFileHandle(0x30, heapId);
     system->noGridMapper = noGridMapper;
     FieldActorSystem_SetFlag(system, 0x10);
@@ -222,7 +222,7 @@ void FieldActorSystem_AttachField(MMSys *system, HeapID heapId, GameData *gameDa
 
 static void FieldActorSystem_FreeFieldResources(MMSys *system) {
     GFL_TCBManagerDelete(system->tcbMgr);
-    GFL_HeapFree(system->tcbMgrHeap);
+    GFL_HeapFree(system->tcbManagerHeap);
     GFL_ArcToolFree(system->dataArc);
     ClearMMSystemFlag(system, 0x10);
 }
@@ -795,19 +795,19 @@ u32 GetDefaultActorDirection(FieldActor *actor) {
 }
 
 void SetActorFaceDirection(FieldActor *actor, u16 dir) {
-    actor->lastFaceDirection = actor->faceDir;
-    actor->faceDir = dir;
+    actor->lastFaceDirection = actor->faceDirection;
+    actor->faceDirection = dir;
 }
 
 void CheckSetActorFaceDirection(FieldActor *actor, u16 dir) {
     if (!CheckActorFlag(actor, ACTOR_FLAG_FACE_DIRECTION_LOCK)) {
-        actor->lastFaceDirection = actor->faceDir;
-        actor->faceDir = dir;
+        actor->lastFaceDirection = actor->faceDirection;
+        actor->faceDirection = dir;
     }
 }
 
 u16 GetActorFaceDirection(FieldActor *actor) {
-    return actor->faceDir;
+    return actor->faceDirection;
 }
 
 u16 GetActorLastFaceDirection(FieldActor *actor) {

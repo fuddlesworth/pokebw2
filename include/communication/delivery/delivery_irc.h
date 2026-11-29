@@ -14,7 +14,7 @@ typedef struct {
     u16 unk04;
     HeapID heapId;
     DeliveryData data[7];
-    u32 dataNum;
+    u32 dataNumber;
 } DeliveryIrcInit;
 
 enum {

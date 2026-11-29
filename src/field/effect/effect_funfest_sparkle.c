@@ -26,8 +26,8 @@ typedef struct {
 
 typedef struct {
     FieldEffects *effects;
-    G3DResource *mdlRes;
-    G3DResource *anmRes[4];
+    G3DResource *mdlResource;
+    G3DResource *animResource[4];
     FunfestSparkleObj obj;
     FunfestSparkleSpec spec;
 } FieldEffectFunfestSparkle;
@@ -35,7 +35,7 @@ typedef struct {
 // What the sparkles start from
 typedef struct {
     FieldEffectFunfestSparkle *effect;
-    MMSys *actorSys;
+    MMSys *actorSystem;
     u32 unk08;
 } FunfestSparkleTaskParams;
 
@@ -101,9 +101,9 @@ static void FieldEffectFunfestSparkle_LoadSpec(FieldEffectFunfestSparkle *effect
 static void FunfestSparkleObj_Create(FunfestSparkleObj *obj, FieldEffectFunfestSparkle *effect) {
     int i;
 
-    obj->mdl = GFL_G3DMdlCreate(effect->mdlRes, 0, effect->mdlRes);
+    obj->mdl = GFL_G3DMdlCreate(effect->mdlResource, 0, effect->mdlResource);
     for (i = 0; i < effect->spec.anmCount; i++) {
-        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->anmRes[i], 0);
+        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->animResource[i], 0);
     }
     obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.anmCount);
     for (i = 0; i < effect->spec.anmCount; i++) {
@@ -125,10 +125,10 @@ static void FieldEffectFunfestSparkle_LoadModel(FieldEffectFunfestSparkle *effec
                                                 ArcTool *arc) {
     int i;
 
-    effect->mdlRes = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId);
-    GFL_G3DResourceUploadTexData(effect->mdlRes);
+    effect->mdlResource = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId);
+    GFL_G3DResourceUploadTexData(effect->mdlResource);
     for (i = 0; i < spec->anmCount; i++) {
-        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[i]);
+        effect->animResource[i] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[i]);
     }
     FunfestSparkleObj_Create(&effect->obj, effect);
 }
@@ -138,10 +138,10 @@ static void FieldEffectFunfestSparkle_FreeResources(FieldEffectFunfestSparkle *e
 
     FunfestSparkleObj_Free(&effect->obj, effect);
     for (i = 0; i < effect->spec.anmCount; i++) {
-        GFL_G3DResourceFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->animResource[i]);
     }
-    GFL_G3DResourceFreeTexData(effect->mdlRes);
-    GFL_G3DResourceFree(effect->mdlRes);
+    GFL_G3DResourceFreeTexData(effect->mdlResource);
+    GFL_G3DResourceFree(effect->mdlResource);
 }
 
 // Start the sparkles' task, with none shown, if the map has loaded the effect
@@ -155,7 +155,7 @@ FieldEffectTask *FieldEffectFunfestSparkle_Start(FieldEffects *effects) {
     }
     MI_CpuFill8(&params, 0, sizeof(FunfestSparkleTaskParams));
     params.effect = effect;
-    params.actorSys = Field_GetActorSystem(field);
+    params.actorSystem = Field_GetActorSystem(field);
     return FieldEffects_TCBCreate(effects, &FUNFEST_SPARKLE_TASK_VTABLE, NULL, 0, &params, 0);
 }
 

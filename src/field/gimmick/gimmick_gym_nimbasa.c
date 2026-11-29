@@ -314,7 +314,7 @@ static void GymElecEffects_Mode1(GymElecEffects *effects);
 static void GymElecEffects_Mode2(GymElecEffects *effects);
 static void GymElecBurst_Init(Burst *burst, GymElecObject *obj0, GymElecObject *obj1, GymElecObject *obj2);
 static void GymElecBurst_Clear(Burst *burst);
-static void GymElecBurst_Update(Burst *burst, const VecFx32 *playerPos);
+static void GymElecBurst_Update(Burst *burst, const VecFx32 *playerPosition);
 static void GymElecBurst_Start(Burst *burst, const VecFx32 *offsets, s32 count);
 static BOOL GymElecBurst_IsActive(Burst *burst);
 static GameEvent *GymElec_CreateProgressEvent(GameSystem *gsys, GymElecFog *fog, GymElecStageObjects *stageObjects,
@@ -1173,7 +1173,7 @@ static void GymElecBurst_Clear(Burst *burst) {
     MI_CpuFill8(burst, 0, sizeof(Burst));
 }
 
-static void GymElecBurst_Update(Burst *burst, const VecFx32 *playerPos) {
+static void GymElecBurst_Update(Burst *burst, const VecFx32 *playerPosition) {
     VecFx32 pos;
     int i;
     BOOL done;
@@ -1185,7 +1185,7 @@ static void GymElecBurst_Update(Burst *burst, const VecFx32 *playerPos) {
     case BURST_STEP_START:
         GFL_SoundSEPlay(SEQ_SE_GYM_E02);
         for (i = 0; i < burst->count; i++) {
-            VEC_Add(&burst->offsets[i], playerPos, &pos);
+            VEC_Add(&burst->offsets[i], playerPosition, &pos);
             pos.y = FX32_CONST(85);
             pos.z = pos.z > FX32_CONST(900) ? FX32_CONST(900) : pos.z < FX32_CONST(160) ? FX32_CONST(160) : pos.z;
             GymElecObject_SetTranslation(burst->objects[i], &pos);

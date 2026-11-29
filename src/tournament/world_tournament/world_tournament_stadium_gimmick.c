@@ -341,28 +341,28 @@ void WorldTournamentStadiumGimmick_PlayCrowd(Field *field, u8 which) {
 static void WorldTournamentStadiumGimmick_LoadMainScene(GimmickWork *work) {
     // Nothing reads it, but 4 bytes of it are in the original's .rodata, before the animation lists
     static const u8 sUnused[4] = { 4, 28, 4, 32 };
-    VecFx32 posA = { 0x170000, 0, 0xa0000 };
-    VecFx32 posB = { 0x100000, 0, 0x100000 };
+    VecFx32 positionA = { 0x170000, 0, 0xa0000 };
+    VecFx32 positionB = { 0x100000, 0, 0x100000 };
     VecFx32 positionC = { 0x300000, 0, 0x100000 };
 
     LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 0, 2, posA);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 1, 0, posA);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 2, 2, posA);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 3, 0, posA);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 4, 1, posA);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 5, 2, posB);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 6, 2, posB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 0, 2, positionA);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 1, 0, positionA);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 2, 2, positionA);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 3, 0, positionA);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 4, 1, positionA);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 5, 2, positionB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 6, 2, positionB);
     FieldExpObj_SetActorCulling(work->expObj, 0, 5, FALSE);
     FieldExpObj_SetActorCulling(work->expObj, 0, 6, FALSE);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 7, 0, posB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 7, 0, positionB);
     WorldTournamentStadiumGimmick_SetupActor(work->expObj, 8, 0, positionC);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 9, 0, posB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 9, 0, positionB);
     WorldTournamentStadiumGimmick_SetupActor(work->expObj, 10, 0, positionC);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 11, 3, posB);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 12, 3, posB);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 13, 1, posB);
-    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 14, 3, posB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 11, 3, positionB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 12, 3, positionB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 13, 1, positionB);
+    WorldTournamentStadiumGimmick_SetupActor(work->expObj, 14, 3, positionB);
 }
 
 static void WorldTournamentStadiumGimmick_FreeScenes(GimmickWork *work) {

@@ -166,7 +166,7 @@ struct CtvtCall {
     BOOL recordingStarted;
     // The bottom screen's message and the top screen's
     BmpWin *msgWin;
-    BmpWin *infoWin;
+    BmpWin *infoWindow;
     u16 waitTimer;
     u16 ringTimer;
     // Whether to show the top screen's message once it is printed
@@ -286,7 +286,7 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
         call->rows[i].window = BmpWindow_CreateDynamic(6, 3, i * 4 + 1, 25, 2, 10, TRUE);
     }
     call->msgWin = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
-    call->infoWin = BmpWindow_CreateDynamic(4, 2, 9, 28, 2, 10, TRUE);
+    call->infoWindow = BmpWindow_CreateDynamic(4, 2, 9, 28, 2, 10, TRUE);
 
     call->showInfo = FALSE;
     call->ringTimer = 0;
@@ -339,8 +339,8 @@ void XtransceiverCommCall_Leave(CommTvtWork *sys, CtvtCall *call) {
     }
     XtransceiverCommCall_ClearWindow(call->msgWin);
     BmpWindow_Free(call->msgWin);
-    XtransceiverCommCall_ClearWindow(call->infoWin);
-    BmpWindow_Free(call->infoWin);
+    XtransceiverCommCall_ClearWindow(call->infoWindow);
+    BmpWindow_Free(call->infoWindow);
     CellActor_Delete(call->scrollBar);
     CellActor_Delete(call->returnButton);
     for (i = 0; i < XTRANSCEIVER_COMM_CALL_ROWS; i++) {
@@ -515,8 +515,8 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
                 }
                 call->state = CALL_STATE_LIST;
                 call->joinTarget = XTRANSCEIVER_COMM_CALL_NONE;
-                BmpWindow_ClearFrame(call->infoWin, 1);
-                XtransceiverCommCall_ClearWindow(call->infoWin);
+                BmpWindow_ClearFrame(call->infoWindow, 1);
+                XtransceiverCommCall_ClearWindow(call->infoWindow);
                 CommXtransceiver_DeleteTimeIcon(sys);
                 CellActor_SetSequence(call->returnButton, 1);
                 call->menuMode = CALL_MENU_RESET;
@@ -629,14 +629,14 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
         call->messageWindowPending = FALSE;
     }
     if (call->infoWindowPending == TRUE &&
-        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWindow_GetBitmap(call->infoWin))) {
-        BmpWindow_FlushChar(call->infoWin);
-        BmpWindow_FlushMap(call->infoWin);
+        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWindow_GetBitmap(call->infoWindow))) {
+        BmpWindow_FlushChar(call->infoWindow);
+        BmpWindow_FlushMap(call->infoWindow);
         GFL_BGSystemLoadScript(4);
         call->infoWindowPending = FALSE;
         if (call->showInfo == TRUE) {
             call->showInfo = FALSE;
-            CommXtransceiver_CreateTimeIcon(sys, call->infoWin);
+            CommXtransceiver_CreateTimeIcon(sys, call->infoWindow);
         }
     }
     if (call->menu != NULL) {
@@ -1198,8 +1198,8 @@ static void XtransceiverCommCall_UpdateFoundMessage(CommTvtWork *sys, CtvtCall *
         } else if (call->previousRowCount == 0 && call->rowCount != 0) {
             XtransceiverCommCall_PrintMessage(sys, call, 17);
             CommXtransceiver_DeleteTimeIcon(sys);
-            BmpWindow_ClearFrame(call->infoWin, 1);
-            XtransceiverCommCall_ClearWindow(call->infoWin);
+            BmpWindow_ClearFrame(call->infoWindow, 1);
+            XtransceiverCommCall_ClearWindow(call->infoWindow);
         }
         call->previousRowCount = call->rowCount;
     }
@@ -1229,11 +1229,11 @@ static void XtransceiverCommCall_PrintInfo(CommTvtWork *sys, CtvtCall *call, u32
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(call->infoWin), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(call->infoWindow), 15);
     str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
-    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->infoWin), 0, 0, str, font, 0x440);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->infoWindow), 0, 0, str, font, 0x440);
     GFL_StringBufFree(str);
-    BmpWindow_DrawFrame(call->infoWin, 2, 0x140, 9);
+    BmpWindow_DrawFrame(call->infoWindow, 2, 0x140, 9);
     call->infoWindowPending = TRUE;
     call->showInfo = FALSE;
     CommXtransceiver_DeleteTimeIcon(sys);

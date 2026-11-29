@@ -86,7 +86,7 @@ typedef struct {
 typedef struct {
     u16 palette[16];
     u8 chars[0x200];
-    u32 paletteNum;
+    u32 paletteNumber;
 } GameSyncDisplayFloatGraphics;
 
 // Where each top screen actor is
@@ -848,14 +848,14 @@ void GameSyncDisplay_LoadFloatGraphics(GSyncDisp *disp) {
         if (species != SPECIES_NONE) {
             int sex = disp->floats[index].sex;
             u32 form = PML_PkmSanitizeForme(species, disp->floats[index].form);
-            u32 paletteNum = PokemonIcon_GetPalette(species, form, sex, FALSE);
+            u32 paletteNumber = PokemonIcon_GetPalette(species, form, sex, FALSE);
             u16 icon = PokemonParty_GetIconIndex(species, form, sex, FALSE);
 
             file = GFL_ArcToolReadHeapNew(iconArc, icon, disp->heapId);
             NNS_G2dGetUnpackedBGCharacterData(file, &chars);
             MI_CpuCopy8(chars->pRawData, disp->floatGraphics[index].chars, sizeof(disp->floatGraphics[index].chars));
             GFL_HeapFree(file);
-            disp->floatGraphics[index].paletteNum = paletteNum;
+            disp->floatGraphics[index].paletteNumber = paletteNumber;
         }
     }
     GFL_ArcToolFree(iconArc);
@@ -868,7 +868,7 @@ static void GameSyncDisplay_UploadPokemonFloat(GSyncDisp *disp, int index, CellA
     MI_CpuCopy8(disp->floatGraphics[index].chars,
                 (void *)(HW_OBJ_VRAM + proxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DMAIN]),
                 sizeof(disp->floatGraphics[index].chars));
-    CellActor_SetPalette(actor, (u8)disp->floatGraphics[index].paletteNum, 1);
+    CellActor_SetPalette(actor, (u8)disp->floatGraphics[index].paletteNumber, 1);
 }
 
 static void GameSyncDisplay_UploadItemFloat(GSyncDisp *disp, int index, CellActor *actor) {

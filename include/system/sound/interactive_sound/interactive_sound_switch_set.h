@@ -17,7 +17,7 @@ typedef enum {
 ISSSwitchSet *InteractiveSoundSwitchSet_Create(HeapID heapId);
 void InteractiveSoundSwitchSet_Free(ISSSwitchSet *set);
 // Loads the set's BGM, switches and zones from a file of ARCID_ISS_SWITCH
-void InteractiveSoundSwitchSet_LoadArcData(ISSSwitchSet *set, u32 datId, HeapID heapId);
+void InteractiveSoundSwitchSet_LoadArcData(ISSSwitchSet *set, u32 dataId, HeapID heapId);
 void InteractiveSoundSwitchSet_Update(ISSSwitchSet *set);
 void InteractiveSoundSwitchSet_RequestSwitchFadeIn(ISSSwitchSet *set, InteractiveSoundSwitchIndex switchIndex);
 void InteractiveSoundSwitchSet_UnmuteSwitch(ISSSwitchSet *set, InteractiveSoundSwitchIndex switchIndex);

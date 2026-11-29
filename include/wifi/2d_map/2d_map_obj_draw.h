@@ -12,8 +12,8 @@
 typedef struct WIFI_2D_MAP_OBJDRAWSYS WIFI_2D_MAP_OBJDRAWSYS;
 typedef struct WIFI_2D_MAP_OBJDRAWWK WIFI_2D_MAP_OBJDRAWWK;
 
-// Loads the player's character (charaId, a WF_2DC_CHARA_*) and the shadow. unused is never read
-WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 charaId,
+// Loads the player's character (characterId, a WF_2DC_CHARA_*) and the shadow. unused is never read
+WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 characterId,
                                                     u32 moveType, u32 vramType, u32 heapId);
 void Wifi2DMap_OBJDrawSystemExit(WIFI_2D_MAP_OBJDRAWSYS *sys);
 void Wifi2DMap_OBJDrawSystemAllResourceDel(WIFI_2D_MAP_OBJDRAWSYS *sys);

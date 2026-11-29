@@ -18,7 +18,7 @@ typedef struct {
     u16 pitch;
     u16 yaw;
     fx32 distance;
-    VecFx32 targetPos;
+    VecFx32 targetPosition;
     FieldEvCameraAnimationFlags flags;
 } EvCameraMoveData;
 
@@ -87,9 +87,9 @@ BOOL ScriptCommand_Camera_EvCameraMoveTo(VM *vm, FieldScriptEnv *env) {
     setup.targetCoords.pitch = VM_Read16(vm);
     setup.targetCoords.yaw = VM_Read16(vm);
     setup.targetCoords.distance = VM_Read32(vm);
-    setup.targetCoords.targetPos.x = VM_Read32(vm);
-    setup.targetCoords.targetPos.y = VM_Read32(vm);
-    setup.targetCoords.targetPos.z = VM_Read32(vm);
+    setup.targetCoords.targetPosition.x = VM_Read32(vm);
+    setup.targetCoords.targetPosition.y = VM_Read32(vm);
+    setup.targetCoords.targetPosition.z = VM_Read32(vm);
     setup.flags.animateExtraTranslation = FALSE;
     setup.flags.animatePitch = TRUE;
     setup.flags.animateYaw = TRUE;
@@ -111,7 +111,7 @@ BOOL ScriptCommand_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env) {
     setup.targetCoords.pitch = data.pitch;
     setup.targetCoords.yaw = data.yaw;
     setup.targetCoords.distance = data.distance;
-    setup.targetCoords.targetPos = data.targetPos;
+    setup.targetCoords.targetPosition = data.targetPosition;
     setup.flags = data.flags;
     FieldCameraAnim_SetAnimation(camera, &setup, frames);
     return FALSE;

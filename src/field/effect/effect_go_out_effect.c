@@ -32,7 +32,7 @@ enum {
     LENS_FLARE_STATE_END,
 };
 
-FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData, FieldExpObjSystem *expObjSys,
+FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData, FieldExpObjSystem *expObjSystem,
                                       u8 effectIndex, u32 dayPeriod, HeapID heapId) {
     FieldLensFlare *lensFlare = GFL_HeapAllocate(heapId, sizeof(FieldLensFlare), TRUE, "field_goout_effect.c", 0x6b);
     u32 entryIdx;
@@ -41,7 +41,7 @@ FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData
 
     lensFlare->gameSystem = gameSystem;
     lensFlare->ownedData = FieldLensFlareData_Create(heapId);
-    lensFlare->expObjSys = expObjSys;
+    lensFlare->expObjSystem = expObjSystem;
     lensFlare->gameData = gameData;
     if (GFL_HeapGetFreeSize(heapId) < 15000) {
         lensFlare->effectId = LENS_FLARE_NONE;
@@ -59,7 +59,7 @@ FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData
             }
         }
         if (lensFlare->effectId != LENS_FLARE_NONE) {
-            FieldLensFlare_Load(lensFlare->expObjSys, lensFlare->ownedData, lensFlare->effectId);
+            FieldLensFlare_Load(lensFlare->expObjSystem, lensFlare->ownedData, lensFlare->effectId);
             lensFlare->available = TRUE;
         } else {
             lensFlare->available = FALSE;
@@ -70,7 +70,7 @@ FieldLensFlare *FieldLensFlare_Create(GameSystem *gameSystem, GameData *gameData
 
 void FieldLensFlare_Free(FieldLensFlare *lensFlare) {
     if (lensFlare->effectId != LENS_FLARE_NONE) {
-        FieldExpObj_FreeScene(lensFlare->expObjSys, 3);
+        FieldExpObj_FreeScene(lensFlare->expObjSystem, 3);
     }
     FieldLensFlareData_Free(lensFlare->ownedData);
     GFL_HeapFree(lensFlare);
@@ -88,13 +88,13 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
         switch (lensFlare->state) {
         case LENS_FLARE_STATE_SHOW:
             for (i = 0; i < 4; i++) {
-                FieldExpObj_SetAnim(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i, TRUE);
-                anm = FieldExpObj_GetAnimInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i);
+                FieldExpObj_SetAnim(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, i, TRUE);
+                anm = FieldExpObj_GetAnimInfo(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, i);
                 FieldExpObjAnim_SetPaused(anm, TRUE);
-                FieldExpObj_SetAnimFrame(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i, 0);
+                FieldExpObj_SetAnimFrame(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, i, 0);
                 FieldExpObjAnim_SetLooped(anm, FALSE);
             }
-            FieldExpObj_SetActorHidden(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, FALSE);
+            FieldExpObj_SetActorHidden(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, FALSE);
             lensFlare->state++;
             break;
         case LENS_FLARE_STATE_WAIT_GREENLIGHT:
@@ -104,14 +104,15 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
             break;
         case LENS_FLARE_STATE_PLAY:
             for (i = 0; i < 4; i++) {
-                FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i), FALSE);
+                FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, i),
+                                          FALSE);
             }
             lensFlare->state++;
             break;
         case LENS_FLARE_STATE_WAIT_END:
             finished = TRUE;
             for (i = 0; i < 4; i++) {
-                anm = FieldExpObj_GetAnimInfo(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, i);
+                anm = FieldExpObj_GetAnimInfo(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, i);
                 if (!FieldExpObjAnim_IsPlaybackFinished(anm)) {
                     finished = FALSE;
                 } else {
@@ -120,7 +121,7 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
             }
             if (finished) {
                 lensFlare->state++;
-                FieldExpObj_SetActorHidden(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, TRUE);
+                FieldExpObj_SetActorHidden(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, TRUE);
             }
             break;
         case LENS_FLARE_STATE_END:
@@ -129,7 +130,7 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
             break;
         }
         FieldLensFlare_CalculationPosition(lensFlare, FieldCamera_GetG3DCamera(camera));
-        FieldExpObj_StepAllAnimations(lensFlare->expObjSys);
+        FieldExpObj_StepAllAnimations(lensFlare->expObjSystem);
     }
 }
 
@@ -149,7 +150,7 @@ void FieldLensFlare_GreenlightStart(FieldLensFlare *lensFlare) {
 
 void FieldLensFlare_Cancel(FieldLensFlare *lensFlare) {
     if (lensFlare->requested != FALSE) {
-        FieldExpObj_SetActorHidden(lensFlare->expObjSys, LENS_FLARE_SCENE, 0, TRUE);
+        FieldExpObj_SetActorHidden(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0, TRUE);
         lensFlare->requested = FALSE;
         lensFlare->active = FALSE;
         lensFlare->state = LENS_FLARE_STATE_SHOW;
@@ -198,11 +199,11 @@ void FieldLensFlare_CalculationPosition(FieldLensFlare *lensFlare, G3DCamera *ca
     VEC_Subtract(&target, &position, &offset);
     VEC_Normalize(&offset, &offset);
     VEC_MultAdd(0x3c000, &offset, &position, &offset);
-    matrix = FieldExpObj_GetActorMatrixPtr(lensFlare->expObjSys, LENS_FLARE_SCENE, 0);
+    matrix = FieldExpObj_GetActorMatrixPtr(lensFlare->expObjSystem, LENS_FLARE_SCENE, 0);
     matrix->translation = offset;
 }
 
-void FieldLensFlare_Load(FieldExpObjSystem *expObjSys, FieldLensFlareData *data, u16 effectId) {
+void FieldLensFlare_Load(FieldExpObjSystem *expObjSystem, FieldLensFlareData *data, u16 effectId) {
     G3DSceneSetup scene = { 0 };
     G3DSceneResourceSetup resources[5] = { 0 };
     G3DSceneActorSetup actor = { 0 };
@@ -237,8 +238,8 @@ void FieldLensFlare_Load(FieldExpObjSystem *expObjSys, FieldLensFlareData *data,
     scene.resourceCount = resourceCount;
     scene.actors = &actor;
     scene.actorCount = 1;
-    FieldExpObj_AddScene(expObjSys, &scene, LENS_FLARE_SCENE);
-    FieldExpObj_SetActorHidden(expObjSys, LENS_FLARE_SCENE, 0, TRUE);
+    FieldExpObj_AddScene(expObjSystem, &scene, LENS_FLARE_SCENE);
+    FieldExpObj_SetActorHidden(expObjSystem, LENS_FLARE_SCENE, 0, TRUE);
 }
 
 BOOL FieldLensFlare_IsApplicable(GameData *gameData, u16 zoneId) {

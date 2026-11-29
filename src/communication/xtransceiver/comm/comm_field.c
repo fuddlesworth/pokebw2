@@ -146,7 +146,7 @@ struct CommXtransceiverFieldWork {
     CellActorUnit *unit;
     TCB *vblankTask;
     // A window freed on exit, never created here
-    BmpWin *bmpWin;
+    BmpWin *bmpWindow;
     PrintStream *stream;
     TCBExManager *tcbManager;
     PrintQueue *queue;
@@ -186,7 +186,7 @@ static void CommXtransceiverField_SetFunction(CommXtransceiverFieldWork *wk, Com
 static void CommXtransceiverField_SetFunctionLine(CommXtransceiverFieldWork *wk, CommXtransceiverFieldFunction func,
                                                   int line);
 static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_CreateWindows(int count, const u32 *msgIds, CommXtransceiverFieldWork *wk,
+static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds, CommXtransceiverFieldWork *wk,
                                                 CommXtransceiverFieldWindowParam *params, const int *centersX,
                                                 const int *centersY);
 static void CommXtransceiverField_CreateWindow(u32 index, CommXtransceiverFieldWork *wk,
@@ -361,7 +361,7 @@ static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *wk) {
     }
 }
 
-static void CommXtransceiverField_CreateWindows(int count, const u32 *msgIds, CommXtransceiverFieldWork *wk,
+static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds, CommXtransceiverFieldWork *wk,
                                                 CommXtransceiverFieldWindowParam *params, const int *centersX,
                                                 const int *centersY) {
     int i;
@@ -384,7 +384,7 @@ static void CommXtransceiverField_CreateWindows(int count, const u32 *msgIds, Co
         wk->windows[j] =
             BmpWindow_CreateDynamic(7, params[j].x, params[j].y, params[j].width, params[j].height, 13, FALSE);
         GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[j]), 0);
-        GFL_MessageDataLoadStringBuffer(wk->msgData, msgIds[j], wk->textBuffer);
+        GFL_MessageDataLoadStringBuffer(wk->msgData, messageIds[j], wk->textBuffer);
         if (centersX != NULL) {
             x = centersX[j] - GFL_FontGetBlockWidth(wk->textBuffer, wk->font, 0) / 2;
         } else {
@@ -604,9 +604,9 @@ static const TouchRect sCommXtransceiverFieldTouchRects[6] = {
 };
 
 static void CommXtransceiverField_InitUI(CommXtransceiverFieldWork *wk) {
-    u32 msgIds[2] = { Bank0026_Text_Entralink, Bank0026_Text_Xtransceiver };
+    u32 messageIds[2] = { Bank0026_Text_Entralink, Bank0026_Text_Xtransceiver };
 
-    CommXtransceiverField_CreateWindows(2, msgIds, wk, sButtonWindows, sButtonCenterX, sButtonCenterY);
+    CommXtransceiverField_CreateWindows(2, messageIds, wk, sButtonWindows, sButtonCenterX, sButtonCenterY);
     wk->buttonManager =
         GFL_BMN_Create(sCommXtransceiverFieldTouchRects, CommXtransceiverField_ButtonCallback, wk, wk->heapId);
     wk->buttonFunction = CommXtransceiverField_OnButton;
@@ -1115,8 +1115,8 @@ static BOOL CommXtransceiverFieldApp_Exit(GameProc *proc, u32 *state, void *para
         AppTaskMenu_Free(wk->taskMenu);
         wk->taskMenu = NULL;
     }
-    if (wk->bmpWin != NULL) {
-        BmpWindow_Free(wk->bmpWin);
+    if (wk->bmpWindow != NULL) {
+        BmpWindow_Free(wk->bmpWindow);
     }
     AppTaskMenuResource_Free(wk->taskMenuResource);
     BmpWindow_FreeAllocator();

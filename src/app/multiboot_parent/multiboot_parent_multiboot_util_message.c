@@ -68,7 +68,7 @@ struct MBUtilMsg {
     KeyCursor *cursor;
     ConfirmDialogSetup confirmSetup;
     BmpMenu *confirm;
-    TalkMsgWinSys *talkWin;
+    TalkMsgWinSys *talkWindow;
     // Whether to show the wait icon once the queued message is printed
     BOOL showWaitIcon;
     WaitIcon *waitIcon;
@@ -113,10 +113,10 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, 
         setup.frameChar = 10;
         setup.bg = messageBg;
         setup.framePalette = 12;
-        setup.winPalette = 14;
-        msg->talkWin = TalkMessageWindowSystem_Create(&setup);
+        setup.windowPalette = 14;
+        msg->talkWindow = TalkMessageWindowSystem_Create(&setup);
     } else {
-        msg->talkWin = NULL;
+        msg->talkWindow = NULL;
     }
     msg->queued = FALSE;
     msg->mapShown = FALSE;
@@ -126,8 +126,8 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, 
 }
 
 void MBUtilMsg_Delete(MBUtilMsg *msg) {
-    if (msg->talkWin != NULL) {
-        TalkMessageWindowSystem_Free(msg->talkWin);
+    if (msg->talkWindow != NULL) {
+        TalkMessageWindowSystem_Free(msg->talkWindow);
         GFL_OvlUnload(OVERLAY_ID(36));
     }
     if (msg->menu != NULL) {
@@ -262,7 +262,7 @@ void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
     msg->stream =
         PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
-        TalkMessageWindow_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WINDOW_FRAME_NORMAL);
+        TalkMessageWindow_DrawWindowFrame(msg->talkWindow, msg->window, TALKMSG_WINDOW_FRAME_NORMAL);
     } else {
         BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);
     }
@@ -298,7 +298,7 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
     PrintQueue_Print(msg->queue, BmpWindow_GetBitmap(msg->window), 0, 0, msg->stringBuffer, msg->font);
     msg->queued = TRUE;
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
-        TalkMessageWindow_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WINDOW_FRAME_NORMAL);
+        TalkMessageWindow_DrawWindowFrame(msg->talkWindow, msg->window, TALKMSG_WINDOW_FRAME_NORMAL);
         GFL_BGSystemLoadScript(msg->messageBg);
     } else {
         BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);
@@ -308,7 +308,7 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
 void MBUtilMsg_ClearWindow(MBUtilMsg *msg) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
-        TalkMessageWindow_ClearWindowFrame(msg->talkWin, msg->window);
+        TalkMessageWindow_ClearWindowFrame(msg->talkWindow, msg->window);
         GFL_BGSystemLoadScript(msg->messageBg);
     } else {
         BmpWindow_ClearFrame(msg->window, TRUE);

@@ -137,7 +137,7 @@ typedef struct {
     // The message window and the title's
     BmpWin *windows[2];
     PrintWindow titlePrint;
-    StrBuf *msgStr;
+    StrBuf *messageString;
     PrintStream *print_stream;
     MonolithReturnButton returnButton;
     // The actors that show the rows on the screen
@@ -575,8 +575,8 @@ static BOOL MonolithPower_Exit(GameProc *proc, u32 *state, void *param, void *wo
     if (mpw->print_stream != NULL) {
         PrintStream_Delete(mpw->print_stream);
     }
-    if (mpw->msgStr != NULL) {
-        GFL_StringBufFree(mpw->msgStr);
+    if (mpw->messageString != NULL) {
+        GFL_StringBufFree(mpw->messageString);
     }
     MonolithPower_FreeList(mpw);
     if (mpw->app_menu_work != NULL) {
@@ -664,9 +664,9 @@ static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWo
 static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId) {
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mpw->msgStr = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->msgStr, wk->font,
-                                           TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mpw->messageString = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+    mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString,
+                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
@@ -677,11 +677,11 @@ static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWo
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    mpw->msgStr = GFL_StringBufCreate(256, HEAPID_MONOLITH);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, mpw->msgStr, str);
+    mpw->messageString = GFL_StringBufCreate(256, HEAPID_MONOLITH);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, mpw->messageString, str);
     GFL_StringBufFree(str);
-    mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->msgStr, wk->font,
-                                           TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString,
+                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
@@ -699,8 +699,8 @@ static void MonolithPower_ClearMessage(MonolithPowerWork *mpw) {
     GFL_ASSERT(mpw->print_stream != NULL);
     PrintStream_Delete(mpw->print_stream);
     mpw->print_stream = NULL;
-    GFL_StringBufFree(mpw->msgStr);
-    mpw->msgStr = NULL;
+    GFL_StringBufFree(mpw->messageString);
+    mpw->messageString = NULL;
     BmpWindow_ClearFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], FALSE);
     GFL_BitmapFill(bitmap, 0xff);
     BmpWindow_FlushChar(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);

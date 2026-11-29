@@ -1120,7 +1120,7 @@ void WorldTournamentDownloadUtil_AnimatePalette(TDownloadWork *wk) {
         for (i = 0; i < 16; i++) {
             u16 from = wk->paletteFadeFrom[i];
             u16 to = wk->paletteFadeTo[i];
-            u8 fr, fg, fb, tr, tg, tb;
+            u8 fr, fg, fb, trainer, tg, tb;
             u8 r, g, b;
 
             fg = (from & 0x3e0) >> 5;
@@ -1128,8 +1128,8 @@ void WorldTournamentDownloadUtil_AnimatePalette(TDownloadWork *wk) {
             fb = (from & 0x7c00) >> 10;
             tb = (to & 0x7c00) >> 10;
             b = fb + ((tb - fb) * ratio >> 12);
-            tr = to & 0x1f;
-            r = fr + ((tr - fr) * ratio >> 12);
+            trainer = to & 0x1f;
+            r = fr + ((trainer - fr) * ratio >> 12);
             tg = (to & 0x3e0) >> 5;
             g = fg + ((tg - fg) * ratio >> 12);
             wk->paletteFadeWork[i] = GX_RGB(r, g, b);

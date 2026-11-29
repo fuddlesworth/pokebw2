@@ -334,7 +334,7 @@ void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *p_work, TournamentEntr
     init.heapId = p_work->heapId;
     init.data[0].region = region;
     init.data[0].mask = LIVEBATTLEMATCH_VERSION_MASK;
-    init.dataNum = 1;
+    init.dataNumber = 1;
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
     if (!(p_work->p_delivery == NULL)) {
         GFL_DebugAssertFail("", 0, "p_wk->p_delivery == NULL");

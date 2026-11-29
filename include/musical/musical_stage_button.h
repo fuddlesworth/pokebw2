@@ -22,7 +22,7 @@ struct StaActButton {
     // Whether a prop was touched and its use not yet started
     BOOL pressed;
     u32 selected;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     // The button's, the prop's and the touch effect's resources
     u32 palettes[3];
     u32 chars[3];

@@ -52,8 +52,8 @@ struct PartySelectList {
     FieldMsgBG *messageBGSystem;
     MsgData *msgData;
     ListMenuUI *list;
-    FieldMsgWin *infoWin;
-    MoneyWin *moneyWin;
+    FieldMsgWin *infoWindow;
+    MoneyWin *moneyWindow;
     Font *font;
     int cursor;
     u8 state;
@@ -517,31 +517,31 @@ static void PartySelectList_RowColorCallback(BmpMenuList *list, s32 value, u8 y)
 }
 
 static void PartySelectList_CreateMessageWindow(PartySelectList *psl) {
-    psl->infoWin = MessageBGPrinter_CreateBottomSystemWindow(psl->messageBGSystem, psl->msgData);
+    psl->infoWindow = MessageBGPrinter_CreateBottomSystemWindow(psl->messageBGSystem, psl->msgData);
 }
 
 static void PartySelectList_FreeMessageWindow(PartySelectList *psl) {
-    MessageBGPrinter_DeleteSystemWindow(psl->infoWin);
+    MessageBGPrinter_DeleteSystemWindow(psl->infoWindow);
 }
 
 static void PartySelectList_PrintMessage(PartySelectList *psl, u32 messageId) {
-    MessageBGPrinter_SystemWindowPrintMessage(psl->infoWin, 0, 0, messageId);
+    MessageBGPrinter_SystemWindowPrintMessage(psl->infoWindow, 0, 0, messageId);
 }
 
 static BOOL PartySelectList_IsMessageDone(PartySelectList *psl) {
-    return MessageBGPrinter_SystemWindowMain(psl->infoWin);
+    return MessageBGPrinter_SystemWindowMain(psl->infoWindow);
 }
 
 static void PartySelectList_CreatePreviewWindow(PartySelectList *psl) {
-    if (psl->moneyWin == NULL) {
-        psl->moneyWin = FieldMessageBG_CreateMoneyWindow(psl->messageBGSystem, psl->msgData, 1, 2, 30, 6);
+    if (psl->moneyWindow == NULL) {
+        psl->moneyWindow = FieldMessageBG_CreateMoneyWindow(psl->messageBGSystem, psl->msgData, 1, 2, 30, 6);
     }
 }
 
 static void PartySelectList_FreePreviewWindow(PartySelectList *psl) {
-    if (psl->moneyWin != NULL) {
-        MessageBGPrinter_DeleteMessageWindow(psl->moneyWin);
-        psl->moneyWin = NULL;
+    if (psl->moneyWindow != NULL) {
+        MessageBGPrinter_DeleteMessageWindow(psl->moneyWindow);
+        psl->moneyWindow = NULL;
     }
 }
 
@@ -552,7 +552,7 @@ static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokeParty *pa
     int i;
 
     PartySelectList_CreatePreviewWindow(psl);
-    MessageBGPrinter_ClearMessageWindow(psl->moneyWin);
+    MessageBGPrinter_ClearMessageWindow(psl->moneyWindow);
     text = GFL_StringBufCreate(64, psl->heapId);
     format = GFL_StringBufCreate(64, psl->heapId);
     count = PokemonParty_GetPkmCount(party);
@@ -573,16 +573,17 @@ static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokeParty *pa
             WordSetNumber(psl->wordSet, 0, level, 3, NUMBER_PAD_NONE, TRUE);
             GFL_WordSetFormatStringBuffer(psl->wordSet, text, format);
             offset = i * 40;
-            MessageBGPrinter_MessageWindowPrintStringColorFont(psl->moneyWin, offset, 32, text, 0x440, psl->font);
+            MessageBGPrinter_MessageWindowPrintStringColorFont(psl->moneyWindow, offset, 32, text, 0x440, psl->font);
             if (sex != GENDER_UNKNOWN) {
                 if ((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && showSex == 0) {
                     continue;
                 }
                 // The male and the female sign
                 if (sex == GENDER_MALE) {
-                    MessageBGPrinter_MessageWindowPrintMessage(psl->moneyWin, offset + 31, 16, Bank0104_Text_Empty);
+                    MessageBGPrinter_MessageWindowPrintMessage(psl->moneyWindow, offset + 31, 16, Bank0104_Text_Empty);
                 } else {
-                    MessageBGPrinter_MessageWindowPrintMessage(psl->moneyWin, offset + 31, 16, Bank0104_Text_Empty_2);
+                    MessageBGPrinter_MessageWindowPrintMessage(psl->moneyWindow, offset + 31, 16,
+                                                               Bank0104_Text_Empty_2);
                 }
             }
         }

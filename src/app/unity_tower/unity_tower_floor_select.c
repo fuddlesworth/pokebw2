@@ -1148,7 +1148,7 @@ static void UnityTowerFloorSelect_PlaceVisitors(UnityTowerFloorSelectWork *wk) {
 static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *wk, int pos) {
     s16 y;
     CellActor *actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_BAR];
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
     y = pos;
     if (y < 16) {
@@ -1156,9 +1156,9 @@ static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *wk, 
     } else if (y > 152) {
         y = 152;
     }
-    CellActor_GetSurfacePosition(actor, &actorPos, 0);
-    actorPos.y = y;
-    CellActor_SetSurfacePosition(actor, &actorPos, 0);
+    CellActor_GetSurfacePosition(actor, &actorPosition, 0);
+    actorPosition.y = y;
+    CellActor_SetSurfacePosition(actor, &actorPosition, 0);
 }
 
 static void UnityTowerFloorSelect_SetCursorPosition(UnityTowerFloorSelectWork *wk, int y) {

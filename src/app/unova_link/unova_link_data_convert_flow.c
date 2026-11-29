@@ -306,13 +306,13 @@ void DataConvert_SequenceMenu(KeySystemSequence *seq, int *state, void *work) {
         break;
     case MEMORY_MENU_STEP_INPUT:
         KeySystemList_Update(wk->list);
-        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWin)) {
+        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWindow)) {
             item = KeySystemList_GetCursor(wk->list);
             // Without the memory list, the third item is BACK
             if (!DataConvert_HasMemories(wk) && item == LINK_MENU_MEMORIES) {
                 item = LINK_MENU_BACK;
             }
-            KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, item + 80, KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, item + 80, KEY_SYSTEM_MESSAGE_PRINT);
         }
         if (KeySystemList_IsDecided(wk->list)) {
             wk->choice = KeySystemList_GetCursor(wk->list);
@@ -545,8 +545,8 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
             setup.palette = 14;
             setup.framePalette = 15;
             setup.frameChar = 1;
-            setup.msgIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
-            setup.msgIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
+            setup.messageIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
+            setup.messageIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
             setup.count = KEY_SYSTEM_YES_NO_COUNT;
             setup.cancelable = TRUE;
             setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
@@ -834,8 +834,8 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *w
             setup.palette = 14;
             setup.framePalette = 15;
             setup.frameChar = 1;
-            setup.msgIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
-            setup.msgIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
+            setup.messageIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
+            setup.messageIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
             setup.count = KEY_SYSTEM_YES_NO_COUNT;
             setup.cancelable = TRUE;
             setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
@@ -1369,7 +1369,7 @@ static void DataConvert_MenuSceneInit(void *work, HeapID heapId) {
     KeySystemListSetup setup;
     int i;
 
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MemoryLink_2,
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MemoryLink_2,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
@@ -1402,7 +1402,7 @@ static void DataConvert_MenuSceneInit(void *work, HeapID heapId) {
     }
     wk->list = KeySystemList_Create(&setup, heapId);
     KeySystem_CreateInfoWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, setup.cursor + 80, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, setup.cursor + 80, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL DataConvert_MenuSceneMain(void *work) {
@@ -1411,8 +1411,8 @@ static BOOL DataConvert_MenuSceneMain(void *work) {
     BOOL listDone;
 
     // The title isn't waited for
-    KeySystemMessageWindow_IsDone(wk->titleWin);
-    infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    KeySystemMessageWindow_IsDone(wk->titleWindow);
+    infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     listDone = KeySystemList_IsPrinted(wk->list);
     if (infoDone && listDone) {
         GFL_BGSystemQueueScriptLoad(0);
@@ -1428,7 +1428,7 @@ static void DataConvert_MenuSceneExit(void *work) {
 
     KeySystemList_Free(wk->list);
     wk->list = NULL;
-    KeySystemMessageWindow_Clear(wk->titleWin);
+    KeySystemMessageWindow_Clear(wk->titleWindow);
     KeySystem_FreeInfoWindow(wk);
     GFL_BGSystemQueueScriptLoad(0);
     GFL_BGSystemQueueScriptLoad(1);
@@ -1499,14 +1499,14 @@ static void DataConvert_WifiSceneInit(void *work, HeapID heapId) {
     KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
     KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
     KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MemoryLink_2,
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MemoryLink_2,
                                         KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL DataConvert_WifiSceneMain(void *work) {
     KeySystemWork *wk = work;
     BOOL messageDone = KeySystemMessageWindow_IsDone(wk->msgWin);
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
 
     if (messageDone && titleDone) {
         GFL_BGSystemQueueScriptLoad(0);
@@ -1523,7 +1523,7 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
     KeySystemScrollListSetup setup;
     int i;
 
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MemoryList_2,
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MemoryList_2,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemScrollListSetup));
     setup.msgData = wk->msgData;
@@ -1532,7 +1532,7 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
     setup.arrowDown = KeySystemCellActor_Create(&wk->cellActor, KEY_SYSTEM_ACTOR_SCROLL_DOWN, heapId);
     for (i = 0; i < MEMORY_COUNT; i++) {
         if (DataConvert_IsMemoryOpen(wk, i)) {
-            setup.msgIds[setup.count] = i + KeySystem_Text_TripleTeam;
+            setup.messageIds[setup.count] = i + KeySystem_Text_TripleTeam;
             setup.values[setup.count] = i;
             if (DataConvert_IsMemorySeen(wk, i)) {
                 setup.icons[setup.count] =
@@ -1541,7 +1541,7 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
             setup.count++;
         }
     }
-    setup.msgIds[setup.count] = KeySystem_Text_Back_4;
+    setup.messageIds[setup.count] = KeySystem_Text_Back_4;
     setup.values[setup.count] = MEMORY_LIST_BACK;
     setup.icons[setup.count] = NULL;
     setup.count++;
@@ -1562,7 +1562,7 @@ static void DataConvert_MemoryListSceneInit(void *work, HeapID heapId) {
 static BOOL DataConvert_MemoryListSceneMain(void *work) {
     KeySystemWork *wk = work;
     BOOL started = KeySystemScrollList_Start(wk->scrollList);
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
 
     // The list is shown two frames after it is drawn
     if (started && titleDone && wk->timer++ > 1) {

@@ -47,7 +47,7 @@ struct PdwAccMessage {
     BmpWin *idWindow;
     BmpWin *idLabelWindow;
     BmpWin *msgWin;
-    BmpWin *infoWin;
+    BmpWin *infoWindow;
     BmpWin *wins[PDW_ACCOUNT_MESSAGE_WIN_MAX];
     PrintStream *printStream;
     u32 unk84;
@@ -74,7 +74,7 @@ static void PdwAccMessage_DeleteButtons(PdwAccMessage *msg) {
     }
 }
 
-PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 msgFile) {
+PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 messageFile) {
     PdwAccMessage *msg = GFL_HeapAllocate(heapId, sizeof(PdwAccMessage), TRUE, "pdwacc_message.c", 153);
 
     msg->heapId = heapId;
@@ -85,7 +85,7 @@ PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 msgFile) {
     msg->stringBuf = GFL_StringBufCreate(400, msg->heapId);
     msg->tmpBuf = GFL_StringBufCreate(400, msg->heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, msgFile, msg->heapId);
+    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, msg->heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(msg->heapId);
     msg->menuResource = AppTaskMenuResource_Create(5, 9, msg->font, msg->printQueue, msg->heapId);
     msg->idFrameChars = LoadCursorImageEndOfHeap(1, 12, 0, msg->heapId);
@@ -133,8 +133,8 @@ void PdwAccMessage_Free(PdwAccMessage *msg) {
     if (msg->msgWin != NULL) {
         BmpWindow_Free(msg->msgWin);
     }
-    if (msg->infoWin != NULL) {
-        BmpWindow_Free(msg->infoWin);
+    if (msg->infoWindow != NULL) {
+        BmpWindow_Free(msg->infoWindow);
     }
     for (i = 0; i < PDW_ACCOUNT_MESSAGE_WIN_MAX; i++) {
         if (msg->wins[i] != NULL) {
@@ -243,10 +243,10 @@ void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 msgId) {
     BmpWin *win;
 
     GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuf);
-    if (msg->infoWin == NULL) {
-        msg->infoWin = BmpWindow_CreateDynamic(6, 1, 3, 30, 16, 11, TRUE);
+    if (msg->infoWindow == NULL) {
+        msg->infoWindow = BmpWindow_CreateDynamic(6, 1, 3, 30, 16, 11, TRUE);
     }
-    win = msg->infoWin;
+    win = msg->infoWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), 0, 0, msg->stringBuf, msg->font);
@@ -257,8 +257,8 @@ void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 msgId) {
 }
 
 void PdwAccMessage_ClearInfo(PdwAccMessage *msg) {
-    BmpWindow_ClearFrame(msg->infoWin, 2);
-    BmpWindow_ClearScreen(msg->infoWin);
+    BmpWindow_ClearFrame(msg->infoWindow, 2);
+    BmpWindow_ClearScreen(msg->infoWindow);
     GFL_BGSystemQueueScriptLoad(6);
 }
 

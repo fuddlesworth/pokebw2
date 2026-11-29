@@ -403,7 +403,7 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
         value = data.battleStyle;
         break;
     case TRAINER_PARAM_POKEMON_COUNT:
-        value = data.pokeCount;
+        value = data.pokemonCount;
         break;
     case TRAINER_PARAM_ITEM_1:
     case TRAINER_PARAM_ITEM_2:
@@ -646,7 +646,7 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
     case 0: {
         TrainerPokemon *poke = pokes;
 
-        for (i = 0; i < data->pokeCount; i++) {
+        for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
@@ -668,7 +668,7 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
     case PARTY_MOVES: {
         TrainerPokemonMoves *poke = pokes;
 
-        for (i = 0; i < data->pokeCount; i++) {
+        for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
@@ -694,7 +694,7 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
     case PARTY_ITEMS: {
         TrainerPokemonItem *poke = pokes;
 
-        for (i = 0; i < data->pokeCount; i++) {
+        for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
@@ -718,7 +718,7 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
     case PARTY_MOVES | PARTY_ITEMS: {
         TrainerPokemonItemMoves *poke = pokes;
 
-        for (i = 0; i < data->pokeCount; i++) {
+        for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif

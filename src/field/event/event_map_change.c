@@ -1377,11 +1377,11 @@ void EventEntralinkWarp_CreateReturnLocation(ZoneSpawnInfo *spawn, Field *field)
 
         CreateZoneChangeData(spawn, Field_GetPlayerStateZoneID(field), WARP_DIRECTION_DOWN, pos->x, pos->y, pos->z);
     } else {
-        RailPosition railPos;
+        RailPosition railPosition;
 
-        FieldPlayer_GetNoGridNextRailLocation(player, &railPos);
-        CreateZoneChangeDataRail(spawn, Field_GetPlayerStateZoneID(field), WARP_DIRECTION_DOWN, railPos.componentId,
-                                 railPos.positionFront, railPos.positionSide);
+        FieldPlayer_GetNoGridNextRailLocation(player, &railPosition);
+        CreateZoneChangeDataRail(spawn, Field_GetPlayerStateZoneID(field), WARP_DIRECTION_DOWN,
+                                 railPosition.componentId, railPosition.positionFront, railPosition.positionSide);
     }
 }
 

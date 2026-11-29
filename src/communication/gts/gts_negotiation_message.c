@@ -55,7 +55,7 @@ struct GtsNegotiationMessage {
     BmpWin *messageWin;
     BmpWin *unk34;
     BmpWin *labels[GTS_NEGOTIATION_LABEL_COUNT];
-    BmpWin *titleWin;
+    BmpWin *titleWindow;
     BmpWin *friendWins[GTS_NEGOTIATION_LIST_ROWS];
     // The partner's windows
     BmpWin *locationWindow;
@@ -63,7 +63,7 @@ struct GtsNegotiationMessage {
     BmpWin *tradesLabelWindow;
     BmpWin *tradesWindow;
     BmpWin *headingWindow;
-    BmpWin *nameWin;
+    BmpWin *nameWindow;
     PrintStream *stream;
     TCBExManager *tcbManager;
     PrintQueue *printQueue;
@@ -176,8 +176,8 @@ void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg) {
     if (msg->locationWindow != NULL) {
         BmpWindow_Free(msg->locationWindow);
     }
-    if (msg->nameWin != NULL) {
-        BmpWindow_Free(msg->nameWin);
+    if (msg->nameWindow != NULL) {
+        BmpWindow_Free(msg->nameWindow);
     }
     if (msg->tradesWindow != NULL) {
         BmpWindow_Free(msg->tradesWindow);
@@ -194,8 +194,8 @@ void GtsNegotiationMessage_Free(GtsNegotiationMessage *msg) {
     if (msg->unk34 != NULL) {
         BmpWindow_Free(msg->unk34);
     }
-    if (msg->titleWin != NULL) {
-        BmpWindow_Free(msg->titleWin);
+    if (msg->titleWindow != NULL) {
+        BmpWindow_Free(msg->titleWindow);
     }
     for (i = 0; i < GTS_NEGOTIATION_LABEL_COUNT; i++) {
         if (msg->labels[i] != NULL) {
@@ -674,10 +674,10 @@ void GtsNegotiationMessage_PrintTitle(GtsNegotiationMessage *msg, u32 messageNum
     BmpWin *window;
 
     GFL_MessageDataLoadStringBuffer(msg->msgData, messageNumber, msg->stringBuffer);
-    if (msg->titleWin == NULL) {
-        msg->titleWin = BmpWindow_CreateDynamic(1, 0, 0, 14, 2, 11, TRUE);
+    if (msg->titleWindow == NULL) {
+        msg->titleWindow = BmpWindow_CreateDynamic(1, 0, 0, 14, 2, 11, TRUE);
     }
-    window = msg->titleWin;
+    window = msg->titleWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
@@ -759,10 +759,10 @@ void GtsNegotiationMessage_PrintPartnerName(GtsNegotiationMessage *msg, PlayerIn
     copyVarForText(msg->wordSet, 0, partner);
     GFL_MessageDataLoadStringBuffer(msg->msgData, GtsNegotiation_Text_Empty_5, msg->formatStringBuffer);
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, msg->formatStringBuffer);
-    if (msg->nameWin == NULL) {
-        msg->nameWin = BmpWindow_CreateDynamic(1, 11, 10, 10, 3, 11, TRUE);
+    if (msg->nameWindow == NULL) {
+        msg->nameWindow = BmpWindow_CreateDynamic(1, 11, 10, 10, 3, 11, TRUE);
     }
-    window = msg->nameWin;
+    window = msg->nameWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
@@ -782,12 +782,12 @@ void GtsNegotiationMessage_ShowPartner(GtsNegotiationMessage *msg, PlayerInfo *p
 void GtsNegotiationMessage_Reset(GtsNegotiationMessage *msg) {
     int i;
 
-    if (msg->titleWin != NULL) {
-        BmpWindow_ClearFrame(msg->titleWin, WINFRAME_TRANSFER_NONE);
-        BmpWindow_ClearScreen(msg->titleWin);
+    if (msg->titleWindow != NULL) {
+        BmpWindow_ClearFrame(msg->titleWindow, WINFRAME_TRANSFER_NONE);
+        BmpWindow_ClearScreen(msg->titleWindow);
         GFL_BGSystemQueueScriptLoad(1);
-        BmpWindow_Free(msg->titleWin);
-        msg->titleWin = NULL;
+        BmpWindow_Free(msg->titleWindow);
+        msg->titleWindow = NULL;
     }
     if (msg->cancelButton != NULL) {
         AppTaskMenuWindow_Free(msg->cancelButton);

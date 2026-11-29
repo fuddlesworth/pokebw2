@@ -45,7 +45,7 @@ struct MusShotPhoto {
     StaActLightSys *lightSystem;
     StaActLight *lights[4];
     BmpWin *dateWindow;
-    BmpWin *titleWin;
+    BmpWin *titleWindow;
     Font *dateFont;
     Font *titleFont;
 };
@@ -148,7 +148,7 @@ void MusicalShotPhoto_Delete(MusShotPhoto *photo) {
     StagePokemon_TermSystem(photo->staPokemon);
     MusicalPokemonDraw_TermSystem(photo->pokemonDraw);
     MusicalItemDraw_TermSystem(photo->itemDraw);
-    BmpWindow_Free(photo->titleWin);
+    BmpWindow_Free(photo->titleWindow);
     BmpWindow_Free(photo->dateWindow);
     GFL_FontFree(photo->titleFont);
     GFL_FontFree(photo->dateFont);
@@ -318,9 +318,9 @@ static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
     StrBuf *title;
 
     photo->dateWindow = BmpWindow_CreateDynamic(1, 24, 22, 8, 2, 10, TRUE);
-    photo->titleWin = BmpWindow_CreateDynamic(1, 1, 1, 30, 2, 10, TRUE);
+    photo->titleWindow = BmpWindow_CreateDynamic(1, 1, 1, 30, 2, 10, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(photo->dateWindow), 0);
-    GFL_BitmapFill(BmpWindow_GetBitmap(photo->titleWin), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(photo->titleWindow), 0);
     photo->dateFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, photo->heapId);
     photo->titleFont = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, photo->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x140, 0x20, photo->heapId);
@@ -342,13 +342,13 @@ static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
 
     title = GFL_StringBufCreate(0x25, photo->heapId);
     GFL_StringBufLoadString(title, photo->shot->title);
-    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(photo->titleWin), 0, 0, title, photo->titleFont,
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(photo->titleWindow), 0, 0, title, photo->titleFont,
                                    PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(title);
     BmpWindow_FlushChar(photo->dateWindow);
     BmpWindow_FlushMap(photo->dateWindow);
-    BmpWindow_FlushChar(photo->titleWin);
-    BmpWindow_FlushMap(photo->titleWin);
+    BmpWindow_FlushChar(photo->titleWindow);
+    BmpWindow_FlushMap(photo->titleWindow);
     GFL_BGSystemLoadScript(1);
 }
 

@@ -406,17 +406,17 @@ static void Monolith_CreateActors(MonolithWork *wk) {
     setup.charCount = 96;
     setup.cellAnimCount = 64;
     CellActorSystem_Create(&setup, &sMonolithVRAMConfig, HEAPID_MONOLITH);
-    wk->clactUnit = CellActorUnit_Create(96, 0, HEAPID_MONOLITH);
-    CellActorUnit_UseSystemRenderer(wk->clactUnit);
+    wk->cellActorUnit = CellActorUnit_Create(96, 0, HEAPID_MONOLITH);
+    CellActorUnit_UseSystemRenderer(wk->cellActorUnit);
     wk->paletteSlots = ActorTool_CreatePaletteSlots(HEAPID_MONOLITH, 16, 16);
-    wk->bmpOam = BmpOam_Init(HEAPID_MONOLITH, wk->clactUnit);
+    wk->bmpOam = BmpOam_Init(HEAPID_MONOLITH, wk->cellActorUnit);
 }
 
 static void Monolith_FreeActors(MonolithWork *wk) {
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, FALSE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
     BmpOam_Exit(wk->bmpOam);
-    CellActorUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
     CellActorSystem_Delete();
     ActorTool_DeletePaletteSlots(wk->paletteSlots);
 }

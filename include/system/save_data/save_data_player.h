@@ -10,7 +10,7 @@
 typedef struct {
     u16 zoneId;
     VecFx32 pos;
-    RailPosition railPos;
+    RailPosition railPosition;
     s16 rotation;
     u8 isRail;
     u8 exState;

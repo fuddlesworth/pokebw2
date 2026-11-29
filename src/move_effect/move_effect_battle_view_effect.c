@@ -70,7 +70,7 @@ struct BtlvEffect {
     BattleViewEffectTaskCallback taskCallbacks[BATTLE_VIEW_EFFECT_TASK_MAX]; // 0x088
     u32 taskGroups[BATTLE_VIEW_EFFECT_TASK_MAX];                             // 0x108
     VM *effectVM;                                                            // 0x188
-    PaletteFade *palFade;                                                    // 0x18c
+    PaletteFade *paletteFade;                                                // 0x18c
     BtlvMcss *multiCellSprite;                                               // 0x190
     BtlvStage *stage;                                                        // 0x194
     BtlvField *field;                                                        // 0x198
@@ -122,7 +122,7 @@ typedef struct {
     u32 padding0; // 0x00  never accessed
     u32 atkPosition;
     u32 defPosition;
-    u32 effNo;
+    u32 effectNumber;
     BattleViewEffectVMParam *param; // freed by BattleViewEffect_DelayedMoveTaskEnd
 } BattleViewEffectQueued;
 
@@ -296,12 +296,12 @@ void BattleViewEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId) {
     sBattleViewEffect->tcbManager =
         GFL_TCBManagerCreate(BATTLE_VIEW_EFFECT_TASK_MAX, sBattleViewEffect->tcbManagerBuffer);
     sBattleViewEffect->effectVM = BattleViewEffectVM_Create(sBattleViewEffect->tcbManager, heapId);
-    sBattleViewEffect->palFade = PaletteFade_Create(heapId);
-    PaletteFade_SetTransferAll(sBattleViewEffect->palFade, TRUE);
-    PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_BG, 0x200, heapId);
-    PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_BG, 0x1e0, heapId);
-    PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, heapId);
-    PaletteFade_AllocBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_OBJ, 0x1e0, heapId);
+    sBattleViewEffect->paletteFade = PaletteFade_Create(heapId);
+    PaletteFade_SetTransferAll(sBattleViewEffect->paletteFade, TRUE);
+    PaletteFade_AllocBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_MAIN_BG, 0x200, heapId);
+    PaletteFade_AllocBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_SUB_BG, 0x1e0, heapId);
+    PaletteFade_AllocBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, heapId);
+    PaletteFade_AllocBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0x1e0, heapId);
     sBattleViewEffect->multiCellSprite =
         BattleViewMultiCellSprite_Create(setup->battleStyle, sBattleViewEffect->tcbManager, heapId);
     if (BattleViewEffect_GetStudioMode(setup->mainModule) == BTL_STUDIO_MODE_PLAYBACK) {
@@ -373,11 +373,11 @@ void BattleViewEffect_Exit(void) {
     if (sBattleViewEffect != NULL) {
         PokemonVoice_FreeMulti();
         BattleViewEffect_EndAllTasks();
-        PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_BG);
-        PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_BG);
-        PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_MAIN_OBJ);
-        PaletteFade_FreeBuffer(sBattleViewEffect->palFade, PALFADE_BUFFER_SUB_OBJ);
-        PaletteFade_Free(sBattleViewEffect->palFade);
+        PaletteFade_FreeBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_MAIN_BG);
+        PaletteFade_FreeBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_SUB_BG);
+        PaletteFade_FreeBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
+        PaletteFade_FreeBuffer(sBattleViewEffect->paletteFade, PALFADE_BUFFER_SUB_OBJ);
+        PaletteFade_Free(sBattleViewEffect->paletteFade);
         BattleViewMultiCellSprite_Delete(sBattleViewEffect->multiCellSprite);
         BattleViewStage_Delete(sBattleViewEffect->stage);
         BattleViewField_Delete(sBattleViewEffect->field);
@@ -421,9 +421,9 @@ void BattleViewEffect_Main(void) {
     }
 }
 
-void BattleViewEffect_Start(u32 effNo) {
+void BattleViewEffect_Start(u32 effectNumber) {
     if (!BattleViewEffect_IsBusy()) {
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, 0xff, 0xff, effNo, NULL);
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, 0xff, 0xff, effectNumber, NULL);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued = GFL_HeapAllocate(HEAPID_TAIL(sBattleViewEffect->heapId),
@@ -431,16 +431,16 @@ void BattleViewEffect_Start(u32 effNo) {
 
         queued->atkPosition = 0xff;
         queued->defPosition = 0xff;
-        queued->effNo = effNo;
+        queued->effectNumber = effectNumber;
         BattleViewEffect_AddTask(
             GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
             BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     }
 }
 
-void BattleViewEffect_StartPosition(u32 pos, u32 effNo) {
+void BattleViewEffect_StartPosition(u32 pos, u32 effectNumber) {
     if (!BattleViewEffect_IsBusy()) {
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, pos, 0xff, effNo, NULL);
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, pos, 0xff, effectNumber, NULL);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued =
@@ -448,16 +448,16 @@ void BattleViewEffect_StartPosition(u32 pos, u32 effNo) {
 
         queued->atkPosition = pos;
         queued->defPosition = 0xff;
-        queued->effNo = effNo;
+        queued->effectNumber = effectNumber;
         BattleViewEffect_AddTask(
             GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
             BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     }
 }
 
-void BattleViewEffect_StartAtkDef(u32 atkPosition, u32 defPosition, u32 effNo) {
+void BattleViewEffect_StartAtkDef(u32 atkPosition, u32 defPosition, u32 effectNumber) {
     if (!BattleViewEffect_IsBusy()) {
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, atkPosition, defPosition, effNo, NULL);
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, atkPosition, defPosition, effectNumber, NULL);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued =
@@ -465,7 +465,7 @@ void BattleViewEffect_StartAtkDef(u32 atkPosition, u32 defPosition, u32 effNo) {
 
         queued->atkPosition = atkPosition;
         queued->defPosition = defPosition;
-        queued->effNo = effNo;
+        queued->effectNumber = effectNumber;
         BattleViewEffect_AddTask(
             GFL_TCBManagerAddTask(sBattleViewEffect->tcbManager, BattleViewEffect_DelayedMoveTask, queued, 0),
             BattleViewEffect_DelayedMoveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
@@ -480,8 +480,8 @@ void BattleViewEffect_StartMove(const BattleViewMoveEffectParam *param) {
         vmParam.target = param->target;
         vmParam.variant = param->variant;
         vmParam.param2 = param->effectParam2;
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, param->attackerPosition, param->targetPos, param->move,
-                                 &vmParam);
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, param->attackerPosition, param->targetPosition,
+                                 param->move, &vmParam);
         sBattleViewEffect->executing = TRUE;
     } else {
         BattleViewEffectQueued *queued =
@@ -490,8 +490,8 @@ void BattleViewEffect_StartMove(const BattleViewMoveEffectParam *param) {
         queued->param =
             GFL_HeapAllocate(sBattleViewEffect->heapId, sizeof(BattleViewEffectVMParam), TRUE, "btlv_effect.c", 0x2dd);
         queued->atkPosition = param->attackerPosition;
-        queued->defPosition = param->targetPos;
-        queued->effNo = param->move;
+        queued->defPosition = param->targetPosition;
+        queued->effectNumber = param->move;
         queued->param->target = param->target;
         queued->param->variant = param->variant;
         queued->param->param2 = param->effectParam2;
@@ -802,7 +802,7 @@ void BattleViewEffect_StartPaletteFade(u32 target, u8 evy, u8 targetEvy, u8 wait
         BattleViewField_StartPaletteFade(sBattleViewEffect->field, evy, targetEvy, wait, color);
     }
     if (target == BATTLE_VIEW_EFFECT_FADE_PALETTES || target == BATTLE_VIEW_EFFECT_FADE_ALL) {
-        PaletteFade_StartFade(sBattleViewEffect->palFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xff00, wait, evy, targetEvy,
+        PaletteFade_StartFade(sBattleViewEffect->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xff00, wait, evy, targetEvy,
                               color, sBattleViewEffect->tcbManager);
     }
 }
@@ -821,7 +821,7 @@ BOOL BattleViewEffect_IsPaletteFading(u32 target) {
         field = BattleViewField_IsPaletteFading(sBattleViewEffect->field);
     }
     if (target == BATTLE_VIEW_EFFECT_FADE_PALETTES || target == BATTLE_VIEW_EFFECT_FADE_ALL) {
-        palette = PaletteFade_GetActiveMask(sBattleViewEffect->palFade) != 0;
+        palette = PaletteFade_GetActiveMask(sBattleViewEffect->paletteFade) != 0;
     }
     if (stage == TRUE || field == TRUE || palette == TRUE) {
         return TRUE;
@@ -973,7 +973,7 @@ TCBManager *BattleViewEffect_GetTCBManager(void) {
 }
 
 PaletteFade *BattleViewEffect_GetPaletteFade(void) {
-    return sBattleViewEffect->palFade;
+    return sBattleViewEffect->paletteFade;
 }
 
 BtlvClact *BattleViewEffect_GetCellActor(void) {
@@ -1214,7 +1214,7 @@ static void BattleViewEffect_EndAllTasks(void) {
 
 static void BattleViewEffect_VBlankTask(TCB *tcb, void *data) {
     CellActorSystem_VBlank();
-    PaletteFade_Transfer(sBattleViewEffect->palFade);
+    PaletteFade_Transfer(sBattleViewEffect->paletteFade);
 }
 
 static void BattleViewEffect_BlinkTask(TCB *tcb, void *data) {
@@ -1375,7 +1375,7 @@ static void BattleViewEffect_DelayedMoveTask(TCB *tcb, void *data) {
     BattleViewEffectQueued *work = data;
 
     if (!BattleViewEffect_IsBusy()) {
-        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, work->atkPosition, work->defPosition, work->effNo,
+        BattleViewEffectVM_Start(sBattleViewEffect->effectVM, work->atkPosition, work->defPosition, work->effectNumber,
                                  work->param);
         sBattleViewEffect->executing = TRUE;
         BattleViewEffect_EndTask(tcb);

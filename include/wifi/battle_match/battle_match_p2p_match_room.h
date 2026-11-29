@@ -141,7 +141,7 @@ struct WIFI_MATCHROOM {
     MCR_MOVEOBJ *player;
     MCR_PCANM pcAnim;
     WIFI_2D_MAP_MAPSYS *mapSystem;
-    WIFI_2D_MAP_OBJSYS *objSys;
+    WIFI_2D_MAP_OBJSYS *objSystem;
     WIFI_2D_MAP_OBJDRAWSYS *objDrawSystem;
     WIFI_2D_MAP_SCROLL scroll;
     WIFI_2D_MAP_SCRDRAW *screenDraw;

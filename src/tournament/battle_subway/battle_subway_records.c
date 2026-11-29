@@ -629,11 +629,11 @@ static void BSubwayRecords_OnCursorTouch(void *work, int pos, int previousPositi
 
 static void BSubwayRecords_MoveCursorActor(BSubwayRecordsWork *wk, int pos) {
     const CursorMoveData *data = CursorMove_GetData(wk->cursor, pos);
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
-    actorPos.x = data->x;
-    actorPos.y = data->y;
-    CellActor_SetSurfacePosition(wk->actors[ACTOR_CURSOR], &actorPos, 0);
+    actorPosition.x = data->x;
+    actorPosition.y = data->y;
+    CellActor_SetSurfacePosition(wk->actors[ACTOR_CURSOR], &actorPosition, 0);
 }
 
 // Shows a record's name, place, message and numbers in the windows under the list, or clears them for a position past

@@ -144,7 +144,7 @@ void FieldCameraAnim_SetLoadDefaultsAnimation(FieldCamera *camera, u16 frames) {
                 anim->end.extraTranslation.z = 0;
                 target = &defaults.target;
             }
-            anim->end.targetPos = *target;
+            anim->end.targetPosition = *target;
             anim->frame = 0;
             anim->frames = frames;
             anim->flags.animateExtraTranslation = TRUE;
@@ -177,7 +177,7 @@ static void FieldCameraCalculation_EvCamera(FieldCamera *camera, void *arg) {
             camera->yaw = FieldCameraCalculation_LerpAngle(&start->yaw, &end->yaw, anim->frames, anim->frame);
         }
         if (anim->flags.animateTargetPosition) {
-            FieldCameraCalculation_LerpVector(&start->targetPos, &end->targetPos, anim->frames, anim->frame,
+            FieldCameraCalculation_LerpVector(&start->targetPosition, &end->targetPosition, anim->frames, anim->frame,
                                               &camera->target);
         }
         if (anim->flags.animateFOV) {

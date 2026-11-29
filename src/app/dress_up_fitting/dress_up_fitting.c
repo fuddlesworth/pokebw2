@@ -169,7 +169,7 @@ struct DressUpFittingWork {
     u16 demoFrame;
     u8 demoStage;
     u8 demoItem;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *buttons[2];
     CellActor *hand;
     // The palettes, characters and cells of the actors
@@ -197,7 +197,7 @@ struct DressUpFittingWork {
     MsgData *categoryMessage;
     Font *font;
     PrintQueue *printQueue;
-    BmpWin *bmpWin;
+    BmpWin *bmpWindow;
 };
 
 static void DressUpFitting_VBlank(TCB *tcb, void *data);
@@ -301,7 +301,7 @@ DressUpFittingWork *DressUpFitting_Create(MusicalDressUpParam *param, HeapID hea
     work->messageItemId = DRESS_UP_FITTING_MESSAGE_ID_NONE;
     work->bgScrollFrame = 0;
     work->carouselPosition = 0;
-    work->bmpWin = NULL;
+    work->bmpWindow = NULL;
     work->angleSpeed = 0;
     work->hoverPosition = DRESS_UP_FITTING_EQUIP_NONE;
     DressUpFitting_InitGraphics(work);
@@ -350,10 +350,10 @@ void DressUpFitting_Free(DressUpFittingWork *work) {
     for (i = 6; i <= 8; i++) {
         CellActorSystem_FreeCellAnims(work->cellActorResource[i]);
     }
-    if (work->bmpWin != NULL) {
-        BmpWindow_Free(work->bmpWin);
+    if (work->bmpWindow != NULL) {
+        BmpWindow_Free(work->bmpWindow);
     }
-    CellActorUnit_Delete(work->clactUnit);
+    CellActorUnit_Delete(work->cellActorUnit);
     CellActorSystem_Delete();
     DressUpFitting_FreeItems(work);
     MusicalPokemonDraw_DelPokemon(work->pokemonSystem, work->poke);
@@ -490,13 +490,13 @@ u32 DressUpFitting_Main(DressUpFittingWork *work) {
         } else if (work->messagePhase == FALSE) {
             work->messagePhase = TRUE;
             GFL_BGSystemFillScript(7, 0);
-            work->bmpWin = BmpWindow_CreateDynamic(7, 1, 19, 30, 4, 14, TRUE);
+            work->bmpWindow = BmpWindow_CreateDynamic(7, 1, 19, 30, 4, 14, TRUE);
             if (work->showDemo == FALSE) {
                 DressUpFitting_PrintPokemonName(work);
             } else {
                 DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_CanPullOutProps, NULL);
             }
-            BmpWindow_DrawFrame(work->bmpWin, WINFRAME_TRANSFER_VBLANK, 0x80, 12);
+            BmpWindow_DrawFrame(work->bmpWindow, WINFRAME_TRANSFER_VBLANK, 0x80, 12);
         }
     } else if (work->messagePhase == TRUE) {
         DressUpFitting_Trace(work, 2);
@@ -510,8 +510,8 @@ u32 DressUpFitting_Main(DressUpFittingWork *work) {
         GFL_BGSystemQueueScriptLoad(7);
         work->printing = FALSE;
         PrintQueue_Clear(work->printQueue);
-        BmpWindow_Free(work->bmpWin);
-        work->bmpWin = NULL;
+        BmpWindow_Free(work->bmpWindow);
+        work->bmpWindow = NULL;
         DressUpFitting_Trace(work, 6);
     } else if (work->messageSlide != 0) {
         DressUpFitting_Trace(work, work->messageSlide + 0x60);
@@ -531,7 +531,7 @@ u32 DressUpFitting_Main(DressUpFittingWork *work) {
     DressUpFitting_Trace(work, 10);
     if (work->printing == TRUE && PrintQueue_IsEmpty(work->printQueue) == TRUE) {
         work->printing = FALSE;
-        BmpWindow_Transfer(work->bmpWin);
+        BmpWindow_Transfer(work->bmpWindow);
         GFL_BGSystemSetBGPriority(4, 1);
         GFL_BGSystemSetBGPriority(5, 2);
         GFL_BGSystemSetBGPriority(6, 3);
@@ -748,7 +748,7 @@ static const BGSetup DRESS_UP_FITTING_BG6_SETUP = {
 };
 
 static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
-    CellActorSystemSetup clactSetup;
+    CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemDisableAllA();
     GFL_BGSystemDisableAllB();
@@ -784,14 +784,14 @@ static void DressUpFitting_InitGraphics(DressUpFittingWork *work) {
     DressUpFitting_InitBG(&DRESS_UP_FITTING_BG6_SETUP, 6);
     GFL_BGSystemSetBGEnabled(0, TRUE);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, 0xf, 4, 16);
-    clactSetup = gCellActorSystemSetupSplitScreens;
-    clactSetup.oamStartMain = 16;
-    clactSetup.oamCountMain = 112;
-    CellActorSystem_Create(&clactSetup, &DRESS_UP_FITTING_VRAM_CONFIG, work->heapId);
+    cellActorSetup = gCellActorSystemSetupSplitScreens;
+    cellActorSetup.oamStartMain = 16;
+    cellActorSetup.oamCountMain = 112;
+    CellActorSystem_Create(&cellActorSetup, &DRESS_UP_FITTING_VRAM_CONFIG, work->heapId);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    work->clactUnit = CellActorUnit_Create(24, 0, work->heapId);
-    CellActorUnit_UseSystemRenderer(work->clactUnit);
+    work->cellActorUnit = CellActorUnit_Create(24, 0, work->heapId);
+    CellActorUnit_UseSystemRenderer(work->cellActorUnit);
     {
         BillboardActorSceneSetup billboardActorSetup = { 0x200, 0xa0, { FX32_ONE, FX32_ONE, 0 },    0, 0, 0,
                                                          0,     0x3f, BILLBOARD_ACTOR_ORIGIN_CENTER };
@@ -831,19 +831,19 @@ static void DressUpFitting_LoadResources(DressUpFittingWork *work) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    work->buttons[0] = CellActor_Create(work->clactUnit, work->cellActorResource[3], work->cellActorResource[0],
+    work->buttons[0] = CellActor_Create(work->cellActorUnit, work->cellActorResource[3], work->cellActorResource[0],
                                         work->cellActorResource[6], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     setup.x = 224;
     setup.y = 224;
     setup.sequence = 1;
-    work->buttons[1] = CellActor_Create(work->clactUnit, work->cellActorResource[3], work->cellActorResource[0],
+    work->buttons[1] = CellActor_Create(work->cellActorUnit, work->cellActorResource[3], work->cellActorResource[0],
                                         work->cellActorResource[6], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = 2;
     setup.priority = 0;
     setup.bgPriority = 0;
-    work->hand = CellActor_Create(work->clactUnit, work->cellActorResource[3], work->cellActorResource[0],
+    work->hand = CellActor_Create(work->cellActorUnit, work->cellActorResource[3], work->cellActorResource[0],
                                   work->cellActorResource[6], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     CellActor_SetVisible(work->buttons[0], TRUE);
     CellActor_SetVisible(work->buttons[1], TRUE);
@@ -2428,7 +2428,7 @@ static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId,
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->dressMessage, messageId);
 
     PrintQueue_Clear(work->printQueue);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->bmpWin), 15);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->bmpWindow), 15);
     if (wordSet != NULL) {
         StrBuf *formatted = GFL_StringBufCreate(128, work->heapId);
 
@@ -2436,7 +2436,7 @@ static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId,
         GFL_StringBufFree(str);
         str = formatted;
     }
-    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->bmpWin), 2, 2, str, work->font,
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->bmpWindow), 2, 2, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
     work->printing = TRUE;
@@ -2521,7 +2521,7 @@ static void DressUpFitting_InitSparkles(DressUpFittingWork *work) {
         sparkle.priority = 0;
         sparkle.bgPriority = 0;
         work->sparkles[i] =
-            CellActor_Create(work->clactUnit, work->cellActorResource[2], work->cellActorResource[5],
+            CellActor_Create(work->cellActorUnit, work->cellActorResource[2], work->cellActorResource[5],
                              work->cellActorResource[8], &sparkle, CELL_ACTOR_SURFACE_SUB, work->heapId);
         CellActor_SetVisible(work->sparkles[i], TRUE);
         CellActor_SetAutoAnim(work->sparkles[i], TRUE);
@@ -2533,12 +2533,12 @@ static void DressUpFitting_InitSparkles(DressUpFittingWork *work) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 0;
-    work->okMark = CellActor_Create(work->clactUnit, work->cellActorResource[1], work->cellActorResource[4],
+    work->okMark = CellActor_Create(work->cellActorUnit, work->cellActorResource[1], work->cellActorResource[4],
                                     work->cellActorResource[7], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     CellActor_SetVisible(work->okMark, FALSE);
     CellActor_SetAutoAnim(work->okMark, TRUE);
     setup.sequence = 2;
-    work->touchEffect = CellActor_Create(work->clactUnit, work->cellActorResource[1], work->cellActorResource[4],
+    work->touchEffect = CellActor_Create(work->cellActorUnit, work->cellActorResource[1], work->cellActorResource[4],
                                          work->cellActorResource[7], &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
     CellActor_SetVisible(work->touchEffect, FALSE);
     CellActor_SetAutoAnim(work->touchEffect, TRUE);

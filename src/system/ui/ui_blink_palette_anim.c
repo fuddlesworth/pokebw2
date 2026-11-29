@@ -58,7 +58,7 @@ BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID 
     return anm;
 }
 
-void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPos, u32 endPosition) {
+void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileId, u32 startPosition, u32 endPosition) {
     NNSG2dPaletteData *palette;
     void *file;
     u16 *colors;
@@ -67,12 +67,12 @@ void BlinkPaletteAnim_SetPaletteBufferArc(BlinkPalAnm *anm, u32 arcId, u32 fileI
     anm->endColors = GFL_HeapAllocate(anm->heapId, anm->count * sizeof(u16), FALSE, "blink_palanm.c", 103);
     file = GFL_G2DIOReadNCLR(arcId, fileId, &palette, anm->heapId);
     colors = palette->pRawData;
-    MI_CpuCopy8(&colors[startPos], anm->startColors, anm->count * sizeof(u16));
+    MI_CpuCopy8(&colors[startPosition], anm->startColors, anm->count * sizeof(u16));
     MI_CpuCopy8(&colors[endPosition], anm->endColors, anm->count * sizeof(u16));
     GFL_HeapFree(file);
 }
 
-void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPos,
+void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u32 fileId, u32 startPosition,
                                               u32 endPosition) {
     NNSG2dPaletteData *palette;
     void *file;
@@ -82,7 +82,7 @@ void BlinkPaletteAnim_SetPaletteBufferArcTool(BlinkPalAnm *anm, ArcTool *arc, u3
     anm->endColors = GFL_HeapAllocate(anm->heapId, anm->count * sizeof(u16), FALSE, "blink_palanm.c", 134);
     file = GFL_G2DIOReadNCLRArc(arc, fileId, &palette, anm->heapId);
     colors = palette->pRawData;
-    MI_CpuCopy8(&colors[startPos], anm->startColors, anm->count * sizeof(u16));
+    MI_CpuCopy8(&colors[startPosition], anm->startColors, anm->count * sizeof(u16));
     MI_CpuCopy8(&colors[endPosition], anm->endColors, anm->count * sizeof(u16));
     GFL_HeapFree(file);
 }

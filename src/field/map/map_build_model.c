@@ -132,8 +132,8 @@ void FieldPropSystem_LoadArea(FieldPropSystem *system, u16 zoneId, AreaData *are
     FieldPropSystem_InstantiateResources(system, &system->resourceBank);
 }
 
-FieldPropResInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resId) {
-    u32 index = FieldPropSystem_ConvResourceIDToIndex(system, resId);
+FieldPropResInfo *FieldPropSystem_FindResourceInfo(FieldPropSystem *system, u32 resourceId) {
+    u32 index = FieldPropSystem_ConvResourceIDToIndex(system, resourceId);
     return FieldPropResourceBundle_GetResourceInfo(system->resourceBundle, index);
 }
 
@@ -141,10 +141,11 @@ FieldPropResInfo *FieldPropSystem_GetResourceInfo(FieldPropSystem *system, u32 i
     return FieldPropResourceBundle_GetResourceInfo(system->resourceBundle, index);
 }
 
-BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resId, VecFx32 *position, u32 *resourceIndex) {
+BOOL FieldPropSystem_CheckCreateDoorRequest(FieldPropSystem *system, u32 resourceId, VecFx32 *position,
+                                            u32 *resourceIndex) {
     FieldPropResInfo *info;
 
-    info = FieldPropSystem_FindResourceInfo(system, resId);
+    info = FieldPropSystem_FindResourceInfo(system, resourceId);
     if (info->doorResourceId == FIELD_PROP_DOOR_NONE) {
         return FALSE;
     }
@@ -158,15 +159,15 @@ s32 FieldPropSystem_InstantiateProps(FieldPropSystem *system, FieldChunk *chunk,
     FieldPropInstance instance;
     s32 i;
     s32 n;
-    u16 resId;
+    u16 resourceId;
 
     i = 0;
     n = 0;
     while (i < count) {
         FieldPropSystem_InstantiateFromInfo(system, chunk, &infos[i], n);
-        resId = infos[i].lowResourceId + (infos[i].highResourceId << 8);
-        if (FieldPropSystem_CheckCreateDoorRequest(system, resId, &instance.pos.position, &instance.resourceIndex) ==
-            TRUE) {
+        resourceId = infos[i].lowResourceId + (infos[i].highResourceId << 8);
+        if (FieldPropSystem_CheckCreateDoorRequest(system, resourceId, &instance.pos.position,
+                                                   &instance.resourceIndex) == TRUE) {
             instance.pos.rotationY = infos[i].rotationY;
             n++;
             instance.pos.position.x += infos[i].x;
@@ -187,10 +188,10 @@ void FieldPropSystem_UnlinkChunk(FieldPropSystem *system, FieldChunk *chunk) {
 void FieldPropSystem_InstantiateFromInfo(FieldPropSystem *system, FieldChunk *chunk,
                                          const struct FieldPropSourceInfo *info, u32 propIndex) {
     FieldPropInstance instance;
-    u16 resId;
+    u16 resourceId;
 
-    resId = info->lowResourceId + (info->highResourceId << 8);
-    instance.resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, resId);
+    resourceId = info->lowResourceId + (info->highResourceId << 8);
+    instance.resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, resourceId);
     VEC_Set(&instance.pos.position, info->x, info->y, -info->z);
     instance.pos.rotationY = info->rotationY;
     FieldPropSystem_LinkPropToChunk(system, chunk, &instance, propIndex);
@@ -282,7 +283,7 @@ void FieldPropSystem_BuildResourceIDLUT(FieldPropSystem *system, u32 defaultReso
     MI_CpuFill8(system->resourceIdToIndex, FIELD_PROP_RESOURCE_INFO_MAX, 0x200);
     for (i = 0; i < system->resourceInfoCount; i++) {
         info = FieldPropSystem_GetResourceInfo(system, i);
-        system->resourceIdToIndex[info->resId] = i;
+        system->resourceIdToIndex[info->resourceId] = i;
     }
     defaultIndex = system->resourceIdToIndex[defaultResourceId];
     for (j = 0; j < 0x200; j++) {
@@ -292,13 +293,13 @@ void FieldPropSystem_BuildResourceIDLUT(FieldPropSystem *system, u32 defaultReso
     }
 }
 
-u32 FieldPropSystem_ConvResourceIDToIndex(const FieldPropSystem *system, u32 resId) {
+u32 FieldPropSystem_ConvResourceIDToIndex(const FieldPropSystem *system, u32 resourceId) {
     u8 index;
 
-    if (resId >= 0x200) {
-        resId = 0;
+    if (resourceId >= 0x200) {
+        resourceId = 0;
     }
-    index = system->resourceIdToIndex[resId];
+    index = system->resourceIdToIndex[resourceId];
     if (index >= FIELD_PROP_RESOURCE_INFO_MAX || index >= system->resourceInfoCount) {
         index = 0;
     }
@@ -863,8 +864,8 @@ void FieldChunkPropHolder_SetVisible(FieldChunkPropHolder *holder, BOOL visible)
     }
 }
 
-void FieldChunkPropHolder_ChangeResourceID(FieldPropSystem *system, FieldChunkPropHolder *holder, u32 resId) {
-    holder->instance->resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, resId);
+void FieldChunkPropHolder_ChangeResourceID(FieldPropSystem *system, FieldChunkPropHolder *holder, u32 resourceId) {
+    holder->instance->resourceIndex = FieldPropSystem_ConvResourceIDToIndex(system, resourceId);
 }
 
 static inline BOOL FieldPropAreaBounds_Contains(const FieldPropAreaBounds *bounds, fx32 x, fx32 z) {

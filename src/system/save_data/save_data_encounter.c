@@ -23,9 +23,9 @@ void EncounterSave_Init(EncountSave *save) {
 }
 
 void EncounterSave_RerollSwarmLocation(SaveControl *save) {
-    EncountSave *encount = SaveControl_GetEncounterSave(save);
+    EncountSave *encounter = SaveControl_GetEncounterSave(save);
 
-    encount->swarmLocation = GFL_RandomLCAlt(ENCOUNTER_SAVE_SWARM_LOCATION_COUNT);
+    encounter->swarmLocation = GFL_RandomLCAlt(ENCOUNTER_SAVE_SWARM_LOCATION_COUNT);
 }
 
 u8 EncounterSave_GetSwarmLocation(EncountSave *save) {

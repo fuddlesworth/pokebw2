@@ -464,9 +464,9 @@ static GameEventReturnCode InfinityDungeonGimmick_LiftEvent(GameEvent *event, u3
             setup.targetCoords.pitch = 0x1758;
             setup.targetCoords.yaw = 0;
             setup.targetCoords.distance = 181 * FX32_ONE;
-            setup.targetCoords.targetPos.x = 106 * FX32_ONE;
-            setup.targetCoords.targetPos.y = 17 * FX32_ONE;
-            setup.targetCoords.targetPos.z = 28 * FX32_ONE;
+            setup.targetCoords.targetPosition.x = 106 * FX32_ONE;
+            setup.targetCoords.targetPosition.y = 17 * FX32_ONE;
+            setup.targetCoords.targetPosition.z = 28 * FX32_ONE;
             setup.flags.animateExtraTranslation = FALSE;
             setup.flags.animatePitch = TRUE;
             setup.flags.animateYaw = TRUE;

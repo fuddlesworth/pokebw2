@@ -48,7 +48,7 @@ FieldColorPostFX *Field_GetColorPostFX(Field *field);
 void Field_SetPlayerPositionPtr(Field *field, VecFx32 *position);
 // The money window that the scripts show on the field's message BG
 MoneyWin *Field_GetMoneyWindow(Field *field);
-void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWin);
+void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWindow);
 // The field's color post-FX (field_light.c), which recolors textures as they load: by a luminance table, or to the
 // colors of a flashback
 struct FieldColorPostFX {
@@ -169,7 +169,7 @@ void ShutdownFollowWork(GameData *gameData);
 void EvTime_Update(GameData *gameData);
 void FunfestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId);
 void FieldPlayer_GetNoGridNextRailLocation(FieldPlayer *player, RailPosition *pos);
-void EffectEncounter_SetEffectPaused(EncountSystem *encount, u32 paused);
+void EffectEncounter_SetEffectPaused(EncountSystem *encounter, u32 paused);
 
 // One of N's Pokémon, which createNPkm makes
 typedef struct {

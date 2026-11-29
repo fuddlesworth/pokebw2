@@ -185,7 +185,7 @@ typedef struct {
     PrintQueue *printQueue;
     TCB *vblankTask;
     u32 bgRequest;
-    G3DManager *g3dMgr;
+    G3DManager *g3dManager;
     u16 scene;
     // The box, then the three balls, as indices into objs
     u16 objIdx[POKEMON_SELECT_OBJ_COUNT];
@@ -220,7 +220,7 @@ typedef struct {
     u16 unk264;
     // The sub screen's BG palettes of the three Pokémon and of no choice, the one the fade started from and the shown
     // one
-    u16 bgPal[4][0x80];
+    u16 bgPalette[4][0x80];
     u16 bgPaletteFrom[0x80];
     u16 bgPaletteNow[0x80];
     BOOL bgPaletteActive;
@@ -588,18 +588,18 @@ static void PokemonSelect3D_Draw(PselWork *wk) {
         PokemonSelectObj *obj = &wk->objs[i];
 
         if (obj->draw) {
-            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(wk->g3dMgr, obj->actor), &obj->status);
+            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(wk->g3dManager, obj->actor), &obj->status);
         }
     }
 }
 
 static void PokemonSelect3D_Init(PselWork *wk) {
-    wk->g3dMgr = GFL_G3DManagerCreate(NELEMS(sPokemonSelectSceneResources), POKEMON_SELECT_OBJ_COUNT, wk->heapId);
+    wk->g3dManager = GFL_G3DManagerCreate(NELEMS(sPokemonSelectSceneResources), POKEMON_SELECT_OBJ_COUNT, wk->heapId);
     wk->objCount = 0;
 }
 
 static void PokemonSelect3D_Free(PselWork *wk) {
-    GFL_G3DManagerFree(wk->g3dMgr);
+    GFL_G3DManagerFree(wk->g3dManager);
 }
 
 static void PokemonSelect3D_Load(PselWork *wk) {
@@ -610,11 +610,11 @@ static void PokemonSelect3D_Load(PselWork *wk) {
     u16 count;
     G3DCamera *camera;
 
-    wk->scene = GFL_G3DManagerNewScene(wk->g3dMgr, &sPokemonSelectScene);
+    wk->scene = GFL_G3DManagerNewScene(wk->g3dManager, &sPokemonSelectScene);
     wk->objCount = POKEMON_SELECT_OBJ_COUNT;
     wk->objs = PokemonSelectObj_AllocAll(wk->heapId, wk->objCount);
     idx = 0;
-    first = GFL_G3DManagerGetSceneFirstActorIdx(wk->g3dMgr, wk->scene);
+    first = GFL_G3DManagerGetSceneFirstActorIdx(wk->g3dManager, wk->scene);
     for (i = 0; i < POKEMON_SELECT_OBJ_COUNT; i++) {
         PokemonSelectObj *obj;
 
@@ -629,7 +629,7 @@ static void PokemonSelect3D_Load(PselWork *wk) {
         }
         idx++;
     }
-    actor = GFL_G3DManagerGetActor(wk->g3dMgr, wk->objs[wk->objIdx[POKEMON_SELECT_OBJ_BOX]].actor);
+    actor = GFL_G3DManagerGetActor(wk->g3dManager, wk->objs[wk->objIdx[POKEMON_SELECT_OBJ_BOX]].actor);
     count = GFL_G3DActorGetAnimCount(actor);
     for (i = 0; i < count; i++) {
         GFL_G3DActorBindAnim(actor, i);
@@ -644,7 +644,7 @@ static void PokemonSelect3D_Load(PselWork *wk) {
 }
 
 static void PokemonSelect3D_Unload(PselWork *wk) {
-    GFL_G3DManagerDeleteScene(wk->g3dMgr, wk->scene);
+    GFL_G3DManagerDeleteScene(wk->g3dManager, wk->scene);
     PokemonSelectObj_FreeAll(wk->objs);
     wk->objCount = 0;
     GFL_G3DCurveFree(wk->cameraCurve);
@@ -652,7 +652,7 @@ static void PokemonSelect3D_Unload(PselWork *wk) {
 
 // Plays the box's animations and moves the camera along its curve
 static void PokemonSelect3D_UpdateIntro(PselWork *wk) {
-    G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dMgr, wk->objs[wk->objIdx[POKEMON_SELECT_OBJ_BOX]].actor);
+    G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dManager, wk->objs[wk->objIdx[POKEMON_SELECT_OBJ_BOX]].actor);
     u16 count = GFL_G3DActorGetAnimCount(actor);
     u16 i;
     // The ROM keeps this constant in .rodata though the code has its value, as a function's static does; which function
@@ -736,7 +736,7 @@ static void PokemonSelectCamera_UpdateDecide(PselWork *wk) {
 // Stops the animations of the ball that was picked and starts those of the new one
 static void PokemonSelectBall_Select(PselWork *wk, int ball) {
     if (wk->ball != POKEMON_SELECT_CHOICE_NONE && wk->ball != ball) {
-        G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dMgr, wk->objs[wk->objIdx[wk->ball + 1]].actor);
+        G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dManager, wk->objs[wk->objIdx[wk->ball + 1]].actor);
         u16 count = GFL_G3DActorGetAnimCount(actor);
         u16 i;
 
@@ -745,7 +745,7 @@ static void PokemonSelectBall_Select(PselWork *wk, int ball) {
         }
     }
     if (ball != POKEMON_SELECT_CHOICE_NONE && wk->ball != ball) {
-        G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dMgr, wk->objs[wk->objIdx[ball + 1]].actor);
+        G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dManager, wk->objs[wk->objIdx[ball + 1]].actor);
         u16 count = GFL_G3DActorGetAnimCount(actor);
         u16 i;
         fx32 frame = 0;
@@ -761,7 +761,7 @@ static void PokemonSelectBall_Select(PselWork *wk, int ball) {
 
 static void PokemonSelectBall_Update(PselWork *wk) {
     if (wk->ball != POKEMON_SELECT_CHOICE_NONE) {
-        G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dMgr, wk->objs[wk->objIdx[wk->ball + 1]].actor);
+        G3DActor *actor = GFL_G3DManagerGetActor(wk->g3dManager, wk->objs[wk->objIdx[wk->ball + 1]].actor);
         u16 count = GFL_G3DActorGetAnimCount(actor);
         u16 i;
 
@@ -1348,8 +1348,8 @@ static void PokemonSelectText_StartStream(PselWork *wk, u32 messageId) {
     s16 y = 0;
     u16 width;
     u16 height;
-    u16 winWidth;
-    u16 winHeight;
+    u16 windowWidth;
+    u16 windowHeight;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 0);
     if (wk->stream != NULL) {
@@ -1361,13 +1361,13 @@ static void PokemonSelectText_StartStream(PselWork *wk, u32 messageId) {
     wk->stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, messageId);
     width = GFL_FontGetBlockWidth(wk->stringBuffer, wk->font, 0);
     height = GFL_FontGetBlockHeight(wk->stringBuffer, wk->font);
-    winWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(win));
-    winHeight = GFL_BitmapGetHeight(BmpWindow_GetBitmap(win));
-    if (winWidth > width) {
-        x = (winWidth - width) / 2;
+    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(win));
+    windowHeight = GFL_BitmapGetHeight(BmpWindow_GetBitmap(win));
+    if (windowWidth > width) {
+        x = (windowWidth - width) / 2;
     }
-    if (winHeight > height) {
-        y = (winHeight - height) / 2;
+    if (windowHeight > height) {
+        y = (windowHeight - height) / 2;
     }
     wk->stream = PrintStream_Create(win, x, y, wk->stringBuffer, wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 2,
                                     wk->heapId, 0);
@@ -1428,7 +1428,7 @@ static void PokemonSelectText_PrintType(PselWork *wk, s32 ball) {
     StrBuf *src;
     StrBuf *str;
     u16 height;
-    u16 winHeight;
+    u16 windowHeight;
 
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
     src = GFL_MessageDataLoadStringBufferNew(wk->msgData, sPokemonSelectTypeMessages[ball]);
@@ -1442,9 +1442,9 @@ static void PokemonSelectText_PrintType(PselWork *wk, s32 ball) {
     GFL_FontGetBlockWidth(str, wk->font, 0);
     height = GFL_FontGetBlockHeight(str, wk->font);
     GFL_BitmapGetWidth(BmpWindow_GetBitmap(win));
-    winHeight = GFL_BitmapGetHeight(BmpWindow_GetBitmap(win));
-    if (winHeight > height) {
-        y = (winHeight - height) / 2;
+    windowHeight = GFL_BitmapGetHeight(BmpWindow_GetBitmap(win));
+    if (windowHeight > height) {
+        y = (windowHeight - height) / 2;
     }
     PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(win), 0, y, str, wk->font, PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(str);
@@ -1642,14 +1642,14 @@ static void PokemonSelectBGPalette_Load(PselWork *wk) {
         NNSG2dPaletteData *palette;
         void *file = GFL_G2DIOReadNCLRArc(arc, sPokemonSelectBGPaletteFiles[i], &palette, wk->heapId);
 
-        MI_CpuCopy8(&((u16 *)palette->pRawData)[0x80], wk->bgPal[i], sizeof(wk->bgPal[i]));
+        MI_CpuCopy8(&((u16 *)palette->pRawData)[0x80], wk->bgPalette[i], sizeof(wk->bgPalette[i]));
         GFL_HeapFree(file);
     }
     GFL_ArcToolFree(arc);
     wk->bgPaletteActive = FALSE;
     wk->bgPaletteStep = 16;
     wk->bgPaletteTarget = 3;
-    MI_CpuCopy8(wk->bgPal[3], wk->bgPaletteNow, sizeof(wk->bgPaletteNow));
+    MI_CpuCopy8(wk->bgPalette[3], wk->bgPaletteNow, sizeof(wk->bgPaletteNow));
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, 0x100, wk->bgPaletteNow, sizeof(wk->bgPaletteNow));
 }
 
@@ -1671,7 +1671,7 @@ static void PokemonSelectBGPalette_Update(PselWork *wk) {
             for (i = 0; i < 0x80; i++) {
                 u8 step = wk->bgPaletteStep;
                 u16 from = wk->bgPaletteFrom[i];
-                u16 to = wk->bgPal[wk->bgPaletteTarget][i];
+                u16 to = wk->bgPalette[wk->bgPaletteTarget][i];
                 u16 fromR, fromG, fromB;
                 u16 toR, toG, toB;
                 u16 r, g, b;

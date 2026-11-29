@@ -110,7 +110,7 @@ struct LocalTvtCallMode {
 
 struct LocalTvtCallPerson {
     u16 person;
-    u16 nameMsg;
+    u16 nameMessage;
 };
 
 static void LocalXtransceiverCallMode_SetMode(LocalTvtCallMode *mode, u32 callMode);
@@ -206,7 +206,7 @@ static void LocalXtransceiverCallMode_GetSelectSetup(LocalTvtCallMode *mode, Loc
                     name = 7;
                 }
             } else {
-                name = sLocalXtransceiverCallPersons[i].nameMsg;
+                name = sLocalXtransceiverCallPersons[i].nameMessage;
             }
             mode->persons[count] = person;
             setup->names[count] = name;
@@ -227,7 +227,7 @@ static void LocalXtransceiverCallMode_StartPerson(LocalTvtCallMode *mode, LocalT
     MI_CpuFill8(setups, 0, sizeof(setups));
     MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
     for (i = 0; i < LOCAL_XTRANSCEIVER_FACES; i++) {
-        setups[i].nameMsg = LOCAL_XTRANSCEIVER_NAME_DEFAULT;
+        setups[i].nameMessage = LOCAL_XTRANSCEIVER_NAME_DEFAULT;
     }
     zoneId = PlayerState_GetZoneID(GameData_GetPlayerState(mode->setup.gameData));
     setups[1].background = LocalXtransceiverCallData_GetZoneBackground(mode->callData, zoneId);
@@ -277,7 +277,7 @@ static void LocalXtransceiverCallMode_StartPerson(LocalTvtCallMode *mode, LocalT
         setups[0].person = LocalXtransceiverSecret_GetFacePerson(mode->callData);
         setups[0].background = LocalXtransceiverCallData_GetBackground(mode->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
         setups[0].object = LocalXtransceiverCallData_GetObject(mode->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
-        setups[0].nameMsg = LocalXtransceiverSecret_GetNameMessage(mode->callData);
+        setups[0].nameMessage = LocalXtransceiverSecret_GetNameMessage(mode->callData);
         if (mode->setup.mode == LOCAL_XTRANSCEIVER_CALL_MODE_2) {
             unk = TRUE;
         }

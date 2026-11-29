@@ -422,7 +422,7 @@ static void AppTaskMenu_UpdateTouch(AppTaskMenu *menu) {
 
 AppTaskMenuRes *AppTaskMenuResource_Create(u8 bg, u8 palette, Font *font, PrintQueue *queue, HeapID heapId) {
     AppTaskMenuRes *res = GFL_HeapAllocate(heapId, sizeof(AppTaskMenuRes), FALSE, "app_taskmenu.c", 716);
-    u32 palType = PALTYPE_MAIN_BG;
+    u32 paletteType = PALTYPE_MAIN_BG;
 
     MI_CpuFill8(res, 0, sizeof(AppTaskMenuRes));
     res->bg = bg;
@@ -430,11 +430,11 @@ AppTaskMenuRes *AppTaskMenuResource_Create(u8 bg, u8 palette, Font *font, PrintQ
     res->font = font;
     res->queue = queue;
     if (bg > MAIN_BG_LAST) {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     }
 
     res->characterFile = GFL_G2DIOReadBGNCGR(getUINarcIdx(), FRAME_CHAR_FILE, FALSE, &res->character, heapId);
-    GFL_BGSystemLoadNCLRDefault(getUINarcIdx(), FRAME_PLTT_FILE, palType, palette * 0x20, 2 * 0x20, heapId);
+    GFL_BGSystemLoadNCLRDefault(getUINarcIdx(), FRAME_PLTT_FILE, paletteType, palette * 0x20, 2 * 0x20, heapId);
     return res;
 }
 

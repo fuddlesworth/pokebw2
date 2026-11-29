@@ -127,7 +127,7 @@ typedef struct {
     s16 scoreMultiplier;
     s16 unk06;
     // Which of the studio's message files the movie uses
-    s16 msgFile;
+    s16 messageFile;
     s16 turnLimit;
     // The turns the movie should take: each turn away from it costs a point, and the turn messages change past it
     s16 targetTurnCount;
@@ -194,7 +194,7 @@ struct BtlMainModule {
     u8 padding46A;
     u8 clientCount;
     u8 playerClientId;
-    u8 playerPos;
+    u8 playerPosition;
     // Whether this machine runs the battle's server
     u8 isServer;
     // The player's battle style is "Set" (Config_GetBattleStyle), else "Switch"

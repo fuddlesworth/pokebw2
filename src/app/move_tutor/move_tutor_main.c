@@ -1529,22 +1529,22 @@ static void MoveTutor_InitActors(MoveTutorWork *work, ArcTool *arc) {
 
 // Moves the cursor's actor to a row of the list, an arrow or the buttons, with the frame for each
 static void MoveTutor_SetCursorActor(MoveTutorWork *work, u8 pos, u32 unused) {
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
 
     if (pos < LIST_ROWS) {
-        actorPos.x = 130;
-        actorPos.y = pos * 24 + 84;
-        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &actorPos, CELL_ACTOR_SURFACE_SUB);
+        actorPosition.x = 130;
+        actorPosition.y = pos * 24 + 84;
+        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &actorPosition, CELL_ACTOR_SURFACE_SUB);
         CellActor_SetAnimTime(work->actors[ACTOR_CURSOR], 0);
     } else if (pos < POSITION_RETURN) {
-        actorPos.x = (pos - POSITION_ARROW_DOWN) * 40;
-        actorPos.y = 168;
-        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &actorPos, CELL_ACTOR_SURFACE_SUB);
+        actorPosition.x = (pos - POSITION_ARROW_DOWN) * 40;
+        actorPosition.y = 168;
+        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &actorPosition, CELL_ACTOR_SURFACE_SUB);
         CellActor_SetAnimTime(work->actors[ACTOR_CURSOR], 1);
     } else {
-        actorPos.x = 192;
-        actorPos.y = 160;
-        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &actorPos, CELL_ACTOR_SURFACE_SUB);
+        actorPosition.x = 192;
+        actorPosition.y = 160;
+        CellActor_SetSurfacePosition(work->actors[ACTOR_CURSOR], &actorPosition, CELL_ACTOR_SURFACE_SUB);
         CellActor_SetAnimTime(work->actors[ACTOR_CURSOR], 2);
     }
 }

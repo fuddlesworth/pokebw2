@@ -420,7 +420,7 @@ typedef struct {
     u8 buttonAnimCount;
     u8 lastTouchFriendNumber;
     BOOL redrawAll;
-    BmpWin *nameWin[WIFIP2PMATCH_VIEW_FRIEND_NUMBER];
+    BmpWin *nameWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER];
     BmpWin *statusWindow[WIFIP2PMATCH_VIEW_FRIEND_NUMBER][2];
     BmpWin *detailWindow[2];
     u8 paddingB0[0x44];
@@ -467,11 +467,11 @@ typedef struct {
     u32 padding104;
     BmpMenu *yesNoMenu;
     u32 padding10C;
-    CellActorUnit *clActUnit;
+    CellActorUnit *cellActorUnit;
     CellActorRenderer *cellActorRenderer;
     // The icons of the party's Pokémon, then of the Battle Box's
     u32 pokemonIconChars[12];
-    u32 pokeIconPalette;
+    u32 pokemonIconPalette;
     u32 pokemonIconCellAnims;
     CellActor *pokemonIcons[12];
     // The friend's trainer on the details page
@@ -482,10 +482,10 @@ typedef struct {
     BmpWin *msgWin;
     // The player's name and status
     BmpWin *myInfoWindow;
-    BmpWin *titleWin;
+    BmpWin *titleWindow;
     // The window of the messages about Nintendo WFC, and of a battle's rules
     BmpWin *systemMessageWindow;
-    BmpWin *subWin;
+    BmpWin *subWindow;
     BmpWin *listWindow;
     BmpWin *extraWindow;
     PrintWindow listPrintWindow;
@@ -1303,12 +1303,12 @@ static void WifiP2PMatch_DrawMyInfo(WIFIP2PMATCH_WORK *wk) {
 
 // The title of the upper screen
 static void WifiP2PMatch_DrawTitle(WIFIP2PMATCH_WORK *wk) {
-    WifiP2PMatch_FreeWindow(wk->titleWin);
-    wk->titleWin = BmpWindow_CreateDynamic(3, 5, 1, 22, 2, 15, 1);
-    BmpWindow_FlushMap(wk->titleWin);
+    WifiP2PMatch_FreeWindow(wk->titleWindow);
+    wk->titleWindow = BmpWindow_CreateDynamic(3, 5, 1, 22, 2, 15, 1);
+    BmpWindow_FlushMap(wk->titleWindow);
     GFL_MessageDataLoadStringBuffer(wk->msgData, WifiClub_Text_Empty_6, wk->titleString);
-    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->titleWin), 0, 0, wk->titleString, wk->font);
-    BmpWindow_FlushChar(wk->titleWin);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->titleWindow), 0, 0, wk->titleString, wk->font);
+    BmpWindow_FlushChar(wk->titleWindow);
 }
 
 // Frees the message, every window, the menus and the yes/no menu
@@ -1320,9 +1320,9 @@ static void WifiP2PMatch_FreeWindows(WIFIP2PMATCH_WORK *wk) {
         ListMenuCore_FreeOptionList(wk->menuOptions);
         wk->menuOptions = NULL;
     }
-    if (wk->titleWin != NULL) {
-        BmpWindow_Free(wk->titleWin);
-        wk->titleWin = NULL;
+    if (wk->titleWindow != NULL) {
+        BmpWindow_Free(wk->titleWindow);
+        wk->titleWindow = NULL;
     }
     if (wk->msgWin != NULL) {
         BmpWindow_Free(wk->msgWin);
@@ -1336,9 +1336,9 @@ static void WifiP2PMatch_FreeWindows(WIFIP2PMATCH_WORK *wk) {
         BmpWindow_Free(wk->myInfoWindow);
         wk->myInfoWindow = NULL;
     }
-    if (wk->subWin != NULL) {
-        BmpWindow_Free(wk->subWin);
-        wk->subWin = NULL;
+    if (wk->subWindow != NULL) {
+        BmpWindow_Free(wk->subWindow);
+        wk->subWindow = NULL;
     }
     if (wk->systemMessageWindow != NULL) {
         BmpWindow_ClearScreen(wk->systemMessageWindow);
@@ -1432,8 +1432,8 @@ static void WifiP2PMatch_CreateTrainerActor(WIFIP2PMATCH_WORK *wk, int friendInd
     wk->trainerPalette = TrainerGraphic_LoadCellActorPalette(arc, trainerClass, 1, 0, heapId);
     wk->trainerCellAnims = TrainerGraphic_LoadCellActorCellAnims(trainerClass, 2, 1, heapId);
     GFL_ArcToolFree(arc);
-    wk->trainerActor =
-        CellActor_Create(wk->clActUnit, wk->trainerChars, wk->trainerPalette, wk->trainerCellAnims, &setup, 1, heapId);
+    wk->trainerActor = CellActor_Create(wk->cellActorUnit, wk->trainerChars, wk->trainerPalette, wk->trainerCellAnims,
+                                        &setup, 1, heapId);
 }
 
 static void WifiP2PMatch_FreeTrainerActor(WIFIP2PMATCH_WORK *wk) {
@@ -1460,7 +1460,7 @@ static void WifiP2PMatch_CreateTouchBar(WIFIP2PMATCH_WORK *wk, HeapID heapId) {
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.items = items;
         setup.count = NELEMS(items);
-        setup.unit = wk->clActUnit;
+        setup.unit = wk->cellActorUnit;
         setup.noBg = FALSE;
         setup.bg = 4;
         setup.bgPalette = 12;
@@ -1646,14 +1646,14 @@ static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *wk, PokeParty *party
     int count;
     int i;
 
-    if (wk->subWin == NULL) {
-        wk->subWin = BmpWindow_CreateDynamic(2, 1, 5, 30, 6, 15, 1);
+    if (wk->subWindow == NULL) {
+        wk->subWindow = BmpWindow_CreateDynamic(2, 1, 5, 30, 6, 15, 1);
     }
-    BmpWindow_DrawFrame(wk->subWin, WINFRAME_TRANSFER_NONE, wk->talkFrameChars, 14);
+    BmpWindow_DrawFrame(wk->subWindow, WINFRAME_TRANSFER_NONE, wk->talkFrameChars, 14);
     levelString = GFL_StringBufCreate(64, WIFIP2PMATCH_HEAP);
     string = GFL_StringBufCreate(64, WIFIP2PMATCH_HEAP);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWin), 0xff);
-    BmpWindow_ClearScreen(wk->subWin);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWindow), 0xff);
+    BmpWindow_ClearScreen(wk->subWindow);
     count = PokemonParty_GetPkmCount(party);
     for (i = 0; i < count; i++) {
         PartyPkm *pkm = PokemonParty_GetPkm(party, i);
@@ -1678,7 +1678,7 @@ static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *wk, PokeParty *party
         GFL_MessageDataLoadStringBuffer(wk->msgData, WifiClub_Text_L_2, string);
         WordSetNumber(wk->wordSet, 0, level, 3, 0, TRUE);
         GFL_WordSetFormatStringBuffer(wk->wordSet, levelString, string);
-        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->subWin), i * 40 + 1, 32, levelString, wk->smallFont);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->subWindow), i * 40 + 1, 32, levelString, wk->smallFont);
         if (sex == GENDER_UNKNOWN) {
             continue;
         }
@@ -1687,25 +1687,25 @@ static void WifiP2PMatch_DrawPartyWindow(WIFIP2PMATCH_WORK *wk, PokeParty *party
         }
         if (sex == GENDER_MALE) {
             GFL_MessageDataLoadStringBuffer(wk->msgData, WifiClub_Text_Empty_44, string);
-            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->subWin), i * 40 + 30, 16, string, wk->font);
+            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->subWindow), i * 40 + 30, 16, string, wk->font);
         } else {
             GFL_MessageDataLoadStringBuffer(wk->msgData, WifiClub_Text_Empty_45, string);
-            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->subWin), i * 40 + 30, 16, string, wk->font);
+            GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->subWindow), i * 40 + 30, 16, string, wk->font);
         }
     }
     GFL_StringBufFree(levelString);
     GFL_StringBufFree(string);
-    BmpWindow_FlushMap(wk->subWin);
-    BmpWindow_FlushChar(wk->subWin);
+    BmpWindow_FlushMap(wk->subWindow);
+    BmpWindow_FlushChar(wk->subWindow);
     GFL_BGSystemQueueScriptLoad(2);
 }
 
 static void WifiP2PMatch_FreePartyWindow(WIFIP2PMATCH_WORK *wk) {
-    if (wk->subWin != NULL) {
-        BmpWindow_ClearScreen(wk->subWin);
-        BmpWindow_ClearFrame(wk->subWin, WINFRAME_TRANSFER_VBLANK);
-        BmpWindow_Free(wk->subWin);
-        wk->subWin = NULL;
+    if (wk->subWindow != NULL) {
+        BmpWindow_ClearScreen(wk->subWindow);
+        BmpWindow_ClearFrame(wk->subWindow, WINFRAME_TRANSFER_VBLANK);
+        BmpWindow_Free(wk->subWindow);
+        wk->subWindow = NULL;
     }
 }
 
@@ -1726,7 +1726,7 @@ static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *wk, PokeParty *part
         wk->pokemonIconChars[base + i] =
             CellActorSystem_LoadChars(arc, PokemonIcon_GetFileOfPkm(pkm), FALSE, 0, WIFIP2PMATCH_HEAP);
         wk->pokemonIcons[base + i] =
-            CellActor_Create(wk->clActUnit, wk->pokemonIconChars[base + i], wk->pokeIconPalette,
+            CellActor_Create(wk->cellActorUnit, wk->pokemonIconChars[base + i], wk->pokemonIconPalette,
                              wk->pokemonIconCellAnims, &setup, 0, WIFIP2PMATCH_HEAP);
         CellActor_SetPalette(wk->pokemonIcons[base + i], PokemonIcon_GetPaletteOfPkm(pkm), 1);
     }
@@ -1736,7 +1736,7 @@ static void WifiP2PMatch_CreatePartyIcons(WIFIP2PMATCH_WORK *wk, PokeParty *part
 static void WifiP2PMatch_CreatePokemonIcons(WIFIP2PMATCH_WORK *wk, PokeParty *party, PokeParty *battleBox) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, WIFIP2PMATCH_HEAP);
 
-    wk->pokeIconPalette =
+    wk->pokemonIconPalette =
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 0, 11 * 0x20, WIFIP2PMATCH_HEAP);
     wk->pokemonIconCellAnims = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(),
                                                              getOBJTileMapping_MainEng(), WIFIP2PMATCH_HEAP);
@@ -1757,7 +1757,7 @@ static void WifiP2PMatch_FreePokemonIcons(WIFIP2PMATCH_WORK *wk) {
             }
             wk->pokemonIcons[i] = NULL;
         }
-        CellActorSystem_FreePltt(wk->pokeIconPalette);
+        CellActorSystem_FreePltt(wk->pokemonIconPalette);
         CellActorSystem_FreeCellAnims(wk->pokemonIconCellAnims);
     }
 }
@@ -3602,7 +3602,7 @@ static void WifiP2PMatch_GraphicExit(WIFIP2PMATCH_WORK *wk) {
     }
     WifiP2PMatch_IconFree(&wk->icon);
     CellActorRenderer_Delete(wk->cellActorRenderer);
-    CellActorUnit_Delete(wk->clActUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
     CellActorSystem_Delete();
     WifiP2PMatch_FreeWindows(wk);
     WifiP2PMatch_BGExit(wk);
@@ -4001,10 +4001,10 @@ static const CellActorSystemSetup sWifiP2PMatchCellActorSystemSetup = { 0, 0,   
 
 static void WifiP2PMatch_CellActorInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc) {
     CellActorSystem_Create(&sWifiP2PMatchCellActorSystemSetup, &sWifiP2PMatchVRAMConfig, WIFIP2PMATCH_HEAP);
-    wk->clActUnit = CellActorUnit_Create(100, 0, WIFIP2PMATCH_HEAP);
+    wk->cellActorUnit = CellActorUnit_Create(100, 0, WIFIP2PMATCH_HEAP);
     wk->cellActorRenderer =
         CellActorRenderer_Create(sWifiP2PMatchSurfaceSetups, NELEMS(sWifiP2PMatchSurfaceSetups), WIFIP2PMATCH_HEAP);
-    CellActorUnit_SetRenderer(wk->clActUnit, wk->cellActorRenderer);
+    CellActorUnit_SetRenderer(wk->cellActorUnit, wk->cellActorRenderer);
 }
 
 // State 0: the proc's first. Starts the screen, or goes on with the connection after a game
@@ -4192,14 +4192,14 @@ static int WifiP2PMatch_StateConnectStart(WIFIP2PMATCH_WORK *wk, int seq) {
         if (WifiP2PMatch_ViewExists(wk) == TRUE) {
             WifiP2PMatch_ViewExit(wk);
         }
-        wk->titleWin = WifiP2PMatch_FreeWindow(wk->titleWin);
+        wk->titleWindow = WifiP2PMatch_FreeWindow(wk->titleWindow);
         GFL_BGSystemClearBG(3);
         arc = GFL_ArcSystemCreateFileHandle(ARCID_WIFIP2PMATCH, WIFIP2PMATCH_HEAP);
         WifiP2PMatch_BGGraphicLoad(wk, arc);
         GFL_ArcToolFree(arc);
         wk->ready = 1;
         if (wk->subMenuOptions != NULL) {
-            BmpWindow_Free(wk->subWin);
+            BmpWindow_Free(wk->subWindow);
             BmpMenuList_Free(wk->subList, NULL, NULL);
             wk->subList = NULL;
             ListMenuCore_FreeOptionList(wk->subMenuOptions);
@@ -4352,14 +4352,14 @@ static void WifiP2PMatch_CreateRoomWindows(WIFIP2PMATCH_WORK *wk) {
         BmpWindow_Free(wk->myInfoWindow);
     }
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1e0, 0x20, WIFIP2PMATCH_HEAP);
-    wk->titleWin = WifiP2PMatch_FreeWindow(wk->titleWin);
+    wk->titleWindow = WifiP2PMatch_FreeWindow(wk->titleWindow);
     wk->myInfoWindow = BmpWindow_CreateDynamic(3, 1, 1, 28, 2, 15, 1);
-    wk->titleWin = BmpWindow_CreateDynamic(2, 1, 1, 28, 2, 15, 1);
+    wk->titleWindow = BmpWindow_CreateDynamic(2, 1, 1, 28, 2, 15, 1);
     GFL_BitmapFill(BmpWindow_GetBitmap(wk->myInfoWindow), 0xff);
     BmpWindow_FlushChar(wk->myInfoWindow);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->titleWin), 0xff);
-    BmpWindow_FlushChar(wk->titleWin);
-    BmpWindow_DrawFrame(wk->titleWin, TRUE, wk->talkFrameChars, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->titleWindow), 0xff);
+    BmpWindow_FlushChar(wk->titleWindow);
+    BmpWindow_DrawFrame(wk->titleWindow, TRUE, wk->talkFrameChars, 14);
 }
 
 // Whether a friend who asks to connect is in the game mode the player is in
@@ -4394,7 +4394,7 @@ static void WifiP2PMatch_StartRoom(WIFIP2PMATCH_WORK *wk) {
     WifiP2PMatch_FreeRecruitMenu(wk);
     MI_CpuFill8(wk->index2NoBackup, 0, sizeof(wk->index2NoBackup));
     if (wk->subMenuOptions != NULL) {
-        BmpWindow_Free(wk->subWin);
+        BmpWindow_Free(wk->subWindow);
         BmpMenuList_Free(wk->subList, NULL, NULL);
         wk->subList = NULL;
         ListMenuCore_FreeOptionList(wk->subMenuOptions);
@@ -4409,7 +4409,7 @@ static void WifiP2PMatch_StartRoom(WIFIP2PMATCH_WORK *wk) {
             view = 0x11;
         }
         wk->friendNum = WifiList_GetFriendSlotCount(wk->wifiList);
-        WIFI_MCR_Init(&wk->room, WIFIP2PMATCH_HEAP, arc, view, wk->friendNum, ARCID_WIFIP2PMATCH, wk->clActUnit,
+        WIFI_MCR_Init(&wk->room, WIFIP2PMATCH_HEAP, arc, view, wk->friendNum, ARCID_WIFIP2PMATCH, wk->cellActorUnit,
                       wk->cellActorRenderer);
         WifiP2PMatch_AddMoveObj(wk, WIFI_MCR_SetPlayer(&wk->room, view));
     }
@@ -5519,7 +5519,7 @@ static int WifiP2PMatch_StateFriendSelect(WIFIP2PMATCH_WORK *wk, int seq) {
         WifiP2PMatch_CallFriend(wk);
         return seq;
     case WIFIP2PMATCH_STATUS_RECRUIT: {
-        u32 msgIds[] = {
+        u32 messageIds[] = {
             WifiClub_Text_SeemsBusy,
             WifiClub_Text_SeekingSomeoneTrade,
             WifiClub_Text_LookingSomeoneChatXtransceiver,
@@ -5527,16 +5527,16 @@ static int WifiP2PMatch_StateFriendSelect(WIFIP2PMATCH_WORK *wk, int seq) {
             WifiClub_Text_SeekingSomeoneBattle,
         };
 
-        msgId = msgIds[game];
+        msgId = messageIds[game];
         break;
     }
     case WIFIP2PMATCH_STATUS_PLAYING: {
-        u32 msgIds[] = {
+        u32 messageIds[] = {
             WifiClub_Text_SeemsBusy,   WifiClub_Text_Trading,  WifiClub_Text_UsingXtransceiver,
             WifiClub_Text_VoiceChat_2, WifiClub_Text_Battle_2,
         };
 
-        msgId = msgIds[game];
+        msgId = messageIds[game];
         break;
     }
     case 5:
@@ -6632,9 +6632,9 @@ static void WifiP2PMatch_ViewGraphicInit(WIFIP2PMATCH_WORK *wk, ArcTool *arc, u3
     for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUMBER; i++) {
         y = i % 4;
         x = i / 4;
-        wk->view.nameWin[i] = BmpWindow_CreateDynamic(7, x * 16 + 4, y * 6 + 1, 9, 3, 15, TRUE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->view.nameWin[i]), 0);
-        BmpWindow_FlushChar(wk->view.nameWin[i]);
+        wk->view.nameWindow[i] = BmpWindow_CreateDynamic(7, x * 16 + 4, y * 6 + 1, 9, 3, 15, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->view.nameWindow[i]), 0);
+        BmpWindow_FlushChar(wk->view.nameWindow[i]);
         for (j = 0; j < 2; j++) {
             wk->view.statusWindow[i][j] = BmpWindow_CreateDynamic(5, x * 16 + 1 + j * 12, y * 6 + 1, 2, 3, 15, TRUE);
             GFL_BitmapFill(BmpWindow_GetBitmap(wk->view.statusWindow[i][j]), 0);
@@ -6658,7 +6658,7 @@ static void WifiP2PMatch_ViewGraphicExit(WIFIP2PMATCH_WORK *wk) {
     int j;
 
     for (i = 0; i < WIFIP2PMATCH_VIEW_FRIEND_NUMBER; i++) {
-        BmpWindow_Free(wk->view.nameWin[i]);
+        BmpWindow_Free(wk->view.nameWindow[i]);
         for (j = 0; j < 2; j++) {
             BmpWindow_Free(wk->view.statusWindow[i][j]);
         }
@@ -6761,12 +6761,12 @@ static void WifiP2PMatch_ViewDrawButtons(WIFIP2PMATCH_WORK *wk) {
         if (all == TRUE || redraw == TRUE) {
             WifiP2PMatch_ViewDrawButton(wk, x * 16, y * 6, type, frame);
             if (type != WIFIP2PMATCH_VIEW_BUTTON_NONE) {
-                WifiP2PMatch_ViewDrawFriendName(wk, wk->view.nameWin[i], friendNo, frame, i);
-                BmpWindow_FlushMap(wk->view.nameWin[i]);
+                WifiP2PMatch_ViewDrawFriendName(wk, wk->view.nameWindow[i], friendNo, frame, i);
+                BmpWindow_FlushMap(wk->view.nameWindow[i]);
                 WifiP2PMatch_ViewDrawFriendIcons(wk, wk->view.statusWindow[i], friendNo, frame, x * 16, y * 6);
             } else {
-                GFL_BitmapFill(BmpWindow_GetBitmap(wk->view.nameWin[i]), 0);
-                BmpWindow_FlushChar(wk->view.nameWin[i]);
+                GFL_BitmapFill(BmpWindow_GetBitmap(wk->view.nameWindow[i]), 0);
+                BmpWindow_FlushChar(wk->view.nameWindow[i]);
                 for (j = 0; j < 2; j++) {
                     GFL_BitmapFill(BmpWindow_GetBitmap(wk->view.statusWindow[i][j]), 0);
                     BmpWindow_FlushChar(wk->view.statusWindow[i][j]);
@@ -7175,7 +7175,7 @@ static BOOL WifiP2PMatch_ProcMain(GameProc *proc, u32 *state, void *param, void 
             }
         }
     }
-    if (wk->clActUnit != NULL) {
+    if (wk->cellActorUnit != NULL) {
         CellActorSystem_Draw();
     }
     if (wk->printQueue != NULL) {

@@ -25,7 +25,7 @@ struct FieldWeather {
     u16 next;
     BOOL fadeIn;
     u16 pending;
-    CellActorUnit *actUnit;
+    CellActorUnit *actorUnit;
     CellActorRenderer *renderer;
     WeatherTask *tasks[2];
     s32 overlayId;
@@ -103,15 +103,15 @@ FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldF
     weather->next = WEATHER_NONE;
     weather->pending = WEATHER_NONE;
     weather->overlayId = -1;
-    weather->actUnit = CellActorUnit_Create(0x40, 8, heapId);
+    weather->actorUnit = CellActorUnit_Create(0x40, 8, heapId);
     renderer = CellActorRenderer_Create(&WEATHER_SURFACE_SETUP, 1, heapId);
     weather->renderer = renderer;
-    CellActorUnit_SetRenderer(weather->actUnit, renderer);
-    CellActorUnit_SetVisibleAnimOnly(weather->actUnit, TRUE);
-    CellActorUnit_SetSharedParams(weather->actUnit, TRUE);
+    CellActorUnit_SetRenderer(weather->actorUnit, renderer);
+    CellActorUnit_SetVisibleAnimOnly(weather->actorUnit, TRUE);
+    CellActorUnit_SetSharedParams(weather->actorUnit, TRUE);
     for (i = 0; i < 2; i++) {
-        weather->tasks[i] = WeatherTask_Create(weather->actUnit, camera, light, fog, fogControl, weather->layers, sound,
-                                               season, heapId);
+        weather->tasks[i] = WeatherTask_Create(weather->actorUnit, camera, light, fog, fogControl, weather->layers,
+                                               sound, season, heapId);
     }
     weather->tcb = GFL_VBlankTCBAdd(FieldWeather_ReleaseBillboardVramTask, weather, 0x40);
     return weather;
@@ -126,7 +126,7 @@ void FieldWeather_Delete(FieldWeather *weather) {
     }
     FieldWeather_UnloadOverlay(weather);
     CellActorRenderer_Delete(weather->renderer);
-    CellActorUnit_Delete(weather->actUnit);
+    CellActorUnit_Delete(weather->actorUnit);
     for (i = 0; i < 2; i++) {
         Field3DBG_DeleteBillboard(weather->layers[i]);
     }

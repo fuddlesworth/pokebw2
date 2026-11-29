@@ -245,11 +245,11 @@ static void BeaconView_SetDimmed(BeaconViewWork *work, BOOL dimmed) {
     if (dimmed) {
         PaletteFade_BlendBuffer(work->paletteFade, 1, 0, 0xe0, 6, 0);
         PaletteFade_BlendBuffer(work->paletteFade, 3, 0, 0xe0, 6, 0);
-        FieldDisplayControl_RequestSetAlphaB(work->dispControl, 5, 0x1e, 10, 6);
+        FieldDisplayControl_RequestSetAlphaB(work->displayControl, 5, 0x1e, 10, 6);
     } else {
         PaletteFade_BlendBuffer(work->paletteFade, 1, 0, 0xe0, 0, 0);
         PaletteFade_BlendBuffer(work->paletteFade, 3, 0, 0xe0, 0, 0);
-        FieldDisplayControl_RequestSetAlphaB(work->dispControl, 4, 0x1e, 13, 3);
+        FieldDisplayControl_RequestSetAlphaB(work->displayControl, 4, 0x1e, 13, 3);
     }
 }
 

@@ -191,7 +191,7 @@ typedef struct {
     // The message window and the title's
     BmpWin *windows[2];
     PrintWindow titlePrint;
-    StrBuf *msgStr;
+    StrBuf *messageString;
     PrintStream *print_stream;
     MonolithReturnButton returnButton;
     // The actors that show the rows on the screen
@@ -692,8 +692,8 @@ static BOOL MonolithMission_Exit(GameProc *proc, u32 *state, void *param, void *
     if (mfw->print_stream != NULL) {
         PrintStream_Delete(mfw->print_stream);
     }
-    if (mfw->msgStr != NULL) {
-        GFL_StringBufFree(mfw->msgStr);
+    if (mfw->messageString != NULL) {
+        GFL_StringBufFree(mfw->messageString);
     }
     MonolithMission_FreeList(mfw);
     if (mfw->app_menu_work != NULL) {
@@ -797,9 +797,9 @@ static void MonolithMission_DrawTitle(MonolithScreenParam *screen, MonolithMissi
 static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *wk, u32 msgId) {
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mfw->msgStr = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->msgStr, wk->font,
-                                           TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mfw->messageString = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+    mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->messageString,
+                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], TRUE, 1, 11);
 }
@@ -810,11 +810,11 @@ static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, Monoli
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    mfw->msgStr = GFL_StringBufCreate(256, HEAPID_MONOLITH);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, mfw->msgStr, str);
+    mfw->messageString = GFL_StringBufCreate(256, HEAPID_MONOLITH);
+    GFL_WordSetFormatStringBuffer(wk->wordSet, mfw->messageString, str);
     GFL_StringBufFree(str);
-    mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->msgStr, wk->font,
-                                           TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->messageString,
+                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], TRUE, 1, 11);
 }
@@ -829,8 +829,8 @@ static void MonolithMission_ClearMessage(MonolithMissionWork *mfw) {
     GFL_ASSERT(mfw->print_stream != NULL);
     PrintStream_Delete(mfw->print_stream);
     mfw->print_stream = NULL;
-    GFL_StringBufFree(mfw->msgStr);
-    mfw->msgStr = NULL;
+    GFL_StringBufFree(mfw->messageString);
+    mfw->messageString = NULL;
     BmpWindow_ClearFrame(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], FALSE);
     GFL_BitmapFill(bitmap, 0xff);
     BmpWindow_FlushChar(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE]);
@@ -1324,7 +1324,7 @@ static void MonolithMission_CreateIcons(MonolithScreenParam *screen, MonolithMis
         setup.priority = icon->priority;
         setup.bgPriority = icon->bgPriority;
         mfw->icons[i] = CellActor_Create(
-            screen->work->clactUnit, screen->work->actorResource[1].chars, screen->work->actorResource[1].palette,
+            screen->work->cellActorUnit, screen->work->actorResource[1].chars, screen->work->actorResource[1].palette,
             screen->work->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
         CellActor_SetAutoAnim(mfw->icons[i], TRUE);
         if (icon->palette != 0) {

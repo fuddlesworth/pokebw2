@@ -746,17 +746,17 @@ BOOL PokedexAreaListView_IsPrinted(PokedexAreaListView *view) {
 
 void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
                                u16 height, u16 color) {
-    BmpWin *bmpWin;
+    BmpWin *bmpWindow;
 
     switch (window) {
     case POKEDEX_AREA_LIST_WINDOW_MAIN:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN];
+        bmpWindow = view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN];
         break;
     case POKEDEX_AREA_LIST_WINDOW_SUB:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_SUB];
+        bmpWindow = view->windows[POKEDEX_AREA_LIST_WINDOW_SUB];
         break;
     }
-    GFL_BitmapFillArea(BmpWindow_GetBitmap(bmpWin), x, y, width, height, 0);
+    GFL_BitmapFillArea(BmpWindow_GetBitmap(bmpWindow), x, y, width, height, 0);
     PrintWindow_Print(&view->printWindows[window], view->printQueue, x, y, stringBuffer, view->font, color);
 }
 
@@ -765,17 +765,17 @@ static void PokedexAreaListView_Blink(PokedexAreaListView *view) {
 }
 
 void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *view) {
-    BmpWin *bmpWin;
+    BmpWin *bmpWindow;
 
     switch (window) {
     case POKEDEX_AREA_LIST_WINDOW_MAIN:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN];
+        bmpWindow = view->windows[POKEDEX_AREA_LIST_WINDOW_MAIN];
         break;
     case POKEDEX_AREA_LIST_WINDOW_SUB:
-        bmpWin = view->windows[POKEDEX_AREA_LIST_WINDOW_SUB];
+        bmpWindow = view->windows[POKEDEX_AREA_LIST_WINDOW_SUB];
         break;
     }
-    GFL_BitmapFill(BmpWindow_GetBitmap(bmpWin), color);
+    GFL_BitmapFill(BmpWindow_GetBitmap(bmpWindow), color);
 }
 
 CellActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index) {

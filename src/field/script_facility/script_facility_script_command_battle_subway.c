@@ -814,9 +814,9 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         *retWork = bsw->returnSyncRequired;
         break;
     case BATTLE_SUBWAY_TOOL_IS_BATTLE_WON:
-        if (bsw->btlSetup == NULL) {
+        if (bsw->battleSetup == NULL) {
             *retWork = 0;
-        } else if (bsw->btlSetup->result == BATTLE_RESULT_VICTORY) {
+        } else if (bsw->battleSetup->result == BATTLE_RESULT_VICTORY) {
             *retWork = 1;
         } else {
             *retWork = 0;
@@ -910,7 +910,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     case BATTLE_SUBWAY_TOOL_STORE_BATTLE_VIDEO:
         BattleRecord_LoadToolOverlay();
-        BattleRecordTool_StoreSetup(bsw->btlSetup);
+        BattleRecordTool_StoreSetup(bsw->battleSetup);
         BattleRecord_UnloadToolOverlay();
         break;
     case BATTLE_SUBWAY_TOOL_SAVE_BATTLE_VIDEO:
@@ -922,10 +922,10 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_FREE_BATTLE_SETUP:
-        if (bsw->btlSetup != NULL) {
+        if (bsw->battleSetup != NULL) {
             freeVSPlayerBlkClearPtr();
-            BattleSetup_Free(bsw->btlSetup);
-            bsw->btlSetup = NULL;
+            BattleSetup_Free(bsw->battleSetup);
+            bsw->battleSetup = NULL;
         }
         break;
     case BATTLE_SUBWAY_TOOL_SHOW_VIDEO_SAVE_SCREEN:
@@ -973,11 +973,11 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_ADD_WIFI_BATTLE_RECORD:
-        if (bsw->btlSetup != NULL) {
-            u8 a = bsw->btlSetup->turnCount;
-            u8 b = bsw->btlSetup->playerFaintedCount;
+        if (bsw->battleSetup != NULL) {
+            u8 a = bsw->battleSetup->turnCount;
+            u8 b = bsw->battleSetup->playerFaintedCount;
             int count;
-            PokeParty *party = bsw->btlSetup->party[0];
+            PokeParty *party = bsw->battleSetup->party[0];
             int i;
             u32 hp;
             u32 hpSum;
@@ -1123,7 +1123,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     case BATTLE_SUBWAY_TOOL_CAN_RECORD_BATTLE_VERSION:
         *retWork = FALSE;
-        if (bsw->btlSetup != NULL && BattleRecord_IsVersionSupported(bsw->btlSetup->commonVersion) == TRUE) {
+        if (bsw->battleSetup != NULL && BattleRecord_IsVersionSupported(bsw->battleSetup->commonVersion) == TRUE) {
             *retWork = TRUE;
         }
         break;

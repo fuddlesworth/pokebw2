@@ -45,7 +45,7 @@ typedef struct {
     u32 bg;
     // The frame's palette and the windows' palette
     u8 framePalette;
-    u8 winPalette;
+    u8 windowPalette;
 } TalkMessageWindowSetup;
 
 // Loads the frame's characters and palette to the BG and allocates the tails' texture and palette in VRAM

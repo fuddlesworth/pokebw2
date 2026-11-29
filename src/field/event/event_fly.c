@@ -98,7 +98,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         takeoffSetup.targetCoords.extraTranslation.x = 0;
         takeoffSetup.targetCoords.extraTranslation.y = 4 * FX32_ONE;
         takeoffSetup.targetCoords.extraTranslation.z = 0;
-        takeoffSetup.targetCoords.targetPos = takeoffPosition;
+        takeoffSetup.targetCoords.targetPosition = takeoffPosition;
         takeoffSetup.targetCoords.fov = 0xe38;
         takeoffSetup.flags.animateExtraTranslation = TRUE;
         takeoffSetup.flags.animatePitch = TRUE;
@@ -156,7 +156,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         landingSetup.targetCoords.extraTranslation.x = 0;
         landingSetup.targetCoords.extraTranslation.y = 4 * FX32_ONE;
         landingSetup.targetCoords.extraTranslation.z = 0;
-        landingSetup.targetCoords.targetPos = landingPosition;
+        landingSetup.targetCoords.targetPosition = landingPosition;
         landingSetup.targetCoords.fov = 0xe38;
         landingSetup.flags.animateExtraTranslation = TRUE;
         landingSetup.flags.animatePitch = TRUE;

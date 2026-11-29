@@ -145,7 +145,7 @@ struct IrcBattleMatch {
     StrBuf *stringBufferFormatted;
     u32 padding29C[5];
     TCB *vblankTcb;
-    CellActorUnit *actUnit;
+    CellActorUnit *actorUnit;
     u32 actorPalette;
     u32 actorChars;
     u32 actorCells;
@@ -417,7 +417,7 @@ static void IrcBattleMatch_CreateActor(IrcBattleMatch *work, s16 x, s16 y, int s
         setup.sequence = sequence;
         setup.priority = slot;
         setup.bgPriority = 2;
-        work->actors[slot] = CellActor_Create(work->actUnit, work->actorChars, work->actorPalette, work->actorCells,
+        work->actors[slot] = CellActor_Create(work->actorUnit, work->actorChars, work->actorPalette, work->actorCells,
                                               &setup, CELL_ACTOR_SURFACE_MAIN, work->heapId);
         CellActor_SetAutoAnim(work->actors[slot], TRUE);
         CellActor_SetVisible(work->actors[slot], TRUE);
@@ -1192,7 +1192,7 @@ static void IrcBattleMatch_InitScreen(IrcBattleMatch *work) {
     GFL_FadeSet(3, 16, 0, 2);
     IrcBattleMatch_ShowConnectMessage(work);
     CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sIrcBattleMatchVRAMConfig, work->heapId);
-    work->actUnit = CellActorUnit_Create(40, 0, work->heapId);
+    work->actorUnit = CellActorUnit_Create(40, 0, work->heapId);
     work->vblankTcb = GFL_VBlankTCBAdd(IrcBattleMatch_VBlank, work, 0);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->menuResource = AppTaskMenuResource_Create(6, 9, work->font, work->printQueue, work->heapId);
@@ -1781,7 +1781,7 @@ static BOOL IrcBattleMatch_Exit(GameProc *proc, u32 *state, void *param, void *w
     GFL_WordSetSystemFree(work->wordSet);
     IrcBattleMatch_FreeScreen(work);
     GFL_TCBRemove(work->vblankTcb);
-    CellActorUnit_Delete(work->actUnit);
+    CellActorUnit_Delete(work->actorUnit);
     CellActorSystem_Delete();
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);

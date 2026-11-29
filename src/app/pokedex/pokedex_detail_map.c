@@ -236,7 +236,7 @@ typedef struct {
     u8 vblankRequest;
     PokedexDetailBlend *blendMain;
     PokedexDetailBlend *blendSub;
-    PokedexDetailPaletteFade *palFade;
+    PokedexDetailPaletteFade *paletteFade;
     int exit;
     BOOL inputEnabled;
     // An arrow of the touch bar was touched, the Pokémon it moved to is shown, and the arrow's animation has played
@@ -503,8 +503,8 @@ static BOOL PokedexDetailMap_Init(PokedexDetailProcSystem *sys, int *seq, void *
     PokedexDetailBlend_InitPlanes(wk->blendSub);
     PokedexDetailBlend_SetOut(0, wk->blendMain);
     PokedexDetailBlend_SetOut(1, wk->blendSub);
-    wk->palFade = PokedexDetailPaletteFade_CreateEx(param->heapId,
-                                                    POKEDEX_DETAIL_PALFADE_SUB_BG | POKEDEX_DETAIL_PALFADE_SUB_OBJ);
+    wk->paletteFade = PokedexDetailPaletteFade_CreateEx(param->heapId,
+                                                        POKEDEX_DETAIL_PALFADE_SUB_BG | POKEDEX_DETAIL_PALFADE_SUB_OBJ);
     wk->exit = MAP_EXIT_NONE;
     wk->inputEnabled = TRUE;
     wk->arrowPushed = FALSE;
@@ -533,7 +533,7 @@ static BOOL PokedexDetailMap_Exit(PokedexDetailProcSystem *sys, int *seq, void *
     PokedexDetailMap_FreePlaces(param, wk, common);
     PokedexDetailMap_FreeAreas(param, wk, common);
     PokedexDetailMap_FreeActors(param, wk, common);
-    PokedexDetailPaletteFade_Free(wk->palFade);
+    PokedexDetailPaletteFade_Free(wk->paletteFade);
     PokedexDetailBlend_Free(wk->blendSub);
     PokedexDetailBlend_Free(wk->blendMain);
     PokedexDetailMap_FreePrintQueues(param, wk, common);
@@ -594,8 +594,8 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *
         if (wk->found == TRUE) {
             PokedexDetailMap_SetPlayerMarkerVisible(param, wk, common, TRUE);
         }
-        PokedexDetailPaletteFade_ReadPalettes(wk->palFade);
-        PokedexDetailPaletteFade_SetHidden(wk->palFade);
+        PokedexDetailPaletteFade_ReadPalettes(wk->paletteFade);
+        PokedexDetailPaletteFade_SetHidden(wk->paletteFade);
         break;
     }
     case MAP_SEQUENCE_FADE_IN_SUB:
@@ -606,7 +606,7 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *
     case MAP_SEQUENCE_FADE_IN:
         *seq = MAP_SEQUENCE_WAIT_FADE_IN;
         PokedexDetailBlend_StartIn(wk->blendMain);
-        PokedexDetailPaletteFade_StartIn(wk->palFade);
+        PokedexDetailPaletteFade_StartIn(wk->paletteFade);
         if (PokedexDetailTouchbar_GetState(touchbar) != POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_SetType(touchbar, POKEDEX_DETAIL_TOUCHBAR_GENERAL, POKEDEX_DETAIL_PAGE_MAP - 1,
                                           PokedexDetailCommon_GetCount(common) > 1 ? TRUE : FALSE);
@@ -624,7 +624,7 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *
         }
         break;
     case MAP_SEQUENCE_WAIT_FADE_IN:
-        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPaletteFade_IsFading(wk->palFade) &&
+        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPaletteFade_IsFading(wk->paletteFade) &&
             PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_SHOWN) {
             PokedexDetailTouchbar_Unlock(touchbar);
@@ -656,7 +656,7 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *
             PokedexDetailMap_SetActorsBlended(param, wk, common);
             *seq = MAP_SEQUENCE_WAIT_FADE_OUT;
             PokedexDetailBlend_StartOut(wk->blendMain);
-            PokedexDetailPaletteFade_StartOut(wk->palFade);
+            PokedexDetailPaletteFade_StartOut(wk->paletteFade);
             PokedexDetailHeadbar_Disappear(headbar);
             if (wk->exit == MAP_EXIT_SCREEN) {
                 PokedexDetailTouchbar_Disappear(touchbar, 0);
@@ -666,7 +666,7 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *
     case MAP_SEQUENCE_WAIT_FADE_OUT: {
         BOOL done = FALSE;
 
-        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPaletteFade_IsFading(wk->palFade) &&
+        if (!PokedexDetailBlend_IsActive(wk->blendMain) && !PokedexDetailPaletteFade_IsFading(wk->paletteFade) &&
             PokedexDetailHeadbar_GetState(headbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
             if (wk->exit == MAP_EXIT_SCREEN) {
                 if (PokedexDetailTouchbar_GetState(touchbar) == POKEDEX_DETAIL_TOUCHBAR_HIDDEN) {
@@ -710,7 +710,7 @@ static BOOL PokedexDetailMap_Main(PokedexDetailProcSystem *sys, int *seq, void *
     }
     PokedexDetailMap_UpdateState(param, wk, common);
     PokedexDetailBlend_Update(wk->blendMain, wk->blendSub);
-    PokedexDetailPaletteFade_Update(wk->palFade);
+    PokedexDetailPaletteFade_Update(wk->paletteFade);
     PokedexDetailMap_UpdatePrint(param, wk, common);
     return FALSE;
 }
@@ -871,7 +871,7 @@ static void PokedexDetailMap_VBlank(TCB *tcb, void *data) {
         break;
     }
     wk->vblankRequest = VBLANK_NONE;
-    PokedexDetailPaletteFade_VBlank(wk->palFade);
+    PokedexDetailPaletteFade_VBlank(wk->paletteFade);
 }
 
 static void PokedexDetailMap_InitPlaceOrder(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
@@ -1111,11 +1111,11 @@ static void PokedexDetailMap_TransferWindow(PokedexDetailMapParam *param, Pokede
                                             PokedexDetailCommon *common, u8 window) {
     if (wk->transferPending[window] &&
         !PrintQueue_IsBitmapPending(wk->printQueues[window], BmpWindow_GetBitmap(wk->windows[window]))) {
-        BmpWin *bmpWin = wk->windows[window];
+        BmpWin *bmpWindow = wk->windows[window];
 
-        BmpWindow_FlushChar(bmpWin);
-        BmpWindow_FlushMap(bmpWin);
-        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(bmpWin));
+        BmpWindow_FlushChar(bmpWindow);
+        BmpWindow_FlushMap(bmpWindow);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(bmpWindow));
         wk->transferPending[window] = FALSE;
     }
 }

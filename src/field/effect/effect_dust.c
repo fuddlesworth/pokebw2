@@ -20,7 +20,7 @@ typedef struct {
 
 typedef struct {
     FieldEffectSmoke *smoke;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
     u16 objIdx;
 } SmokeTask;
 
@@ -57,14 +57,14 @@ void freeSmokeEffect(FieldEffects *effects, void *data) {
 
 static void FieldEffectDust_LoadResource(FieldEffectSmoke *smoke) {
     FieldG3DObjResourceRequest request;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(smoke->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(smoke->effects);
     ArcTool *arc = FieldEffects_GetArc(smoke->effects);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 48);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 100);
-    smoke->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    smoke->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 }
 
 static void FieldEffectDust_FreeResource(FieldEffectSmoke *smoke) {
@@ -104,22 +104,23 @@ static void FieldEffectDust_Init(FieldEffectTask *task, void *work) {
     SmokeTaskParams *params = FieldEffects_GetObjectParam(task);
 
     smokeTask->smoke = params->smoke;
-    smokeTask->objSys = FieldEffects_GetFieldMapData(smokeTask->smoke->effects);
+    smokeTask->objSystem = FieldEffects_GetFieldMapData(smokeTask->smoke->effects);
     FieldEffects_SetObjectPosition(task, &params->pos);
-    smokeTask->objIdx = FieldG3DObjSystem_AddObj(smokeTask->objSys, smokeTask->smoke->resourceGroup, 0, &params->pos);
+    smokeTask->objIdx =
+        FieldG3DObjSystem_AddObj(smokeTask->objSystem, smokeTask->smoke->resourceGroup, 0, &params->pos);
 }
 
 static void FieldEffectDust_Exit(FieldEffectTask *task, void *work) {
     SmokeTask *smokeTask = work;
 
-    FieldG3DObjSystem_FreeObj(smokeTask->objSys, smokeTask->objIdx);
+    FieldG3DObjSystem_FreeObj(smokeTask->objSystem, smokeTask->objIdx);
 }
 
 // End when the animation does
 static void FieldEffectDust_Update(FieldEffectTask *task, void *work) {
     SmokeTask *smokeTask = work;
 
-    if (!FieldG3DObjSystem_StepObjAnim(smokeTask->objSys, smokeTask->objIdx, FX32_ONE)) {
+    if (!FieldG3DObjSystem_StepObjAnim(smokeTask->objSystem, smokeTask->objIdx, FX32_ONE)) {
         FieldEffects_DeleteObject(task);
     }
 }

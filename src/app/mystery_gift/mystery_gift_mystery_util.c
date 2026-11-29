@@ -66,7 +66,7 @@ struct MysteryTextWin {
 // A copy of the bitmaps of a MysteryTextWin's windows
 struct MysteryTextWinCopy {
     HeapID heapId;
-    MysteryTextWin *textWin;
+    MysteryTextWin *textWindow;
     GFLBitmap *bitmaps[0];
 };
 
@@ -99,7 +99,7 @@ struct MysteryYesNo {
 };
 
 struct MysteryList {
-    MysteryTextWin *textWin;
+    MysteryTextWin *textWindow;
     CellActor *cursor;
     u32 pos;
     u32 count;
@@ -107,7 +107,7 @@ struct MysteryList {
     u16 baseColors[4];
     u16 colors[4];
     u16 grayColor;
-    u16 palFrame;
+    u16 paletteFrame;
     u16 palette;
     u16 bg;
     u16 unk2A;
@@ -466,7 +466,7 @@ MysteryYesNo *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId)
     PrintWindow_Init(&menu->printWindow, menu->window);
     menu->options = ListMenuCore_CreateOptionList(setup->count, heapId);
     for (i = 0; i < setup->count; i++) {
-        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->msgIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->messageIds[i], i, heapId);
     }
     header = sYesNoHeader;
     header.options = menu->options;
@@ -571,17 +571,17 @@ void MysteryTextWindow_Flush(MysteryTextWin *win) {
     }
 }
 
-MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWin, HeapID heapId) {
+MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWindow, HeapID heapId) {
     u32 i = 0;
-    u32 size = sizeof(MysteryTextWinCopy) + textWin->count * sizeof(GFLBitmap *);
+    u32 size = sizeof(MysteryTextWinCopy) + textWindow->count * sizeof(GFLBitmap *);
     MysteryTextWinCopy *copy = GFL_HeapAllocate(heapId, size, FALSE, "mystery_util.c", 1080);
     GFLBitmap *bitmap;
 
     MI_CpuFill8(copy, 0, size);
-    copy->textWin = textWin;
+    copy->textWindow = textWindow;
     copy->heapId = heapId;
-    for (i = 0; i < textWin->count; i++) {
-        bitmap = BmpWindow_GetBitmap(textWin->lines[i]->window);
+    for (i = 0; i < textWindow->count; i++) {
+        bitmap = BmpWindow_GetBitmap(textWindow->lines[i]->window);
         copy->bitmaps[i] = GFL_BitmapCreate(GFL_BitmapGetWidth(bitmap) / 8, GFL_BitmapGetHeight(bitmap) / 8,
                                             GFL_BitmapGetBytesPerTile(bitmap), heapId);
     }
@@ -591,7 +591,7 @@ MysteryTextWinCopy *MysteryTextWindowCopy_Create(MysteryTextWin *textWin, HeapID
 void MysteryTextWindowCopy_Delete(MysteryTextWinCopy *copy) {
     u32 i;
 
-    for (i = 0; i < copy->textWin->count; i++) {
+    for (i = 0; i < copy->textWindow->count; i++) {
         GFL_BitmapFree(copy->bitmaps[i]);
     }
     GFL_HeapFree(copy);
@@ -601,7 +601,7 @@ void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWind
     StrBuf *str = GFL_StringBufCreate(512, copy->heapId);
     u32 i;
 
-    for (i = 0; i < copy->textWin->count; i++) {
+    for (i = 0; i < copy->textWindow->count; i++) {
         const MysteryTextWindowUpdate *update = &updates[i];
 
         if (updates[i].update) {
@@ -611,13 +611,13 @@ void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWind
             GFL_BitmapFill(copy->bitmaps[i], update->color & 0x1f);
             textPosition.x = update->textX;
             textPosition.y = update->textY;
-            Mystery_AlignText(update->align, &textPosition, copy->bitmaps[i], str, copy->textWin->font, &pos);
+            Mystery_AlignText(update->align, &textPosition, copy->bitmaps[i], str, copy->textWindow->font, &pos);
             if (update->str != NULL) {
                 GFL_StringBufCopy(str, update->str);
             } else {
-                GFL_MessageDataLoadStringBuffer(copy->textWin->msgData, update->msgId, str);
+                GFL_MessageDataLoadStringBuffer(copy->textWindow->msgData, update->msgId, str);
             }
-            PrintQueue_PrintColor(queue, copy->bitmaps[i], pos.x, pos.y, str, copy->textWin->font, update->color);
+            PrintQueue_PrintColor(queue, copy->bitmaps[i], pos.x, pos.y, str, copy->textWindow->font, update->color);
         }
     }
     GFL_HeapFree(str);
@@ -626,10 +626,10 @@ void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWind
 void MysteryTextWindowCopy_Apply(MysteryTextWinCopy *copy) {
     u32 i;
 
-    for (i = 0; i < copy->textWin->count; i++) {
+    for (i = 0; i < copy->textWindow->count; i++) {
         GFLBitmap *bitmap = copy->bitmaps[i];
 
-        GFL_BitmapCopy(bitmap, BmpWindow_GetBitmap(copy->textWin->lines[i]->window));
+        GFL_BitmapCopy(bitmap, BmpWindow_GetBitmap(copy->textWindow->lines[i]->window));
     }
 }
 
@@ -677,8 +677,8 @@ MysteryList *MysteryList_Create(const MysteryListSetup *setup, HeapID heapId) {
                 entry->str = GFL_StringBufClone((StrBuf *)setup->items[i], HEAPID_TAIL(heapId));
             }
         }
-        list->textWin = MysteryTextWindow_Create(FALSE, entries, list->count, setup->bg, setup->palette, setup->queue,
-                                                 setup->msgData, setup->font, heapId);
+        list->textWindow = MysteryTextWindow_Create(FALSE, entries, list->count, setup->bg, setup->palette,
+                                                    setup->queue, setup->msgData, setup->font, heapId);
         for (i = 0; i < list->count; i++) {
             if (entries[i].str != NULL) {
                 GFL_StringBufFree(entries[i].str);
@@ -699,8 +699,8 @@ void MysteryList_Delete(MysteryList *list) {
         *list->cursorPos = list->pos;
     }
     CellActor_SetVisible(list->cursor, FALSE);
-    MysteryTextWindow_Clear(list->textWin);
-    MysteryTextWindow_Delete(list->textWin);
+    MysteryTextWindow_Clear(list->textWindow);
+    MysteryTextWindow_Delete(list->textWindow);
     GFL_BGSystemLoadScript(list->bg);
     GFL_HeapFree(list);
 }
@@ -756,25 +756,25 @@ u32 MysteryList_Update(MysteryList *list) {
             list->onMove(list->work);
         }
     }
-    if (list->palFrame + 0x400 >= 0x10000) {
-        list->palFrame = list->palFrame + 0x400 - 0x10000;
+    if (list->paletteFrame + 0x400 >= 0x10000) {
+        list->paletteFrame = list->paletteFrame + 0x400 - 0x10000;
     } else {
-        list->palFrame += 0x400;
+        list->paletteFrame += 0x400;
     }
     for (i = 0; i < 4; i++) {
-        if (list->grayedNext[i] != list->grayed[i] && list->palFrame >= 0x7dff && list->palFrame <= 0x81ff) {
+        if (list->grayedNext[i] != list->grayed[i] && list->paletteFrame >= 0x7dff && list->paletteFrame <= 0x81ff) {
             list->grayed[i] = list->grayedNext[i];
         }
         if (list->grayed[i]) {
-            MysteryPalette_BlendOne(15, &list->colors[i], list->palFrame, list->bgPalette, i + 10, list->baseColors[i],
-                                    list->grayColor);
+            MysteryPalette_BlendOne(15, &list->colors[i], list->paletteFrame, list->bgPalette, i + 10,
+                                    list->baseColors[i], list->grayColor);
         }
     }
     return MYSTERY_MENU_NONE;
 }
 
 void MysteryList_UpdatePrint(MysteryList *list) {
-    MysteryTextWindow_Update(list->textWin);
+    MysteryTextWindow_Update(list->textWindow);
 }
 
 void MysteryList_SetItemGrayed(MysteryList *list, u32 item, BOOL grayed) {

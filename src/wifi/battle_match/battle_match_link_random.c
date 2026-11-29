@@ -2414,16 +2414,16 @@ static void WifiBattleMatchLink_CreateMenu(WifiBattleMatchLinkRandom *link, u32 
         menuParam.frameChar = 1;
         switch (kind) {
         case MENU_YES_NUMBER:
-            menuParam.msgIds[0] = WifiBattleMatch_Text_Yes;
-            menuParam.msgIds[1] = WifiBattleMatch_Text_No;
+            menuParam.messageIds[0] = WifiBattleMatch_Text_Yes;
+            menuParam.messageIds[1] = WifiBattleMatch_Text_No;
             menuParam.count = 2;
             menuParam.canCancel = TRUE;
             menuParam.cancelValue = 1;
             break;
         case MENU_MODE:
-            menuParam.msgIds[0] = WifiBattleMatch_Text_Free;
-            menuParam.msgIds[1] = WifiBattleMatch_Text_Rating_2;
-            menuParam.msgIds[2] = WifiBattleMatch_Text_Quit;
+            menuParam.messageIds[0] = WifiBattleMatch_Text_Free;
+            menuParam.messageIds[1] = WifiBattleMatch_Text_Rating_2;
+            menuParam.messageIds[2] = WifiBattleMatch_Text_Quit;
             menuParam.count = 3;
             menuParam.canCancel = TRUE;
             menuParam.cancelValue = 2;

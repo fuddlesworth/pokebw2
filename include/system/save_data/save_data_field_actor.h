@@ -22,7 +22,7 @@ typedef struct {
     s8 areaW;
     s8 areaH;
     s8 defaultDirection;
-    s8 faceDir;
+    s8 faceDirection;
     s8 motionDirection;
     u16 zoneId;
     u16 modelId;
@@ -40,7 +40,7 @@ typedef struct {
     s16 gPositionZ;
     fx32 wPositionY;
     // The actor's rail position and the word after it
-    u8 railPos[0x10];
+    u8 railPosition[0x10];
     // The actor's move sub-proc work, as FieldActor.moveSubProcWork
     u8 moveSubProcWork[0x10];
 } FieldActorSaveEntry;

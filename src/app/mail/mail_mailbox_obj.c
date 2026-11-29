@@ -89,15 +89,15 @@ void MailBox_FreeOBJs(MailBoxWork *work) {
 }
 
 void MailBox_UpdateCellActorUnit(MailBoxView *view) {
-    if (view->clActUnit != NULL) {
+    if (view->cellActorUnit != NULL) {
         CellActorSystem_Draw();
     }
 }
 
 static void MailBox_InitCellActor(MailBoxView *view) {
     CellActorSystem_Create(&sCellActorSetup, &MailBox_VRAMConfig, HEAPID_MAILBOX_VIEW);
-    view->clActUnit = CellActorUnit_Create(MAILBOX_ACTOR_COUNT, 0, HEAPID_MAILBOX_VIEW);
-    CellActorUnit_UseSystemRenderer(view->clActUnit);
+    view->cellActorUnit = CellActorUnit_Create(MAILBOX_ACTOR_COUNT, 0, HEAPID_MAILBOX_VIEW);
+    CellActorUnit_UseSystemRenderer(view->cellActorUnit);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
@@ -112,7 +112,7 @@ static void MailBox_FreeCellActor(MailBoxView *view) {
     CellActorSystem_FreeCellAnims(view->palettes[0]);
     CellActorSystem_FreePltt(view->cellAnims[0]);
 #endif
-    CellActorUnit_Delete(view->clActUnit);
+    CellActorUnit_Delete(view->cellActorUnit);
     CellActorSystem_Delete();
 }
 
@@ -124,8 +124,9 @@ static CellActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTempl
     setup.sequence = template->sequence;
     setup.priority = 0;
     setup.bgPriority = template->bgPriority;
-    return CellActor_Create(view->clActUnit, view->chars[template->charIndex], view->palettes[template->paletteIndex],
-                            view->cellAnims[template->cellAnimIndex], &setup, template->surface, HEAPID_MAILBOX_VIEW);
+    return CellActor_Create(view->cellActorUnit, view->chars[template->charIndex],
+                            view->palettes[template->paletteIndex], view->cellAnims[template->cellAnimIndex], &setup,
+                            template->surface, HEAPID_MAILBOX_VIEW);
 }
 
 static void MailBox_FreeActor(MailBoxView *view, u32 index) {

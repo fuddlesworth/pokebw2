@@ -248,13 +248,13 @@ void EasyChatInputViewCategory_VisibleCursor(PMSIVCategory *wk, BOOL visible) {
 }
 
 void EasyChatInputViewCategory_MoveCursor(PMSIVCategory *wk, u32 pos) {
-    CellActorPosition actPos = EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION;
+    CellActorPosition actorPosition = EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION;
     u32 anim;
 
     if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP &&
         pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BACK) {
-        actPos.x = (pos % 3) * 80 + 48;
-        actPos.y = (pos / 3) * 24 + 64;
+        actorPosition.x = (pos % 3) * 80 + 48;
+        actorPosition.y = (pos / 3) * 24 + 64;
         anim = CURSOR_ANIM_GROUP;
     } else {
         PMSIVMenu *menu = EasyChatInputView_GetMenu(wk->vwk);
@@ -283,12 +283,12 @@ void EasyChatInputViewCategory_MoveCursor(PMSIVCategory *wk, u32 pos) {
 
             EasyChatInputViewMenu_SetCursor(menu, 0, FALSE);
             EasyChatInputInitial_GetPosition(pos, &x, &y);
-            actPos.x = x + 18;
-            actPos.y = y + 56;
+            actorPosition.x = x + 18;
+            actorPosition.y = y + 56;
             anim = CURSOR_ANIM_INITIAL;
         }
     }
-    CellActor_SetSurfacePosition(wk->cursor, &actPos, CELL_ACTOR_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(wk->cursor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
     CellActor_SetSequence(wk->cursor, anim);
 }
 
@@ -489,15 +489,15 @@ BOOL EasyChatInputViewCategory_WaitResultList(PMSIVCategory *wk, BOOL show) {
 }
 
 void EasyChatInputViewCategory_StartCursorDecide(PMSIVCategory *wk, u32 pos) {
-    CellActorPosition actPos;
+    CellActorPosition actorPosition;
     u32 anim;
 
     wk->cursorVisible = CellActor_IsVisible(wk->cursor);
     CellActor_SetVisible(wk->cursor, TRUE);
     if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP &&
         pos != EASY_CHAT_INPUT_VIEW_CATEGORY_POSITION_BACK) {
-        actPos.x = (pos % 3) * 80 + 48;
-        actPos.y = (pos / 3) * 24 + 64;
+        actorPosition.x = (pos % 3) * 80 + 48;
+        actorPosition.y = (pos / 3) * 24 + 64;
         anim = CURSOR_ANIM_GROUP_DECIDE;
     } else {
         anim = CURSOR_ANIM_BUTTON;
@@ -507,12 +507,12 @@ void EasyChatInputViewCategory_StartCursorDecide(PMSIVCategory *wk, u32 pos) {
             u32 x, y;
 
             EasyChatInputInitial_GetPosition(pos, &x, &y);
-            actPos.x = x + 18;
-            actPos.y = y + 56;
+            actorPosition.x = x + 18;
+            actorPosition.y = y + 56;
             anim = CURSOR_ANIM_INITIAL_DECIDE;
         }
     }
-    CellActor_SetSurfacePosition(wk->cursor, &actPos, CELL_ACTOR_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(wk->cursor, &actorPosition, CELL_ACTOR_SURFACE_MAIN);
     CellActor_SetSequence(wk->cursor, anim);
 }
 

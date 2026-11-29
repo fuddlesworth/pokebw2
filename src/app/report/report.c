@@ -63,7 +63,7 @@ struct ReportScreen {
     PrintQueue *printQueue;
     PrintWindow windows[REPORT_WINDOW_MAX];
     Font *font;
-    CellActorUnit *actUnit;
+    CellActorUnit *actorUnit;
     CellActor *actors[REPORT_ACTOR_MAX];
     // The party's icons' characters, then the bar's at REPORT_BAR_FIRST
     u32 chars[REPORT_BAR_FIRST + 1];
@@ -472,7 +472,7 @@ static void Report_CreateActors(ReportScreen *wk) {
     CellActorSetup setup;
     u32 i;
 
-    wk->actUnit = CellActorUnit_Create(REPORT_ACTOR_MAX, 0, wk->heapId);
+    wk->actorUnit = CellActorUnit_Create(REPORT_ACTOR_MAX, 0, wk->heapId);
 
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, wk->heapId);
     for (i = 0; i < count; i++) {
@@ -495,7 +495,7 @@ static void Report_CreateActors(ReportScreen *wk) {
     for (i = 0; i < count; i++) {
         PartyPkm *pkm = PokemonParty_GetPkm(party, i);
 
-        wk->actors[i] = CellActor_Create(wk->actUnit, wk->chars[i], wk->palettes[0], wk->cellAnims[0], &setup,
+        wk->actors[i] = CellActor_Create(wk->actorUnit, wk->chars[i], wk->palettes[0], wk->cellAnims[0], &setup,
                                          CELL_ACTOR_SURFACE_SUB, wk->heapId);
         CellActor_SetVisible(wk->actors[i], FALSE);
         setup.x += 32;
@@ -504,7 +504,7 @@ static void Report_CreateActors(ReportScreen *wk) {
 
     setup = sReportActorSetups[1];
     for (i = REPORT_BAR_FIRST; i <= REPORT_ACTOR_MAX - 1; i++) {
-        wk->actors[i] = CellActor_Create(wk->actUnit, wk->chars[REPORT_BAR_FIRST], wk->palettes[1], wk->cellAnims[1],
+        wk->actors[i] = CellActor_Create(wk->actorUnit, wk->chars[REPORT_BAR_FIRST], wk->palettes[1], wk->cellAnims[1],
                                          &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
         CellActor_SetVisible(wk->actors[i], FALSE);
         setup.x += 12;
@@ -529,7 +529,7 @@ static void Report_FreeActors(ReportScreen *wk) {
     CellActorSystem_FreePltt(wk->palettes[1]);
     CellActorSystem_FreeCellAnims(wk->cellAnims[0]);
     CellActorSystem_FreeCellAnims(wk->cellAnims[1]);
-    CellActorUnit_Delete(wk->actUnit);
+    CellActorUnit_Delete(wk->actorUnit);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
 }
 

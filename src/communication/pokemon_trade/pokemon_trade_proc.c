@@ -2603,16 +2603,16 @@ static void PokemonTrade_StepWaitKeyThenBrowse(PokemonTradeWork *wk) {
 
 static void PokemonTrade_InitMultiCellSpriteSystem(PokemonTradeWork *wk) {
     PokemonTrade2D_InitG3DSystem(wk);
-    wk->mcssSys = MultiCellSpriteSystem_Create(4, HEAPID_TAIL(wk->heapId));
-    MultiCellSpriteSystem_SetTexBase(wk->mcssSys, 0x30000);
-    MultiCellSpriteSystem_EnableOrtho(wk->mcssSys);
+    wk->multiCellSpriteSystem = MultiCellSpriteSystem_Create(4, HEAPID_TAIL(wk->heapId));
+    MultiCellSpriteSystem_SetTexBase(wk->multiCellSpriteSystem, 0x30000);
+    MultiCellSpriteSystem_EnableOrtho(wk->multiCellSpriteSystem);
 }
 
 static void PokemonTrade_ExitMultiCellSpriteSystem(PokemonTradeWork *wk) {
     PokemonTrade3D_DeleteMultiCellSpriteSlot(wk, 0);
     PokemonTrade3D_DeleteMultiCellSpriteSlot(wk, 1);
-    MultiCellSpriteSystem_Free(wk->mcssSys);
-    wk->mcssSys = NULL;
+    MultiCellSpriteSystem_Free(wk->multiCellSpriteSystem);
+    wk->multiCellSpriteSystem = NULL;
     GFL_G3DCameraFree(wk->camera);
     GFL_G3DSystemFree();
 }
@@ -2751,9 +2751,9 @@ void PokemonTrade_DeleteAllResources(PokemonTradeWork *wk) {
         wk->touchBar = NULL;
     }
     PokemonTrade2D_DeleteOfferIcons(wk);
-    if (wk->clactUnit != NULL) {
-        CellActorUnit_Delete(wk->clactUnit);
-        wk->clactUnit = NULL;
+    if (wk->cellActorUnit != NULL) {
+        CellActorUnit_Delete(wk->cellActorUnit);
+        wk->cellActorUnit = NULL;
     }
     PokemonTradeSave_DeleteMessageResources(wk);
     PokemonTradeNegotiation_FreeOfferMons(wk);
@@ -2828,7 +2828,7 @@ static BOOL PokemonTrade_Init(GameProc *proc, u32 *state, PokemonTradeParam *par
     PokemonTrade_SetupBoxCounts(wk);
     PokemonTrade_InitMultiCellSpriteSystem(wk);
     PokemonTrade_InitDisplay(wk);
-    wk->clactUnit = CellActorUnit_Create(340, 0, wk->heapId);
+    wk->cellActorUnit = CellActorUnit_Create(340, 0, wk->heapId);
     if (PokemonTrade_IsNetwork(wk)) {
         NetCommand_AddTable(TRADE_NET_COMMAND_BASE, sNetCommands, NELEMS(sNetCommands), wk);
         GflNet_SetAutoExit(TRUE);
@@ -2887,14 +2887,14 @@ static BOOL PokemonTrade_StartRequest1(GameProc *proc, u32 *state, void *param, 
 
 static BOOL PokemonTrade_ProcInitGtsNegotiation(GameProc *proc, u32 *state, void *param, void *work) {
     PokemonTradeParam *trade = param;
-    GtsNegotiationParam *nego = trade->nego;
+    GtsNegotiationParam *negotiation = trade->negotiation;
     PokemonTradeWork *wk = PokemonTrade_CreateWork(proc, 0xc6000);
     int i;
-    if (nego != NULL) {
-        if (nego->result == GTS_NEGOTIATION_RESULT_ANYONE) {
+    if (negotiation != NULL) {
+        if (negotiation->result == GTS_NEGOTIATION_RESULT_ANYONE) {
             for (i = 0; i < 2; i++) {
-                wk->wantedKind[i] = nego->requests[i].kind;
-                wk->wantedLevel[i] = nego->requests[i].level;
+                wk->wantedKind[i] = negotiation->requests[i].kind;
+                wk->wantedLevel[i] = negotiation->requests[i].level;
             }
         } else {
             for (i = 0; i < 2; i++) {
@@ -3008,8 +3008,8 @@ static BOOL PokemonTrade_ProcMain(GameProc *proc, u32 *state, void *param, void 
     GFL_G3DSystemReset();
     GFL_G3DCameraFlush(wk->camera);
     GFL_G3DSystemMtxViewFlush();
-    MultiCellSpriteSystem_Update(wk->mcssSys);
-    MultiCellSpriteSystem_Draw(wk->mcssSys);
+    MultiCellSpriteSystem_Update(wk->multiCellSpriteSystem);
+    MultiCellSpriteSystem_Draw(wk->multiCellSpriteSystem);
     PokemonTrade3D_Update3DScene(wk);
     GFL_G3DSystemRequestSwapBuffers();
     if (PokemonTrade_IsNetwork(wk) && wk->netSave == NULL && GFL_NetErrCheck()) {

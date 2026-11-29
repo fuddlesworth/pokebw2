@@ -84,7 +84,7 @@ struct CommTvtWork {
     ArcTool *arc;
     // Palettes, then characters, then cells and animations
     u32 objResources[COMM_XTRANSCEIVER_OBJ_RESOURCES];
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *talkerCursor;
     // A bit for each member whose name is printed, and for each window that is to be copied
     u8 namesPrinted;
@@ -480,7 +480,7 @@ static void CommXtransceiver_VBlank(TCB *tcb, void *data) {
 }
 
 static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
-    CellActorSystemSetup clactSetup;
+    CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemEnableEngines();
     GFL_BGSystemDisableAllA();
@@ -512,12 +512,12 @@ static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
     G2_SetBG3Priority(2);
     GFL_BGSystemSetBGEnabled(2, TRUE);
     GFL_BGSystemSetBGEnabled(3, TRUE);
-    clactSetup = gCellActorSystemSetupSplitScreens;
-    CellActorSystem_Create(&clactSetup, &sCommXtransceiverVRAMConfig, sys->heapId);
+    cellActorSetup = gCellActorSystemSetupSplitScreens;
+    CellActorSystem_Create(&cellActorSetup, &sCommXtransceiverVRAMConfig, sys->heapId);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    sys->clactUnit = CellActorUnit_Create(64, 0, sys->heapId);
-    CellActorUnit_UseSystemRenderer(sys->clactUnit);
+    sys->cellActorUnit = CellActorUnit_Create(64, 0, sys->heapId);
+    CellActorUnit_UseSystemRenderer(sys->cellActorUnit);
     // The video's windows: window 0 covers the screen, window 1 its right half
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     G2_SetWnd0InsidePlane(0x1f, TRUE);
@@ -529,7 +529,7 @@ static void CommXtransceiver_InitGraphics(CommTvtWork *sys) {
 
 static void CommXtransceiver_FreeGraphics(CommTvtWork *sys) {
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    CellActorUnit_Delete(sys->clactUnit);
+    CellActorUnit_Delete(sys->cellActorUnit);
     CellActorSystem_Delete();
     GFL_BGSystemReleaseBG(7);
     GFL_BGSystemReleaseBG(6);
@@ -821,7 +821,7 @@ u32 CommXtransceiver_GetObjResource(CommTvtWork *sys, int index) {
 }
 
 CellActorUnit *CommXtransceiver_GetCellActorUnit(CommTvtWork *sys) {
-    return sys->clactUnit;
+    return sys->cellActorUnit;
 }
 
 BOOL CommXtransceiver_GetFadeInBoth(CommTvtWork *sys) {

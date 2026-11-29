@@ -664,7 +664,7 @@ static void MBParent_InitGraphics(MBParentWork *wk) {
     static const BGSetup sBG4Setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, 0xf, 0, 0x6000, 1, 0, 0, 0 };
     static const BGSetup sBG5Setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, 0xc, 4, 0x8000, 1, 1, 0, 0 };
     static const BGSetup sBG6Setup = { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, 0xd, 2, 0x8000, 1, 2, 0, 0 };
-    CellActorSystemSetup clactSetup;
+    CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemDisableAllA();
     GFL_BGSystemDisableAllB();
@@ -694,9 +694,9 @@ static void MBParent_InitGraphics(MBParentWork *wk) {
     } else {
         GFL_BGSystemSetBGEnabled(6, FALSE);
     }
-    clactSetup = gCellActorSystemSetupSplitScreens;
-    clactSetup.charCount = 64;
-    CellActorSystem_Create(&clactSetup, &sVRAMConfig, wk->heapId);
+    cellActorSetup = gCellActorSystemSetupSplitScreens;
+    cellActorSetup.charCount = 64;
+    CellActorSystem_Create(&cellActorSetup, &sVRAMConfig, wk->heapId);
     wk->actorUnit = CellActorUnit_Create(8, 0, wk->heapId);
     CellActorUnit_UseSystemRenderer(wk->actorUnit);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);

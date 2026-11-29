@@ -65,7 +65,7 @@ struct SpecialPokemonGimmickCurve {
     FieldActor *actor;
     u8 buffer[0x180];
     G3DCurve *curve;
-    VecFx32 basePos;
+    VecFx32 basePosition;
     u8 state;
     u8 phase;
 };
@@ -297,14 +297,14 @@ void SpecialPokemonGimmickB_Update(Field *field) {
     case CURVE_STATE_RUN:
         if (!GFL_G3DCurveFrameStepLoop(curve->curve, FX32_ONE)) {
             GFL_G3DCurveGetNowTranslation(curve->curve, &pos);
-            VEC_Add(&pos, &curve->basePos, &pos);
+            VEC_Add(&pos, &curve->basePosition, &pos);
             SetActorWPositionValue(curve->actor, &pos);
             if (curve->phase != CURVE_PHASE_NONE) {
                 SRTMatrix *matrix = FieldExpObj_GetActorMatrixPtr(system, 0, 2);
-                VecFx32 actorPos;
+                VecFx32 actorPosition;
 
-                CopyActorWPosition(curve->actor, &actorPos);
-                matrix->translation = actorPos;
+                CopyActorWPosition(curve->actor, &actorPosition);
+                matrix->translation = actorPosition;
                 if (FieldExpObj_GetAnimFrame(system, 0, 2, 0) == FX32_CONST(12)) {
                     if (curve->phase == CURVE_PHASE_TO_SWORD) {
                         FieldActor_UpdateBlInfoForNewObjCode(curve->actor, OBJ_CODE_SPECIAL_POKEMON_SWORD);
@@ -358,9 +358,9 @@ void SpecialPokemonGimmick_StartChase(Field *field, u16 actorId) {
     curve->actor = FindFieldActor(Field_GetActorSystem(field), actorId);
     if (curve->actor != NULL) {
         SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
-        CopyActorWPosition(curve->actor, &curve->basePos);
+        CopyActorWPosition(curve->actor, &curve->basePosition);
         GFL_G3DCurveGetNowTranslation(curve->curve, &pos);
-        VEC_Add(&pos, &curve->basePos, &pos);
+        VEC_Add(&pos, &curve->basePosition, &pos);
         SetActorWPositionValue(curve->actor, &pos);
         curve->state = CURVE_STATE_RUN;
         curve->phase = CURVE_PHASE_NONE;

@@ -102,7 +102,7 @@ typedef struct {
 typedef struct {
     u8 x;
     u8 y;
-    u8 anmSeq;
+    u8 animSequence;
     u16 messageID;
 } BattleRecorderBattleVideoSearchButtonData;
 
@@ -394,7 +394,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuInit(BattleRecorderBattleVideoSe
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX; i++) {
         setup.x = sBattleRecorderBattleVideoSearchMenuBtns[i].x;
         setup.y = sBattleRecorderBattleVideoSearchMenuBtns[i].y;
-        setup.sequence = sBattleRecorderBattleVideoSearchMenuBtns[i].anmSeq;
+        setup.sequence = sBattleRecorderBattleVideoSearchMenuBtns[i].animSequence;
         setup.priority = 1;
         p_work->btn[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchMenuBtns[i].messageID, 96,
                                                      CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg,
@@ -587,7 +587,7 @@ static BOOL BattleRecorderBattleVideoSearch_ModeInit(BattleRecorderBattleVideoSe
     for (i = 0; i < 1; i++) {
         setup.x = sBattleRecorderBattleVideoSearchModeBtns[i].x;
         setup.y = sBattleRecorderBattleVideoSearchModeBtns[i].y;
-        setup.sequence = sBattleRecorderBattleVideoSearchModeBtns[i].anmSeq;
+        setup.sequence = sBattleRecorderBattleVideoSearchModeBtns[i].animSequence;
         setup.priority = 1;
         p_work->btn[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchModeBtns[i].messageID, 96,
                                                      CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg,
@@ -743,7 +743,7 @@ static BOOL BattleRecorderBattleVideoSearch_AreaInit(BattleRecorderBattleVideoSe
     for (i = 0; i < 1; i++) {
         setup.x = sBattleRecorderBattleVideoSearchAreaBtns[i].x;
         setup.y = sBattleRecorderBattleVideoSearchAreaBtns[i].y;
-        setup.sequence = sBattleRecorderBattleVideoSearchAreaBtns[i].anmSeq;
+        setup.sequence = sBattleRecorderBattleVideoSearchAreaBtns[i].animSequence;
         setup.priority = 1;
         p_work->btn[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchAreaBtns[i].messageID, 96,
                                                      CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg,

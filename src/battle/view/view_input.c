@@ -135,7 +135,7 @@ struct BtlvInput {
     Font *font;                                       // 0x2a8
     BmpWin *msgWin;                                   // 0x2ac
     GFLBitmap *messageBitmap;                         // 0x2b0
-    BmpWin *subWin;                                   // 0x2b4
+    BmpWin *subWindow;                                // 0x2b4
     GFLBitmap *subBitmap;                             // 0x2b8
     TCB *coreTask;                                    // 0x2bc
     BOOL inBattle;                                    // 0x2c0
@@ -817,14 +817,14 @@ static void BattleViewInput_InitGraphics(BtlvInput *work) {
 
     work->msgWin = BmpWindow_CreateDynamic(6, 0, 4, 32, 12, 13, TRUE);
     work->messageBitmap = BmpWindow_GetBitmap(work->msgWin);
-    work->subWin = BmpWindow_CreateDynamic(6, 3, 22, 3, 2, 13, TRUE);
-    work->subBitmap = BmpWindow_GetBitmap(work->subWin);
+    work->subWindow = BmpWindow_CreateDynamic(6, 3, 22, 3, 2, 13, TRUE);
+    work->subBitmap = BmpWindow_GetBitmap(work->subWindow);
     GFL_BitmapFill(work->messageBitmap, 0);
     GFL_BitmapFill(work->subBitmap, 0);
     BmpWindow_FlushChar(work->msgWin);
-    BmpWindow_FlushChar(work->subWin);
+    BmpWindow_FlushChar(work->subWindow);
     BmpWindow_FlushMap(work->msgWin);
-    BmpWindow_FlushMap(work->subWin);
+    BmpWindow_FlushMap(work->subWindow);
     GFL_BGSystemLoadScript(6);
     InfoWindow_Init(6, 15, work->gameData, work->heapId);
     GFL_BGSystemSetBGEnabled(6, TRUE);
@@ -923,9 +923,9 @@ static void BattleViewInput_FreeGraphics(BtlvInput *work) {
         BmpWindow_Free(work->msgWin);
         work->msgWin = NULL;
     }
-    if (work->subWin != NULL) {
-        BmpWindow_Free(work->subWin);
-        work->subWin = NULL;
+    if (work->subWindow != NULL) {
+        BmpWindow_Free(work->subWindow);
+        work->subWindow = NULL;
     }
     InfoWindow_Exit();
     BattleViewInput_ReleaseBGs();
@@ -1609,7 +1609,7 @@ static void BattleViewInput_StandbyToCommandTask(TCB *tcb, void *data) {
         BattleViewInput_StartBallScale(param->work, 0x3000, 0x1000, -0x400, 0x98);
         BattleViewInput_StartButtonRise(param->work, 0, 0x1c0, 8, 8);
         BattleViewInput_LoadDarkPalette(param->work);
-        BmpWindow_FlushMap(param->work->subWin);
+        BmpWindow_FlushMap(param->work->subWindow);
         GFL_BGSystemLoadScript(6);
         PaletteFade_RestartFade(param->work->paletteFade, 2, 3, 1, 12, 0, 0x842, param->work->tcbMgr);
         param->seq++;
@@ -1617,7 +1617,7 @@ static void BattleViewInput_StandbyToCommandTask(TCB *tcb, void *data) {
     case INPUT_COMMAND_OPEN_WAIT_ANIMATION:
     default:
         if (param->work->subTaskCount == 0) {
-            BmpWindow_FlushChar(param->work->subWin);
+            BmpWindow_FlushChar(param->work->subWindow);
             GFL_BGSystemSetBGEnabled(4, 1);
             GFL_BGSystemSetBGEnabled(5, 1);
             GFL_BGSystemSetBGEnabled(7, 0);
@@ -1732,7 +1732,7 @@ static void BattleViewInput_MovesToCommandTask(TCB *tcb, void *data) {
                                                   param->work->heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(param->work->arc, BattleViewInput_FileId(0x174, param->work), 5, 0, 0,
                                                   FALSE, param->work->heapId);
-        BmpWindow_FlushMap(param->work->subWin);
+        BmpWindow_FlushMap(param->work->subWindow);
         BattleViewInput_LoadDarkPalette(param->work);
         GFL_BGSystemLoadScript(6);
         BattleViewInput_StartSetLayers(param->work, 5, 0, 0xc0, 1, 1, INPUT_LAYER_KEEP, 0);
@@ -1759,7 +1759,7 @@ static void BattleViewInput_MovesToCommandTask(TCB *tcb, void *data) {
             if (param->work->iconActors[0].actor != NULL) {
                 G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_OBJ, -8);
             }
-            BmpWindow_FlushChar(param->work->subWin);
+            BmpWindow_FlushChar(param->work->subWindow);
             BattleViewInput_EndTask(param->work, tcb);
         }
         break;
@@ -2967,7 +2967,7 @@ static void BattleViewInput_ClearScreen(BtlvInput *work) {
     GFL_BitmapFill(work->messageBitmap, 0);
     BmpWindow_FlushChar(work->msgWin);
     GFL_BitmapFill(work->subBitmap, 0);
-    BmpWindow_FlushChar(work->subWin);
+    BmpWindow_FlushChar(work->subWindow);
     BattleViewInput_DeleteMoveTypeIcons(work);
     BattleViewInput_DeleteStruggleActor(work);
     BattleViewInput_DeleteBallSlideActors(work);

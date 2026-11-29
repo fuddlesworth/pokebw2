@@ -674,7 +674,7 @@ static int Box2Sequence_Wipe(Box2SysWork *syswk) {
 }
 
 static int Box2Sequence_PaletteFade(Box2SysWork *syswk) {
-    if (PaletteFade_GetActiveMask(syswk->app->palFade) == FALSE) {
+    if (PaletteFade_GetActiveMask(syswk->app->paletteFade) == FALSE) {
         return syswk->nextSequence;
     }
     return BOX2_SEQUENCE_PALETTE_FADE;
@@ -755,29 +755,29 @@ static int Box2Sequence_Start(Box2SysWork *syswk) {
         Box2Obj_ShowScrollArrows(syswk->app, FALSE);
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY, TRUE);
         Box2Main_PokemonInfoPut(syswk, BOX2_PARTY_POSITION);
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_DEPOSIT_PARTY_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_DEPOSIT_PARTY_MAIN;
         break;
     case BOX2_MODE_WITHDRAW:
         Box2Main_PokemonInfoPut(syswk, 0);
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_WITHDRAW_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_WITHDRAW_MAIN;
         break;
     case BOX2_MODE_MOVE_POKEMON:
         Box2Main_PokemonInfoPut(syswk, 0);
         Box2Frame_ShowPartyButton(syswk->app);
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_ARRANGE_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_ARRANGE_MAIN;
         break;
     case BOX2_MODE_MOVE_ITEMS:
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
         Box2Main_PokemonInfoPut(syswk, 0);
         Box2Frame_ShowPartyButton(syswk->app);
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_ITEM_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_ITEM_MAIN;
         break;
     case BOX2_MODE_BATTLE_BOX:
         if (PokemonParty_GetPkmCount(syswk->param->party) == 0) {
             Box2Frame_ShowPartyButton(syswk->app);
             Box2Main_PokemonInfoPut(syswk, 0);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_TRAY, 0);
-            syswk->app->msgNextSeq = BOX2_SEQUENCE_ARRANGE_BOX_MAIN;
+            syswk->app->messageNextSequence = BOX2_SEQUENCE_ARRANGE_BOX_MAIN;
         } else {
             Box2Sequence_PutPartyLeft(syswk);
             Box2Obj_ShowScrollArrows(syswk->app, FALSE);
@@ -785,14 +785,14 @@ static int Box2Sequence_Start(Box2SysWork *syswk) {
             Box2Frame_ShowBoxListButton(syswk->app);
             Box2Main_PokemonInfoPut(syswk, BOX2_PARTY_POSITION);
             Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_PARTY, 0);
-            syswk->app->msgNextSeq = BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN;
+            syswk->app->messageNextSequence = BOX2_SEQUENCE_ARRANGE_BOX_PARTY_MAIN;
         }
         break;
     case BOX2_MODE_DREAM_WORLD:
         Box2Main_PokemonInfoPut(syswk, 0);
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
         Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_DREAM_WORLD_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_DREAM_WORLD_MAIN;
         break;
     }
     return Box2Sequence_StartWait(syswk);
@@ -802,7 +802,7 @@ static int Box2Sequence_StartWait(Box2SysWork *syswk) {
     if (PrintQueue_IsEmpty(syswk->app->printQueue) == FALSE) {
         return BOX2_SEQUENCE_START_WAIT;
     }
-    return Box2Sequence_WipeOut(syswk, syswk->app->msgNextSeq);
+    return Box2Sequence_WipeOut(syswk, syswk->app->messageNextSequence);
 }
 
 static int Box2Sequence_PokemonMoveEnd(Box2SysWork *syswk) {
@@ -1792,7 +1792,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             Box2Obj_ShowBoxNameFrame(syswk, 0, FALSE);
             Box2Obj_SetRangeAnim(syswk, 1);
             Box2Obj_SetRangeRect(syswk, res, res, 0);
-            syswk->app->rangeSelect.startPos = res;
+            syswk->app->rangeSelect.startPosition = res;
             syswk->app->rangeSelect.endPosition = res;
             syswk->app->rangeByKey = FALSE;
             syswk->pickState = BOX2_PICK_TOUCH_TRAY;
@@ -1804,7 +1804,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         if (GFL_HIDIsTouchHeld() == TRUE) {
             res = Box2Ui_GetTrayPokemonHeld();
             if (res != CURSORMOVE_NONE) {
-                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, res, 0);
+                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, res, 0);
                 syswk->app->rangeSelect.endPosition = res;
             }
         } else {
@@ -1812,11 +1812,11 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
 
             SortRangeEnds(syswk);
             syswk->pos =
-                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition);
             CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, &width,
                                  &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
@@ -2039,7 +2039,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
                 Box2Main_PokemonInfoOff(syswk);
             }
         } else if (syswk->pickState == BOX2_PICK_KEY && pos < BOX2_PARTY_POSITION) {
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, pos, 0);
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, pos, 0);
         }
         if (pos >= BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_FIRST && pos <= BOX2_MOVE_BOXLIST_INPUT_BOX_ROW_LAST) {
             Box2Obj_ShowBoxNameFrame(syswk, pos - 34, TRUE);
@@ -2101,11 +2101,11 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
             syswk->app->rangeSelect.endPosition = res;
             SortRangeEnds(syswk);
             syswk->pos =
-                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition);
             CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, &width,
                                  &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
@@ -2128,7 +2128,7 @@ static int Box2Sequence_RangeMain(Box2SysWork *syswk) {
         } else {
             syswk->getTray = syswk->tray;
             syswk->pos = res;
-            syswk->app->rangeSelect.startPos = res;
+            syswk->app->rangeSelect.startPosition = res;
             syswk->app->rangeSelect.endPosition = res;
             syswk->app->rangeByKey = TRUE;
             Box2Obj_SetRangeRect(syswk, res, res, 0);
@@ -2453,7 +2453,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             CursorMove_SetCursorVisible(syswk->app->cursorMove, FALSE);
             Box2Obj_SetRangeAnim(syswk, 1);
             Box2Obj_SetRangeRect(syswk, res, res, 0);
-            syswk->app->rangeSelect.startPos = (u8)res;
+            syswk->app->rangeSelect.startPosition = (u8)res;
             syswk->app->rangeSelect.endPosition = (u8)res;
             syswk->app->rangeByKey = FALSE;
             syswk->pickState = BOX2_PICK_TOUCH_TRAY;
@@ -2468,7 +2468,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             Box2Obj_SetRangeAnim(syswk, 1);
             Box2Obj_SetRangeRect(syswk, res + BOX2_PARTY_POSITION, res + BOX2_PARTY_POSITION, 0);
             res += BOX2_PARTY_POSITION;
-            syswk->app->rangeSelect.startPos = (u8)res;
+            syswk->app->rangeSelect.startPosition = (u8)res;
             syswk->app->rangeSelect.endPosition = (u8)res;
             syswk->app->rangeByKey = FALSE;
             syswk->pickState = BOX2_PICK_TOUCH_PARTY;
@@ -2480,7 +2480,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
         if (GFL_HIDIsTouchHeld() == TRUE) {
             res = Box2Ui_GetTrayPokemonHeld();
             if (res != CURSORMOVE_NONE) {
-                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, res, 0);
+                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, res, 0);
                 syswk->app->rangeSelect.endPosition = res;
             }
         } else {
@@ -2488,11 +2488,11 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
 
             SortRangeEnds(syswk);
             syswk->pos =
-                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+                Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition);
             CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, &width,
                                  &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
@@ -2513,7 +2513,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             if (Box2Ui_IsPartyRightHeld() == TRUE) {
                 res = Box2Ui_GetPartyPokemonHeld();
                 if (res != CURSORMOVE_NONE) {
-                    Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, res + BOX2_PARTY_POSITION, 0);
+                    Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, res + BOX2_PARTY_POSITION, 0);
                     syswk->app->rangeSelect.endPosition = res + BOX2_PARTY_POSITION;
                 }
             }
@@ -2522,11 +2522,11 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
 
             SortRangeEnds(syswk);
             syswk->pos =
-                Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+                Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition);
             CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, &width,
                                  &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
@@ -2566,7 +2566,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
                 for (i = 0; i < syswk->app->rangeHeight; i++) {
                     if (res >= top + i * 2 && res < syswk->app->rangeWidth + (top + i * 2)) {
                         GFL_SoundSEPlay(SEQ_SE_SYS_39);
-                        Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos,
+                        Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition,
                                              syswk->app->rangeSelect.endPosition, 1);
                         GFL_HIDGetTouchPressedPoint(&syswk->app->tpx, &syswk->app->tpy);
                         CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
@@ -2744,12 +2744,12 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             }
         } else if (syswk->pickState == BOX2_PICK_KEY) {
             // The range stays in the tray or in the party it started in
-            if (syswk->app->rangeSelect.startPos < BOX2_PARTY_POSITION) {
+            if (syswk->app->rangeSelect.startPosition < BOX2_PARTY_POSITION) {
                 if (pos < BOX2_PARTY_POSITION) {
-                    Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, pos, 0);
+                    Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, pos, 0);
                 }
             } else if (pos >= BOX2_PARTY_POSITION && pos < BOX2_BOXLIST_POSITION) {
-                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, pos, 0);
+                Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, pos, 0);
             }
         }
         return Box2Sequence_RunRequestedVFunction(syswk,
@@ -2771,17 +2771,17 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
             }
             syswk->app->rangeSelect.endPosition = res;
             SortRangeEnds(syswk);
-            if (syswk->app->rangeSelect.startPos < BOX2_PARTY_POSITION) {
-                syswk->pos =
-                    Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+            if (syswk->app->rangeSelect.startPosition < BOX2_PARTY_POSITION) {
+                syswk->pos = Box2Obj_GetTrayRangeStart(syswk->app->rangeSelect.startPosition,
+                                                       syswk->app->rangeSelect.endPosition);
             } else {
-                syswk->pos =
-                    Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition);
+                syswk->pos = Box2Obj_GetPartyRangeStart(syswk->app->rangeSelect.startPosition,
+                                                        syswk->app->rangeSelect.endPosition);
             }
             CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos);
             Box2Ui_PlaceCursorActor(syswk, syswk->pos);
-            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, 0);
-            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPos, syswk->app->rangeSelect.endPosition, &width,
+            Box2Obj_SetRangeRect(syswk, syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, 0);
+            Box2Obj_GetRangeSize(syswk->app->rangeSelect.startPosition, syswk->app->rangeSelect.endPosition, &width,
                                  &height);
             syswk->app->rangeWidth = width;
             syswk->app->rangeHeight = height;
@@ -2806,7 +2806,7 @@ static int Box2Sequence_RangePartyMain(Box2SysWork *syswk) {
                 syswk->getTray = syswk->tray;
             }
             syswk->pos = (u8)res;
-            syswk->app->rangeSelect.startPos = (u8)res;
+            syswk->app->rangeSelect.startPosition = (u8)res;
             syswk->app->rangeSelect.endPosition = (u8)res;
             syswk->app->rangeByKey = TRUE;
             Box2Obj_SetRangeRect(syswk, res, res, 0);
@@ -5765,16 +5765,16 @@ static int Box2Sequence_SummaryReturn(Box2SysWork *syswk) {
     Box2Obj_SetToolButtons(syswk, syswk->moveMode + 9, TRUE);
     switch (syswk->param->mode) {
     case BOX2_MODE_DEPOSIT:
-        syswk->app->msgNextSeq = Box2Sequence_DepositSummaryReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_DepositSummaryReturn(syswk);
         break;
     case BOX2_MODE_WITHDRAW:
-        syswk->app->msgNextSeq = Box2Sequence_WithdrawSummaryReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_WithdrawSummaryReturn(syswk);
         break;
     case BOX2_MODE_MOVE_POKEMON:
-        syswk->app->msgNextSeq = Box2Sequence_ArrangeSummaryReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_ArrangeSummaryReturn(syswk);
         break;
     case BOX2_MODE_BATTLE_BOX:
-        syswk->app->msgNextSeq = Box2Sequence_BattleBoxSummaryReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_BattleBoxSummaryReturn(syswk);
         break;
     }
     return Box2Sequence_StartWait(syswk);
@@ -5787,26 +5787,26 @@ static int Box2Sequence_NameInputReturn(Box2SysWork *syswk) {
     case BOX2_MODE_WITHDRAW:
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_WITHDRAW, BOX2_PARTY_POSITION);
         syswk->app->oldCurPosition = BOX2_PARTY_POSITION;
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_WITHDRAW_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_WITHDRAW_MAIN;
         break;
     case BOX2_MODE_MOVE_POKEMON:
         Box2Frame_ShowPartyButton(syswk->app);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_ARRANGE_TRAY, BOX2_PARTY_POSITION);
         syswk->app->oldCurPosition = BOX2_PARTY_POSITION;
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_ARRANGE_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_ARRANGE_MAIN;
         break;
     case BOX2_MODE_MOVE_ITEMS:
         Box2Obj_SetIconsBlend(syswk, BOX2_ICON_GROUP_TRAY | BOX2_ICON_CHECK_ELIGIBILITY, TRUE);
         Box2Frame_ShowPartyButton(syswk->app);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_ITEM_TRAY, BOX2_PARTY_POSITION);
         syswk->app->oldCurPosition = BOX2_PARTY_POSITION;
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_ITEM_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_ITEM_MAIN;
         break;
     case BOX2_MODE_BATTLE_BOX:
         Box2Frame_ShowPartyButton(syswk->app);
         Box2Ui_ChangeCursor(syswk, BOX2_CURSOR_BATTLE_BOX_TRAY, BOX2_PARTY_POSITION);
         syswk->app->oldCurPosition = BOX2_PARTY_POSITION;
-        syswk->app->msgNextSeq = BOX2_SEQUENCE_ARRANGE_BOX_MAIN;
+        syswk->app->messageNextSequence = BOX2_SEQUENCE_ARRANGE_BOX_MAIN;
         break;
     }
     return Box2Sequence_StartWait(syswk);
@@ -5816,13 +5816,13 @@ static int Box2Sequence_NameInputReturn(Box2SysWork *syswk) {
 static int Box2Sequence_BagReturn(Box2SysWork *syswk) {
     switch (syswk->param->mode) {
     case BOX2_MODE_MOVE_POKEMON:
-        syswk->app->msgNextSeq = Box2Sequence_ArrangeGiveItemReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_ArrangeGiveItemReturn(syswk);
         break;
     case BOX2_MODE_MOVE_ITEMS:
-        syswk->app->msgNextSeq = Box2Sequence_ItemGiveItemReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_ItemGiveItemReturn(syswk);
         break;
     case BOX2_MODE_BATTLE_BOX:
-        syswk->app->msgNextSeq = Box2Sequence_BattleBoxGiveItemReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_BattleBoxGiveItemReturn(syswk);
         break;
     }
     return Box2Sequence_StartWait(syswk);
@@ -5850,10 +5850,10 @@ static int Box2Sequence_BoxSearchReturn(Box2SysWork *syswk) {
     Box2Obj_SetToolButtons(syswk, syswk->moveMode + 9, TRUE);
     switch (syswk->param->mode) {
     case BOX2_MODE_MOVE_POKEMON:
-        syswk->app->msgNextSeq = Box2Sequence_ArrangeMoveSummaryReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_ArrangeMoveSummaryReturn(syswk);
         break;
     case BOX2_MODE_BATTLE_BOX:
-        syswk->app->msgNextSeq = Box2Sequence_BattleBoxMoveSummaryReturn(syswk);
+        syswk->app->messageNextSequence = Box2Sequence_BattleBoxMoveSummaryReturn(syswk);
         break;
     }
     return Box2Sequence_StartWait(syswk);
@@ -6582,8 +6582,8 @@ static int Box2Sequence_WallpaperChange(Box2SysWork *syswk) {
     switch (syswk->app->subSequence) {
     case BOX2_CHANGE_WALLPAPER_FADE_OUT:
         Box2Obj_ShowCursor(syswk, FALSE);
-        PaletteFade_LoadFromVRAM(syswk->app->palFade, 0, 0, 0x200);
-        PaletteFade_StartFade(syswk->app->palFade, 1, 0xc000, 0, 0, 16, 0x7fff, GFL_VBlankGetTCBManager());
+        PaletteFade_LoadFromVRAM(syswk->app->paletteFade, 0, 0, 0x200);
+        PaletteFade_StartFade(syswk->app->paletteFade, 1, 0xc000, 0, 0, 16, 0x7fff, GFL_VBlankGetTCBManager());
         syswk->nextSequence = BOX2_SEQUENCE_WALLPAPER_CHANGE;
         syswk->app->subSequence++;
         return BOX2_SEQUENCE_PALETTE_FADE;
@@ -6594,7 +6594,7 @@ static int Box2Sequence_WallpaperChange(Box2SysWork *syswk) {
         syswk->app->subSequence++;
         break;
     case BOX2_CHANGE_WALLPAPER_FADE_IN:
-        PaletteFade_StartFade(syswk->app->palFade, 1, 0xc000, 0, 16, 0, 0x7fff, GFL_VBlankGetTCBManager());
+        PaletteFade_StartFade(syswk->app->paletteFade, 1, 0xc000, 0, 16, 0, 0x7fff, GFL_VBlankGetTCBManager());
         syswk->nextSequence = BOX2_SEQUENCE_WALLPAPER_CHANGE;
         syswk->app->subSequence++;
         return BOX2_SEQUENCE_PALETTE_FADE;
@@ -6877,7 +6877,7 @@ static int Box2Sequence_AnimMarkButton(Box2SysWork *syswk, u32 button, int seq) 
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_BG;
     syswk->app->bawk.id = BGWindowFrame_GetBG(syswk->app->bgWindowFrame, BOX2_FRAME_MARKINGS);
     syswk->app->bawk.palette1 = 13;
-    syswk->app->bawk.pal2 = 12;
+    syswk->app->bawk.palette2 = 12;
     syswk->app->bawk.seq = 0;
     syswk->app->bawk.cnt = 0;
     if (button == 0) {
@@ -6897,7 +6897,7 @@ static int Box2Sequence_AnimActorButton(Box2SysWork *syswk, u32 id, u32 anim, in
     syswk->app->bawk.mode = BOX2_BUTTON_ANIM_MODE_OBJ;
     syswk->app->bawk.id = id;
     syswk->app->bawk.palette1 = anim;
-    syswk->app->bawk.pal2 = 0;
+    syswk->app->bawk.palette2 = 0;
     syswk->app->bawk.seq = 0;
     syswk->app->bawk.cnt = 0;
     syswk->app->bawk.px = 0;
@@ -8014,10 +8014,10 @@ static void CancelRange(Box2SysWork *syswk) {
 
 // Puts a range's ends in order
 static void SortRangeEnds(Box2SysWork *syswk) {
-    if (syswk->app->rangeSelect.startPos > syswk->app->rangeSelect.endPosition) {
+    if (syswk->app->rangeSelect.startPosition > syswk->app->rangeSelect.endPosition) {
         u8 end = syswk->app->rangeSelect.endPosition;
 
-        syswk->app->rangeSelect.endPosition = syswk->app->rangeSelect.startPos;
-        syswk->app->rangeSelect.startPos = end;
+        syswk->app->rangeSelect.endPosition = syswk->app->rangeSelect.startPosition;
+        syswk->app->rangeSelect.startPosition = end;
     }
 }

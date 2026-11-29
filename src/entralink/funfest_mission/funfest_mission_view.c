@@ -385,11 +385,11 @@ static void FunfestMissionView_SetDimmed(FunfestMissionView *view, BOOL dimmed) 
     if (dimmed) {
         PaletteFade_BlendBuffer(view->fade, PALFADE_BUFFER_SUB_BG, 0, 0xe0, 6, 0);
         PaletteFade_BlendBuffer(view->fade, PALFADE_BUFFER_SUB_OBJ, 0, 0xe0, 6, 0);
-        FieldDisplayControl_RequestSetAlphaB(view->dispControl, 5, 30, 10, 6);
+        FieldDisplayControl_RequestSetAlphaB(view->displayControl, 5, 30, 10, 6);
     } else {
         PaletteFade_BlendBuffer(view->fade, PALFADE_BUFFER_SUB_BG, 0, 0xe0, 0, 0);
         PaletteFade_BlendBuffer(view->fade, PALFADE_BUFFER_SUB_OBJ, 0, 0xe0, 0, 0);
-        FieldDisplayControl_RequestSetAlphaB(view->dispControl, 4, 30, 13, 3);
+        FieldDisplayControl_RequestSetAlphaB(view->displayControl, 4, 30, 13, 3);
     }
 }
 

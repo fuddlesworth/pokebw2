@@ -33,7 +33,8 @@
 
 static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
                                BattleMonSet *targets);
-static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos, u8 targetPos);
+static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
+                                 u8 targetPosition);
 static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
                                BattleMonSet *targets);
 static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
@@ -103,7 +104,7 @@ u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlow
         redirect = ServerEvent_DecideMoveTarget(flow, mon, param);
     }
     BattleMonSet_Clear(targets);
-    flow->targetPos = 6;
+    flow->targetPosition = 6;
     switch (style) {
     case BTL_STYLE_SINGLE:
     default:
@@ -122,7 +123,7 @@ u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlow
     if (count == 1) {
         first = BattleMonSet_Get(targets, 0);
         if (first != NULL) {
-            flow->targetPos = BattlePositionPokemon_GetPositionOfMon(&flow->positionPokemon, GetMonID(first));
+            flow->targetPosition = BattlePositionPokemon_GetPositionOfMon(&flow->positionPokemon, GetMonID(first));
         }
         if (!RetargetFromFaintedFoe(flow, style, mon, param, target, targets)) {
             count = 0;
@@ -170,37 +171,37 @@ static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 
 // Curse picks its own target: the user itself, or a foe for a Ghost type
 static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
-                                 u8 targetPos) {
+                                 u8 targetPosition) {
     u16 move = param->move;
 
     if (move == MOVE_CURSE) {
         if (param->targetType == 0) {
-            if (pos == targetPos || targetPos == BATTLE_POSITION_NONE) {
+            if (pos == targetPosition || targetPosition == BATTLE_POSITION_NONE) {
                 return DecideMoveTargetAuto(flow->mainModule, flow->pokemonCon, mon, MOVE_CURSE);
             }
-        } else if (param->targetType == MOVE_TARGET_USER && pos != targetPos) {
+        } else if (param->targetType == MOVE_TARGET_USER && pos != targetPosition) {
             return pos;
         }
     }
-    return targetPos;
+    return targetPosition;
 }
 
 // The targets in a double battle
 static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
                                BattleMonSet *targets) {
     u8 pos;
-    u8 targetPos;
+    u8 targetPosition;
     BattleMon *single;
     u8 newTarget;
 
     pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
-    targetPos = GetCurseTargetPosition(flow, param, mon, pos, target);
+    targetPosition = GetCurseTargetPosition(flow, param, mon, pos, target);
     switch (param->targetType) {
     case MOVE_TARGET_SELECTED:
-        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition);
         break;
     case MOVE_TARGET_FOE:
-        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition);
         break;
     case MOVE_TARGET_RANDOM_FOE:
         single = GetOpposingMonAt(flow, pos, BattleRandom(2));
@@ -228,7 +229,7 @@ static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, B
         }
         return 1;
     case MOVE_TARGET_USER_OR_ALLY:
-        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPos));
+        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition));
         return 1;
     case MOVE_TARGET_ALLY:
         BattleMonSet_Add(targets, GetAllyMonAt(flow, pos));
@@ -258,7 +259,7 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
                                BattleMonSet *targets) {
     u8 pos;
     const AdjacentOpponentData *adjacent;
-    u8 targetPos;
+    u8 targetPosition;
     BattleMon *single;
     u32 i;
     u32 j;
@@ -268,13 +269,13 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 
     pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
     adjacent = GetAdjacentOpponentData(pos);
-    targetPos = GetCurseTargetPosition(flow, param, mon, pos, target);
+    targetPosition = GetCurseTargetPosition(flow, param, mon, pos, target);
     switch (param->targetType) {
     case MOVE_TARGET_SELECTED:
-        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition);
         break;
     case MOVE_TARGET_FOE:
-        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition);
         break;
     case MOVE_TARGET_RANDOM_FOE:
         index = BattleRandom(adjacent->count1);
@@ -319,10 +320,10 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
         }
         return 1;
     case MOVE_TARGET_USER_OR_ALLY:
-        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPos));
+        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition));
         return 1;
     case MOVE_TARGET_ALLY:
-        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPos));
+        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPosition));
         return 1;
     case MOVE_TARGET_DEPENDS:
         if (redirect != BATTLE_MONID_NONE) {
@@ -761,7 +762,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
     u8 placement;
     BattleMon *target;
     u32 state;
-    u8 targetPos;
+    u8 targetPosition;
     BOOL used;
     u32 reserve;
     BOOL usable;
@@ -780,7 +781,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
         numberOut = GetClientBattlerCount(flow->mainModule, clientId);
         target = BattleParty_GetMon(party, slot);
         targetId = GetMonID(target);
-        targetPos = GetBattlePosition(&flow->positionPokemon, targetId);
+        targetPosition = GetBattlePosition(&flow->positionPokemon, targetId);
         if (slot >= numberOut) {
             placed = BAG_ITEM_PLACEMENT_PARTY;
         }
@@ -809,7 +810,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
             IncRecord(flow->mainModule, 0x6f);
         }
     }
-    usable = placement == BAG_ITEM_PLACEMENT_BATTLE && targetPos != BATTLE_POSITION_NONE ? TRUE : FALSE;
+    usable = placement == BAG_ITEM_PLACEMENT_BATTLE && targetPosition != BATTLE_POSITION_NONE ? TRUE : FALSE;
     if (!usable) {
         for (i = 0; i < 23; i++) {
             effect = &sBagItemEffects[i];
@@ -818,7 +819,8 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
                     usable = TRUE;
                     break;
                 }
-                if (effect->place == 1 && placement < BAG_ITEM_PLACEMENT_PARTY && targetPos != BATTLE_POSITION_NONE) {
+                if (effect->place == 1 && placement < BAG_ITEM_PLACEMENT_PARTY &&
+                    targetPosition != BATTLE_POSITION_NONE) {
                     usable = TRUE;
                     break;
                 }
@@ -830,8 +832,8 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
         return FALSE;
     }
     if (flow->commCompetitor == 1) {
-        if (targetPos != BATTLE_POSITION_NONE) {
-            BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BY_POSITION, targetPos, 0x282);
+        if (targetPosition != BATTLE_POSITION_NONE) {
+            BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BY_POSITION, targetPosition, 0x282);
         }
         for (i = 0; i < 23; i++) {
             if (sBagItemEffects[i].exact && item == sBagItemEffects[i].param) {
@@ -842,7 +844,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
                     result = sBagItemEffects[i].func(flow, target, item, 0, param);
                     if (result == TRUE) {
                         BattleServerCommandQueue_PutReserved(flow->queue, reservePosition, SC_EFFECT_BY_POSITION,
-                                                             targetPos, 0x25e);
+                                                             targetPosition, 0x25e);
                         BattleServerCommandQueue_Put(flow->queue, SC_EFFECT, 0x236);
                         return FALSE;
                     }
@@ -866,8 +868,8 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
         }
     }
     if (used) {
-        effectId = targetPos != BATTLE_POSITION_NONE ? 0x25e : 0x292;
-        BattleServerCommandQueue_PutReserved(flow->queue, reserve, SC_EFFECT_BY_POSITION, targetPos, effectId);
+        effectId = targetPosition != BATTLE_POSITION_NONE ? 0x25e : 0x292;
+        BattleServerCommandQueue_PutReserved(flow->queue, reserve, SC_EFFECT_BY_POSITION, targetPosition, effectId);
         if (flow->commCompetitor != 1) {
             BattleClient_SubItem(flow->mainModule, clientId, item);
             ChangeFriendshipByItem(flow->mainModule, target, item);
@@ -886,14 +888,14 @@ static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item) {
     u8 shakes;
     u8 critical;
     BattleMon *target;
-    u8 targetPos;
+    u8 targetPosition;
     u8 numberPositions;
     u8 i;
     u8 caught;
     u8 isNew;
 
     target = NULL;
-    targetPos = 6;
+    targetPosition = 6;
     numberPositions = ExpandPositionFlags(
         flow->mainModule,
         BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ALL_FOES,
@@ -902,27 +904,28 @@ static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item) {
     for (i = 0; i < numberPositions; i++) {
         target = PokemonCon_GetPositionMon(flow->pokemonCon, positions[i]);
         if (!IsFainted(target)) {
-            targetPos = positions[i];
+            targetPosition = positions[i];
             break;
         }
     }
     if (BattleSetup_GetBattleType(flow->mainModule) == BTL_TYPE_WILD) {
-        if (targetPos != BATTLE_POSITION_NONE) {
+        if (targetPosition != BATTLE_POSITION_NONE) {
             caught = CheckBallCapture(flow, mon, target, item, &shakes, &critical);
             if (caught) {
                 flow->result = BATTLE_FLOW_RESULT_CAPTURE;
-                flow->capturePosition = targetPos;
+                flow->capturePosition = targetPosition;
                 isNew = !IsMonCaught(flow->mainModule, target) ? TRUE : FALSE;
                 BattleMon_SetCaughtBall(target, item);
             } else {
                 isNew = FALSE;
             }
-            BattleServerCommandQueue_Put(flow->queue, SC_BALL_THROW, targetPos, shakes, caught, isNew, critical, item);
+            BattleServerCommandQueue_Put(flow->queue, SC_BALL_THROW, targetPosition, shakes, caught, isNew, critical,
+                                         item);
         }
         return TRUE;
     }
-    if (targetPos != BATTLE_POSITION_NONE) {
-        BattleServerCommandQueue_Put(flow->queue, SC_BALL_THROW_TRAINER, targetPos, item);
+    if (targetPosition != BATTLE_POSITION_NONE) {
+        BattleServerCommandQueue_Put(flow->queue, SC_BALL_THROW_TRAINER, targetPosition, item);
     }
     return FALSE;
 }

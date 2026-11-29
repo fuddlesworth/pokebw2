@@ -178,7 +178,7 @@ typedef struct {
     u32 res[BADGE_RESOURCE_COUNT];
     BadgeViewLeaderResource leaderResource[BADGE_COUNT];
     TCB *vblankTask;
-    G3DManager *g3dMgr;
+    G3DManager *g3dManager;
     u8 padding17C[4];
     G3DLight *lights;
     G3DCamera *camera;
@@ -206,14 +206,14 @@ typedef struct {
     int timers[2];
     BadgeViewValue values[4];
     void *palRes;
-    NNSG2dPaletteData *palData;
+    NNSG2dPaletteData *paletteData;
     void *buffer;
     SRTMatrix srt;
     int angle;
     int spin;
     int snapAngle;
     u16 scenes[BADGE_COUNT];
-    int palAngle;
+    int paletteAngle;
     u16 palette[2][16];
     u16 paletteOut[16];
     u8 hasBadge[BADGE_COUNT];
@@ -231,7 +231,7 @@ typedef struct {
     int sequence;
     int charResource;
     int paletteRes;
-    int cellRes;
+    int cellResource;
     int bgPriority;
     int surface;
 } BadgeViewActorDef;
@@ -474,8 +474,8 @@ static void BadgeView_InitWork(BadgeViewWork *wk, TrainerCardParam *param) {
     wk->unk1E2 = 0;
     wk->messagePage = 0;
     wk->palRes = NULL;
-    wk->palData = NULL;
-    wk->palAngle = 0;
+    wk->paletteData = NULL;
+    wk->paletteAngle = 0;
     for (i = 0; i < 2; i++) {
         wk->timers[i] = 0;
     }
@@ -586,7 +586,7 @@ static void BadgeView_LoadBG(BadgeViewWork *wk) {
     GFL_G2DIOLoadArcNCLRDefault(arc, 7, 4, 0x1a0, 0x40, HEAPID_TRAINER_CARD_SCREEN);
     GFL_BGSystemSetScriptPaletteNumber(7, 0, 0, 32, 12, 13);
     GFL_BGSystemLoadScript(7);
-    wk->palRes = GFL_G2DIOReadNCLRArc(arc, 0, &wk->palData, HEAPID_TRAINER_CARD_SCREEN);
+    wk->palRes = GFL_G2DIOReadNCLRArc(arc, 0, &wk->paletteData, HEAPID_TRAINER_CARD_SCREEN);
     file = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, 7, &palette, HEAPID_TRAINER_CARD_SCREEN);
     colors = palette->pRawData;
     MI_CpuCopy8(colors, wk->palette[0], 0x20);
@@ -633,7 +633,7 @@ static void BadgeView_AddActors(BadgeViewWork *wk) {
         setup.bgPriority = def->bgPriority;
         setup.priority = BADGE_ACTOR_COUNT - i;
         wk->actors[i] = CellActor_Create(wk->unit, wk->res[def->charResource], wk->res[def->paletteRes],
-                                         wk->res[def->cellRes], &setup, def->surface, HEAPID_TRAINER_CARD_SCREEN);
+                                         wk->res[def->cellResource], &setup, def->surface, HEAPID_TRAINER_CARD_SCREEN);
         CellActor_SetAutoAnim(wk->actors[i], TRUE);
     }
 }
@@ -730,9 +730,9 @@ static const u32 sBadgeViewLeaderMessages[BADGE_COUNT] = { 65, 68, 71, 74, 77, 8
 static void BadgeView_InitScenes(BadgeViewWork *wk) {
     int i;
 
-    wk->g3dMgr = GFL_G3DManagerCreate(10, 10, HEAPID_TRAINER_CARD_SCREEN);
+    wk->g3dManager = GFL_G3DManagerCreate(10, 10, HEAPID_TRAINER_CARD_SCREEN);
     for (i = 0; i < BADGE_COUNT; i++) {
-        wk->scenes[i] = GFL_G3DManagerNewScene(wk->g3dMgr, &sBadgeViewScenes[i]);
+        wk->scenes[i] = GFL_G3DManagerNewScene(wk->g3dManager, &sBadgeViewScenes[i]);
     }
     {
         VecFx32 position = { 0, 0, 110 * FX32_ONE };
@@ -818,9 +818,9 @@ static void BadgeView_ExitScenes(BadgeViewWork *wk) {
 
     GFL_G3DCameraFree(wk->camera);
     for (i = 0; i < BADGE_COUNT; i++) {
-        GFL_G3DManagerDeleteScene(wk->g3dMgr, wk->scenes[i]);
+        GFL_G3DManagerDeleteScene(wk->g3dManager, wk->scenes[i]);
     }
-    GFL_G3DManagerFree(wk->g3dMgr);
+    GFL_G3DManagerFree(wk->g3dManager);
 }
 
 // Draws the model of the badge chosen, while its message shows
@@ -831,8 +831,8 @@ static void BadgeView_Draw3D(BadgeViewWork *wk) {
     GFL_G3DCameraFlush(wk->camera);
     GFL_G3DSystemReset();
     GFL_G3DSystemMtxViewFlush();
-    actor =
-        GFL_G3DManagerGetActor(wk->g3dMgr, GFL_G3DManagerGetSceneFirstActorIdx(wk->g3dMgr, wk->scenes[wk->selected]));
+    actor = GFL_G3DManagerGetActor(wk->g3dManager,
+                                   GFL_G3DManagerGetSceneFirstActorIdx(wk->g3dManager, wk->scenes[wk->selected]));
     if (wk->flags & BADGE_FLAG_MODEL) {
         GFL_G3DSystemDrawObj(actor, &wk->srt);
     }
@@ -1497,7 +1497,7 @@ static void BadgeView_PlayBadgeSE(BadgeViewWork *wk, int badge) {
 
 static void BadgeView_LoadBadgePalette(BadgeViewWork *wk, int badge) {
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, badge * 0x20,
-                                       (u8 *)wk->palData->pRawData + badge * 0x20, 0x20);
+                                       (u8 *)wk->paletteData->pRawData + badge * 0x20, 0x20);
 }
 
 static void BadgeView_LoadBadgePalettes(BadgeViewWork *wk) {
@@ -1539,7 +1539,7 @@ static void BadgeView_SetModelVisible(BadgeViewWork *wk, int visible) {
 }
 
 static void BadgeView_StartPaletteAnim(BadgeViewWork *wk) {
-    wk->palAngle = 0x8000;
+    wk->paletteAngle = 0x8000;
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_BG_PLTT_SUB, 0x1a0, wk->palette[0], 0x20);
 }
 
@@ -1549,15 +1549,15 @@ static void BadgeView_AnimatePalette(BadgeViewWork *wk) {
     s16 ratio;
 
     if (wk->flags & BADGE_FLAG_PALETTE_ANIM) {
-        wk->palAngle += 0x400;
-        if (wk->palAngle >= 0x10000) {
-            wk->palAngle -= 0x10000;
+        wk->paletteAngle += 0x400;
+        if (wk->paletteAngle >= 0x10000) {
+            wk->paletteAngle -= 0x10000;
         }
-        ratio = (FX_SinCosTable_[(wk->palAngle >> 4) * 2 + 1] + 0x1000) / 2;
+        ratio = (FX_SinCosTable_[(wk->paletteAngle >> 4) * 2 + 1] + 0x1000) / 2;
         for (i = 0; i < 16; i++) {
             u16 from = wk->palette[0][i];
             u16 to = wk->palette[1][i];
-            u8 fr, fg, fb, tr, tg, tb;
+            u8 fr, fg, fb, trainer, tg, tb;
             u8 r, g, b;
 
             fg = (from & 0x3e0) >> 5;
@@ -1565,8 +1565,8 @@ static void BadgeView_AnimatePalette(BadgeViewWork *wk) {
             fb = (from & 0x7c00) >> 10;
             tb = (to & 0x7c00) >> 10;
             b = fb + ((tb - fb) * ratio >> 12);
-            tr = to & 0x1f;
-            r = fr + ((tr - fr) * ratio >> 12);
+            trainer = to & 0x1f;
+            r = fr + ((trainer - fr) * ratio >> 12);
             tg = (to & 0x3e0) >> 5;
             g = fg + ((tg - fg) * ratio >> 12);
             wk->paletteOut[i] = GX_RGB(r, g, b);

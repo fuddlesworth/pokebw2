@@ -13,8 +13,8 @@
 
 typedef struct {
     FieldEffects *effects;
-    G3DResource *mdlRes;
-    G3DResource *anmRes[ROCK_SMASH_ANIM_COUNT];
+    G3DResource *mdlResource;
+    G3DResource *animResource[ROCK_SMASH_ANIM_COUNT];
     TCB *uploadTcb;
     // Set once the model's textures are in VRAM
     BOOL uploaded;
@@ -72,11 +72,11 @@ static void FieldEffectRockSmash_LoadResources(FieldEffectRockSmash *effect) {
     int i;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
-    effect->mdlRes = GFL_G3DSystemReadArcToolResource(arc, 77);
-    GFL_G3DResourceSetupTexData(effect->mdlRes);
+    effect->mdlResource = GFL_G3DSystemReadArcToolResource(arc, 77);
+    GFL_G3DResourceSetupTexData(effect->mdlResource);
     effect->uploadTcb = GFL_VBlankTCBAdd(FieldEffectRockSmash_UploadTexturesTask, effect, 0);
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSystemReadArcToolResource(arc, ROCK_SMASH_ANIM_IDS[i]);
+        effect->animResource[i] = GFL_G3DSystemReadArcToolResource(arc, ROCK_SMASH_ANIM_IDS[i]);
     }
 }
 
@@ -84,10 +84,10 @@ static void FieldEffectRockSmash_FreeResources(FieldEffectRockSmash *effect) {
     int i;
 
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        GFL_G3DResourceFree(effect->anmRes[i]);
+        GFL_G3DResourceFree(effect->animResource[i]);
     }
-    GFL_G3DResourceFreeTexData(effect->mdlRes);
-    GFL_G3DResourceFree(effect->mdlRes);
+    GFL_G3DResourceFreeTexData(effect->mdlResource);
+    GFL_G3DResourceFree(effect->mdlResource);
     GFL_TCBRemove(effect->uploadTcb);
 }
 
@@ -96,7 +96,7 @@ static void FieldEffectRockSmash_UploadTexturesTask(TCB *tcb, void *data) {
     FieldEffectRockSmash *effect = data;
 
     if (!effect->uploaded) {
-        GFL_G3DResourceUploadTexDataCore(effect->mdlRes);
+        GFL_G3DResourceUploadTexDataCore(effect->mdlResource);
         effect->uploaded = TRUE;
     }
 }
@@ -126,9 +126,9 @@ static void FieldEffectRockSmash_Init(FieldEffectTask *task, void *work) {
 
     rockTask->effect = params->effect;
     FieldEffects_SetObjectPosition(task, &params->pos);
-    rockTask->mdl = GFL_G3DMdlCreate(rockTask->effect->mdlRes, 0, rockTask->effect->mdlRes);
+    rockTask->mdl = GFL_G3DMdlCreate(rockTask->effect->mdlResource, 0, rockTask->effect->mdlResource);
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {
-        rockTask->anms[i] = GFL_G3DAnimCreate(rockTask->mdl, rockTask->effect->anmRes[i], 0);
+        rockTask->anms[i] = GFL_G3DAnimCreate(rockTask->mdl, rockTask->effect->animResource[i], 0);
     }
     rockTask->actor = GFL_G3DActorCreate(rockTask->mdl, rockTask->anms, ROCK_SMASH_ANIM_COUNT);
     for (i = 0; i < ROCK_SMASH_ANIM_COUNT; i++) {

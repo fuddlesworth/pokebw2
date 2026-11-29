@@ -20,7 +20,7 @@ void PokemonTradeIrcDemo_Init(PokemonTradeWork *wk) {
     PokemonTrade_DeleteAllResources(wk);
     CellActorSystem_Delete();
     PokemonTrade2D_InitCellActorSystemMain(wk);
-    wk->clactUnit = CellActorUnit_Create(3, 0, wk->heapId);
+    wk->cellActorUnit = CellActorUnit_Create(3, 0, wk->heapId);
     wk->work3D = GFL_HeapAllocate(wk->heapId, sizeof(PokemonTrade3DWork), TRUE, "pokemontrade_ircdemo.c", 101);
     wk->work3D->heapId = wk->heapId;
     PokemonTrade2D_SetupSummaryBgs(wk, TRUE);

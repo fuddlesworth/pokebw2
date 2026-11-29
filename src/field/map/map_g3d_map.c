@@ -199,11 +199,11 @@ u16 FieldChunk_IsActive(FieldChunk *chunk) {
 }
 
 void FieldChunk_SetWorldPosition(FieldChunk *chunk, const VecFx32 *position) {
-    chunk->worldPos = *position;
+    chunk->worldPosition = *position;
 }
 
 void FieldChunk_GetWorldPosition(FieldChunk *chunk, VecFx32 *position) {
-    *position = chunk->worldPos;
+    *position = chunk->worldPosition;
 }
 
 void FieldChunk_GetLoaderHandle(FieldChunk *chunk, FieldChunkLoader **handle) {
@@ -305,7 +305,7 @@ BOOL FieldChunk_RenderMap(FieldChunk *chunk) {
         NNS_G3dGlbFlushP();
         NNS_G3dGeIdentity();
         NNS_G3dGeLoadMtx43(&NNS_G3dGlb.cameraMtx);
-        NNS_G3dGeTranslateVec(&chunk->worldPos);
+        NNS_G3dGeTranslateVec(&chunk->worldPosition);
         if (FieldChunk_CheckModelBBox(chunk->model->resMdl) == TRUE) {
             GFL_G3DSystemDispatchDraw(chunk->model);
             drawn = TRUE;
@@ -341,7 +341,7 @@ void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
         sin = FX_SinIdx(chunk->propInstances[i].pos.rotationY);
         cos = FX_CosIdx(chunk->propInstances[i].pos.rotationY);
         NNS_G3dGeLoadMtx43(&NNS_G3dGlb.cameraMtx);
-        VEC_Add(&chunk->worldPos, &chunk->propInstances[i].pos.position, &mtx.rt.trans);
+        VEC_Add(&chunk->worldPosition, &chunk->propInstances[i].pos.position, &mtx.rt.trans);
         MTX_RotY33_(&mtx.rt.rot, sin, cos);
         NNS_G3dGeMultMtx43(&mtx);
         if (FieldChunk_CheckModelBBox(mdl) == TRUE) {
@@ -364,8 +364,8 @@ void FieldChunk_GetTerrain(MapTerrainSamplerOutput *out, FieldChunk *chunk, cons
 
     out->layerCount = 0;
     if (chunk->loader.terrainLoadDone) {
-        y = chunk->worldPos.y;
-        VEC_Subtract(pos, &chunk->worldPos, &local);
+        y = chunk->worldPosition.y;
+        VEC_Subtract(pos, &chunk->worldPosition, &local);
         getTerrain = chunk->vtable[chunk->vtableIndex].getTerrain;
         if (getTerrain != NULL) {
             getTerrain(out, chunk->container, &local, size, y);
@@ -376,8 +376,8 @@ void FieldChunk_GetTerrain(MapTerrainSamplerOutput *out, FieldChunk *chunk, cons
 void FieldChunk_GetTerrainBaseLayer(MapTerrainSamplerOutput *out, FieldChunk *chunk, const VecFx32 *pos, fx32 size) {
     VecFx32 local;
 
-    VEC_Subtract(pos, &chunk->worldPos, &local);
-    chunk->vtable[chunk->vtableIndex].getTerrainBaseLayer(out, chunk->container, &local, size, chunk->worldPos.y);
+    VEC_Subtract(pos, &chunk->worldPosition, &local);
+    chunk->vtable[chunk->vtableIndex].getTerrainBaseLayer(out, chunk->container, &local, size, chunk->worldPosition.y);
 }
 
 void FieldChunk_ResetProps(FieldChunk *chunk) {
@@ -397,9 +397,9 @@ void FieldChunk_ResetProps(FieldChunk *chunk) {
 
 void FieldChunk_Reset(FieldChunk *chunk) {
     chunk->active = FALSE;
-    chunk->worldPos.x = 0;
-    chunk->worldPos.y = 0;
-    chunk->worldPos.z = 0;
+    chunk->worldPosition.x = 0;
+    chunk->worldPosition.y = 0;
+    chunk->worldPosition.z = 0;
     chunk->loader.state = 0;
     chunk->requestLoadDataID = 0;
     FieldChunk_ResetProps(chunk);

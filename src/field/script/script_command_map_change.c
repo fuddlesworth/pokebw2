@@ -61,7 +61,7 @@ BOOL ScriptCommand_MapChange_MapChangeFake(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_MapChange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
     VecFx32 effectPosition;
     VecFx32 pos;
-    VecFx32 playerPos;
+    VecFx32 playerPosition;
     ZoneTrigger *trigger;
     GameData *gameData;
     EventData *eventData;
@@ -77,8 +77,8 @@ BOOL ScriptCommand_MapChange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
     gameData = GSYS_GetGameData(gsys);
     eventData = GameData_GetEventData(gameData);
     eventWork = GameData_GetEventWork(gameData);
-    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPos);
-    trigger = FindQuicksandTrigger(eventData, eventWork, &playerPos, DIR_NONE);
+    FieldPlayer_GetWPosition(Field_GetPlayer(field), &playerPosition);
+    trigger = FindQuicksandTrigger(eventData, eventWork, &playerPosition, DIR_NONE);
     if (trigger != NULL) {
         GetTriggerCenterPosition(trigger, &effectPosition);
     }

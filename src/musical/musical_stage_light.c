@@ -29,8 +29,8 @@ StaActLightSys *StageLight_InitSystem(HeapID heapId, StaActing *stage) {
         sys->lights[i].type = 0;
     }
     sys->followActive = FALSE;
-    sys->clactUnit = CellActorUnit_Create(5, 0, sys->heapId);
-    CellActorUnit_UseSystemRenderer(sys->clactUnit);
+    sys->cellActorUnit = CellActorUnit_Create(5, 0, sys->heapId);
+    CellActorUnit_UseSystemRenderer(sys->cellActorUnit);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_MUSICAL, sys->heapId);
     sys->palette = CellActorSystem_LoadPltt(arc, 4, CELL_ACTOR_VRAM_MAIN, 0, sys->heapId);
     sys->chars = CellActorSystem_LoadChars(arc, 10, FALSE, CELL_ACTOR_VRAM_MAIN, sys->heapId);
@@ -43,7 +43,7 @@ void StageLight_TermSystem(StaActLightSys *sys) {
     CellActorSystem_FreePltt(sys->palette);
     CellActorSystem_FreeChars(sys->chars);
     CellActorSystem_FreeCellAnims(sys->cellAnims);
-    CellActorUnit_Delete(sys->clactUnit);
+    CellActorUnit_Delete(sys->cellActorUnit);
     GFL_HeapFree(sys);
 }
 
@@ -87,7 +87,7 @@ static void StageLight_UpdateFollowLight(StaActLightSys *sys) {
         setup.sequence = 0;
         setup.priority = 0;
         setup.bgPriority = 2;
-        sys->followActor = CellActor_Create(sys->clactUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
+        sys->followActor = CellActor_Create(sys->cellActorUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
                                             CELL_ACTOR_SURFACE_MAIN, sys->heapId);
         CellActor_SetVisible(sys->followActor, TRUE);
     }
@@ -133,7 +133,7 @@ StaActLight *StageLight_AddLight(StaActLightSys *sys, u32 type) {
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 2;
-    light->actor = CellActor_Create(sys->clactUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
+    light->actor = CellActor_Create(sys->cellActorUnit, sys->chars, sys->palette, sys->cellAnims, &setup,
                                     CELL_ACTOR_SURFACE_MAIN, sys->heapId);
     CellActor_SetVisible(light->actor, TRUE);
     return light;

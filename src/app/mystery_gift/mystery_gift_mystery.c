@@ -281,7 +281,7 @@ typedef struct {
     u32 cellAnims;
     // The cursor, the stars, then the hint
     CellActor *actors[35];
-    u16 palFrame;
+    u16 paletteFrame;
     u16 colors[16];
     u16 toColors[16];
     u16 fromColors[16];
@@ -674,19 +674,19 @@ static void MysteryActors_LoadPalette(MysteryActors *actors, HeapID heapId) {
 static void MysteryActors_Update(MysteryActors *actors) {
     int i;
 
-    if (actors->palFrame + 0x400 >= 0x10000) {
-        actors->palFrame = actors->palFrame + 0x400 - 0x10000;
+    if (actors->paletteFrame + 0x400 >= 0x10000) {
+        actors->paletteFrame = actors->paletteFrame + 0x400 - 0x10000;
     } else {
-        actors->palFrame += 0x400;
+        actors->paletteFrame += 0x400;
     }
     for (i = 0; i < 5; i++) {
-        MysteryPalette_BlendOne(14, &actors->colors[i], actors->palFrame, 0, i, actors->toColors[i],
+        MysteryPalette_BlendOne(14, &actors->colors[i], actors->paletteFrame, 0, i, actors->toColors[i],
                                 actors->fromColors[i]);
     }
 }
 
 static void MysteryActors_ResetPaletteAnim(MysteryActors *actors) {
-    actors->palFrame = 0;
+    actors->paletteFrame = 0;
 }
 
 static void MysteryParticle_Init(MysteryParticle *particle, HeapID heapId) {
@@ -1599,8 +1599,8 @@ static void Mystery_CreateYesNumber(MysteryWork *wk, u32 unused, HeapID heapId) 
         setup.msgData = wk->msgData;
         setup.font = wk->font;
         setup.queue = wk->queue;
-        setup.msgIds[MYSTERY_CONFIRM_YES] = 5;
-        setup.msgIds[MYSTERY_CONFIRM_NUMBER] = 6;
+        setup.messageIds[MYSTERY_CONFIRM_YES] = 5;
+        setup.messageIds[MYSTERY_CONFIRM_NUMBER] = 6;
         setup.count = MYSTERY_CONFIRM_MAX;
         setup.bg = 0;
         setup.palette = 15;
@@ -1755,7 +1755,7 @@ static void Mystery_DeleteCardWindow(MysteryWork *wk) {
 static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const MysteryGiftRecvData *recv,
                                GameData *gameData, MysteryActors *actors, MysteryBg *bg, MysteryBgScroll *scroll,
                                HeapID heapId) {
-    u32 palNo;
+    u32 paletteNumber;
     NNSG2dPaletteData *palette;
     void *buffer;
     u16 *colors;
@@ -1773,17 +1773,17 @@ static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const
     effect->height = 0;
     effect->offsetX = 0;
     if (recv->special) {
-        palNo = 3;
+        paletteNumber = 3;
     } else {
-        palNo = sKindPalettes[recv->gift.kind];
+        paletteNumber = sKindPalettes[recv->gift.kind];
     }
     buffer = GFL_G2DIOReadNCLR(ARCID_MYSTERY, 2, &palette, heapId);
     colors = palette->pRawData;
     MI_CpuCopy8(colors, effect->baseColors, sizeof(effect->baseColors));
-    MI_CpuCopy8(colors + palNo * 16, effect->kindColors, sizeof(effect->kindColors));
+    MI_CpuCopy8(colors + paletteNumber * 16, effect->kindColors, sizeof(effect->kindColors));
     GFL_HeapFree(buffer);
     for (i = 0; i < STAR_COUNT; i++) {
-        CellActor_SetPalette(MysteryActors_GetActor(actors, ACTOR_STARS + i), (u8)palNo, 0);
+        CellActor_SetPalette(MysteryActors_GetActor(actors, ACTOR_STARS + i), (u8)paletteNumber, 0);
     }
     switch (recv->gift.kind) {
     case MYSTERY_GIFT_KIND_NONE:

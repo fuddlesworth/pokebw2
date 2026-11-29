@@ -155,17 +155,17 @@ static const SwarmData SWARM_DATA[ENCOUNTER_SAVE_SWARM_LOCATION_COUNT] = {
 #endif
 };
 
-void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encType, u32 mode, u16 weather) {
+void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encounterType, u32 mode, u16 weather) {
     SaveControl *save = GameData_GetSaveControl(gameData);
     PokeParty *party = GameData_GetParty(gameData);
     PartyPkm *lead;
 
     MI_CpuFill8(manager, 0, sizeof(EncounterManager));
-    manager->encType = encType;
+    manager->encounterType = encounterType;
     manager->mode = mode;
     manager->gameData = gameData;
     manager->encounterSave = SaveControl_GetEncounterSave(save);
-    if (encType == ENCTYPE_FISHING || encType == ENCTYPE_FISHING_RARE) {
+    if (encounterType == ENCTYPE_FISHING || encounterType == ENCTYPE_FISHING_RARE) {
         manager->isFishing = TRUE;
     }
     manager->playerInfo = GetGameDataPlayerInfo(gameData);
@@ -193,7 +193,8 @@ void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int e
     }
     manager->pairActive = GameData_CheckPairFlag(gameData);
     manager->doubleBattle = FALSE;
-    if (manager->encType == ENCTYPE_GRASS_RARE && howManyPokesAreAbleToFight(party) >= 2 && GFL_RandomLC(100) < 40) {
+    if (manager->encounterType == ENCTYPE_GRASS_RARE && howManyPokesAreAbleToFight(party) >= 2 &&
+        GFL_RandomLC(100) < 40) {
         manager->doubleBattle = TRUE;
     }
     if (manager->pairActive) {
@@ -203,7 +204,7 @@ void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int e
         manager->leadLevel = PokemonParty_GetParam(PokemonParty_GetPkm(party, PokemonParty_GetFirstBattleReady(party)),
                                                    PKM_PARAM_LEVEL, NULL);
     }
-    manager->pokeCount = manager->doubleBattle + 1;
+    manager->pokemonCount = manager->doubleBattle + 1;
 }
 
 u32 FieldEncounter_CalculationEncounterRate(EncounterManager *manager, GameData *gameData, u32 baseRate) {
@@ -237,7 +238,7 @@ static int FieldEncounter_GenWildsCore(EncounterManager *manager, const WildEnco
     int count = 0;
     int i;
 
-    for (i = 0; i < manager->pokeCount; i++) {
+    for (i = 0; i < manager->pokemonCount; i++) {
         WildPkmParam *param = &params[count];
 
         FieldEncounter_GenWildPokemonParam(manager, slots, param);
@@ -350,7 +351,7 @@ void FieldEncounter_CreateWildPkm(PartyPkm *pkm, const EncounterManager *manager
             PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, param->item);
         } else {
             FieldEncounter_SetRandomHeldItem(pkm, personal, manager->compoundEyes,
-                                             manager->encType == ENCTYPE_GRASS_RARE);
+                                             manager->encounterType == ENCTYPE_GRASS_RARE);
         }
     }
     PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(manager->playerInfo));
@@ -497,7 +498,7 @@ static BOOL createSwarm(EncData *encounterData, EncounterManager *manager, u16 z
     if (swarm == NULL || swarm->zoneId != zoneId) {
         return FALSE;
     }
-    if (manager->encType != ENCTYPE_GRASS) {
+    if (manager->encounterType != ENCTYPE_GRASS) {
         return FALSE;
     }
     if (GFL_RandomLCAlt(100) > 40) {
@@ -521,10 +522,10 @@ static u8 FieldEncounter_PrepareActiveSlots(EncData *encounterData, EncounterMan
     if (createSwarm(encounterData, manager, zoneId, slots)) {
         return manager->slotCount;
     }
-    if (manager->encType >= ENCTYPE_MAX) {
-        manager->encType = ENCTYPE_GRASS;
+    if (manager->encounterType >= ENCTYPE_MAX) {
+        manager->encounterType = ENCTYPE_GRASS;
     }
-    switch (manager->encType) {
+    switch (manager->encounterType) {
     case ENCTYPE_GRASS:
         count = 12;
         src = encounterData->grass;

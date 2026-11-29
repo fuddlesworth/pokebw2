@@ -150,7 +150,7 @@ enum {
 // The bag's work, 0x5a4 bytes, shared by the overlay's files
 struct BBagWork {
     BattleBagParam *param;                      // 0x000
-    TCBExManager *tcbExMgr;                     // 0x004
+    TCBExManager *tcbExManager;                 // 0x004
     PaletteFade *paletteFade;                   // 0x008
     MsgData *msgData;                           // 0x00c
     WordSet *wordSet;                           // 0x010
@@ -170,7 +170,7 @@ struct BBagWork {
     CellActorUnit *actorUnit;                // 0x420
     CellActor *actors[BATTLE_BAG_ACTOR_MAX]; // 0x424
     BGWinFrame *buttons;                     // 0x520
-    u8 animSeq;                              // 0x524
+    u8 animSequence;                         // 0x524
     u8 animCount;                            // 0x525
     u8 animButton;                           // 0x526
     u8 animActive;                           // 0x527
@@ -188,7 +188,7 @@ struct BBagWork {
     u8 lastPocket;                           // 0x542
     u32 charResource[9];                     // 0x544
     u32 plttResource[9];                     // 0x568
-    u32 cellRes[3];                          // 0x58c
+    u32 cellResource[3];                     // 0x58c
     BOOL cursorVisible;                      // 0x598
     const u8 *flushList;                     // 0x59c  window indices ending in 0xff
     BOOL initialized;                        // 0x5a0

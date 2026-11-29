@@ -36,7 +36,7 @@ typedef struct {
     u32 stack_number;
 } BattleRecorderProcSystemRecovery;
 
-BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 tbl_max, void *work,
+BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 table_max, void *work,
                                          BattleRecorderProcSystemRecovery *recovery, HeapID heapId);
 void BattleRecorderProcSystem_Exit(BrProcSys *p_work);
 void BattleRecorderProcSystem_Main(BrProcSys *p_work);

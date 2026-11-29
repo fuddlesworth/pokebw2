@@ -530,11 +530,11 @@ static void PlayerState_Init(PlayerState *playerState) {
     playerState->rotation = 0;
     playerState->isRail = FALSE;
     playerState->playerInfo.id = 0;
-    playerState->railPos.componentIsLine = 0;
-    playerState->railPos.railDirection = 0;
-    playerState->railPos.componentId = 0;
-    playerState->railPos.positionFront = 0;
-    playerState->railPos.positionSide = 0;
+    playerState->railPosition.componentIsLine = 0;
+    playerState->railPosition.railDirection = 0;
+    playerState->railPosition.componentId = 0;
+    playerState->railPosition.positionFront = 0;
+    playerState->railPosition.positionSide = 0;
     playerState->objCode = 0xffff;
 }
 
@@ -547,11 +547,11 @@ VecFx32 *PlayerState_GetWPosition(PlayerState *playerState) {
 }
 
 void PlayerState_SetRailPosition(PlayerState *playerState, const RailPosition *pos) {
-    playerState->railPos = *pos;
+    playerState->railPosition = *pos;
 }
 
 RailPosition *PlayerState_GetRailPosition(PlayerState *playerState) {
-    return &playerState->railPos;
+    return &playerState->railPosition;
 }
 
 void PlayerState_SetIsRail(PlayerState *playerState, BOOL isRail) {

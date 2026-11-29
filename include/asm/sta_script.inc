@@ -192,10 +192,10 @@ ScriptStart:
     .endm
 
     // Adds a particle effect in a slot
-    .macro EffectAdd index, effectNo
+    .macro EffectAdd index, effectNumber
     StaScriptCommand 23
     .4byte \index
-    .4byte \effectNo
+    .4byte \effectNumber
     .endm
 
     // Removes the effect of a slot

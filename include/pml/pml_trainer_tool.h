@@ -29,7 +29,7 @@ typedef struct {
     u8 partyKind; // PARTY_*
     u8 trainerClass;
     u8 battleStyle; // BTL_STYLE_*
-    u8 pokeCount;
+    u8 pokemonCount;
     u16 items[4];
     u32 aiFlags;
     u8 heals : 1;

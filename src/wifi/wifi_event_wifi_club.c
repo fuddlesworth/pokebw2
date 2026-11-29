@@ -87,7 +87,7 @@ typedef struct {
     WifiList *wifiList;
     WifiLoginParam login;
     WifiLogoutParam logout;
-    BtlSetup *btlSetup;
+    BtlSetup *battleSetup;
     BattlePlayers players;
     u8 unk130[4];
     GameRecords *records;
@@ -181,27 +181,27 @@ void EventWifiClub_SetupBattle(EventWifiClub *wk, u32 mode) {
     switch (mode) {
     case WIFICLUB_BATTLE_SINGLE:
     case WIFICLUB_BATTLE_SINGLE_FLAT:
-        BattleSetup_SetNet1v1Single(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Single(wk->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     case WIFICLUB_BATTLE_DOUBLE:
     case WIFICLUB_BATTLE_DOUBLE_FLAT:
-        BattleSetup_SetNet1v1Double(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNet1v1Double(wk->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     case WIFICLUB_BATTLE_TRIPLE:
     case WIFICLUB_BATTLE_TRIPLE_FLAT:
-        BattleSetup_SetNetTriple(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetTriple(wk->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     case WIFICLUB_BATTLE_ROTATION:
     case WIFICLUB_BATTLE_ROTATION_FLAT:
-        BattleSetup_SetNetRotation(wk->btlSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
+        BattleSetup_SetNetRotation(wk->battleSetup, gameData, NetHandle_GetOwn(), 1, HEAPID_GAMEEVENT);
         break;
     }
 
-    BattleSetup_AllocRecordBuffer(wk->btlSetup, 1);
-    BattleSetup_ApplyRegulation(wk->btlSetup, wk->club->regulation, HEAPID_GAMEEVENT);
+    BattleSetup_AllocRecordBuffer(wk->battleSetup, 1);
+    BattleSetup_ApplyRegulation(wk->battleSetup, wk->club->regulation, HEAPID_GAMEEVENT);
     PokemonRegulation_ApplyLevelToParty(wk->club->regulation, wk->club->parties[0]);
     PokemonRegulation_ApplyLevelToParty(wk->club->regulation, wk->club->parties[1]);
-    wk->btlSetup->records = GameData_GetRecords(GSYS_GetGameData(wk->gsys));
+    wk->battleSetup->records = GameData_GetRecords(GSYS_GetGameData(wk->gsys));
 }
 
 void EventWifiClub_SetupBattleSelect(EventWifiClub *wk, GameData *gameData, u32 unused) {
@@ -224,7 +224,7 @@ void EventWifiClub_SetupBattleSelect(EventWifiClub *wk, GameData *gameData, u32 
 }
 
 void EventWifiClub_SetBattleParty(EventWifiClub *wk, GameData *gameData, u32 unused) {
-    BattleSetup_SetParty(wk->btlSetup, wk->party, 0);
+    BattleSetup_SetParty(wk->battleSetup, wk->party, 0);
 }
 
 // Resets the volume before logging in again
@@ -341,9 +341,9 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         GFL_OvlLoad(OVERLAY_WIFICLUB_MAIN);
         GFL_OvlLoad(OVERLAY_APP_UI);
         WIFI_STATUS_SetMyMac(wk->club->buffer);
-        if (wk->btlSetup != NULL) {
-            BattleSetup_Free(wk->btlSetup);
-            wk->btlSetup = NULL;
+        if (wk->battleSetup != NULL) {
+            BattleSetup_Free(wk->battleSetup);
+            wk->battleSetup = NULL;
         }
         GSYS_QueueProcAsEvent(wk->event, OVERLAY_WIFICLUB, &WIFICLUB_PROC_FUNCTIONS, wk->club);
         (*state)++;
@@ -360,7 +360,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_BATTLE_SELECT:
         EventWifiClub_SetupBattleSelect(wk, GSYS_GetGameData(gsys), seq);
-        wk->btlSetup = BattleSetup_Create(HEAPID_GAMEEVENT);
+        wk->battleSetup = BattleSetup_Create(HEAPID_GAMEEVENT);
         EventWifiClub_SetupBattle(wk, wk->club->mode);
         GSYS_QueueProcAsEvent(wk->event, OVERLAY_BATTLE_SELECT, &BATTLE_SELECT_PROC_FUNCTIONS, &wk->select);
         (*state)++;
@@ -411,7 +411,7 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
             }
         }
         wk->battle.gameData = GSYS_GetGameData(wk->gsys);
-        wk->battle.setup = wk->btlSetup;
+        wk->battle.setup = wk->battleSetup;
         wk->battle.players = &wk->players;
         wk->battle.markNetErrShown = TRUE;
         wk->records = GameData_GetRecords(GSYS_GetGameData(wk->gsys));
@@ -523,9 +523,9 @@ GameEventReturnCode EventWifiClub_Callback(GameEvent *event, u32 *state, void *d
 }
 
 void EventWifiClub_Free(EventWifiClub *wk) {
-    if (wk->btlSetup != NULL) {
-        BattleSetup_Free(wk->btlSetup);
-        wk->btlSetup = NULL;
+    if (wk->battleSetup != NULL) {
+        BattleSetup_Free(wk->battleSetup);
+        wk->battleSetup = NULL;
     }
     GFL_HeapFree(wk->club->parties[0]);
     GFL_HeapFree(wk->club->parties[1]);

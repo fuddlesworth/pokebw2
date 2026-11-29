@@ -458,12 +458,12 @@ static u32 FieldPlayerGrid_DecideCommand(FieldPlayerGrid *grid, const GridMoveIn
 }
 
 u32 FieldPlayerGrid_GetMoveDirectionContType(FieldPlayerGrid *grid, u16 dir) {
-    u16 faceDir = GetActorFaceDirection(FieldPlayerCore_GetActor(grid->core));
+    u16 faceDirection = GetActorFaceDirection(FieldPlayerCore_GetActor(grid->core));
 
     if (dir == PLAYER_DIRECTION_NONE) {
         return MOVE_DIRECTION_CONT_NONE;
     }
-    if (dir != faceDir && grid->state != GRID_STATE_MOVE && grid->state != GRID_STATE_BRAKE) {
+    if (dir != faceDirection && grid->state != GRID_STATE_MOVE && grid->state != GRID_STATE_BRAKE) {
         return MOVE_DIRECTION_CONT_TURN;
     }
     return MOVE_DIRECTION_CONT_MOVE;
@@ -580,9 +580,9 @@ static u32 FieldPlayerGrid_DecideCommandNormalTurning(FieldPlayerGrid *grid, Fie
 
 static u32 FieldPlayerGrid_DecideCommandNormalBraking(FieldPlayerGrid *grid, FieldActor *actor,
                                                       const GridMoveInput *input) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
-    if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDir) {
+    if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDirection) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerGrid_DecideCommandNormalMoving(grid, actor, input);
     }
@@ -811,9 +811,9 @@ static u32 FieldPlayerGrid_DecideCommandBikeTurning(FieldPlayerGrid *grid, Field
 
 static u32 FieldPlayerGrid_DecideCommandBikeBraking(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
-    if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDir) {
+    if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDirection) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerGrid_DecideCommandBikeMoving(grid, actor, input);
     }
@@ -905,9 +905,9 @@ static u32 FieldPlayerGrid_DecideCommandSurfTurning(FieldPlayerGrid *grid, Field
 
 static u32 FieldPlayerGrid_DecideCommandSurfBraking(FieldPlayerGrid *grid, FieldActor *actor,
                                                     const GridMoveInput *input) {
-    u16 faceDir = GetActorFaceDirection(actor);
+    u16 faceDirection = GetActorFaceDirection(actor);
 
-    if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDir) {
+    if (input->dir != PLAYER_DIRECTION_NONE && input->dir != faceDirection) {
         FieldActor_FreeActionCommand(actor);
         return FieldPlayerGrid_DecideCommandSurfMoving(grid, actor, input);
     }

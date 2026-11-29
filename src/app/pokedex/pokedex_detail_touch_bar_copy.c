@@ -77,15 +77,16 @@ typedef struct {
     u32 type;
 } PokedexDetailTouchBarIconData;
 
-static void PokedexDetailTouchBarResource_Load(PokedexDetailTouchBarResource *resource, u8 bg, u32 engine, u32 palType,
-                                               u32 mapping, u8 bgPalette, u8 objPalette, BOOL noBG, HeapID heapId);
+static void PokedexDetailTouchBarResource_Load(PokedexDetailTouchBarResource *resource, u8 bg, u32 engine,
+                                               u32 paletteType, u32 mapping, u8 bgPalette, u8 objPalette, BOOL noBG,
+                                               HeapID heapId);
 static void PokedexDetailTouchBarResource_Free(PokedexDetailTouchBarResource *resource);
 static u32 PokedexDetailTouchBarResource_Get(const PokedexDetailTouchBarResource *resource, u32 index);
 static void PokedexDetailTouchBar_LoadScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charOffset, u8 srcX, u8 srcY,
                                              u8 srcWidth, u8 srcHeight, u8 x, u8 y, u8 width, u8 height, u8 palette,
                                              BOOL compressed, HeapID heapId);
-static PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItem(PokedexDetailTouchBar *tbar, int icon);
-static const PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItemConst(PokedexDetailTouchBar *tbar, int icon);
+static PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItem(PokedexDetailTouchBar *touchBar, int icon);
+static const PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItemConst(PokedexDetailTouchBar *touchBar, int icon);
 static void PokedexDetailTouchBarItem_Init(PokedexDetailTouchBarItem *item, CellActorUnit *unit,
                                            const PokedexDetailTouchBarResource *resource,
                                            const PokedexDetailTouchBarIcon *icon, u32 engine, HeapID heapId);
@@ -115,184 +116,186 @@ static const PokedexDetailTouchBarIconData sPokedexDetailTouchBarIconData[POKEDE
 
 PokedexDetailTouchBar *PokedexDetailTouchBar_Create(PokedexDetailTouchBarParam *param, HeapID heapId) {
     u32 size = sizeof(PokedexDetailTouchBar) + param->iconCount * sizeof(PokedexDetailTouchBarItem);
-    PokedexDetailTouchBar *tbar = GFL_HeapAllocate(heapId, size, FALSE, "zknd_tbar.c", 264);
+    PokedexDetailTouchBar *touchBar = GFL_HeapAllocate(heapId, size, FALSE, "zknd_tbar.c", 264);
     u32 engine;
-    u32 palType;
+    u32 paletteType;
     u32 i;
 
-    MI_CpuFill8(tbar, 0, size);
-    tbar->itemCount = param->iconCount;
-    tbar->seq = TOUCH_BAR_SEQUENCE_WAIT;
-    tbar->active = TRUE;
-    tbar->locked = FALSE;
+    MI_CpuFill8(touchBar, 0, size);
+    touchBar->itemCount = param->iconCount;
+    touchBar->seq = TOUCH_BAR_SEQUENCE_WAIT;
+    touchBar->active = TRUE;
+    touchBar->locked = FALSE;
 
-    palType = PALTYPE_MAIN_BG;
+    paletteType = PALTYPE_MAIN_BG;
     engine = CELL_ACTOR_VRAM_SUB;
     if (param->bg >= 4) {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     } else {
         engine = CELL_ACTOR_VRAM_MAIN;
     }
-    PokedexDetailTouchBarResource_Load(&tbar->resource, param->bg, engine, palType, param->mapping, param->bgPalette,
-                                       param->objPalette, param->noBG, heapId);
-    for (i = 0; i < tbar->itemCount; i++) {
-        PokedexDetailTouchBarItem_Init(&tbar->items[i], param->unit, &tbar->resource, &param->icons[i], engine, heapId);
+    PokedexDetailTouchBarResource_Load(&touchBar->resource, param->bg, engine, paletteType, param->mapping,
+                                       param->bgPalette, param->objPalette, param->noBG, heapId);
+    for (i = 0; i < touchBar->itemCount; i++) {
+        PokedexDetailTouchBarItem_Init(&touchBar->items[i], param->unit, &touchBar->resource, &param->icons[i], engine,
+                                       heapId);
     }
-    return tbar;
+    return touchBar;
 }
 
-void PokedexDetailTouchBar_Free(PokedexDetailTouchBar *tbar) {
+void PokedexDetailTouchBar_Free(PokedexDetailTouchBar *touchBar) {
     u32 i;
 
-    for (i = 0; i < tbar->itemCount; i++) {
-        PokedexDetailTouchBarItem_Free(&tbar->items[i]);
+    for (i = 0; i < touchBar->itemCount; i++) {
+        PokedexDetailTouchBarItem_Free(&touchBar->items[i]);
     }
-    PokedexDetailTouchBarResource_Free(&tbar->resource);
-    GFL_HeapFree(tbar);
+    PokedexDetailTouchBarResource_Free(&touchBar->resource);
+    GFL_HeapFree(touchBar);
 }
 
-void PokedexDetailTouchBar_Main(PokedexDetailTouchBar *tbar) {
+void PokedexDetailTouchBar_Main(PokedexDetailTouchBar *touchBar) {
     u32 i;
 
-    switch (tbar->seq) {
+    switch (touchBar->seq) {
     case TOUCH_BAR_SEQUENCE_WAIT:
-        tbar->trigger = -1;
-        if (tbar->active && !tbar->locked) {
-            for (i = 0; i < tbar->itemCount; i++) {
-                if (PokedexDetailTouchBarItem_CheckTouch(&tbar->items[i])) {
-                    tbar->trigger = i;
-                    tbar->seq = TOUCH_BAR_SEQUENCE_TOUCHED;
-                    tbar->locked = TRUE;
+        touchBar->trigger = -1;
+        if (touchBar->active && !touchBar->locked) {
+            for (i = 0; i < touchBar->itemCount; i++) {
+                if (PokedexDetailTouchBarItem_CheckTouch(&touchBar->items[i])) {
+                    touchBar->trigger = i;
+                    touchBar->seq = TOUCH_BAR_SEQUENCE_TOUCHED;
+                    touchBar->locked = TRUE;
                     break;
                 }
             }
         }
         break;
     case TOUCH_BAR_SEQUENCE_TOUCHED:
-        tbar->seq = TOUCH_BAR_SEQUENCE_ANIM;
+        touchBar->seq = TOUCH_BAR_SEQUENCE_ANIM;
         // fallthrough
     case TOUCH_BAR_SEQUENCE_ANIM:
-        if (PokedexDetailTouchBarItem_IsAnimEnd(&tbar->items[tbar->trigger])) {
-            tbar->seq = TOUCH_BAR_SEQUENCE_DONE;
+        if (PokedexDetailTouchBarItem_IsAnimEnd(&touchBar->items[touchBar->trigger])) {
+            touchBar->seq = TOUCH_BAR_SEQUENCE_DONE;
         }
         break;
     case TOUCH_BAR_SEQUENCE_DONE:
-        tbar->seq = TOUCH_BAR_SEQUENCE_WAIT;
+        touchBar->seq = TOUCH_BAR_SEQUENCE_WAIT;
         break;
     }
 
-    for (i = 0; i < tbar->itemCount; i++) {
-        PokedexDetailTouchBarItem_ClearPush(&tbar->items[i]);
+    for (i = 0; i < touchBar->itemCount; i++) {
+        PokedexDetailTouchBarItem_ClearPush(&touchBar->items[i]);
     }
 }
 
-int PokedexDetailTouchBar_GetTrigger(PokedexDetailTouchBar *tbar) {
-    if (tbar->seq == TOUCH_BAR_SEQUENCE_DONE && tbar->trigger != -1) {
-        return PokedexDetailTouchBarItem_GetIcon(&tbar->items[tbar->trigger]);
-    }
-    return -1;
-}
-
-int PokedexDetailTouchBar_GetTouch(PokedexDetailTouchBar *tbar) {
-    if (tbar->seq == TOUCH_BAR_SEQUENCE_TOUCHED && tbar->trigger != -1) {
-        return PokedexDetailTouchBarItem_GetIcon(&tbar->items[tbar->trigger]);
+int PokedexDetailTouchBar_GetTrigger(PokedexDetailTouchBar *touchBar) {
+    if (touchBar->seq == TOUCH_BAR_SEQUENCE_DONE && touchBar->trigger != -1) {
+        return PokedexDetailTouchBarItem_GetIcon(&touchBar->items[touchBar->trigger]);
     }
     return -1;
 }
 
-void PokedexDetailTouchBar_SetVisibleAll(PokedexDetailTouchBar *tbar, BOOL visible) {
+int PokedexDetailTouchBar_GetTouch(PokedexDetailTouchBar *touchBar) {
+    if (touchBar->seq == TOUCH_BAR_SEQUENCE_TOUCHED && touchBar->trigger != -1) {
+        return PokedexDetailTouchBarItem_GetIcon(&touchBar->items[touchBar->trigger]);
+    }
+    return -1;
+}
+
+void PokedexDetailTouchBar_SetVisibleAll(PokedexDetailTouchBar *touchBar, BOOL visible) {
     u32 i;
 
-    for (i = 0; i < tbar->itemCount; i++) {
-        PokedexDetailTouchBarItem_SetVisible(&tbar->items[i], visible);
+    for (i = 0; i < touchBar->itemCount; i++) {
+        PokedexDetailTouchBarItem_SetVisible(&touchBar->items[i], visible);
     }
 }
 
-void PokedexDetailTouchBar_SetActiveAll(PokedexDetailTouchBar *tbar, BOOL active) {
-    tbar->active = active;
+void PokedexDetailTouchBar_SetActiveAll(PokedexDetailTouchBar *touchBar, BOOL active) {
+    touchBar->active = active;
 }
 
-BOOL PokedexDetailTouchBar_GetActiveAll(PokedexDetailTouchBar *tbar) {
-    return tbar->active;
+BOOL PokedexDetailTouchBar_GetActiveAll(PokedexDetailTouchBar *touchBar) {
+    return touchBar->active;
 }
 
-void PokedexDetailTouchBar_Unlock(PokedexDetailTouchBar *tbar) {
-    tbar->locked = FALSE;
+void PokedexDetailTouchBar_Unlock(PokedexDetailTouchBar *touchBar) {
+    touchBar->locked = FALSE;
 }
 
-void PokedexDetailTouchBar_SetActive(PokedexDetailTouchBar *tbar, int icon, BOOL active) {
-    PokedexDetailTouchBarItem_SetActive(PokedexDetailTouchBar_FindItem(tbar, icon), active);
+void PokedexDetailTouchBar_SetActive(PokedexDetailTouchBar *touchBar, int icon, BOOL active) {
+    PokedexDetailTouchBarItem_SetActive(PokedexDetailTouchBar_FindItem(touchBar, icon), active);
 }
 
-void PokedexDetailTouchBar_SetVisible(PokedexDetailTouchBar *tbar, int icon, BOOL visible) {
-    PokedexDetailTouchBarItem_SetVisible(PokedexDetailTouchBar_FindItem(tbar, icon), visible);
+void PokedexDetailTouchBar_SetVisible(PokedexDetailTouchBar *touchBar, int icon, BOOL visible) {
+    PokedexDetailTouchBarItem_SetVisible(PokedexDetailTouchBar_FindItem(touchBar, icon), visible);
 }
 
-BOOL PokedexDetailTouchBar_GetVisible(PokedexDetailTouchBar *tbar, int icon) {
-    return PokedexDetailTouchBarItem_GetVisible(PokedexDetailTouchBar_FindItemConst(tbar, icon));
+BOOL PokedexDetailTouchBar_GetVisible(PokedexDetailTouchBar *touchBar, int icon) {
+    return PokedexDetailTouchBarItem_GetVisible(PokedexDetailTouchBar_FindItemConst(touchBar, icon));
 }
 
-void PokedexDetailTouchBar_SetKey(PokedexDetailTouchBar *tbar, int icon, u32 key) {
-    PokedexDetailTouchBarItem_SetKey(PokedexDetailTouchBar_FindItem(tbar, icon), key);
+void PokedexDetailTouchBar_SetKey(PokedexDetailTouchBar *touchBar, int icon, u32 key) {
+    PokedexDetailTouchBarItem_SetKey(PokedexDetailTouchBar_FindItem(touchBar, icon), key);
 }
 
-void PokedexDetailTouchBar_SetFlip(PokedexDetailTouchBar *tbar, int icon, BOOL flip) {
-    PokedexDetailTouchBarItem_SetFlip(PokedexDetailTouchBar_FindItem(tbar, icon), flip);
+void PokedexDetailTouchBar_SetFlip(PokedexDetailTouchBar *touchBar, int icon, BOOL flip) {
+    PokedexDetailTouchBarItem_SetFlip(PokedexDetailTouchBar_FindItem(touchBar, icon), flip);
 }
 
-BOOL PokedexDetailTouchBar_GetFlip(PokedexDetailTouchBar *tbar, int icon) {
-    return PokedexDetailTouchBarItem_GetFlip(PokedexDetailTouchBar_FindItemConst(tbar, icon));
+BOOL PokedexDetailTouchBar_GetFlip(PokedexDetailTouchBar *touchBar, int icon) {
+    return PokedexDetailTouchBarItem_GetFlip(PokedexDetailTouchBar_FindItemConst(touchBar, icon));
 }
 
-CellActor *PokedexDetailTouchBar_GetActor(PokedexDetailTouchBar *tbar, int icon) {
-    return PokedexDetailTouchBar_FindItem(tbar, icon)->actor;
+CellActor *PokedexDetailTouchBar_GetActor(PokedexDetailTouchBar *touchBar, int icon) {
+    return PokedexDetailTouchBar_FindItem(touchBar, icon)->actor;
 }
 
-void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *tbar, int icon, const CellActorPosition *pos) {
-    PokedexDetailTouchBarItem *item = PokedexDetailTouchBar_FindItem(tbar, icon);
+void PokedexDetailTouchBar_SetPosition(PokedexDetailTouchBar *touchBar, int icon, const CellActorPosition *pos) {
+    PokedexDetailTouchBarItem *item = PokedexDetailTouchBar_FindItem(touchBar, icon);
     u32 surface;
 
     item->icon.pos = *pos;
     surface = CELL_ACTOR_VRAM_SUB;
-    if (tbar->resource.bg < 4) {
+    if (touchBar->resource.bg < 4) {
         surface = CELL_ACTOR_VRAM_MAIN;
     }
     // The original truncates the surface to 16 bits
     CellActor_SetSurfacePosition(item->actor, pos, surface);
 }
 
-void PokedexDetailTouchBar_Push(PokedexDetailTouchBar *tbar, int icon) {
-    PokedexDetailTouchBar_FindItem(tbar, icon)->pushed = TRUE;
+void PokedexDetailTouchBar_Push(PokedexDetailTouchBar *touchBar, int icon) {
+    PokedexDetailTouchBar_FindItem(touchBar, icon)->pushed = TRUE;
 }
 
-BOOL PokedexDetailTouchBar_IsTriggered(PokedexDetailTouchBar *tbar, int icon) {
-    return PokedexDetailTouchBar_FindItem(tbar, icon)->triggered;
+BOOL PokedexDetailTouchBar_IsTriggered(PokedexDetailTouchBar *touchBar, int icon) {
+    return PokedexDetailTouchBar_FindItem(touchBar, icon)->triggered;
 }
 
-static PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItem(PokedexDetailTouchBar *tbar, int icon) {
+static PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItem(PokedexDetailTouchBar *touchBar, int icon) {
     u32 i;
 
-    for (i = 0; i < tbar->itemCount; i++) {
-        if (icon == PokedexDetailTouchBarItem_GetIcon(&tbar->items[i])) {
-            return &tbar->items[i];
+    for (i = 0; i < touchBar->itemCount; i++) {
+        if (icon == PokedexDetailTouchBarItem_GetIcon(&touchBar->items[i])) {
+            return &touchBar->items[i];
         }
     }
     return NULL;
 }
 
-static const PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItemConst(PokedexDetailTouchBar *tbar, int icon) {
-    return PokedexDetailTouchBar_FindItem(tbar, icon);
+static const PokedexDetailTouchBarItem *PokedexDetailTouchBar_FindItemConst(PokedexDetailTouchBar *touchBar, int icon) {
+    return PokedexDetailTouchBar_FindItem(touchBar, icon);
 }
 
-static void PokedexDetailTouchBarResource_Load(PokedexDetailTouchBarResource *resource, u8 bg, u32 engine, u32 palType,
-                                               u32 mapping, u8 bgPalette, u8 objPalette, BOOL noBG, HeapID heapId) {
+static void PokedexDetailTouchBarResource_Load(PokedexDetailTouchBarResource *resource, u8 bg, u32 engine,
+                                               u32 paletteType, u32 mapping, u8 bgPalette, u8 objPalette, BOOL noBG,
+                                               HeapID heapId) {
     ArcTool *arc;
 
     MI_CpuFill8(resource, 0, sizeof(PokedexDetailTouchBarResource));
     resource->bg = bg;
     arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
     if (!noBG) {
-        GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), palType, bgPalette * 32, 32, heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, AppMenuCommon_GetBarBgPaletteFile(), paletteType, bgPalette * 32, 32, heapId);
         resource->bgChars =
             GFL_BGSystemLoadArcNCGRDynamic(arc, AppMenuCommon_GetBarBgCharFile(), resource->bg, 32 * 64, FALSE, heapId);
         PokedexDetailTouchBar_LoadScreen(arc, AppMenuCommon_GetBarScreenFile(), resource->bg,

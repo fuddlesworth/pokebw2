@@ -455,9 +455,9 @@ void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work) {
         break;
     case MENU_SEQUENCE_END:
         KeySystem_FreeMessageWindow(wk);
-        if (wk->titleWin != NULL) {
-            KeySystemMessageWindow_Free(wk->titleWin);
-            wk->titleWin = NULL;
+        if (wk->titleWindow != NULL) {
+            KeySystemMessageWindow_Free(wk->titleWindow);
+            wk->titleWindow = NULL;
         }
         KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_0_TO_3, 30);
         KeySystemSequence_Pop(seq);
@@ -852,14 +852,14 @@ static void CygnusFlow_MenuSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink,
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_Nintendo3dsLink,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 static BOOL CygnusFlow_MenuSceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
     BOOL messageDone = KeySystemMessageWindow_IsDone(wk->msgWin);
 
     if (titleDone && messageDone) {
@@ -1631,7 +1631,7 @@ static void CygnusFlow_ShowScreen(KeySystemWork *wk) {
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
     KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
     KeySystem_CreateTitleWindow(wk, 21, HEAPID_KEY_SYSTEM);
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_Nintendo3dsLink,
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_Nintendo3dsLink,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
     GFL_BGSystemQueueScriptLoad(0);

@@ -88,7 +88,7 @@ struct CGearPowerOnOff {
     BmpWin *messageWindow;
     // The explanation below it
     BmpWin *explanationWindow;
-    TCBExManager *tcbExMgr;
+    TCBExManager *tcbExManager;
     // Never set, but freed with its string if it were
     PrintStream *printStream;
     StrBuf *printString;
@@ -317,7 +317,7 @@ static void CGearPowerOnOff_CreateWindows(CGearPowerOnOff *work, HeapID heapId) 
     BmpWindow_FlushChar(work->explanationWindow);
     BmpWindow_FlushMap(work->explanationWindow);
 
-    work->tcbExMgr = GFL_TCBExManagerCreate(heapId, heapId, 1, 4);
+    work->tcbExManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 4);
     work->keyCursor = KeyCursor_Create(WINDOW_BG_COLOR, TRUE, TRUE, heapId);
 }
 
@@ -329,7 +329,7 @@ static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work) {
         work->printString = NULL;
     }
     KeyCursor_Free(work->keyCursor);
-    GFL_TCBExManagerFree(work->tcbExMgr);
+    GFL_TCBExManagerFree(work->tcbExManager);
     BmpWindow_Free(work->explanationWindow);
     BmpWindow_Free(work->messageWindow);
     FreeCursorImageEndOfHeap(5, work->frameChars);

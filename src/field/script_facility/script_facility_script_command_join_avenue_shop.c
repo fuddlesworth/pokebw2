@@ -186,7 +186,7 @@ struct ResortShopWork {
     TCBExManager *tcbManager;
     PrintStream *printStream;
     KeyCursor *keyCursor;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *actors[6];
     JoinAvenueShopCellActorResource res[3];
     ArcTool *iconArc;
@@ -1430,19 +1430,19 @@ static void JoinAvenueShop_ShowPersonModel(ResortShopWork *wk, u16 objCode) {
 }
 
 static void JoinAvenueShop_CreateActors(ResortShopWork *wk, const CellActorSetup *iconSetup) {
-    wk->actors[0] = CellActor_Create(wk->clactUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
+    wk->actors[0] = CellActor_Create(wk->cellActorUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
                                      &sActorSetups[0], 0, wk->heapId);
-    wk->actors[1] = CellActor_Create(wk->clactUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
+    wk->actors[1] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
                                      &sActorSetups[1], 0, wk->heapId);
-    wk->actors[2] = CellActor_Create(wk->clactUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
+    wk->actors[2] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
                                      &sActorSetups[2], 0, wk->heapId);
-    wk->actors[3] = CellActor_Create(wk->clactUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
+    wk->actors[3] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
                                      &sActorSetups[3], 0, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[3], TRUE);
-    wk->actors[4] = CellActor_Create(wk->clactUnit, wk->res[2].chars, wk->res[2].palette, wk->res[2].cellAnims,
+    wk->actors[4] = CellActor_Create(wk->cellActorUnit, wk->res[2].chars, wk->res[2].palette, wk->res[2].cellAnims,
                                      iconSetup, 0, wk->heapId);
     CellActor_SetPalette(wk->actors[4], 0, 1);
-    wk->actors[5] = CellActor_Create(wk->clactUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
+    wk->actors[5] = CellActor_Create(wk->cellActorUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
                                      &sActorSetups[6], 0, wk->heapId);
     CellActor_SetVisible(wk->actors[5], FALSE);
     CellActor_SetVisible(wk->actors[1], FALSE);
@@ -1451,8 +1451,8 @@ static void JoinAvenueShop_CreateActors(ResortShopWork *wk, const CellActorSetup
 }
 
 static void JoinAvenueShop_CreateCellActorUnit(ResortShopWork *wk) {
-    wk->clactUnit = CellActorUnit_Create(6, 1, wk->heapId);
-    CellActorUnit_SetActive(wk->clactUnit, TRUE);
+    wk->cellActorUnit = CellActorUnit_Create(6, 1, wk->heapId);
+    CellActorUnit_SetActive(wk->cellActorUnit, TRUE);
     JoinAvenueShop_LoadCursorResources(wk);
 }
 
@@ -1480,7 +1480,7 @@ static void JoinAvenueShop_FreeActors(ResortShopWork *wk) {
     CellActorSystem_FreePltt(wk->res[2].palette);
     CellActorSystem_FreePltt(wk->res[0].palette);
     GFL_ArcToolFree(wk->iconArc);
-    CellActorUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
 }
 
 static void JoinAvenueShop_CreateWindows(ResortShopWork *wk) {
@@ -2061,7 +2061,7 @@ static u32 JoinAvenueShop_GetDiscountedPrice(ResortShopWork *wk, u32 price) {
 // Points the camera at the shop, from the side of the avenue the player is on or the person's side
 static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraMode) {
     FieldCamera *camera = Field_GetCameraSystem(field);
-    int camIndex = 0;
+    int cameraIndex = 0;
     VecFx32 target;
 
     shop->useBoundary = FieldCamera_IsUseBoundaryEnable(camera);
@@ -2071,15 +2071,15 @@ static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraM
     case JOIN_AVENUE_SHOP_CAMERA_SHOP_SIDE: {
         JoinAvenuePerson *person = JoinAvenuePerson_GetJoinAvenuePerson(shop->work.person);
 
-        for (camIndex = 0; camIndex < 8; camIndex++) {
-            if (JoinAvenueOccupants_GetPerson(shop->work.occupants, camIndex) == person) {
+        for (cameraIndex = 0; cameraIndex < 8; cameraIndex++) {
+            if (JoinAvenueOccupants_GetPerson(shop->work.occupants, cameraIndex) == person) {
                 break;
             }
         }
-        if (camIndex % 2) {
-            camIndex = 2;
+        if (cameraIndex % 2) {
+            cameraIndex = 2;
         } else {
-            camIndex = 3;
+            cameraIndex = 3;
         }
         break;
     }
@@ -2095,20 +2095,20 @@ static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraM
         GetPlayerGPositionPlusDirection(player, dir, &x, &y, &z);
         for (i = 0; i < NELEMS(sAreas); i++) {
             if (sAreas[i].xMin <= x && x < sAreas[i].xMax && sAreas[i].zMin <= z && z < sAreas[i].zMax) {
-                camIndex = sAreas[i].camera;
+                cameraIndex = sAreas[i].camera;
                 break;
             }
         }
         break;
     }
     case JOIN_AVENUE_SHOP_CAMERA_FIXED:
-        camIndex = 1;
+        cameraIndex = 1;
         break;
     }
-    FieldCamera_CoordsSetYaw(camera, sCameras[camIndex].yaw);
+    FieldCamera_CoordsSetYaw(camera, sCameras[cameraIndex].yaw);
     FieldCamera_CoordsGetTarget(camera, &target);
-    target.x += sCameras[camIndex].dx;
-    target.z += sCameras[camIndex].dz;
+    target.x += sCameras[cameraIndex].dx;
+    target.z += sCameras[cameraIndex].dz;
     FieldCamera_CoordsSetTarget(camera, &target);
 }
 

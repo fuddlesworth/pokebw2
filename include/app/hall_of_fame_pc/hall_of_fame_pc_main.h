@@ -60,7 +60,7 @@ typedef struct {
     s16 angleNext[HALL_OF_FAME_TEAM_SIZE];
     TCB *vblankTask;
     u32 paddingB2C;
-    PaletteFade *palFade;
+    PaletteFade *paletteFade;
     // How dark each Pokémon is by its place on the ring, now, and after the turn
     u8 fade[HALL_OF_FAME_TEAM_SIZE];
     u8 fadeNow[HALL_OF_FAME_TEAM_SIZE];

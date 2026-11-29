@@ -2162,13 +2162,13 @@ BOOL BattleViewUpperScreen_WaitMessage(BtlvScu *upperScreen) {
 
 // Starts the effect of a move. effectParam2 goes to the effect parameter's effectParam2, the effect VM's param2 (its
 // second script parameter); no caller sets it
-void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPosition, u8 targetPos, u16 move,
+void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPosition, u8 targetPosition, u16 move,
                                            s32 moveTarget, u32 variant, u8 effectParam2) {
     BattleViewMoveEffectParam *param = (BattleViewMoveEffectParam *)upperScreen->work;
 
     param->move = move;
     param->attackerPosition = attackerPosition;
-    param->targetPos = targetPos;
+    param->targetPosition = targetPosition;
     param->variant = variant;
     param->effectParam2 = effectParam2;
     param->target = moveTarget;
@@ -2863,7 +2863,7 @@ enum {
 };
 
 static BOOL BattleViewUpperScreenAbilityWindow_RunShow(BattleViewUpperScreenAbilityWindow *win) {
-    PaletteFade *palFade;
+    PaletteFade *paletteFade;
     TCBManager *tcbManager;
     u16 palettes;
     u8 *src;
@@ -2919,11 +2919,11 @@ static BOOL BattleViewUpperScreenAbilityWindow_RunShow(BattleViewUpperScreenAbil
         }
         break;
     case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_FLASH:
-        palFade = BattleViewEffect_GetPaletteFade();
+        paletteFade = BattleViewEffect_GetPaletteFade();
         tcbManager = BattleViewEffect_GetTCBManager();
         palettes = 1 << (win->side + 1);
         GFL_SoundSEPlay(SEQ_SE_DECIDE6);
-        PaletteFade_StartFade(palFade, 1, palettes, 0, 16, 0, 0x7FFF, tcbManager);
+        PaletteFade_StartFade(paletteFade, 1, palettes, 0, 16, 0, 0x7FFF, tcbManager);
         win->seq++;
         break;
     case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_FLASH:

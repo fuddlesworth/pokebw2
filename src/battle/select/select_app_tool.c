@@ -56,22 +56,22 @@ void BattleAppCursor_SetVisible(BattleAppCursor *cursor, BOOL visible) {
 }
 
 void BattleAppCursor_SetPosition(BattleAppCursor *cursor, const CursorMoveData *pos) {
-    CellActorPosition actorPos;
+    CellActorPosition actorPosition;
     u8 halfWidth = pos->width / 2;
     u8 halfHeight = pos->height / 2;
 
-    actorPos.x = pos->x - halfWidth;
-    actorPos.y = pos->y - halfHeight;
-    CellActor_SetSurfacePosition(cursor->corners[0], &actorPos, 1);
-    actorPos.x = pos->x - halfWidth;
-    actorPos.y = pos->y + halfHeight;
-    CellActor_SetSurfacePosition(cursor->corners[1], &actorPos, 1);
-    actorPos.x = pos->x + halfWidth;
-    actorPos.y = pos->y - halfHeight;
-    CellActor_SetSurfacePosition(cursor->corners[2], &actorPos, 1);
-    actorPos.x = pos->x + halfWidth;
-    actorPos.y = pos->y + halfHeight;
-    CellActor_SetSurfacePosition(cursor->corners[3], &actorPos, 1);
+    actorPosition.x = pos->x - halfWidth;
+    actorPosition.y = pos->y - halfHeight;
+    CellActor_SetSurfacePosition(cursor->corners[0], &actorPosition, 1);
+    actorPosition.x = pos->x - halfWidth;
+    actorPosition.y = pos->y + halfHeight;
+    CellActor_SetSurfacePosition(cursor->corners[1], &actorPosition, 1);
+    actorPosition.x = pos->x + halfWidth;
+    actorPosition.y = pos->y - halfHeight;
+    CellActor_SetSurfacePosition(cursor->corners[2], &actorPosition, 1);
+    actorPosition.x = pos->x + halfWidth;
+    actorPosition.y = pos->y + halfHeight;
+    CellActor_SetSurfacePosition(cursor->corners[3], &actorPosition, 1);
 }
 
 void BattleAppTool_QueueWindowScreen(PrintWindow *printWindow) {

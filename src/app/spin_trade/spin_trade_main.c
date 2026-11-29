@@ -449,7 +449,7 @@ struct SpinTradeMainWork {
     NNSG2dScreenData *screenData;
     NNSG2dCharacterData *charData;
     NNSG2dPaletteData *paletteData;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     u32 chars;
     u32 palette;
     u32 cellAnims;
@@ -2093,7 +2093,7 @@ static void SpinTradeMain_SetSubFade(SpinTradeMainWork *g2m, int evy) {
 
 static void SpinTradeMain_InitCellActor(SpinTradeMainWork *g2m) {
     CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sSpinTradeVRAMConfig, HEAPID_SPIN_TRADE);
-    g2m->clactUnit = CellActorUnit_Create(30, 1, HEAPID_SPIN_TRADE);
+    g2m->cellActorUnit = CellActorUnit_Create(30, 1, HEAPID_SPIN_TRADE);
 }
 
 static void SpinTradeMain_LoadCellActorResources(SpinTradeMainWork *g2m) {
@@ -2110,7 +2110,7 @@ static void SpinTradeMain_FreeCellActor(SpinTradeMainWork *g2m) {
     CellActorSystem_FreeChars(g2m->chars);
     CellActorSystem_FreePltt(g2m->palette);
     CellActorSystem_FreeCellAnims(g2m->cellAnims);
-    CellActorUnit_Delete(g2m->clactUnit);
+    CellActorUnit_Delete(g2m->cellActorUnit);
     CellActorSystem_Delete();
 }
 
@@ -3008,7 +3008,7 @@ static void SpinTradeMain_StartCountdown(SpinTradeMainWork *g2m) {
     setup.bgPriority = 0;
     setup.priority = 0;
     task->actor =
-        CellActor_Create(g2m->clactUnit, g2m->chars, g2m->palette, g2m->cellAnims, &setup, 0, HEAPID_SPIN_TRADE);
+        CellActor_Create(g2m->cellActorUnit, g2m->chars, g2m->palette, g2m->cellAnims, &setup, 0, HEAPID_SPIN_TRADE);
     CellActor_SetAnimSpeed(task->actor, FX32_ONE);
     task->g2m = g2m;
     GFL_TCBManagerAddTask(g2m->tcbManager, SpinTradeCountdownTask_Main, task, 0);

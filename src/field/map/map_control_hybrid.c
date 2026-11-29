@@ -33,11 +33,11 @@ void FieldMapControlHybrid_ReplacePlayer(FieldMapControlHybrid *controller, Fiel
 void FieldMapControlHybrid_UpdateGrid(Field *field, FieldMapControlHybrid *controller);
 void FieldMapControlHybrid_UpdateNoGrid(Field *field, FieldMapControlHybrid *controller);
 void FieldMapControlHybrid_SwitchToNoGrid(Field *field, FieldMapControlHybrid *controller, u16 dir, BOOL keyDirection,
-                                          const RailPosition *railPos, u32 pressedKeys, u32 heldKeys);
+                                          const RailPosition *railPosition, u32 pressedKeys, u32 heldKeys);
 void FieldMapControlHybrid_SwitchToGrid(Field *field, FieldMapControlHybrid *controller, u16 dir, BOOL keyDirection,
                                         const VecFx32 *pos, u32 pressedKeys, u32 heldKeys);
 BOOL FieldMapControlHybrid_FindGridPosition(Field *field, FieldMapControlHybrid *controller, VecFx32 *pos, u16 dir);
-BOOL FieldMapControlHybrid_FindRailLocation(Field *field, FieldMapControlHybrid *controller, RailPosition *railPos,
+BOOL FieldMapControlHybrid_FindRailLocation(Field *field, FieldMapControlHybrid *controller, RailPosition *railPosition,
                                             u16 dir);
 void FieldMapControlHybrid_SetMode(Field *field, FieldMapControlHybrid *controller, u32 type, const void *pos, u16 dir,
                                    u16 anim, u16 step);
@@ -59,12 +59,12 @@ u32 FieldMapControlHybrid_GetActiveTypeID(FieldMapControlHybrid *controller) {
 // Moves the player to the other kind of movement where it stands, if it can
 void FieldMapControlHybrid_ReplacePlayer(FieldMapControlHybrid *controller, Field *field) {
     u16 dir = GetActorFaceDirection(FieldPlayer_GetActor(controller->player));
-    RailPosition railPos;
+    RailPosition railPosition;
     VecFx32 pos;
 
     if (controller->activeType == HYBRID_GRID) {
-        if (FieldMapControlHybrid_FindRailLocation(field, controller, &railPos, dir)) {
-            FieldMapControlHybrid_SwitchToNoGrid(field, controller, dir, FALSE, &railPos, 0, 0);
+        if (FieldMapControlHybrid_FindRailLocation(field, controller, &railPosition, dir)) {
+            FieldMapControlHybrid_SwitchToNoGrid(field, controller, dir, FALSE, &railPosition, 0, 0);
         }
     } else if (FieldMapControlHybrid_FindGridPosition(field, controller, &pos, dir)) {
         FieldMapControlHybrid_SwitchToGrid(field, controller, dir, FALSE, &pos, 0, 0);
@@ -81,7 +81,7 @@ void FieldMapControlHybrid_Create(Field *field, VecFx32 *pos, u16 dir) {
     FieldActor *actor;
     u16 step;
     u16 anim;
-    RailPosition *railPos;
+    RailPosition *railPosition;
 
     Field_SetController(field, controller);
     controller->player = Field_GetPlayer(field);
@@ -95,11 +95,11 @@ void FieldMapControlHybrid_Create(Field *field, VecFx32 *pos, u16 dir) {
         FieldPlayer_SetDirection(controller->player, dir);
         FieldMapControlHybrid_SetMode(field, controller, isRail, pos, dir, anim, step);
     } else {
-        railPos = PlayerState_GetRailPosition(playerState);
+        railPosition = PlayerState_GetRailPosition(playerState);
         FieldPlayer_CreateNoGrid(controller->player, heapId);
         FieldPlayer_InitGrid(controller->player, heapId);
         FieldPlayer_SetDirection(controller->player, dir);
-        FieldMapControlHybrid_SetMode(field, controller, isRail, railPos, dir, anim, step);
+        FieldMapControlHybrid_SetMode(field, controller, isRail, railPosition, dir, anim, step);
     }
     Field_SetPlayerPositionPtr(field, GetMModelWPositionPtr(actor));
     FieldPlayer_GetWPosition(controller->player, pos);
@@ -129,15 +129,15 @@ void FieldMapControlHybrid_UpdateGrid(Field *field, FieldMapControlHybrid *contr
     u16 dir = FieldPlayer_GetMoveDirectionByKey(controller->player, heldKeys);
     u32 tileUnder;
     u32 tileAhead;
-    RailPosition railPos;
+    RailPosition railPosition;
 
     if ((IsAllActorActionCommandFinished(actor) == TRUE || FieldPlayer_CheckMoveBusy(controller->player) == TRUE) &&
         dir != MOVE_DIRECTION_NONE) {
         tileUnder = FieldPlayer_GetTileTypeUnder(controller->player);
         tileAhead = FieldPlayer_GetTileTypeInDirection(controller->player, dir);
         if (FieldRailTilemap_IsJumpStart(GetTileClass(tileUnder)) && MapTile_BlocksCollision(tileAhead) &&
-            FieldMapControlHybrid_FindRailLocation(field, controller, &railPos, dir)) {
-            FieldMapControlHybrid_SwitchToNoGrid(field, controller, dir, TRUE, &railPos, pressedKeys, heldKeys);
+            FieldMapControlHybrid_FindRailLocation(field, controller, &railPosition, dir)) {
+            FieldMapControlHybrid_SwitchToNoGrid(field, controller, dir, TRUE, &railPosition, pressedKeys, heldKeys);
             return;
         }
     }
@@ -181,7 +181,7 @@ void FieldMapControlHybrid_UpdateNoGrid(Field *field, FieldMapControlHybrid *con
 }
 
 void FieldMapControlHybrid_SwitchToNoGrid(Field *field, FieldMapControlHybrid *controller, u16 dir, BOOL keyDirection,
-                                          const RailPosition *railPos, u32 pressedKeys, u32 heldKeys) {
+                                          const RailPosition *railPosition, u32 pressedKeys, u32 heldKeys) {
     FieldActor *actor = FieldPlayer_GetActor(controller->player);
     u16 step;
     u16 anim;
@@ -191,7 +191,7 @@ void FieldMapControlHybrid_SwitchToNoGrid(Field *field, FieldMapControlHybrid *c
     if (!keyDirection) {
         dir = GetActorFaceDirection(actor);
     }
-    FieldMapControlHybrid_SetMode(field, controller, HYBRID_RAIL, railPos, dir, anim, step);
+    FieldMapControlHybrid_SetMode(field, controller, HYBRID_RAIL, railPosition, dir, anim, step);
     FieldPlayer_UpdateRailMovement(controller->player, pressedKeys, heldKeys);
 }
 
@@ -229,7 +229,7 @@ BOOL FieldMapControlHybrid_FindGridPosition(Field *field, FieldMapControlHybrid 
 }
 
 // Whether there is a rail where the player stands, and where on it
-BOOL FieldMapControlHybrid_FindRailLocation(Field *field, FieldMapControlHybrid *controller, RailPosition *railPos,
+BOOL FieldMapControlHybrid_FindRailLocation(Field *field, FieldMapControlHybrid *controller, RailPosition *railPosition,
                                             u16 dir) {
     FieldRailSystem *rail = FieldNoGridMapper_GetRailSystem(Field_GetNoGridMapper(field));
     VecFx32 hit;
@@ -248,7 +248,7 @@ BOOL FieldMapControlHybrid_FindRailLocation(Field *field, FieldMapControlHybrid 
     if (result) {
         result = FieldRailSystem_TryStepLocation(rail, &found, ConvDirectionToRailDirection(dir), &next);
     }
-    *railPos = found;
+    *railPosition = found;
     return result;
 }
 

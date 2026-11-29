@@ -65,8 +65,8 @@ typedef struct {
 // The sprites' work, 0x5b4 bytes. Each kind of task keeps a mask of the positions it runs on, and a counter by position
 // that a new task of the kind bumps, so that an older task on the position stops
 struct BtlvMcss {
-    TCBManager *tcbMgr;             // 0x000
-    MultiCellSpriteSystem *mcssSys; // 0x004
+    TCBManager *tcbMgr;                           // 0x000
+    MultiCellSpriteSystem *multiCellSpriteSystem; // 0x004
     BattleViewMultiCellSpriteEntry
         entries[BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX]; // 0x008  slots, found by their pos
     u32 triple : 1;                                          // 0x510
@@ -258,11 +258,11 @@ BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbMgr, 
     BtlvMcss *work = GFL_HeapAllocate(heapId, sizeof(BtlvMcss), TRUE, "btlv_mcss.c", 0x186);
     int i;
 
-    work->mcssSys = MultiCellSpriteSystem_Create(BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX, heapId);
+    work->multiCellSpriteSystem = MultiCellSpriteSystem_Create(BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX, heapId);
     work->tcbMgr = tcbMgr;
     work->heapId = heapId;
-    MultiCellSpriteSystem_SetCellDepth(work->mcssSys, 0x100);
-    MultiCellSpriteSystem_SetOrthoNear(work->mcssSys, TRUE);
+    MultiCellSpriteSystem_SetCellDepth(work->multiCellSpriteSystem, 0x100);
+    MultiCellSpriteSystem_SetOrthoNear(work->multiCellSpriteSystem, TRUE);
     work->flat = TRUE;
     work->scaleNear = FX32_ONE;
     work->scaleFar = FX32_ONE;
@@ -282,7 +282,7 @@ void BattleViewMultiCellSprite_Delete(BtlvMcss *work) {
             BattleViewMultiCellSprite_Remove(work, pos);
         }
     }
-    MultiCellSpriteSystem_Free(work->mcssSys);
+    MultiCellSpriteSystem_Free(work->multiCellSpriteSystem);
     GFL_HeapFree(work);
 }
 
@@ -303,7 +303,7 @@ void BattleViewMultiCellSprite_Main(BtlvMcss *work) {
             }
         }
     }
-    MultiCellSpriteSystem_Update(work->mcssSys);
+    MultiCellSpriteSystem_Update(work->multiCellSpriteSystem);
     if (!work->rotating) {
         for (pos = BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_FIRST; pos < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_TRAINER;
              pos++) {
@@ -415,7 +415,7 @@ void BattleViewMultiCellSprite_Main(BtlvMcss *work) {
 }
 
 void BattleViewMultiCellSprite_Draw(BtlvMcss *work) {
-    MultiCellSpriteSystem_Draw(work->mcssSys);
+    MultiCellSpriteSystem_Draw(work->multiCellSpriteSystem);
 }
 
 void BattleViewMultiCellSprite_AddPokemon(BtlvMcss *work, PartyPkm *pkm, int pos) {
@@ -454,8 +454,8 @@ void BattleViewMultiCellSprite_AddPokemon(BtlvMcss *work, PartyPkm *pkm, int pos
     }
     BattleViewMultiCellSprite_SetupPokemonLoadInfo(work, pkm, &work->entries[index].info, pos);
     BattleViewMultiCellSprite_GetDefaultPositionImpl(work, &position3d, pos);
-    work->entries[index].multiCellSprite =
-        MultiCellSpriteSystem_Add(work->mcssSys, position3d.x, position3d.y, position3d.z, &work->entries[index].info);
+    work->entries[index].multiCellSprite = MultiCellSpriteSystem_Add(
+        work->multiCellSpriteSystem, position3d.x, position3d.y, position3d.z, &work->entries[index].info);
     BattleViewMultiCellSprite_SetReverse(work, pos, TRUE);
     work->entries[index].mon.species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     work->entries[index].mon.form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
@@ -500,7 +500,7 @@ void BattleViewMultiCellSprite_AddTrainer(BtlvMcss *work, u32 trainerType, int p
         BattleViewMultiCellSprite_SetupTrainerLoadInfo(trainerType, &info, pos);
         BattleViewMultiCellSprite_GetDefaultPositionImpl(work, &position3d, pos);
         work->entries[index].multiCellSprite =
-            MultiCellSpriteSystem_Add(work->mcssSys, position3d.x, position3d.y, position3d.z, &info);
+            MultiCellSpriteSystem_Add(work->multiCellSpriteSystem, position3d.x, position3d.y, position3d.z, &info);
         BattleViewMultiCellSprite_UpdateScale(work, pos);
         BattleViewMultiCellSprite_SetShadowVanish(work, pos, work->entries[index].shadow ^ 1);
     }
@@ -509,7 +509,7 @@ void BattleViewMultiCellSprite_AddTrainer(BtlvMcss *work, u32 trainerType, int p
 void BattleViewMultiCellSprite_Remove(BtlvMcss *work, int pos) {
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
 
-    MultiCellSpriteSystem_Remove(work->mcssSys, work->entries[index].multiCellSprite);
+    MultiCellSpriteSystem_Remove(work->multiCellSpriteSystem, work->entries[index].multiCellSprite);
     work->entries[index].multiCellSprite = NULL;
     if (work->entries[index].idleTask != NULL) {
         GFL_HeapFree(GFL_TCBGetData(work->entries[index].idleTask));
@@ -537,7 +537,7 @@ void BattleViewMultiCellSprite_SetFlatAll(BtlvMcss *work) {
     int pos;
     int index;
 
-    MultiCellSpriteSystem_EnableOrtho(work->mcssSys);
+    MultiCellSpriteSystem_EnableOrtho(work->multiCellSpriteSystem);
     work->flat = TRUE;
     for (pos = 0; pos < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX; pos++) {
         index = BattleViewMultiCellSprite_GetIndex(work, pos);
@@ -552,7 +552,7 @@ void BattleViewMultiCellSprite_ClearFlatAll(BtlvMcss *work) {
     int pos;
     int index;
 
-    MultiCellSpriteSystem_DisableOrtho(work->mcssSys);
+    MultiCellSpriteSystem_DisableOrtho(work->multiCellSpriteSystem);
     work->flat = FALSE;
     for (pos = 0; pos < BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX; pos++) {
         index = BattleViewMultiCellSprite_GetIndex(work, pos);
@@ -1066,7 +1066,7 @@ static void BattleViewMultiCellSprite_SetPaletteBlend(BtlvMcss *work, int pos, u
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
         return;
     }
-    MultiCellSprite_BlendPalette(work->mcssSys, work->entries[index].multiCellSprite, evy, color);
+    MultiCellSprite_BlendPalette(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, evy, color);
 }
 
 static void BattleViewMultiCellSprite_ResetPaletteBlend(BtlvMcss *work, int pos) {
@@ -1075,7 +1075,7 @@ static void BattleViewMultiCellSprite_ResetPaletteBlend(BtlvMcss *work, int pos)
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
         return;
     }
-    MultiCellSprite_ResetPalette(work->mcssSys, work->entries[index].multiCellSprite);
+    MultiCellSprite_ResetPalette(work->multiCellSpriteSystem, work->entries[index].multiCellSprite);
 }
 
 void BattleViewMultiCellSprite_ChangePokemon(BtlvMcss *work, int pos, PartyPkm *pkm) {
@@ -1166,8 +1166,9 @@ void BattleViewMultiCellSprite_SetSubstitute(BtlvMcss *work, int pos, BOOL subst
         return;
     }
     if (!substitute) {
-        MultiCellSpriteSystem_SetSpindaLoadCallback(work->mcssSys, work->entries[index].mon.personality);
-        MultiCellSprite_Reload(work->mcssSys, work->entries[index].multiCellSprite, &work->entries[index].info);
+        MultiCellSpriteSystem_SetSpindaLoadCallback(work->multiCellSpriteSystem, work->entries[index].mon.personality);
+        MultiCellSprite_Reload(work->multiCellSpriteSystem, work->entries[index].multiCellSprite,
+                               &work->entries[index].info);
         MultiCellSprite_SetAnimationEndCallback(work->entries[index].multiCellSprite, index,
                                                 BattleViewMultiCellSprite_OnAnimationEnd, 1);
         if (updateActiveFlag) {
@@ -1184,7 +1185,7 @@ void BattleViewMultiCellSprite_SetSubstitute(BtlvMcss *work, int pos, BOOL subst
         info.multiCellAnim = (pos & 1) ? 0x3ab0 : 0x3ab6;
         info.bin = (pos & 1) ? 0x3ab1 : 0x3ab7;
         info.unk20 = 0;
-        MultiCellSprite_Reload(work->mcssSys, work->entries[index].multiCellSprite, &info);
+        MultiCellSprite_Reload(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, &info);
         BattleViewMultiCellSprite_ResetPaletteBlend(work, pos);
         if (updateActiveFlag) {
             work->entries[index].flags |= BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_SUBSTITUTE_ACTIVE;
@@ -1199,19 +1200,19 @@ static void BattleViewMultiCellSprite_SetLevel(BtlvMcss *work, int pos, int leve
     if (index == -1 || work->entries[index].multiCellSprite == NULL) {
         return;
     }
-    MultiCellSpriteSystem_SetSpindaLoadCallback(work->mcssSys, work->entries[index].mon.personality);
-    MultiCellSprite_SetMosaic(work->mcssSys, work->entries[index].multiCellSprite, level);
+    MultiCellSpriteSystem_SetSpindaLoadCallback(work->multiCellSpriteSystem, work->entries[index].mon.personality);
+    MultiCellSprite_SetMosaic(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, level);
 }
 
-void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPos, int pos) {
-    int target = BattleViewMultiCellSprite_GetIndex(work, targetPos);
+void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPosition, int pos) {
+    int target = BattleViewMultiCellSprite_GetIndex(work, targetPosition);
     int index = BattleViewMultiCellSprite_GetIndex(work, pos);
     MultiCellSpriteLoadInfo *dst;
 
     work->entries[index].info.arcId = work->entries[target].info.arcId;
     work->entries[index].info.palette = work->entries[target].info.palette;
     // The other side's sprites, front for back
-    if (targetPos & 1) {
+    if (targetPosition & 1) {
         work->entries[index].info.character = work->entries[target].info.character + 9;
         work->entries[index].info.cells = work->entries[target].info.cells + 9;
         work->entries[index].info.cellAnime = work->entries[target].info.cellAnime + 9;
@@ -1228,7 +1229,7 @@ void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPos, int pos)
     }
     work->entries[index].mon = work->entries[target].mon;
     dst = &work->entries[index].info;
-    MultiCellSprite_Reload(work->mcssSys, work->entries[index].multiCellSprite, dst);
+    MultiCellSprite_Reload(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, dst);
 }
 
 void BattleViewMultiCellSprite_ReloadSprite(BtlvMcss *work, int pos, const MultiCellSpriteLoadInfo *info) {
@@ -1236,8 +1237,8 @@ void BattleViewMultiCellSprite_ReloadSprite(BtlvMcss *work, int pos, const Multi
     MultiCellSpriteLoadInfo *dst = &work->entries[index].info;
 
     *dst = *info;
-    MultiCellSpriteSystem_SetSpindaLoadCallback(work->mcssSys, work->entries[index].mon.personality);
-    MultiCellSprite_Reload(work->mcssSys, work->entries[index].multiCellSprite, dst);
+    MultiCellSpriteSystem_SetSpindaLoadCallback(work->multiCellSpriteSystem, work->entries[index].mon.personality);
+    MultiCellSprite_Reload(work->multiCellSpriteSystem, work->entries[index].multiCellSprite, dst);
 }
 
 u32 BattleViewMultiCellSprite_PlayCry(BtlvMcss *work, int pos, int speed, int volume, int chorusVolume, int chorusSpeed,
@@ -1340,7 +1341,8 @@ void BattleViewMultiCellSprite_SetupPokemonLoadInfo(BtlvMcss *work, PartyPkm *pk
         back = FALSE;
     }
     SetupPokemonLoaderByPartyPkm(pkm, info, back);
-    MultiCellSpriteSystem_SetSpindaLoadCallback(work->mcssSys, PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL));
+    MultiCellSpriteSystem_SetSpindaLoadCallback(work->multiCellSpriteSystem,
+                                                PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL));
 }
 
 BOOL BattleViewMultiCellSprite_SetAnimation(BtlvMcss *work, int pos, int anim) {

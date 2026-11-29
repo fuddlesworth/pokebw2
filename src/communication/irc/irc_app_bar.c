@@ -34,7 +34,7 @@ struct IrcAppBar {
     u8 unk24[0xc];
     u32 palRes;
     u32 charResource;
-    u32 cellRes;
+    u32 cellResource;
     u32 bg;
     u32 unk40;
     int result;
@@ -185,12 +185,12 @@ static void IrcAppBar_LoadObjResource(IrcAppBar *bar, u32 vramType, u32 unused2,
 
     bar->palRes = CellActorSystem_LoadPlttRange(arc, 41, vramType, (u16)(objPalette << 5), 0, 1, heapId);
     bar->charResource = CellActorSystem_LoadChars(arc, 40, FALSE, vramType, heapId);
-    bar->cellRes = CellActorSystem_LoadCellAnims(arc, 39, 38, heapId);
+    bar->cellResource = CellActorSystem_LoadCellAnims(arc, 39, 38, heapId);
     GFL_ArcToolFree(arc);
 }
 
 static void IrcAppBar_FreeObjResource(IrcAppBar *bar) {
-    CellActorSystem_FreeCellAnims(bar->cellRes);
+    CellActorSystem_FreeCellAnims(bar->cellResource);
     CellActorSystem_FreeChars(bar->charResource);
     CellActorSystem_FreePltt(bar->palRes);
 }
@@ -204,7 +204,7 @@ static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unuse
     setup.y = 96;
     setup.sequence = 0;
     setup.bgPriority = priority + 1;
-    bar->actors[0] = CellActor_Create(unit, bar->charResource, bar->palRes, bar->cellRes, &setup, surface, heapId);
+    bar->actors[0] = CellActor_Create(unit, bar->charResource, bar->palRes, bar->cellResource, &setup, surface, heapId);
 }
 
 static void IrcAppBar_FreeActors(IrcAppBar *bar) {

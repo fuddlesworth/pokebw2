@@ -3200,43 +3200,43 @@ static void WifiBattleMatchLink_CompetitionCreateMenu(WifiBattleMatchLinkCompeti
         menuParam.cursorRow = 1;
         // fall through
     case COMPETITION_MENU_YES_NUMBER:
-        menuParam.msgIds[0] = WifiBattleMatch_Text_Yes_2;
-        menuParam.msgIds[1] = WifiBattleMatch_Text_No_2;
+        menuParam.messageIds[0] = WifiBattleMatch_Text_Yes_2;
+        menuParam.messageIds[1] = WifiBattleMatch_Text_No_2;
         menuParam.count = 2;
         menuParam.canCancel = TRUE;
         menuParam.cancelValue = 1;
         link->menu = WifiBattleMatchMenu_CreateBottomRight(&menuParam, HEAPID_WIFIBATTLEMATCH_LINK);
         break;
     case COMPETITION_MENU_JOIN_INFO_CANCEL:
-        menuParam.msgIds[0] = WifiBattleMatch_Text_Join;
-        menuParam.msgIds[1] = WifiBattleMatch_Text_Info;
-        menuParam.msgIds[2] = WifiBattleMatch_Text_Cancel;
+        menuParam.messageIds[0] = WifiBattleMatch_Text_Join;
+        menuParam.messageIds[1] = WifiBattleMatch_Text_Info;
+        menuParam.messageIds[2] = WifiBattleMatch_Text_Cancel;
         menuParam.count = 3;
         menuParam.canCancel = TRUE;
         menuParam.cancelValue = 2;
         link->menu = WifiBattleMatchMenu_CreateBottomRight(&menuParam, HEAPID_WIFIBATTLEMATCH_LINK);
         break;
     case COMPETITION_MENU_REGISTER:
-        menuParam.msgIds[0] = WifiBattleMatch_Text_Yes_3;
-        menuParam.msgIds[1] = WifiBattleMatch_Text_No_3;
+        menuParam.messageIds[0] = WifiBattleMatch_Text_Yes_3;
+        menuParam.messageIds[1] = WifiBattleMatch_Text_No_3;
         menuParam.count = 2;
         menuParam.canCancel = TRUE;
         menuParam.cancelValue = 1;
         link->menu = WifiBattleMatchMenu_CreateBottomRight(&menuParam, HEAPID_WIFIBATTLEMATCH_LINK);
         break;
     case COMPETITION_MENU_BATTLE:
-        menuParam.msgIds[0] = WifiBattleMatch_Text_Battle;
-        menuParam.msgIds[1] = WifiBattleMatch_Text_CancelParticipation;
-        menuParam.msgIds[2] = WifiBattleMatch_Text_Cancel_2;
+        menuParam.messageIds[0] = WifiBattleMatch_Text_Battle;
+        menuParam.messageIds[1] = WifiBattleMatch_Text_CancelParticipation;
+        menuParam.messageIds[2] = WifiBattleMatch_Text_Cancel_2;
         menuParam.count = 3;
         menuParam.canCancel = TRUE;
         menuParam.cancelValue = 2;
         link->menu = WifiBattleMatchMenu_Create(&menuParam, 3, 6, 26, 6, HEAPID_WIFIBATTLEMATCH_LINK);
         break;
     case COMPETITION_MENU_BATTLE_AGAIN:
-        menuParam.msgIds[0] = WifiBattleMatch_Text_Battle_2;
-        menuParam.msgIds[1] = WifiBattleMatch_Text_CancelParticipation_2;
-        menuParam.msgIds[2] = WifiBattleMatch_Text_Cancel_3;
+        menuParam.messageIds[0] = WifiBattleMatch_Text_Battle_2;
+        menuParam.messageIds[1] = WifiBattleMatch_Text_CancelParticipation_2;
+        menuParam.messageIds[2] = WifiBattleMatch_Text_Cancel_3;
         menuParam.count = 3;
         menuParam.canCancel = TRUE;
         menuParam.cancelValue = 2;

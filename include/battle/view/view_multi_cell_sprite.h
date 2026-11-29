@@ -115,7 +115,7 @@ u32 BattleViewMultiCellSprite_GetFlags(BtlvMcss *work, int pos);
 BOOL BattleViewMultiCellSprite_IsNoBounce(BtlvMcss *work, int pos);
 u8 BattleViewMultiCellSprite_GetStopCellFlags(BtlvMcss *work, int pos);
 void BattleViewMultiCellSprite_SetSubstitute(BtlvMcss *work, int pos, BOOL substitute, BOOL updateActiveFlag);
-void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPos, int pos);
+void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPosition, int pos);
 void BattleViewMultiCellSprite_ReloadSprite(BtlvMcss *work, int pos, const MultiCellSpriteLoadInfo *info);
 u32 BattleViewMultiCellSprite_PlayCry(BtlvMcss *work, int pos, int speed, int volume, int chorusVolume, int chorusSpeed,
                                       int reverse);

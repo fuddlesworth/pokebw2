@@ -309,7 +309,7 @@ struct CommEntryMenu {
     MsgData *msgData;
     // The members' names and the title above them
     MoneyWin *membersWindow;
-    MoneyWin *titleWin;
+    MoneyWin *titleWindow;
     FieldMsgWin *msgWin;
     StrBuf *messageBuf;
     StrBuf *memberFmt;
@@ -1539,16 +1539,16 @@ static void CommEntryMenu_CreateWindows(CommEntryMenu *menu) {
         bottom = 14;
     }
     menu->membersWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->msgData, 2, 6, 18, bottom - 6);
-    menu->titleWin = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->msgData, 2, 1, 28, 2);
-    MessageBGPrinter_MessageWindowPrintMessage(menu->titleWin, 0, 0, sCommEntryMessages[menu->mode].title);
+    menu->titleWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->msgData, 2, 1, 28, 2);
+    MessageBGPrinter_MessageWindowPrintMessage(menu->titleWindow, 0, 0, sCommEntryMessages[menu->mode].title);
 }
 
 static void CommEntryMenu_FreeWindows(CommEntryMenu *menu) {
     FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(menu->field);
 
-    if (menu->titleWin != NULL) {
-        MessageBGPrinter_DeleteMessageWindow(menu->titleWin);
-        menu->titleWin = NULL;
+    if (menu->titleWindow != NULL) {
+        MessageBGPrinter_DeleteMessageWindow(menu->titleWindow);
+        menu->titleWindow = NULL;
     }
     if (menu->membersWindow != NULL) {
         MessageBGPrinter_DeleteMessageWindow(menu->membersWindow);

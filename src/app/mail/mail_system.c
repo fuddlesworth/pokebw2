@@ -420,12 +420,12 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
             GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
             killBrightnessEitherEngine(0);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 28, 4);
-            PaletteFade_StartFade(work->palFade, 5, 0xffff, -1, 16, 0, 0, GFL_VBlankGetTCBManager());
+            PaletteFade_StartFade(work->paletteFade, 5, 0xffff, -1, 16, 0, 0, GFL_VBlankGetTCBManager());
             work->seq++;
         }
         break;
     case MAIL_SEQUENCE_FADE_IN:
-        if (PaletteFade_GetActiveMask(work->palFade) == 0) {
+        if (PaletteFade_GetActiveMask(work->paletteFade) == 0) {
             work->seq++;
         }
         EasyChatDraw_Main(work->easyChatDraw);
@@ -433,7 +433,7 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
     case MAIL_SEQUENCE_PHASE:
         if (sMailSystemPhaseFuncs[work->phase](work) == TRUE) {
             work->seq++;
-            PaletteFade_StartFade(work->palFade, 5, 0xffff, -1, 0, 16, 0, GFL_VBlankGetTCBManager());
+            PaletteFade_StartFade(work->paletteFade, 5, 0xffff, -1, 0, 16, 0, GFL_VBlankGetTCBManager());
         }
         EasyChatDraw_Main(work->easyChatDraw);
         if (work->confirmButton != NULL) {
@@ -442,7 +442,7 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
         }
         break;
     case MAIL_SEQUENCE_FADE_OUT:
-        if (PaletteFade_GetActiveMask(work->palFade) == 0) {
+        if (PaletteFade_GetActiveMask(work->paletteFade) == 0) {
             Wipe_SetScreenCovered(0, 0);
             Wipe_SetScreenCovered(1, 0);
             GFL_TCBRemove(work->vblankTask);
@@ -508,7 +508,7 @@ static BOOL MailSystem_IsIncomplete(MailSystemWork *work) {
 }
 
 static void MailSystem_ResetBlink(MailSystemWork *work) {
-    PaletteFade_BlendBuffer(work->palFade, 0, work->blinkCurrent + 0x21, 1, 0, 0x7fff);
+    PaletteFade_BlendBuffer(work->paletteFade, 0, work->blinkCurrent + 0x21, 1, 0, 0x7fff);
     work->blinkFalling = 0;
     work->blinkLevel = 0;
 }
@@ -736,7 +736,7 @@ static void MailSystem_OpenConfirmMenu(MailSystemWork *work) {
     init.width = 8;
     init.height = 3;
     work->menu = AppTaskMenu_Create(&init, work->menuResource);
-    PaletteFade_BlendBuffer(work->palFade, 0, 0, 0x30, 10, 0);
+    PaletteFade_BlendBuffer(work->paletteFade, 0, 0, 0x30, 10, 0);
     AppTaskMenuWindow_ClearScreen(work->confirmButton);
     AppTaskMenuWindow_ClearScreen(work->cancelButton);
 }
@@ -804,7 +804,7 @@ static BOOL MailSystem_PhaseCancel(MailSystemWork *work) {
         }
         work->phase = work->initialPhase;
         work->confirming = FALSE;
-        PaletteFade_BlendBuffer(work->palFade, 0, 0, 0x30, 0, 0);
+        PaletteFade_BlendBuffer(work->paletteFade, 0, 0, 0x30, 0, 0);
         AppTaskMenuWindow_FlushMap(work->confirmButton);
         AppTaskMenuWindow_FlushMap(work->cancelButton);
         return FALSE;
@@ -832,8 +832,8 @@ static void MailSystem_DisableAllBGs(void) {
 static void MailSystem_VBlank(TCB *tcb, void *data) {
     MailSystemWork *work = data;
 
-    if (work->palFade != NULL) {
-        PaletteFade_Transfer(work->palFade);
+    if (work->paletteFade != NULL) {
+        PaletteFade_Transfer(work->paletteFade);
     }
     CellActorSystem_VBlank();
     GFL_BGSystemUpdate();
@@ -848,7 +848,7 @@ void MailSystem_UpdateBlink(TCB *tcb, void *data) {
             MailSystem_ResetBlink(work);
             work->blinkCurrent = work->blinkTarget;
         }
-        PaletteFade_BlendBuffer(work->palFade, 0, work->blinkTarget + 0x21, 1, work->blinkLevel >> 1, 0x7fff);
+        PaletteFade_BlendBuffer(work->paletteFade, 0, work->blinkTarget + 0x21, 1, work->blinkLevel >> 1, 0x7fff);
         if (work->blinkFalling) {
             if (work->blinkLevel-- == 1) {
                 work->blinkFalling ^= 1;

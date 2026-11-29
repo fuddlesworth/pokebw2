@@ -58,7 +58,7 @@ static const u8 sWifi2DMap_OBJDrawStAnim[WIFI_2D_MAP_OBJST_NUMBER] = {
     WIFI_2DC_ANMHIGHWALK2, WIFI_2DC_ANMHIGHWALK4, WIFI_2DC_ANMWALK,     WIFI_2DC_ANMSLOWWALK,
 };
 
-WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 charaId,
+WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 characterId,
                                                     u32 moveType, u32 vramType, u32 heapId) {
     WIFI_2D_MAP_OBJDRAWSYS *sys;
 
@@ -68,7 +68,7 @@ WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *u
     sys->wk = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_OBJDRAWWK) * sys->num, TRUE, "wf2dmap_objdraw.c", 168);
     sys->bgPriority = WIFI_2D_MAP_OBJ_DRAW_BG_PRI;
     sys->vramType = vramType;
-    Wifi_2DC_ResourceSet(sys->charSystem, charaId, sys->vramType, moveType, heapId);
+    Wifi_2DC_ResourceSet(sys->charSystem, characterId, sys->vramType, moveType, heapId);
     Wifi_2DC_ShadowResourceSet(sys->charSystem, sys->vramType, WIFI_2D_MAP_OBJ_DRAW_SHADOW_PRI, heapId);
     return sys;
 }

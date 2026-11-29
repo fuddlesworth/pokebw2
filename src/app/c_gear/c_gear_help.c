@@ -81,7 +81,7 @@ typedef struct {
     AppTaskMenuWin *previousButton;
     AppTaskMenuWin *nextButton;
     AppTaskMenuWin *quitButton;
-    CellActorUnit *clActUnit;
+    CellActorUnit *cellActorUnit;
     u32 palette;
     u32 chars[ACTOR_COUNT];
     u32 cellAnims[ACTOR_COUNT];
@@ -287,7 +287,7 @@ static void CGHelp_VBlank(TCB *tcb, void *data) {
 }
 
 static void CGHelp_InitBGs(CGHelp *help) {
-    CellActorSystemSetup clActSetup;
+    CellActorSystemSetup cellActorSetup;
 
     GFL_BGSystemEnableEngines();
     GFL_BGSystemDisableAllA();
@@ -308,16 +308,16 @@ static void CGHelp_InitBGs(CGHelp *help) {
     CGHelp_CreateBG(&sBGSetupFrame, BG_FRAME, BGMODE_TEXT);
     CGHelp_CreateBG(&sBGSetupScrolling, BG_SCROLLING, BGMODE_TEXT);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 15, 4);
-    clActSetup = gCellActorSystemSetupSplitScreens;
-    clActSetup.charCount = 0x40;
-    CellActorSystem_Create(&clActSetup, &sVRAMConfig, help->heapId);
-    help->clActUnit = CellActorUnit_Create(0x30, 0, help->heapId);
-    CellActorUnit_UseSystemRenderer(help->clActUnit);
+    cellActorSetup = gCellActorSystemSetupSplitScreens;
+    cellActorSetup.charCount = 0x40;
+    CellActorSystem_Create(&cellActorSetup, &sVRAMConfig, help->heapId);
+    help->cellActorUnit = CellActorUnit_Create(0x30, 0, help->heapId);
+    CellActorUnit_UseSystemRenderer(help->cellActorUnit);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
 static void CGHelp_FreeBGs(CGHelp *help) {
-    CellActorUnit_Delete(help->clActUnit);
+    CellActorUnit_Delete(help->cellActorUnit);
     CellActorSystem_Delete();
     GFL_BGSystemReleaseBG(BG_TEXT);
     GFL_BGSystemReleaseBG(BG_MESSAGE);
@@ -360,7 +360,7 @@ static void CGHelp_LoadGraphics(CGHelp *help) {
     actorSetup.bgPriority = 0;
     for (i = 0; i < ACTOR_COUNT; i++) {
         actorSetup.priority = i;
-        help->actors[i] = CellActor_Create(help->clActUnit, help->chars[i], help->palette, help->cellAnims[i],
+        help->actors[i] = CellActor_Create(help->cellActorUnit, help->chars[i], help->palette, help->cellAnims[i],
                                            &actorSetup, CELL_ACTOR_SURFACE_SUB, help->heapId);
         CellActor_SetVisible(help->actors[i], FALSE);
         CellActor_SetAutoAnim(help->actors[i], FALSE);

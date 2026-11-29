@@ -230,7 +230,7 @@ typedef struct {
     PrintQueue *printQueue;
     TCBExManager *tcbManager;
     PrintStream *printStream;
-    CellActorUnit *clactUnit;
+    CellActorUnit *cellActorUnit;
     CellActor *actors[5];
     ShopCellActorResource res[3];
     ArcTool *iconArc;
@@ -663,11 +663,11 @@ static void StartShopCameraAnim(ShopScriptWork *shop, Field *field, FieldCamera 
     FieldCameraAnim_EnsureInitDone(camera);
     dir = FieldPlayer_GetFaceDirection(Field_GetPlayer(field));
     FieldCamera_CoordsGetEye(camera, &setup.targetCoords.cameraPos);
-    FieldCamera_CoordsGetTarget(camera, &setup.targetCoords.targetPos);
+    FieldCamera_CoordsGetTarget(camera, &setup.targetCoords.targetPosition);
     FieldCamera_ClearBind(camera);
-    setup.targetCoords.targetPos.x += sCameraTargetOffsets[dir].x;
-    setup.targetCoords.targetPos.y += sCameraTargetOffsets[dir].y;
-    setup.targetCoords.targetPos.z += sCameraTargetOffsets[dir].z;
+    setup.targetCoords.targetPosition.x += sCameraTargetOffsets[dir].x;
+    setup.targetCoords.targetPosition.y += sCameraTargetOffsets[dir].y;
+    setup.targetCoords.targetPosition.z += sCameraTargetOffsets[dir].z;
     setup.flags.animateExtraTranslation = FALSE;
     setup.flags.animatePitch = FALSE;
     setup.flags.animateYaw = FALSE;
@@ -1319,16 +1319,16 @@ static void ShopUI_LoadItemSprite(ShopUIWork *wk, u16 item) {
 }
 
 static void ShopUI_CreateActors(ShopUIWork *wk) {
-    wk->actors[0] = CellActor_Create(wk->clactUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
+    wk->actors[0] = CellActor_Create(wk->cellActorUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
                                      &sActorSetups[0], 0, wk->heapId);
-    wk->actors[1] = CellActor_Create(wk->clactUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
+    wk->actors[1] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
                                      &sActorSetups[1], 0, wk->heapId);
-    wk->actors[2] = CellActor_Create(wk->clactUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
+    wk->actors[2] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
                                      &sActorSetups[2], 0, wk->heapId);
-    wk->actors[3] = CellActor_Create(wk->clactUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
+    wk->actors[3] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
                                      &sActorSetups[3], 0, wk->heapId);
     CellActor_SetAutoAnim(wk->actors[3], TRUE);
-    wk->actors[4] = CellActor_Create(wk->clactUnit, wk->res[2].chars, wk->res[2].palette, wk->res[2].cellAnims,
+    wk->actors[4] = CellActor_Create(wk->cellActorUnit, wk->res[2].chars, wk->res[2].palette, wk->res[2].cellAnims,
                                      &sActorSetups[4], 0, wk->heapId);
     CellActor_SetVisible(wk->actors[1], FALSE);
     CellActor_SetVisible(wk->actors[2], FALSE);
@@ -1336,8 +1336,8 @@ static void ShopUI_CreateActors(ShopUIWork *wk) {
 }
 
 static void ShopUI_SetupSprites(ShopUIWork *wk) {
-    wk->clactUnit = CellActorUnit_Create(5, 1, wk->heapId);
-    CellActorUnit_SetActive(wk->clactUnit, TRUE);
+    wk->cellActorUnit = CellActorUnit_Create(5, 1, wk->heapId);
+    CellActorUnit_SetActive(wk->cellActorUnit, TRUE);
     ShopUI_CreateCellActors(wk);
     wk->iconArc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, wk->heapId);
     ShopUI_LoadItemIconResources(wk);
@@ -1354,7 +1354,7 @@ static void ShopUI_FreeCellActorResources(ShopUIWork *wk) {
     CellActorSystem_FreePltt(wk->res[2].palette);
     CellActorSystem_FreePltt(wk->res[0].palette);
     GFL_ArcToolFree(wk->iconArc);
-    CellActorUnit_Delete(wk->clactUnit);
+    CellActorUnit_Delete(wk->cellActorUnit);
 }
 
 static void ShopUI_SetupBmpWindow(ShopUIWork *wk) {

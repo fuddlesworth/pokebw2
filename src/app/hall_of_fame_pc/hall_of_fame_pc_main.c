@@ -46,7 +46,7 @@ static void HallOfFamePCMain_VBlank(TCB *tcb, void *data) {
 
     GFL_BGSystemUpdate();
     CellActorSystem_VBlank();
-    PaletteFade_Transfer(wk->palFade);
+    PaletteFade_Transfer(wk->paletteFade);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -216,13 +216,13 @@ void HallOfFamePCMain_LoadBgGraphic(void) {
 }
 
 void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *wk) {
-    wk->palFade = PaletteFade_Create(HEAPID_HALL_OF_FAME_PC);
-    PaletteFade_AllocBuffer(wk->palFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_HALL_OF_FAME_PC);
+    wk->paletteFade = PaletteFade_Create(HEAPID_HALL_OF_FAME_PC);
+    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_HALL_OF_FAME_PC);
 }
 
 void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *wk) {
-    PaletteFade_FreeBuffer(wk->palFade, PALFADE_BUFFER_MAIN_OBJ);
-    PaletteFade_Free(wk->palFade);
+    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
+    PaletteFade_Free(wk->paletteFade);
 }
 
 void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *wk) {
@@ -230,17 +230,17 @@ void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *wk) {
 
     // Both sets of actors, of which one is shown
     for (i = 0; i < HALL_OF_FAME_TEAM_SIZE; i++) {
-        PaletteFade_BlendPalettes(wk->palFade, PALFADE_BUFFER_MAIN_OBJ, (1 << i) | (1 << (i + HALL_OF_FAME_TEAM_SIZE)),
-                                  wk->fadeNow[i], 0);
+        PaletteFade_BlendPalettes(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ,
+                                  (1 << i) | (1 << (i + HALL_OF_FAME_TEAM_SIZE)), wk->fadeNow[i], 0);
     }
-    PaletteFade_SetTransferAll(wk->palFade, TRUE);
+    PaletteFade_SetTransferAll(wk->paletteFade, TRUE);
 }
 
 BOOL HallOfFamePCMain_IsPaletteFading(HallOfFamePCWork *wk) {
-    if (PaletteFade_GetActiveMask(wk->palFade) != 0) {
+    if (PaletteFade_GetActiveMask(wk->paletteFade) != 0) {
         return TRUE;
     }
-    PaletteFade_SetTransferAll(wk->palFade, FALSE);
+    PaletteFade_SetTransferAll(wk->paletteFade, FALSE);
     return FALSE;
 }
 

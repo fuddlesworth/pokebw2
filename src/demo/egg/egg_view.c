@@ -75,7 +75,7 @@ struct EggDemoView {
     u32 crackSEWait;
     u32 manaphySEStep;
     TCB *vblankTask;
-    MultiCellSpriteSystem *mcssSystem;
+    MultiCellSpriteSystem *multiCellSpriteSystem;
     MULTI_CELL_SPRITE *multiCellSprite;
     // Set when the sprite's animation stops at its last frame
     BOOL animationEnded;
@@ -353,13 +353,13 @@ void EggDemoView_Update(EggDemoView *view) {
         break;
     }
     EggDemoView_UpdateAlpha(view);
-    MultiCellSpriteSystem_Update(view->mcssSystem);
+    MultiCellSpriteSystem_Update(view->multiCellSpriteSystem);
     EggDemoParticle_Update(view->particle);
     EggDemoView_Update3D(view);
 }
 
 void EggDemoView_Draw(EggDemoView *view) {
-    MultiCellSpriteSystem_Draw(view->mcssSystem);
+    MultiCellSpriteSystem_Draw(view->multiCellSpriteSystem);
     EggDemoView_Draw3D(view);
     EggDemoParticle_Draw(view->particle);
 }
@@ -399,15 +399,15 @@ static void EggDemoView_VBlank(TCB *tcb, void *data) {
 }
 
 static void EggDemoView_InitMultiCellSprite(EggDemoView *view) {
-    view->mcssSystem = MultiCellSpriteSystem_Create(1, view->heapId);
-    MultiCellSpriteSystem_SetTexBase(view->mcssSystem, 0x30000);
-    MultiCellSpriteSystem_EnableOrtho(view->mcssSystem);
+    view->multiCellSpriteSystem = MultiCellSpriteSystem_Create(1, view->heapId);
+    MultiCellSpriteSystem_SetTexBase(view->multiCellSpriteSystem, 0x30000);
+    MultiCellSpriteSystem_EnableOrtho(view->multiCellSpriteSystem);
     view->alphaFading = FALSE;
     view->targetAlpha = 0;
 }
 
 static void EggDemoView_FreeMultiCellSprite(EggDemoView *view) {
-    MultiCellSpriteSystem_Free(view->mcssSystem);
+    MultiCellSpriteSystem_Free(view->multiCellSpriteSystem);
 }
 
 static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
@@ -420,8 +420,8 @@ static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
     f32 top;
     f32 left;
 
-    view->multiCellSprite =
-        MultiCellSpriteSystem_AddPartyPkm(view->mcssSystem, view->pkm, 0, 0, FX32_CONST(-190), FX32_CONST(-800));
+    view->multiCellSprite = MultiCellSpriteSystem_AddPartyPkm(view->multiCellSpriteSystem, view->pkm, 0, 0,
+                                                              FX32_CONST(-190), FX32_CONST(-800));
     MultiCellSprite_SetNoShadow(view->multiCellSprite, 1);
     species = PokemonParty_GetParam(view->pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
     if (species != SPECIES_EGG) {
@@ -456,7 +456,7 @@ static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
 
 static void EggDemoView_RemoveMultiCellSprite(EggDemoView *view) {
     MultiCellSprite_Hide(view->multiCellSprite);
-    MultiCellSpriteSystem_Remove(view->mcssSystem, view->multiCellSprite);
+    MultiCellSpriteSystem_Remove(view->multiCellSpriteSystem, view->multiCellSprite);
 }
 
 static void EggDemoView_HideMultiCellSprite(EggDemoView *view) {

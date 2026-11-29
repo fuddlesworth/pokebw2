@@ -43,7 +43,7 @@ static ISSSwitchSet *InteractiveSoundSwitchSet_Alloc(HeapID heapId);
 static void InteractiveSoundSwitchSet_FreeCore(ISSSwitchSet *set);
 static void InteractiveSoundSwitchSet_CreateSwitches(ISSSwitchSet *set, HeapID heapId);
 static void InteractiveSoundSwitchSet_FreeSwitches(ISSSwitchSet *set);
-static void InteractiveSoundSwitchSet_LoadArcDataCore(ISSSwitchSet *set, u32 datId);
+static void InteractiveSoundSwitchSet_LoadArcDataCore(ISSSwitchSet *set, u32 dataId);
 static void InteractiveSoundSwitchSet_UpdateCore(ISSSwitchSet *set);
 static void InteractiveSoundSwitchSet_RequestSwitchFadeInCore(ISSSwitchSet *set,
                                                               InteractiveSoundSwitchIndex switchIndex);
@@ -75,8 +75,8 @@ void InteractiveSoundSwitchSet_Free(ISSSwitchSet *set) {
     InteractiveSoundSwitchSet_FreeCore(set);
 }
 
-void InteractiveSoundSwitchSet_LoadArcData(ISSSwitchSet *set, u32 datId, HeapID heapId) {
-    InteractiveSoundSwitchSet_LoadArcDataCore(set, datId);
+void InteractiveSoundSwitchSet_LoadArcData(ISSSwitchSet *set, u32 dataId, HeapID heapId) {
+    InteractiveSoundSwitchSet_LoadArcDataCore(set, dataId);
 }
 
 void InteractiveSoundSwitchSet_Update(ISSSwitchSet *set) {
@@ -185,24 +185,24 @@ static void InteractiveSoundSwitchSet_FreeSwitches(ISSSwitchSet *set) {
 
 // The file holds the BGM, each switch's tracks, the length of the switches' fades, then the count of zones and the
 // zones
-static void InteractiveSoundSwitchSet_LoadArcDataCore(ISSSwitchSet *set, u32 datId) {
+static void InteractiveSoundSwitchSet_LoadArcDataCore(ISSSwitchSet *set, u32 dataId) {
     u16 fadeFrames;
     u16 trackMasks[INTERACTIVE_SOUND_SWITCH_COUNT];
     // Both start at 0 in their declarations, as the original's shared zero register shows
     int i = 0;
     u32 offset = 0;
 
-    GFL_ArcSystemReadRange(&set->bgmId, ARCID_ISS_SWITCH, datId, offset, sizeof(set->bgmId));
+    GFL_ArcSystemReadRange(&set->bgmId, ARCID_ISS_SWITCH, dataId, offset, sizeof(set->bgmId));
     offset += sizeof(set->bgmId);
     for (; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
-        GFL_ArcSystemReadRange(&trackMasks[i], ARCID_ISS_SWITCH, datId, offset, sizeof(u16));
+        GFL_ArcSystemReadRange(&trackMasks[i], ARCID_ISS_SWITCH, dataId, offset, sizeof(u16));
         offset += sizeof(u16);
     }
-    GFL_ArcSystemReadRange(&fadeFrames, ARCID_ISS_SWITCH, datId, offset, sizeof(u16));
+    GFL_ArcSystemReadRange(&fadeFrames, ARCID_ISS_SWITCH, dataId, offset, sizeof(u16));
     offset += sizeof(u16);
-    GFL_ArcSystemReadRange(&set->zoneIdCount, ARCID_ISS_SWITCH, datId, offset, sizeof(u8));
+    GFL_ArcSystemReadRange(&set->zoneIdCount, ARCID_ISS_SWITCH, dataId, offset, sizeof(u8));
     offset += sizeof(u8);
-    GFL_ArcSystemReadRange(set->zoneIds, ARCID_ISS_SWITCH, datId, offset, set->zoneIdCount * sizeof(u16));
+    GFL_ArcSystemReadRange(set->zoneIds, ARCID_ISS_SWITCH, dataId, offset, set->zoneIdCount * sizeof(u16));
     for (i = 0; i < INTERACTIVE_SOUND_SWITCH_COUNT; i++) {
         InteractiveSoundSwitch_Set(InteractiveSoundSwitchSet_GetSwitch(set, i), fadeFrames, trackMasks[i]);
     }

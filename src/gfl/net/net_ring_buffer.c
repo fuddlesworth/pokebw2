@@ -10,7 +10,7 @@ static int NetRingBuff_CalculationFreeSize(NetRingBuff *ring);
 void NetRingBuff_Init(NetRingBuff *ring, u8 *pDataArea, int size) {
     ring->pDataArea = pDataArea;
     ring->size = (s16)size;
-    ring->startPos = 0;
+    ring->startPosition = 0;
     ring->endPosition = 0;
 }
 
@@ -33,7 +33,7 @@ void NetRingBuff_Write(NetRingBuff *ring, const u8 *pDataArea, int size) {
 int NetRingBuff_Read(NetRingBuff *ring, u8 *dest, int size, int max) {
     int read = NetRingBuff_Peek(ring, dest, size, max);
 
-    ring->startPos = NetRingBuff_WrapPosition(ring, ring->startPos + read);
+    ring->startPosition = NetRingBuff_WrapPosition(ring, ring->startPosition + read);
     return read;
 }
 
@@ -57,7 +57,7 @@ static int NetRingBuff_Peek(NetRingBuff *ring, u8 *dest, int size, int max) {
     int i;
     int j = 0;
 
-    for (i = ring->startPos; i < ring->startPos + size; i++) {
+    for (i = ring->startPosition; i < ring->startPosition + size; i++) {
         if (ring->endPosition == NetRingBuff_WrapPosition(ring, i) || j == max) {
             return j;
         }
@@ -69,10 +69,10 @@ static int NetRingBuff_Peek(NetRingBuff *ring, u8 *dest, int size, int max) {
 
 // The bytes written but not read
 int NetRingBuff_GetUsedSize(NetRingBuff *ring) {
-    if (ring->startPos > ring->endPosition) {
-        return ring->size + ring->endPosition - ring->startPos;
+    if (ring->startPosition > ring->endPosition) {
+        return ring->size + ring->endPosition - ring->startPosition;
     }
-    return ring->endPosition - ring->startPos;
+    return ring->endPosition - ring->startPosition;
 }
 
 // The bytes that can be written
@@ -87,12 +87,12 @@ static int NetRingBuff_WrapPosition(NetRingBuff *ring, int pos) {
 static int NetRingBuff_CalculationFreeSize(NetRingBuff *ring) {
     int end;
 
-    if (ring->startPos > ring->endPosition) {
+    if (ring->startPosition > ring->endPosition) {
         end = ring->size + ring->endPosition;
     } else {
         end = ring->endPosition;
     }
-    end -= ring->startPos;
+    end -= ring->startPosition;
     return ring->size - end;
 }
 

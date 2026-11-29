@@ -133,7 +133,7 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
         u16 zoneId = mode->header->zones[i];
         u32 person;
 
-        setups[i].nameMsg = LOCAL_XTRANSCEIVER_NAME_DEFAULT;
+        setups[i].nameMessage = LOCAL_XTRANSCEIVER_NAME_DEFAULT;
         person = mode->header->persons[i];
         switch (person) {
         case SCRIPT_PERSON_6:
@@ -152,7 +152,7 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
             break;
         case SCRIPT_PERSON_8:
             setups[i].person = person;
-            setups[i].nameMsg = LocalXtransceiverSecret_GetNameMessage(callData);
+            setups[i].nameMessage = LocalXtransceiverSecret_GetNameMessage(callData);
             break;
         default:
             setups[i].person = person;

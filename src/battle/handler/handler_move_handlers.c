@@ -421,7 +421,7 @@ static void HandlerWish(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s3
 static const BattleEventHandlerEntry *EventAddFutureSight(u32 *priority);
 static void HandlerFutureSight(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 static void HandlerFutureSightLand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-static void CommonDelayAttack(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 targetPos);
+static void CommonDelayAttack(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 targetPosition);
 static const BattleEventHandlerEntry *EventAddDoomDesire(u32 *priority);
 static void HandlerDoomDesire(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 static void HandlerDoomDesireLand(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
@@ -6081,11 +6081,11 @@ static const BattleEventHandlerEntry *EventAddFutureSight(u32 *priority) {
 }
 
 static void HandlerFutureSight(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
-        targetPos = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_POSITION);
-        CommonDelayAttack(item, flow, monId, targetPos);
+        targetPosition = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_POSITION);
+        CommonDelayAttack(item, flow, monId, targetPosition);
     }
 }
 
@@ -6100,18 +6100,18 @@ static void HandlerFutureSightLand(BattleEventItem *item, BtlServerFlow *flow, u
     }
 }
 
-static void CommonDelayAttack(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 targetPos) {
+static void CommonDelayAttack(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 targetPosition) {
     u8 pos;
     BattleHandlerPosEffectParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1)) {
-        if (targetPos == BATTLE_POSITION_NONE) {
+        if (targetPosition == BATTLE_POSITION_NONE) {
             pos = BattleServerFlow_MonIDToPosition(flow, monId);
-            targetPos = GetOpposingPositionForStyle(BattleServerFlow_GetBattleStyle(flow), pos, 0);
+            targetPosition = GetOpposingPositionForStyle(BattleServerFlow_GetBattleStyle(flow), pos, 0);
         }
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_ADD_POSITION_EFFECT, monId);
         param->effect = 3;
-        param->pos = targetPos;
+        param->pos = targetPosition;
         param->args[0] = GetTurnCounter(flow) + 2;
         param->args[1] = BattleEventItem_GetSubID(item);
         param->argCount = 2;
@@ -6130,11 +6130,11 @@ static const BattleEventHandlerEntry *EventAddDoomDesire(u32 *priority) {
 }
 
 static void HandlerDoomDesire(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
-        targetPos = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_POSITION);
-        CommonDelayAttack(item, flow, monId, targetPos);
+        targetPosition = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_POSITION);
+        CommonDelayAttack(item, flow, monId, targetPosition);
     }
 }
 
@@ -7242,14 +7242,14 @@ static void HandlerMetronome(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     u32 count;
     const u16 *excluded;
     u16 move;
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         excluded = GetMetronomeExcludedMoves(&count);
         move = BattleCalculation_PickRandomMove(excluded, count);
-        targetPos = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
+        targetPosition = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
         BattleEventVar_RewriteValue(BATTLE_EVAR_MOVE, move);
-        BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPos);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPosition);
     }
 }
 
@@ -7278,7 +7278,7 @@ static const BattleEventHandlerEntry *EventAddNaturePower(u32 *priority) {
 
 static void HandlerNaturePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
     u16 move;
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         // The battle's terrain, whose values keep their numbers (see the top of the file): the move Nature Power
@@ -7322,9 +7322,9 @@ static void HandlerNaturePower(BattleEventItem *item, BtlServerFlow *flow, u8 mo
             move = MOVE_ICE_BEAM;
             break;
         }
-        targetPos = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
+        targetPosition = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
         BattleEventVar_RewriteValue(BATTLE_EVAR_MOVE, move);
-        BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPos);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPosition);
     }
 }
 
@@ -7361,7 +7361,7 @@ static void HandlerAssist(BattleEventItem *item, BtlServerFlow *flow, u8 monId, 
     u8 j;
     u16 move;
     u8 index;
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         party = BattleServerFlow_GetMonParty(flow, monId);
@@ -7382,9 +7382,9 @@ static void HandlerAssist(BattleEventItem *item, BtlServerFlow *flow, u8 monId, 
         }
         if (count != 0) {
             index = BattleRandom(count);
-            targetPos = BattleServerFlow_GetMoveTargetPosition(flow, monId, moves[index]);
+            targetPosition = BattleServerFlow_GetMoveTargetPosition(flow, monId, moves[index]);
             BattleEventVar_RewriteValue(BATTLE_EVAR_MOVE, moves[index]);
-            BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPos);
+            BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPosition);
         }
     }
 }
@@ -7406,7 +7406,7 @@ static void HandlerSleepTalk(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     u8 i;
     u8 count;
     u16 move;
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         mon = GetBattleMon(flow, monId);
@@ -7420,9 +7420,9 @@ static void HandlerSleepTalk(BattleEventItem *item, BtlServerFlow *flow, u8 monI
             }
             if (count != 0) {
                 move = work[(u8)BattleRandom(count)];
-                targetPos = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
+                targetPosition = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
                 BattleEventVar_RewriteValue(BATTLE_EVAR_MOVE, move);
-                BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPos);
+                BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPosition);
             } else {
                 BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
             }
@@ -7525,14 +7525,14 @@ static const BattleEventHandlerEntry *EventAddCopycat(u32 *priority) {
 
 static void HandlerCopycat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
     u16 move;
-    u8 targetPos;
+    u8 targetPosition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         move = BattleServerFlow_GetLastUsedMove(flow);
         if (move != 0 && !IsCopycatExcludedMove(move)) {
-            targetPos = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
+            targetPosition = BattleServerFlow_GetMoveTargetPosition(flow, monId, move);
             BattleEventVar_RewriteValue(BATTLE_EVAR_MOVE, move);
-            BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPos);
+            BattleEventVar_RewriteValue(BATTLE_EVAR_TARGET_POSITION, targetPosition);
         }
     }
 }

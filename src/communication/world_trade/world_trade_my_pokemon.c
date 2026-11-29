@@ -107,11 +107,11 @@ int WorldTrade_MyPokemon_Init(WorldTradeWork *wk, int seq) {
     MyPokemon_BmpWindowInit(wk);
     MyPokemon_SetCellActor(wk);
 
-    WorldTrade_MyPokemonInfoPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWin[0],
+    WorldTrade_MyPokemonInfoPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0],
                                   PokemonParty_GetBoxPkm(pkm), &wk->uploadPokemonData.postSimple, &wk->print);
-    WorldTrade_PokemonInfoPrint2(wk->messageManager, &wk->infoWin[7], GetPlayerName(wk->param->mystatus), pkm,
-                                 &wk->infoWin[12], &wk->print);
-    WorldTrade_MyPokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWin[9],
+    WorldTrade_PokemonInfoPrint2(wk->messageManager, &wk->infoWindow[7], GetPlayerName(wk->param->mystatus), pkm,
+                                 &wk->infoWindow[12], &wk->print);
+    WorldTrade_MyPokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[9],
                                   wk->uploadPokemonData.wantSimple.characterNo, wk->uploadPokemonData.wantSimple.gender,
                                   WorldTrade_LevelTermGet(wk->uploadPokemonData.wantSimple.level_min,
                                                           wk->uploadPokemonData.wantSimple.level_max,
@@ -240,7 +240,7 @@ static void MyPokemon_SetCellActor(WorldTradeWork *wk) {
     setup.x = 208;
     setup.y = 58;
     wk->pokemonActor = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
     CellActor_SetAutoAnim(wk->pokemonActor, TRUE);
@@ -279,11 +279,11 @@ static void MyPokemon_BmpWindowInit(WorldTradeWork *wk) {
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
     for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
-        wk->infoWin[i] =
+        wk->infoWindow[i] =
             BmpWindow_CreateDynamic(3, sMyPokemonInfoWindowPosition[i].x, sMyPokemonInfoWindowPosition[i].y,
                                     sMyPokemonInfoWindowPosition[i].w, sMyPokemonInfoWindowPosition[i].h, 13, TRUE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->infoWin[i]), 0);
-        win = wk->infoWin[i];
+        GFL_BitmapFill(BmpWindow_GetBitmap(wk->infoWindow[i]), 0);
+        win = wk->infoWindow[i];
         BmpWindow_FlushChar(win);
         BmpWindow_FlushMap(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -300,7 +300,7 @@ static void MyPokemon_BmpWindowDelete(WorldTradeWork *wk) {
     BmpWindow_Free(wk->msgWin);
     BmpWindow_Free(wk->menuWin[0]);
     for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
-        BmpWindow_Free(wk->infoWin[i]);
+        BmpWindow_Free(wk->infoWindow[i]);
     }
 }
 
@@ -565,7 +565,7 @@ void WorldTrade_TransPokemonGraphic(PartyPkm *pkm) {
 }
 
 static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *wk) {
-    WorldTrade_MyPokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWin[9],
+    WorldTrade_MyPokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[9],
                                   wk->uploadPokemonData.wantSimple.characterNo, wk->uploadPokemonData.wantSimple.gender,
                                   WorldTrade_LevelTermGet(wk->uploadPokemonData.wantSimple.level_min,
                                                           wk->uploadPokemonData.wantSimple.level_max,

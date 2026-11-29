@@ -305,19 +305,19 @@ void CodeInputDisplay_UpdateButtons(CodeInputWork *wk) {
             wk->btn[i].move.wait++;
             if (wk->btn[i].move.wait == 1) {
                 CellActor_SetSequence(wk->btn[i].actor, 1);
-                CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
+                CodeInputDisplay_SetButtonTextPosition(wk->buttonText[i], x, y);
             } else if (wk->btn[i].move.wait == 2) {
                 CellActor_SetSequence(wk->btn[i].actor, 2);
-                CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
+                CodeInputDisplay_SetButtonTextPosition(wk->buttonText[i], x, y);
             } else if (wk->btn[i].move.wait == BUTTON_FRAMES) {
                 CellActor_SetSequence(wk->btn[i].actor, 0);
-                CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
+                CodeInputDisplay_SetButtonTextPosition(wk->buttonText[i], x, y);
                 wk->btn[i].state++;
             }
             break;
         default:
             CellActor_SetSequence(wk->btn[i].actor, 0);
-            CodeInputDisplay_SetButtonTextPosition(wk->btnText[i], x, y);
+            CodeInputDisplay_SetButtonTextPosition(wk->buttonText[i], x, y);
             wk->btn[i].state = CODE_INPUT_BUTTON_IDLE;
             break;
         }
@@ -427,8 +427,8 @@ void CodeInputDisplay_InitBmpOam(CodeInputWork *wk) {
 
 static void CodeInputDisplay_FreeBmpOam(CodeInputWork *wk) {
     CellActorSystem_FreePltt(wk->buttonTextPltt);
-    BmpOam_ActorDel(wk->btnText[0]);
-    BmpOam_ActorDel(wk->btnText[1]);
+    BmpOam_ActorDel(wk->buttonText[0]);
+    BmpOam_ActorDel(wk->buttonText[1]);
     BmpOam_Exit(wk->bmpOam);
 }
 
@@ -468,8 +468,8 @@ static void CodeInputDisplay_AddButtonText(CodeInputWork *wk, int button, int x,
     setup.bgPriority = 0;
     setup.surface = 0;
     setup.vramType = CELL_ACTOR_VRAM_MAIN;
-    wk->btnText[button] = BmpOam_ActorAdd(wk->bmpOam, &setup);
-    BmpOam_ActorBmpTrans(wk->btnText[button]);
+    wk->buttonText[button] = BmpOam_ActorAdd(wk->bmpOam, &setup);
+    BmpOam_ActorBmpTrans(wk->buttonText[button]);
     GFL_BitmapFree(bitmap);
     GFL_StringBufFree(str);
     GFL_MessageDataFree(msgData);

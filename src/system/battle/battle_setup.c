@@ -215,7 +215,7 @@ static void BattleSetup_LoadGameData(BtlSetup *setup, GameData *gameData, BtlFie
     setup->fieldSituation.multiMode = BATTLE_MULTI_MODE_NONE;
     setup->recordBuffer = NULL;
     setup->fieldSituation.recordPlay = 0;
-    setup->cmdCheckError = FALSE;
+    setup->commandCheckError = FALSE;
     setup->gameData = gameData;
     setup->recordReadComplete = FALSE;
     for (i = 0; i < 4; i++) {

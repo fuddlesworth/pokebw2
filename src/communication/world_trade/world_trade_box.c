@@ -355,22 +355,22 @@ static void Box_SetCellActor(WorldTradeWork *wk) {
     MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = sCursorPosition[wk->boxCursorPosition].x;
     setup.y = sCursorPosition[wk->boxCursorPosition].y;
-    wk->cursorAct = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+    wk->cursorActor = CellActor_Create(
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    CellActor_SetAutoAnim(wk->cursorAct, TRUE);
-    CellActor_SetSequence(wk->cursorAct, 4);
+    CellActor_SetAutoAnim(wk->cursorActor, TRUE);
+    CellActor_SetSequence(wk->cursorActor, 4);
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        CellActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorActor, FALSE);
     } else {
-        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorActor, TRUE);
     }
     if (wk->boxCursorPosition == BOX_CURSOR_TRAY_POSITION ||
         (wk->boxCursorPosition >= 0 && wk->boxCursorPosition <= 5)) {
-        CellActor_SetBgPriority(wk->cursorAct, 0);
+        CellActor_SetBgPriority(wk->cursorActor, 0);
     } else {
-        CellActor_SetBgPriority(wk->cursorAct, 1);
+        CellActor_SetBgPriority(wk->cursorActor, 1);
     }
 
     for (i = 0; i < BOX_POKEMON_NUMBER; i++) {
@@ -378,7 +378,7 @@ static void Box_SetCellActor(WorldTradeWork *wk) {
         setup.y = sCursorPosition[i].y;
         setup.priority = 30 - i % 6;
         wk->pokemonIconActor[i] = CellActor_Create(
-            wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+            wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
             HEAPID_WORLDTRADE);
@@ -390,7 +390,7 @@ static void Box_SetCellActor(WorldTradeWork *wk) {
         setup.y = sCursorPosition[i].y + 6;
         setup.priority = 10;
         wk->itemIconActor[i] = CellActor_Create(
-            wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+            wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
             HEAPID_WORLDTRADE);
@@ -402,7 +402,7 @@ static void Box_SetCellActor(WorldTradeWork *wk) {
         setup.y = sCursorPosition[i].y + 6;
         setup.priority = 10;
         wk->cballActor[i] = CellActor_Create(
-            wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+            wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
             HEAPID_WORLDTRADE);
@@ -413,7 +413,7 @@ static void Box_SetCellActor(WorldTradeWork *wk) {
         setup.x = sBoxArrowPosition[i].x;
         setup.y = sBoxArrowPosition[i].y;
         wk->boxArrowActor[i] = CellActor_Create(
-            wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+            wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
             wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
             HEAPID_WORLDTRADE);
@@ -426,7 +426,7 @@ static void Box_SetCellActor(WorldTradeWork *wk) {
     setup.priority = 100;
     setup.bgPriority = 1;
     wk->fingerActor = CellActor_Create(
-        wk->clactUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
+        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
         wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
     CellActor_SetSequence(wk->fingerActor, 12);
@@ -445,7 +445,7 @@ static void Box_DelCellActor(WorldTradeWork *wk) {
     for (i = 0; i < 2; i++) {
         CellActor_Delete(wk->boxArrowActor[i]);
     }
-    CellActor_Delete(wk->cursorAct);
+    CellActor_Delete(wk->cursorActor);
     for (i = 0; i < BOX_POKEMON_NUMBER; i++) {
         CellActor_Delete(wk->pokemonIconActor[i]);
         CellActor_Delete(wk->itemIconActor[i]);
@@ -458,9 +458,9 @@ static void Box_DelCellActor(WorldTradeWork *wk) {
 static void Box_BmpWindowInit(WorldTradeWork *wk) {
     BmpWin *win;
 
-    wk->subWin = BmpWindow_CreateDynamic(3, 4, 0, 13, 3, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWin), 0);
-    win = wk->subWin;
+    wk->subWindow = BmpWindow_CreateDynamic(3, 4, 0, 13, 3, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWindow), 0);
+    win = wk->subWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -472,11 +472,11 @@ static void Box_BmpWindowInit(WorldTradeWork *wk) {
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
-    wk->talkWin = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->talkWin), 0);
+    wk->talkWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->talkWindow), 0);
     // BUG: Shows the message window again instead of the talk window
 #ifdef BUGFIX
-    win = wk->talkWin;
+    win = wk->talkWindow;
 #else
     win = wk->msgWin;
 #endif
@@ -502,10 +502,10 @@ static void Box_BmpWindowInit(WorldTradeWork *wk) {
 static void Box_BmpWindowDelete(WorldTradeWork *wk) {
     WorldTrade_PrintClear(&wk->print);
     BmpWindow_Free(wk->explainWindow);
-    BmpWindow_Free(wk->talkWin);
+    BmpWindow_Free(wk->talkWindow);
     BmpWindow_Free(wk->menuWin[1]);
     BmpWindow_Free(wk->msgWin);
-    BmpWindow_Free(wk->subWin);
+    BmpWindow_Free(wk->subWindow);
 }
 
 static void Box_InitWork(WorldTradeWork *wk) {
@@ -539,9 +539,9 @@ static int Box_SubSequenceStart(WorldTradeWork *wk) {
         Box_SubSequenceMessagePrint(wk, messageNumber, 1, 0, 0xf0f, 0);
         WorldTrade_SetNextSequence(wk, BOX_SEQUENCE_MESSAGE_WAIT, BOX_SEQUENCE_MAIN);
         if (GCTX_HIDIsUsingTouch() == TRUE) {
-            CellActor_SetVisible(wk->cursorAct, FALSE);
+            CellActor_SetVisible(wk->cursorActor, FALSE);
         } else {
-            CellActor_SetVisible(wk->cursorAct, TRUE);
+            CellActor_SetVisible(wk->cursorActor, TRUE);
         }
     }
     return WT_SEQUENCE_MAIN;
@@ -627,7 +627,7 @@ static int Box_TouchFunction(WorldTradeWork *wk) {
     int ret = GFL_HIDGetTouchPressedRect(sBoxTouchRects);
 
     if (ret != -1) {
-        CellActor_SetVisible(wk->cursorAct, FALSE);
+        CellActor_SetVisible(wk->cursorActor, FALSE);
         GCTX_HIDSetUsingTouch(TRUE);
     }
     return ret;
@@ -668,11 +668,11 @@ static int Box_SubSequenceMain(WorldTradeWork *wk) {
             wk->subprocessSequence = BOX_SEQUENCE_CANCEL_WAIT;
             wk->boxCursorPosition = touch;
             GFL_SoundSEPlay(0x551);
-            Box_CursorPositionPrioritySet(wk->cursorAct, wk->boxCursorPosition);
+            Box_CursorPositionPrioritySet(wk->cursorActor, wk->boxCursorPosition);
             break;
         default:
             wk->boxCursorPosition = touch;
-            Box_CursorPositionPrioritySet(wk->cursorAct, wk->boxCursorPosition);
+            Box_CursorPositionPrioritySet(wk->cursorActor, wk->boxCursorPosition);
             if (wk->subProcessMode == WT_MODE_DEPOSIT_SELECT) {
                 Box_DepositDecideFunction(wk);
             } else if (wk->subProcessMode == WT_MODE_EXCHANGE_SELECT) {
@@ -746,7 +746,7 @@ static void Box_CursorControl(WorldTradeWork *wk) {
     int move = 0;
 
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
-        CellActor_SetVisible(wk->cursorAct, TRUE);
+        CellActor_SetVisible(wk->cursorActor, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
         GFL_SoundSEPlay(0x548);
         return;
@@ -783,7 +783,7 @@ static void Box_CursorControl(WorldTradeWork *wk) {
     if (moved) {
         GFL_SoundSEPlay(0x548);
     }
-    Box_CursorPositionPrioritySet(wk->cursorAct, wk->boxCursorPosition);
+    Box_CursorPositionPrioritySet(wk->cursorActor, wk->boxCursorPosition);
 }
 
 static void Box_CursorPositionPrioritySet(CellActor *cursor, int pos) {
@@ -981,7 +981,7 @@ static int Box_SubSequenceCBallYesNoSelect(WorldTradeWork *wk) {
         Box_ExchangeCheck(wk);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(wk);
-        BmpWindow_ClearFrame(wk->talkWin, 0);
+        BmpWindow_ClearFrame(wk->talkWindow, 0);
         wk->subprocessSequence = BOX_SEQUENCE_MAIN;
     }
     return WT_SEQUENCE_MAIN;
@@ -1027,7 +1027,7 @@ static int Box_SubSequenceCBallDepositYesNoSelect(WorldTradeWork *wk) {
         WorldTrade_SubProcessChange(wk, WORLDTRADE_DEPOSIT, 0);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(wk);
-        BmpWindow_ClearFrame(wk->talkWin, 0);
+        BmpWindow_ClearFrame(wk->talkWindow, 0);
         wk->subprocessSequence = BOX_SEQUENCE_MAIN;
     }
     return WT_SEQUENCE_MAIN;
@@ -1050,7 +1050,7 @@ static int Box_SubSequenceMessageWait(WorldTradeWork *wk) {
 static int Box_SubSequenceMessageClearWait(WorldTradeWork *wk) {
     if (!WorldTrade_PrintIsBusy(&wk->print)) {
         if (GCTX_HIDGetPressedKeys() || GFL_HIDIsTouchPressed()) {
-            BmpWindow_ClearFrame(wk->talkWin, 0);
+            BmpWindow_ClearFrame(wk->talkWindow, 0);
             wk->subprocessSequence = wk->subprocessNextSequence;
         }
     }
@@ -1066,7 +1066,7 @@ static void Box_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, i
     if (winFlag == 0) {
         win = wk->msgWin;
     } else {
-        win = wk->talkWin;
+        win = wk->talkWindow;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     BmpWindow_FlushChar(win);
@@ -1212,8 +1212,8 @@ static void Box_NowBoxPageInfoGet(WorldTradeWork *wk, int now) {
     }
     GFL_ArcToolFree(handle);
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWin), 0);
-    WorldTrade_SystemPrint(wk->subWin, wk->boxTrayNameString, 0, 5, WT_TEXT_ALIGN_CENTER, 0x440, &wk->print);
+    GFL_BitmapFill(BmpWindow_GetBitmap(wk->subWindow), 0);
+    WorldTrade_SystemPrint(wk->subWindow, wk->boxTrayNameString, 0, 5, WT_TEXT_ALIGN_CENTER, 0x440, &wk->print);
     if (wk->subProcessMode == WT_MODE_EXCHANGE_SELECT) {
         Box_PokemonIconPaletteSet(wk->boxWork, wk->pokemonIconActor,
                                   &wk->downloadPokemonData[wk->touchTrainerPosition].wantSimple, pbuf);

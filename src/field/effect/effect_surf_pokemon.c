@@ -42,7 +42,7 @@ typedef struct {
     u16 dir;
     VecFx32 pos;
     // Where the actor was on the last update
-    VecFx32 actorPos;
+    VecFx32 actorPosition;
     u16 objIdx;
     VecFx32 scale;
     VecFx32 offset;
@@ -92,7 +92,7 @@ typedef struct {
 static void FieldEffectSurfPokemon_LoadResources(FieldEffectSurfPokemon *surfPokemon);
 static void FieldEffectSurfPokemon_FreeResources(FieldEffectSurfPokemon *surfPokemon);
 static fx32 FieldEffectSurfPokemon_GetWakeScale(fx32 distance);
-static fx32 FieldEffectSurfPokemon_GetWakeLength(const VecFx32 *actorPos, const VecFx32 *wakePosition, u16 dir);
+static fx32 FieldEffectSurfPokemon_GetWakeLength(const VecFx32 *actorPosition, const VecFx32 *wakePosition, u16 dir);
 static void FieldEffectSurfPokemon_Init(FieldEffectTask *task, void *work);
 static void FieldEffectSurfPokemon_Exit(FieldEffectTask *task, void *work);
 static void FieldEffectSurfPokemon_PlaceObjects(FieldEffectTask *task, SurfPokemonTask *surfTask);
@@ -158,32 +158,32 @@ void FieldEffectSurfPokemon_Delete(FieldEffects *effects, void *data) {
 
 static void FieldEffectSurfPokemon_LoadResources(FieldEffectSurfPokemon *surfPokemon) {
     FieldG3DObjResourceRequest request;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(surfPokemon->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(surfPokemon->effects);
     ArcTool *arc = FieldEffects_GetArc(surfPokemon->effects);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 49);
-    surfPokemon->pokemonResourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
-    surfPokemon->pokemonObj = FieldG3DObjSystem_AddObj(objSys, surfPokemon->pokemonResourceGroup, 0, NULL);
-    FieldG3DObjSystem_SetObjectManualDraw(objSys, surfPokemon->pokemonObj, TRUE);
+    surfPokemon->pokemonResourceGroup = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
+    surfPokemon->pokemonObj = FieldG3DObjSystem_AddObj(objSystem, surfPokemon->pokemonResourceGroup, 0, NULL);
+    FieldG3DObjSystem_SetObjectManualDraw(objSystem, surfPokemon->pokemonObj, TRUE);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 54);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 111);
     FieldG3DObjResourceRequest_AddAnim(&request, 140);
-    surfPokemon->wakeResourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
-    surfPokemon->wakeObj = FieldG3DObjSystem_AddObj(objSys, surfPokemon->wakeResourceGroup, 0, NULL);
-    FieldG3DObjSystem_SetObjectManualDraw(objSys, surfPokemon->wakeObj, TRUE);
+    surfPokemon->wakeResourceGroup = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
+    surfPokemon->wakeObj = FieldG3DObjSystem_AddObj(objSystem, surfPokemon->wakeResourceGroup, 0, NULL);
+    FieldG3DObjSystem_SetObjectManualDraw(objSystem, surfPokemon->wakeObj, TRUE);
 }
 
 static void FieldEffectSurfPokemon_FreeResources(FieldEffectSurfPokemon *surfPokemon) {
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(surfPokemon->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(surfPokemon->effects);
 
-    FieldG3DObjSystem_FreeObj(objSys, surfPokemon->pokemonObj);
-    FieldG3DObjSystem_FreeObj(objSys, surfPokemon->wakeObj);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, surfPokemon->pokemonResourceGroup);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, surfPokemon->wakeResourceGroup);
+    FieldG3DObjSystem_FreeObj(objSystem, surfPokemon->pokemonObj);
+    FieldG3DObjSystem_FreeObj(objSystem, surfPokemon->wakeObj);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, surfPokemon->pokemonResourceGroup);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, surfPokemon->wakeResourceGroup);
 }
 
 FieldEffectTask *FieldEffectSurfPokemon_Start(FieldEffects *effects, u16 dir, const VecFx32 *pos, FieldActor *actor,
@@ -231,21 +231,21 @@ static fx32 FieldEffectSurfPokemon_GetWakeScale(fx32 distance) {
 }
 
 // How far the wake is behind the actor, along the direction it faces
-static fx32 FieldEffectSurfPokemon_GetWakeLength(const VecFx32 *actorPos, const VecFx32 *wakePosition, u16 dir) {
+static fx32 FieldEffectSurfPokemon_GetWakeLength(const VecFx32 *actorPosition, const VecFx32 *wakePosition, u16 dir) {
     fx32 distance = 0;
 
     switch (dir) {
     case DIR_UP:
-        distance = wakePosition->z - actorPos->z;
+        distance = wakePosition->z - actorPosition->z;
         break;
     case DIR_DOWN:
-        distance = actorPos->z - wakePosition->z;
+        distance = actorPosition->z - wakePosition->z;
         break;
     case DIR_LEFT:
-        distance = wakePosition->x - actorPos->x;
+        distance = wakePosition->x - actorPosition->x;
         break;
     case DIR_RIGHT:
-        distance = actorPos->x - wakePosition->x;
+        distance = actorPosition->x - wakePosition->x;
         break;
     }
     return distance;
@@ -287,8 +287,8 @@ static void FieldEffectSurfPokemon_PlaceObjects(FieldEffectTask *task, SurfPokem
         { 0, 0x4000, 0 },
     };
     u16 *rotation = pokemonRotations[surfTask->dir];
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
-    SRTMatrix *transform = FieldG3DObjSystem_GetObjTransform(objSys, surfTask->objIdx);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
+    SRTMatrix *transform = FieldG3DObjSystem_GetObjTransform(objSystem, surfTask->objIdx);
 
     MAT3_RotationEulerZYX(rotation[0], rotation[1], rotation[2], &transform->rotation);
     FieldEffects_GetObjectPosition(task, &transform->translation);
@@ -309,16 +309,16 @@ static void FieldEffectSurfPokemon_PlaceObjects(FieldEffectTask *task, SurfPokem
         VecFx32 *offset = &wakeOffsets[surfTask->dir];
 
         rotation = wakeRotations[surfTask->dir];
-        transform = FieldG3DObjSystem_GetObjTransform(objSys, wake->objIdx);
+        transform = FieldG3DObjSystem_GetObjTransform(objSystem, wake->objIdx);
         MAT3_RotationEulerZYX(rotation[0], rotation[1], rotation[2], &transform->rotation);
         FieldEffects_GetObjectPosition(task, &transform->translation);
         transform->translation.x += wake->offset.x + offset->x;
         transform->translation.y += wake->offset.y + offset->y;
         transform->translation.z += wake->offset.z + offset->z;
         transform->scale = wake->scale;
-        FieldG3DObjSystem_SetObjectHidden(objSys, wake->objIdx, FALSE);
+        FieldG3DObjSystem_SetObjectHidden(objSystem, wake->objIdx, FALSE);
     } else {
-        FieldG3DObjSystem_SetObjectHidden(objSys, surfTask->wake.objIdx, TRUE);
+        FieldG3DObjSystem_SetObjectHidden(objSystem, surfTask->wake.objIdx, TRUE);
     }
 }
 
@@ -326,7 +326,7 @@ static void FieldEffectSurfPokemon_PlaceObjects(FieldEffectTask *task, SurfPokem
 static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work) {
     VecFx32 offset = { 0, 0, 0 };
     VecFx32 pos;
-    VecFx32 actorPos;
+    VecFx32 actorPosition;
     SurfPokemonTask *surfTask = work;
     u16 objCode;
 
@@ -378,53 +378,54 @@ static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work)
 
         FieldG3DObjSystem_StepObjAnimLoop(FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects),
                                           wake->objIdx, FX32_ONE);
-        CopyActorWPosition(surfTask->params.actor, &actorPos);
+        CopyActorWPosition(surfTask->params.actor, &actorPosition);
         if (surfTask->dir != wake->dir) {
             wake->dir = surfTask->dir;
-            wake->pos = actorPos;
-        } else if (actorPos.x == wake->actorPos.x && actorPos.y == wake->actorPos.y && actorPos.z == wake->actorPos.z) {
+            wake->pos = actorPosition;
+        } else if (actorPosition.x == wake->actorPosition.x && actorPosition.y == wake->actorPosition.y &&
+                   actorPosition.z == wake->actorPosition.z) {
             // The actor stopped: the wake catches up
             switch (wake->dir) {
             case DIR_UP:
                 wake->pos.z -= FX32_CONST(4);
-                if (wake->pos.z < actorPos.z) {
-                    wake->pos.z = actorPos.z;
+                if (wake->pos.z < actorPosition.z) {
+                    wake->pos.z = actorPosition.z;
                 }
                 break;
             case DIR_DOWN:
                 wake->pos.z += FX32_CONST(4);
-                if (wake->pos.z > actorPos.z) {
-                    wake->pos.z = actorPos.z;
+                if (wake->pos.z > actorPosition.z) {
+                    wake->pos.z = actorPosition.z;
                 }
                 break;
             case DIR_LEFT:
                 wake->pos.x -= FX32_CONST(4);
-                if (wake->pos.x < actorPos.x) {
-                    wake->pos.x = actorPos.x;
+                if (wake->pos.x < actorPosition.x) {
+                    wake->pos.x = actorPosition.x;
                 }
                 break;
             case DIR_RIGHT:
                 wake->pos.x += FX32_CONST(4);
-                if (wake->pos.x > actorPos.x) {
-                    wake->pos.x = actorPos.x;
+                if (wake->pos.x > actorPosition.x) {
+                    wake->pos.x = actorPosition.x;
                 }
                 break;
             }
         }
-        distance = FieldEffectSurfPokemon_GetWakeLength(&actorPos, &wake->pos, wake->dir);
+        distance = FieldEffectSurfPokemon_GetWakeLength(&actorPosition, &wake->pos, wake->dir);
         if (distance >= WAKE_MAX_DISTANCE) {
             switch (wake->dir) {
             case DIR_UP:
-                wake->pos.z = actorPos.z + WAKE_MAX_DISTANCE;
+                wake->pos.z = actorPosition.z + WAKE_MAX_DISTANCE;
                 break;
             case DIR_DOWN:
-                wake->pos.z = actorPos.z - WAKE_MAX_DISTANCE;
+                wake->pos.z = actorPosition.z - WAKE_MAX_DISTANCE;
                 break;
             case DIR_LEFT:
-                wake->pos.x = actorPos.x + WAKE_MAX_DISTANCE;
+                wake->pos.x = actorPosition.x + WAKE_MAX_DISTANCE;
                 break;
             case DIR_RIGHT:
-                wake->pos.x = actorPos.x - WAKE_MAX_DISTANCE;
+                wake->pos.x = actorPosition.x - WAKE_MAX_DISTANCE;
                 break;
             }
         }
@@ -437,24 +438,24 @@ static void FieldEffectSurfPokemon_UpdateGrid(FieldEffectTask *task, void *work)
             wake->scale.y = scale;
             wake->scale.z = scale;
         }
-        wake->actorPos = actorPos;
+        wake->actorPosition = actorPosition;
     }
     FieldEffectSurfPokemon_PlaceObjects(task, surfTask);
 }
 
 static void FieldEffectSurfPokemon_DrawGrid(FieldEffectTask *task, void *work) {
     SurfPokemonTask *surfTask = work;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
 
-    FieldG3DObjSystem_DrawObj(objSys, surfTask->objIdx);
-    FieldG3DObjSystem_DrawObj(objSys, surfTask->wake.objIdx);
+    FieldG3DObjSystem_DrawObj(objSystem, surfTask->objIdx);
+    FieldG3DObjSystem_DrawObj(objSystem, surfTask->wake.objIdx);
 }
 
 // On a rail: the same along the rail's directions
 static void FieldEffectSurfPokemon_UpdateRail(FieldEffectTask *task, void *work) {
     VecFx32 offset = { 0, 0, 0 };
     VecFx32 pos;
-    VecFx32 actorPos;
+    VecFx32 actorPosition;
     VecFx16 up;
     VecFx16 forward;
     SurfPokemonTask *surfTask = work;
@@ -503,38 +504,39 @@ static void FieldEffectSurfPokemon_UpdateRail(FieldEffectTask *task, void *work)
 
         FieldG3DObjSystem_StepObjAnimLoop(FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects),
                                           wake->objIdx, FX32_ONE);
-        CopyActorWPosition(surfTask->params.actor, &actorPos);
+        CopyActorWPosition(surfTask->params.actor, &actorPosition);
         if (surfTask->dir != wake->dir) {
             wake->dir = surfTask->dir;
-            wake->pos = actorPos;
-        } else if (actorPos.x == wake->actorPos.x && actorPos.y == wake->actorPos.y && actorPos.z == wake->actorPos.z) {
+            wake->pos = actorPosition;
+        } else if (actorPosition.x == wake->actorPosition.x && actorPosition.y == wake->actorPosition.y &&
+                   actorPosition.z == wake->actorPosition.z) {
             // The actor stopped: the wake catches up
             wake->pos.x += FX_Mul(forward.x, FX32_CONST(4));
             wake->pos.z += FX_Mul(forward.z, FX32_CONST(4));
-            wake->pos.y = actorPos.y;
+            wake->pos.y = actorPosition.y;
             if (forward.x > 0) {
-                if (wake->pos.x > actorPos.x) {
-                    wake->pos.x = actorPos.x;
+                if (wake->pos.x > actorPosition.x) {
+                    wake->pos.x = actorPosition.x;
                 }
             } else if (forward.x < 0) {
-                if (wake->pos.x < actorPos.x) {
-                    wake->pos.x = actorPos.x;
+                if (wake->pos.x < actorPosition.x) {
+                    wake->pos.x = actorPosition.x;
                 }
             }
             if (forward.z > 0) {
-                if (wake->pos.z > actorPos.z) {
-                    wake->pos.z = actorPos.z;
+                if (wake->pos.z > actorPosition.z) {
+                    wake->pos.z = actorPosition.z;
                 }
             } else if (forward.z < 0) {
-                if (wake->pos.z < actorPos.z) {
-                    wake->pos.z = actorPos.z;
+                if (wake->pos.z < actorPosition.z) {
+                    wake->pos.z = actorPosition.z;
                 }
             }
         }
-        distance = VEC_Distance(&actorPos, &wake->pos);
+        distance = VEC_Distance(&actorPosition, &wake->pos);
         if (distance >= WAKE_MAX_DISTANCE) {
-            wake->pos.x = actorPos.x - FX_Mul(forward.x, WAKE_MAX_DISTANCE);
-            wake->pos.z = actorPos.z - FX_Mul(forward.z, WAKE_MAX_DISTANCE);
+            wake->pos.x = actorPosition.x - FX_Mul(forward.x, WAKE_MAX_DISTANCE);
+            wake->pos.z = actorPosition.z - FX_Mul(forward.z, WAKE_MAX_DISTANCE);
         }
         scale = FieldEffectSurfPokemon_GetWakeScale(distance);
         if (scale <= WAKE_MIN_SCALE) {
@@ -545,7 +547,7 @@ static void FieldEffectSurfPokemon_UpdateRail(FieldEffectTask *task, void *work)
             wake->scale.y = scale;
             wake->scale.z = scale;
         }
-        wake->actorPos = actorPos;
+        wake->actorPosition = actorPosition;
     }
 }
 
@@ -555,7 +557,7 @@ static void FieldEffectSurfPokemon_DrawRail(FieldEffectTask *task, void *work) {
     MtxFx33 pokemonRotation;
     MtxFx33 wakeRotation;
     VecFx16 dir;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
     SRTMatrix *transform;
     SurfPokemonTask *surfTask = work;
     SurfPokemonWake *wake = &surfTask->wake;
@@ -569,13 +571,13 @@ static void FieldEffectSurfPokemon_DrawRail(FieldEffectTask *task, void *work) {
     back.z = -dir.z;
     MAT3_RotationDirection(&forward, &pokemonRotation);
     MAT3_RotationDirection(&back, &wakeRotation);
-    objSys = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
-    transform = FieldG3DObjSystem_GetObjTransform(objSys, surfTask->objIdx);
+    objSystem = FieldEffects_GetFieldMapData(surfTask->params.surfPokemon->effects);
+    transform = FieldG3DObjSystem_GetObjTransform(objSystem, surfTask->objIdx);
     transform->rotation = pokemonRotation;
     FieldEffects_GetObjectPosition(task, &transform->translation);
     if (surfTask->wake.hidden == FALSE) {
-        FieldG3DObjSystem_SetObjectHidden(objSys, wake->objIdx, FALSE);
-        transform = FieldG3DObjSystem_GetObjTransform(objSys, wake->objIdx);
+        FieldG3DObjSystem_SetObjectHidden(objSystem, wake->objIdx, FALSE);
+        transform = FieldG3DObjSystem_GetObjTransform(objSystem, wake->objIdx);
         transform->rotation = wakeRotation;
         FieldEffects_GetObjectPosition(task, &transform->translation);
         transform->translation.x += wake->offset.x - FX_Mul(forward.x, FX32_CONST(14));
@@ -583,10 +585,10 @@ static void FieldEffectSurfPokemon_DrawRail(FieldEffectTask *task, void *work) {
         transform->translation.z += wake->offset.z - FX_Mul(forward.z, FX32_CONST(14));
         transform->scale = wake->scale;
     } else {
-        FieldG3DObjSystem_SetObjectHidden(objSys, wake->objIdx, TRUE);
+        FieldG3DObjSystem_SetObjectHidden(objSystem, wake->objIdx, TRUE);
     }
-    FieldG3DObjSystem_DrawObj(objSys, surfTask->objIdx);
-    FieldG3DObjSystem_DrawObj(objSys, wake->objIdx);
+    FieldG3DObjSystem_DrawObj(objSystem, surfTask->objIdx);
+    FieldG3DObjSystem_DrawObj(objSystem, wake->objIdx);
 }
 
 void *FieldEffectSurfPokemonSplash_Create(FieldEffects *effects, HeapID heapId) {
@@ -605,7 +607,7 @@ void FieldEffectSurfPokemonSplash_Delete(FieldEffects *effects, void *data) {
 
 static void FieldEffectSurfPokemonSplash_LoadResources(FieldEffectSurfPokemonSplash *splash) {
     FieldG3DObjResourceRequest request;
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(splash->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(splash->effects);
     ArcTool *arc = FieldEffects_GetArc(splash->effects);
 
     FieldG3DObjResourceRequest_Clear(&request);
@@ -613,45 +615,45 @@ static void FieldEffectSurfPokemonSplash_LoadResources(FieldEffectSurfPokemonSpl
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 135);
     FieldG3DObjResourceRequest_AddAnim(&request, 112);
-    splash->resourceGroup0 = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    splash->resourceGroup0 = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 58);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 115);
     FieldG3DObjResourceRequest_AddAnim(&request, 103);
-    splash->resourceGroup1 = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    splash->resourceGroup1 = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 57);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 114);
     FieldG3DObjResourceRequest_AddAnim(&request, 102);
-    splash->resourceGroup2 = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    splash->resourceGroup2 = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 59);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 116);
     FieldG3DObjResourceRequest_AddAnim(&request, 104);
-    splash->resourceGroup3 = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    splash->resourceGroup3 = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 
     FieldG3DObjResourceRequest_Clear(&request);
     FieldG3DObjResourceRequest_SetModel(&request, arc, 56);
     FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
     FieldG3DObjResourceRequest_AddAnim(&request, 113);
     FieldG3DObjResourceRequest_AddAnim(&request, 101);
-    splash->resourceGroup4 = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+    splash->resourceGroup4 = FieldG3DObjSystem_AddResourceGroup(objSystem, &request, FALSE);
 }
 
 static void FieldEffectSurfPokemonSplash_FreeResources(FieldEffectSurfPokemonSplash *splash) {
-    FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(splash->effects);
+    FieldG3DObjSystem *objSystem = FieldEffects_GetFieldMapData(splash->effects);
 
-    FieldG3DObjSystem_FreeResourceGroup(objSys, splash->resourceGroup0);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, splash->resourceGroup1);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, splash->resourceGroup2);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, splash->resourceGroup3);
-    FieldG3DObjSystem_FreeResourceGroup(objSys, splash->resourceGroup4);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, splash->resourceGroup0);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, splash->resourceGroup1);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, splash->resourceGroup2);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, splash->resourceGroup3);
+    FieldG3DObjSystem_FreeResourceGroup(objSystem, splash->resourceGroup4);
 }
 
 FieldEffectTask *FieldEffectSurfPokemonSplash_StartOnEffect(FieldEffects *effects, u32 kind, FieldEffectTask *parent) {
@@ -686,25 +688,25 @@ BOOL FieldEffectSurfPokemonSplash_IsFinished(FieldEffectTask *task) {
 static void FieldEffectSurfPokemonSplash_Init(FieldEffectTask *task, void *work) {
     SplashTask *splashTask = work;
     SplashTaskParams *params = FieldEffects_GetObjectParam(task);
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
 
     splashTask->params = *params;
-    objSys = FieldEffects_GetFieldMapData(splashTask->params.splash->effects);
+    objSystem = FieldEffects_GetFieldMapData(splashTask->params.splash->effects);
     switch (splashTask->params.kind) {
     case 0:
-        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSys, splashTask->params.splash->resourceGroup0, 0, NULL);
+        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSystem, splashTask->params.splash->resourceGroup0, 0, NULL);
         break;
     case 1:
-        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSys, splashTask->params.splash->resourceGroup1, 0, NULL);
+        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSystem, splashTask->params.splash->resourceGroup1, 0, NULL);
         break;
     case 2:
-        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSys, splashTask->params.splash->resourceGroup2, 0, NULL);
+        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSystem, splashTask->params.splash->resourceGroup2, 0, NULL);
         break;
     case 3:
-        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSys, splashTask->params.splash->resourceGroup3, 0, NULL);
+        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSystem, splashTask->params.splash->resourceGroup3, 0, NULL);
         break;
     case 4:
-        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSys, splashTask->params.splash->resourceGroup4, 0, NULL);
+        splashTask->objIdx = FieldG3DObjSystem_AddObj(objSystem, splashTask->params.splash->resourceGroup4, 0, NULL);
         break;
     }
     if (splashTask->params.parent != NULL) {
@@ -732,19 +734,19 @@ static void FieldEffectSurfPokemonSplash_Exit(FieldEffectTask *task, void *work)
 static void FieldEffectSurfPokemonSplash_Update(FieldEffectTask *task, void *work) {
     VecFx32 pos;
     SplashTask *splashTask = work;
-    FieldG3DObjSystem *objSys;
+    FieldG3DObjSystem *objSystem;
 
     if (splashTask->animEnded == TRUE && splashTask->params.endWithAnim == TRUE) {
         FieldEffects_DeleteObject(task);
         return;
     }
-    objSys = FieldEffects_GetFieldMapData(splashTask->params.splash->effects);
+    objSystem = FieldEffects_GetFieldMapData(splashTask->params.splash->effects);
     if (splashTask->params.kind == 0) {
-        if (splashTask->animEnded == FALSE && !FieldG3DObjSystem_StepObjAnim(objSys, splashTask->objIdx, FX32_ONE)) {
+        if (splashTask->animEnded == FALSE && !FieldG3DObjSystem_StepObjAnim(objSystem, splashTask->objIdx, FX32_ONE)) {
             splashTask->animEnded = TRUE;
         }
     } else {
-        FieldG3DObjSystem_StepObjAnimLoop(objSys, splashTask->objIdx, FX32_ONE);
+        FieldG3DObjSystem_StepObjAnimLoop(objSystem, splashTask->objIdx, FX32_ONE);
     }
     if (splashTask->params.parent != NULL) {
         FieldEffects_GetObjectPosition(splashTask->params.parent, &pos);

@@ -2607,11 +2607,11 @@ BOOL ServerControl_StartChargeTurn(BtlServerFlow *flow, BattleMon *mon, u8 pos, 
     state = PushState(&flow->actionState, 0x1438);
     result = ServerEvent_ChargeStart(flow, mon, targets, move, &id, &failed);
     if (result) {
-        u8 targetPos = flow->targetPos;
+        u8 targetPosition = flow->targetPosition;
         if (BattleMonSet_GetCount(targets)) {
-            targetPos = GetBattlePosition(&flow->positionPokemon, GetMonID(BattleMonSet_Get(targets, 0)));
+            targetPosition = GetBattlePosition(&flow->positionPokemon, GetMonID(BattleMonSet_Get(targets, 0)));
         }
-        BattleServerCommandQueue_Put(flow->queue, SC_MOVE_ANIM, pos, targetPos, move, 0);
+        BattleServerCommandQueue_Put(flow->queue, SC_MOVE_ANIM, pos, targetPosition, move, 0);
     }
     PopState(&flow->actionState, state, 0x1445);
     if (result) {
@@ -3215,15 +3215,15 @@ u32 ServerControl_DamageMultiHit(BtlServerFlow *flow, BattleFlowMoveParam *param
     u32 hits;
     u32 damage = 0;
     u32 status;
-    u8 targetPos = BATTLE_POSITION_NONE;
+    u8 targetPosition = BATTLE_POSITION_NONE;
     BattleMon *target = BattleMonSet_Get(targets, 0);
 
     flow->multiHitTargetId = GetMonID(target);
     if (IsBattleSceneOff(flow->mainModule)) {
-        targetPos = GetBattlePosition(&flow->positionPokemon, GetMonID(target));
-        if (targetPos != BATTLE_POSITION_NONE) {
+        targetPosition = GetBattlePosition(&flow->positionPokemon, GetMonID(target));
+        if (targetPosition != BATTLE_POSITION_NONE) {
             BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BETWEEN_POSITION,
-                                         GetBattlePosition(&flow->positionPokemon, GetMonID(attacker)), targetPos,
+                                         GetBattlePosition(&flow->positionPokemon, GetMonID(attacker)), targetPosition,
                                          0x27e);
         }
     }
@@ -3263,7 +3263,7 @@ u32 ServerControl_DamageMultiHit(BtlServerFlow *flow, BattleFlowMoveParam *param
     if (IsFainted(target)) {
         BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0, GetMonID(target), SC_MESSAGE_ARG_END);
     }
-    if (targetPos != BATTLE_POSITION_NONE) {
+    if (targetPosition != BATTLE_POSITION_NONE) {
         BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BY_POSITION,
                                      GetBattlePosition(&flow->positionPokemon, GetMonID(attacker)), 0x291);
     }
@@ -7938,7 +7938,7 @@ void BattleServerFlow_SetFrame(BtlServerFlow *flow, u32 depth, BOOL clear) {
     flow->reflectList = &frame->reactionLists[1];
     flow->allyDamages = &frame->damageLists[0];
     flow->foeDamages = &frame->damageLists[1];
-    flow->targetPos = frame->targetPos;
+    flow->targetPosition = frame->targetPosition;
     flow->onceFlag = frame->onceFlag;
     flow->failMessageShown = frame->failMessageShown;
     if (clear) {
@@ -7957,7 +7957,7 @@ void BattleServerFlow_SetFrame(BtlServerFlow *flow, u32 depth, BOOL clear) {
         MI_CpuFill8(flow->reflectList, 0, sizeof(BattleFlowReactionList));
         MI_CpuFill8(flow->allyDamages, 0, sizeof(BattleFlowDamageList));
         MI_CpuFill8(flow->foeDamages, 0, sizeof(BattleFlowDamageList));
-        flow->targetPos = BATTLE_POSITION_NONE;
+        flow->targetPosition = BATTLE_POSITION_NONE;
         flow->onceFlag = 0;
         flow->failMessageShown = 0;
     }

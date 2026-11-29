@@ -12,7 +12,7 @@ struct WIFI_2D_MAP_OBJWK {
     WIFI_2D_MAP_POSITION pos;
     WIFI_2D_MAP_POSITION lastPos;
     u16 playId;
-    u16 charaId;
+    u16 characterId;
     u16 frame;
     u16 endFrame;
     u8 way;
@@ -136,7 +136,7 @@ WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkNew(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_M
     wk->playId = data->playId;
     wk->status = data->status;
     wk->way = data->way;
-    wk->charaId = data->charaId;
+    wk->characterId = data->characterId;
     wk->used = TRUE;
     return wk;
 }
@@ -199,7 +199,7 @@ s32 Wifi2DMap_OBJWorkDataGet(const WIFI_2D_MAP_OBJWK *wk, u32 id) {
         data = wk->way;
         break;
     case WIFI_2D_MAP_OBJPM_CHARACTER:
-        data = wk->charaId;
+        data = wk->characterId;
         break;
     case WIFI_2D_MAP_OBJPM_FRAME:
         data = wk->frame;
@@ -238,7 +238,7 @@ void Wifi2DMap_OBJWorkDataSet(WIFI_2D_MAP_OBJWK *wk, u32 id, s32 data) {
         wk->way = data;
         break;
     case WIFI_2D_MAP_OBJPM_CHARACTER:
-        wk->charaId = data;
+        wk->characterId = data;
         break;
     case WIFI_2D_MAP_OBJPM_FRAME:
         wk->frame = data;

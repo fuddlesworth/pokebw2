@@ -229,7 +229,7 @@ typedef struct {
     MsgData *msgData;
     Font *font;
     PrintQueue *printQueue;
-    u32 msgIds[4];
+    u32 messageIds[4];
     u32 count;
     u16 bg;
     u16 palette;
@@ -345,9 +345,9 @@ struct KeySystemWork {
     // The message window on the upper screen
     KeySystemMessageWindow *msgWin;
     // The window on the lower screen
-    KeySystemMessageWindow *infoWin;
+    KeySystemMessageWindow *infoWindow;
     // The title of the upper screen
-    KeySystemMessageWindow *titleWin;
+    KeySystemMessageWindow *titleWindow;
     KeySystemList *list;
     KeySystemMenu *menu;
     KeySystemMessageWindowGroup *messageWindowGroup;
@@ -486,7 +486,7 @@ typedef struct {
     Font *font;
     CellActor *arrowDown;
     CellActor *arrowUp;
-    u32 msgIds[KEY_SYSTEM_SCROLL_LIST_MAX];
+    u32 messageIds[KEY_SYSTEM_SCROLL_LIST_MAX];
     u32 values[KEY_SYSTEM_SCROLL_LIST_MAX];
     CellActor *icons[KEY_SYSTEM_SCROLL_LIST_MAX];
     int count;

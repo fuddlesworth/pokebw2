@@ -35,7 +35,7 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     NNSG2dPaletteData *paletteData;
     UIObjResourceSetup setup;
     u16 *colors;
-    u32 palType = PALTYPE_MAIN_BG;
+    u32 paletteType = PALTYPE_MAIN_BG;
     BOOL isSub;
     u8 i;
     u8 j;
@@ -46,9 +46,9 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     menu->font = font;
     menu->queue = queue;
     if (textBg > 3) {
-        palType = PALTYPE_SUB_BG;
+        paletteType = PALTYPE_SUB_BG;
     }
-    menu->palType = palType;
+    menu->paletteType = paletteType;
     menu->frameBg = textBg + 1;
     menu->textBg = textBg;
     menu->framePriority = priority + 1;
@@ -79,7 +79,7 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
         }
     }
     GFL_HeapFree(file);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 163, menu->palType, menu->framePalette * 32, 0x40, menu->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 163, menu->paletteType, menu->framePalette * 32, 0x40, menu->heapId);
     menu->frameChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 164, menu->frameBg, 0x1a0, FALSE, menu->heapId);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 165, menu->frameBg, CHAR_POSITION(menu->frameChars), 0x600, FALSE,
                                               menu->heapId);
@@ -87,11 +87,11 @@ TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32
     GFL_BGSystemSetScriptPaletteNumber(menu->frameBg, 0, 11, 32, 13, menu->framePalette2);
     GFL_BGSystemLoadScript(menu->frameBg);
     GFL_ArcToolFree(arc);
-    TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette, menu->palettes[0]);
-    TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette2, menu->palettes[0]);
+    TwoChoiceMenu_LoadPalette(menu->paletteType, menu->framePalette, menu->palettes[0]);
+    TwoChoiceMenu_LoadPalette(menu->paletteType, menu->framePalette2, menu->palettes[0]);
     GFL_BGSystemSetBGEnabled(menu->frameBg, FALSE);
 
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, menu->palType, menu->textPalette * 32, 0x20, menu->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, menu->paletteType, menu->textPalette * 32, 0x20, menu->heapId);
     menu->firstWindow = BmpWindow_CreateDynamic(menu->textBg, 0, 5, 32, 6, menu->textPalette, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(menu->firstWindow), 0);
     menu->secondWindow = BmpWindow_CreateDynamic(menu->textBg, 0, 11, 32, 6, menu->textPalette, TRUE);
@@ -153,8 +153,8 @@ void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second) {
         pos.y = TwoChoiceMenu_GetActorPosition(menu->cursor, i, 1);
         CellActor_SetSurfacePosition(menu->actors[i], &pos, menu->isSub);
     }
-    TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette, menu->palettes[0]);
-    TwoChoiceMenu_LoadPalette(menu->palType, menu->framePalette2, menu->palettes[0]);
+    TwoChoiceMenu_LoadPalette(menu->paletteType, menu->framePalette, menu->palettes[0]);
+    TwoChoiceMenu_LoadPalette(menu->paletteType, menu->framePalette2, menu->palettes[0]);
     GFL_BGSystemSetBGEnabled(menu->frameBg, TRUE);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(menu->firstWindow), 0);
@@ -331,7 +331,7 @@ void TwoChoiceMenu_Main(TwoChoiceMenu *menu) {
     if (changePalette) {
         u8 palette = menu->result == TWO_CHOICE_MENU_FIRST ? menu->framePalette : menu->framePalette2;
 
-        TwoChoiceMenu_LoadPalette(menu->palType, palette, menu->palettes[menu->flashPalette]);
+        TwoChoiceMenu_LoadPalette(menu->paletteType, palette, menu->palettes[menu->flashPalette]);
     }
 }
 
@@ -345,9 +345,9 @@ u32 TwoChoiceMenu_GetResult(TwoChoiceMenu *menu) {
 // The position of an actor of the menu, one axis at a time (0 for x, 1 for y)
 static u8 TwoChoiceMenu_GetActorPosition(u32 cursor, u32 index, u32 axis) {
     u8 cursorPos[2][2] = { { 0x00, 0x28 }, { 0x00, 0x58 } };
-    u8 actorPos[4][2] = { { 0x00, 0x00 }, { 0x00, 0x2f }, { 0xff, 0x00 }, { 0xff, 0x2f } };
+    u8 actorPosition[4][2] = { { 0x00, 0x00 }, { 0x00, 0x2f }, { 0xff, 0x00 }, { 0xff, 0x2f } };
 
-    return cursorPos[cursor][axis] + actorPos[index][axis];
+    return cursorPos[cursor][axis] + actorPosition[index][axis];
 }
 
 // Transfers a palette of the type to the VRAM at the next VBlank

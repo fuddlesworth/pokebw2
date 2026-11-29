@@ -279,7 +279,7 @@ static void DeliveryIrc_SequenceFindData(void *work) {
         if (pWork->isSender) {
             data = NULL;
             pWork->found = FALSE;
-            for (i = 0; i < pWork->aInit.dataNum; i++) {
+            for (i = 0; i < pWork->aInit.dataNumber; i++) {
                 data = &pWork->aInit.data[i];
                 if (data->region == pWork->wanted.region && (data->mask & pWork->wanted.mask)) {
                     pWork->index = i;

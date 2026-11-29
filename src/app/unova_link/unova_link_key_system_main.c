@@ -259,14 +259,14 @@ static BOOL KeySystem_ProcMain(GameProc *proc, u32 *state, void *param, void *wo
     if (wk->printQueue != NULL) {
         PrintQueue_Main(wk->printQueue);
     }
-    if (wk->titleWin != NULL) {
-        KeySystemMessageWindow_Update(wk->titleWin);
+    if (wk->titleWindow != NULL) {
+        KeySystemMessageWindow_Update(wk->titleWindow);
     }
     if (wk->msgWin != NULL) {
         KeySystemMessageWindow_Update(wk->msgWin);
     }
-    if (wk->infoWin != NULL) {
-        KeySystemMessageWindow_Update(wk->infoWin);
+    if (wk->infoWindow != NULL) {
+        KeySystemMessageWindow_Update(wk->infoWindow);
     }
     if (wk->messageWindowGroup != NULL) {
         KeySystemMessageWindowGroup_Update(wk->messageWindowGroup);
@@ -831,12 +831,12 @@ void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds) {
     CygnusFlow_Exit(wk);
     KeySystemFlow_Exit(wk);
     KeySystemScene_Abort(wk->scene);
-    if (wk->titleWin != NULL) {
+    if (wk->titleWindow != NULL) {
         KeySystem_FreeTitleWindow(wk);
     }
-    if (wk->infoWin != NULL) {
-        KeySystemMessageWindow_Free(wk->infoWin);
-        wk->infoWin = NULL;
+    if (wk->infoWindow != NULL) {
+        KeySystemMessageWindow_Free(wk->infoWindow);
+        wk->infoWindow = NULL;
     }
     if (wk->msgWin != NULL) {
         KeySystemMessageWindow_Free(wk->msgWin);
@@ -891,27 +891,27 @@ static void KeySystem_CreateDefaultTitleWindow(KeySystemWork *wk, HeapID heapId)
 }
 
 void KeySystem_FreeTitleWindow(KeySystemWork *wk) {
-    KeySystemMessageWindow_Clear(wk->titleWin);
-    KeySystemMessageWindow_Free(wk->titleWin);
-    wk->titleWin = NULL;
+    KeySystemMessageWindow_Clear(wk->titleWindow);
+    KeySystemMessageWindow_Free(wk->titleWindow);
+    wk->titleWindow = NULL;
     GFL_BGSystemQueueScriptLoad(0);
 }
 
 void KeySystem_CreateTitleWindow(KeySystemWork *wk, u8 width, HeapID heapId) {
-    wk->titleWin = KeySystemMessageWindow_Create(0, 0, 1, width, 2, 14, wk->font, heapId);
-    KeySystemMessageWindow_SetColor(wk->titleWin, PRINT_COLOR(1, 2, 0));
-    KeySystemMessageWindow_SetPosition(wk->titleWin, 0, 0, KEY_SYSTEM_ALIGN_CENTER);
+    wk->titleWindow = KeySystemMessageWindow_Create(0, 0, 1, width, 2, 14, wk->font, heapId);
+    KeySystemMessageWindow_SetColor(wk->titleWindow, PRINT_COLOR(1, 2, 0));
+    KeySystemMessageWindow_SetPosition(wk->titleWindow, 0, 0, KEY_SYSTEM_ALIGN_CENTER);
 }
 
 void KeySystem_CreateInfoWindow(KeySystemWork *wk, HeapID heapId) {
-    wk->infoWin = KeySystemMessageWindow_Create(4, 2, 2, 28, 20, 14, wk->font, heapId);
-    KeySystemMessageWindow_SetColor(wk->infoWin, PRINT_COLOR(1, 2, 15));
-    KeySystemMessageWindow_DrawFrame(wk->infoWin, 1, 15);
+    wk->infoWindow = KeySystemMessageWindow_Create(4, 2, 2, 28, 20, 14, wk->font, heapId);
+    KeySystemMessageWindow_SetColor(wk->infoWindow, PRINT_COLOR(1, 2, 15));
+    KeySystemMessageWindow_DrawFrame(wk->infoWindow, 1, 15);
 }
 
 void KeySystem_FreeInfoWindow(KeySystemWork *wk) {
-    KeySystemMessageWindow_Free(wk->infoWin);
-    wk->infoWin = NULL;
+    KeySystemMessageWindow_Free(wk->infoWindow);
+    wk->infoWindow = NULL;
     GFL_BGSystemQueueScriptLoad(4);
 }
 
@@ -926,8 +926,8 @@ void KeySystem_CreateYesNoMenu(KeySystemWork *wk, HeapID heapId) {
     setup.palette = 14;
     setup.framePalette = 15;
     setup.frameChar = 1;
-    setup.msgIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
-    setup.msgIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
+    setup.messageIds[KEY_SYSTEM_YES_NO_YES] = KeySystem_Text_Yes;
+    setup.messageIds[KEY_SYSTEM_YES_NO_NUMBER] = KeySystem_Text_No;
     setup.count = KEY_SYSTEM_YES_NO_COUNT;
     setup.cancelable = TRUE;
     setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
@@ -1014,8 +1014,8 @@ static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *
         break;
     case UNOVA_TOP_MENU_STEP_INPUT:
         KeySystemList_Update(wk->list);
-        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWin)) {
-            KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData,
+        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWindow)) {
+            KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData,
                                                 KeySystemList_GetCursor(wk->list) +
                                                     KeySystem_Text_CommunicatePokemonBlackVersion,
                                                 KEY_SYSTEM_MESSAGE_PRINT);
@@ -1100,7 +1100,7 @@ static void KeySystemTopScene_Init(void *work, HeapID heapId) {
     KeySystemListSetup setup;
     u32 i;
 
-    if (wk->titleWin == NULL) {
+    if (wk->titleWindow == NULL) {
         KeySystem_CreateDefaultTitleWindow(wk, heapId);
     }
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
@@ -1128,18 +1128,19 @@ static void KeySystemTopScene_Init(void *work, HeapID heapId) {
     setup.items[2].msgId = KeySystem_Text_Nintendo3dsLink;
     setup.items[3].msgId = KeySystem_Text_Back_2;
     wk->list = KeySystemList_Create(&setup, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MainMenu, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MainMenu,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
     KeySystem_CreateInfoWindow(wk, heapId);
     KeySystemMessageWindow_PrintMessage(
-        wk->infoWin, wk->msgData, KeySystemList_GetCursor(wk->list) + KeySystem_Text_CommunicatePokemonBlackVersion,
+        wk->infoWindow, wk->msgData, KeySystemList_GetCursor(wk->list) + KeySystem_Text_CommunicatePokemonBlackVersion,
         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
 }
 
 static BOOL KeySystemTopScene_Main(void *work) {
     KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     BOOL listDone = KeySystemList_IsPrinted(wk->list);
 
     if (infoDone && listDone && titleDone) {
@@ -1167,13 +1168,14 @@ static void KeySystemMessageScene_Init(void *work, HeapID heapId) {
 
     KeySystem_CreateMessageWindow(wk, heapId);
     KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_MainMenu, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MainMenu,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
 }
 
 static BOOL KeySystemMessageScene_Main(void *work) {
     KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
 
     if (KeySystemMessageWindow_IsDone(wk->msgWin) && titleDone) {
         GFL_BGSystemQueueScriptLoad(2);

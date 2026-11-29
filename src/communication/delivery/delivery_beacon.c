@@ -114,7 +114,7 @@ static void *DeliveryBeacon_GetSendBeacon(void *work) {
     int index = pWork->sendIndex % DELIVERY_BEACON_MAX_NUMBER;
     int dataIndex = pWork->sendIndex / DELIVERY_BEACON_MAX_NUMBER;
 
-    if (dataIndex >= pWork->aInit.dataNum) {
+    if (dataIndex >= pWork->aInit.dataNumber) {
         pWork->sendIndex = 0;
         dataIndex = 0;
     }

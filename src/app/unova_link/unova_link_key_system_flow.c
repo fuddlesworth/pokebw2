@@ -336,8 +336,8 @@ void KeySystemFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work) 
         break;
     case KEY_MENU_STEP_INPUT:
         KeySystemList_Update(wk->list);
-        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWin)) {
-            KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemList_GetCursor(wk->list) + 18,
+        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWindow)) {
+            KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, KeySystemList_GetCursor(wk->list) + 18,
                                                 KEY_SYSTEM_MESSAGE_PRINT);
         }
         if (KeySystemList_IsDecided(wk->list)) {
@@ -599,9 +599,9 @@ static void KeySystemFlow_SequenceSettings(KeySystemSequence *seq, int *state, v
         break;
     case KEY_SETTINGS_STEP_INPUT:
         KeySystemList_Update(wk->list);
-        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWin)) {
+        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWindow)) {
             KeySystemMessageWindow_PrintMessage(
-                wk->infoWin, wk->msgData,
+                wk->infoWindow, wk->msgData,
                 KeySystemFlow_GetSettingsMessage(wk->keyInfo, KeySystemList_GetCursor(wk->list)),
                 KEY_SYSTEM_MESSAGE_PRINT);
         }
@@ -668,8 +668,8 @@ static void KeySystemFlow_SequenceDifficulty(KeySystemSequence *seq, int *state,
         (*state)++;
         break;
     case KEY_DIFFICULTY_STEP_PRINT_INFO:
-        KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemFlow_GetDifficultyMessage(wk->keyInfo),
-                                            KEY_SYSTEM_MESSAGE_PRINT);
+        KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData,
+                                            KeySystemFlow_GetDifficultyMessage(wk->keyInfo), KEY_SYSTEM_MESSAGE_PRINT);
         (*state)++;
         break;
     case KEY_DIFFICULTY_STEP_WAIT_SAVE_MESSAGE:
@@ -753,7 +753,7 @@ static void KeySystemFlow_SequenceCity(KeySystemSequence *seq, int *state, void 
         (*state)++;
         break;
     case KEY_CITY_STEP_PRINT_INFO:
-        KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemFlow_GetCityMessage(wk->keyInfo),
+        KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, KeySystemFlow_GetCityMessage(wk->keyInfo),
                                             KEY_SYSTEM_MESSAGE_PRINT);
         (*state)++;
         break;
@@ -846,7 +846,7 @@ static void KeySystemFlow_SequenceChamber(KeySystemSequence *seq, int *state, vo
         (*state)++;
         break;
     case KEY_CHAMBER_STEP_PRINT_INFO:
-        KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemFlow_GetChamberMessage(wk->keyInfo),
+        KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, KeySystemFlow_GetChamberMessage(wk->keyInfo),
                                             KEY_SYSTEM_MESSAGE_PRINT);
         (*state)++;
         break;
@@ -1283,7 +1283,8 @@ void KeySystemFlow_MenuSceneInit(void *work, HeapID heapId) {
     KeySystemListSetup setup;
     u32 i;
 
-    KeySystemMessageWindow_PrintMessage(wk->titleWin, wk->msgData, KeySystem_Text_KeySystem, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_KeySystem,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
     setup.unk04 = 14;
@@ -1309,13 +1310,13 @@ void KeySystemFlow_MenuSceneInit(void *work, HeapID heapId) {
     setup.items[2].msgId = KeySystem_Text_Back;
     wk->list = KeySystemList_Create(&setup, heapId);
     KeySystem_CreateInfoWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, setup.cursor + 18, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, setup.cursor + 18, KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 BOOL KeySystemFlow_MenuSceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWin);
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     BOOL listDone = KeySystemList_IsPrinted(wk->list);
 
     if (titleDone && infoDone && listDone) {
@@ -1414,14 +1415,14 @@ void KeySystemFlow_SettingsSceneInit(void *work, HeapID heapId) {
     setup.items[3].msgId = KeySystem_Text_Back;
     wk->list = KeySystemList_Create(&setup, heapId);
     KeySystem_CreateInfoWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData,
+    KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData,
                                         KeySystemFlow_GetSettingsMessage(wk->keyInfo, setup.cursor),
                                         KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 BOOL KeySystemFlow_SettingsSceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     BOOL listDone = KeySystemList_IsPrinted(wk->list);
 
     if (infoDone && listDone) {
@@ -1447,7 +1448,7 @@ void KeySystemFlow_DifficultySceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
     KeySystem_CreateInfoWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemFlow_GetDifficultyMessage(wk->keyInfo),
+    KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, KeySystemFlow_GetDifficultyMessage(wk->keyInfo),
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_DIFFICULTY, &wk->cellActor, &wk->list, wk->msgData, wk->font,
                             wk->keyInfo, wk->param->gameData, heapId);
@@ -1455,7 +1456,7 @@ void KeySystemFlow_DifficultySceneInit(void *work, HeapID heapId) {
 
 BOOL KeySystemFlow_DifficultySceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     BOOL listDone = KeySystemKeySelect_IsPrinted(&wk->keySelect);
 
     if (infoDone && listDone) {
@@ -1479,7 +1480,7 @@ void KeySystemFlow_CitySceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
     KeySystem_CreateInfoWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemFlow_GetCityMessage(wk->keyInfo),
+    KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, KeySystemFlow_GetCityMessage(wk->keyInfo),
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_CITY, &wk->cellActor, &wk->list, wk->msgData, wk->font,
                             wk->keyInfo, wk->param->gameData, heapId);
@@ -1487,7 +1488,7 @@ void KeySystemFlow_CitySceneInit(void *work, HeapID heapId) {
 
 BOOL KeySystemFlow_CitySceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     BOOL listDone = KeySystemKeySelect_IsPrinted(&wk->keySelect);
 
     if (infoDone && listDone) {
@@ -1609,7 +1610,7 @@ void KeySystemFlow_ChamberSceneInit(void *work, HeapID heapId) {
     KeySystemWork *wk = work;
 
     KeySystem_CreateInfoWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->infoWin, wk->msgData, KeySystemFlow_GetChamberMessage(wk->keyInfo),
+    KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData, KeySystemFlow_GetChamberMessage(wk->keyInfo),
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemKeySelect_Init(&wk->keySelect, KEY_LIST_CHAMBER, &wk->cellActor, &wk->list, wk->msgData, wk->font,
                             wk->keyInfo, wk->param->gameData, heapId);
@@ -1617,7 +1618,7 @@ void KeySystemFlow_ChamberSceneInit(void *work, HeapID heapId) {
 
 BOOL KeySystemFlow_ChamberSceneMain(void *work) {
     KeySystemWork *wk = work;
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWin);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
     BOOL listDone = KeySystemKeySelect_IsPrinted(&wk->keySelect);
 
     if (infoDone && listDone) {

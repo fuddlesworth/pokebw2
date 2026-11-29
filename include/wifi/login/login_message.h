@@ -50,7 +50,7 @@ typedef struct WifiLoginMessage {
     StrBuf *stringBuffer;
     BmpWin *messageWin;
     BmpWin *noticeWindow;
-    BmpWin *titleWin;
+    BmpWin *titleWindow;
     PrintStream *stream;
     AppPrintSystemCommon printSystem;
     TCBExManager *tcbManager;
