@@ -46,29 +46,29 @@ struct EventSeasonBanner {
 #define SEASON_BANNER_BG 3
 
 GameEventReturnCode EventSeasonBanner_Callback(GameEvent *event, u32 *state, void *data);
-void EventSeasonBanner_InitRenderer(EventSeasonBanner *wk);
-void EventSeasonBanner_InitRendererFieldOpen(EventSeasonBanner *wk);
-void EventSeasonBanner_InitRendererStandalone(EventSeasonBanner *wk);
-void EventSeasonBanner_FreeRenderer(EventSeasonBanner *wk);
-void EventSeasonBanner_FreeRendererFieldOpen(EventSeasonBanner *wk);
-void EventSeasonBanner_FreeRendererStandalone(EventSeasonBanner *wk);
+void EventSeasonBanner_InitRenderer(EventSeasonBanner *work);
+void EventSeasonBanner_InitRendererFieldOpen(EventSeasonBanner *work);
+void EventSeasonBanner_InitRendererStandalone(EventSeasonBanner *work);
+void EventSeasonBanner_FreeRenderer(EventSeasonBanner *work);
+void EventSeasonBanner_FreeRendererFieldOpen(EventSeasonBanner *work);
+void EventSeasonBanner_FreeRendererStandalone(EventSeasonBanner *work);
 void EventSeasonBanner_LoadGraphics(u8 season, HeapID heapId);
-void EventSeasonBanner_UpdateRenderFX(EventSeasonBanner *wk, u32 state);
-void EventSeasonBanner_UpdateRenderFXFieldOpen(const EventSeasonBanner *wk, u32 state);
-void EventSeasonBanner_UpdateRenderFXStandalone(EventSeasonBanner *wk, u32 state);
-u32 EventSeasonBanner_GetUpdatedState(EventSeasonBanner *wk, u32 state);
-void EventSeasonBanner_ProcessState(EventSeasonBanner *wk, u32 *state, u32 newState);
-void EventSeasonBanner_Update(EventSeasonBanner *wk, u32 *state);
-void EventSeasonBanner_SetFieldBannerFlag(EventSeasonBanner *wk);
-void EventSeasonBanner_End(EventSeasonBanner *wk);
-u32 EventSeasonBanner_GetType(EventSeasonBanner *wk);
-BOOL EventSeasonBanner_CheckUserSkipped(EventSeasonBanner *wk);
-void EventSeasonBanner_SetCancelled(EventSeasonBanner *wk);
-BOOL EventSeasonBanner_CheckTimerEnd(EventSeasonBanner *wk);
-u32 EventSeasonBanner_GetFadeInTime(EventSeasonBanner *wk);
-u32 EventSeasonBanner_GetFadeOutTime(EventSeasonBanner *wk);
-u32 EventSeasonBanner_GetStayTime(EventSeasonBanner *wk);
-void EventSeasonBanner_InvokeCallback(EventSeasonBanner *wk);
+void EventSeasonBanner_UpdateRenderFX(EventSeasonBanner *work, u32 state);
+void EventSeasonBanner_UpdateRenderFXFieldOpen(const EventSeasonBanner *work, u32 state);
+void EventSeasonBanner_UpdateRenderFXStandalone(EventSeasonBanner *work, u32 state);
+u32 EventSeasonBanner_GetUpdatedState(EventSeasonBanner *work, u32 state);
+void EventSeasonBanner_ProcessState(EventSeasonBanner *work, u32 *state, u32 newState);
+void EventSeasonBanner_Update(EventSeasonBanner *work, u32 *state);
+void EventSeasonBanner_SetFieldBannerFlag(EventSeasonBanner *work);
+void EventSeasonBanner_End(EventSeasonBanner *work);
+u32 EventSeasonBanner_GetType(EventSeasonBanner *work);
+BOOL EventSeasonBanner_CheckUserSkipped(EventSeasonBanner *work);
+void EventSeasonBanner_SetCancelled(EventSeasonBanner *work);
+BOOL EventSeasonBanner_CheckTimerEnd(EventSeasonBanner *work);
+u32 EventSeasonBanner_GetFadeInTime(EventSeasonBanner *work);
+u32 EventSeasonBanner_GetFadeOutTime(EventSeasonBanner *work);
+u32 EventSeasonBanner_GetStayTime(EventSeasonBanner *work);
+void EventSeasonBanner_InvokeCallback(EventSeasonBanner *work);
 
 // Declared in reverse, as the compiler emits them in reverse order
 static const BGSystemVRAMConfig SEASON_BANNER_VRAM_CONFIG = {
@@ -95,101 +95,101 @@ static const BGSystemLCDConfig SEASON_BANNER_LCD_CONFIG = { GX_DISPMODE_GRAPHICS
                                                             GX_BG0_AS_3D };
 
 GameEventReturnCode EventSeasonBanner_Callback(GameEvent *event, u32 *state, void *data) {
-    EventSeasonBanner *wk = data;
+    EventSeasonBanner *work = data;
 
     switch (*state) {
     case SEASON_BANNER_STATE_INIT:
-        EventSeasonBanner_SetFieldBannerFlag(wk);
+        EventSeasonBanner_SetFieldBannerFlag(work);
         break;
     case SEASON_BANNER_STATE_FADE_IN:
-        EventSeasonBanner_UpdateRenderFX(wk, *state);
+        EventSeasonBanner_UpdateRenderFX(work, *state);
         break;
     case SEASON_BANNER_STATE_FADE_OUT:
-        EventSeasonBanner_UpdateRenderFX(wk, *state);
+        EventSeasonBanner_UpdateRenderFX(work, *state);
         break;
     case SEASON_BANNER_STATE_END:
-        EventSeasonBanner_End(wk);
+        EventSeasonBanner_End(work);
         return GAMEEVENT_DONE;
     }
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-        if (EventSeasonBanner_GetType(wk) == SEASON_BANNER_TYPE_FIELD) {
-            EventSeasonBanner_SetCancelled(wk);
+        if (EventSeasonBanner_GetType(work) == SEASON_BANNER_TYPE_FIELD) {
+            EventSeasonBanner_SetCancelled(work);
         }
     }
-    wk->timer++;
-    EventSeasonBanner_Update(wk, state);
+    work->timer++;
+    EventSeasonBanner_Update(work, state);
     return GAMEEVENT_CONTINUE;
 }
 
 GameEvent *EventSeasonBanner_CreateFieldTransition(GameSystem *gsys, Field *field, u8 startSeason, u8 endSeason) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSeasonBanner_Callback, sizeof(EventSeasonBanner));
-    EventSeasonBanner *wk = GameEvent_GetData(event);
+    EventSeasonBanner *work = GameEvent_GetData(event);
     u32 *state = GameEvent_GetStatePtr(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->heapId = Field_GetHeapID(field);
-    wk->type = SEASON_BANNER_TYPE_FIELD;
-    wk->cancelled = FALSE;
-    wk->endSeason = endSeason;
-    wk->season = Season_GetPrevious(startSeason);
-    wk->callback = NULL;
-    wk->callbackArg = NULL;
-    FieldLensFlare_Cancel(Field_GetLensFlare(wk->field));
-    EventSeasonBanner_ProcessState(wk, state, SEASON_BANNER_STATE_INIT);
+    work->gsys = gsys;
+    work->field = field;
+    work->heapId = Field_GetHeapID(field);
+    work->type = SEASON_BANNER_TYPE_FIELD;
+    work->cancelled = FALSE;
+    work->endSeason = endSeason;
+    work->season = Season_GetPrevious(startSeason);
+    work->callback = NULL;
+    work->callbackArg = NULL;
+    FieldLensFlare_Cancel(Field_GetLensFlare(work->field));
+    EventSeasonBanner_ProcessState(work, state, SEASON_BANNER_STATE_INIT);
     return event;
 }
 
 GameEvent *EventSeasonBanner_CreateFieldTransitionEx(GameSystem *gsys, Field *field, u8 startSeason, u8 endSeason,
                                                      EventSeasonBannerCallback callback, void *callbackArg) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSeasonBanner_Callback, sizeof(EventSeasonBanner));
-    EventSeasonBanner *wk = GameEvent_GetData(event);
+    EventSeasonBanner *work = GameEvent_GetData(event);
     u32 *state = GameEvent_GetStatePtr(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->heapId = Field_GetHeapID(field);
-    wk->type = SEASON_BANNER_TYPE_FIELD;
-    wk->cancelled = FALSE;
-    wk->endSeason = endSeason;
-    wk->season = Season_GetPrevious(startSeason);
-    wk->callback = callback;
-    wk->callbackArg = callbackArg;
-    EventSeasonBanner_ProcessState(wk, state, SEASON_BANNER_STATE_INIT);
+    work->gsys = gsys;
+    work->field = field;
+    work->heapId = Field_GetHeapID(field);
+    work->type = SEASON_BANNER_TYPE_FIELD;
+    work->cancelled = FALSE;
+    work->endSeason = endSeason;
+    work->season = Season_GetPrevious(startSeason);
+    work->callback = callback;
+    work->callbackArg = callbackArg;
+    EventSeasonBanner_ProcessState(work, state, SEASON_BANNER_STATE_INIT);
     return event;
 }
 
 GameEvent *EventSeasonBanner_CreateStandalone(GameSystem *gsys, u8 startSeason, u8 endSeason) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSeasonBanner_Callback, sizeof(EventSeasonBanner));
-    EventSeasonBanner *wk = GameEvent_GetData(event);
+    EventSeasonBanner *work = GameEvent_GetData(event);
     u32 *state = GameEvent_GetStatePtr(event);
 
-    wk->gsys = gsys;
-    wk->field = NULL;
-    wk->heapId = HEAPID_GAMEEVENT;
-    wk->type = SEASON_BANNER_TYPE_STANDALONE;
-    wk->cancelled = FALSE;
-    wk->endSeason = endSeason;
-    wk->season = Season_GetPrevious(startSeason);
-    wk->callback = NULL;
-    wk->callbackArg = NULL;
-    EventSeasonBanner_ProcessState(wk, state, SEASON_BANNER_STATE_INIT);
+    work->gsys = gsys;
+    work->field = NULL;
+    work->heapId = HEAPID_GAMEEVENT;
+    work->type = SEASON_BANNER_TYPE_STANDALONE;
+    work->cancelled = FALSE;
+    work->endSeason = endSeason;
+    work->season = Season_GetPrevious(startSeason);
+    work->callback = NULL;
+    work->callbackArg = NULL;
+    EventSeasonBanner_ProcessState(work, state, SEASON_BANNER_STATE_INIT);
     return event;
 }
 
-void EventSeasonBanner_InitRenderer(EventSeasonBanner *wk) {
-    switch (EventSeasonBanner_GetType(wk)) {
+void EventSeasonBanner_InitRenderer(EventSeasonBanner *work) {
+    switch (EventSeasonBanner_GetType(work)) {
     case SEASON_BANNER_TYPE_FIELD:
-        EventSeasonBanner_InitRendererFieldOpen(wk);
+        EventSeasonBanner_InitRendererFieldOpen(work);
         break;
     case SEASON_BANNER_TYPE_STANDALONE:
-        EventSeasonBanner_InitRendererStandalone(wk);
+        EventSeasonBanner_InitRendererStandalone(work);
         break;
     }
 }
 
-void EventSeasonBanner_InitRendererFieldOpen(EventSeasonBanner *wk) {
+void EventSeasonBanner_InitRendererFieldOpen(EventSeasonBanner *work) {
     u32 enabled = GFL_BGSystemGetEnabledBGsA();
 
     FieldG2D_SetLCDConfig();
@@ -201,9 +201,9 @@ void EventSeasonBanner_InitRendererFieldOpen(EventSeasonBanner *wk) {
     GFL_BGSystemClearBG(SEASON_BANNER_BG);
 }
 
-void EventSeasonBanner_InitRendererStandalone(EventSeasonBanner *wk) {
+void EventSeasonBanner_InitRendererStandalone(EventSeasonBanner *work) {
     GFL_BGSystemSetVRAMBanks(&SEASON_BANNER_VRAM_CONFIG);
-    GFL_BGSystemCreate(wk->heapId);
+    GFL_BGSystemCreate(work->heapId);
     GFL_BGSystemSetLCDConfig(&SEASON_BANNER_LCD_CONFIG);
     GFL_BGSystemCreateBG(SEASON_BANNER_BG, &SEASON_BANNER_BG3_SETUP, BGMODE_TEXT);
     GFL_BGSystemSetBGPriority(0, 1);
@@ -213,21 +213,21 @@ void EventSeasonBanner_InitRendererStandalone(EventSeasonBanner *wk) {
     GFL_BGSystemClearBG(SEASON_BANNER_BG);
 }
 
-void EventSeasonBanner_FreeRenderer(EventSeasonBanner *wk) {
-    switch (EventSeasonBanner_GetType(wk)) {
+void EventSeasonBanner_FreeRenderer(EventSeasonBanner *work) {
+    switch (EventSeasonBanner_GetType(work)) {
     case SEASON_BANNER_TYPE_FIELD:
-        EventSeasonBanner_FreeRendererFieldOpen(wk);
+        EventSeasonBanner_FreeRendererFieldOpen(work);
         break;
     case SEASON_BANNER_TYPE_STANDALONE:
-        EventSeasonBanner_FreeRendererStandalone(wk);
+        EventSeasonBanner_FreeRendererStandalone(work);
         break;
     }
 }
 
-void EventSeasonBanner_FreeRendererFieldOpen(EventSeasonBanner *wk) {
+void EventSeasonBanner_FreeRendererFieldOpen(EventSeasonBanner *work) {
 }
 
-void EventSeasonBanner_FreeRendererStandalone(EventSeasonBanner *wk) {
+void EventSeasonBanner_FreeRendererStandalone(EventSeasonBanner *work) {
     GFL_BGSystemReleaseBG(SEASON_BANNER_BG);
     GFL_BGSystemFree();
 }
@@ -284,40 +284,40 @@ void EventSeasonBanner_LoadGraphics(u8 season, HeapID heapId) {
     GFL_ArcToolFree(handle);
 }
 
-void EventSeasonBanner_UpdateRenderFX(EventSeasonBanner *wk, u32 state) {
-    switch (EventSeasonBanner_GetType(wk)) {
+void EventSeasonBanner_UpdateRenderFX(EventSeasonBanner *work, u32 state) {
+    switch (EventSeasonBanner_GetType(work)) {
     case SEASON_BANNER_TYPE_FIELD:
-        EventSeasonBanner_UpdateRenderFXFieldOpen(wk, state);
+        EventSeasonBanner_UpdateRenderFXFieldOpen(work, state);
         break;
     case SEASON_BANNER_TYPE_STANDALONE:
-        EventSeasonBanner_UpdateRenderFXStandalone(wk, state);
+        EventSeasonBanner_UpdateRenderFXStandalone(work, state);
         break;
     }
 }
 
-void EventSeasonBanner_UpdateRenderFXFieldOpen(const EventSeasonBanner *wk, u32 state) {
+void EventSeasonBanner_UpdateRenderFXFieldOpen(const EventSeasonBanner *work, u32 state) {
     if (state == SEASON_BANNER_STATE_FADE_IN) {
-        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)((f32)wk->timer / (f32)wk->duration * 16.0f + -16.0f));
+        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)((f32)work->timer / (f32)work->duration * 16.0f + -16.0f));
     } else if (state == SEASON_BANNER_STATE_FADE_OUT) {
-        if (wk->season == wk->endSeason) {
-            s32 alpha = (s32)((f32)wk->timer / (f32)wk->duration * 16.0f);
+        if (work->season == work->endSeason) {
+            s32 alpha = (s32)((f32)work->timer / (f32)work->duration * 16.0f);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 8, 0x11, 16 - alpha, alpha);
-            GXS_SetMasterBrightness((s32)((f32)wk->timer / (f32)wk->duration * 16.0f + -16.0f));
+            GXS_SetMasterBrightness((s32)((f32)work->timer / (f32)work->duration * 16.0f + -16.0f));
         } else {
-            G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)(0.0f - (f32)wk->timer / (f32)wk->duration * 16.0f));
+            G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)(0.0f - (f32)work->timer / (f32)work->duration * 16.0f));
         }
     }
 }
 
-void EventSeasonBanner_UpdateRenderFXStandalone(EventSeasonBanner *wk, u32 state) {
+void EventSeasonBanner_UpdateRenderFXStandalone(EventSeasonBanner *work, u32 state) {
     if (state == SEASON_BANNER_STATE_FADE_IN) {
-        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)((f32)wk->timer / (f32)wk->duration * 16.0f + -16.0f));
+        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)((f32)work->timer / (f32)work->duration * 16.0f + -16.0f));
     } else if (state == SEASON_BANNER_STATE_FADE_OUT) {
-        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)(0.0f - (f32)wk->timer / (f32)wk->duration * 16.0f));
+        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, (s32)(0.0f - (f32)work->timer / (f32)work->duration * 16.0f));
     }
 }
 
-u32 EventSeasonBanner_GetUpdatedState(EventSeasonBanner *wk, u32 state) {
+u32 EventSeasonBanner_GetUpdatedState(EventSeasonBanner *work, u32 state) {
     switch (state) {
     case SEASON_BANNER_STATE_INIT:
         state = SEASON_BANNER_STATE_LOAD;
@@ -326,18 +326,18 @@ u32 EventSeasonBanner_GetUpdatedState(EventSeasonBanner *wk, u32 state) {
         state = SEASON_BANNER_STATE_FADE_IN;
         break;
     case SEASON_BANNER_STATE_FADE_IN:
-        if (EventSeasonBanner_CheckTimerEnd(wk) == TRUE) {
+        if (EventSeasonBanner_CheckTimerEnd(work) == TRUE) {
             state = SEASON_BANNER_STATE_STAY;
         }
         break;
     case SEASON_BANNER_STATE_STAY:
-        if (EventSeasonBanner_CheckTimerEnd(wk) == TRUE || EventSeasonBanner_CheckUserSkipped(wk) == TRUE) {
+        if (EventSeasonBanner_CheckTimerEnd(work) == TRUE || EventSeasonBanner_CheckUserSkipped(work) == TRUE) {
             state = SEASON_BANNER_STATE_FADE_OUT;
         }
         break;
     case SEASON_BANNER_STATE_FADE_OUT:
-        if (EventSeasonBanner_CheckTimerEnd(wk) == TRUE) {
-            if (wk->endSeason == wk->season) {
+        if (EventSeasonBanner_CheckTimerEnd(work) == TRUE) {
+            if (work->endSeason == work->season) {
                 state = SEASON_BANNER_STATE_END;
             } else {
                 state = SEASON_BANNER_STATE_LOAD;
@@ -350,110 +350,110 @@ u32 EventSeasonBanner_GetUpdatedState(EventSeasonBanner *wk, u32 state) {
     return state;
 }
 
-void EventSeasonBanner_ProcessState(EventSeasonBanner *wk, u32 *state, u32 newState) {
+void EventSeasonBanner_ProcessState(EventSeasonBanner *work, u32 *state, u32 newState) {
     switch (newState) {
     case SEASON_BANNER_STATE_INIT:
-        EventSeasonBanner_InitRenderer(wk);
+        EventSeasonBanner_InitRenderer(work);
         break;
     case SEASON_BANNER_STATE_LOAD:
-        wk->season = Season_GetNext(wk->season);
-        EventSeasonBanner_LoadGraphics(wk->season, wk->heapId);
+        work->season = Season_GetNext(work->season);
+        EventSeasonBanner_LoadGraphics(work->season, work->heapId);
         break;
     case SEASON_BANNER_STATE_FADE_IN:
         GFL_BGSystemSetBGEnabled(SEASON_BANNER_BG, TRUE);
         GFL_BGSystemSetBGEnabled(0, FALSE);
         GX_SetMasterBrightness(0);
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 8, -16);
-        wk->duration = EventSeasonBanner_GetFadeInTime(wk);
+        work->duration = EventSeasonBanner_GetFadeInTime(work);
         break;
     case SEASON_BANNER_STATE_STAY:
-        wk->duration = EventSeasonBanner_GetStayTime(wk);
+        work->duration = EventSeasonBanner_GetStayTime(work);
         break;
     case SEASON_BANNER_STATE_FADE_OUT:
-        wk->duration = EventSeasonBanner_GetFadeOutTime(wk);
-        if (EventSeasonBanner_GetType(wk) == SEASON_BANNER_TYPE_FIELD && wk->season == wk->endSeason) {
-            FieldG2D_Prepare3DSurface(wk->field);
+        work->duration = EventSeasonBanner_GetFadeOutTime(work);
+        if (EventSeasonBanner_GetType(work) == SEASON_BANNER_TYPE_FIELD && work->season == work->endSeason) {
+            FieldG2D_Prepare3DSurface(work->field);
             GFL_BGSystemSetBGEnabled(SEASON_BANNER_BG, TRUE);
-            EventSeasonBanner_InvokeCallback(wk);
+            EventSeasonBanner_InvokeCallback(work);
         }
         break;
     case SEASON_BANNER_STATE_END:
         break;
     }
     *state = newState;
-    wk->timer = 0;
+    work->timer = 0;
 }
 
-void EventSeasonBanner_Update(EventSeasonBanner *wk, u32 *state) {
-    u32 newState = EventSeasonBanner_GetUpdatedState(wk, *state);
+void EventSeasonBanner_Update(EventSeasonBanner *work, u32 *state) {
+    u32 newState = EventSeasonBanner_GetUpdatedState(work, *state);
 
     if (*state != newState) {
-        EventSeasonBanner_ProcessState(wk, state, newState);
+        EventSeasonBanner_ProcessState(work, state, newState);
     }
 }
 
-void EventSeasonBanner_SetFieldBannerFlag(EventSeasonBanner *wk) {
-    if (wk->field != NULL) {
-        Field_SetSeasonBannerOverdrawFlag(wk->field, TRUE);
+void EventSeasonBanner_SetFieldBannerFlag(EventSeasonBanner *work) {
+    if (work->field != NULL) {
+        Field_SetSeasonBannerOverdrawFlag(work->field, TRUE);
     }
 }
 
-void EventSeasonBanner_End(EventSeasonBanner *wk) {
+void EventSeasonBanner_End(EventSeasonBanner *work) {
     GFL_BGSystemSetBGEnabled(SEASON_BANNER_BG, FALSE);
-    if (wk->field != NULL) {
-        Field_SetSeasonBannerOverdrawFlag(wk->field, FALSE);
+    if (work->field != NULL) {
+        Field_SetSeasonBannerOverdrawFlag(work->field, FALSE);
     }
-    EventSeasonBanner_FreeRenderer(wk);
+    EventSeasonBanner_FreeRenderer(work);
 }
 
-u32 EventSeasonBanner_GetType(EventSeasonBanner *wk) {
-    return wk->type;
+u32 EventSeasonBanner_GetType(EventSeasonBanner *work) {
+    return work->type;
 }
 
-BOOL EventSeasonBanner_CheckUserSkipped(EventSeasonBanner *wk) {
-    return wk->cancelled;
+BOOL EventSeasonBanner_CheckUserSkipped(EventSeasonBanner *work) {
+    return work->cancelled;
 }
 
-void EventSeasonBanner_SetCancelled(EventSeasonBanner *wk) {
-    wk->cancelled = TRUE;
+void EventSeasonBanner_SetCancelled(EventSeasonBanner *work) {
+    work->cancelled = TRUE;
 }
 
-BOOL EventSeasonBanner_CheckTimerEnd(EventSeasonBanner *wk) {
-    if (wk->duration < wk->timer) {
+BOOL EventSeasonBanner_CheckTimerEnd(EventSeasonBanner *work) {
+    if (work->duration < work->timer) {
         return TRUE;
     }
     return FALSE;
 }
 
-u32 EventSeasonBanner_GetFadeInTime(EventSeasonBanner *wk) {
-    if (EventSeasonBanner_GetType(wk) == SEASON_BANNER_TYPE_STANDALONE) {
+u32 EventSeasonBanner_GetFadeInTime(EventSeasonBanner *work) {
+    if (EventSeasonBanner_GetType(work) == SEASON_BANNER_TYPE_STANDALONE) {
         return 30;
     }
     return 10;
 }
 
-u32 EventSeasonBanner_GetFadeOutTime(EventSeasonBanner *wk) {
-    if (EventSeasonBanner_GetType(wk) == SEASON_BANNER_TYPE_STANDALONE) {
+u32 EventSeasonBanner_GetFadeOutTime(EventSeasonBanner *work) {
+    if (EventSeasonBanner_GetType(work) == SEASON_BANNER_TYPE_STANDALONE) {
         return 60;
     }
-    if (wk->season == wk->endSeason) {
+    if (work->season == work->endSeason) {
         return 20;
     }
     return 10;
 }
 
-u32 EventSeasonBanner_GetStayTime(EventSeasonBanner *wk) {
-    if (EventSeasonBanner_GetType(wk) == SEASON_BANNER_TYPE_STANDALONE) {
+u32 EventSeasonBanner_GetStayTime(EventSeasonBanner *work) {
+    if (EventSeasonBanner_GetType(work) == SEASON_BANNER_TYPE_STANDALONE) {
         return 120;
     }
-    if (wk->season == wk->endSeason) {
+    if (work->season == work->endSeason) {
         return 60;
     }
     return 30;
 }
 
-void EventSeasonBanner_InvokeCallback(EventSeasonBanner *wk) {
-    if (wk->callback != NULL) {
-        wk->callback(wk->callbackArg);
+void EventSeasonBanner_InvokeCallback(EventSeasonBanner *work) {
+    if (work->callback != NULL) {
+        work->callback(work->callbackArg);
     }
 }

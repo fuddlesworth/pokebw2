@@ -157,36 +157,36 @@ static GFLNetInitData sNetInit = {
 static u32 sGameType;
 
 // Whether the player presses A or B, or touches the screen when the login lets them
-static BOOL WifiLogin_IsInputPressed(WifiLoginWork *work) {
+static BOOL WifiLogin_IsInputPressed(WifiLoginWork *data) {
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         return TRUE;
     }
-    if (work->param->displayStyle != WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT && GFL_HIDIsTouchPressed()) {
+    if (data->param->displayStyle != WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT && GFL_HIDIsTouchPressed()) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void WifiLogin_SetState(WifiLoginWork *work, WifiLoginStateFunction state) {
-    work->state = state;
+static void WifiLogin_SetState(WifiLoginWork *data, WifiLoginStateFunction state) {
+    data->state = state;
 }
 
 // The login's one network command
-static void WifiLogin_OnNetCommand(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiLoginWork *wk = work;
+static void WifiLogin_OnNetCommand(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    WifiLoginWork *work = arg;
 
     if (handle == NetHandle_GetOwn()) {
         if (netId != NetSystem_GetNetId()) {
-            wk->aidMismatch = 1;
+            work->aidMismatch = 1;
         }
     }
 }
 
-static void *WifiLogin_GetInfo(void *work) {
+static void *WifiLogin_GetInfo(void *data) {
     return &sGameType;
 }
 
-static int WifiLogin_GetInfoSize(void *work) {
+static int WifiLogin_GetInfoSize(void *data) {
     return sizeof(sGameType);
 }
 
@@ -197,186 +197,186 @@ static int WifiLogin_IsSameGame(int gameCommandBase, int beaconCommandBase) {
     return FALSE;
 }
 
-static int WifiLogin_GetUserData(void *work) {
-    WifiLoginWork *wk = work;
+static int WifiLogin_GetUserData(void *data) {
+    WifiLoginWork *work = data;
 
-    return (int)WifiList_GetMyUserData(GameData_GetWifiList(wk->gameData));
+    return (int)WifiList_GetMyUserData(GameData_GetWifiList(work->gameData));
 }
 
-static int WifiLogin_GetFriendData(void *work) {
-    WifiLoginWork *wk = work;
+static int WifiLogin_GetFriendData(void *data) {
+    WifiLoginWork *work = data;
 
-    return (int)WifiList_GetFriendData(GameData_GetWifiList(wk->gameData), 0);
+    return (int)WifiList_GetFriendData(GameData_GetWifiList(work->gameData), 0);
 }
 
-static void WifiLogin_OnFriendCode(int code, int param, void *work) {
-    WifiLoginWork *wk = work;
+static void WifiLogin_OnFriendCode(int code, int param, void *data) {
+    WifiLoginWork *work = data;
 
-    WifiList_MergeFriendRecord(GameData_GetWifiList(wk->gameData), code, param);
+    WifiList_MergeFriendRecord(GameData_GetWifiList(work->gameData), code, param);
 }
 
-static void WifiLogin_StateWaitMessageEnd(WifiLoginWork *work) {
-    if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(work->msg) && WifiLogin_IsInputPressed(work)) {
-        WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+static void WifiLogin_StateWaitMessageEnd(WifiLoginWork *data) {
+    if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(data->msg) && WifiLogin_IsInputPressed(data)) {
+        WifiLogin_SetState(data, WifiLogin_StateRunCallback);
     }
 }
 
-static void WifiLogin_StateWaitInputThenExit(WifiLoginWork *work) {
-    if (WifiLogin_IsInputPressed(work)) {
-        WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+static void WifiLogin_StateWaitInputThenExit(WifiLoginWork *data) {
+    if (WifiLogin_IsInputPressed(data)) {
+        WifiLoginMessage_ClearNotice(data->msg);
+        if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+            WifiLoginMessage_PrintTitle(data->msg, WIFILOGIN_TITLE_MESSAGE);
         }
-        if (work->param->buffer != NULL) {
-            WifiLogin_SetState(work, WifiLogin_StateStartConnect);
+        if (data->param->buffer != NULL) {
+            WifiLogin_SetState(data, WifiLogin_StateStartConnect);
         } else {
-            WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+            WifiLogin_SetState(data, WifiLogin_StateRunCallback);
         }
     } else {
-        WifiLogin_CheckNetError(work);
+        WifiLogin_CheckNetError(data);
     }
 }
 
 // Goes on once the network is up: tells the player the settings were fixed, or goes to the connection
-static void WifiLogin_CheckLoggedIn(WifiLoginWork *work) {
+static void WifiLogin_CheckLoggedIn(WifiLoginWork *data) {
     if (NetState_IsWifiConnecting()) {
-        if (work->userDataInvalid) {
-            WifiLoginMessage_ClearTitle(work->msg);
-            WifiLoginMessage_ClearWindow(work->msg);
+        if (data->userDataInvalid) {
+            WifiLoginMessage_ClearTitle(data->msg);
+            WifiLoginMessage_ClearWindow(data->msg);
             if (isRunningOnDSi()) {
-                WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_WiFiUserInformation_4);
+                WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_WiFiUserInformation_4);
             } else {
-                WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_WiFiUserInformation_2);
+                WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_WiFiUserInformation_2);
             }
-            WifiLogin_SetState(work, WifiLogin_StateWaitInputThenExit);
-        } else if (work->param->buffer != NULL) {
-            WifiLogin_SetState(work, WifiLogin_StateStartConnect);
+            WifiLogin_SetState(data, WifiLogin_StateWaitInputThenExit);
+        } else if (data->param->buffer != NULL) {
+            WifiLogin_SetState(data, WifiLogin_StateStartConnect);
         } else {
-            WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+            WifiLogin_SetState(data, WifiLogin_StateRunCallback);
         }
     } else {
-        WifiLogin_CheckNetError(work);
+        WifiLogin_CheckNetError(data);
     }
 }
 
 // Waits for the user data to be saved
-static void WifiLogin_StateWaitSave(WifiLoginWork *work) {
+static void WifiLogin_StateWaitSave(WifiLoginWork *data) {
     if (DWCRap_IsUserDataDirty()) {
-        switch (GameData_UpdateSave(work->gameData)) {
+        switch (GameData_UpdateSave(data->gameData)) {
         case SAVE_RESULT_CONTINUE:
         case SAVE_RESULT_LAST:
             return;
         }
         DWCRap_ClearUserDataDirty();
     }
-    WifiLogin_CheckLoggedIn(work);
+    WifiLogin_CheckLoggedIn(data);
 }
 
-static void WifiLogin_StateStartSave(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsDone(work->msg)) {
-        PlayerInfo_InitProfileId(GetGameDataPlayerInfo(work->gameData), WifiList_GetMyGSID(work->wifiList));
-        GameData_StartSave(work->gameData);
-        work->saved = TRUE;
-        WifiLogin_SetState(work, WifiLogin_StateWaitSave);
+static void WifiLogin_StateStartSave(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsDone(data->msg)) {
+        PlayerInfo_InitProfileId(GetGameDataPlayerInfo(data->gameData), WifiList_GetMyGSID(data->wifiList));
+        GameData_StartSave(data->gameData);
+        data->saved = TRUE;
+        WifiLogin_SetState(data, WifiLogin_StateWaitSave);
     }
 }
 
-static void WifiLogin_StateWaitMessageThenSave(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsDone(work->msg)) {
-        if (DWCRap_IsUserDataDirty() && !work->saved && work->param->mode != WIFILOGIN_MODE_NO_SAVE) {
-            WifiLoginMessage_PrintWaiting(work->msg, WifiError_Text_SavingDontTurnOff);
-            WifiLogin_SetState(work, WifiLogin_StateStartSave);
+static void WifiLogin_StateWaitMessageThenSave(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsDone(data->msg)) {
+        if (DWCRap_IsUserDataDirty() && !data->saved && data->param->mode != WIFILOGIN_MODE_NO_SAVE) {
+            WifiLoginMessage_PrintWaiting(data->msg, WifiError_Text_SavingDontTurnOff);
+            WifiLogin_SetState(data, WifiLogin_StateStartSave);
         } else {
-            WifiLogin_CheckLoggedIn(work);
+            WifiLogin_CheckLoggedIn(data);
         }
     }
 }
 
 // Starts the network library for the Wi-Fi connection
-static void WifiLogin_StateStartNet(WifiLoginWork *work) {
+static void WifiLogin_StateStartNet(WifiLoginWork *data) {
     if (OS_IsRunOnTwl()) {
         sNetInit.wifiHeapSize = 0x79000;
     } else {
         sNetInit.wifiHeapSize = 0x5e400;
     }
-    if (work->param->serviceId == WIFILOGIN_SERVICE_BATTLE_SUBWAY) {
+    if (data->param->serviceId == WIFILOGIN_SERVICE_BATTLE_SUBWAY) {
         sNetInit.wifiHeapSize = 0x50000;
-    } else if (work->param->serviceId == WIFILOGIN_SERVICE_WIFI_BATTLE_MATCH) {
+    } else if (data->param->serviceId == WIFILOGIN_SERVICE_WIFI_BATTLE_MATCH) {
         sNetInit.wifiHeapSize = 0x6e000;
     }
-    if (work->param->serviceId != WIFILOGIN_SERVICE_WIFI_CLUB) {
+    if (data->param->serviceId != WIFILOGIN_SERVICE_WIFI_CLUB) {
         sNetInit.getFriendData = NULL;
     }
-    sNetInit.gameCommandBase = work->param->serviceId;
-    sGameType = work->param->serviceId;
-    GFL_NetInit(&sNetInit, NULL, work);
+    sNetInit.gameCommandBase = data->param->serviceId;
+    sGameType = data->param->serviceId;
+    GFL_NetInit(&sNetInit, NULL, data);
     NetState_StartWifiLogin();
-    if (work->param->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
-        GFL_NetSetIconScreen(FALSE, work->heapId);
+    if (data->param->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
+        GFL_NetSetIconScreen(FALSE, data->heapId);
     } else {
-        GFL_NetSetIconScreen(TRUE, work->heapId);
+        GFL_NetSetIconScreen(TRUE, data->heapId);
     }
-    WifiLoginMessage_PrintWaiting(work->msg, WifiError_Text_ConnectingNintendoWiFi);
-    WifiLoginDisplay_SetPaletteFlag(work->disp);
-    WifiLogin_SetState(work, WifiLogin_StateWaitMessageThenSave);
+    WifiLoginMessage_PrintWaiting(data->msg, WifiError_Text_ConnectingNintendoWiFi);
+    WifiLoginDisplay_SetPaletteFlag(data->disp);
+    WifiLogin_SetState(data, WifiLogin_StateWaitMessageThenSave);
 }
 
-static void WifiLogin_StateWaitConfirmStart(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsMenuAnswered(work->menu)) {
-        if (WifiLoginMessage_GetMenuAnswer(work->menu) == CONFIRM_DIALOG_RESULT_YES) {
-            work->param->result = WIFILOGIN_RESULT_OK;
-            WifiLogin_SetState(work, WifiLogin_StateStartNet);
+static void WifiLogin_StateWaitConfirmStart(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsMenuAnswered(data->menu)) {
+        if (WifiLoginMessage_GetMenuAnswer(data->menu) == CONFIRM_DIALOG_RESULT_YES) {
+            data->param->result = WIFILOGIN_RESULT_OK;
+            WifiLogin_SetState(data, WifiLogin_StateStartNet);
         } else {
-            work->param->result = WIFILOGIN_RESULT_FAILED;
-            WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+            data->param->result = WIFILOGIN_RESULT_FAILED;
+            WifiLogin_SetState(data, WifiLogin_StateRunCallback);
         }
-        WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+        WifiLoginMessage_ClearNotice(data->msg);
+        if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+            WifiLoginMessage_PrintTitle(data->msg, WIFILOGIN_TITLE_MESSAGE);
         }
-        WifiLoginMessage_FreeMenu(work->menu);
-        work->menu = NULL;
+        WifiLoginMessage_FreeMenu(data->menu);
+        data->menu = NULL;
     }
 }
 
-static void WifiLogin_StateWaitConfirmRetry(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsMenuAnswered(work->menu)) {
-        if (WifiLoginMessage_GetMenuAnswer(work->menu) == CONFIRM_DIALOG_RESULT_YES) {
-            work->param->result = WIFILOGIN_RESULT_OK;
-            WifiLogin_SetState(work, WifiLogin_StateStartNet);
+static void WifiLogin_StateWaitConfirmRetry(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsMenuAnswered(data->menu)) {
+        if (WifiLoginMessage_GetMenuAnswer(data->menu) == CONFIRM_DIALOG_RESULT_YES) {
+            data->param->result = WIFILOGIN_RESULT_OK;
+            WifiLogin_SetState(data, WifiLogin_StateStartNet);
         } else {
-            work->param->result = WIFILOGIN_RESULT_FAILED;
-            WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+            data->param->result = WIFILOGIN_RESULT_FAILED;
+            WifiLogin_SetState(data, WifiLogin_StateRunCallback);
         }
-        WifiLoginMessage_ClearNotice(work->msg);
-        WifiLoginMessage_ClearWindow(work->msg);
-        WifiLoginMessage_FreeMenu(work->menu);
-        work->menu = NULL;
-        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+        WifiLoginMessage_ClearNotice(data->msg);
+        WifiLoginMessage_ClearWindow(data->msg);
+        WifiLoginMessage_FreeMenu(data->menu);
+        data->menu = NULL;
+        if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+            WifiLoginMessage_PrintTitle(data->msg, WIFILOGIN_TITLE_MESSAGE);
         }
     }
 }
 
-static void WifiLogin_StateOpenConfirmStart(WifiLoginWork *work) {
-    if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(work->msg)) {
-        work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                                 work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
-        WifiLogin_SetState(work, WifiLogin_StateWaitConfirmStart);
+static void WifiLogin_StateOpenConfirmStart(WifiLoginWork *data) {
+    if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(data->msg)) {
+        data->menu = WifiLoginMessage_CreateMenu(data->msg, WIFILOGIN_MENU_LAYOUT_LOW,
+                                                 data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
+        WifiLogin_SetState(data, WifiLogin_StateWaitConfirmStart);
     }
 }
 
-static void WifiLogin_StateOpenConfirmError(WifiLoginWork *work) {
+static void WifiLogin_StateOpenConfirmError(WifiLoginWork *data) {
     if (GFL_WipeIsFinished()) {
-        WifiLoginMessage_ClearTitle(work->msg);
-        work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                                 work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
-        WifiLogin_SetState(work, WifiLogin_StateWaitConfirmRetry);
+        WifiLoginMessage_ClearTitle(data->msg);
+        data->menu = WifiLoginMessage_CreateMenu(data->msg, WIFILOGIN_MENU_LAYOUT_LOW,
+                                                 data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
+        WifiLogin_SetState(data, WifiLogin_StateWaitConfirmRetry);
     }
 }
 
 // Stops at a network error and tells the player, returning whether there was one
-static BOOL WifiLogin_CheckNetError(WifiLoginWork *work) {
+static BOOL WifiLogin_CheckNetError(WifiLoginWork *data) {
     if (GFL_NetErrCheck()) {
         switch (NetState_GetErrorInfo()->errorType) {
         case DWC_ETYPE_LIGHT:
@@ -385,19 +385,19 @@ static BOOL WifiLogin_CheckNetError(WifiLoginWork *work) {
         case DWC_ETYPE_SHUTDOWN_GHTTP:
         case DWC_ETYPE_SHUTDOWN_ND:
         case DWC_ETYPE_DISCONNECT:
-            WifiLoginMessage_ClearNotice(work->msg);
-            WifiLoginMessage_ClearTitle(work->msg);
-            WifiLoginMessage_ClearWindow(work->msg);
+            WifiLoginMessage_ClearNotice(data->msg);
+            WifiLoginMessage_ClearTitle(data->msg);
+            WifiLoginMessage_ClearWindow(data->msg);
             GFL_NetErrShowScreen();
-            WifiLoginDisplay_ResetBlend(work->disp);
+            WifiLoginDisplay_ResetBlend(data->disp);
             if (GFL_NetIsInitialized()) {
                 GFL_NetErrShutdown();
             }
             NetState_ClearWifiError();
             GFL_NetErrClear();
             NetState_ClearError();
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_DisconnectedFromNintendoWi);
-            WifiLogin_SetState(work, WifiLogin_StateOpenConfirmError);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_DisconnectedFromNintendoWi);
+            WifiLogin_SetState(data, WifiLogin_StateOpenConfirmError);
             return TRUE;
         case DWC_ETYPE_FATAL:
             GFL_NetErrAbort();
@@ -407,306 +407,306 @@ static BOOL WifiLogin_CheckNetError(WifiLoginWork *work) {
     return FALSE;
 }
 
-static void WifiLogin_StateOpenYesNumber(WifiLoginWork *work) {
-    if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(work->msg)) {
-        work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_HIGH,
-                                                 work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
-        WifiLogin_SetState(work, WifiLogin_StateWaitConfirmRetry);
+static void WifiLogin_StateOpenYesNumber(WifiLoginWork *data) {
+    if (GFL_WipeIsFinished() && WifiLoginMessage_IsDone(data->msg)) {
+        data->menu = WifiLoginMessage_CreateMenu(data->msg, WIFILOGIN_MENU_LAYOUT_HIGH,
+                                                 data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 0);
+        WifiLogin_SetState(data, WifiLogin_StateWaitConfirmRetry);
     }
 }
 
-static void WifiLogin_StateWaitResetConfirm(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsMenuAnswered(work->menu)) {
-        if (WifiLoginMessage_GetMenuAnswer(work->menu) == CONFIRM_DIALOG_RESULT_YES) {
+static void WifiLogin_StateWaitResetConfirm(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsMenuAnswered(data->menu)) {
+        if (WifiLoginMessage_GetMenuAnswer(data->menu) == CONFIRM_DIALOG_RESULT_YES) {
             TournamentEntry *entry =
-                TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(work->gameData)), 0);
+                TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(data->gameData)), 0);
 
-            BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(work->gameData)), 1);
+            BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(data->gameData)), 1);
             TournamentEntry_SetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 5);
-            work->param->result = WIFILOGIN_RESULT_OK;
-            initWifi(work->wifiList);
-            WifiLogin_SetState(work, WifiLogin_StateStartNet);
+            data->param->result = WIFILOGIN_RESULT_OK;
+            initWifi(data->wifiList);
+            WifiLogin_SetState(data, WifiLogin_StateStartNet);
         } else {
-            work->param->result = WIFILOGIN_RESULT_FAILED;
-            WifiLogin_SetState(work, WifiLogin_StateCheckStart);
+            data->param->result = WIFILOGIN_RESULT_FAILED;
+            WifiLogin_SetState(data, WifiLogin_StateCheckStart);
         }
-        WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+        WifiLoginMessage_ClearNotice(data->msg);
+        if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+            WifiLoginMessage_PrintTitle(data->msg, WIFILOGIN_TITLE_MESSAGE);
         }
-        WifiLoginMessage_FreeMenu(work->menu);
-        work->menu = NULL;
+        WifiLoginMessage_FreeMenu(data->menu);
+        data->menu = NULL;
     }
 }
 
-static void WifiLogin_StateOpenResetConfirm(WifiLoginWork *work) {
-    work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                             work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
-    WifiLogin_SetState(work, WifiLogin_StateWaitResetConfirm);
+static void WifiLogin_StateOpenResetConfirm(WifiLoginWork *data) {
+    data->menu = WifiLoginMessage_CreateMenu(data->msg, WIFILOGIN_MENU_LAYOUT_LOW,
+                                             data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
+    WifiLogin_SetState(data, WifiLogin_StateWaitResetConfirm);
 }
 
-static void WifiLogin_StateWaitProfileConfirm(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsMenuAnswered(work->menu)) {
-        u8 answer = WifiLoginMessage_GetMenuAnswer(work->menu);
+static void WifiLogin_StateWaitProfileConfirm(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsMenuAnswered(data->menu)) {
+        u8 answer = WifiLoginMessage_GetMenuAnswer(data->menu);
 
-        WifiLoginMessage_ClearNotice(work->msg);
-        if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-            WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+        WifiLoginMessage_ClearNotice(data->msg);
+        if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+            WifiLoginMessage_PrintTitle(data->msg, WIFILOGIN_TITLE_MESSAGE);
         }
-        WifiLoginMessage_FreeMenu(work->menu);
-        work->menu = NULL;
+        WifiLoginMessage_FreeMenu(data->menu);
+        data->menu = NULL;
         if (answer == CONFIRM_DIALOG_RESULT_YES) {
             TournamentEntry *entry =
-                TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(work->gameData)), 0);
+                TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(data->gameData)), 0);
             u32 field2 = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_CUP_ID);
             u32 field10 = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE);
 
             if (field2 != 0 && field10 >= 1 && field10 <= 4) {
-                WifiLoginMessage_ClearTitle(work->msg);
-                WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_SureWantUpdateWi);
-                WifiLogin_SetState(work, WifiLogin_StateOpenResetConfirm);
+                WifiLoginMessage_ClearTitle(data->msg);
+                WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_SureWantUpdateWi);
+                WifiLogin_SetState(data, WifiLogin_StateOpenResetConfirm);
                 return;
             }
-            work->param->result = WIFILOGIN_RESULT_OK;
-            initWifi(work->wifiList);
-            WifiLogin_SetState(work, WifiLogin_StateStartNet);
+            data->param->result = WIFILOGIN_RESULT_OK;
+            initWifi(data->wifiList);
+            WifiLogin_SetState(data, WifiLogin_StateStartNet);
         } else {
-            work->param->result = WIFILOGIN_RESULT_FAILED;
-            WifiLogin_SetState(work, WifiLogin_StateCheckStart);
+            data->param->result = WIFILOGIN_RESULT_FAILED;
+            WifiLogin_SetState(data, WifiLogin_StateCheckStart);
         }
     }
 }
 
-static void WifiLogin_StateOpenProfileConfirm(WifiLoginWork *work) {
-    work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                             work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
-    WifiLogin_SetState(work, WifiLogin_StateWaitProfileConfirm);
+static void WifiLogin_StateOpenProfileConfirm(WifiLoginWork *data) {
+    data->menu = WifiLoginMessage_CreateMenu(data->msg, WIFILOGIN_MENU_LAYOUT_LOW,
+                                             data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
+    WifiLogin_SetState(data, WifiLogin_StateWaitProfileConfirm);
 }
 
-static void WifiLogin_StateWaitFixConfirm(WifiLoginWork *work) {
-    if (WifiLoginMessage_IsMenuAnswered(work->menu)) {
-        if (WifiLoginMessage_GetMenuAnswer(work->menu) == CONFIRM_DIALOG_RESULT_YES) {
-            work->param->result = WIFILOGIN_RESULT_OK;
-            WifiLoginMessage_ClearTitle(work->msg);
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_ConnectNintendoWiFi_2);
-            WifiLogin_SetState(work, WifiLogin_StateOpenProfileConfirm);
+static void WifiLogin_StateWaitFixConfirm(WifiLoginWork *data) {
+    if (WifiLoginMessage_IsMenuAnswered(data->menu)) {
+        if (WifiLoginMessage_GetMenuAnswer(data->menu) == CONFIRM_DIALOG_RESULT_YES) {
+            data->param->result = WIFILOGIN_RESULT_OK;
+            WifiLoginMessage_ClearTitle(data->msg);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_ConnectNintendoWiFi_2);
+            WifiLogin_SetState(data, WifiLogin_StateOpenProfileConfirm);
         } else {
-            work->param->result = WIFILOGIN_RESULT_FAILED;
-            WifiLoginMessage_ClearNotice(work->msg);
-            if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-                WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+            data->param->result = WIFILOGIN_RESULT_FAILED;
+            WifiLoginMessage_ClearNotice(data->msg);
+            if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+                WifiLoginMessage_PrintTitle(data->msg, WIFILOGIN_TITLE_MESSAGE);
             }
-            WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+            WifiLogin_SetState(data, WifiLogin_StateRunCallback);
         }
-        WifiLoginMessage_FreeMenu(work->menu);
-        work->menu = NULL;
+        WifiLoginMessage_FreeMenu(data->menu);
+        data->menu = NULL;
     }
 }
 
-static void WifiLogin_StateOpenFixConfirm(WifiLoginWork *work) {
-    work->menu = WifiLoginMessage_CreateMenu(work->msg, WIFILOGIN_MENU_LAYOUT_LOW,
-                                             work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
-    WifiLogin_SetState(work, WifiLogin_StateWaitFixConfirm);
+static void WifiLogin_StateOpenFixConfirm(WifiLoginWork *data) {
+    data->menu = WifiLoginMessage_CreateMenu(data->msg, WIFILOGIN_MENU_LAYOUT_LOW,
+                                             data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT, 1);
+    WifiLogin_SetState(data, WifiLogin_StateWaitFixConfirm);
 }
 
-static void WifiLogin_StateWaitInputThenFix(WifiLoginWork *work) {
-    if (GFL_WipeIsFinished() && WifiLogin_IsInputPressed(work)) {
-        WifiLoginMessage_ClearTitle(work->msg);
+static void WifiLogin_StateWaitInputThenFix(WifiLoginWork *data) {
+    if (GFL_WipeIsFinished() && WifiLogin_IsInputPressed(data)) {
+        WifiLoginMessage_ClearTitle(data->msg);
         if (isRunningOnDSi()) {
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_UpdateWiFiUser_2);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_UpdateWiFiUser_2);
         } else {
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_UpdateWiFiUser);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_UpdateWiFiUser);
         }
-        WifiLogin_SetState(work, WifiLogin_StateOpenFixConfirm);
+        WifiLogin_SetState(data, WifiLogin_StateOpenFixConfirm);
     }
 }
 
 // Checks that the console can connect, and what state its settings are in
-static void WifiLogin_StateCheckStart(WifiLoginWork *work) {
+static void WifiLogin_StateCheckStart(WifiLoginWork *data) {
     if (!isWirelessEnabled()) {
-        WifiLoginMessage_ClearTitle(work->msg);
-        WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_WirelessCommunicationsTurnedOff);
-        work->param->result = WIFILOGIN_RESULT_FAILED;
-        WifiLogin_SetState(work, WifiLogin_StateWaitMessageEnd);
+        WifiLoginMessage_ClearTitle(data->msg);
+        WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_WirelessCommunicationsTurnedOff);
+        data->param->result = WIFILOGIN_RESULT_FAILED;
+        WifiLogin_SetState(data, WifiLogin_StateWaitMessageEnd);
         return;
     }
     if (!hasLicenseBeenAccepted()) {
-        WifiLoginMessage_ClearTitle(work->msg);
-        WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_UseFeatureMustAccept);
-        work->param->result = WIFILOGIN_RESULT_FAILED;
-        WifiLogin_SetState(work, WifiLogin_StateWaitMessageEnd);
+        WifiLoginMessage_ClearTitle(data->msg);
+        WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_UseFeatureMustAccept);
+        data->param->result = WIFILOGIN_RESULT_FAILED;
+        WifiLogin_SetState(data, WifiLogin_StateWaitMessageEnd);
         return;
     }
-    if (work->param->mode == WIFILOGIN_MODE_NO_SAVE) {
-        WifiLoginMessage_Print(work->msg, WifiError_Text_ConnectNintendoWiFi);
-        WifiLogin_SetState(work, WifiLogin_StateOpenYesNumber);
+    if (data->param->mode == WIFILOGIN_MODE_NO_SAVE) {
+        WifiLoginMessage_Print(data->msg, WifiError_Text_ConnectNintendoWiFi);
+        WifiLogin_SetState(data, WifiLogin_StateOpenYesNumber);
         return;
     }
-    if (!DWC_CheckHasProfile(WifiList_GetMyUserData(work->wifiList))) {
-        work->userDataInvalid = TRUE;
-        WifiLoginMessage_ClearTitle(work->msg);
+    if (!DWC_CheckHasProfile(WifiList_GetMyUserData(data->wifiList))) {
+        data->userDataInvalid = TRUE;
+        WifiLoginMessage_ClearTitle(data->msg);
         if (!isRunningOnDSi()) {
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_NintendoWiFiConnection_4);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_NintendoWiFiConnection_4);
         } else {
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_NintendoWiFiConnection_5);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_NintendoWiFiConnection_5);
         }
-        WifiLogin_SetState(work, WifiLogin_StateOpenConfirmStart);
+        WifiLogin_SetState(data, WifiLogin_StateOpenConfirmStart);
         return;
     }
-    if (!DWC_CheckValidConsole(WifiList_GetMyUserData(work->wifiList))) {
-        work->userDataInvalid = TRUE;
-        WifiLoginMessage_ClearTitle(work->msg);
+    if (!DWC_CheckValidConsole(WifiList_GetMyUserData(data->wifiList))) {
+        data->userDataInvalid = TRUE;
+        WifiLoginMessage_ClearTitle(data->msg);
         if (!isRunningOnDSi()) {
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_UnableConnectNintendoWi_4);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_UnableConnectNintendoWi_4);
         } else {
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_UnableConnectNintendoWi_5);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_UnableConnectNintendoWi_5);
         }
-        WifiLogin_SetState(work, WifiLogin_StateWaitInputThenFix);
+        WifiLogin_SetState(data, WifiLogin_StateWaitInputThenFix);
         return;
     }
-    if (work->param->mode == WIFILOGIN_MODE_RETRY) {
-        WifiLoginMessage_ClearTitle(work->msg);
-        WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_DisconnectedFromNintendoWi);
-        WifiLogin_SetState(work, WifiLogin_StateOpenConfirmError);
+    if (data->param->mode == WIFILOGIN_MODE_RETRY) {
+        WifiLoginMessage_ClearTitle(data->msg);
+        WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_DisconnectedFromNintendoWi);
+        WifiLogin_SetState(data, WifiLogin_StateOpenConfirmError);
     } else {
-        WifiLoginMessage_Print(work->msg, WifiError_Text_ConnectNintendoWiFi);
-        WifiLogin_SetState(work, WifiLogin_StateOpenYesNumber);
+        WifiLoginMessage_Print(data->msg, WifiError_Text_ConnectNintendoWiFi);
+        WifiLogin_SetState(data, WifiLogin_StateOpenYesNumber);
     }
 }
 
-static void WifiLogin_StateWaitFadeOut(WifiLoginWork *work) {
+static void WifiLogin_StateWaitFadeOut(WifiLoginWork *data) {
     if (GFL_WipeIsFinished()) {
-        WifiLogin_SetState(work, NULL);
+        WifiLogin_SetState(data, NULL);
     }
 }
 
 // Calls the caller's callback until it is done, then fades out
-static void WifiLogin_StateRunCallback(WifiLoginWork *work) {
-    if (work->param->callback != NULL && work->param->result == WIFILOGIN_RESULT_OK) {
-        int status = work->param->callback(work->msg, work->param->callbackData);
+static void WifiLogin_StateRunCallback(WifiLoginWork *data) {
+    if (data->param->callback != NULL && data->param->result == WIFILOGIN_RESULT_OK) {
+        int status = data->param->callback(data->msg, data->param->callbackData);
 
         if (status == WIFILOGIN_CALLBACK_RUNNING) {
             return;
         }
         switch (status) {
         case WIFILOGIN_CALLBACK_DONE:
-            work->param->result = WIFILOGIN_RESULT_OK;
-            WifiLogin_SetState(work, WifiLogin_StateStartFadeOut);
+            data->param->result = WIFILOGIN_RESULT_OK;
+            WifiLogin_SetState(data, WifiLogin_StateStartFadeOut);
             break;
         case WIFILOGIN_CALLBACK_ERROR:
-            work->param->result = WIFILOGIN_RESULT_FAILED;
-            WifiLoginMessage_ClearNotice(work->msg);
-            WifiLoginMessage_ClearTitle(work->msg);
-            WifiLoginMessage_ClearWindow(work->msg);
+            data->param->result = WIFILOGIN_RESULT_FAILED;
+            WifiLoginMessage_ClearNotice(data->msg);
+            WifiLoginMessage_ClearTitle(data->msg);
+            WifiLoginMessage_ClearWindow(data->msg);
             if (GFL_NetIsInitialized()) {
                 GFL_NetErrShutdown();
             }
             NetState_ClearWifiError();
             GFL_NetErrClear();
             NetState_ClearError();
-            WifiLoginMessage_PrintNotice(work->msg, WifiError_Text_DisconnectedFromNintendoWi);
-            WifiLogin_SetState(work, WifiLogin_StateOpenConfirmError);
+            WifiLoginMessage_PrintNotice(data->msg, WifiError_Text_DisconnectedFromNintendoWi);
+            WifiLogin_SetState(data, WifiLogin_StateOpenConfirmError);
             break;
         }
         return;
     }
-    WifiLogin_SetState(work, WifiLogin_StateStartFadeOut);
+    WifiLogin_SetState(data, WifiLogin_StateStartFadeOut);
 }
 
-static void WifiLogin_StateStartFadeOut(WifiLoginWork *work) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, work->heapId);
-    if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT && work->param->keepBgm == 0) {
+static void WifiLogin_StateStartFadeOut(WifiLoginWork *data) {
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, data->heapId);
+    if (data->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT && data->param->keepBgm == 0) {
         GFL_SoundBGMFadeOut(8);
     }
-    WifiLogin_SetState(work, WifiLogin_StateWaitFadeOut);
+    WifiLogin_SetState(data, WifiLogin_StateWaitFadeOut);
 }
 
 // Connects to the Nintendo Wi-Fi Connection
-static void WifiLogin_StateConnect(WifiLoginWork *work) {
-    if (!WifiLogin_CheckNetError(work)) {
-        if (DWC_SVLGetTokenAsync("", work->param->buffer)) {
-            WifiLogin_SetState(work, WifiLogin_StateWaitConnect);
+static void WifiLogin_StateConnect(WifiLoginWork *data) {
+    if (!WifiLogin_CheckNetError(data)) {
+        if (DWC_SVLGetTokenAsync("", data->param->buffer)) {
+            WifiLogin_SetState(data, WifiLogin_StateWaitConnect);
         } else {
-            WifiLogin_CheckNetError(work);
+            WifiLogin_CheckNetError(data);
         }
     }
 }
 
-static void WifiLogin_StateStartConnect(WifiLoginWork *work) {
-    WifiLogin_SetState(work, WifiLogin_StateConnect);
+static void WifiLogin_StateStartConnect(WifiLoginWork *data) {
+    WifiLogin_SetState(data, WifiLogin_StateConnect);
 }
 
-static void WifiLogin_StateWaitConnect(WifiLoginWork *work) {
-    if (!WifiLogin_CheckNetError(work)) {
+static void WifiLogin_StateWaitConnect(WifiLoginWork *data) {
+    if (!WifiLogin_CheckNetError(data)) {
         int connection = DWC_SVLProcess();
 
         if (connection == DWC_SVL_STATE_SUCCESS) {
-            WifiLogin_SetState(work, WifiLogin_StateRunCallback);
+            WifiLogin_SetState(data, WifiLogin_StateRunCallback);
         } else if (connection == DWC_SVL_STATE_ERROR || connection == DWC_SVL_STATE_DIRTY ||
                    connection == DWC_SVL_STATE_CANCELED) {
-            WifiLogin_CheckNetError(work);
+            WifiLogin_CheckNetError(data);
         }
     }
 }
 
-static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiLoginProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     WifiLoginParam *loginParam = param;
-    WifiLoginWork *wk;
+    WifiLoginWork *work;
 
     GFL_ASSERT_MESSAGE(loginParam->serviceId != WIFILOGIN_SERVICE_NONE,
                        "\x83\x51\x81\x5b\x83\x80\x83\x54\x81\x5b\x83\x72\x83\x58ID\x82\xf0\x93\xfc"
                        "\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\n");
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFILOGIN, 0x18000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiLoginWork), HEAPID_WIFILOGIN);
-    MI_CpuFill8(wk, 0, sizeof(WifiLoginWork));
-    wk->heapId = HEAPID_WIFILOGIN;
-    wk->gameData = loginParam->gameData;
-    wk->disp = WifiLoginDisplay_Create(wk->heapId, loginParam->displayStyle, loginParam->messageStyle);
-    wk->msg = WifiLoginMessage_Create(wk->heapId, TEXT_BANK_WIFI_ERROR, loginParam->messageStyle);
-    wk->save = GameData_GetSaveControl(loginParam->gameData);
-    wk->wifiList = GameData_GetWifiList(loginParam->gameData);
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
-    wk->param = loginParam;
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiLoginWork), HEAPID_WIFILOGIN);
+    MI_CpuFill8(work, 0, sizeof(WifiLoginWork));
+    work->heapId = HEAPID_WIFILOGIN;
+    work->gameData = loginParam->gameData;
+    work->disp = WifiLoginDisplay_Create(work->heapId, loginParam->displayStyle, loginParam->messageStyle);
+    work->msg = WifiLoginMessage_Create(work->heapId, TEXT_BANK_WIFI_ERROR, loginParam->messageStyle);
+    work->save = GameData_GetSaveControl(loginParam->gameData);
+    work->wifiList = GameData_GetWifiList(loginParam->gameData);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
+    work->param = loginParam;
     if (GFL_NetIsInitialized()) {
         NetState_ClearWifiError();
         NetState_ClearError();
         GFL_NetErrShutdown();
         GFL_NetErrClear();
     }
-    WifiLogin_SetState(wk, WifiLogin_StateCheckStart);
-    if (wk->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-        WifiLoginMessage_PrintTitle(wk->msg, WIFILOGIN_TITLE_MESSAGE);
-        if (wk->param->keepBgm == 0) {
+    WifiLogin_SetState(work, WifiLogin_StateCheckStart);
+    if (work->param->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
+        WifiLoginMessage_PrintTitle(work->msg, WIFILOGIN_TITLE_MESSAGE);
+        if (work->param->keepBgm == 0) {
             GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         }
-    } else if (wk->param->keepBgm == 0) {
+    } else if (work->param->keepBgm == 0) {
         GFL_SoundBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
     }
     return TRUE;
 }
 
-static BOOL WifiLoginProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiLoginWork *wk = work;
+static BOOL WifiLoginProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiLoginWork *work = data;
     BOOL done = TRUE;
 
-    WifiLoginDisplay_Main(wk->disp);
-    WifiLoginMessage_Update(wk->msg);
-    if (wk->state != NULL) {
-        wk->state(wk);
+    WifiLoginDisplay_Main(work->disp);
+    WifiLoginMessage_Update(work->msg);
+    if (work->state != NULL) {
+        work->state(work);
         done = FALSE;
     }
-    if (wk->menu != NULL) {
-        WifiLoginMessage_UpdateMenu(wk->menu);
+    if (work->menu != NULL) {
+        WifiLoginMessage_UpdateMenu(work->menu);
     }
     return done;
 }
 
-static BOOL WifiLoginProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiLoginWork *wk = work;
+static BOOL WifiLoginProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiLoginWork *work = data;
 
     GFL_BGSystemReleaseBG(7);
-    WifiLoginMessage_Free(wk->msg);
-    WifiLoginDisplay_Free(wk->disp);
+    WifiLoginMessage_Free(work->msg);
+    WifiLoginDisplay_Free(work->disp);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFILOGIN);
     return TRUE;

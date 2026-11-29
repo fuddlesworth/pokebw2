@@ -251,10 +251,10 @@ static BOOL CommBattleDemoProc_Init(GameProc *proc, u32 *state, void *param, voi
 static BOOL CommBattleDemoProc_End(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL CommBattleDemoProc_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void CommBattleDemo_LoadBG(CommBattleDemoBack *back, HeapID heapId, BOOL competition);
-static void CommBattleDemo_EndScene(UIScene *scene, CommBattleDemoWork *wk);
+static void CommBattleDemo_EndScene(UIScene *scene, CommBattleDemoWork *work);
 static BOOL CommBattleDemoStart_Begin(UIScene *scene, void *param);
-static void CommBattleDemo_BindSinglePalettes(CommBattleDemoWork *wk);
-static void CommBattleDemo_BindMultiPalettes(CommBattleDemoWork *wk);
+static void CommBattleDemo_BindSinglePalettes(CommBattleDemoWork *work);
+static void CommBattleDemo_BindMultiPalettes(CommBattleDemoWork *work);
 static u32 CommBattleDemo_GetSE(u32 se, BOOL competition);
 static BOOL CommBattleDemoStart_Main(UIScene *scene, void *param);
 static BOOL CommBattleDemoStart_End(UIScene *scene, void *param);
@@ -281,12 +281,12 @@ static void CommBattleDemoTrainer_UpdateName(CommBattleDemoTrainer *trainer);
 static void CommBattleDemoTrainer_Free(CommBattleDemoTrainer *trainer);
 static void CommBattleDemoTrainer_Update(CommBattleDemoTrainer *trainer);
 static void CommBattleDemoTrainer_PrintName(CommBattleDemoTrainer *trainer, Font *font);
-static void CommBattleDemo_InitTrainers(CommBattleDemoWork *wk);
-static void CommBattleDemo_FreeTrainers(CommBattleDemoWork *wk);
-static void CommBattleDemo_UpdateTrainers(CommBattleDemoWork *wk);
-static void CommBattleDemo_StartBalls(CommBattleDemoWork *wk);
+static void CommBattleDemo_InitTrainers(CommBattleDemoWork *work);
+static void CommBattleDemo_FreeTrainers(CommBattleDemoWork *work);
+static void CommBattleDemo_UpdateTrainers(CommBattleDemoWork *work);
+static void CommBattleDemo_StartBalls(CommBattleDemoWork *work);
 static void CommBattleDemo_AddRecord(GameRecords *records, u32 id, u32 result);
-static void CommBattleDemo_AddRecords(CommBattleDemoWork *wk);
+static void CommBattleDemo_AddRecords(CommBattleDemoWork *work);
 static void CommBattleDemoResult_Init(CommBattleDemoResult *result, CommBattleDemoObj *obj, CommBattleDemoG3D *g3d,
                                       u16 count0, u16 count1, u8 type);
 static void CommBattleDemoResult_Free(CommBattleDemoResult *result);
@@ -417,72 +417,73 @@ static const CommBattleDemoBackFiles sCommBattleDemoBackFiles[] = {
     { FILE_BG_COMPETITION_PALETTE, FILE_BG_COMPETITION_CHARS, FILE_BG_COMPETITION_SCREEN },
 };
 
-static BOOL CommBattleDemoProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL CommBattleDemoProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     CommBattleDemoParam *prm = param;
-    CommBattleDemoWork *wk;
+    CommBattleDemoWork *work;
 
     if (*state == 1 && GFL_FadeIsRunning() == TRUE) {
         return TRUE;
     }
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_BATTLE_DEMO, 0x80000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(CommBattleDemoWork), HEAPID_COMM_BATTLE_DEMO);
-    MI_CpuFill8(wk, 0, sizeof(CommBattleDemoWork));
-    wk->heapId = HEAPID_COMM_BATTLE_DEMO;
-    wk->param = prm;
-    wk->type = prm->battle.demoType;
-    wk->battleResult = wk->param->battle.result;
+    work = GFL_ProcInitSubsystem(proc, sizeof(CommBattleDemoWork), HEAPID_COMM_BATTLE_DEMO);
+    MI_CpuFill8(work, 0, sizeof(CommBattleDemoWork));
+    work->heapId = HEAPID_COMM_BATTLE_DEMO;
+    work->param = prm;
+    work->type = prm->battle.demoType;
+    work->battleResult = work->param->battle.result;
     CommBattleDemo_ResetStates(prm);
-    wk->graphic = CommBattleDemoGraphic_Create(GX_DISP_SELECT_SUB_MAIN, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->scene = UIScene_Create(wk->heapId, sCommBattleDemoSteps, SCENE_COUNT, CommBattleDemo_GetFirstScene(prm), wk);
-    CommBattleDemo_LoadBG(&wk->back, wk->heapId, wk->param->competition);
-    CommBattleDemoG3D_Init(&wk->g3d, wk->graphic, wk->heapId);
-    CommBattleDemoObj_Init(&wk->obj, wk->graphic, wk->heapId);
+    work->graphic = CommBattleDemoGraphic_Create(GX_DISP_SELECT_SUB_MAIN, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    work->scene =
+        UIScene_Create(work->heapId, sCommBattleDemoSteps, SCENE_COUNT, CommBattleDemo_GetFirstScene(prm), work);
+    CommBattleDemo_LoadBG(&work->back, work->heapId, work->param->competition);
+    CommBattleDemoG3D_Init(&work->g3d, work->graphic, work->heapId);
+    CommBattleDemoObj_Init(&work->obj, work->graphic, work->heapId);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
+    GFL_NetSetIconScreen(FALSE, work->heapId);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
     *state = 1;
     return FALSE;
 }
 
-static BOOL CommBattleDemoProc_End(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL CommBattleDemoProc_End(GameProc *proc, u32 *state, void *param, void *data) {
     CommBattleDemoParam *prm = param;
-    CommBattleDemoWork *wk = work;
+    CommBattleDemoWork *work = data;
     HeapID heapId;
 
     GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, 0);
     if (prm->battle.demoType == COMM_BATTLE_DEMO_TYPE_SINGLE_END ||
         prm->battle.demoType == COMM_BATTLE_DEMO_TYPE_MULTI_END) {
-        CommBattleDemo_AddRecords(wk);
+        CommBattleDemo_AddRecords(work);
     }
-    UIScene_Free(wk->scene);
-    GFL_MessageDataFree(wk->msgData);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    CommBattleDemoObj_Free(&wk->obj);
-    CommBattleDemoG3D_Free(&wk->g3d);
-    CommBattleDemoGraphic_Free(wk->graphic);
-    heapId = wk->heapId;
+    UIScene_Free(work->scene);
+    GFL_MessageDataFree(work->msgData);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    CommBattleDemoObj_Free(&work->obj);
+    CommBattleDemoG3D_Free(&work->g3d);
+    CommBattleDemoGraphic_Free(work->graphic);
+    heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }
 
-static BOOL CommBattleDemoProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    CommBattleDemoWork *wk = work;
+static BOOL CommBattleDemoProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    CommBattleDemoWork *work = data;
 
-    CommBattleDemoG3D_Draw(&wk->g3d);
-    if (UIScene_Main(wk->scene)) {
+    CommBattleDemoG3D_Draw(&work->g3d);
+    if (UIScene_Main(work->scene)) {
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    CommBattleDemoGraphic_Update(wk->graphic);
-    wk->scroll++;
-    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, wk->scroll / 2);
+    PrintQueue_Main(work->printQueue);
+    CommBattleDemoGraphic_Update(work->graphic);
+    work->scroll++;
+    GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_X, work->scroll / 2);
     return FALSE;
 }
 
@@ -499,37 +500,37 @@ static void CommBattleDemo_LoadBG(CommBattleDemoBack *back, HeapID heapId, BOOL 
     GFL_ArcToolFree(arc);
 }
 
-static void CommBattleDemo_EndScene(UIScene *scene, CommBattleDemoWork *wk) {
-    CommBattleDemo_FreeTrainers(wk);
-    CommBattleDemoResult_Free(&wk->result);
+static void CommBattleDemo_EndScene(UIScene *scene, CommBattleDemoWork *work) {
+    CommBattleDemo_FreeTrainers(work);
+    CommBattleDemoResult_Free(&work->result);
     UIScene_SetNext(scene, UI_SCENE_END);
 }
 
 static BOOL CommBattleDemoStart_Begin(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
 
-    CommBattleDemo_InitTrainers(wk);
+    CommBattleDemo_InitTrainers(work);
     return TRUE;
 }
 
 // Gives the trainers of the scene's model the palette of their sex
-static void CommBattleDemo_BindSinglePalettes(CommBattleDemoWork *wk) {
-    CommBattleDemoG3D *g3d = &wk->g3d;
+static void CommBattleDemo_BindSinglePalettes(CommBattleDemoWork *work) {
+    CommBattleDemoG3D *g3d = &work->g3d;
     G3DActor *actor = GFL_G3DManagerGetActor(g3d->manager, g3d->scene);
     int i;
 
     for (i = 0; i < 2; i++) {
-        CommBattleDemoG3D_BindPalette(actor, i + 1, wk->trainers[i].gender == GENDER_MALE ? 1 : 2);
+        CommBattleDemoG3D_BindPalette(actor, i + 1, work->trainers[i].gender == GENDER_MALE ? 1 : 2);
     }
 }
 
-static void CommBattleDemo_BindMultiPalettes(CommBattleDemoWork *wk) {
-    CommBattleDemoG3D *g3d = &wk->g3d;
+static void CommBattleDemo_BindMultiPalettes(CommBattleDemoWork *work) {
+    CommBattleDemoG3D *g3d = &work->g3d;
     G3DActor *actor = GFL_G3DManagerGetActor(g3d->manager, g3d->scene);
     int i;
 
     for (i = 0; i < 4; i++) {
-        CommBattleDemoG3D_BindPalette(actor, i + 1, wk->trainers[i].gender == GENDER_MALE ? 1 : 3);
+        CommBattleDemoG3D_BindPalette(actor, i + 1, work->trainers[i].gender == GENDER_MALE ? 1 : 3);
     }
 }
 
@@ -538,151 +539,151 @@ static u32 CommBattleDemo_GetSE(u32 se, BOOL competition) {
 }
 
 static BOOL CommBattleDemoStart_Main(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
     u8 counter = UIScene_GetCounter(scene);
 
-    CommBattleDemo_UpdateTrainers(wk);
+    CommBattleDemo_UpdateTrainers(work);
     switch (counter) {
     case START_STEP_LOAD_BALLS:
-        CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_BALL);
-        if (CommBattleDemo_IsSingle(wk->type)) {
-            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_SINGLE_START);
-            CommBattleDemo_BindSinglePalettes(wk);
+        CommBattleDemoG3D_LoadParticles(&work->g3d, FILE_PARTICLES_BALL);
+        if (CommBattleDemo_IsSingle(work->type)) {
+            CommBattleDemoG3D_LoadScene(&work->g3d, G3D_SCENE_SINGLE_START);
+            CommBattleDemo_BindSinglePalettes(work);
         } else {
-            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_MULTI_START);
-            CommBattleDemo_BindMultiPalettes(wk);
+            CommBattleDemoG3D_LoadScene(&work->g3d, G3D_SCENE_MULTI_START);
+            CommBattleDemo_BindMultiPalettes(work);
         }
-        CommBattleDemo_StartBalls(wk);
+        CommBattleDemo_StartBalls(work);
         UIScene_IncCounter(scene);
         break;
     case START_STEP_WAIT_BALLS:
-        if (!CommBattleDemoG3D_UpdateAnim(&wk->g3d)) {
-            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_VS);
-            if (wk->param->competition) {
-                CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_VS_COMPETITION);
+        if (!CommBattleDemoG3D_UpdateAnim(&work->g3d)) {
+            CommBattleDemoG3D_LoadScene(&work->g3d, G3D_SCENE_VS);
+            if (work->param->competition) {
+                CommBattleDemoG3D_LoadParticles(&work->g3d, FILE_PARTICLES_VS_COMPETITION);
             } else {
-                CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_VS);
+                CommBattleDemoG3D_LoadParticles(&work->g3d, FILE_PARTICLES_VS);
             }
-            wk->timer = 0;
+            work->timer = 0;
             UIScene_IncCounter(scene);
         }
         break;
     case START_STEP_VS:
-        CommBattleDemoG3D_UpdateAnim(&wk->g3d);
-        if (wk->timer == 15) {
-            GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_VS, wk->param->competition));
+        CommBattleDemoG3D_UpdateAnim(&work->g3d);
+        if (work->timer == 15) {
+            GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_VS, work->param->competition));
             {
                 VecFx32 pos = { 0, 0, -100 };
 
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 0, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 0, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 1, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 1, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 2, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 2, &pos);
             }
-        } else if (wk->timer == 25) {
+        } else if (work->timer == 25) {
             VecFx32 pos = { 0, 0, -100 };
 
-            CommBattleDemoG3D_AddEmitter(&wk->g3d, 3, &pos);
-        } else if (wk->timer == 160) {
+            CommBattleDemoG3D_AddEmitter(&work->g3d, 3, &pos);
+        } else if (work->timer == 160) {
             GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 0, 16, -3);
-        } else if (wk->timer == 150) {
-            GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_VS_END, wk->param->competition));
-        } else if (wk->timer == 168) {
+        } else if (work->timer == 150) {
+            GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_VS_END, work->param->competition));
+        } else if (work->timer == 168) {
             return TRUE;
         }
-        wk->timer++;
+        work->timer++;
         break;
     }
     return FALSE;
 }
 
 static BOOL CommBattleDemoStart_End(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
 
-    CommBattleDemo_FreeTrainers(wk);
+    CommBattleDemo_FreeTrainers(work);
     UIScene_SetNext(scene, UI_SCENE_END);
     return TRUE;
 }
 
 static BOOL CommBattleDemoResult_Begin(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
     u16 count0;
     u16 count1;
 
-    CommBattleDemo_InitTrainers(wk);
-    if (CommBattleDemo_IsSingle(wk->type)) {
-        count0 = CommBattleDemo_CountLeft(&wk->param->battle.players[0]);
-        count1 = CommBattleDemo_CountLeft(&wk->param->battle.players[1]);
+    CommBattleDemo_InitTrainers(work);
+    if (CommBattleDemo_IsSingle(work->type)) {
+        count0 = CommBattleDemo_CountLeft(&work->param->battle.players[0]);
+        count1 = CommBattleDemo_CountLeft(&work->param->battle.players[1]);
     } else {
-        count0 = CommBattleDemo_CountLeft(&wk->param->battle.players[0]);
-        count0 += CommBattleDemo_CountLeft(&wk->param->battle.players[1]);
-        count1 = CommBattleDemo_CountLeft(&wk->param->battle.players[2]);
-        count1 += CommBattleDemo_CountLeft(&wk->param->battle.players[3]);
+        count0 = CommBattleDemo_CountLeft(&work->param->battle.players[0]);
+        count0 += CommBattleDemo_CountLeft(&work->param->battle.players[1]);
+        count1 = CommBattleDemo_CountLeft(&work->param->battle.players[2]);
+        count1 += CommBattleDemo_CountLeft(&work->param->battle.players[3]);
     }
-    CommBattleDemoResult_Init(&wk->result, &wk->obj, &wk->g3d, count0, count1, wk->type);
+    CommBattleDemoResult_Init(&work->result, &work->obj, &work->g3d, count0, count1, work->type);
     return TRUE;
 }
 
 static BOOL CommBattleDemoResult_Main(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
     u8 counter = UIScene_GetCounter(scene);
 
-    CommBattleDemo_UpdateTrainers(wk);
-    CommBattleDemoResult_Update(&wk->result);
+    CommBattleDemo_UpdateTrainers(work);
+    CommBattleDemoResult_Update(&work->result);
     switch (counter) {
     case RESULT_STEP_LOAD_BALLS:
-        if (CommBattleDemo_IsSingle(wk->type)) {
-            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_SINGLE_END);
+        if (CommBattleDemo_IsSingle(work->type)) {
+            CommBattleDemoG3D_LoadScene(&work->g3d, G3D_SCENE_SINGLE_END);
         } else {
-            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_MULTI_END);
+            CommBattleDemoG3D_LoadScene(&work->g3d, G3D_SCENE_MULTI_END);
         }
-        CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_BALL);
-        CommBattleDemo_StartBalls(wk);
+        CommBattleDemoG3D_LoadParticles(&work->g3d, FILE_PARTICLES_BALL);
+        CommBattleDemo_StartBalls(work);
         UIScene_IncCounter(scene);
         break;
     case RESULT_STEP_WAIT_BALLS:
-        if (!CommBattleDemoG3D_UpdateAnim(&wk->g3d)) {
-            if (wk->battleResult == COMM_BATTLE_DEMO_RESULT_DRAW) {
+        if (!CommBattleDemoG3D_UpdateAnim(&work->g3d)) {
+            if (work->battleResult == COMM_BATTLE_DEMO_RESULT_DRAW) {
                 return TRUE;
             }
-            wk->timer = 0;
-            CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_RESULT);
+            work->timer = 0;
+            CommBattleDemoG3D_LoadParticles(&work->g3d, FILE_PARTICLES_RESULT);
             UIScene_IncCounter(scene);
         }
         break;
     case RESULT_STEP_LABELS:
-        if (wk->timer == 15) {
-            u32 side = wk->battleResult == COMM_BATTLE_DEMO_RESULT_WINDOW ? 0 : 1;
+        if (work->timer == 15) {
+            u32 side = work->battleResult == COMM_BATTLE_DEMO_RESULT_WINDOW ? 0 : 1;
 
-            GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_RESULT, wk->param->competition));
-            CommBattleDemoResult_ShowLabel(&wk->result, side, COMM_BATTLE_DEMO_RESULT_WINDOW);
-        } else if (wk->timer == 24) {
-            CellActor_SetVisible(wk->result.countActors[wk->battleResult != COMM_BATTLE_DEMO_RESULT_WINDOW ? 1 : 0],
+            GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_RESULT, work->param->competition));
+            CommBattleDemoResult_ShowLabel(&work->result, side, COMM_BATTLE_DEMO_RESULT_WINDOW);
+        } else if (work->timer == 24) {
+            CellActor_SetVisible(work->result.countActors[work->battleResult != COMM_BATTLE_DEMO_RESULT_WINDOW ? 1 : 0],
                                  FALSE);
-        } else if (wk->timer == 45) {
-            CommBattleDemoResult_ShowLabel(&wk->result, wk->battleResult == COMM_BATTLE_DEMO_RESULT_LOSE ? 0 : 1,
+        } else if (work->timer == 45) {
+            CommBattleDemoResult_ShowLabel(&work->result, work->battleResult == COMM_BATTLE_DEMO_RESULT_LOSE ? 0 : 1,
                                            COMM_BATTLE_DEMO_RESULT_LOSE);
-        } else if (wk->timer == 54) {
-            CellActor_SetVisible(wk->result.countActors[wk->battleResult != COMM_BATTLE_DEMO_RESULT_LOSE ? 1 : 0],
+        } else if (work->timer == 54) {
+            CellActor_SetVisible(work->result.countActors[work->battleResult != COMM_BATTLE_DEMO_RESULT_LOSE ? 1 : 0],
                                  FALSE);
-        } else if (wk->timer == 120) {
+        } else if (work->timer == 120) {
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, -3);
-        } else if (wk->timer == 128) {
+        } else if (work->timer == 128) {
             return TRUE;
         }
         // The particles around the winner's label
-        if (wk->timer % 180 == 0) {
+        if (work->timer % 180 == 0) {
             fx32 x;
             fx32 y;
 
-            if (wk->battleResult == COMM_BATTLE_DEMO_RESULT_LOSE) {
+            if (work->battleResult == COMM_BATTLE_DEMO_RESULT_LOSE) {
                 x = -0x2800;
                 y = 0x2000;
             } else {
@@ -694,79 +695,79 @@ static BOOL CommBattleDemoResult_Main(UIScene *scene, void *param) {
 
                 pos.x = x;
                 pos.y = y;
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 0, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 0, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -300 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 1, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 1, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 2, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 2, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 3, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 3, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 4, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 4, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBattleDemoG3D_AddEmitter(&wk->g3d, 5, &pos);
+                CommBattleDemoG3D_AddEmitter(&work->g3d, 5, &pos);
             }
         }
-        wk->timer++;
+        work->timer++;
         break;
     }
     return FALSE;
 }
 
 static BOOL CommBattleDemoResult_End(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
 
-    if (wk->battleResult == COMM_BATTLE_DEMO_RESULT_DRAW) {
-        GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_DRAW, wk->param->competition));
+    if (work->battleResult == COMM_BATTLE_DEMO_RESULT_DRAW) {
+        GFL_SoundSEPlay(CommBattleDemo_GetSE(SE_DRAW, work->param->competition));
         UIScene_SetNext(scene, SCENE_DRAW);
         return TRUE;
     }
-    CommBattleDemo_EndScene(scene, wk);
+    CommBattleDemo_EndScene(scene, work);
     return TRUE;
 }
 
 static BOOL CommBattleDemoDraw_Main(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
     u8 counter = UIScene_GetCounter(scene);
 
-    CommBattleDemo_UpdateTrainers(wk);
-    CommBattleDemoResult_Update(&wk->result);
+    CommBattleDemo_UpdateTrainers(work);
+    CommBattleDemoResult_Update(&work->result);
     switch (counter) {
     case DRAW_STEP_LOAD:
-        CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_DRAW);
-        wk->timer = 0;
+        CommBattleDemoG3D_LoadScene(&work->g3d, G3D_SCENE_DRAW);
+        work->timer = 0;
         UIScene_IncCounter(scene);
         break;
     case DRAW_STEP_LABEL:
-        if (wk->timer++ == 30) {
-            CommBattleDemoResult_ShowLabel(&wk->result, LABEL_MIDDLE, COMM_BATTLE_DEMO_RESULT_DRAW);
+        if (work->timer++ == 30) {
+            CommBattleDemoResult_ShowLabel(&work->result, LABEL_MIDDLE, COMM_BATTLE_DEMO_RESULT_DRAW);
         }
-        if (!CommBattleDemoG3D_UpdateAnim(&wk->g3d)) {
+        if (!CommBattleDemoG3D_UpdateAnim(&work->g3d)) {
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, -3);
             return TRUE;
         }
@@ -778,12 +779,12 @@ static BOOL CommBattleDemoDraw_Main(UIScene *scene, void *param) {
 }
 
 static BOOL CommBattleDemoDraw_End(UIScene *scene, void *param) {
-    CommBattleDemoWork *wk = param;
+    CommBattleDemoWork *work = param;
 
     if (GFL_FadeIsRunning() == TRUE) {
         return FALSE;
     }
-    CommBattleDemo_EndScene(scene, wk);
+    CommBattleDemo_EndScene(scene, work);
     return TRUE;
 }
 
@@ -1131,40 +1132,40 @@ static void CommBattleDemoTrainer_PrintName(CommBattleDemoTrainer *trainer, Font
     BmpWindow_Transfer(trainer->nameWindow);
 }
 
-static void CommBattleDemo_InitTrainers(CommBattleDemoWork *wk) {
-    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_InitTrainers(CommBattleDemoWork *work) {
+    int count = CommBattleDemo_IsSingle(work->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBattleDemoTrainer_Init(&wk->trainers[i], wk->type, i, &wk->param->battle.players[i], &wk->obj, &wk->g3d,
-                                   wk->font);
+        CommBattleDemoTrainer_Init(&work->trainers[i], work->type, i, &work->param->battle.players[i], &work->obj,
+                                   &work->g3d, work->font);
     }
 }
 
-static void CommBattleDemo_FreeTrainers(CommBattleDemoWork *wk) {
-    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_FreeTrainers(CommBattleDemoWork *work) {
+    int count = CommBattleDemo_IsSingle(work->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBattleDemoTrainer_Free(&wk->trainers[i]);
+        CommBattleDemoTrainer_Free(&work->trainers[i]);
     }
 }
 
-static void CommBattleDemo_UpdateTrainers(CommBattleDemoWork *wk) {
-    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_UpdateTrainers(CommBattleDemoWork *work) {
+    int count = CommBattleDemo_IsSingle(work->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBattleDemoTrainer_Update(&wk->trainers[i]);
+        CommBattleDemoTrainer_Update(&work->trainers[i]);
     }
 }
 
-static void CommBattleDemo_StartBalls(CommBattleDemoWork *wk) {
-    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_StartBalls(CommBattleDemoWork *work) {
+    int count = CommBattleDemo_IsSingle(work->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBattleDemoBalls_Start(&wk->trainers[i].balls);
+        CommBattleDemoBalls_Start(&work->trainers[i].balls);
     }
 }
 
@@ -1199,18 +1200,18 @@ static void CommBattleDemo_AddRecord(GameRecords *records, u32 id, u32 result) {
 }
 
 // Counts the battle in the record category selected by its network game-command base
-static void CommBattleDemo_AddRecords(CommBattleDemoWork *wk) {
-    if (wk->param->records == NULL) {
+static void CommBattleDemo_AddRecords(CommBattleDemoWork *work) {
+    if (work->param->records == NULL) {
         return;
     }
     switch (GFL_NetGetGameCommandBase()) {
     case GFL_NET_GAME_COMMAND_IR_BATTLE:
     case GFL_NET_GAME_COMMAND_LIVE_BATTLE_IR:
     case GFL_NET_GAME_COMMAND_IR_MULTI_BATTLE:
-        CommBattleDemo_AddRecord(wk->param->records, GAME_RECORD_IR_BATTLES, wk->battleResult);
+        CommBattleDemo_AddRecord(work->param->records, GAME_RECORD_IR_BATTLES, work->battleResult);
         break;
     case WIFILOGIN_SERVICE_WIFI_CLUB:
-        CommBattleDemo_AddRecord(wk->param->records, GAME_RECORD_WIFI_BATTLES, wk->battleResult);
+        CommBattleDemo_AddRecord(work->param->records, GAME_RECORD_WIFI_BATTLES, work->battleResult);
         break;
     case UNION_GAME_COMMAND_ROOM:
     case 21:
@@ -1218,7 +1219,7 @@ static void CommBattleDemo_AddRecords(CommBattleDemoWork *wk) {
     case UNION_GAME_COMMAND_MULTI_NO_LAUNCHER:
     case UNION_GAME_COMMAND_MULTI_FLAT:
     case UNION_GAME_COMMAND_MULTI_FLAT_NO_LAUNCHER:
-        CommBattleDemo_AddRecord(wk->param->records, GAME_RECORD_UNION_BATTLES, wk->battleResult);
+        CommBattleDemo_AddRecord(work->param->records, GAME_RECORD_UNION_BATTLES, work->battleResult);
         break;
     }
 }

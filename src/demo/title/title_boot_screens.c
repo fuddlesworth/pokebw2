@@ -84,18 +84,18 @@ static const BGSystemVRAMConfig sBootVRAMConfig = {
     GX_VRAM_TEX_01_AB, GX_VRAM_TEXPLTT_01_FG,   GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static BOOL BootScreens_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BootScreens_Init(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_TITLE, 0x70000);
     MI_CpuFill8(GFL_ProcInitSubsystem(proc, sizeof(BootScreensWork), HEAPID_TITLE), 0, sizeof(BootScreensWork));
     return TRUE;
 }
 
-static BOOL BootScreens_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BootScreens_Main(GameProc *proc, u32 *state, void *param, void *data) {
     BootScreensParam *bootParam = param;
-    BootScreensWork *wk = work;
+    BootScreensWork *work = data;
     enum { BRIGHTNESS_NORMAL = 0 } brightnessEnd;
 
-    switch (wk->state) {
+    switch (work->state) {
     case STATE_INIT:
         GFL_BGSystemSetEnabledBGsA(0);
         GFL_BGSystemSetEnabledBGsB(0);
@@ -111,11 +111,11 @@ static BOOL BootScreens_Main(GameProc *proc, u32 *state, void *param, void *work
         if (bootParam->skipLogos == TRUE) {
             GX_SetMasterBrightness(-16);
             GXS_SetMasterBrightness(-16);
-            wk->state = STATE_LOAD_COPYRIGHT;
+            work->state = STATE_LOAD_COPYRIGHT;
         } else {
             GX_SetMasterBrightness(16);
             GXS_SetMasterBrightness(16);
-            wk->state = STATE_LOAD_LOGOS;
+            work->state = STATE_LOAD_LOGOS;
         }
         break;
     case STATE_LOAD_LOGOS:
@@ -131,36 +131,36 @@ static BOOL BootScreens_Main(GameProc *proc, u32 *state, void *param, void *work
         GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
         GFL_BGSystemEnableEngines();
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, brightnessEnd, 2);
-        wk->state = STATE_WAIT_LOGOS_FADE_IN;
+        work->state = STATE_WAIT_LOGOS_FADE_IN;
         break;
     case STATE_WAIT_LOGOS_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_SHOW_LOGOS;
-            wk->timer = 0;
+            work->state = STATE_SHOW_LOGOS;
+            work->timer = 0;
         }
         break;
     case STATE_SHOW_LOGOS:
-        if (++wk->timer > 90) {
-            wk->state = STATE_FADE_OUT_LOGOS;
+        if (++work->timer > 90) {
+            work->state = STATE_FADE_OUT_LOGOS;
         }
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_START)) {
-            wk->state = STATE_FADE_OUT_LOGOS;
+            work->state = STATE_FADE_OUT_LOGOS;
         }
         break;
     case STATE_FADE_OUT_LOGOS:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 2);
-        wk->state = STATE_WAIT_LOGOS_FADE_OUT;
+        work->state = STATE_WAIT_LOGOS_FADE_OUT;
         break;
     case STATE_WAIT_LOGOS_FADE_OUT:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_PAUSE_AFTER_LOGOS;
-            wk->timer = 0;
+            work->state = STATE_PAUSE_AFTER_LOGOS;
+            work->timer = 0;
         }
         break;
     case STATE_PAUSE_AFTER_LOGOS:
-        if (++wk->timer > 30) {
-            wk->state = STATE_LOAD_COPYRIGHT;
-            wk->timer = 0;
+        if (++work->timer > 30) {
+            work->state = STATE_LOAD_COPYRIGHT;
+            work->timer = 0;
         }
         break;
     case STATE_LOAD_COPYRIGHT:
@@ -177,31 +177,31 @@ static BOOL BootScreens_Main(GameProc *proc, u32 *state, void *param, void *work
         GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
         GFL_BGSystemEnableEngines();
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2);
-        wk->state = STATE_WAIT_COPYRIGHT_FADE_IN;
+        work->state = STATE_WAIT_COPYRIGHT_FADE_IN;
         break;
     case STATE_WAIT_COPYRIGHT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_SHOW_COPYRIGHT;
+            work->state = STATE_SHOW_COPYRIGHT;
         }
         break;
     case STATE_SHOW_COPYRIGHT:
-        if (++wk->timer > 90) {
-            wk->state = STATE_FADE_OUT_COPYRIGHT;
-            wk->timer = 0;
+        if (++work->timer > 90) {
+            work->state = STATE_FADE_OUT_COPYRIGHT;
+            work->timer = 0;
         }
         break;
     case STATE_FADE_OUT_COPYRIGHT:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 2);
-        wk->state = STATE_WAIT_COPYRIGHT_FADE_OUT;
+        work->state = STATE_WAIT_COPYRIGHT_FADE_OUT;
         break;
     case STATE_WAIT_COPYRIGHT_FADE_OUT:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_PAUSE_AFTER_COPYRIGHT;
+            work->state = STATE_PAUSE_AFTER_COPYRIGHT;
         }
         break;
     case STATE_PAUSE_AFTER_COPYRIGHT:
-        if (++wk->timer > 30) {
-            wk->state = STATE_END;
+        if (++work->timer > 30) {
+            work->state = STATE_END;
         }
         break;
     case STATE_END:
@@ -211,7 +211,7 @@ static BOOL BootScreens_Main(GameProc *proc, u32 *state, void *param, void *work
     return FALSE;
 }
 
-static BOOL BootScreens_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BootScreens_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_TITLE);
     return TRUE;

@@ -758,12 +758,12 @@ BOOL KeySystemList_IsChanged(KeySystemList *list) {
     return list->changed;
 }
 
-KeySystemSequence *KeySystemSequence_Create(u32 depth, void *work, KeySystemSequenceFunction func, HeapID heapId) {
+KeySystemSequence *KeySystemSequence_Create(u32 depth, void *data, KeySystemSequenceFunction func, HeapID heapId) {
     u32 size = sizeof(KeySystemSequenceEntry) * (depth + 1);
     KeySystemSequence *seq = GFL_HeapAllocate(heapId, size, FALSE, "key_system_util.c", 1294);
 
     MI_CpuFill8(seq, 0, size);
-    seq->work = work;
+    seq->work = data;
     seq->depth = depth;
     KeySystemSequence_Set(seq, func);
     return seq;
@@ -840,10 +840,10 @@ static KeySystemSequenceEntry *KeySystemSequence_GetEntry(KeySystemSequence *seq
     return &seq->entries[index];
 }
 
-KeySystemScene *KeySystemScene_Create(void *work, HeapID heapId) {
+KeySystemScene *KeySystemScene_Create(void *data, HeapID heapId) {
     KeySystemScene *scene = GFL_HeapAllocate(heapId, sizeof(KeySystemScene), TRUE, "key_system_util.c", 1561);
 
-    scene->work = work;
+    scene->work = data;
     return scene;
 }
 
@@ -1121,8 +1121,8 @@ void KeySystemScrollList_GetPosition(KeySystemScrollList *list, u32 *cursor, u32
     }
 }
 
-static void KeySystemScrollList_PrintItem(void *work, u32 index, PrintWindow *printWindow, s16 y, BOOL firstBG) {
-    KeySystemScrollList *list = work;
+static void KeySystemScrollList_PrintItem(void *data, u32 index, PrintWindow *printWindow, s16 y, BOOL firstBG) {
+    KeySystemScrollList *list = data;
     PrintQueue *queue = FrameList_GetPrintQueue(list->list);
     CellActorPosition pos;
 
@@ -1150,11 +1150,11 @@ static void KeySystemScrollList_PrintItem(void *work, u32 index, PrintWindow *pr
     }
 }
 
-static void KeySystemScrollList_Select(void *work, u32 index, BOOL moved) {
+static void KeySystemScrollList_Select(void *data, u32 index, BOOL moved) {
 }
 
-static void KeySystemScrollList_Scroll(void *work, s16 delta) {
-    KeySystemScrollList *list = work;
+static void KeySystemScrollList_Scroll(void *data, s16 delta) {
+    KeySystemScrollList *list = data;
     u32 i;
     CellActorPosition pos;
     int top;

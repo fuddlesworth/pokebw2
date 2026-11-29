@@ -46,17 +46,17 @@ typedef struct {
 } HallOfFamePCObjPlace;
 
 static void HallOfFamePCObj_InitCellActor(void);
-static void HallOfFamePCObj_InitResources(HallOfFamePCWork *wk);
-static void HallOfFamePCObj_FreeChars(HallOfFamePCWork *wk, u32 id);
-static void HallOfFamePCObj_FreePalette(HallOfFamePCWork *wk, u32 id);
-static void HallOfFamePCObj_FreeCellAnims(HallOfFamePCWork *wk, u32 id);
-static void HallOfFamePCObj_FreeResources(HallOfFamePCWork *wk);
-static CellActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *wk, const HallOfFamePCObjSetup *setup);
-static void HallOfFamePCObj_AddButtons(HallOfFamePCWork *wk);
-static void HallOfFamePCObj_DeleteActor(HallOfFamePCWork *wk, u32 id);
-static void HallOfFamePCObj_DeleteActors(HallOfFamePCWork *wk);
-static void HallOfFamePCObj_InitPageOam(HallOfFamePCWork *wk);
-static void HallOfFamePCObj_ExitPageOam(HallOfFamePCWork *wk);
+static void HallOfFamePCObj_InitResources(HallOfFamePCWork *work);
+static void HallOfFamePCObj_FreeChars(HallOfFamePCWork *work, u32 id);
+static void HallOfFamePCObj_FreePalette(HallOfFamePCWork *work, u32 id);
+static void HallOfFamePCObj_FreeCellAnims(HallOfFamePCWork *work, u32 id);
+static void HallOfFamePCObj_FreeResources(HallOfFamePCWork *work);
+static CellActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *work, const HallOfFamePCObjSetup *setup);
+static void HallOfFamePCObj_AddButtons(HallOfFamePCWork *work);
+static void HallOfFamePCObj_DeleteActor(HallOfFamePCWork *work, u32 id);
+static void HallOfFamePCObj_DeleteActors(HallOfFamePCWork *work);
+static void HallOfFamePCObj_InitPageOam(HallOfFamePCWork *work);
+static void HallOfFamePCObj_ExitPageOam(HallOfFamePCWork *work);
 
 static const HallOfFamePCObjSetup sHallOfFamePCObjButtonSetups[] = {
     { { 8, 168, 4, 0, 0 },
@@ -105,61 +105,61 @@ static const HallOfFamePCObjPlace sHallOfFamePCObjPlaces[HALL_OF_FAME_TEAM_SIZE]
     { { 90, 0 }, { 150, 8 }, { 210, 10 }, { 270, 12 }, { 330, 10 }, { 30, 8 } },
 };
 
-void HallOfFamePCObj_Init(HallOfFamePCWork *wk) {
+void HallOfFamePCObj_Init(HallOfFamePCWork *work) {
     HallOfFamePCObj_InitCellActor();
-    HallOfFamePCObj_InitResources(wk);
-    HallOfFamePCObj_AddButtons(wk);
-    HallOfFamePCObj_InitPageOam(wk);
+    HallOfFamePCObj_InitResources(work);
+    HallOfFamePCObj_AddButtons(work);
+    HallOfFamePCObj_InitPageOam(work);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-void HallOfFamePCObj_Exit(HallOfFamePCWork *wk) {
-    HallOfFamePCObj_ExitPageOam(wk);
-    HallOfFamePCObj_DeleteActors(wk);
-    HallOfFamePCObj_FreeResources(wk);
+void HallOfFamePCObj_Exit(HallOfFamePCWork *work) {
+    HallOfFamePCObj_ExitPageOam(work);
+    HallOfFamePCObj_DeleteActors(work);
+    HallOfFamePCObj_FreeResources(work);
     CellActorSystem_Delete();
 }
 
-void HallOfFamePCObj_Animate(HallOfFamePCWork *wk) {
+void HallOfFamePCObj_Animate(HallOfFamePCWork *work) {
     u32 i;
 
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_MAX; i++) {
-        if (wk->actors[i] != NULL && CellActor_IsAutoAnim(wk->actors[i]) != TRUE) {
-            CellActor_SetAnimSpeed(wk->actors[i], FX32_ONE);
+        if (work->actors[i] != NULL && CellActor_IsAutoAnim(work->actors[i]) != TRUE) {
+            CellActor_SetAnimSpeed(work->actors[i], FX32_ONE);
         }
     }
     CellActorSystem_Draw();
 }
 
-void HallOfFamePCObj_SetVisible(HallOfFamePCWork *wk, u32 id, BOOL visible) {
-    if (wk->actors[id] != NULL) {
-        CellActor_SetVisible(wk->actors[id], visible);
+void HallOfFamePCObj_SetVisible(HallOfFamePCWork *work, u32 id, BOOL visible) {
+    if (work->actors[id] != NULL) {
+        CellActor_SetVisible(work->actors[id], visible);
     }
 }
 
-void HallOfFamePCObj_SetAnim(HallOfFamePCWork *wk, u32 id, u32 sequence) {
-    CellActor_SetAnimTime(wk->actors[id], 0);
-    CellActor_SetSequence(wk->actors[id], sequence);
-    CellActor_SetAutoAnim(wk->actors[id], TRUE);
+void HallOfFamePCObj_SetAnim(HallOfFamePCWork *work, u32 id, u32 sequence) {
+    CellActor_SetAnimTime(work->actors[id], 0);
+    CellActor_SetSequence(work->actors[id], sequence);
+    CellActor_SetAutoAnim(work->actors[id], TRUE);
 }
 
-BOOL HallOfFamePCObj_IsAnimating(HallOfFamePCWork *wk, u32 id) {
-    return CellActor_IsAnimActive(wk->actors[id]);
+BOOL HallOfFamePCObj_IsAnimating(HallOfFamePCWork *work, u32 id) {
+    return CellActor_IsAnimActive(work->actors[id]);
 }
 
-void HallOfFamePCObj_SetPosition(HallOfFamePCWork *wk, u32 id, s16 x, s16 y) {
+void HallOfFamePCObj_SetPosition(HallOfFamePCWork *work, u32 id, s16 x, s16 y) {
     CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    CellActor_SetSurfacePosition(wk->actors[id], &pos, CELL_ACTOR_SURFACE_MAIN);
+    CellActor_SetSurfacePosition(work->actors[id], &pos, CELL_ACTOR_SURFACE_MAIN);
 }
 
-void HallOfFamePCObj_GetPosition(HallOfFamePCWork *wk, u32 id, s16 *x, s16 *y) {
+void HallOfFamePCObj_GetPosition(HallOfFamePCWork *work, u32 id, s16 *x, s16 *y) {
     CellActorPosition pos;
 
-    CellActor_GetSurfacePosition(wk->actors[id], &pos, CELL_ACTOR_SURFACE_MAIN);
+    CellActor_GetSurfacePosition(work->actors[id], &pos, CELL_ACTOR_SURFACE_MAIN);
     *x = pos.x;
     *y = pos.y;
 }
@@ -172,107 +172,108 @@ static void HallOfFamePCObj_InitCellActor(void) {
     CellActorSystem_Create(&setup, HallOfFamePCMain_GetVramBanks(), HEAPID_HALL_OF_FAME_PC);
 }
 
-static void HallOfFamePCObj_InitResources(HallOfFamePCWork *wk) {
+static void HallOfFamePCObj_InitResources(HallOfFamePCWork *work) {
     ArcTool *arc;
     u32 i;
 
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_RESOURCE_MAX; i++) {
-        wk->chars[i] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
+        work->chars[i] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
     }
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_RESOURCE_MAX; i++) {
-        wk->palettes[i] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
+        work->palettes[i] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
     }
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_RESOURCE_MAX; i++) {
-        wk->cellAnims[i] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
+        work->cellAnims[i] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
     }
 
     arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_TAIL(HEAPID_HALL_OF_FAME_PC));
-    wk->chars[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON] = CellActorSystem_LoadChars(
+    work->chars[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON] = CellActorSystem_LoadChars(
         arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_HALL_OF_FAME_PC);
-    wk->palettes[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON] =
+    work->palettes[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON] =
         CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_MAIN,
                                  HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON * 0x20, HEAPID_HALL_OF_FAME_PC);
-    wk->cellAnims[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON] = CellActorSystem_LoadCellAnims(
+    work->cellAnims[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON] = CellActorSystem_LoadCellAnims(
         arc, AppMenuCommon_GetTouchBarCellFile(HALL_OF_FAME_PC_OBJ_MAPPING_128K),
         AppMenuCommon_GetTouchBarAnimFile(HALL_OF_FAME_PC_OBJ_MAPPING_128K), HEAPID_HALL_OF_FAME_PC);
     GFL_ArcToolFree(arc);
 }
 
-static void HallOfFamePCObj_FreeChars(HallOfFamePCWork *wk, u32 id) {
-    if (wk->chars[id] != HALL_OF_FAME_PC_OBJ_RESOURCE_NONE) {
-        CellActorSystem_FreeChars(wk->chars[id]);
-        wk->chars[id] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
+static void HallOfFamePCObj_FreeChars(HallOfFamePCWork *work, u32 id) {
+    if (work->chars[id] != HALL_OF_FAME_PC_OBJ_RESOURCE_NONE) {
+        CellActorSystem_FreeChars(work->chars[id]);
+        work->chars[id] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
     }
 }
 
-static void HallOfFamePCObj_FreePalette(HallOfFamePCWork *wk, u32 id) {
-    if (wk->palettes[id] != HALL_OF_FAME_PC_OBJ_RESOURCE_NONE) {
-        CellActorSystem_FreePltt(wk->palettes[id]);
-        wk->palettes[id] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
+static void HallOfFamePCObj_FreePalette(HallOfFamePCWork *work, u32 id) {
+    if (work->palettes[id] != HALL_OF_FAME_PC_OBJ_RESOURCE_NONE) {
+        CellActorSystem_FreePltt(work->palettes[id]);
+        work->palettes[id] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
     }
 }
 
-static void HallOfFamePCObj_FreeCellAnims(HallOfFamePCWork *wk, u32 id) {
-    if (wk->cellAnims[id] != HALL_OF_FAME_PC_OBJ_RESOURCE_NONE) {
-        CellActorSystem_FreeCellAnims(wk->cellAnims[id]);
-        wk->cellAnims[id] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
+static void HallOfFamePCObj_FreeCellAnims(HallOfFamePCWork *work, u32 id) {
+    if (work->cellAnims[id] != HALL_OF_FAME_PC_OBJ_RESOURCE_NONE) {
+        CellActorSystem_FreeCellAnims(work->cellAnims[id]);
+        work->cellAnims[id] = HALL_OF_FAME_PC_OBJ_RESOURCE_NONE;
     }
 }
 
-static void HallOfFamePCObj_FreeResources(HallOfFamePCWork *wk) {
+static void HallOfFamePCObj_FreeResources(HallOfFamePCWork *work) {
     u32 i;
 
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_RESOURCE_MAX; i++) {
-        HallOfFamePCObj_FreeChars(wk, i);
+        HallOfFamePCObj_FreeChars(work, i);
     }
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_RESOURCE_MAX; i++) {
-        HallOfFamePCObj_FreePalette(wk, i);
+        HallOfFamePCObj_FreePalette(work, i);
     }
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_RESOURCE_MAX; i++) {
-        HallOfFamePCObj_FreeCellAnims(wk, i);
+        HallOfFamePCObj_FreeCellAnims(work, i);
     }
 }
 
-static CellActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *wk, const HallOfFamePCObjSetup *setup) {
-    return CellActor_Create(wk->unit, wk->chars[setup->chars], wk->palettes[setup->palette],
-                            wk->cellAnims[setup->cellAnims], &setup->setup, setup->surface, HEAPID_HALL_OF_FAME_PC);
+static CellActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *work, const HallOfFamePCObjSetup *setup) {
+    return CellActor_Create(work->unit, work->chars[setup->chars], work->palettes[setup->palette],
+                            work->cellAnims[setup->cellAnims], &setup->setup, setup->surface, HEAPID_HALL_OF_FAME_PC);
 }
 
-static void HallOfFamePCObj_AddButtons(HallOfFamePCWork *wk) {
+static void HallOfFamePCObj_AddButtons(HallOfFamePCWork *work) {
     u32 i;
 
-    wk->unit = CellActorUnit_Create(31, 0, HEAPID_HALL_OF_FAME_PC);
+    work->unit = CellActorUnit_Create(31, 0, HEAPID_HALL_OF_FAME_PC);
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_MAX; i++) {
-        wk->actors[i] = NULL;
+        work->actors[i] = NULL;
     }
     for (i = HALL_OF_FAME_PC_OBJ_ARROW_LEFT; i <= HALL_OF_FAME_PC_OBJ_RETURN; i++) {
-        wk->actors[i] = HallOfFamePCObj_AddActor(wk, &sHallOfFamePCObjButtonSetups[i - HALL_OF_FAME_PC_OBJ_ARROW_LEFT]);
+        work->actors[i] =
+            HallOfFamePCObj_AddActor(work, &sHallOfFamePCObjButtonSetups[i - HALL_OF_FAME_PC_OBJ_ARROW_LEFT]);
     }
 
     // A single page has no arrows
-    if (wk->pageMax == 1) {
-        HallOfFamePCObj_SetVisible(wk, HALL_OF_FAME_PC_OBJ_ARROW_LEFT, FALSE);
-        HallOfFamePCObj_SetVisible(wk, HALL_OF_FAME_PC_OBJ_ARROW_RIGHT, FALSE);
+    if (work->pageMax == 1) {
+        HallOfFamePCObj_SetVisible(work, HALL_OF_FAME_PC_OBJ_ARROW_LEFT, FALSE);
+        HallOfFamePCObj_SetVisible(work, HALL_OF_FAME_PC_OBJ_ARROW_RIGHT, FALSE);
     }
 }
 
-static void HallOfFamePCObj_DeleteActor(HallOfFamePCWork *wk, u32 id) {
-    if (wk->actors[id] != NULL) {
-        CellActor_Delete(wk->actors[id]);
-        wk->actors[id] = NULL;
+static void HallOfFamePCObj_DeleteActor(HallOfFamePCWork *work, u32 id) {
+    if (work->actors[id] != NULL) {
+        CellActor_Delete(work->actors[id]);
+        work->actors[id] = NULL;
     }
 }
 
-static void HallOfFamePCObj_DeleteActors(HallOfFamePCWork *wk) {
+static void HallOfFamePCObj_DeleteActors(HallOfFamePCWork *work) {
     u32 i;
 
     for (i = 0; i < HALL_OF_FAME_PC_OBJ_MAX; i++) {
-        HallOfFamePCObj_DeleteActor(wk, i);
+        HallOfFamePCObj_DeleteActor(work, i);
     }
-    CellActorUnit_Delete(wk->unit);
+    CellActorUnit_Delete(work->unit);
 }
 
-void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *wk) {
+void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *work) {
     ArcTool *arc;
     HallOfFamePCTeam *team;
     HallOfFamePokemon *poke;
@@ -283,10 +284,10 @@ void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *wk) {
     u16 id;
 
     for (i = HALL_OF_FAME_PC_OBJ_POKEMON_A; i <= HALL_OF_FAME_PC_OBJ_POKEMON_B + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-        HallOfFamePCObj_SetVisible(wk, i, FALSE);
+        HallOfFamePCObj_SetVisible(work, i, FALSE);
     }
 
-    team = &wk->teams[wk->page];
+    team = &work->teams[work->page];
     arc = MakePokemonGraphicArcHandle(HEAPID_TAIL(HEAPID_HALL_OF_FAME_PC));
 
     for (i = 0; i < team->count; i++) {
@@ -294,84 +295,84 @@ void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *wk) {
         poke = &team->pokemon[i];
         rare = PML_UtilPIDIsRare(poke->trainerId, poke->personality);
 
-        if (wk->objSwap == 1) {
+        if (work->objSwap == 1) {
             setup.chars += HALL_OF_FAME_TEAM_SIZE;
             setup.palette += HALL_OF_FAME_TEAM_SIZE;
             setup.cellAnims += HALL_OF_FAME_TEAM_SIZE;
             id = i + HALL_OF_FAME_PC_OBJ_POKEMON_B;
-            actor = &wk->actors[id];
+            actor = &work->actors[id];
         } else {
             id = i;
-            actor = &wk->actors[id];
+            actor = &work->actors[id];
         }
 
-        wk->chars[setup.chars] =
+        work->chars[setup.chars] =
             PokemonGraphic_LoadCellActorChars(arc, poke->species, poke->form, poke->sex, rare, 0, FALSE,
                                               poke->personality, CELL_ACTOR_VRAM_MAIN, HEAPID_HALL_OF_FAME_PC);
-        wk->palettes[setup.palette] =
+        work->palettes[setup.palette] =
             PokemonGraphic_LoadCellActorPalette(arc, poke->species, poke->form, poke->sex, rare, 0, FALSE,
                                                 CELL_ACTOR_VRAM_MAIN, id * 0x20, HEAPID_HALL_OF_FAME_PC);
-        wk->cellAnims[setup.cellAnims] = PokemonGraphic_LoadCellActorCellAnims(
+        work->cellAnims[setup.cellAnims] = PokemonGraphic_LoadCellActorCellAnims(
             poke->species, poke->form, poke->sex, rare, 0, FALSE, HALL_OF_FAME_PC_OBJ_MAPPING_128K,
             CELL_ACTOR_VRAM_MAIN, HEAPID_HALL_OF_FAME_PC);
-        *actor = HallOfFamePCObj_AddActor(wk, &setup);
+        *actor = HallOfFamePCObj_AddActor(work, &setup);
 
-        HallOfFamePCObj_SetPokemonPosition(wk, id, sHallOfFamePCObjPlaces[team->count - 1][i].angle);
-        wk->angle[i] = sHallOfFamePCObjPlaces[team->count - 1][i].angle;
+        HallOfFamePCObj_SetPokemonPosition(work, id, sHallOfFamePCObjPlaces[team->count - 1][i].angle);
+        work->angle[i] = sHallOfFamePCObjPlaces[team->count - 1][i].angle;
     }
 
-    PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_VRAM_MAIN_OBJ, 0, 0x200);
+    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_VRAM_MAIN_OBJ, 0, 0x200);
     GFL_ArcToolFree(arc);
 
     // Free the set that the last page used
-    if (wk->objSwap == 1) {
+    if (work->objSwap == 1) {
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_A; i <= HALL_OF_FAME_PC_OBJ_POKEMON_A + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_DeleteActor(wk, i);
+            HallOfFamePCObj_DeleteActor(work, i);
         }
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_A; i <= HALL_OF_FAME_PC_OBJ_POKEMON_A + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_FreeChars(wk, i);
+            HallOfFamePCObj_FreeChars(work, i);
         }
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_A; i <= HALL_OF_FAME_PC_OBJ_POKEMON_A + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_FreePalette(wk, i);
+            HallOfFamePCObj_FreePalette(work, i);
         }
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_A; i <= HALL_OF_FAME_PC_OBJ_POKEMON_A + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_FreeCellAnims(wk, i);
+            HallOfFamePCObj_FreeCellAnims(work, i);
         }
     } else {
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_B; i <= HALL_OF_FAME_PC_OBJ_POKEMON_B + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_DeleteActor(wk, i);
+            HallOfFamePCObj_DeleteActor(work, i);
         }
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_B; i <= HALL_OF_FAME_PC_OBJ_POKEMON_B + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_FreeChars(wk, i);
+            HallOfFamePCObj_FreeChars(work, i);
         }
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_B; i <= HALL_OF_FAME_PC_OBJ_POKEMON_B + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_FreePalette(wk, i);
+            HallOfFamePCObj_FreePalette(work, i);
         }
         for (i = HALL_OF_FAME_PC_OBJ_POKEMON_B; i <= HALL_OF_FAME_PC_OBJ_POKEMON_B + HALL_OF_FAME_TEAM_SIZE - 1; i++) {
-            HallOfFamePCObj_FreeCellAnims(wk, i);
+            HallOfFamePCObj_FreeCellAnims(work, i);
         }
     }
-    wk->objSwap ^= 1;
+    work->objSwap ^= 1;
 
-    HallOfFamePCObj_SortPriority(wk);
+    HallOfFamePCObj_SortPriority(work);
 }
 
-u32 HallOfFamePCObj_GetPokemonBase(HallOfFamePCWork *wk) {
-    if (wk->objSwap == 0) {
+u32 HallOfFamePCObj_GetPokemonBase(HallOfFamePCWork *work) {
+    if (work->objSwap == 0) {
         return HALL_OF_FAME_PC_OBJ_POKEMON_B;
     }
     return HALL_OF_FAME_PC_OBJ_POKEMON_A;
 }
 
-void HallOfFamePCObj_SetPokemonPosition(HallOfFamePCWork *wk, u32 id, s32 angle) {
+void HallOfFamePCObj_SetPokemonPosition(HallOfFamePCWork *work, u32 id, s32 angle) {
     fx32 x = FX_MUL(GFL_MathCosDegWrap(angle), HALL_OF_FAME_PC_OBJ_RING_RADIUS_X * FX32_ONE);
     fx32 y = FX_MUL(GFL_MathSinDegWrap(angle), HALL_OF_FAME_PC_OBJ_RING_RADIUS_Y * FX32_ONE);
 
-    HallOfFamePCObj_SetPosition(wk, id, FX_Whole((x + HALL_OF_FAME_PC_OBJ_RING_X * FX32_ONE) & 0x7ffff000),
+    HallOfFamePCObj_SetPosition(work, id, FX_Whole((x + HALL_OF_FAME_PC_OBJ_RING_X * FX32_ONE) & 0x7ffff000),
                                 FX_Whole((y + HALL_OF_FAME_PC_OBJ_RING_Y * FX32_ONE) & 0x7ffff000));
 }
 
-void HallOfFamePCObj_SortPriority(HallOfFamePCWork *wk) {
+void HallOfFamePCObj_SortPriority(HallOfFamePCWork *work) {
     u8 ids[HALL_OF_FAME_TEAM_SIZE];
     s16 x, y;
     s16 otherX, otherY;
@@ -379,16 +380,16 @@ void HallOfFamePCObj_SortPriority(HallOfFamePCWork *wk) {
     u8 i, j;
     u8 tmp;
 
-    base = HallOfFamePCObj_GetPokemonBase(wk);
+    base = HallOfFamePCObj_GetPokemonBase(work);
     for (i = 0; i < HALL_OF_FAME_TEAM_SIZE; i++) {
         ids[i] = base + i;
     }
 
     // The lower on the screen, the nearer
-    for (i = 0; i < wk->teams[wk->page].count - 1; i++) {
-        HallOfFamePCObj_GetPosition(wk, ids[i], &x, &y);
-        for (j = i + 1; j < wk->teams[wk->page].count; j++) {
-            HallOfFamePCObj_GetPosition(wk, ids[j], &otherX, &otherY);
+    for (i = 0; i < work->teams[work->page].count - 1; i++) {
+        HallOfFamePCObj_GetPosition(work, ids[i], &x, &y);
+        for (j = i + 1; j < work->teams[work->page].count; j++) {
+            HallOfFamePCObj_GetPosition(work, ids[j], &otherX, &otherY);
             if (y < otherY) {
                 tmp = ids[i];
                 ids[i] = ids[j];
@@ -398,56 +399,56 @@ void HallOfFamePCObj_SortPriority(HallOfFamePCWork *wk) {
         }
     }
 
-    for (i = 0; i < wk->teams[wk->page].count; i++) {
-        if (wk->actors[ids[i]] != NULL) {
-            CellActor_SetPriority(wk->actors[ids[i]], i);
+    for (i = 0; i < work->teams[work->page].count; i++) {
+        if (work->actors[ids[i]] != NULL) {
+            CellActor_SetPriority(work->actors[ids[i]], i);
         }
     }
 }
 
-void HallOfFamePCObj_SetPokemonFade(HallOfFamePCWork *wk, BOOL on) {
-    u16 pos = wk->pokemonPosition;
+void HallOfFamePCObj_SetPokemonFade(HallOfFamePCWork *work, BOOL on) {
+    u16 pos = work->pokemonPosition;
     u16 i;
 
-    for (i = 0; i < wk->teams[wk->page].count; i++) {
+    for (i = 0; i < work->teams[work->page].count; i++) {
         if (on == TRUE) {
-            wk->fade[pos] = sHallOfFamePCObjPlaces[wk->teams[wk->page].count - 1][i].fade;
-            wk->fadeNow[pos] = wk->fade[pos];
+            work->fade[pos] = sHallOfFamePCObjPlaces[work->teams[work->page].count - 1][i].fade;
+            work->fadeNow[pos] = work->fade[pos];
             pos++;
-            if (pos >= wk->teams[wk->page].count) {
+            if (pos >= work->teams[work->page].count) {
                 pos = 0;
             }
         } else {
-            wk->fade[i] = 0;
-            wk->fadeNow[i] = 0;
+            work->fade[i] = 0;
+            work->fadeNow[i] = 0;
         }
     }
 }
 
-static void HallOfFamePCObj_InitPageOam(HallOfFamePCWork *wk) {
+static void HallOfFamePCObj_InitPageOam(HallOfFamePCWork *work) {
     BmpOamActorSetup setup;
 
-    wk->bmpOam = BmpOam_Init(HEAPID_HALL_OF_FAME_PC, wk->unit);
-    wk->pageBitmap = GFL_BitmapCreate(5, 3, 0x20, HEAPID_HALL_OF_FAME_PC);
+    work->bmpOam = BmpOam_Init(HEAPID_HALL_OF_FAME_PC, work->unit);
+    work->pageBitmap = GFL_BitmapCreate(5, 3, 0x20, HEAPID_HALL_OF_FAME_PC);
 
-    setup.bitmap = wk->pageBitmap;
+    setup.bitmap = work->pageBitmap;
     setup.x = 40;
     setup.y = 168;
-    setup.palette = wk->palettes[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON];
+    setup.palette = work->palettes[HALL_OF_FAME_PC_OBJ_RESOURCE_BUTTON];
     setup.paletteOffset = 1;
     setup.priority = 0;
     setup.bgPriority = 0;
     setup.surface = 0xffff;
     setup.vramType = CELL_ACTOR_VRAM_MAIN;
-    wk->pageActor = BmpOam_ActorAdd(wk->bmpOam, &setup);
+    work->pageActor = BmpOam_ActorAdd(work->bmpOam, &setup);
 
-    if (wk->pageMax == 1) {
-        BmpOam_ActorSetDrawEnable(wk->pageActor, FALSE);
+    if (work->pageMax == 1) {
+        BmpOam_ActorSetDrawEnable(work->pageActor, FALSE);
     }
 }
 
-static void HallOfFamePCObj_ExitPageOam(HallOfFamePCWork *wk) {
-    BmpOam_ActorDel(wk->pageActor);
-    GFL_BitmapFree(wk->pageBitmap);
-    BmpOam_Exit(wk->bmpOam);
+static void HallOfFamePCObj_ExitPageOam(HallOfFamePCWork *work) {
+    BmpOam_ActorDel(work->pageActor);
+    GFL_BitmapFree(work->pageBitmap);
+    BmpOam_Exit(work->bmpOam);
 }

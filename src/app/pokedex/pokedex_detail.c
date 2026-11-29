@@ -35,68 +35,69 @@ static BOOL PokedexDetail_Init(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL PokedexDetail_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void PokedexDetail_VBlank(TCB *tcb, void *data);
-static void PokedexDetail_StartPage(PokedexDetailParam *param, PokedexDetailWork *wk);
+static void PokedexDetail_StartPage(PokedexDetailParam *param, PokedexDetailWork *work);
 
 const GameProcFunctions POKEDEX_DETAIL_PROC_FUNCTIONS = { PokedexDetail_Init, PokedexDetail_Main, PokedexDetail_Exit };
 
-static BOOL PokedexDetail_Init(GameProc *proc, u32 *state, void *param_, void *work) {
+static BOOL PokedexDetail_Init(GameProc *proc, u32 *state, void *param_, void *data) {
     PokedexDetailParam *param = param_;
-    PokedexDetailWork *wk;
+    PokedexDetailWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEDEX_DETAIL, 0x90000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PokedexDetailWork), HEAPID_POKEDEX_DETAIL);
-    MI_CpuFill8(wk, 0, sizeof(PokedexDetailWork));
-    wk->heapId = HEAPID_POKEDEX_DETAIL;
+    work = GFL_ProcInitSubsystem(proc, sizeof(PokedexDetailWork), HEAPID_POKEDEX_DETAIL);
+    MI_CpuFill8(work, 0, sizeof(PokedexDetailWork));
+    work->heapId = HEAPID_POKEDEX_DETAIL;
     param->result = POKEDEX_DETAIL_RESULT_CLOSE;
 
     // The graphics are created with the 3D system and freed at once, then created for good without it
-    wk->graphic = PokedexDetailGraphic_Create(0, wk->heapId, TRUE);
-    PokedexDetailGraphic_Free(wk->graphic);
-    wk->graphic = PokedexDetailGraphic_Create(0, wk->heapId, FALSE);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->vblankTcb = GFL_VBlankTCBAdd(PokedexDetail_VBlank, wk, 1);
-    wk->touchbar =
-        PokedexDetailTouchbar_Create(wk->heapId, PokemonDex_IsGiven(GameData_GetPokedex(param->gameData)), param->mode);
-    wk->headbar = PokedexDetailHeadbar_Create(wk->heapId, wk->font);
-    wk->common = PokedexDetailCommon_Create(wk->heapId, param->gameData, wk->graphic, wk->font, wk->printQueue,
-                                            wk->touchbar, wk->headbar, param->list, param->count, &param->index);
-    wk->procSystem = NULL;
-    wk->pageParam = NULL;
-    PokedexDetail_StartPage(param, wk);
-    wk->nextPage = POKEDEX_DETAIL_PAGE_NONE;
+    work->graphic = PokedexDetailGraphic_Create(0, work->heapId, TRUE);
+    PokedexDetailGraphic_Free(work->graphic);
+    work->graphic = PokedexDetailGraphic_Create(0, work->heapId, FALSE);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    work->vblankTcb = GFL_VBlankTCBAdd(PokedexDetail_VBlank, work, 1);
+    work->touchbar = PokedexDetailTouchbar_Create(
+        work->heapId, PokemonDex_IsGiven(GameData_GetPokedex(param->gameData)), param->mode);
+    work->headbar = PokedexDetailHeadbar_Create(work->heapId, work->font);
+    work->common =
+        PokedexDetailCommon_Create(work->heapId, param->gameData, work->graphic, work->font, work->printQueue,
+                                   work->touchbar, work->headbar, param->list, param->count, &param->index);
+    work->procSystem = NULL;
+    work->pageParam = NULL;
+    PokedexDetail_StartPage(param, work);
+    work->nextPage = POKEDEX_DETAIL_PAGE_NONE;
 
     GFL_FadeSet(3, 0, 0, 0);
-    GFL_NetSetIconScreen(TRUE, wk->heapId);
+    GFL_NetSetIconScreen(TRUE, work->heapId);
     return TRUE;
 }
 
-static BOOL PokedexDetail_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PokedexDetailWork *wk = work;
+static BOOL PokedexDetail_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    PokedexDetailWork *work = data;
 
     GFL_FadeSet(3, 16, 16, 0);
-    if (wk->procSystem != NULL) {
-        PokedexDetailProcSystem_Free(wk->procSystem);
+    if (work->procSystem != NULL) {
+        PokedexDetailProcSystem_Free(work->procSystem);
     }
-    if (wk->pageParam != NULL) {
-        GFL_HeapFree(wk->pageParam);
+    if (work->pageParam != NULL) {
+        GFL_HeapFree(work->pageParam);
     }
-    PokedexDetailCommon_Free(wk->common);
-    PokedexDetailHeadbar_Free(wk->headbar);
-    PokedexDetailTouchbar_Free(wk->touchbar);
-    GFL_TCBRemove(wk->vblankTcb);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    PokedexDetailGraphic_Free(wk->graphic);
+    PokedexDetailCommon_Free(work->common);
+    PokedexDetailHeadbar_Free(work->headbar);
+    PokedexDetailTouchbar_Free(work->touchbar);
+    GFL_TCBRemove(work->vblankTcb);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    PokedexDetailGraphic_Free(work->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_POKEDEX_DETAIL);
     return TRUE;
 }
 
-static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *work) {
+static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *data) {
     PokedexDetailParam *param = param_;
-    PokedexDetailWork *wk = work;
+    PokedexDetailWork *work = data;
     BOOL pageChanged = FALSE;
     int command;
 
@@ -105,11 +106,11 @@ static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *w
         (*state)++;
     }
 
-    if (PokedexDetailProcSystem_Main(wk->procSystem, wk->common)) {
-        if (wk->nextPage != POKEDEX_DETAIL_PAGE_NONE) {
-            param->page = wk->nextPage;
-            PokedexDetail_StartPage(param, wk);
-            wk->nextPage = POKEDEX_DETAIL_PAGE_NONE;
+    if (PokedexDetailProcSystem_Main(work->procSystem, work->common)) {
+        if (work->nextPage != POKEDEX_DETAIL_PAGE_NONE) {
+            param->page = work->nextPage;
+            PokedexDetail_StartPage(param, work);
+            work->nextPage = POKEDEX_DETAIL_PAGE_NONE;
             pageChanged = TRUE;
         } else {
             return TRUE;
@@ -117,11 +118,11 @@ static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *w
     }
 
     if (!pageChanged) {
-        command = PokedexDetailTouchbar_GetTrigger(wk->touchbar);
+        command = PokedexDetailTouchbar_GetTrigger(work->touchbar);
         if (command == POKEDEX_DETAIL_COMMAND_NONE) {
-            command = PokedexDetailTouchbar_GetTouch(wk->touchbar);
+            command = PokedexDetailTouchbar_GetTouch(work->touchbar);
         }
-        PokedexDetailProcSystem_Command(wk->procSystem, wk->common, command);
+        PokedexDetailProcSystem_Command(work->procSystem, work->common, command);
         switch (command) {
         case POKEDEX_DETAIL_COMMAND_CLOSE:
             param->result = POKEDEX_DETAIL_RESULT_CLOSE;
@@ -130,83 +131,83 @@ static BOOL PokedexDetail_Main(GameProc *proc, u32 *state, void *param_, void *w
             param->result = POKEDEX_DETAIL_RESULT_RETURN;
             break;
         case POKEDEX_DETAIL_COMMAND_INFO:
-            wk->nextPage = POKEDEX_DETAIL_PAGE_INFO;
+            work->nextPage = POKEDEX_DETAIL_PAGE_INFO;
             break;
         case POKEDEX_DETAIL_COMMAND_MAP:
-            wk->nextPage = POKEDEX_DETAIL_PAGE_MAP;
+            work->nextPage = POKEDEX_DETAIL_PAGE_MAP;
             break;
         case POKEDEX_DETAIL_COMMAND_VOICE:
-            wk->nextPage = POKEDEX_DETAIL_PAGE_VOICE;
+            work->nextPage = POKEDEX_DETAIL_PAGE_VOICE;
             break;
         case POKEDEX_DETAIL_COMMAND_FORM:
-            wk->nextPage = POKEDEX_DETAIL_PAGE_FORM;
+            work->nextPage = POKEDEX_DETAIL_PAGE_FORM;
             break;
         case POKEDEX_DETAIL_COMMAND_MAP_PLACE_TOUCH:
-            param->place = ((PokedexDetailMapParam *)wk->pageParam)->place;
+            param->place = ((PokedexDetailMapParam *)work->pageParam)->place;
             param->result = POKEDEX_DETAIL_RESULT_PLACE;
             break;
         }
     }
 
-    PokedexDetailTouchbar_Update(wk->touchbar);
-    PokedexDetailHeadbar_Update(wk->headbar);
-    PrintQueue_Main(wk->printQueue);
-    PokedexDetailGraphic_Update(wk->graphic);
-    PokedexDetailGraphic_Begin3D(wk->graphic);
+    PokedexDetailTouchbar_Update(work->touchbar);
+    PokedexDetailHeadbar_Update(work->headbar);
+    PrintQueue_Main(work->printQueue);
+    PokedexDetailGraphic_Update(work->graphic);
+    PokedexDetailGraphic_Begin3D(work->graphic);
     if (!pageChanged) {
-        PokedexDetailProcSystem_Draw(wk->procSystem, wk->common);
+        PokedexDetailProcSystem_Draw(work->procSystem, work->common);
     }
-    PokedexDetailGraphic_End3D(wk->graphic);
+    PokedexDetailGraphic_End3D(work->graphic);
     return FALSE;
 }
 
 static void PokedexDetail_VBlank(TCB *tcb, void *data) {
 }
 
-static void PokedexDetail_StartPage(PokedexDetailParam *param, PokedexDetailWork *wk) {
+static void PokedexDetail_StartPage(PokedexDetailParam *param, PokedexDetailWork *work) {
     const PokedexDetailProcFuncs *funcs;
 
-    if (wk->procSystem != NULL) {
-        PokedexDetailProcSystem_Free(wk->procSystem);
+    if (work->procSystem != NULL) {
+        PokedexDetailProcSystem_Free(work->procSystem);
     }
-    if (wk->pageParam != NULL) {
-        GFL_HeapFree(wk->pageParam);
+    if (work->pageParam != NULL) {
+        GFL_HeapFree(work->pageParam);
     }
 
     switch (param->page) {
     case POKEDEX_DETAIL_PAGE_INFO: {
         PokedexDetailInfoParam *pageParam =
-            GFL_HeapAllocate(wk->heapId, sizeof(PokedexDetailInfoParam), TRUE, "zukan_detail.c", 462);
-        PokedexDetailInfo_InitParam(pageParam, wk->heapId);
-        wk->pageParam = pageParam;
+            GFL_HeapAllocate(work->heapId, sizeof(PokedexDetailInfoParam), TRUE, "zukan_detail.c", 462);
+        PokedexDetailInfo_InitParam(pageParam, work->heapId);
+        work->pageParam = pageParam;
         funcs = &POKEDEX_DETAIL_INFO_PROC_FUNCS;
         break;
     }
     case POKEDEX_DETAIL_PAGE_MAP: {
         PokedexDetailMapParam *pageParam =
-            GFL_HeapAllocate(wk->heapId, sizeof(PokedexDetailMapParam), TRUE, "zukan_detail.c", 470);
-        PokedexDetailMap_InitParam(pageParam, wk->heapId);
-        wk->pageParam = pageParam;
+            GFL_HeapAllocate(work->heapId, sizeof(PokedexDetailMapParam), TRUE, "zukan_detail.c", 470);
+        PokedexDetailMap_InitParam(pageParam, work->heapId);
+        work->pageParam = pageParam;
         funcs = &POKEDEX_DETAIL_MAP_PROC_FUNCS;
         break;
     }
     case POKEDEX_DETAIL_PAGE_VOICE: {
         PokedexDetailVoiceParam *pageParam =
-            GFL_HeapAllocate(wk->heapId, sizeof(PokedexDetailVoiceParam), TRUE, "zukan_detail.c", 478);
-        PokedexDetailVoice_InitParam(pageParam, wk->heapId);
-        wk->pageParam = pageParam;
+            GFL_HeapAllocate(work->heapId, sizeof(PokedexDetailVoiceParam), TRUE, "zukan_detail.c", 478);
+        PokedexDetailVoice_InitParam(pageParam, work->heapId);
+        work->pageParam = pageParam;
         funcs = &POKEDEX_DETAIL_VOICE_PROC_FUNCS;
         break;
     }
     case POKEDEX_DETAIL_PAGE_FORM: {
         PokedexDetailFormParam *pageParam =
-            GFL_HeapAllocate(wk->heapId, sizeof(PokedexDetailFormParam), TRUE, "zukan_detail.c", 486);
-        PokedexDetailForm_InitParam(pageParam, wk->heapId);
-        wk->pageParam = pageParam;
+            GFL_HeapAllocate(work->heapId, sizeof(PokedexDetailFormParam), TRUE, "zukan_detail.c", 486);
+        PokedexDetailForm_InitParam(pageParam, work->heapId);
+        work->pageParam = pageParam;
         funcs = &POKEDEX_DETAIL_FORM_PROC_FUNCS;
         break;
     }
     }
 
-    wk->procSystem = PokedexDetailProcSystem_Create(funcs, wk->pageParam, wk->heapId);
+    work->procSystem = PokedexDetailProcSystem_Create(funcs, work->pageParam, work->heapId);
 }

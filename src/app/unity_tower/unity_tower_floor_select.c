@@ -152,7 +152,7 @@ typedef struct {
 static BOOL UnityTowerFloorSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL UnityTowerFloorSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL UnityTowerFloorSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *wk, HeapID heapId);
+static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *work, HeapID heapId);
 static TouchBar *UnityTowerFloorSelect_CreateTouchBar(CellActorUnit *unit, HeapID heapId);
 static void UnityTowerFloorSelect_FreeTouchBar(TouchBar *touchBar);
 static void UnityTowerFloorSelect_UpdateTouchBar(TouchBar *touchBar);
@@ -175,10 +175,10 @@ static MsgData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelec
 static void UnityTowerFloorSelect_PrintItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void UnityTowerFloorSelect_SelectItem(void *work, u32 index, BOOL moved);
 static void UnityTowerFloorSelect_ScrollList(void *work, s16 delta);
-static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *wk);
-static void UnityTowerFloorSelect_FreeList(UnityTowerFloorSelectWork *wk);
+static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *work);
+static void UnityTowerFloorSelect_FreeList(UnityTowerFloorSelectWork *work);
 static UnityTowerFloorSelectWork *UnityTowerFloorSelect_Setup(GameProc *proc, UnityTowerFloorSelectParam *param);
-static void UnityTowerFloorSelect_SetResult(UnityTowerFloorSelectWork *wk, u32 result);
+static void UnityTowerFloorSelect_SetResult(UnityTowerFloorSelectWork *work, u32 result);
 static BOOL UnityTowerFloorSelect_ListBegin(UIScene *scene, void *param);
 static BOOL UnityTowerFloorSelect_ListRun(UIScene *scene, void *param);
 static BOOL UnityTowerFloorSelect_ListEnd(UIScene *scene, void *param);
@@ -189,19 +189,19 @@ static BOOL UnityTowerFloorSelect_SameFloorBegin(UIScene *scene, void *param);
 static BOOL UnityTowerFloorSelect_SameFloorRun(UIScene *scene, void *param);
 static BOOL UnityTowerFloorSelect_SameFloorEnd(UIScene *scene, void *param);
 static void UnityTowerFloorSelect_HBlank(TCB *tcb, void *data);
-static void UnityTowerFloorSelect_LoadObjResource(UnityTowerFloorSelectWork *wk);
-static void UnityTowerFloorSelect_FreeObjResource(UnityTowerFloorSelectWork *wk);
-static void UnityTowerFloorSelect_CreateActors(UnityTowerFloorSelectWork *wk);
-static void UnityTowerFloorSelect_FreeActors(UnityTowerFloorSelectWork *wk);
+static void UnityTowerFloorSelect_LoadObjResource(UnityTowerFloorSelectWork *work);
+static void UnityTowerFloorSelect_FreeObjResource(UnityTowerFloorSelectWork *work);
+static void UnityTowerFloorSelect_CreateActors(UnityTowerFloorSelectWork *work);
+static void UnityTowerFloorSelect_FreeActors(UnityTowerFloorSelectWork *work);
 static CellActor *UnityTowerFloorSelect_CreateActor(CellActorUnit *unit, UnityTowerFloorSelectActorTemplate *template);
-static void UnityTowerFloorSelect_HideRowMarks(UnityTowerFloorSelectWork *wk);
-static void UnityTowerFloorSelect_ScrollRowMarks(UnityTowerFloorSelectWork *wk, int delta);
-static void UnityTowerFloorSelect_PlaceVisitors(UnityTowerFloorSelectWork *wk);
-static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *wk, int pos);
-static void UnityTowerFloorSelect_SetCursorPosition(UnityTowerFloorSelectWork *wk, int y);
-static void UnityTowerFloorSelect_ShowRowMark(UnityTowerFloorSelectWork *wk, BOOL firstBG, int y);
+static void UnityTowerFloorSelect_HideRowMarks(UnityTowerFloorSelectWork *work);
+static void UnityTowerFloorSelect_ScrollRowMarks(UnityTowerFloorSelectWork *work, int delta);
+static void UnityTowerFloorSelect_PlaceVisitors(UnityTowerFloorSelectWork *work);
+static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *work, int pos);
+static void UnityTowerFloorSelect_SetCursorPosition(UnityTowerFloorSelectWork *work, int y);
+static void UnityTowerFloorSelect_ShowRowMark(UnityTowerFloorSelectWork *work, BOOL firstBG, int y);
 static BOOL UnityTowerFloorSelect_ShowActor(CellActor **actors, int index, u16 surface, int y);
-static BOOL UnityTowerFloorSelect_IsVisitorFloor(UnityTowerFloorSelectWork *wk, u32 index);
+static BOOL UnityTowerFloorSelect_IsVisitorFloor(UnityTowerFloorSelectWork *work, u32 index);
 static u32 UnityTowerFloorSelect_FindCountry(u32 country);
 
 // The rows of the list, the scroll bar and the buttons that scroll by a page
@@ -259,8 +259,8 @@ enum {
     INIT_STEP_DRAW,
 };
 
-static BOOL UnityTowerFloorSelect_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    UnityTowerFloorSelectWork *wk;
+static BOOL UnityTowerFloorSelect_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    UnityTowerFloorSelectWork *work;
 
     switch (*state) {
     case INIT_STEP_SETUP:
@@ -268,8 +268,8 @@ static BOOL UnityTowerFloorSelect_Init(GameProc *proc, u32 *state, void *param, 
         (*state)++;
         break;
     case INIT_STEP_DRAW:
-        wk = work;
-        if (!FrameList_Draw(wk->list)) {
+        work = data;
+        if (!FrameList_Draw(work->list)) {
             return TRUE;
         }
         break;
@@ -283,8 +283,8 @@ enum {
     EXIT_STEP_FREE,
 };
 
-static BOOL UnityTowerFloorSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    UnityTowerFloorSelectWork *wk = work;
+static BOOL UnityTowerFloorSelect_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    UnityTowerFloorSelectWork *work = data;
     HeapID heapId;
 
     switch (*state) {
@@ -298,18 +298,18 @@ static BOOL UnityTowerFloorSelect_Exit(GameProc *proc, u32 *state, void *param, 
         }
         break;
     case EXIT_STEP_FREE:
-        GFL_TCBRemove(wk->hblankTask);
+        GFL_TCBRemove(work->hblankTask);
         G2_BlendNone();
         G2S_BlendNone();
-        UnityTowerFloorSelect_FreeList(wk);
-        UIScene_Free(wk->scene);
-        UnityTowerFloorSelectMessage_Free(wk->msg);
-        UnityTowerFloorSelect_FreeActors(wk);
-        UnityTowerFloorSelect_FreeObjResource(wk);
-        AppTaskMenuResource_Free(wk->menuResource);
-        UnityTowerFloorSelect_FreeTouchBar(wk->touchBar);
-        UnityTowerFloorSelectGraphic_Free(wk->graphic);
-        heapId = wk->heapId;
+        UnityTowerFloorSelect_FreeList(work);
+        UIScene_Free(work->scene);
+        UnityTowerFloorSelectMessage_Free(work->msg);
+        UnityTowerFloorSelect_FreeActors(work);
+        UnityTowerFloorSelect_FreeObjResource(work);
+        AppTaskMenuResource_Free(work->menuResource);
+        UnityTowerFloorSelect_FreeTouchBar(work->touchBar);
+        UnityTowerFloorSelectGraphic_Free(work->graphic);
+        heapId = work->heapId;
         GFL_ProcReleaseSubsystem(proc);
         GFL_HeapDelete(heapId);
         GFL_OvlUnload(OVERLAY_APP_UI);
@@ -324,8 +324,8 @@ enum {
     MAIN_STEP_SCENE,
 };
 
-static BOOL UnityTowerFloorSelect_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    UnityTowerFloorSelectWork *wk = work;
+static BOOL UnityTowerFloorSelect_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    UnityTowerFloorSelectWork *work = data;
     BOOL end = FALSE;
 
     switch (*state) {
@@ -339,18 +339,18 @@ static BOOL UnityTowerFloorSelect_Main(GameProc *proc, u32 *state, void *param, 
         }
         break;
     case MAIN_STEP_SCENE:
-        if (UIScene_Main(wk->scene)) {
+        if (UIScene_Main(work->scene)) {
             end = TRUE;
         }
         break;
     }
-    UnityTowerFloorSelectMessage_Update(wk->msg);
-    UnityTowerFloorSelectGraphic_Update(wk->graphic);
+    UnityTowerFloorSelectMessage_Update(work->msg);
+    UnityTowerFloorSelectGraphic_Update(work->graphic);
     return end ? TRUE : FALSE;
 }
 
 // Loads the BGs, and blanks the floors on the picture of the tower whose countries no visitor has come from
-static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *wk, HeapID heapId) {
+static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *work, HeapID heapId) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_UN_SELECT, heapId);
     NNSG2dCharacterData *lowerChars;
     NNSG2dCharacterData *upperChars;
@@ -373,7 +373,7 @@ static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *wk, HeapID h
         int floor = UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT - 1 - i;
         u8 *chars = i < 50 ? upperChars->pRawData : lowerChars->pRawData;
 
-        if (!wk->visited[i]) {
+        if (!work->visited[i]) {
             u8 tile = floor / 4;
             u8 row = (3 - floor % 4) * 2;
             u8 offset = row * 4;
@@ -598,50 +598,50 @@ static MsgData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelec
     return msg->msgData;
 }
 
-static void UnityTowerFloorSelect_PrintItem(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    UnityTowerFloorSelectWork *wk = work;
+static void UnityTowerFloorSelect_PrintItem(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    UnityTowerFloorSelectWork *work = data;
     PrintQueue *queue;
 
-    UnityTowerFloorSelect_HideRowMarks(wk);
-    FrameList_GetValue(wk->list, index);
-    queue = FrameList_GetPrintQueue(wk->list);
-    UnityTowerFloorSelectMessage_PrintItem(wk->msg, window, queue, UnityTowerFloorSelectMessage_GetFont(wk->msg),
+    UnityTowerFloorSelect_HideRowMarks(work);
+    FrameList_GetValue(work->list, index);
+    queue = FrameList_GetPrintQueue(work->list);
+    UnityTowerFloorSelectMessage_PrintItem(work->msg, window, queue, UnityTowerFloorSelectMessage_GetFont(work->msg),
                                            index);
-    if (UnityTowerFloorSelect_IsVisitorFloor(wk, index)) {
-        UnityTowerFloorSelect_ShowRowMark(wk, firstBG, y + 20);
+    if (UnityTowerFloorSelect_IsVisitorFloor(work, index)) {
+        UnityTowerFloorSelect_ShowRowMark(work, firstBG, y + 20);
     }
 }
 
-static void UnityTowerFloorSelect_SelectItem(void *work, u32 index, BOOL moved) {
-    UnityTowerFloorSelectWork *wk = work;
-    s16 pos = FrameList_GetBarPosition(wk->list);
+static void UnityTowerFloorSelect_SelectItem(void *data, u32 index, BOOL moved) {
+    UnityTowerFloorSelectWork *work = data;
+    s16 pos = FrameList_GetBarPosition(work->list);
 
-    UnityTowerFloorSelect_SetBarPosition(wk, pos);
-    UnityTowerFloorSelect_SetCursorPosition(wk,
-                                            (FrameList_GetSelected(wk->list) - FrameList_GetCursor(wk->list)) * 2 + 92);
+    UnityTowerFloorSelect_SetBarPosition(work, pos);
+    UnityTowerFloorSelect_SetCursorPosition(
+        work, (FrameList_GetSelected(work->list) - FrameList_GetCursor(work->list)) * 2 + 92);
 }
 
-static void UnityTowerFloorSelect_ScrollList(void *work, s16 delta) {
-    UnityTowerFloorSelectWork *wk = work;
+static void UnityTowerFloorSelect_ScrollList(void *data, s16 delta) {
+    UnityTowerFloorSelectWork *work = data;
     s16 pos;
 
-    UnityTowerFloorSelect_ScrollRowMarks(wk, -delta);
-    pos = FrameList_GetBarPosition(wk->list);
-    UnityTowerFloorSelect_SetBarPosition(wk, pos);
-    UnityTowerFloorSelect_SetCursorPosition(wk,
-                                            (FrameList_GetSelected(wk->list) - FrameList_GetCursor(wk->list)) * 2 + 92);
+    UnityTowerFloorSelect_ScrollRowMarks(work, -delta);
+    pos = FrameList_GetBarPosition(work->list);
+    UnityTowerFloorSelect_SetBarPosition(work, pos);
+    UnityTowerFloorSelect_SetCursorPosition(
+        work, (FrameList_GetSelected(work->list) - FrameList_GetCursor(work->list)) * 2 + 92);
 }
 
 // Creates the list with the floor the player is on at its top, or the floor above floor 2 when they are on the ground
 // floor
-static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *wk) {
+static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *work) {
     int i;
     int floor;
     ArcTool *arc;
     MsgData *msgData;
 
-    sUnityTowerFloorSelectListSetup.work = wk;
-    floor = wk->param->floor;
+    sUnityTowerFloorSelectListSetup.work = work;
+    floor = work->param->floor;
     if (floor <= 1) {
         floor = 2;
     }
@@ -656,98 +656,98 @@ static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *wk) {
             }
         }
     }
-    wk->list = FrameList_Create(&sUnityTowerFloorSelectListSetup, wk->heapId);
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_UN_SELECT, wk->heapId);
-    FrameList_LoadScreen(wk->list, arc, 3, FALSE, 0);
-    FrameList_LoadScreen(wk->list, arc, 4, FALSE, 1);
-    FrameList_LoadCursorPalette(wk->list, arc, 1, 2, 3);
+    work->list = FrameList_Create(&sUnityTowerFloorSelectListSetup, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_UN_SELECT, work->heapId);
+    FrameList_LoadScreen(work->list, arc, 3, FALSE, 0);
+    FrameList_LoadScreen(work->list, arc, 4, FALSE, 1);
+    FrameList_LoadCursorPalette(work->list, arc, 1, 2, 3);
     GFL_ArcToolFree(arc);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, wk->heapId);
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, work->heapId);
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT; i++) {
         u32 type = 1;
 
-        if (wk->visited[i] == TRUE) {
+        if (work->visited[i] == TRUE) {
             type = 0;
         }
-        FrameList_AddItem(wk->list, type, i);
+        FrameList_AddItem(work->list, type, i);
         if (type == 0) {
-            wk->msg->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, sUnityTowerFloorSelectCountries[i]);
+            work->msg->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, sUnityTowerFloorSelectCountries[i]);
         } else {
-            wk->msg->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, UnityTowerFloorSelect_Text_Empty_2);
+            work->msg->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, UnityTowerFloorSelect_Text_Empty_2);
         }
     }
     GFL_MessageDataFree(msgData);
 }
 
-static void UnityTowerFloorSelect_FreeList(UnityTowerFloorSelectWork *wk) {
+static void UnityTowerFloorSelect_FreeList(UnityTowerFloorSelectWork *work) {
     int i;
 
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT; i++) {
-        GFL_StringBufFree(wk->msg->names[i]);
+        GFL_StringBufFree(work->msg->names[i]);
     }
-    FrameList_Free(wk->list);
+    FrameList_Free(work->list);
 }
 
 static UnityTowerFloorSelectWork *UnityTowerFloorSelect_Setup(GameProc *proc, UnityTowerFloorSelectParam *param) {
-    UnityTowerFloorSelectWork *wk;
+    UnityTowerFloorSelectWork *work;
     int i;
     Font *font;
     PrintQueue *queue;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_UNITY_TOWER_FLOOR_SELECT, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(UnityTowerFloorSelectWork), HEAPID_UNITY_TOWER_FLOOR_SELECT);
-    MI_CpuFill8(wk, 0, sizeof(UnityTowerFloorSelectWork));
-    wk->heapId = HEAPID_UNITY_TOWER_FLOOR_SELECT;
-    wk->param = param;
+    work = GFL_ProcInitSubsystem(proc, sizeof(UnityTowerFloorSelectWork), HEAPID_UNITY_TOWER_FLOOR_SELECT);
+    MI_CpuFill8(work, 0, sizeof(UnityTowerFloorSelectWork));
+    work->heapId = HEAPID_UNITY_TOWER_FLOOR_SELECT;
+    work->param = param;
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT; i++) {
         if (param->countryVisited[sUnityTowerFloorSelectCountries[i] - 1]) {
-            wk->visited[i] = TRUE;
+            work->visited[i] = TRUE;
         } else {
-            wk->visited[i] = FALSE;
+            work->visited[i] = FALSE;
         }
     }
     for (i = 0; i < UNITY_TOWER_VISITOR_MAX; i++) {
-        wk->visitorFloors[i] = param->visitorCountries[i] != 0
-                                   ? UnityTowerFloorSelect_FindCountry(param->visitorCountries[i])
-                                   : UNITY_TOWER_FLOOR_SELECT_NO_FLOOR;
+        work->visitorFloors[i] = param->visitorCountries[i] != 0
+                                     ? UnityTowerFloorSelect_FindCountry(param->visitorCountries[i])
+                                     : UNITY_TOWER_FLOOR_SELECT_NO_FLOOR;
     }
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
-    wk->graphic = UnityTowerFloorSelectGraphic_Create(0, wk->heapId);
-    wk->scene = UIScene_Create(wk->heapId, sUnityTowerFloorSelectSteps, UNITY_TOWER_FLOOR_SELECT_STEP_COUNT,
-                               UNITY_TOWER_FLOOR_SELECT_STEP_LIST, wk);
-    UnityTowerFloorSelect_LoadBG(wk, wk->heapId);
-    wk->msg = UnityTowerFloorSelectMessage_Create(wk->heapId);
-    wk->touchBar =
-        UnityTowerFloorSelect_CreateTouchBar(UnityTowerFloorSelectGraphic_GetCellActorUnit(wk->graphic), wk->heapId);
-    font = UnityTowerFloorSelectMessage_GetFont(wk->msg);
-    queue = UnityTowerFloorSelectMessage_GetPrintQueue(wk->msg);
-    wk->menuResource = AppTaskMenuResource_Create(1, 11, font, queue, wk->heapId);
-    UnityTowerFloorSelect_LoadObjResource(wk);
-    UnityTowerFloorSelect_CreateList(wk);
-    UnityTowerFloorSelect_CreateActors(wk);
-    UnityTowerFloorSelect_PlaceVisitors(wk);
+    work->graphic = UnityTowerFloorSelectGraphic_Create(0, work->heapId);
+    work->scene = UIScene_Create(work->heapId, sUnityTowerFloorSelectSteps, UNITY_TOWER_FLOOR_SELECT_STEP_COUNT,
+                                 UNITY_TOWER_FLOOR_SELECT_STEP_LIST, work);
+    UnityTowerFloorSelect_LoadBG(work, work->heapId);
+    work->msg = UnityTowerFloorSelectMessage_Create(work->heapId);
+    work->touchBar = UnityTowerFloorSelect_CreateTouchBar(UnityTowerFloorSelectGraphic_GetCellActorUnit(work->graphic),
+                                                          work->heapId);
+    font = UnityTowerFloorSelectMessage_GetFont(work->msg);
+    queue = UnityTowerFloorSelectMessage_GetPrintQueue(work->msg);
+    work->menuResource = AppTaskMenuResource_Create(1, 11, font, queue, work->heapId);
+    UnityTowerFloorSelect_LoadObjResource(work);
+    UnityTowerFloorSelect_CreateList(work);
+    UnityTowerFloorSelect_CreateActors(work);
+    UnityTowerFloorSelect_PlaceVisitors(work);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 6, 10);
-    wk->hblankTask = GFL_HBlankTCBAdd(UnityTowerFloorSelect_HBlank, wk, 0);
-    GFL_NetSetIconScreen(TRUE, wk->heapId);
-    return wk;
+    work->hblankTask = GFL_HBlankTCBAdd(UnityTowerFloorSelect_HBlank, work, 0);
+    GFL_NetSetIconScreen(TRUE, work->heapId);
+    return work;
 }
 
-static void UnityTowerFloorSelect_SetResult(UnityTowerFloorSelectWork *wk, u32 result) {
+static void UnityTowerFloorSelect_SetResult(UnityTowerFloorSelectWork *work, u32 result) {
     switch (result) {
     case UNITY_TOWER_FLOOR_SELECT_RESULT_SELECTED: {
-        int selected = wk->selected;
+        int selected = work->selected;
 
-        wk->param->selectedFloor = UNITY_TOWER_FLOOR_SELECT_FLOOR(selected);
-        wk->param->selectedCountry = sUnityTowerFloorSelectCountries[selected];
-        wk->param->selected = TRUE;
+        work->param->selectedFloor = UNITY_TOWER_FLOOR_SELECT_FLOOR(selected);
+        work->param->selectedCountry = sUnityTowerFloorSelectCountries[selected];
+        work->param->selected = TRUE;
         break;
     }
     case UNITY_TOWER_FLOOR_SELECT_RESULT_CANCEL:
-        wk->param->selectedFloor = 0;
-        wk->param->selectedCountry = 0;
-        wk->param->selected = FALSE;
+        work->param->selectedFloor = 0;
+        work->param->selectedCountry = 0;
+        work->param->selected = FALSE;
         break;
     }
 }
@@ -757,12 +757,12 @@ static BOOL UnityTowerFloorSelect_ListBegin(UIScene *scene, void *param) {
 }
 
 static BOOL UnityTowerFloorSelect_ListRun(UIScene *scene, void *param) {
-    UnityTowerFloorSelectWork *wk = param;
+    UnityTowerFloorSelectWork *work = param;
     BOOL pageScrolled;
     int selected;
     u16 next;
 
-    wk->pageScrolled = FALSE;
+    work->pageScrolled = FALSE;
     pageScrolled = FALSE;
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_L) {
         pageScrolled = TRUE;
@@ -770,15 +770,15 @@ static BOOL UnityTowerFloorSelect_ListRun(UIScene *scene, void *param) {
         pageScrolled = TRUE;
     }
     if (pageScrolled) {
-        wk->pageScrolled = TRUE;
+        work->pageScrolled = TRUE;
     }
-    if (FrameList_Main(wk->list) < UNITY_TOWER_FLOOR_SELECT_LIST_ROWS) {
-        selected = FrameList_GetSelected(wk->list);
-        if (wk->visited[selected] == TRUE) {
-            wk->selected = selected;
-            FrameList_SetRowPalette(wk->list, (u16)FrameList_GetCursor(wk->list), 3);
+    if (FrameList_Main(work->list) < UNITY_TOWER_FLOOR_SELECT_LIST_ROWS) {
+        selected = FrameList_GetSelected(work->list);
+        if (work->visited[selected] == TRUE) {
+            work->selected = selected;
+            FrameList_SetRowPalette(work->list, (u16)FrameList_GetCursor(work->list), 3);
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
-            if (wk->param->floor == UNITY_TOWER_FLOOR_SELECT_FLOOR(selected)) {
+            if (work->param->floor == UNITY_TOWER_FLOOR_SELECT_FLOOR(selected)) {
                 next = UNITY_TOWER_FLOOR_SELECT_STEP_SAME_FLOOR;
             } else {
                 next = UNITY_TOWER_FLOOR_SELECT_STEP_CONFIRM;
@@ -787,13 +787,13 @@ static BOOL UnityTowerFloorSelect_ListRun(UIScene *scene, void *param) {
             return TRUE;
         }
     }
-    UnityTowerFloorSelect_UpdateTouchBar(wk->touchBar);
-    switch (TouchBar_GetDecided(wk->touchBar)) {
+    UnityTowerFloorSelect_UpdateTouchBar(work->touchBar);
+    switch (TouchBar_GetDecided(work->touchBar)) {
     case TOUCHBAR_ICON_NONE:
     case TOUCHBAR_ICON_CLOSE:
         break;
     case TOUCHBAR_ICON_RETURN:
-        UnityTowerFloorSelect_SetResult(wk, UNITY_TOWER_FLOOR_SELECT_RESULT_CANCEL);
+        UnityTowerFloorSelect_SetResult(work, UNITY_TOWER_FLOOR_SELECT_RESULT_CANCEL);
         UIScene_SetNext(scene, UI_SCENE_END);
         return TRUE;
     case TOUCHBAR_ICON_DOWN:
@@ -817,7 +817,7 @@ enum {
 };
 
 static BOOL UnityTowerFloorSelect_ConfirmBegin(UIScene *scene, void *param) {
-    UnityTowerFloorSelectWork *wk = param;
+    UnityTowerFloorSelectWork *work = param;
 
     switch (UIScene_GetCounter(scene)) {
     case CONFIRM_BEGIN_STEP_DIM:
@@ -826,19 +826,19 @@ static BOOL UnityTowerFloorSelect_ConfirmBegin(UIScene *scene, void *param) {
         break;
     case CONFIRM_BEGIN_STEP_PRINT:
         if (GFL_FadeIsRunning() != TRUE && BrightnessController_IsTransitionComplete(1)) {
-            loadCountryToStringBuffer(wk->msg->wordSet, 0, sUnityTowerFloorSelectCountries[wk->selected]);
-            UnityTowerFloorSelectMessage_Print(wk->msg, UnityTowerFloorSelect_Text_WillGoFloor);
+            loadCountryToStringBuffer(work->msg->wordSet, 0, sUnityTowerFloorSelectCountries[work->selected]);
+            UnityTowerFloorSelectMessage_Print(work->msg, UnityTowerFloorSelect_Text_WillGoFloor);
             UIScene_IncCounter(scene);
         }
         break;
     case CONFIRM_BEGIN_STEP_WAIT:
-        if (UnityTowerFloorSelectMessage_Wait(wk->msg)) {
+        if (UnityTowerFloorSelectMessage_Wait(work->msg)) {
             UIScene_IncCounter(scene);
         }
         break;
     case CONFIRM_BEGIN_STEP_MENU:
-        wk->menu = UnityTowerFloorSelect_CreateYesNumber(
-            wk->menuResource, UnityTowerFloorSelectMessage_GetMessageData(wk->msg), wk->heapId);
+        work->menu = UnityTowerFloorSelect_CreateYesNumber(
+            work->menuResource, UnityTowerFloorSelectMessage_GetMessageData(work->msg), work->heapId);
         return TRUE;
     }
     return FALSE;
@@ -851,22 +851,22 @@ enum {
 };
 
 static BOOL UnityTowerFloorSelect_ConfirmRun(UIScene *scene, void *param) {
-    UnityTowerFloorSelectWork *wk = param;
+    UnityTowerFloorSelectWork *work = param;
 
-    UnityTowerFloorSelect_UpdateMenu(wk->menu);
-    if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        switch (AppTaskMenu_GetCursorPosition(wk->menu)) {
+    UnityTowerFloorSelect_UpdateMenu(work->menu);
+    if (AppTaskMenu_IsFlashFinished(work->menu)) {
+        switch (AppTaskMenu_GetCursorPosition(work->menu)) {
         case CONFIRM_YES:
-            UnityTowerFloorSelect_SetResult(wk, UNITY_TOWER_FLOOR_SELECT_RESULT_SELECTED);
+            UnityTowerFloorSelect_SetResult(work, UNITY_TOWER_FLOOR_SELECT_RESULT_SELECTED);
             UnityTowerFloorSelect_StartUndim();
-            UnityTowerFloorSelectMessage_ClearFrame(wk->msg);
-            UnityTowerFloorSelect_FreeMenu(wk->menu);
+            UnityTowerFloorSelectMessage_ClearFrame(work->msg);
+            UnityTowerFloorSelect_FreeMenu(work->menu);
             UIScene_SetNext(scene, UI_SCENE_END);
             break;
         case CONFIRM_NUMBER:
             UnityTowerFloorSelect_StartUndim();
-            UnityTowerFloorSelectMessage_ClearFrame(wk->msg);
-            UnityTowerFloorSelect_FreeMenu(wk->menu);
+            UnityTowerFloorSelectMessage_ClearFrame(work->msg);
+            UnityTowerFloorSelect_FreeMenu(work->menu);
             UIScene_SetNext(scene, UNITY_TOWER_FLOOR_SELECT_STEP_LIST);
             break;
         }
@@ -889,7 +889,7 @@ enum {
 };
 
 static BOOL UnityTowerFloorSelect_SameFloorBegin(UIScene *scene, void *param) {
-    UnityTowerFloorSelectWork *wk = param;
+    UnityTowerFloorSelectWork *work = param;
 
     switch (UIScene_GetCounter(scene)) {
     case SAME_FLOOR_STEP_DIM:
@@ -898,7 +898,7 @@ static BOOL UnityTowerFloorSelect_SameFloorBegin(UIScene *scene, void *param) {
         break;
     case SAME_FLOOR_STEP_PRINT:
         if (GFL_FadeIsRunning() != TRUE && BrightnessController_IsTransitionComplete(1)) {
-            UnityTowerFloorSelectMessage_Print(wk->msg, UnityTowerFloorSelect_Text_SelectedCurrentFloor);
+            UnityTowerFloorSelectMessage_Print(work->msg, UnityTowerFloorSelect_Text_SelectedCurrentFloor);
             UIScene_IncCounter(scene);
         }
         break;
@@ -909,19 +909,19 @@ static BOOL UnityTowerFloorSelect_SameFloorBegin(UIScene *scene, void *param) {
 }
 
 static BOOL UnityTowerFloorSelect_SameFloorRun(UIScene *scene, void *param) {
-    UnityTowerFloorSelectWork *wk = param;
+    UnityTowerFloorSelectWork *work = param;
 
-    if (UnityTowerFloorSelectMessage_Wait(wk->msg)) {
+    if (UnityTowerFloorSelectMessage_Wait(work->msg)) {
         return TRUE;
     }
     return FALSE;
 }
 
 static BOOL UnityTowerFloorSelect_SameFloorEnd(UIScene *scene, void *param) {
-    UnityTowerFloorSelectWork *wk = param;
+    UnityTowerFloorSelectWork *work = param;
 
     UnityTowerFloorSelect_StartUndim();
-    UnityTowerFloorSelectMessage_ClearFrame(wk->msg);
+    UnityTowerFloorSelectMessage_ClearFrame(work->msg);
     UIScene_SetNext(scene, UNITY_TOWER_FLOOR_SELECT_STEP_LIST);
     return TRUE;
 }
@@ -943,73 +943,74 @@ static void UnityTowerFloorSelect_HBlank(TCB *tcb, void *data) {
     }
 }
 
-static void UnityTowerFloorSelect_LoadObjResource(UnityTowerFloorSelectWork *wk) {
-    HeapID heapId = wk->heapId;
+static void UnityTowerFloorSelect_LoadObjResource(UnityTowerFloorSelectWork *work) {
+    HeapID heapId = work->heapId;
     ArcTool *arc;
 
-    wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS] = UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE;
-    wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT] = UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE;
-    wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS] = UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE;
+    work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS] = UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE;
+    work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT] = UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE;
+    work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS] = UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE;
     arc = GFL_ArcSystemCreateFileHandle(ARCID_UN_SELECT, heapId);
-    wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS] =
+    work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS] =
         CellActorSystem_LoadChars(arc, 10, FALSE, CELL_ACTOR_VRAM_BOTH, heapId);
-    wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT] =
+    work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT] =
         CellActorSystem_LoadPltt(arc, 11, CELL_ACTOR_VRAM_BOTH, 3 * 0x20, heapId);
-    wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS] = CellActorSystem_LoadCellAnims(arc, 9, 8, heapId);
+    work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS] = CellActorSystem_LoadCellAnims(arc, 9, 8, heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void UnityTowerFloorSelect_FreeObjResource(UnityTowerFloorSelectWork *wk) {
-    if (wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS] != UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE) {
-        CellActorSystem_FreeChars(wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS]);
+static void UnityTowerFloorSelect_FreeObjResource(UnityTowerFloorSelectWork *work) {
+    if (work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS] != UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE) {
+        CellActorSystem_FreeChars(work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS]);
     }
-    if (wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT] != UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE) {
-        CellActorSystem_FreePltt(wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT]);
+    if (work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT] != UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE) {
+        CellActorSystem_FreePltt(work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT]);
     }
-    if (wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS] != UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE) {
-        CellActorSystem_FreeCellAnims(wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS]);
+    if (work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS] != UNITY_TOWER_FLOOR_SELECT_RESOURCE_NONE) {
+        CellActorSystem_FreeCellAnims(work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS]);
     }
 }
 
-static void UnityTowerFloorSelect_CreateActors(UnityTowerFloorSelectWork *wk) {
-    CellActorUnit *unit = UnityTowerFloorSelectGraphic_GetCellActorUnit(wk->graphic);
+static void UnityTowerFloorSelect_CreateActors(UnityTowerFloorSelectWork *work) {
+    CellActorUnit *unit = UnityTowerFloorSelectGraphic_GetCellActorUnit(work->graphic);
     int i;
 
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_ACTOR_COUNT; i++) {
-        wk->actors[i] = NULL;
+        work->actors[i] = NULL;
     }
     {
         UnityTowerFloorSelectActorTemplate template = {
             { 8, 104, 2, 0, 2 },
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
             3,
             0xffff,
         };
 
-        wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_CURSOR] = UnityTowerFloorSelect_CreateActor(unit, &template);
+        work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_CURSOR] = UnityTowerFloorSelect_CreateActor(unit, &template);
     }
     {
         UnityTowerFloorSelectActorTemplate template = {
             { 40, 0, 0, 0, 2 },
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
             3,
             0xffff,
         };
 
         for (i = 0; i < UNITY_TOWER_VISITOR_MAX; i++) {
-            wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_VISITOR + i] = UnityTowerFloorSelect_CreateActor(unit, &template);
+            work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_VISITOR + i] =
+                UnityTowerFloorSelect_CreateActor(unit, &template);
         }
     }
     {
         UnityTowerFloorSelectActorTemplate template = {
             { 242, 0, 1, 0, 2 },
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
             3,
             0,
         };
@@ -1018,15 +1019,15 @@ static void UnityTowerFloorSelect_CreateActors(UnityTowerFloorSelectWork *wk) {
             CellActor *actor = UnityTowerFloorSelect_CreateActor(unit, &template);
 
             CellActor_SetVisible(actor, FALSE);
-            wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK + i] = actor;
+            work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK + i] = actor;
         }
     }
     {
         UnityTowerFloorSelectActorTemplate template = {
             { 242, 0, 1, 0, 2 },
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
             3,
             1,
         };
@@ -1036,29 +1037,29 @@ static void UnityTowerFloorSelect_CreateActors(UnityTowerFloorSelectWork *wk) {
 
             CellActor_SetObjMode(actor, 1);
             CellActor_SetVisible(actor, FALSE);
-            wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2 + i] = actor;
+            work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2 + i] = actor;
         }
     }
     {
         UnityTowerFloorSelectActorTemplate template = {
             { 246, 152, 3, 0, 2 },
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
-            wk->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CHARS],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_PLTT],
+            work->res[UNITY_TOWER_FLOOR_SELECT_RESOURCE_CELLS],
             3,
             0,
         };
 
-        wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_BAR] = UnityTowerFloorSelect_CreateActor(unit, &template);
+        work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_BAR] = UnityTowerFloorSelect_CreateActor(unit, &template);
     }
 }
 
-static void UnityTowerFloorSelect_FreeActors(UnityTowerFloorSelectWork *wk) {
+static void UnityTowerFloorSelect_FreeActors(UnityTowerFloorSelectWork *work) {
     int i;
 
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_ACTOR_COUNT; i++) {
-        if (wk->actors[i] != NULL) {
-            CellActor_Delete(wk->actors[i]);
+        if (work->actors[i] != NULL) {
+            CellActor_Delete(work->actors[i]);
         }
     }
 }
@@ -1071,20 +1072,20 @@ static CellActor *UnityTowerFloorSelect_CreateActor(CellActorUnit *unit, UnityTo
     return actor;
 }
 
-static void UnityTowerFloorSelect_HideRowMarks(UnityTowerFloorSelectWork *wk) {
+static void UnityTowerFloorSelect_HideRowMarks(UnityTowerFloorSelectWork *work) {
     int i;
     CellActor *actor;
 
-    if (wk->pageScrolled) {
-        wk->pageScrolled = FALSE;
+    if (work->pageScrolled) {
+        work->pageScrolled = FALSE;
         for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_ROW_MARK_COUNT; i++) {
-            actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK + i];
+            actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK + i];
             if (CellActor_IsVisible(actor)) {
                 CellActor_SetVisible(actor, FALSE);
             }
         }
         for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_ROW_MARK_COUNT; i++) {
-            actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2 + i];
+            actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2 + i];
             if (CellActor_IsVisible(actor)) {
                 CellActor_SetVisible(actor, FALSE);
             }
@@ -1093,13 +1094,13 @@ static void UnityTowerFloorSelect_HideRowMarks(UnityTowerFloorSelectWork *wk) {
 }
 
 // Moves the marks with the rows, and hides those that have scrolled off
-static void UnityTowerFloorSelect_ScrollRowMarks(UnityTowerFloorSelectWork *wk, int delta) {
+static void UnityTowerFloorSelect_ScrollRowMarks(UnityTowerFloorSelectWork *work, int delta) {
     int i;
     s16 y;
     CellActorPosition pos;
 
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_ROW_MARK_COUNT; i++) {
-        CellActor *actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK + i];
+        CellActor *actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK + i];
 
         if (CellActor_IsVisible(actor)) {
             CellActor_GetSurfacePosition(actor, &pos, 0);
@@ -1112,7 +1113,7 @@ static void UnityTowerFloorSelect_ScrollRowMarks(UnityTowerFloorSelectWork *wk, 
         }
     }
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_ROW_MARK_COUNT; i++) {
-        CellActor *actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2 + i];
+        CellActor *actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2 + i];
 
         if (CellActor_IsVisible(actor)) {
             CellActor_GetSurfacePosition(actor, &pos, 1);
@@ -1127,27 +1128,27 @@ static void UnityTowerFloorSelect_ScrollRowMarks(UnityTowerFloorSelectWork *wk, 
 }
 
 // Marks the floors of the latest visitors on the picture of the tower
-static void UnityTowerFloorSelect_PlaceVisitors(UnityTowerFloorSelectWork *wk) {
+static void UnityTowerFloorSelect_PlaceVisitors(UnityTowerFloorSelectWork *work) {
     int i;
 
     for (i = 0; i < UNITY_TOWER_VISITOR_MAX; i++) {
-        CellActor *actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_VISITOR + i];
+        CellActor *actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_VISITOR + i];
 
-        if (wk->visitorFloors[i] == UNITY_TOWER_FLOOR_SELECT_NO_FLOOR) {
+        if (work->visitorFloors[i] == UNITY_TOWER_FLOOR_SELECT_NO_FLOOR) {
             CellActor_SetVisible(actor, FALSE);
         } else {
             CellActorPosition pos;
 
             CellActor_GetSurfacePosition(actor, &pos, 0xffff);
-            pos.y = wk->visitorFloors[i] * 2 + 92;
+            pos.y = work->visitorFloors[i] * 2 + 92;
             CellActor_SetSurfacePosition(actor, &pos, 0xffff);
         }
     }
 }
 
-static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *wk, int pos) {
+static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *work, int pos) {
     s16 y;
-    CellActor *actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_BAR];
+    CellActor *actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_BAR];
     CellActorPosition actorPosition;
 
     y = pos;
@@ -1161,8 +1162,8 @@ static void UnityTowerFloorSelect_SetBarPosition(UnityTowerFloorSelectWork *wk, 
     CellActor_SetSurfacePosition(actor, &actorPosition, 0);
 }
 
-static void UnityTowerFloorSelect_SetCursorPosition(UnityTowerFloorSelectWork *wk, int y) {
-    CellActor *actor = wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_CURSOR];
+static void UnityTowerFloorSelect_SetCursorPosition(UnityTowerFloorSelectWork *work, int y) {
+    CellActor *actor = work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_CURSOR];
     CellActorPosition pos;
 
     CellActor_GetSurfacePosition(actor, &pos, 0xffff);
@@ -1171,7 +1172,7 @@ static void UnityTowerFloorSelect_SetCursorPosition(UnityTowerFloorSelectWork *w
 }
 
 // Shows a mark that is hidden at y
-static void UnityTowerFloorSelect_ShowRowMark(UnityTowerFloorSelectWork *wk, BOOL firstBG, int y) {
+static void UnityTowerFloorSelect_ShowRowMark(UnityTowerFloorSelectWork *work, BOOL firstBG, int y) {
     int i;
     int count;
     CellActor **actors;
@@ -1179,11 +1180,11 @@ static void UnityTowerFloorSelect_ShowRowMark(UnityTowerFloorSelectWork *wk, BOO
 
     if (firstBG) {
         surface = 0;
-        actors = &wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK];
+        actors = &work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK];
         count = UNITY_TOWER_FLOOR_SELECT_ROW_MARK_COUNT;
     } else {
         surface = 1;
-        actors = &wk->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2];
+        actors = &work->actors[UNITY_TOWER_FLOOR_SELECT_ACTOR_ROW_MARK_2];
         count = UNITY_TOWER_FLOOR_SELECT_ROW_MARK_COUNT;
     }
     for (i = 0; i < count; i++) {
@@ -1210,11 +1211,11 @@ static BOOL UnityTowerFloorSelect_ShowActor(CellActor **actors, int index, u16 s
     return shown;
 }
 
-static BOOL UnityTowerFloorSelect_IsVisitorFloor(UnityTowerFloorSelectWork *wk, u32 index) {
+static BOOL UnityTowerFloorSelect_IsVisitorFloor(UnityTowerFloorSelectWork *work, u32 index) {
     int i;
 
     for (i = 0; i < UNITY_TOWER_VISITOR_MAX; i++) {
-        if (index == wk->visitorFloors[i]) {
+        if (index == work->visitorFloors[i]) {
             return TRUE;
         }
     }

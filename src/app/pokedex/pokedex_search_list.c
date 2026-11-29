@@ -166,205 +166,205 @@ static const FrameListSetup sPokedexSearchShapeSetup = {
     NULL,
 };
 
-void PokedexSearchList_InitOrder(PokedexSearchWork *wk) {
+void PokedexSearchList_InitOrder(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchOrderSetup;
     u32 i;
 
     setup.cursorPos = 0;
     setup.scroll = 0;
-    setup.work = wk;
-    wk->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
-    wk->listRows = setup.visibleRows;
-    FrameList_LoadScreen(wk->frameList, arc, 99, FALSE, 0);
-    FrameList_LoadCursorPalette(wk->frameList, arc, 75, 2, 3);
+    setup.work = work;
+    work->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
+    work->listRows = setup.visibleRows;
+    FrameList_LoadScreen(work->frameList, arc, 99, FALSE, 0);
+    FrameList_LoadCursorPalette(work->frameList, arc, 75, 2, 3);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ORDER_COUNT; i++) {
-        FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_Text_Number + i);
+        FrameList_AddItem(work->frameList, 0, i);
+        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_Text_Number + i);
     }
 }
 
-void PokedexSearchList_InitInitial(PokedexSearchWork *wk) {
+void PokedexSearchList_InitInitial(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchInitialSetup;
     u32 i;
 
     setup.cursorPos = 0;
     setup.scroll = 0;
-    setup.work = wk;
-    wk->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
-    wk->listRows = setup.visibleRows;
-    FrameList_LoadScreen(wk->frameList, arc, 99, FALSE, 0);
-    FrameList_LoadCursorPalette(wk->frameList, arc, 75, 2, 3);
+    setup.work = work;
+    work->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
+    work->listRows = setup.visibleRows;
+    FrameList_LoadScreen(work->frameList, arc, 99, FALSE, 0);
+    FrameList_LoadCursorPalette(work->frameList, arc, 75, 2, 3);
     GFL_ArcToolFree(arc);
     for (i = 0; i < INITIAL_COUNT; i++) {
-        FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_Text_A + i);
+        FrameList_AddItem(work->frameList, 0, i);
+        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_Text_A + i);
     }
 }
 
-void PokedexSearchList_InitType(PokedexSearchWork *wk) {
+void PokedexSearchList_InitType(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchTypeSetup;
     u32 i;
 
     setup.cursorPos = 0;
     setup.scroll = 0;
-    setup.work = wk;
-    wk->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
-    wk->listRows = setup.visibleRows;
-    FrameList_LoadScreen(wk->frameList, arc, 99, FALSE, 0);
-    FrameList_LoadCursorPalette(wk->frameList, arc, 75, 2, 3);
+    setup.work = work;
+    work->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
+    work->listRows = setup.visibleRows;
+    FrameList_LoadScreen(work->frameList, arc, 99, FALSE, 0);
+    FrameList_LoadCursorPalette(work->frameList, arc, 75, 2, 3);
     GFL_ArcToolFree(arc);
     for (i = 0; i <= POKEDEX_SEARCH_TYPE_COUNT - 1; i++) {
-        FrameList_AddItem(wk->frameList, 0, i);
-        wk->itemNames[i] =
-            GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexSearchMain_GetListPositionTypeMessage(wk, i));
+        FrameList_AddItem(work->frameList, 0, i);
+        work->itemNames[i] =
+            GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_GetListPositionTypeMessage(work, i));
     }
 }
 
-void PokedexSearchList_InitColor(PokedexSearchWork *wk) {
+void PokedexSearchList_InitColor(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchColorSetup;
     u32 i;
 
     setup.cursorPos = 0;
     setup.scroll = 0;
-    setup.work = wk;
-    wk->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
-    wk->listRows = setup.visibleRows;
-    FrameList_LoadScreen(wk->frameList, arc, 99, FALSE, 0);
-    FrameList_LoadCursorPalette(wk->frameList, arc, 75, 2, 3);
+    setup.work = work;
+    work->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
+    work->listRows = setup.visibleRows;
+    FrameList_LoadScreen(work->frameList, arc, 99, FALSE, 0);
+    FrameList_LoadCursorPalette(work->frameList, arc, 75, 2, 3);
     GFL_ArcToolFree(arc);
     for (i = PokedexSearchMain_Text_Red; i <= PokedexSearchMain_Text_Pink; i++) {
-        FrameList_AddItem(wk->frameList, 0, i - PokedexSearchMain_Text_Red);
-        wk->itemNames[i - PokedexSearchMain_Text_Red] = GFL_MessageDataLoadStringBufferNew(wk->msgData, i);
+        FrameList_AddItem(work->frameList, 0, i - PokedexSearchMain_Text_Red);
+        work->itemNames[i - PokedexSearchMain_Text_Red] = GFL_MessageDataLoadStringBufferNew(work->msgData, i);
     }
 }
 
-void PokedexSearchList_InitShape(PokedexSearchWork *wk) {
+void PokedexSearchList_InitShape(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     FrameListSetup setup = sPokedexSearchShapeSetup;
     u32 i;
 
     setup.cursorPos = 0;
     setup.scroll = 0;
-    setup.work = wk;
-    wk->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
-    wk->listRows = setup.visibleRows;
-    FrameList_LoadScreen(wk->frameList, arc, 100, FALSE, 0);
-    FrameList_LoadCursorPalette(wk->frameList, arc, 75, 2, 3);
+    setup.work = work;
+    work->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_SEARCH);
+    work->listRows = setup.visibleRows;
+    FrameList_LoadScreen(work->frameList, arc, 100, FALSE, 0);
+    FrameList_LoadCursorPalette(work->frameList, arc, 75, 2, 3);
     GFL_ArcToolFree(arc);
     for (i = 0; i < POKEDEX_SEARCH_SHAPE_COUNT; i++) {
-        FrameList_AddItem(wk->frameList, 0, i);
+        FrameList_AddItem(work->frameList, 0, i);
     }
 }
 
-void PokedexSearchList_Exit(PokedexSearchWork *wk) {
+void PokedexSearchList_Exit(PokedexSearchWork *work) {
     u32 i;
 
-    FrameList_Free(wk->frameList);
-    wk->frameList = NULL;
+    FrameList_Free(work->frameList);
+    work->frameList = NULL;
     for (i = 0; i < POKEDEX_SEARCH_ITEM_NAME_COUNT; i++) {
-        if (wk->itemNames[i] != NULL) {
-            GFL_StringBufFree(wk->itemNames[i]);
-            wk->itemNames[i] = NULL;
+        if (work->itemNames[i] != NULL) {
+            GFL_StringBufFree(work->itemNames[i]);
+            work->itemNames[i] = NULL;
         }
     }
 }
 
-static void PokedexSearchList_OrderPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_OrderPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchBmp_PrintItem(wk, window, wk->itemNames[index]);
-    if (wk->param->criteria->order == index) {
-        PokedexSearchObj_PutMark(wk, 0, y, firstBG);
+    PokedexSearchBmp_PrintItem(work, window, work->itemNames[index]);
+    if (work->param->criteria->order == index) {
+        PokedexSearchObj_PutMark(work, 0, y, firstBG);
     }
 }
 
-static void PokedexSearchList_OrderSelect(void *work, u32 index, BOOL moved) {
+static void PokedexSearchList_OrderSelect(void *data, u32 index, BOOL moved) {
 }
 
-static void PokedexSearchList_OrderScroll(void *work, s16 delta) {
+static void PokedexSearchList_OrderScroll(void *data, s16 delta) {
 }
 
-static void PokedexSearchList_InitialPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_InitialPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchBmp_PrintItem(wk, window, wk->itemNames[index]);
-    if (wk->param->criteria->initial == index) {
-        PokedexSearchObj_PutMark(wk, 0, y, firstBG);
+    PokedexSearchBmp_PrintItem(work, window, work->itemNames[index]);
+    if (work->param->criteria->initial == index) {
+        PokedexSearchObj_PutMark(work, 0, y, firstBG);
     }
 }
 
-static void PokedexSearchList_InitialSelect(void *work, u32 index, BOOL moved) {
+static void PokedexSearchList_InitialSelect(void *data, u32 index, BOOL moved) {
 }
 
-static void PokedexSearchList_InitialScroll(void *work, s16 delta) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_InitialScroll(void *data, s16 delta) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchObj_ScrollMarks(wk, -delta);
-    PokedexSearchObj_SetPageButtons(wk, TRUE);
+    PokedexSearchObj_ScrollMarks(work, -delta);
+    PokedexSearchObj_SetPageButtons(work, TRUE);
 }
 
-static void PokedexSearchList_TypePrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_TypePrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchBmp_PrintItem(wk, window, wk->itemNames[index]);
-    if (index == PokedexSearchMain_TypeToListPosition(wk, wk->param->criteria->type1)) {
-        PokedexSearchObj_PutMark(wk, 0, y, firstBG);
+    PokedexSearchBmp_PrintItem(work, window, work->itemNames[index]);
+    if (index == PokedexSearchMain_TypeToListPosition(work, work->param->criteria->type1)) {
+        PokedexSearchObj_PutMark(work, 0, y, firstBG);
     }
-    if (index == PokedexSearchMain_TypeToListPosition(wk, wk->param->criteria->type2)) {
-        PokedexSearchObj_PutMark(wk, 1, y, firstBG);
-    }
-}
-
-static void PokedexSearchList_TypeSelect(void *work, u32 index, BOOL moved) {
-}
-
-static void PokedexSearchList_TypeScroll(void *work, s16 delta) {
-    PokedexSearchWork *wk = work;
-
-    PokedexSearchObj_ScrollMarks(wk, -delta);
-    PokedexSearchObj_SetPageButtons(wk, TRUE);
-}
-
-static void PokedexSearchList_ColorPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PokedexSearchWork *wk = work;
-
-    PokedexSearchBmp_PrintItem(wk, window, wk->itemNames[index]);
-    if (wk->param->criteria->color == index) {
-        PokedexSearchObj_PutMark(wk, 0, y, firstBG);
+    if (index == PokedexSearchMain_TypeToListPosition(work, work->param->criteria->type2)) {
+        PokedexSearchObj_PutMark(work, 1, y, firstBG);
     }
 }
 
-static void PokedexSearchList_ColorSelect(void *work, u32 index, BOOL moved) {
+static void PokedexSearchList_TypeSelect(void *data, u32 index, BOOL moved) {
 }
 
-static void PokedexSearchList_ColorScroll(void *work, s16 delta) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_TypeScroll(void *data, s16 delta) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchObj_ScrollMarks(wk, -delta);
-    PokedexSearchObj_SetPageButtons(wk, TRUE);
+    PokedexSearchObj_ScrollMarks(work, -delta);
+    PokedexSearchObj_SetPageButtons(work, TRUE);
 }
 
-static void PokedexSearchList_ShapePrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_ColorPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchBmp_FlushItem(wk, window);
-    if (wk->param->criteria->shape == index) {
-        PokedexSearchObj_PutShapeMark(wk, y, firstBG);
+    PokedexSearchBmp_PrintItem(work, window, work->itemNames[index]);
+    if (work->param->criteria->color == index) {
+        PokedexSearchObj_PutMark(work, 0, y, firstBG);
     }
-    PokedexSearchObj_PutShapeIcon(wk, index, y, firstBG);
 }
 
-static void PokedexSearchList_ShapeSelect(void *work, u32 index, BOOL moved) {
+static void PokedexSearchList_ColorSelect(void *data, u32 index, BOOL moved) {
 }
 
-static void PokedexSearchList_ShapeScroll(void *work, s16 delta) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchList_ColorScroll(void *data, s16 delta) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchObj_ScrollShapeIcons(wk, -delta);
-    PokedexSearchObj_SetPageButtons(wk, TRUE);
+    PokedexSearchObj_ScrollMarks(work, -delta);
+    PokedexSearchObj_SetPageButtons(work, TRUE);
+}
+
+static void PokedexSearchList_ShapePrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokedexSearchWork *work = data;
+
+    PokedexSearchBmp_FlushItem(work, window);
+    if (work->param->criteria->shape == index) {
+        PokedexSearchObj_PutShapeMark(work, y, firstBG);
+    }
+    PokedexSearchObj_PutShapeIcon(work, index, y, firstBG);
+}
+
+static void PokedexSearchList_ShapeSelect(void *data, u32 index, BOOL moved) {
+}
+
+static void PokedexSearchList_ShapeScroll(void *data, s16 delta) {
+    PokedexSearchWork *work = data;
+
+    PokedexSearchObj_ScrollShapeIcons(work, -delta);
+    PokedexSearchObj_SetPageButtons(work, TRUE);
 }

@@ -137,10 +137,10 @@ typedef struct {
 static BOOL EasyChatSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EasyChatSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EasyChatSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL EasyChatSelect_IsPrintEnd(EasyChatSelectWork *wk);
-static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *wk, u32 seq);
-static void EasyChatSelect_SetupScreen(EasyChatSelectWork *wk);
-static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_IsPrintEnd(EasyChatSelectWork *work);
+static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *work, u32 seq);
+static void EasyChatSelect_SetupScreen(EasyChatSelectWork *work);
+static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *work);
 static void EasyChatSelect_BGLoad(EasyChatSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue, MsgData *msgData);
 static void EasyChatSelect_BGUnload(EasyChatSelectBG *bg);
 static void EasyChatSelect_BGDrawPlate(EasyChatSelectBG *bg, u8 line, u32 palette, BOOL active);
@@ -148,36 +148,36 @@ static void EasyChatSelect_FadeColors(u16 *angle, GXRgb *colors, const EasyChatS
 static void EasyChatSelect_BGUpdatePlateFade(EasyChatSelectBG *bg);
 static void EasyChatSelect_BGResetPlateFade(EasyChatSelectBG *bg);
 static void EasyChatSelect_BGDrawPlateEdge(EasyChatSelectBG *bg, u32 palette);
-static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *wk, CellActorUnit *unit, HeapID heapId);
-static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *wk);
+static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *work, CellActorUnit *unit, HeapID heapId);
+static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *work);
 static void EasyChatSelect_UpdateTouchBar(TouchBar *touchBar);
 static AppTaskMenu *EasyChatSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId);
 static void EasyChatSelect_DeleteMenu(AppTaskMenu *menu);
 static void EasyChatSelect_UpdateMenu(AppTaskMenu *menu);
-static void EasyChatSelect_SetupList(EasyChatSelectWork *wk);
-static void EasyChatSelect_DeleteList(EasyChatSelectWork *wk);
-static void EasyChatSelect_UpdateList(EasyChatSelectWork *wk);
-static void EasyChatSelect_DrawList(EasyChatSelectWork *wk);
-static void EasyChatSelect_RedrawList(EasyChatSelectWork *wk);
-static void EasyChatSelect_DrawListEx(EasyChatSelectWork *wk, BOOL waitPrint);
-static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *wk, BOOL force);
-static BOOL EasyChatSelect_CheckScrollBarTouch(EasyChatSelectWork *wk);
+static void EasyChatSelect_SetupList(EasyChatSelectWork *work);
+static void EasyChatSelect_DeleteList(EasyChatSelectWork *work);
+static void EasyChatSelect_UpdateList(EasyChatSelectWork *work);
+static void EasyChatSelect_DrawList(EasyChatSelectWork *work);
+static void EasyChatSelect_RedrawList(EasyChatSelectWork *work);
+static void EasyChatSelect_DrawListEx(EasyChatSelectWork *work, BOOL waitPrint);
+static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *work, BOOL force);
+static BOOL EasyChatSelect_CheckScrollBarTouch(EasyChatSelectWork *work);
 static void EasyChatSelect_GetScrollPosition(u32 y, u8 lineCount, u16 *top, s16 *barY);
-static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *wk);
-static void EasyChatSelect_FlushWindows(EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *work);
+static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *work);
+static void EasyChatSelect_FlushWindows(EasyChatSelectWork *work);
 static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flushPending);
-static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active);
-static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active);
+static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active);
+static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active);
 static int EasyChatSelect_GetTouchedPlate(void);
-static BOOL EasyChatSelect_SequenceTouchBarOn(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceSelect(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceTouchBarOff(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceMenuOpen(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceMenuClose(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *wk);
-static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *wk);
+static BOOL EasyChatSelect_SequenceTouchBarOn(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceSelect(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceTouchBarOff(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceMenuOpen(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceMenuClose(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *work);
+static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *work);
 
 const GameProcFunctions EASY_CHAT_SELECT_PROC_FUNCTIONS = {
     EasyChatSelect_Init,
@@ -195,60 +195,60 @@ static const EasyChatSelectColorFade sEasyChatSelectPlateFades[] = {
 // The menu of a phrase: choose it, edit it, or back
 static u8 sEasyChatSelectMenuMessages[] = { 13, 16, 15 };
 
-static BOOL EasyChatSelect_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    EasyChatSelectWork *wk;
+static BOOL EasyChatSelect_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    EasyChatSelectWork *work;
     EasyChatSelectParam *selectParam = param;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_EASY_CHAT_SELECT, 0x1c000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(EasyChatSelectWork), HEAPID_EASY_CHAT_SELECT);
-    MI_CpuFill8(wk, 0, sizeof(EasyChatSelectWork));
-    wk->heapId = HEAPID_EASY_CHAT_SELECT;
-    wk->save = selectParam->save;
-    wk->wordSave = getDexBlkAddress(selectParam->save);
-    wk->param = selectParam;
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PMS_INPUT, wk->heapId);
-    wk->queue = PrintQueue_CreateDefault(wk->heapId);
-    wk->procMgr = CreateGameProcManager(wk->heapId);
-    wk->previousPosition = POSITION_NONE;
-    wk->pos = POSITION_NONE;
-    EasyChatSelect_SetupScreen(wk);
+    work = GFL_ProcInitSubsystem(proc, sizeof(EasyChatSelectWork), HEAPID_EASY_CHAT_SELECT);
+    MI_CpuFill8(work, 0, sizeof(EasyChatSelectWork));
+    work->heapId = HEAPID_EASY_CHAT_SELECT;
+    work->save = selectParam->save;
+    work->wordSave = getDexBlkAddress(selectParam->save);
+    work->param = selectParam;
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PMS_INPUT, work->heapId);
+    work->queue = PrintQueue_CreateDefault(work->heapId);
+    work->procMgr = CreateGameProcManager(work->heapId);
+    work->previousPosition = POSITION_NONE;
+    work->pos = POSITION_NONE;
+    EasyChatSelect_SetupScreen(work);
     return TRUE;
 }
 
-static BOOL EasyChatSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    EasyChatSelectWork *wk = work;
+static BOOL EasyChatSelect_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    EasyChatSelectWork *work = data;
 
-    EasyChatSelect_ReleaseScreen(wk);
-    FreeGameProcManager(wk->procMgr);
-    PrintQueue_Clear(wk->queue);
-    PrintQueue_Free(wk->queue);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_FontFree(wk->font);
+    EasyChatSelect_ReleaseScreen(work);
+    FreeGameProcManager(work->procMgr);
+    PrintQueue_Clear(work->queue);
+    PrintQueue_Free(work->queue);
+    GFL_MessageDataFree(work->msgData);
+    GFL_FontFree(work->font);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_EASY_CHAT_SELECT);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }
 
-static BOOL EasyChatSelect_IsPrintEnd(EasyChatSelectWork *wk) {
-    if (PrintQueue_IsEmpty(wk->queue) && EasyChatDraw_IsPrintEnd(wk->easyChatDraw)) {
+static BOOL EasyChatSelect_IsPrintEnd(EasyChatSelectWork *work) {
+    if (PrintQueue_IsEmpty(work->queue) && EasyChatDraw_IsPrintEnd(work->easyChatDraw)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *wk, u32 seq) {
+static void EasyChatSelect_SetSequence(u32 *state, EasyChatSelectWork *work, u32 seq) {
     *state = seq;
-    wk->subSequence = 0;
+    work->subSequence = 0;
 }
 
-static BOOL EasyChatSelect_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    EasyChatSelectWork *wk = work;
-    BOOL running = GFL_ProcManagerUpdate(wk->procMgr);
+static BOOL EasyChatSelect_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    EasyChatSelectWork *work = data;
+    BOOL running = GFL_ProcManagerUpdate(work->procMgr);
 
     if (running == PROCMGR_RUNNING) {
         return FALSE;
@@ -256,125 +256,126 @@ static BOOL EasyChatSelect_Main(GameProc *proc, u32 *state, void *param, void *w
 
     switch (*state) {
     case SEQUENCE_START:
-        if (EasyChatData_IsComplete(EasyChatWordSave_GetSentence(wk->wordSave, 0), wk->heapId) == FALSE) {
-            wk->pos = 0;
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_RELEASE);
+        if (EasyChatData_IsComplete(EasyChatWordSave_GetSentence(work->wordSave, 0), work->heapId) == FALSE) {
+            work->pos = 0;
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_INPUT_RELEASE);
         } else {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_TOUCHBAR_ON);
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_TOUCHBAR_ON);
         }
         break;
     case SEQUENCE_TOUCHBAR_ON:
-        if (EasyChatSelect_SequenceTouchBarOn(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_FADE_IN);
+        if (EasyChatSelect_SequenceTouchBarOn(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_FADE_IN);
         }
         break;
     case SEQUENCE_FADE_IN:
         GFL_FadeSet(3, 16, 0, 0);
-        EasyChatSelect_SetSequence(state, wk, SEQUENCE_FADE_IN_WAIT);
+        EasyChatSelect_SetSequence(state, work, SEQUENCE_FADE_IN_WAIT);
         break;
     case SEQUENCE_FADE_IN_WAIT:
         if (!GFL_FadeIsRunning()) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_SELECT);
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_SELECT);
         }
         break;
     case SEQUENCE_SELECT:
-        if (EasyChatSelect_IsPrintEnd(wk) && EasyChatSelect_SequenceSelect(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, wk->nextSequence);
+        if (EasyChatSelect_IsPrintEnd(work) && EasyChatSelect_SequenceSelect(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, work->nextSequence);
         }
         break;
     case SEQUENCE_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 0);
-        EasyChatSelect_SetSequence(state, wk, SEQUENCE_FADE_OUT_WAIT);
+        EasyChatSelect_SetSequence(state, work, SEQUENCE_FADE_OUT_WAIT);
         break;
     case SEQUENCE_FADE_OUT_WAIT:
         if (!GFL_FadeIsRunning()) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_TOUCHBAR_OFF);
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_TOUCHBAR_OFF);
         }
         break;
     case SEQUENCE_TOUCHBAR_OFF:
-        if (EasyChatSelect_SequenceTouchBarOff(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_END);
+        if (EasyChatSelect_SequenceTouchBarOff(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_END);
         }
         break;
     case SEQUENCE_MENU_OPEN:
-        if (EasyChatSelect_SequenceMenuOpen(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_MENU);
+        if (EasyChatSelect_SequenceMenuOpen(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_MENU);
         }
         break;
     case SEQUENCE_MENU:
-        if (EasyChatSelect_SequenceMenu(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_MENU_CLOSE);
+        if (EasyChatSelect_SequenceMenu(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_MENU_CLOSE);
         }
         break;
     case SEQUENCE_MENU_CLOSE:
-        if (EasyChatSelect_SequenceMenuClose(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, wk->nextSequence);
+        if (EasyChatSelect_SequenceMenuClose(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, work->nextSequence);
         }
         break;
     case SEQUENCE_INPUT_FADE_OUT:
-        if (EasyChatSelect_IsPrintEnd(wk)) {
+        if (EasyChatSelect_IsPrintEnd(work)) {
             GFL_FadeSet(3, 0, 16, 0);
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_FADE_OUT_WAIT);
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_INPUT_FADE_OUT_WAIT);
         }
         break;
     case SEQUENCE_INPUT_FADE_OUT_WAIT:
         if (!GFL_FadeIsRunning()) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_RELEASE);
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_INPUT_RELEASE);
         }
         break;
     case SEQUENCE_INPUT_RELEASE:
-        EasyChatSelect_ReleaseScreen(wk);
+        EasyChatSelect_ReleaseScreen(work);
         GFL_OvlUnload(OVERLAY_APP_UI);
-        EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_CALL);
+        EasyChatSelect_SetSequence(state, work, SEQUENCE_INPUT_CALL);
         return FALSE;
     case SEQUENCE_INPUT_CALL:
-        if (EasyChatSelect_SequenceCallInput(&wk->subSequence, wk)) {
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_INPUT_RETURN);
+        if (EasyChatSelect_SequenceCallInput(&work->subSequence, work)) {
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_INPUT_RETURN);
         }
         return FALSE;
     case SEQUENCE_INPUT_RETURN:
-        if (running != PROCMGR_RUNNING && EasyChatSelect_SequenceInputReturn(&wk->subSequence, wk)) {
+        if (running != PROCMGR_RUNNING && EasyChatSelect_SequenceInputReturn(&work->subSequence, work)) {
             GFL_OvlLoad(OVERLAY_APP_UI);
-            EasyChatSelect_SetupScreen(wk);
-            EasyChatSelect_SetSequence(state, wk, SEQUENCE_TOUCHBAR_ON);
+            EasyChatSelect_SetupScreen(work);
+            EasyChatSelect_SetSequence(state, work, SEQUENCE_TOUCHBAR_ON);
         }
         return FALSE;
     case SEQUENCE_END:
         return TRUE;
     }
 
-    PrintQueue_Main(wk->queue);
-    if (wk->bg.titleFlushPending && !PrintQueue_IsBitmapPending(wk->queue, BmpWindow_GetBitmap(wk->bg.titleWindow))) {
-        BmpWindow_Transfer(wk->bg.titleWindow);
-        wk->bg.titleFlushPending = FALSE;
+    PrintQueue_Main(work->queue);
+    if (work->bg.titleFlushPending &&
+        !PrintQueue_IsBitmapPending(work->queue, BmpWindow_GetBitmap(work->bg.titleWindow))) {
+        BmpWindow_Transfer(work->bg.titleWindow);
+        work->bg.titleFlushPending = FALSE;
     }
-    EasyChatSelect_FlushWindows(wk);
-    EasyChatSelect_UpdateList(wk);
-    EasyChatSelectGraphic_Main(wk->graphic);
+    EasyChatSelect_FlushWindows(work);
+    EasyChatSelect_UpdateList(work);
+    EasyChatSelectGraphic_Main(work->graphic);
     return FALSE;
 }
 
-static void EasyChatSelect_SetupScreen(EasyChatSelectWork *wk) {
+static void EasyChatSelect_SetupScreen(EasyChatSelectWork *work) {
     CellActorUnit *unit;
     UIObjResourceSetup setup;
 
-    wk->scrollTouch = FALSE;
-    wk->listActive = TRUE;
-    wk->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
-    wk->previousPosition = wk->pos;
-    if (wk->pos == POSITION_NONE) {
-        if (wk->touchMode) {
-            wk->top = 0;
+    work->scrollTouch = FALSE;
+    work->listActive = TRUE;
+    work->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
+    work->previousPosition = work->pos;
+    if (work->pos == POSITION_NONE) {
+        if (work->touchMode) {
+            work->top = 0;
         } else {
-            wk->pos = 0;
-            wk->top = 0;
+            work->pos = 0;
+            work->top = 0;
         }
-    } else if (wk->touchMode) {
-        wk->pos = POSITION_NONE;
+    } else if (work->touchMode) {
+        work->pos = POSITION_NONE;
     }
 
-    wk->graphic = EasyChatSelectGraphic_Create(0, wk->heapId);
-    unit = EasyChatSelectGraphic_GetCellActorUnit(wk->graphic);
+    work->graphic = EasyChatSelectGraphic_Create(0, work->heapId);
+    unit = EasyChatSelectGraphic_GetCellActorUnit(work->graphic);
     setup.arcId = ARCID_PMSI;
     setup.paletteFile = 7;
     setup.charFile = 13;
@@ -385,35 +386,36 @@ static void EasyChatSelect_SetupScreen(EasyChatSelectWork *wk) {
     setup.paletteOffset = 0;
     setup.paletteStart = 0;
     setup.paletteCount = 5;
-    UIObjResource_Load(&wk->objResource, &setup, unit, wk->heapId);
-    wk->scrollBar = UIObjResource_CreateActor(&wk->objResource, unit, 240, SCROLL_BAR_TOP, 16, wk->heapId);
-    CellActor_SetBgPriority(wk->scrollBar, 1);
-    CellActor_SetAutoAnim(wk->scrollBar, TRUE);
-    EasyChatSelect_BGLoad(&wk->bg, wk->heapId, wk->font, wk->queue, wk->msgData);
-    EasyChatSelect_BGResetPlateFade(&wk->bg);
-    wk->bg.blinkCount = 0;
-    wk->bg.decided = FALSE;
-    wk->touchBar = EasyChatSelect_CreateTouchBar(wk, EasyChatSelectGraphic_GetCellActorUnit(wk->graphic), wk->heapId);
-    wk->menuResource = AppTaskMenuResource_Create(0, 12, wk->font, wk->queue, wk->heapId);
-    EasyChatSelect_SetupList(wk);
-    GFL_NetSetIconScreen(TRUE, wk->heapId);
+    UIObjResource_Load(&work->objResource, &setup, unit, work->heapId);
+    work->scrollBar = UIObjResource_CreateActor(&work->objResource, unit, 240, SCROLL_BAR_TOP, 16, work->heapId);
+    CellActor_SetBgPriority(work->scrollBar, 1);
+    CellActor_SetAutoAnim(work->scrollBar, TRUE);
+    EasyChatSelect_BGLoad(&work->bg, work->heapId, work->font, work->queue, work->msgData);
+    EasyChatSelect_BGResetPlateFade(&work->bg);
+    work->bg.blinkCount = 0;
+    work->bg.decided = FALSE;
+    work->touchBar =
+        EasyChatSelect_CreateTouchBar(work, EasyChatSelectGraphic_GetCellActorUnit(work->graphic), work->heapId);
+    work->menuResource = AppTaskMenuResource_Create(0, 12, work->font, work->queue, work->heapId);
+    EasyChatSelect_SetupList(work);
+    GFL_NetSetIconScreen(TRUE, work->heapId);
 }
 
-static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *wk) {
+static void EasyChatSelect_ReleaseScreen(EasyChatSelectWork *work) {
     u8 i;
 
-    PrintQueue_Clear(wk->queue);
+    PrintQueue_Clear(work->queue);
     for (i = 0; i < PLATE_COUNT; i++) {
-        wk->flushPending[i] = FALSE;
+        work->flushPending[i] = FALSE;
     }
-    wk->bg.titleFlushPending = FALSE;
-    UIObjResource_Free(&wk->objResource);
-    EasyChatSelect_DeleteTouchBar(wk);
-    AppTaskMenuResource_Free(wk->menuResource);
-    EasyChatSelect_DeleteList(wk);
-    EasyChatSelect_BGUnload(&wk->bg);
-    EasyChatSelectGraphic_Delete(wk->graphic);
-    GCTX_HIDSetUsingTouch(wk->touchMode ? TRUE : FALSE);
+    work->bg.titleFlushPending = FALSE;
+    UIObjResource_Free(&work->objResource);
+    EasyChatSelect_DeleteTouchBar(work);
+    AppTaskMenuResource_Free(work->menuResource);
+    EasyChatSelect_DeleteList(work);
+    EasyChatSelect_BGUnload(&work->bg);
+    EasyChatSelectGraphic_Delete(work->graphic);
+    GCTX_HIDSetUsingTouch(work->touchMode ? TRUE : FALSE);
 }
 
 static void EasyChatSelect_BGLoad(EasyChatSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue,
@@ -542,7 +544,7 @@ static void EasyChatSelect_BGDrawPlateEdge(EasyChatSelectBG *bg, u32 palette) {
     GFL_BGSystemQueueScriptLoad(2);
 }
 
-static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *wk, CellActorUnit *unit, HeapID heapId) {
+static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *work, CellActorUnit *unit, HeapID heapId) {
     TouchBarSetup setup = { 0 };
     TouchBarItem items[] = {
         { TOUCHBAR_ICON_RETURN, { 232, 168 } },
@@ -561,8 +563,8 @@ static TouchBar *EasyChatSelect_CreateTouchBar(EasyChatSelectWork *wk, CellActor
     return touchBar;
 }
 
-static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *wk) {
-    TouchBar_Free(wk->touchBar);
+static void EasyChatSelect_DeleteTouchBar(EasyChatSelectWork *work) {
+    TouchBar_Free(work->touchBar);
 }
 
 static void EasyChatSelect_UpdateTouchBar(TouchBar *touchBar) {
@@ -610,91 +612,92 @@ static void EasyChatSelect_UpdateMenu(AppTaskMenu *menu) {
     AppTaskMenu_Update(menu);
 }
 
-static void EasyChatSelect_SetupList(EasyChatSelectWork *wk) {
+static void EasyChatSelect_SetupList(EasyChatSelectWork *work) {
     int i;
 
-    wk->easyChatDraw = EasyChatDraw_Create(EasyChatSelectGraphic_GetCellActorUnit(wk->graphic), CELL_ACTOR_VRAM_MAIN,
-                                           wk->queue, wk->font, 8, PLATE_COUNT, wk->heapId);
-    wk->sentenceCount = 0;
+    work->easyChatDraw =
+        EasyChatDraw_Create(EasyChatSelectGraphic_GetCellActorUnit(work->graphic), CELL_ACTOR_VRAM_MAIN, work->queue,
+                            work->font, 8, PLATE_COUNT, work->heapId);
+    work->sentenceCount = 0;
     for (i = 0; i < SENTENCE_MAX; i++) {
-        if (EasyChatData_IsComplete(EasyChatWordSave_GetSentence(wk->wordSave, i), wk->heapId) == FALSE) {
+        if (EasyChatData_IsComplete(EasyChatWordSave_GetSentence(work->wordSave, i), work->heapId) == FALSE) {
             break;
         }
-        wk->sentenceCount++;
+        work->sentenceCount++;
     }
-    wk->lineCount = wk->sentenceCount;
-    if (wk->sentenceCount < SENTENCE_MAX) {
-        wk->lineCount++;
+    work->lineCount = work->sentenceCount;
+    if (work->sentenceCount < SENTENCE_MAX) {
+        work->lineCount++;
     }
-    CellActor_SetVisible(wk->scrollBar, wk->lineCount > 3);
+    CellActor_SetVisible(work->scrollBar, work->lineCount > 3);
     for (i = 0; i < PLATE_COUNT; i++) {
-        wk->windows[i] = BmpWindow_CreateDynamic(2, 2, i * 6 + 2, 25, 4, 9, TRUE);
+        work->windows[i] = BmpWindow_CreateDynamic(2, 2, i * 6 + 2, 25, 4, 9, TRUE);
     }
-    EasyChatSelect_DrawList(wk);
-    EasyChatSelect_UpdateScrollBar(wk, TRUE);
+    EasyChatSelect_DrawList(work);
+    EasyChatSelect_UpdateScrollBar(work, TRUE);
 }
 
-static void EasyChatSelect_DeleteList(EasyChatSelectWork *wk) {
+static void EasyChatSelect_DeleteList(EasyChatSelectWork *work) {
     int i;
 
-    EasyChatDraw_Delete(wk->easyChatDraw);
+    EasyChatDraw_Delete(work->easyChatDraw);
     for (i = 0; i < PLATE_COUNT; i++) {
-        BmpWindow_Free(wk->windows[i]);
+        BmpWindow_Free(work->windows[i]);
     }
 }
 
-static void EasyChatSelect_UpdateList(EasyChatSelectWork *wk) {
-    EasyChatDraw_Main(wk->easyChatDraw);
+static void EasyChatSelect_UpdateList(EasyChatSelectWork *work) {
+    EasyChatDraw_Main(work->easyChatDraw);
 }
 
-static void EasyChatSelect_DrawList(EasyChatSelectWork *wk) {
-    EasyChatSelect_DrawListEx(wk, FALSE);
+static void EasyChatSelect_DrawList(EasyChatSelectWork *work) {
+    EasyChatSelect_DrawListEx(work, FALSE);
 }
 
-static void EasyChatSelect_RedrawList(EasyChatSelectWork *wk) {
-    EasyChatSelect_DrawListEx(wk, TRUE);
-    EasyChatSelect_BGResetPlateFade(&wk->bg);
+static void EasyChatSelect_RedrawList(EasyChatSelectWork *work) {
+    EasyChatSelect_DrawListEx(work, TRUE);
+    EasyChatSelect_BGResetPlateFade(&work->bg);
 }
 
-static void EasyChatSelect_DrawListEx(EasyChatSelectWork *wk, BOOL waitPrint) {
+static void EasyChatSelect_DrawListEx(EasyChatSelectWork *work, BOOL waitPrint) {
     int i;
     u8 index;
 
-    if (waitPrint && !EasyChatDraw_IsPrintEnd(wk->easyChatDraw)) {
+    if (waitPrint && !EasyChatDraw_IsPrintEnd(work->easyChatDraw)) {
         return;
     }
     GFL_BGSystemFillScriptAsync(2, 0);
-    if (wk->top != 0) {
+    if (work->top != 0) {
         EasyChatSelect_BGDrawPlateEdge(
-            &wk->bg, EasyChatData_GetType(EasyChatWordSave_GetSentence(wk->wordSave, (u8)(wk->top - 1))));
+            &work->bg, EasyChatData_GetType(EasyChatWordSave_GetSentence(work->wordSave, (u8)(work->top - 1))));
     }
     for (i = 0; i < PLATE_COUNT; i++) {
-        if (EasyChatDraw_IsDrawn(wk->easyChatDraw, i)) {
-            EasyChatDraw_Clear(wk->easyChatDraw, i, FALSE);
+        if (EasyChatDraw_IsDrawn(work->easyChatDraw, i)) {
+            EasyChatDraw_Clear(work->easyChatDraw, i, FALSE);
         }
     }
-    for (i = 0; wk->top + i < wk->sentenceCount && i < PLATE_COUNT; i++) {
-        index = wk->top + i;
-        EasyChatSelect_DrawSentencePlate(wk, i, index, index == wk->pos);
+    for (i = 0; work->top + i < work->sentenceCount && i < PLATE_COUNT; i++) {
+        index = work->top + i;
+        EasyChatSelect_DrawSentencePlate(work, i, index, index == work->pos);
     }
-    if (wk->sentenceCount < SENTENCE_MAX && i < PLATE_COUNT) {
-        index = wk->top + i;
-        EasyChatSelect_DrawNewPlate(wk, i, 0, index == wk->pos);
+    if (work->sentenceCount < SENTENCE_MAX && i < PLATE_COUNT) {
+        index = work->top + i;
+        EasyChatSelect_DrawNewPlate(work, i, 0, index == work->pos);
     }
 }
 
-static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *wk, BOOL force) {
+static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *work, BOOL force) {
     int max;
     int top;
     s16 y;
 
-    if (!CellActor_IsVisible(wk->scrollBar)) {
+    if (!CellActor_IsVisible(work->scrollBar)) {
         return;
     }
-    max = wk->lineCount - 2;
-    top = wk->top;
+    max = work->lineCount - 2;
+    top = work->top;
     if (!force) {
-        int barY = CellActor_GetPositionAxis(wk->scrollBar, 1);
+        int barY = CellActor_GetPositionAxis(work->scrollBar, 1);
         int start = top * SCROLL_BAR_RANGE / max + SCROLL_BAR_TOP;
         int end = (top + 1) * SCROLL_BAR_RANGE / max + SCROLL_BAR_TOP;
 
@@ -715,25 +718,25 @@ static void EasyChatSelect_UpdateScrollBar(EasyChatSelectWork *wk, BOOL force) {
     } else if (top == max - 1) {
         y = SCROLL_BAR_BOTTOM;
     } else {
-        y = wk->top * SCROLL_BAR_RANGE / max + SCROLL_BAR_TOP + SCROLL_BAR_RANGE / (max * 2);
+        y = work->top * SCROLL_BAR_RANGE / max + SCROLL_BAR_TOP + SCROLL_BAR_RANGE / (max * 2);
         if (y > SCROLL_BAR_BOTTOM) {
             y = SCROLL_BAR_BOTTOM;
         }
     }
-    CellActor_SetPositionAxis(wk->scrollBar, y, 1);
+    CellActor_SetPositionAxis(work->scrollBar, y, 1);
 }
 
-static BOOL EasyChatSelect_CheckScrollBarTouch(EasyChatSelectWork *wk) {
+static BOOL EasyChatSelect_CheckScrollBarTouch(EasyChatSelectWork *work) {
     u32 x, y;
 
-    if (!CellActor_IsVisible(wk->scrollBar)) {
+    if (!CellActor_IsVisible(work->scrollBar)) {
         return FALSE;
     }
     if (!GFL_HIDGetTouchPressedPoint(&x, &y)) {
         return FALSE;
     }
     if (x >= 240 && x <= 247 && y <= 159 && y >= 8) {
-        wk->scrollTouch = TRUE;
+        work->scrollTouch = TRUE;
         return TRUE;
     }
     return FALSE;
@@ -770,115 +773,115 @@ static void EasyChatSelect_GetScrollPosition(u32 y, u8 lineCount, u16 *top, s16 
     *barY = y;
 }
 
-static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *wk) {
+static BOOL EasyChatSelect_ScrollByTouch(EasyChatSelectWork *work) {
     u32 x, y;
     u16 top;
     s16 barY;
 
     if (!GFL_HIDGetTouchHeldPoint(&x, &y)) {
-        wk->scrollTouch = FALSE;
+        work->scrollTouch = FALSE;
         return FALSE;
     }
-    EasyChatSelect_GetScrollPosition(y, wk->lineCount, &top, &barY);
-    CellActor_SetPositionAxis(wk->scrollBar, barY, 1);
-    if (top != wk->top) {
-        wk->top = top;
+    EasyChatSelect_GetScrollPosition(y, work->lineCount, &top, &barY);
+    CellActor_SetPositionAxis(work->scrollBar, barY, 1);
+    if (top != work->top) {
+        work->top = top;
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *wk) {
+static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *work) {
     BOOL decided = FALSE;
     BOOL cont = TRUE;
 
-    if (!wk->scrollTouch) {
+    if (!work->scrollTouch) {
         BOOL key = FALSE;
 
         if (GCTX_HIDGetPressedKeys() & ~PAD_BUTTON_B) {
             key = TRUE;
         }
-        if (key && wk->pos == POSITION_NONE) {
-            if (wk->previousPosition == POSITION_NONE) {
-                wk->pos = wk->top;
-            } else if (wk->top <= wk->previousPosition && wk->previousPosition < wk->top + 3) {
-                wk->pos = wk->previousPosition;
+        if (key && work->pos == POSITION_NONE) {
+            if (work->previousPosition == POSITION_NONE) {
+                work->pos = work->top;
+            } else if (work->top <= work->previousPosition && work->previousPosition < work->top + 3) {
+                work->pos = work->previousPosition;
             } else {
-                wk->pos = wk->top;
+                work->pos = work->top;
             }
-            wk->previousPosition = POSITION_NONE;
+            work->previousPosition = POSITION_NONE;
             cont = FALSE;
-            wk->touchMode = FALSE;
+            work->touchMode = FALSE;
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
-            EasyChatSelect_RedrawList(wk);
+            EasyChatSelect_RedrawList(work);
         }
     }
 
-    if (cont && wk->pos != POSITION_NONE && !wk->scrollTouch) {
+    if (cont && work->pos != POSITION_NONE && !work->scrollTouch) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
             decided = TRUE;
             cont = FALSE;
-            wk->touchMode = FALSE;
+            work->touchMode = FALSE;
         } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
-            if (wk->pos != 0) {
-                wk->previousPosition = wk->pos;
-                wk->pos--;
-                if (wk->pos + 1 == wk->top) {
-                    wk->top--;
+            if (work->pos != 0) {
+                work->previousPosition = work->pos;
+                work->pos--;
+                if (work->pos + 1 == work->top) {
+                    work->top--;
                 }
-                EasyChatSelect_UpdateScrollBar(wk, FALSE);
-                EasyChatSelect_RedrawList(wk);
+                EasyChatSelect_UpdateScrollBar(work, FALSE);
+                EasyChatSelect_RedrawList(work);
                 GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             cont = FALSE;
-            wk->touchMode = FALSE;
+            work->touchMode = FALSE;
         } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
-            if (wk->pos < wk->lineCount - 1) {
-                wk->previousPosition = wk->pos;
-                wk->pos++;
-                if (wk->pos == wk->top + 3) {
-                    wk->top++;
+            if (work->pos < work->lineCount - 1) {
+                work->previousPosition = work->pos;
+                work->pos++;
+                if (work->pos == work->top + 3) {
+                    work->top++;
                 }
-                EasyChatSelect_UpdateScrollBar(wk, FALSE);
-                EasyChatSelect_RedrawList(wk);
+                EasyChatSelect_UpdateScrollBar(work, FALSE);
+                EasyChatSelect_RedrawList(work);
                 GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
             cont = FALSE;
-            wk->touchMode = FALSE;
+            work->touchMode = FALSE;
         }
     }
 
     if (cont) {
-        if (wk->scrollTouch) {
-            if (EasyChatSelect_ScrollByTouch(wk)) {
-                EasyChatSelect_RedrawList(wk);
+        if (work->scrollTouch) {
+            if (EasyChatSelect_ScrollByTouch(work)) {
+                EasyChatSelect_RedrawList(work);
                 GFL_SoundSEPlay(SEQ_SE_SELECT1);
             }
-            wk->touchMode = TRUE;
+            work->touchMode = TRUE;
         } else {
             int plate = EasyChatSelect_GetTouchedPlate();
 
-            if (plate != -1 && plate > wk->lineCount - 1) {
+            if (plate != -1 && plate > work->lineCount - 1) {
                 plate = -1;
             }
             if (plate != -1) {
-                wk->previousPosition = wk->pos;
-                wk->pos = wk->top + plate;
-                EasyChatSelect_RedrawList(wk);
+                work->previousPosition = work->pos;
+                work->pos = work->top + plate;
+                EasyChatSelect_RedrawList(work);
                 decided = TRUE;
-                wk->touchMode = TRUE;
+                work->touchMode = TRUE;
             } else {
-                if (!wk->scrollTouch) {
-                    EasyChatSelect_CheckScrollBarTouch(wk);
+                if (!work->scrollTouch) {
+                    EasyChatSelect_CheckScrollBarTouch(work);
                 }
-                if (wk->scrollTouch == TRUE) {
-                    if (EasyChatSelect_ScrollByTouch(wk) || wk->pos != POSITION_NONE) {
-                        wk->previousPosition = wk->pos;
-                        wk->pos = POSITION_NONE;
-                        EasyChatSelect_RedrawList(wk);
+                if (work->scrollTouch == TRUE) {
+                    if (EasyChatSelect_ScrollByTouch(work) || work->pos != POSITION_NONE) {
+                        work->previousPosition = work->pos;
+                        work->pos = POSITION_NONE;
+                        EasyChatSelect_RedrawList(work);
                     }
                     GFL_SoundSEPlay(SEQ_SE_SELECT1);
-                    wk->touchMode = TRUE;
+                    work->touchMode = TRUE;
                 }
             }
         }
@@ -886,11 +889,11 @@ static BOOL EasyChatSelect_ListInput(EasyChatSelectWork *wk) {
     return decided;
 }
 
-static void EasyChatSelect_FlushWindows(EasyChatSelectWork *wk) {
+static void EasyChatSelect_FlushWindows(EasyChatSelectWork *work) {
     int i;
 
     for (i = 0; i < PLATE_COUNT; i++) {
-        EasyChatSelect_FlushWindow(wk->queue, wk->windows[i], &wk->flushPending[i]);
+        EasyChatSelect_FlushWindow(work->queue, work->windows[i], &work->flushPending[i]);
     }
 }
 
@@ -905,41 +908,41 @@ static BOOL EasyChatSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *
     return FALSE;
 }
 
-static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, PmsInput_Text_AddNewMessages);
+static void EasyChatSelect_DrawNewPlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PmsInput_Text_AddNewMessages);
     u16 color;
 
-    EasyChatSelect_BGDrawPlate(&wk->bg, line, 6, active);
+    EasyChatSelect_BGDrawPlate(&work->bg, line, 6, active);
     if (active) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[line]), 14);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[line]), 14);
         color = PRINT_COLOR(1, 2, 14);
     } else {
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[line]), 13);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[line]), 13);
         color = PRINT_COLOR(1, 2, 13);
     }
-    PrintQueue_PrintColor(wk->queue, BmpWindow_GetBitmap(wk->windows[line]), 0, 0, stringBuffer, wk->font, color);
+    PrintQueue_PrintColor(work->queue, BmpWindow_GetBitmap(work->windows[line]), 0, 0, stringBuffer, work->font, color);
     GFL_StringBufFree(stringBuffer);
-    BmpWindow_FlushMap(wk->windows[line]);
-    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(wk->windows[line]));
-    wk->flushPending[line] = TRUE;
+    BmpWindow_FlushMap(work->windows[line]);
+    GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(work->windows[line]));
+    work->flushPending[line] = TRUE;
 }
 
-static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *wk, u8 line, u8 index, BOOL active) {
-    PMSData *sentence = EasyChatWordSave_GetSentence(wk->wordSave, index);
+static void EasyChatSelect_DrawSentencePlate(EasyChatSelectWork *work, u8 line, u8 index, BOOL active) {
+    PMSData *sentence = EasyChatWordSave_GetSentence(work->wordSave, index);
 
-    EasyChatSelect_BGDrawPlate(&wk->bg, line, EasyChatData_GetType(sentence), active);
+    EasyChatSelect_BGDrawPlate(&work->bg, line, EasyChatData_GetType(sentence), active);
     if (active) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[line]), 14);
-        EasyChatDraw_SetColor(wk->easyChatDraw, PRINT_COLOR(1, 2, 14));
-        EasyChatDraw_SetBackColor(wk->easyChatDraw, 14);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[line]), 14);
+        EasyChatDraw_SetColor(work->easyChatDraw, PRINT_COLOR(1, 2, 14));
+        EasyChatDraw_SetBackColor(work->easyChatDraw, 14);
     } else {
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[line]), 13);
-        EasyChatDraw_SetColor(wk->easyChatDraw, PRINT_COLOR(1, 2, 13));
-        EasyChatDraw_SetBackColor(wk->easyChatDraw, 13);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[line]), 13);
+        EasyChatDraw_SetColor(work->easyChatDraw, PRINT_COLOR(1, 2, 13));
+        EasyChatDraw_SetBackColor(work->easyChatDraw, 13);
     }
-    if (EasyChatData_IsComplete(sentence, wk->heapId) == TRUE) {
-        EasyChatDraw_Print(wk->easyChatDraw, wk->windows[line], sentence, line);
-        wk->flushPending[line] = TRUE;
+    if (EasyChatData_IsComplete(sentence, work->heapId) == TRUE) {
+        EasyChatDraw_Print(work->easyChatDraw, work->windows[line], sentence, line);
+        work->flushPending[line] = TRUE;
     }
 }
 
@@ -956,91 +959,91 @@ static int EasyChatSelect_GetTouchedPlate(void) {
     return -1;
 }
 
-static BOOL EasyChatSelect_SequenceTouchBarOn(u32 *seq, EasyChatSelectWork *wk) {
-    TouchBar_SetVisible(wk->touchBar, TRUE);
+static BOOL EasyChatSelect_SequenceTouchBarOn(u32 *seq, EasyChatSelectWork *work) {
+    TouchBar_SetVisible(work->touchBar, TRUE);
     return TRUE;
 }
 
-static BOOL EasyChatSelect_SequenceSelect(u32 *seq, EasyChatSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceSelect(u32 *seq, EasyChatSelectWork *work) {
     BOOL end;
     int touch;
 
     touch = -1;
     end = FALSE;
-    EasyChatSelect_BGUpdatePlateFade(&wk->bg);
-    if (wk->bg.decided == FALSE) {
+    EasyChatSelect_BGUpdatePlateFade(&work->bg);
+    if (work->bg.decided == FALSE) {
         BOOL decided = FALSE;
 
-        if (!wk->scrollTouch) {
-            GCTX_HIDSetUsingTouch(wk->touchMode ? TRUE : FALSE);
-            EasyChatSelect_UpdateTouchBar(wk->touchBar);
-            if (TouchBar_GetTouched(wk->touchBar) != TOUCHBAR_ICON_NONE) {
-                wk->listActive = FALSE;
+        if (!work->scrollTouch) {
+            GCTX_HIDSetUsingTouch(work->touchMode ? TRUE : FALSE);
+            EasyChatSelect_UpdateTouchBar(work->touchBar);
+            if (TouchBar_GetTouched(work->touchBar) != TOUCHBAR_ICON_NONE) {
+                work->listActive = FALSE;
             }
-            touch = TouchBar_GetDecided(wk->touchBar);
+            touch = TouchBar_GetDecided(work->touchBar);
             if (touch != TOUCHBAR_ICON_NONE) {
-                wk->listActive = TRUE;
+                work->listActive = TRUE;
             }
-            wk->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
+            work->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
         }
         if (touch != TOUCHBAR_ICON_NONE) {
             switch (touch) {
             case TOUCHBAR_ICON_RETURN:
-                wk->param->cancel = TRUE;
-                wk->param->result = NULL;
-                wk->nextSequence = SEQUENCE_FADE_OUT;
+                work->param->cancel = TRUE;
+                work->param->result = NULL;
+                work->nextSequence = SEQUENCE_FADE_OUT;
                 return TRUE;
             case TOUCHBAR_ICON_CUSTOM:
                 break;
             }
         }
-        if (wk->listActive) {
-            decided = EasyChatSelect_ListInput(wk);
+        if (work->listActive) {
+            decided = EasyChatSelect_ListInput(work);
         }
         if (decided) {
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
-            wk->bg.decided = TRUE;
+            work->bg.decided = TRUE;
         }
-    } else if (wk->bg.blinkCount == 16) {
+    } else if (work->bg.blinkCount == 16) {
         end = TRUE;
     }
     if (end) {
-        if (EasyChatData_IsComplete(EasyChatWordSave_GetSentence(wk->wordSave, wk->pos), wk->heapId)) {
-            wk->nextSequence = SEQUENCE_MENU_OPEN;
+        if (EasyChatData_IsComplete(EasyChatWordSave_GetSentence(work->wordSave, work->pos), work->heapId)) {
+            work->nextSequence = SEQUENCE_MENU_OPEN;
         } else {
-            wk->nextSequence = SEQUENCE_INPUT_FADE_OUT;
+            work->nextSequence = SEQUENCE_INPUT_FADE_OUT;
         }
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL EasyChatSelect_SequenceTouchBarOff(u32 *seq, EasyChatSelectWork *wk) {
-    TouchBar_SetVisible(wk->touchBar, FALSE);
+static BOOL EasyChatSelect_SequenceTouchBarOff(u32 *seq, EasyChatSelectWork *work) {
+    TouchBar_SetVisible(work->touchBar, FALSE);
     return TRUE;
 }
 
-static BOOL EasyChatSelect_SequenceMenuOpen(u32 *seq, EasyChatSelectWork *wk) {
-    GCTX_HIDSetUsingTouch(wk->touchMode ? TRUE : FALSE);
-    wk->menu = EasyChatSelect_CreateMenu(wk->menuResource, wk->msgData, wk->heapId);
+static BOOL EasyChatSelect_SequenceMenuOpen(u32 *seq, EasyChatSelectWork *work) {
+    GCTX_HIDSetUsingTouch(work->touchMode ? TRUE : FALSE);
+    work->menu = EasyChatSelect_CreateMenu(work->menuResource, work->msgData, work->heapId);
     BrightnessController_SetScreenBrightness(-8, 30, 1);
     return TRUE;
 }
 
-static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *wk) {
-    EasyChatSelect_UpdateMenu(wk->menu);
-    if (AppTaskMenu_IsFlashFinished(wk->menu)) {
-        switch (AppTaskMenu_GetCursorPosition(wk->menu)) {
+static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *work) {
+    EasyChatSelect_UpdateMenu(work->menu);
+    if (AppTaskMenu_IsFlashFinished(work->menu)) {
+        switch (AppTaskMenu_GetCursorPosition(work->menu)) {
         case PMSSELECT_MENU_SELECT:
-            wk->nextSequence = SEQUENCE_FADE_OUT;
-            wk->param->result = EasyChatWordSave_GetSentence(wk->wordSave, wk->pos);
-            wk->param->cancel = FALSE;
+            work->nextSequence = SEQUENCE_FADE_OUT;
+            work->param->result = EasyChatWordSave_GetSentence(work->wordSave, work->pos);
+            work->param->cancel = FALSE;
             break;
         case PMSSELECT_MENU_EDIT:
-            wk->nextSequence = SEQUENCE_INPUT_FADE_OUT;
+            work->nextSequence = SEQUENCE_INPUT_FADE_OUT;
             break;
         case PMSSELECT_MENU_BACK:
-            wk->nextSequence = SEQUENCE_SELECT;
+            work->nextSequence = SEQUENCE_SELECT;
             break;
         }
         return TRUE;
@@ -1048,18 +1051,18 @@ static BOOL EasyChatSelect_SequenceMenu(u32 *seq, EasyChatSelectWork *wk) {
     return FALSE;
 }
 
-static BOOL EasyChatSelect_SequenceMenuClose(u32 *seq, EasyChatSelectWork *wk) {
-    EasyChatSelect_DeleteMenu(wk->menu);
-    wk->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
-    if (wk->nextSequence == SEQUENCE_SELECT) {
+static BOOL EasyChatSelect_SequenceMenuClose(u32 *seq, EasyChatSelectWork *work) {
+    EasyChatSelect_DeleteMenu(work->menu);
+    work->touchMode = GCTX_HIDIsUsingTouch() == TRUE;
+    if (work->nextSequence == SEQUENCE_SELECT) {
         BrightnessController_SetScreenBrightness(0, 30, 1);
-        EasyChatSelect_BGResetPlateFade(&wk->bg);
-        wk->bg.blinkCount = 0;
-        wk->bg.decided = FALSE;
-        if (wk->touchMode) {
-            wk->previousPosition = wk->pos;
-            wk->pos = POSITION_NONE;
-            EasyChatSelect_RedrawList(wk);
+        EasyChatSelect_BGResetPlateFade(&work->bg);
+        work->bg.blinkCount = 0;
+        work->bg.decided = FALSE;
+        if (work->touchMode) {
+            work->previousPosition = work->pos;
+            work->pos = POSITION_NONE;
+            EasyChatSelect_RedrawList(work);
         }
     }
     return TRUE;
@@ -1070,7 +1073,7 @@ enum {
     PMSSELECT_CALL_STEP_START_INPUT = 1,
 };
 
-static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *work) {
     PMSIParam *param;
 
     switch (*seq) {
@@ -1078,10 +1081,10 @@ static BOOL EasyChatSelect_SequenceCallInput(u32 *seq, EasyChatSelectWork *wk) {
         (*seq)++;
         break;
     case PMSSELECT_CALL_STEP_START_INPUT:
-        param = EasyChatInputParam_Create(EASY_CHAT_INPUT_MODE_SENTENCE, 0, NULL, TRUE, wk->save, wk->heapId);
-        EasyChatInputParam_SetSentence(param, EasyChatWordSave_GetSentence(wk->wordSave, wk->pos));
-        QueueGameProc(wk->procMgr, OVERLAY_NONE, &EASY_CHAT_INPUT_PROC_FUNCTIONS, param);
-        wk->inputParam = param;
+        param = EasyChatInputParam_Create(EASY_CHAT_INPUT_MODE_SENTENCE, 0, NULL, TRUE, work->save, work->heapId);
+        EasyChatInputParam_SetSentence(param, EasyChatWordSave_GetSentence(work->wordSave, work->pos));
+        QueueGameProc(work->procMgr, OVERLAY_NONE, &EASY_CHAT_INPUT_PROC_FUNCTIONS, param);
+        work->inputParam = param;
         return TRUE;
     }
     return FALSE;
@@ -1092,16 +1095,16 @@ enum {
     PMSSELECT_RETURN_STEP_END = 1,
 };
 
-static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *wk) {
+static BOOL EasyChatSelect_SequenceInputReturn(u32 *seq, EasyChatSelectWork *work) {
     PMSData sentence;
 
     switch (*seq) {
     case PMSSELECT_RETURN_STEP_STORE_RESULT:
-        if (EasyChatInputParam_IsChanged(wk->inputParam)) {
-            EasyChatInputParam_GetSentence(wk->inputParam, &sentence);
-            EasyChatWordSave_SetSentence(wk->wordSave, wk->pos, &sentence);
+        if (EasyChatInputParam_IsChanged(work->inputParam)) {
+            EasyChatInputParam_GetSentence(work->inputParam, &sentence);
+            EasyChatWordSave_SetSentence(work->wordSave, work->pos, &sentence);
         }
-        EasyChatInputParam_Free(wk->inputParam);
+        EasyChatInputParam_Free(work->inputParam);
         (*seq)++;
         break;
     case PMSSELECT_RETURN_STEP_END:

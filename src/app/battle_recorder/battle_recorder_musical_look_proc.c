@@ -72,29 +72,29 @@ static void BattleRecorderMusicalLook_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p
 static void BattleRecorderMusicalLook_SequenceStartDownload(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderMusicalLook_SequenceChangePhoto(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalLook_CreatePhoto(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreatePhoto(BattleRecorderMusicalLookWork *work,
                                                   BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_DeletePhoto(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeletePhoto(BattleRecorderMusicalLookWork *work,
                                                   BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_DeleteButton(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteButton(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWork *work,
                                                     BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_DeleteProfile(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteProfile(BattleRecorderMusicalLookWork *work,
                                                     BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_CreateSearch(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateSearch(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_DeleteSearch(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteSearch(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_CreateText(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateText(BattleRecorderMusicalLookWork *work,
                                                  BattleRecorderMusicalLookProcParam *param);
-static void BattleRecorderMusicalLook_DeleteText(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteText(BattleRecorderMusicalLookWork *work,
                                                  BattleRecorderMusicalLookProcParam *param);
-static BOOL BattleRecorderMusicalLook_GetTrgChange(BattleRecorderMusicalLookWork *wk, u32 x, u32 y);
-static BOOL BattleRecorderMusicalLook_GetTrgLeft(BattleRecorderMusicalLookWork *wk, u32 x, u32 y);
-static BOOL BattleRecorderMusicalLook_GetTrgRight(BattleRecorderMusicalLookWork *wk, u32 x, u32 y);
+static BOOL BattleRecorderMusicalLook_GetTrgChange(BattleRecorderMusicalLookWork *work, u32 x, u32 y);
+static BOOL BattleRecorderMusicalLook_GetTrgLeft(BattleRecorderMusicalLookWork *work, u32 x, u32 y);
+static BOOL BattleRecorderMusicalLook_GetTrgRight(BattleRecorderMusicalLookWork *work, u32 x, u32 y);
 
 const GameProcFunctions BATTLE_RECORDER_MUSICAL_LOOK_PROC_FUNCTIONS = {
     BattleRecorderMusicalLook_ProcInit,
@@ -102,54 +102,54 @@ const GameProcFunctions BATTLE_RECORDER_MUSICAL_LOOK_PROC_FUNCTIONS = {
     BattleRecorderMusicalLook_ProcExit,
 };
 
-static BOOL BattleRecorderMusicalLook_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMusicalLook_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderMusicalLookProcParam *p = param;
-    BattleRecorderMusicalLookWork *wk;
+    BattleRecorderMusicalLookWork *work;
     CellActorUnit *unit;
     int i;
 
     GFL_OvlLoad(OVERLAY_ID(209));
     GFL_OvlLoad(OVERLAY_ID(210));
 
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMusicalLookWork),
-                               BattleRecorderProcSystem_GetHeapID(p->procSystem));
-    MI_CpuFill8(wk, 0, sizeof(BattleRecorderMusicalLookWork));
-    wk->param = p;
-    wk->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
+    work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMusicalLookWork),
+                                 BattleRecorderProcSystem_GetHeapID(p->procSystem));
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderMusicalLookWork));
+    work->param = p;
+    work->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
 
-    wk->que = PrintQueue_CreateDefault(wk->heapId);
+    work->que = PrintQueue_CreateDefault(work->heapId);
     unit = BattleRecorderGraphic_GetClunit(p->graphic);
-    wk->bmpoam = BmpOam_Init(wk->heapId, unit);
+    work->bmpoam = BmpOam_Init(work->heapId, unit);
     for (i = 0; i < 2; i++) {
-        wk->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, wk->heapId);
+        work->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, work->heapId);
     }
-    BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, wk->heapId);
+    BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, work->heapId);
     GFL_BGSystemSetBGEnabled(0, TRUE);
 
-    BattleRecorderMusicalLook_CreateSearch(wk, p);
+    BattleRecorderMusicalLook_CreateSearch(work, p);
 
-    wk->seq = BattleRecorderSequence_Init(wk, BattleRecorderMusicalLook_SequenceFadeIn, wk->heapId);
+    work->seq = BattleRecorderSequence_Init(work, BattleRecorderMusicalLook_SequenceFadeIn, work->heapId);
     return TRUE;
 }
 
-static BOOL BattleRecorderMusicalLook_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMusicalLook_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderMusicalLookProcParam *p = param;
-    BattleRecorderMusicalLookWork *wk = work;
+    BattleRecorderMusicalLookWork *work = data;
     int i;
 
-    BattleRecorderMusicalLook_DeletePhoto(wk, p);
-    BattleRecorderMusicalLook_DeleteButton(wk, p);
-    BattleRecorderMusicalLook_DeleteProfile(wk, p);
-    BattleRecorderMusicalLook_DeleteSearch(wk, p);
-    BattleRecorderMusicalLook_DeleteText(wk, p);
-    BattleRecorderSequence_Exit(wk->seq);
-    BattleRecorderMusicalLook_DeleteSearch(wk, p);
+    BattleRecorderMusicalLook_DeletePhoto(work, p);
+    BattleRecorderMusicalLook_DeleteButton(work, p);
+    BattleRecorderMusicalLook_DeleteProfile(work, p);
+    BattleRecorderMusicalLook_DeleteSearch(work, p);
+    BattleRecorderMusicalLook_DeleteText(work, p);
+    BattleRecorderSequence_Exit(work->seq);
+    BattleRecorderMusicalLook_DeleteSearch(work, p);
     BattleRecorderResource_UnloadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON);
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Exit(wk->ballEffect[i]);
+        BattleRecorderBallEffect_Exit(work->ballEffect[i]);
     }
-    BmpOam_Exit(wk->bmpoam);
-    PrintQueue_Free(wk->que);
+    BmpOam_Exit(work->bmpoam);
+    PrintQueue_Free(work->que);
 
     GFL_ProcReleaseSubsystem(proc);
     GFL_OvlUnload(OVERLAY_ID(209));
@@ -157,35 +157,35 @@ static BOOL BattleRecorderMusicalLook_ProcExit(GameProc *proc, u32 *state, void 
     return TRUE;
 }
 
-static BOOL BattleRecorderMusicalLook_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderMusicalLookWork *wk = work;
+static BOOL BattleRecorderMusicalLook_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderMusicalLookWork *work = data;
     int i;
 
-    if (BattleRecorderNet_CheckError(wk->param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
-        BattleRecorderProcSystem_Abort(wk->param->procSystem);
+    if (BattleRecorderNet_CheckError(work->param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
+        BattleRecorderProcSystem_Abort(work->param->procSystem);
         return TRUE;
     }
 
-    BattleRecorderSequence_Main(wk->seq);
-    if (BattleRecorderSequence_IsEnd(wk->seq)) {
+    BattleRecorderSequence_Main(work->seq);
+    if (BattleRecorderSequence_IsEnd(work->seq)) {
         return TRUE;
     }
 
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Main(wk->ballEffect[i]);
+        BattleRecorderBallEffect_Main(work->ballEffect[i]);
     }
-    PrintQueue_Main(wk->que);
-    if (wk->msgWin != NULL) {
-        BattleRecorderMessageWindow_Main(wk->msgWin);
+    PrintQueue_Main(work->que);
+    if (work->msgWin != NULL) {
+        BattleRecorderMessageWindow_Main(work->msgWin);
     }
-    if (wk->profile != NULL) {
-        BattleRecorderProfile_Main(wk->profile);
+    if (work->profile != NULL) {
+        BattleRecorderProfile_Main(work->profile);
     }
-    if (wk->text != NULL) {
-        BattleRecorderText_Main(wk->text);
+    if (work->text != NULL) {
+        BattleRecorderText_Main(work->text);
     }
-    if (wk->photo != NULL) {
-        MusicalShotPhoto_Main(wk->photo);
+    if (work->photo != NULL) {
+        MusicalShotPhoto_Main(work->photo);
     }
     return FALSE;
 }
@@ -197,18 +197,18 @@ static void BattleRecorderMusicalLook_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequ
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_PRINT_WAIT:
-        if (BattleRecorderPokemonSearch_PrintMain(wk->search)) {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        if (BattleRecorderPokemonSearch_PrintMain(work->search)) {
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
             *p_sequence = SEQUENCE_FADEIN_WAIT;
         }
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -225,39 +225,39 @@ static void BattleRecorderMusicalLook_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequ
         SEQUENCE_FADEOUT_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
-        BattleRecorderSequence_End(wk->seq);
-        BattleRecorderProcSystem_Pop(wk->param->procSystem);
+        BattleRecorderSequence_End(work->seq);
+        BattleRecorderProcSystem_Pop(work->param->procSystem);
         break;
     }
 }
 
 // Runs the search until the player picks a Pokémon or goes back
 static void BattleRecorderMusicalLook_SequenceSearch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
     u16 species;
     u32 select;
 
-    BattleRecorderPokemonSearch_Main(wk->search);
-    select = BattleRecorderPokemonSearch_GetSelect(wk->search, &species);
+    BattleRecorderPokemonSearch_Main(work->search);
+    select = BattleRecorderPokemonSearch_GetSelect(work->search, &species);
     switch (select) {
     case BATTLE_RECORDER_POKESEARCH_SELECT_NONE:
         break;
     case BATTLE_RECORDER_POKESEARCH_SELECT_DECIDE:
-        wk->species = species;
+        work->species = species;
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceStartDownload);
         break;
     default:
@@ -268,34 +268,34 @@ static void BattleRecorderMusicalLook_SequenceSearch(BrSeq *p_seqwk, u32 *p_sequ
 
 // Waits for the player to touch the return button, the button that swaps the photo and the profile, or the arrows
 static void BattleRecorderMusicalLook_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
     u32 x;
     u32 y;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        if (BattleRecorderButton_GetTrg(wk->btn, x, y)) {
+        if (BattleRecorderButton_GetTrg(work->btn, x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceReturnSearch);
         }
-        if (BattleRecorderMusicalLook_GetTrgChange(wk, x, y)) {
+        if (BattleRecorderMusicalLook_GetTrgChange(work, x, y)) {
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceChangeView);
         }
-        if (BattleRecorderMusicalLook_GetTrgLeft(wk, x, y)) {
-            if (wk->idx - 1 < 0) {
-                wk->idx = wk->recvNumber - 1;
+        if (BattleRecorderMusicalLook_GetTrgLeft(work, x, y)) {
+            if (work->idx - 1 < 0) {
+                work->idx = work->recvNumber - 1;
             } else {
-                wk->idx--;
+                work->idx--;
             }
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceChangePhoto);
         }
-        if (BattleRecorderMusicalLook_GetTrgRight(wk, x, y)) {
-            wk->idx++;
-            wk->idx %= wk->recvNumber;
+        if (BattleRecorderMusicalLook_GetTrgRight(work, x, y)) {
+            work->idx++;
+            work->idx %= work->recvNumber;
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceChangePhoto);
         }
     }
@@ -309,24 +309,24 @@ static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_se
         SEQUENCE_RESULT,
         SEQUENCE_TOUCH_WAIT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_DOWNLOAD_START: {
         BattleRecorderNetRequestParam req;
 
         MI_CpuFill8(&req, 0, sizeof(BattleRecorderNetRequestParam));
-        req.species = wk->species;
-        wk->cnt = 0;
-        BattleRecorderNet_StartRequest(wk->param->net, BATTLE_RECORDER_NET_REQUEST_DOWNLOAD_MUSICAL_SHOT, &req);
+        req.species = work->species;
+        work->cnt = 0;
+        BattleRecorderNet_StartRequest(work->param->net, BATTLE_RECORDER_NET_REQUEST_DOWNLOAD_MUSICAL_SHOT, &req);
         *p_sequence = SEQUENCE_DOWNLOAD_WAIT;
         break;
     }
     case SEQUENCE_DOWNLOAD_WAIT:
         // The balls turn for at least 96 frames
-        wk->cnt++;
-        if (BattleRecorderNet_IsRequestEnd(wk->param->net) && wk->cnt > 96) {
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
+        work->cnt++;
+        if (BattleRecorderNet_IsRequestEnd(work->param->net) && work->cnt > 96) {
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
                                            NULL);
             *p_sequence = SEQUENCE_RESULT;
         }
@@ -334,19 +334,19 @@ static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_se
     case SEQUENCE_RESULT: {
         u32 messageID;
 
-        if (!BattleRecorderNet_GetResultMessage(wk->param->net, &messageID)) {
-            if (BattleRecorderNet_GetDownloadMusicalShot(wk->param->net, wk->recv, RECV_MAX, &wk->recvNumber) &&
-                wk->recvNumber != 0) {
-                wk->idx = 0;
+        if (!BattleRecorderNet_GetResultMessage(work->param->net, &messageID)) {
+            if (BattleRecorderNet_GetDownloadMusicalShot(work->param->net, work->recv, RECV_MAX, &work->recvNumber) &&
+                work->recvNumber != 0) {
+                work->idx = 0;
                 BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceShowPhoto);
             } else {
                 // No photo has the Pokémon
                 *p_sequence = SEQUENCE_TOUCH_WAIT;
-                BattleRecorderText_Print(wk->text, wk->param->res, 0x14d);
+                BattleRecorderText_Print(work->text, work->param->res, 0x14d);
             }
         } else {
             *p_sequence = SEQUENCE_TOUCH_WAIT;
-            BattleRecorderText_Print(wk->text, wk->param->res, messageID);
+            BattleRecorderText_Print(work->text, work->param->res, messageID);
         }
         break;
     }
@@ -359,7 +359,7 @@ static void BattleRecorderMusicalLook_SequenceDownload(BrSeq *p_seqwk, u32 *p_se
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
             GFL_SoundSEPlay(SEQ_SE_BREC_06);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceDownloadEnd);
@@ -378,37 +378,37 @@ static void BattleRecorderMusicalLook_SequenceShowPhoto(BrSeq *p_seqwk, u32 *p_s
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN:
-        BattleRecorderMusicalLook_DeleteText(wk, wk->param);
-        BattleRecorderMusicalLook_CreatePhoto(wk, wk->param);
-        BattleRecorderMusicalLook_CreateButton(wk, wk->param);
+        BattleRecorderMusicalLook_DeleteText(work, work->param);
+        BattleRecorderMusicalLook_CreatePhoto(work, work->param);
+        BattleRecorderMusicalLook_CreateButton(work, work->param);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
     case SEQUENCE_NEXT:
-        wk->isPhoto = TRUE;
+        work->isPhoto = TRUE;
         BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalLook_SequenceTouch);
         break;
     }
@@ -424,43 +424,43 @@ static void BattleRecorderMusicalLook_SequenceReturnSearch(BrSeq *p_seqwk, u32 *
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        if (wk->isPhoto) {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        if (work->isPhoto) {
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         } else {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         }
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN:
-        BattleRecorderMusicalLook_DeleteProfile(wk, wk->param);
-        BattleRecorderMusicalLook_DeletePhoto(wk, wk->param);
-        BattleRecorderMusicalLook_DeleteButton(wk, wk->param);
-        BattleRecorderMusicalLook_CreateSearch(wk, wk->param);
+        BattleRecorderMusicalLook_DeleteProfile(work, work->param);
+        BattleRecorderMusicalLook_DeletePhoto(work, work->param);
+        BattleRecorderMusicalLook_DeleteButton(work, work->param);
+        BattleRecorderMusicalLook_CreateSearch(work, work->param);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     case SEQUENCE_FADEIN_START:
-        if (wk->isPhoto) {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        if (work->isPhoto) {
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         } else {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         }
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -480,33 +480,33 @@ static void BattleRecorderMusicalLook_SequenceDownloadEnd(BrSeq *p_seqwk, u32 *p
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN:
-        BattleRecorderMusicalLook_DeleteText(wk, wk->param);
-        BattleRecorderMusicalLook_CreateSearch(wk, wk->param);
+        BattleRecorderMusicalLook_DeleteText(work, work->param);
+        BattleRecorderMusicalLook_CreateSearch(work, work->param);
         *p_sequence = SEQUENCE_PRINT_WAIT;
         break;
     case SEQUENCE_PRINT_WAIT:
-        if (BattleRecorderPokemonSearch_PrintMain(wk->search)) {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        if (BattleRecorderPokemonSearch_PrintMain(work->search)) {
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
             *p_sequence = SEQUENCE_FADEIN_WAIT;
         }
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -526,37 +526,38 @@ static void BattleRecorderMusicalLook_SequenceStartDownload(BrSeq *p_seqwk, u32 
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN: {
         BattleRecorderPoint pos;
 
-        BattleRecorderMusicalLook_DeleteSearch(wk, wk->param);
-        BattleRecorderMusicalLook_CreateText(wk, wk->param);
+        BattleRecorderMusicalLook_DeleteSearch(work, work->param);
+        BattleRecorderMusicalLook_CreateText(work, work->param);
         pos.x = 0x80;
         pos.y = 0x60;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
+                                       &pos);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     }
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -576,48 +577,48 @@ static void BattleRecorderMusicalLook_SequenceChangePhoto(BrSeq *p_seqwk, u32 *p
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        if (wk->isPhoto) {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
+        if (work->isPhoto) {
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
                                          BATTLE_RECORDER_FADE_DISPLAY_MAIN, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         } else {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_MAIN, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         }
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN:
-        if (wk->isPhoto) {
-            BattleRecorderMusicalLook_DeleteProfile(wk, wk->param);
-            BattleRecorderMusicalLook_DeletePhoto(wk, wk->param);
-            BattleRecorderMusicalLook_CreatePhoto(wk, wk->param);
+        if (work->isPhoto) {
+            BattleRecorderMusicalLook_DeleteProfile(work, work->param);
+            BattleRecorderMusicalLook_DeletePhoto(work, work->param);
+            BattleRecorderMusicalLook_CreatePhoto(work, work->param);
         } else {
-            BattleRecorderMusicalLook_DeleteProfile(wk, wk->param);
-            BattleRecorderMusicalLook_DeletePhoto(wk, wk->param);
-            BattleRecorderMusicalLook_CreateProfile(wk, wk->param);
+            BattleRecorderMusicalLook_DeleteProfile(work, work->param);
+            BattleRecorderMusicalLook_DeletePhoto(work, work->param);
+            BattleRecorderMusicalLook_CreateProfile(work, work->param);
         }
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     case SEQUENCE_FADEIN_START:
-        if (wk->isPhoto) {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
+        if (work->isPhoto) {
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
                                          BATTLE_RECORDER_FADE_DISPLAY_MAIN, BATTLE_RECORDER_FADE_DIRECTION_IN);
         } else {
-            BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+            BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                          BATTLE_RECORDER_FADE_DISPLAY_MAIN, BATTLE_RECORDER_FADE_DIRECTION_IN);
         }
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -637,53 +638,53 @@ static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalLookWork *wk = p_work_adrs;
+    BattleRecorderMusicalLookWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
                                      BATTLE_RECORDER_FADE_DISPLAY_MAIN, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN: {
-        BOOL isPhoto = wk->photo != NULL;
+        BOOL isPhoto = work->photo != NULL;
         Font *font;
         MsgData *msg;
         u32 messageID;
 
         if (isPhoto) {
-            BattleRecorderMusicalLook_DeletePhoto(wk, wk->param);
-            BattleRecorderMusicalLook_CreateProfile(wk, wk->param);
+            BattleRecorderMusicalLook_DeletePhoto(work, work->param);
+            BattleRecorderMusicalLook_CreateProfile(work, work->param);
         } else {
-            BattleRecorderMusicalLook_DeleteProfile(wk, wk->param);
-            BattleRecorderMusicalLook_CreatePhoto(wk, wk->param);
+            BattleRecorderMusicalLook_DeleteProfile(work, work->param);
+            BattleRecorderMusicalLook_CreatePhoto(work, work->param);
         }
 
-        font = BattleRecorderResource_GetFont(wk->param->res);
-        msg = BattleRecorderResource_GetMessageData(wk->param->res);
+        font = BattleRecorderResource_GetFont(work->param->res);
+        msg = BattleRecorderResource_GetMessageData(work->param->res);
         if (isPhoto) {
-            wk->isPhoto = FALSE;
+            work->isPhoto = FALSE;
             messageID = 0x72;
         } else {
-            wk->isPhoto = TRUE;
+            work->isPhoto = TRUE;
             messageID = 0x71;
         }
-        BattleRecorderMessageWindow_Print(wk->msgWin, msg, messageID, font, 0x3da0);
+        BattleRecorderMessageWindow_Print(work->msgWin, msg, messageID, font, 0x3da0);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     }
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_WHITE,
                                      BATTLE_RECORDER_FADE_DISPLAY_MAIN, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -694,31 +695,31 @@ static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_
 }
 
 // Shows the photo on the main screen in place of its BG and sidebars
-static void BattleRecorderMusicalLook_CreatePhoto(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreatePhoto(BattleRecorderMusicalLookWork *work,
                                                   BattleRecorderMusicalLookProcParam *param) {
-    if (wk->photo == NULL) {
+    if (work->photo == NULL) {
         BattleRecorderSidebar_SetVisible(param->sidebar, CELL_ACTOR_SURFACE_MAIN, FALSE);
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M);
         BattleRecorderResource_UnloadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN);
-        BattleRecorderGraphic_StartMain3D(param->graphic, wk->heapId);
-        wk->photo = MusicalShotPhoto_Create(&wk->recv[wk->idx]->shot, wk->heapId);
+        BattleRecorderGraphic_StartMain3D(param->graphic, work->heapId);
+        work->photo = MusicalShotPhoto_Create(&work->recv[work->idx]->shot, work->heapId);
     }
 }
 
-static void BattleRecorderMusicalLook_DeletePhoto(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeletePhoto(BattleRecorderMusicalLookWork *work,
                                                   BattleRecorderMusicalLookProcParam *param) {
-    if (wk->photo != NULL) {
-        MusicalShotPhoto_Delete(wk->photo);
-        wk->photo = NULL;
-        BattleRecorderGraphic_EndMain3D(param->graphic, wk->heapId);
-        BattleRecorderResource_LoadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN, wk->heapId);
-        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, wk->heapId);
+    if (work->photo != NULL) {
+        MusicalShotPhoto_Delete(work->photo);
+        work->photo = NULL;
+        BattleRecorderGraphic_EndMain3D(param->graphic, work->heapId);
+        BattleRecorderResource_LoadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN, work->heapId);
+        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, work->heapId);
         BattleRecorderSidebar_SetVisible(param->sidebar, CELL_ACTOR_SURFACE_MAIN, TRUE);
     }
 }
 
 // The return button and the text over the button that swaps the photo and the profile, on the sub screen
-static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param) {
     CellActorUnit *unit;
     Font *font;
@@ -727,7 +728,7 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
 
-    if (wk->msgWin == NULL) {
+    if (work->msgWin == NULL) {
         font = BattleRecorderResource_GetFont(param->res);
         msg = BattleRecorderResource_GetMessageData(param->res);
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
@@ -740,102 +741,102 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
         ret = BattleRecorderResource_GetObjData(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, &obj);
         GFL_ASSERT(ret);
-        wk->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, unit, wk->bmpoam, font, msg, &obj,
-                                              wk->heapId);
+        work->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, unit, work->bmpoam, font, msg,
+                                                &obj, work->heapId);
 
-        wk->msgWin = BattleRecorderMessageWindow_Init(4, 8, 3, 16, 2, 14, wk->que, wk->heapId);
-        BattleRecorderMessageWindow_Print(wk->msgWin, msg, 0x71, font, 0x3da0);
-        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK, wk->heapId);
+        work->msgWin = BattleRecorderMessageWindow_Init(4, 8, 3, 16, 2, 14, work->que, work->heapId);
+        BattleRecorderMessageWindow_Print(work->msgWin, msg, 0x71, font, 0x3da0);
+        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK, work->heapId);
     }
 }
 
-static void BattleRecorderMusicalLook_DeleteButton(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteButton(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param) {
-    if (wk->msgWin != NULL) {
+    if (work->msgWin != NULL) {
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK);
-        BattleRecorderButton_Exit(wk->btn);
-        wk->btn = NULL;
-        BattleRecorderMessageWindow_Exit(wk->msgWin);
-        wk->msgWin = NULL;
+        BattleRecorderButton_Exit(work->btn);
+        work->btn = NULL;
+        BattleRecorderMessageWindow_Exit(work->msgWin);
+        work->msgWin = NULL;
         // The BG is unloaded a second time
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK);
     }
 }
 
 // The profile of the photo's sender, on the main screen
-static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWork *work,
                                                     BattleRecorderMusicalLookProcParam *param) {
     Font *font;
     MsgData *msg;
 
-    if (wk->profile == NULL) {
+    if (work->profile == NULL) {
         font = BattleRecorderResource_GetFont(param->res);
         msg = BattleRecorderResource_GetMessageData(param->res);
-        wk->profile = BattleRecorderProfile_Init((GdsProfile *)wk->recv[wk->idx]->profile, param->res,
-                                                 BattleRecorderGraphic_GetClunit(param->graphic), wk->que,
-                                                 BATTLE_RECORDER_PROFILE_TYPE_UNION, wk->heapId);
-        BattleRecorderMessageWindow_Print(wk->msgWin, msg, 0x72, font, 0x3da0);
+        work->profile = BattleRecorderProfile_Init((GdsProfile *)work->recv[work->idx]->profile, param->res,
+                                                   BattleRecorderGraphic_GetClunit(param->graphic), work->que,
+                                                   BATTLE_RECORDER_PROFILE_TYPE_UNION, work->heapId);
+        BattleRecorderMessageWindow_Print(work->msgWin, msg, 0x72, font, 0x3da0);
     }
 }
 
-static void BattleRecorderMusicalLook_DeleteProfile(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteProfile(BattleRecorderMusicalLookWork *work,
                                                     BattleRecorderMusicalLookProcParam *param) {
-    if (wk->profile != NULL) {
-        BattleRecorderProfile_Exit(wk->profile);
-        wk->profile = NULL;
+    if (work->profile != NULL) {
+        BattleRecorderProfile_Exit(work->profile);
+        work->profile = NULL;
     }
 }
 
-static void BattleRecorderMusicalLook_CreateSearch(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateSearch(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param) {
     CellActorUnit *unit;
 
-    if (wk->search == NULL) {
+    if (work->search == NULL) {
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
-        if (wk->text == NULL) {
-            wk->text = BattleRecorderText_Init(param->res, wk->que, wk->heapId);
+        if (work->text == NULL) {
+            work->text = BattleRecorderText_Init(param->res, work->que, work->heapId);
         }
-        BattleRecorderText_Print(wk->text, param->res, 0x2c);
-        wk->search = BattleRecorderPokemonSearch_Init(GameData_GetPokedex(param->gameData), param->res, unit,
-                                                      wk->bmpoam, param->fade, wk->ballEffect[CELL_ACTOR_SURFACE_MAIN],
-                                                      wk->ballEffect[CELL_ACTOR_SURFACE_SUB], wk->heapId);
-        BattleRecorderPokemonSearch_StartUp(wk->search);
+        BattleRecorderText_Print(work->text, param->res, 0x2c);
+        work->search = BattleRecorderPokemonSearch_Init(
+            GameData_GetPokedex(param->gameData), param->res, unit, work->bmpoam, param->fade,
+            work->ballEffect[CELL_ACTOR_SURFACE_MAIN], work->ballEffect[CELL_ACTOR_SURFACE_SUB], work->heapId);
+        BattleRecorderPokemonSearch_StartUp(work->search);
     }
 }
 
-static void BattleRecorderMusicalLook_DeleteSearch(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteSearch(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param) {
-    if (wk->search != NULL) {
-        BattleRecorderPokemonSearch_CleanUp(wk->search);
-        BattleRecorderPokemonSearch_Exit(wk->search);
-        wk->search = NULL;
+    if (work->search != NULL) {
+        BattleRecorderPokemonSearch_CleanUp(work->search);
+        BattleRecorderPokemonSearch_Exit(work->search);
+        work->search = NULL;
         GFL_BGSystemLoadScript(4);
-        if (wk->text != NULL) {
-            BattleRecorderText_Exit(wk->text, param->res);
-            wk->text = NULL;
+        if (work->text != NULL) {
+            BattleRecorderText_Exit(work->text, param->res);
+            work->text = NULL;
         }
     }
 }
 
 // The text that the photos are being downloaded
-static void BattleRecorderMusicalLook_CreateText(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_CreateText(BattleRecorderMusicalLookWork *work,
                                                  BattleRecorderMusicalLookProcParam *param) {
-    if (wk->text == NULL) {
-        wk->text = BattleRecorderText_Init(param->res, wk->que, wk->heapId);
+    if (work->text == NULL) {
+        work->text = BattleRecorderText_Init(param->res, work->que, work->heapId);
     }
-    BattleRecorderText_Print(wk->text, param->res, 0x146);
+    BattleRecorderText_Print(work->text, param->res, 0x146);
 }
 
-static void BattleRecorderMusicalLook_DeleteText(BattleRecorderMusicalLookWork *wk,
+static void BattleRecorderMusicalLook_DeleteText(BattleRecorderMusicalLookWork *work,
                                                  BattleRecorderMusicalLookProcParam *param) {
-    if (wk->text != NULL) {
-        BattleRecorderText_Exit(wk->text, param->res);
-        wk->text = NULL;
+    if (work->text != NULL) {
+        BattleRecorderText_Exit(work->text, param->res);
+        work->text = NULL;
     }
 }
 
 // The button over the photo that swaps it and the profile
-static BOOL BattleRecorderMusicalLook_GetTrgChange(BattleRecorderMusicalLookWork *wk, u32 x, u32 y) {
+static BOOL BattleRecorderMusicalLook_GetTrgChange(BattleRecorderMusicalLookWork *work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 64) <= (u32)(184 - 64)) & ((u32)(y - 16) <= (u32)(48 - 16));
 
     if (ret) {
@@ -843,14 +844,14 @@ static BOOL BattleRecorderMusicalLook_GetTrgChange(BattleRecorderMusicalLookWork
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                        &pos);
         GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }
 
-static BOOL BattleRecorderMusicalLook_GetTrgLeft(BattleRecorderMusicalLookWork *wk, u32 x, u32 y) {
+static BOOL BattleRecorderMusicalLook_GetTrgLeft(BattleRecorderMusicalLookWork *work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 24) <= (u32)(64 - 24)) & ((u32)(y - 64) <= (u32)(104 - 64));
 
     if (ret) {
@@ -858,14 +859,14 @@ static BOOL BattleRecorderMusicalLook_GetTrgLeft(BattleRecorderMusicalLookWork *
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                        &pos);
         GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }
 
-static BOOL BattleRecorderMusicalLook_GetTrgRight(BattleRecorderMusicalLookWork *wk, u32 x, u32 y) {
+static BOOL BattleRecorderMusicalLook_GetTrgRight(BattleRecorderMusicalLookWork *work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 184) <= (u32)(224 - 184)) & ((u32)(y - 64) <= (u32)(104 - 64));
 
     if (ret) {
@@ -873,7 +874,7 @@ static BOOL BattleRecorderMusicalLook_GetTrgRight(BattleRecorderMusicalLookWork 
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                        &pos);
         GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }

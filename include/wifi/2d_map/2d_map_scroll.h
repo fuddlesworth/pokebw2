@@ -15,7 +15,7 @@ typedef struct {
 } WIFI_2D_MAP_SCROLL;
 
 // Centers the screen on an object
-void Wifi2DMap_ScriptContSystemMain(WIFI_2D_MAP_SCROLL *scroll, const WIFI_2D_MAP_OBJWK *wk);
+void Wifi2DMap_ScriptContSystemMain(WIFI_2D_MAP_SCROLL *scroll, const WIFI_2D_MAP_OBJWK *work);
 void Wifi2DMap_SCROLLSystemDataInit(WIFI_2D_MAP_SCROLL *scroll);
 void Wifi2DMap_SCROLLSystemDataSet(WIFI_2D_MAP_SCROLL *scroll, s16 top, s16 left);
 s16 Wifi2DMap_SCROLLSystemTopGet(const WIFI_2D_MAP_SCROLL *scroll);

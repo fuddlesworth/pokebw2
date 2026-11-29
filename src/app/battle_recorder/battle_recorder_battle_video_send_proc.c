@@ -48,7 +48,7 @@ const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SEND_PROC_FUNCTIONS = {
     BattleRecorderBattleVideoSend_ProcExit,
 };
 
-static BOOL BattleRecorderBattleVideoSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoSend_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoSendProcParam *p_param = param;
     BattleRecorderBattleVideoSendWork *p_work;
     int i;
@@ -75,9 +75,9 @@ static BOOL BattleRecorderBattleVideoSend_ProcInit(GameProc *proc, u32 *state, v
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoSend_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoSendProcParam *p_param = param;
-    BattleRecorderBattleVideoSendWork *p_work = work;
+    BattleRecorderBattleVideoSendWork *p_work = data;
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -90,8 +90,8 @@ static BOOL BattleRecorderBattleVideoSend_ProcExit(GameProc *proc, u32 *state, v
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoSendWork *p_work = work;
+static BOOL BattleRecorderBattleVideoSend_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderBattleVideoSendWork *p_work = data;
     int i;
 
     if (!GameData_CheckEventsPaused(p_work->p_param->gameData) &&

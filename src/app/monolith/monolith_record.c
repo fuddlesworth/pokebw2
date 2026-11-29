@@ -74,10 +74,10 @@ static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *w
 static BOOL MonolithRecord_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static void MonolithRecord_CreateBGs(void);
 static void MonolithRecord_ReleaseBGs(void);
-static void MonolithRecord_LoadScreen(MonolithWork *wk);
-static void MonolithRecord_CreateWindows(MonolithWork *wk, MonolithRecordWork *rw);
+static void MonolithRecord_LoadScreen(MonolithWork *work);
+static void MonolithRecord_CreateWindows(MonolithWork *work, MonolithRecordWork *rw);
 static void MonolithRecord_FreeWindows(MonolithRecordWork *rw);
-static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *wk, MonolithRecordWork *rw);
+static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *work, MonolithRecordWork *rw);
 static void MonolithRecord_CreateReturnButton(MonolithScreenParam *screen, MonolithRecordWork *rw);
 static void MonolithRecord_DeleteReturnButton(MonolithRecordWork *rw);
 static void MonolithRecord_UpdateReturnButton(MonolithRecordWork *rw);
@@ -112,7 +112,7 @@ static const BGSetup sMonolithRecordBGSetups[2] = {
       GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE },
 };
 
-static BOOL MonolithRecord_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithRecord_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
     MonolithRecordWork *rw;
     BOOL printing;
@@ -130,7 +130,7 @@ static BOOL MonolithRecord_Init(GameProc *proc, u32 *state, void *param, void *w
         (*state)++;
         break;
     case MONOLITH_RECORD_INIT_WAIT_PRINT:
-        rw = work;
+        rw = data;
         printing = FALSE;
         for (i = 0; i < MONOLITH_RECORD_WINDOW_COUNT; i++) {
             PrintWindow_Flush(&rw->prints[i], screen->work->printQueue);
@@ -149,9 +149,9 @@ static BOOL MonolithRecord_Init(GameProc *proc, u32 *state, void *param, void *w
     return FALSE;
 }
 
-static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithRecordWork *rw = work;
+    MonolithRecordWork *rw = data;
     int i;
     u32 pressed;
 
@@ -187,9 +187,9 @@ static BOOL MonolithRecord_Main(GameProc *proc, u32 *state, void *param, void *w
     return FALSE;
 }
 
-static BOOL MonolithRecord_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithRecord_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithRecordWork *rw = work;
+    MonolithRecordWork *rw = data;
 
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
@@ -216,13 +216,13 @@ static void MonolithRecord_ReleaseBGs(void) {
     GFL_BGSystemReleaseBG(MONOLITH_RECORD_BG);
 }
 
-static void MonolithRecord_LoadScreen(MonolithWork *wk) {
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 5, MONOLITH_RECORD_BG, 0, 0, TRUE, HEAPID_MONOLITH);
+static void MonolithRecord_LoadScreen(MonolithWork *work) {
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 5, MONOLITH_RECORD_BG, 0, 0, TRUE, HEAPID_MONOLITH);
     GFL_BGSystemLoadScript(MONOLITH_RECORD_BG);
     GFL_BGSystemLoadScript(MONOLITH_RECORD_BG_TEXT);
 }
 
-static void MonolithRecord_CreateWindows(MonolithWork *wk, MonolithRecordWork *rw) {
+static void MonolithRecord_CreateWindows(MonolithWork *work, MonolithRecordWork *rw) {
     int i;
 
     rw->windows[MONOLITH_RECORD_WINDOW_TITLE] = BmpWindow_CreateDynamic(MONOLITH_RECORD_BG_TEXT, 2, 0, 30, 3, 13, TRUE);
@@ -262,7 +262,7 @@ static void MonolithRecord_FreeWindows(MonolithRecordWork *rw) {
     }
 }
 
-static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *wk, MonolithRecordWork *rw) {
+static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *work, MonolithRecordWork *rw) {
     FunfestSave *records;
     StrBuf *str;
     StrBuf *expanded;
@@ -274,54 +274,54 @@ static void MonolithRecord_Draw(MonolithScreenParam *screen, MonolithWork *wk, M
     MonolithTool_GetLevels(screen);
     str = GFL_StringBufCreate(256, HEAPID_MONOLITH);
     expanded = GFL_StringBufCreate(256, HEAPID_MONOLITH);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 4, str);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 12, str);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], wk->printQueue, 0, 0, str, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 4, str);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TITLE], work->printQueue, 0, 4, str, work->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 12, str);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], work->printQueue, 0, 0, str, work->font);
     value = FunfestRecords_GetHosted(records);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 17, str);
-    WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], wk->printQueue,
-                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 13, str);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], wk->printQueue, 0, 0, str, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 17, str);
+    WordSetNumber(work->wordSet, 0, value, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    width = MonolithRecord_GetAlignOffset(expanded, work->font, MONOLITH_ALIGN_RIGHT);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_HOSTED], work->printQueue,
+                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, work->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 13, str);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], work->printQueue, 0, 0, str, work->font);
     value = FunfestRecords_GetJoined(records);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 18, str);
-    WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], wk->printQueue,
-                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 11, str);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], wk->printQueue, 0, 0, str, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 18, str);
+    WordSetNumber(work->wordSet, 0, value, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    width = MonolithRecord_GetAlignOffset(expanded, work->font, MONOLITH_ALIGN_RIGHT);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_JOINED], work->printQueue,
+                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, work->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 11, str);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], work->printQueue, 0, 0, str, work->font);
     value = FunfestRecords_GetCompleted(records);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 16, str);
-    WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], wk->printQueue,
-                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 14, str);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], wk->printQueue, 0, 0, str,
-                             wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 16, str);
+    WordSetNumber(work->wordSet, 0, value, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    width = MonolithRecord_GetAlignOffset(expanded, work->font, MONOLITH_ALIGN_RIGHT);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_COMPLETED], work->printQueue,
+                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, work->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 14, str);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], work->printQueue, 0, 0, str,
+                             work->font);
     value = FunfestRecords_GetMostParticipants(records);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 19, str);
-    WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], wk->printQueue,
-                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 15, str);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], wk->printQueue, 0, 0, str, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 19, str);
+    WordSetNumber(work->wordSet, 0, value, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    width = MonolithRecord_GetAlignOffset(expanded, work->font, MONOLITH_ALIGN_RIGHT);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_MOST_PARTICIPANTS], work->printQueue,
+                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, work->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 15, str);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], work->printQueue, 0, 0, str, work->font);
     value = FunfestRecords_GetTopScores(records);
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 20, str);
-    WordSetNumber(wk->wordSet, 0, value, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    width = MonolithRecord_GetAlignOffset(expanded, wk->font, MONOLITH_ALIGN_RIGHT);
-    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], wk->printQueue,
-                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 20, str);
+    WordSetNumber(work->wordSet, 0, value, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    width = MonolithRecord_GetAlignOffset(expanded, work->font, MONOLITH_ALIGN_RIGHT);
+    PrintWindow_PrintNoColor(&rw->prints[MONOLITH_RECORD_WINDOW_TOP_SCORES], work->printQueue,
+                             MONOLITH_RECORD_VALUE_RIGHT - width, 0, expanded, work->font);
     GFL_StringBufFree(str);
     GFL_StringBufFree(expanded);
 }

@@ -71,10 +71,10 @@ enum {
 };
 
 static GameEventReturnCode EventFieldClose_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldCloseWork *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
-    FieldSound *fieldSound = GameData_GetFieldSoundSystem(wk->gameData);
+    EventFieldCloseWork *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
+    FieldSound *fieldSound = GameData_GetFieldSoundSystem(work->gameData);
 
     switch (*state) {
     case EVENT_FIELD_CLOSE_SEQUENCE_REQUEST_CLOSE:
@@ -88,7 +88,7 @@ static GameEventReturnCode EventFieldClose_Callback(GameEvent *event, u32 *state
         if (FieldSound_IsBusy(fieldSound) == TRUE) {
             break;
         }
-        if (wk->unloadGlue) {
+        if (work->unloadGlue) {
             UnloadFieldGlueOverlay();
         }
         return GAMEEVENT_DONE;
@@ -98,12 +98,12 @@ static GameEventReturnCode EventFieldClose_Callback(GameEvent *event, u32 *state
 
 GameEvent *CreateFieldCloseEvent(GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldClose_Callback, sizeof(EventFieldCloseWork));
-    EventFieldCloseWork *wk = GameEvent_GetData(event);
+    EventFieldCloseWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->unloadGlue = TRUE;
+    work->gsys = gsys;
+    work->field = field;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->unloadGlue = TRUE;
     return event;
 }
 
@@ -114,10 +114,10 @@ enum {
 };
 
 static GameEventReturnCode EventFieldCloseKeepSound_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldCloseWork *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
-    FieldSound *fieldSound = GameData_GetFieldSoundSystem(wk->gameData);
+    EventFieldCloseWork *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
+    FieldSound *fieldSound = GameData_GetFieldSoundSystem(work->gameData);
 
     switch (*state) {
     case EVENT_FIELD_CLOSE_KEEP_SOUND_SEQUENCE_REQUEST_CLOSE:
@@ -128,7 +128,7 @@ static GameEventReturnCode EventFieldCloseKeepSound_Callback(GameEvent *event, u
         if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
-        if (wk->unloadGlue) {
+        if (work->unloadGlue) {
             UnloadFieldGlueOverlay();
         }
         return GAMEEVENT_DONE;
@@ -139,12 +139,12 @@ static GameEventReturnCode EventFieldCloseKeepSound_Callback(GameEvent *event, u
 // Closes the field without waiting for its sound, and leaves the field's glue overlay loaded
 GameEvent *EventFieldCloseKeepSound_Create(GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldCloseKeepSound_Callback, sizeof(EventFieldCloseWork));
-    EventFieldCloseWork *wk = GameEvent_GetData(event);
+    EventFieldCloseWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->unloadGlue = FALSE;
+    work->gsys = gsys;
+    work->field = field;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->unloadGlue = FALSE;
     return event;
 }
 
@@ -156,8 +156,8 @@ enum {
 };
 
 static GameEventReturnCode EventFieldOpen_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldOpenWork *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventFieldOpenWork *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case EVENT_FIELD_OPEN_SEQUENCE_START_FIELD:
@@ -183,11 +183,11 @@ static GameEventReturnCode EventFieldOpen_Callback(GameEvent *event, u32 *state,
 GameEvent *EventFieldOpen_CreateHeadless(GameSystem *gsys) {
     Field *field = NULL;
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldOpen_Callback, sizeof(EventFieldOpenWork));
-    EventFieldOpenWork *wk = GameEvent_GetData(event);
+    EventFieldOpenWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->gameData = GSYS_GetGameData(gsys);
+    work->gsys = gsys;
+    work->field = field;
+    work->gameData = GSYS_GetGameData(gsys);
     LoadFieldGlueOverlay();
     return event;
 }
@@ -196,11 +196,11 @@ GameEvent *EventFieldOpen_CreateHeadless(GameSystem *gsys) {
 GameEvent *EventFieldOpen_Create(GameSystem *gsys) {
     Field *field = NULL;
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldOpen_Callback, sizeof(EventFieldOpenWork));
-    EventFieldOpenWork *wk = GameEvent_GetData(event);
+    EventFieldOpenWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->gameData = GSYS_GetGameData(gsys);
+    work->gsys = gsys;
+    work->field = field;
+    work->gameData = GSYS_GetGameData(gsys);
     return event;
 }
 
@@ -213,23 +213,23 @@ enum {
 };
 
 static GameEventReturnCode EventFieldSubprocessTransition_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldSubprocessWork *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventFieldSubprocessWork *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case EVENT_FIELD_SUBPROCESS_TRANSITION_SEQUENCE_FADE_OUT:
-        GameEvent_ChainNext(event,
-                            CallFieldMapEntranceOutTransitionDefault(gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0));
+        GameEvent_ChainNext(
+            event, CallFieldMapEntranceOutTransitionDefault(gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 0));
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_TRANSITION_SEQUENCE_CALL_SUBPROCESS:
-        GameEvent_ChainNext(event,
-                            EventFieldSubprocessCall_Create(gsys, wk->field, wk->overlayId, wk->functions, wk->param));
+        GameEvent_ChainNext(
+            event, EventFieldSubprocessCall_Create(gsys, work->field, work->overlayId, work->functions, work->param));
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_TRANSITION_SEQUENCE_FADE_IN:
-        GameEvent_ChainNext(event,
-                            CallFieldMapEntranceInTransition(gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
+        GameEvent_ChainNext(
+            event, CallFieldMapEntranceInTransition(gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_TRANSITION_SEQUENCE_DONE:
@@ -248,16 +248,16 @@ enum {
 };
 
 static GameEventReturnCode EventFieldSubprocessCall_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldSubprocessWork *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventFieldSubprocessWork *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case EVENT_FIELD_SUBPROCESS_CALL_SEQUENCE_CLOSE_FIELD:
-        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, wk->field));
+        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, work->field));
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_CALL_SEQUENCE_QUEUE_PROC:
-        GSYS_QueueProc(gsys, wk->overlayId, wk->functions, wk->param);
+        GSYS_QueueProc(gsys, work->overlayId, work->functions, work->param);
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_CALL_SEQUENCE_WAIT_PROC:
@@ -281,13 +281,13 @@ GameEvent *EventFieldSubprocessTransition_Create(GameSystem *gsys, Field *field,
                                                  const GameProcFunctions *functions, void *param) {
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventFieldSubprocessTransition_Callback, sizeof(EventFieldSubprocessWork));
-    EventFieldSubprocessWork *wk = GameEvent_GetData(event);
+    EventFieldSubprocessWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->overlayId = overlayId;
-    wk->functions = functions;
-    wk->param = param;
+    work->gsys = gsys;
+    work->field = field;
+    work->overlayId = overlayId;
+    work->functions = functions;
+    work->param = param;
     return event;
 }
 
@@ -295,13 +295,13 @@ GameEvent *EventFieldSubprocessCall_Create(GameSystem *gsys, Field *field, s32 o
                                            const GameProcFunctions *functions, void *param) {
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventFieldSubprocessCall_Callback, sizeof(EventFieldSubprocessWork));
-    EventFieldSubprocessWork *wk = GameEvent_GetData(event);
+    EventFieldSubprocessWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->overlayId = overlayId;
-    wk->functions = functions;
-    wk->param = param;
+    work->gsys = gsys;
+    work->field = field;
+    work->overlayId = overlayId;
+    work->functions = functions;
+    work->param = param;
     return event;
 }
 
@@ -314,23 +314,23 @@ enum {
 
 static GameEventReturnCode EventFieldSubprocessTransitionWithCallback_Callback(GameEvent *event, u32 *state,
                                                                                void *data) {
-    EventFieldSubprocessCallbackWork *wk = data;
+    EventFieldSubprocessCallbackWork *work = data;
 
     switch (*state) {
     case EVENT_FIELD_SUBPROCESS_TRANSITION_CALLBACK_SEQUENCE_RUN_TRANSITION:
-        GameEvent_ChainNext(
-            event, EventFieldSubprocessTransition_Create(wk->gsys, wk->field, wk->overlayId, wk->functions, wk->param));
+        GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(work->gsys, work->field, work->overlayId,
+                                                                         work->functions, work->param));
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_TRANSITION_CALLBACK_SEQUENCE_CALLBACK:
-        if (wk->callback != NULL) {
-            wk->callback(wk->work);
+        if (work->callback != NULL) {
+            work->callback(work->work);
         }
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_TRANSITION_CALLBACK_SEQUENCE_FREE_WORK:
-        if (wk->work != NULL) {
-            GFL_HeapFree(wk->work);
+        if (work->work != NULL) {
+            GFL_HeapFree(work->work);
         }
         return GAMEEVENT_DONE;
     }
@@ -345,23 +345,23 @@ enum {
 };
 
 static GameEventReturnCode EventFieldSubprocessCallWithCallback_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldSubprocessCallbackWork *wk = data;
+    EventFieldSubprocessCallbackWork *work = data;
 
     switch (*state) {
     case EVENT_FIELD_SUBPROCESS_CALL_CALLBACK_SEQUENCE_RUN_SUBPROCESS:
-        GameEvent_ChainNext(
-            event, EventFieldSubprocessCall_Create(wk->gsys, wk->field, wk->overlayId, wk->functions, wk->param));
+        GameEvent_ChainNext(event, EventFieldSubprocessCall_Create(work->gsys, work->field, work->overlayId,
+                                                                   work->functions, work->param));
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_CALL_CALLBACK_SEQUENCE_CALLBACK:
-        if (wk->callback != NULL) {
-            wk->callback(wk->work);
+        if (work->callback != NULL) {
+            work->callback(work->work);
         }
         (*state)++;
         break;
     case EVENT_FIELD_SUBPROCESS_CALL_CALLBACK_SEQUENCE_FREE_WORK:
-        if (wk->work != NULL) {
-            GFL_HeapFree(wk->work);
+        if (work->work != NULL) {
+            GFL_HeapFree(work->work);
         }
         return GAMEEVENT_DONE;
     }
@@ -370,35 +370,35 @@ static GameEventReturnCode EventFieldSubprocessCallWithCallback_Callback(GameEve
 
 GameEvent *EventFieldSubprocessTransition_CreateWithCallback(GameSystem *gsys, Field *field, u32 overlayId,
                                                              const GameProcFunctions *functions, void *param,
-                                                             void (*callback)(void *work), void *work) {
+                                                             void (*callback)(void *data), void *data) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldSubprocessTransitionWithCallback_Callback,
                                         sizeof(EventFieldSubprocessCallbackWork));
-    EventFieldSubprocessCallbackWork *wk = GameEvent_GetData(event);
+    EventFieldSubprocessCallbackWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->overlayId = overlayId;
-    wk->functions = functions;
-    wk->param = param;
-    wk->callback = callback;
-    wk->work = work;
+    work->gsys = gsys;
+    work->field = field;
+    work->overlayId = overlayId;
+    work->functions = functions;
+    work->param = param;
+    work->callback = callback;
+    work->work = data;
     return event;
 }
 
 GameEvent *EventFieldSubprocessCall_CreateWithCallback(GameSystem *gsys, Field *field, s32 overlayId,
                                                        const GameProcFunctions *functions, void *param,
-                                                       void (*callback)(void *work), void *work) {
+                                                       void (*callback)(void *data), void *data) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldSubprocessCallWithCallback_Callback,
                                         sizeof(EventFieldSubprocessCallbackWork));
-    EventFieldSubprocessCallbackWork *wk = GameEvent_GetData(event);
+    EventFieldSubprocessCallbackWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->overlayId = overlayId;
-    wk->functions = functions;
-    wk->param = param;
-    wk->callback = callback;
-    wk->work = work;
+    work->gsys = gsys;
+    work->field = field;
+    work->overlayId = overlayId;
+    work->functions = functions;
+    work->param = param;
+    work->callback = callback;
+    work->work = data;
     return event;
 }
 
@@ -414,12 +414,12 @@ enum {
 
 // Switches between the party list and the summary screen until the list is done. The field is closed already.
 static GameEventReturnCode EventPokemonList_Callback(GameEvent *event, u32 *state, void *data) {
-    EventPokemonListWork *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventPokemonListWork *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case EVENT_POKEMON_LIST_SEQUENCE_OPEN_LIST:
-        GSYS_QueueProc(gsys, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, wk->param);
+        GSYS_QueueProc(gsys, OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, work->param);
         *state = EVENT_POKEMON_LIST_SEQUENCE_WAIT_LIST;
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_WAIT_LIST:
@@ -429,24 +429,24 @@ static GameEventReturnCode EventPokemonList_Callback(GameEvent *event, u32 *stat
         *state = EVENT_POKEMON_LIST_SEQUENCE_CHECK_RESULT;
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_CHECK_RESULT:
-        if (wk->param->result == 0) {
+        if (work->param->result == 0) {
             *state = EVENT_POKEMON_LIST_SEQUENCE_DONE;
-        } else if (wk->param->result == 1) {
-            wk->summaryParam->partyIndex = wk->param->index;
+        } else if (work->param->result == 1) {
+            work->summaryParam->partyIndex = work->param->index;
             *state = EVENT_POKEMON_LIST_SEQUENCE_OPEN_SUMMARY;
         } else {
             *state = EVENT_POKEMON_LIST_SEQUENCE_DONE;
         }
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_OPEN_SUMMARY:
-        GSYS_QueueProc(gsys, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, wk->summaryParam);
+        GSYS_QueueProc(gsys, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, work->summaryParam);
         *state = EVENT_POKEMON_LIST_SEQUENCE_WAIT_SUMMARY;
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_WAIT_SUMMARY:
         if (GSYS_GetProcManagerState(gsys)) {
             break;
         }
-        wk->param->index = wk->summaryParam->partyIndex;
+        work->param->index = work->summaryParam->partyIndex;
         *state = EVENT_POKEMON_LIST_SEQUENCE_OPEN_LIST;
         break;
     case EVENT_POKEMON_LIST_SEQUENCE_DONE:
@@ -458,11 +458,11 @@ static GameEventReturnCode EventPokemonList_Callback(GameEvent *event, u32 *stat
 GameEvent *EventPokemonList_Create(GameSystem *gsys, Field *field, PokemonListParam *param,
                                    PokemonStatusParam *summaryParam) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonList_Callback, sizeof(EventPokemonListWork));
-    EventPokemonListWork *wk = GameEvent_GetData(event);
+    EventPokemonListWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->param = param;
-    wk->summaryParam = summaryParam;
+    work->gsys = gsys;
+    work->field = field;
+    work->param = param;
+    work->summaryParam = summaryParam;
     return event;
 }

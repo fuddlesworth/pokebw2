@@ -9,14 +9,14 @@
 // pokedex_list_bmp.c: the windows and text of the Pokédex's list. The ROM doesn't name this file; pokedex_list_bmp.c is
 // a guess after the search screen's pokedex_search_bmp.c. The names are ours
 
-void PokedexListBmp_Init(PokedexListWork *wk);
-void PokedexListBmp_Exit(PokedexListWork *wk);
-void PokedexListBmp_Update(PokedexListWork *wk);
+void PokedexListBmp_Init(PokedexListWork *work);
+void PokedexListBmp_Exit(PokedexListWork *work);
+void PokedexListBmp_Update(PokedexListWork *work);
 // How many species the Pokédex has seen and caught
-void PokedexListBmp_PutCounts(PokedexListWork *wk);
+void PokedexListBmp_PutCounts(PokedexListWork *work);
 // How many species the search found
-void PokedexListBmp_PutSearchCount(PokedexListWork *wk);
+void PokedexListBmp_PutSearchCount(PokedexListWork *work);
 // A row of the list: the species' number and its name
-void PokedexListBmp_PrintItem(PokedexListWork *wk, PrintWindow *window, StrBuf *name, u32 number);
+void PokedexListBmp_PrintItem(PokedexListWork *work, PrintWindow *window, StrBuf *name, u32 number);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_LIST_BMP_H

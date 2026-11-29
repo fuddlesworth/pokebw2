@@ -77,27 +77,27 @@ static WifiConfig *_localcfg;
 static WihDwcWork *_localWork;
 
 WihDwcWork *WirelessScanDwc_Create(int num, HeapID heapId) {
-    WihDwcWork *work;
+    WihDwcWork *data;
 
     GFL_ASSERT(num <= _ALLBEACON_MAX);
     // clang-format off
     GFL_ASSERT(_localWork==NULL);
     // clang-format on
-    work = allocConfigDSSoftwareFeature(heapId, sizeof(WihDwcWork), "wih_dwc.c", 73);
-    work->num = num;
-    work->parseWork = allocConfigDSSoftwareFeature(heapId, DWCi_GetBssDescParseWorkSize(), "wih_dwc.c", 76);
+    data = allocConfigDSSoftwareFeature(heapId, sizeof(WihDwcWork), "wih_dwc.c", 73);
+    data->num = num;
+    data->parseWork = allocConfigDSSoftwareFeature(heapId, DWCi_GetBssDescParseWorkSize(), "wih_dwc.c", 76);
     WH_SetScanInfoCallback(scanInfoCallback);
-    _localWork = work;
-    work->config = _localcfg;
+    _localWork = data;
+    data->config = _localcfg;
     GFL_OvlLoad(OVERLAY_ID(31));
-    return work;
+    return data;
 }
 
-void WirelessScanDwc_Destroy(WihDwcWork *wk) {
+void WirelessScanDwc_Destroy(WihDwcWork *work) {
     GFL_ASSERT(_localWork);
     WH_SetScanInfoCallback(NULL);
-    GFL_NetFreeAligned32(wk->parseWork);
-    GFL_NetFreeAligned32(wk);
+    GFL_NetFreeAligned32(work->parseWork);
+    GFL_NetFreeAligned32(work);
     _localWork = NULL;
     GFL_OvlUnload(OVERLAY_ID(31));
 }
@@ -114,7 +114,7 @@ void WirelessScanDwc_Resume(void) {
     }
 }
 
-static void scanInfoCallback(const void *beacon, void *work, u16 linkLevel) {
+static void scanInfoCallback(const void *beacon, void *data, u16 linkLevel) {
     if (_localWork->num != 0 && _localWork->count < _localWork->num && _localWork->count < _ALLBEACON_MAX) {
         MI_CpuCopy8(beacon, &_localWork->bss[_localWork->count], sizeof(WMBssDesc));
         _localWork->count++;

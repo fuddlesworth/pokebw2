@@ -99,26 +99,26 @@ static void Pokestar_KeepMovieResults(PokewoodSystem *sys, GameData *gameData, P
 }
 
 static GameEventReturnCode EventPokestarSave_Callback(GameEvent *event, u32 *state, void *data) {
-    PokestarSaveEvent *wk = data;
-    PokewoodSave *save = PokestarSave_Get(wk->gameData);
+    PokestarSaveEvent *work = data;
+    PokewoodSave *save = PokestarSave_Get(work->gameData);
 
     switch (*state) {
     case STEP_KEEP_RESULTS:
-        Pokestar_KeepMovieResults(wk->sys, wk->gameData, save, wk->slot);
+        Pokestar_KeepMovieResults(work->sys, work->gameData, save, work->slot);
         allocatePokestarBlk(HEAPID_FIELD_MAP);
-        setPokestarBlk(PokestarSystem_GetPokestarBlk(wk->sys));
+        setPokestarBlk(PokestarSystem_GetPokestarBlk(work->sys));
         *state = STEP_SAVE;
     case STEP_SAVE:
-        switch (Pokestar_SaveDownloadedMovie(wk->gameData, HEAPID_FIELD_MAP, wk->slot, &wk->state)) {
+        switch (Pokestar_SaveDownloadedMovie(work->gameData, HEAPID_FIELD_MAP, work->slot, &work->state)) {
         case SAVE_RESULT_FAILED:
-            if (wk->var != NULL) {
-                *wk->var = 0;
+            if (work->var != NULL) {
+                *work->var = 0;
             }
             *state = STEP_FREE;
             break;
         case SAVE_RESULT_SUCCESS:
-            if (wk->var != NULL) {
-                *wk->var = 1;
+            if (work->var != NULL) {
+                *work->var = 1;
             }
             *state = STEP_FREE;
             break;
@@ -133,12 +133,12 @@ static GameEventReturnCode EventPokestarSave_Callback(GameEvent *event, u32 *sta
 
 GameEvent *EventPokestarSave_Create(GameSystem *gsys, u16 *var) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokestarSave_Callback, sizeof(PokestarSaveEvent));
-    PokestarSaveEvent *wk = GameEvent_GetData(event);
+    PokestarSaveEvent *work = GameEvent_GetData(event);
 
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->sys = *GameData_GetPokestarSystemPtr(wk->gameData);
-    wk->slot = PokestarSystem_GetSaveSlot(wk->sys);
-    wk->state = 0;
-    wk->var = var;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->sys = *GameData_GetPokestarSystemPtr(work->gameData);
+    work->slot = PokestarSystem_GetSaveSlot(work->sys);
+    work->state = 0;
+    work->var = var;
     return event;
 }

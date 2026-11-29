@@ -52,9 +52,9 @@ static void BattleSelect_RecvParty(int netId, int size, const void *data, void *
 static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk,
+static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *work,
                                           PokemonListParam *pokemonList);
-static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PokemonStatusParam *status);
+static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *work, PokemonStatusParam *status);
 
 static const NetCommand sBattleSelectNetCommands[] = {
     { BattleSelect_RecvParty, BattleSelect_GetPartyBuffer },
@@ -66,12 +66,12 @@ const GameProcFunctions BATTLE_SELECT_PROC_FUNCTIONS = {
     BattleSelect_Exit,
 };
 
-static void *BattleSelect_GetPartyBuffer(int netId, void *work, int size) {
-    BattleSelectWork *wk = work;
-    return wk->param.parties[netId];
+static void *BattleSelect_GetPartyBuffer(int netId, void *data, int size) {
+    BattleSelectWork *work = data;
+    return work->param.parties[netId];
 }
 
-static void BattleSelect_RecvParty(int netId, int size, const void *data, void *work, NetHandle *handle) {
+static void BattleSelect_RecvParty(int netId, int size, const void *data, void *arg, NetHandle *handle) {
     if (handle != NetHandle_GetOwn()) {
         return;
     }
@@ -80,81 +80,82 @@ static void BattleSelect_RecvParty(int netId, int size, const void *data, void *
     }
 }
 
-static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleSelectWork *wk = GFL_ProcInitSubsystem(proc, sizeof(BattleSelectWork), HEAPID_GAMEEVENT);
-    MI_CpuFill8(wk, 0, sizeof(BattleSelectWork));
-    wk->param = *(BattleSelectParam *)param;
-    wk->heapId = HEAPID_GAMEEVENT;
-    wk->procManager = CreateGameProcManager(wk->heapId);
-    NetCommand_AddTable(BATTLE_SELECT_NET_COMMAND_BASE, sBattleSelectNetCommands, NELEMS(sBattleSelectNetCommands), wk);
-    BattleSelect_SetupPokemonList(param, wk, &wk->pokemonList);
-    BattleSelect_SetupStatus(param, wk, &wk->status);
-    wk->frames = 0;
-    wk->lastVBlankCount = OS_GetVBlankCount();
-    wk->state = STEP_OPEN_LIST;
+static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleSelectWork *work = GFL_ProcInitSubsystem(proc, sizeof(BattleSelectWork), HEAPID_GAMEEVENT);
+    MI_CpuFill8(work, 0, sizeof(BattleSelectWork));
+    work->param = *(BattleSelectParam *)param;
+    work->heapId = HEAPID_GAMEEVENT;
+    work->procManager = CreateGameProcManager(work->heapId);
+    NetCommand_AddTable(BATTLE_SELECT_NET_COMMAND_BASE, sBattleSelectNetCommands, NELEMS(sBattleSelectNetCommands),
+                        work);
+    BattleSelect_SetupPokemonList(param, work, &work->pokemonList);
+    BattleSelect_SetupStatus(param, work, &work->status);
+    work->frames = 0;
+    work->lastVBlankCount = OS_GetVBlankCount();
+    work->state = STEP_OPEN_LIST;
     return TRUE;
 }
 
-static BOOL BattleSelect_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleSelectWork *wk = work;
-    NetSync_Exit((NetSyncWork *)&wk->pokemonList);
+static BOOL BattleSelect_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleSelectWork *work = data;
+    NetSync_Exit((NetSyncWork *)&work->pokemonList);
     GFL_OvlUnload(OVERLAY_ID(164));
-    FreeGameProcManager(wk->procManager);
+    FreeGameProcManager(work->procManager);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
-static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleSelectWork *wk = work;
+static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleSelectWork *work = data;
     BattleSelectParam *select = param;
     u8 i;
 
-    if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft != 0) {
+    if (work->pokemonList.timerEnabled == TRUE && work->pokemonList.timeLeft != 0) {
         u32 vblankCount = OS_GetVBlankCount();
-        wk->frames += (u8)(vblankCount - wk->lastVBlankCount);
-        wk->lastVBlankCount = vblankCount;
-        if (wk->frames > 60) {
-            wk->pokemonList.timeLeft--;
-            wk->frames -= 60;
+        work->frames += (u8)(vblankCount - work->lastVBlankCount);
+        work->lastVBlankCount = vblankCount;
+        if (work->frames > 60) {
+            work->pokemonList.timeLeft--;
+            work->frames -= 60;
         }
     }
-    NetSync_Update((NetSyncWork *)&wk->pokemonList);
+    NetSync_Update((NetSyncWork *)&work->pokemonList);
 
-    switch (wk->state) {
+    switch (work->state) {
     case STEP_OPEN_LIST:
         GFL_OvlLoad(OVERLAY_ID(165));
-        QueueGameProc(wk->procManager, OVERLAY_NONE, &PARTY_LIST_PROC_FUNCTIONS, &wk->pokemonList);
-        wk->state = STEP_LIST;
+        QueueGameProc(work->procManager, OVERLAY_NONE, &PARTY_LIST_PROC_FUNCTIONS, &work->pokemonList);
+        work->state = STEP_LIST;
         break;
     case STEP_LIST:
-        if (!GFL_ProcManagerUpdate(wk->procManager)) {
-            wk->state = STEP_LIST_DONE;
+        if (!GFL_ProcManagerUpdate(work->procManager)) {
+            work->state = STEP_LIST_DONE;
         }
         break;
     case STEP_LIST_DONE:
         GFL_OvlUnload(OVERLAY_ID(165));
-        if (wk->pokemonList.result == 1) {
-            wk->status.partyIndex = wk->pokemonList.index;
-            wk->state = STEP_OPEN_STATUS;
+        if (work->pokemonList.result == 1) {
+            work->status.partyIndex = work->pokemonList.index;
+            work->state = STEP_OPEN_STATUS;
         } else {
             select->result = 0;
-            wk->state = STEP_COPY_PICKED;
+            work->state = STEP_COPY_PICKED;
         }
         break;
     case STEP_COPY_PICKED:
         for (i = 0; i < 6; i++) {
-            if (wk->pokemonList.picked[i] != 0) {
+            if (work->pokemonList.picked[i] != 0) {
                 PokemonParty_AddPkm(select->pickedParty,
-                                    PokemonParty_GetPkm(select->party, wk->pokemonList.picked[i] - 1));
+                                    PokemonParty_GetPkm(select->party, work->pokemonList.picked[i] - 1));
             }
         }
-        wk->state = STEP_SEND;
+        work->state = STEP_SEND;
         break;
     case STEP_SEND:
         if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, BATTLE_SELECT_NET_COMMAND_BASE,
                                         PokemonParty_GetSaveDataSize(), select->pickedParty, 0, FALSE, TRUE)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 20, 0x2f);
-            wk->state = STEP_WAIT_SYNC;
+            work->state = STEP_WAIT_SYNC;
         }
         break;
     case STEP_WAIT_SYNC:
@@ -164,30 +165,30 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
         break;
     case STEP_OPEN_STATUS:
         GFL_OvlLoad(OVERLAY_PSTATUS);
-        QueueGameProc(wk->procManager, OVERLAY_NONE, &PSTATUS_PROC_FUNCTIONS, &wk->status);
-        wk->state = STEP_STATUS;
+        QueueGameProc(work->procManager, OVERLAY_NONE, &PSTATUS_PROC_FUNCTIONS, &work->status);
+        work->state = STEP_STATUS;
         break;
     case STEP_STATUS:
-        if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft == 0) {
-            wk->status.forceExit = TRUE;
+        if (work->pokemonList.timerEnabled == TRUE && work->pokemonList.timeLeft == 0) {
+            work->status.forceExit = TRUE;
         }
         if (GFL_NetErrCheck()) {
-            wk->status.forceExit = TRUE;
+            work->status.forceExit = TRUE;
         }
-        if (!GFL_ProcManagerUpdate(wk->procManager)) {
-            wk->state = STEP_STATUS_DONE;
+        if (!GFL_ProcManagerUpdate(work->procManager)) {
+            work->state = STEP_STATUS_DONE;
         }
         break;
     case STEP_STATUS_DONE:
         GFL_OvlUnload(OVERLAY_PSTATUS);
-        wk->pokemonList.index = wk->status.partyIndex;
-        wk->state = STEP_OPEN_LIST;
+        work->pokemonList.index = work->status.partyIndex;
+        work->state = STEP_OPEN_LIST;
         break;
     }
 
     // Outside the screens, a lost connection ends the selection
-    if (GFL_NetIsInitialized() && wk->state != STEP_LIST && wk->state != STEP_LIST_DONE && wk->state != STEP_STATUS &&
-        wk->state != STEP_STATUS_DONE) {
+    if (GFL_NetIsInitialized() && work->state != STEP_LIST && work->state != STEP_LIST_DONE &&
+        work->state != STEP_STATUS && work->state != STEP_STATUS_DONE) {
         if (DWCRapCommon_CheckError(1, 1)) {
             select->result = 1;
             return TRUE;
@@ -196,7 +197,7 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
     return FALSE;
 }
 
-static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk,
+static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *work,
                                           PokemonListParam *pokemonList) {
     Regulation *regulation = param->regulation;
     u8 i;
@@ -254,7 +255,7 @@ static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelect
     NetSync_Init((NetSyncWork *)pokemonList);
 }
 
-static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PokemonStatusParam *status) {
+static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *work, PokemonStatusParam *status) {
     SaveControl *save = GameData_GetSaveControl(param->gameData);
     PokeDexSave *pokedex;
 

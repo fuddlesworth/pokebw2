@@ -31,26 +31,26 @@ typedef struct {
 GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void *data) {
-    EventBattleVideo *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventBattleVideo *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
         if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-            wk->bgm = GFL_SoundBGMGetID();
+            work->bgm = GFL_SoundBGMGetID();
             GFL_SoundBGMFadeOut(6);
             (*state)++;
         }
         break;
     case STEP_CLOSE_FIELD:
-        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, wk->field));
+        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, work->field));
         *state = STEP_START_BATTLE_VIDEO;
         break;
     case STEP_START_BATTLE_VIDEO:
-        wk->param.gameData = GSYS_GetGameData(gsys);
-        wk->param.mode = wk->mode;
-        GSYS_QueueProc(gsys, OVERLAY_NONE, &BATTLE_VIDEO_PROC_FUNCTIONS, &wk->param);
+        work->param.gameData = GSYS_GetGameData(gsys);
+        work->param.mode = work->mode;
+        GSYS_QueueProc(gsys, OVERLAY_NONE, &BATTLE_VIDEO_PROC_FUNCTIONS, &work->param);
         (*state)++;
         break;
     case STEP_WAIT_BATTLE_VIDEO:
@@ -62,7 +62,7 @@ GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case STEP_OPEN_FIELD:
-        GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(work->bgm, SND_CHANNEL_MASK_ALL);
         GFL_SoundBGMFadeIn(60);
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
         (*state)++;
@@ -75,16 +75,16 @@ GameEventReturnCode EventBattleVideo_Callback(GameEvent *event, u32 *state, void
 
 GameEvent *EventBattleVideo_Create(GameSystem *gsys, Field *field, u32 mode) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleVideo_Callback, sizeof(EventBattleVideo));
-    EventBattleVideo *wk;
+    EventBattleVideo *work;
 
     if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
         GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
-    wk = GameEvent_GetData(event);
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->mode = mode;
+    work = GameEvent_GetData(event);
+    work->gsys = gsys;
+    work->field = field;
+    work->mode = mode;
     return event;
 }
 

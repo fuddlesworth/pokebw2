@@ -162,39 +162,40 @@ typedef struct {
 static BOOL PokestarCount_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PokestarCount_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PokestarCount_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void PokestarCount_InitScreen(PokestarCountWork *wk);
-static void PokestarCount_Step(PokestarCountWork *wk);
-static void PokestarCount_FreeScreen(PokestarCountWork *wk);
-static void PokestarCount_StepSequence(PokestarCountWork *wk);
-static void PokestarCount_RunSequence(PokestarCountWork *wk);
-static s16 PokestarCount_GetPosition(PokestarCountWork *wk, u32 index);
-static void PokestarCount_LoadGraphics(PokestarCountWork *wk);
-static void PokestarCount_LoadTitleGraphics(PokestarCountWork *wk, u32 graphicIdx, BOOL loadScreen);
-static void PokestarCount_CreateActors(PokestarCountWork *wk, u32 surface, const PokestarCountActorEntry *entries,
+static void PokestarCount_InitScreen(PokestarCountWork *work);
+static void PokestarCount_Step(PokestarCountWork *work);
+static void PokestarCount_FreeScreen(PokestarCountWork *work);
+static void PokestarCount_StepSequence(PokestarCountWork *work);
+static void PokestarCount_RunSequence(PokestarCountWork *work);
+static s16 PokestarCount_GetPosition(PokestarCountWork *work, u32 index);
+static void PokestarCount_LoadGraphics(PokestarCountWork *work);
+static void PokestarCount_LoadTitleGraphics(PokestarCountWork *work, u32 graphicIdx, BOOL loadScreen);
+static void PokestarCount_CreateActors(PokestarCountWork *work, u32 surface, const PokestarCountActorEntry *entries,
                                        const PokestarCountActorGroup *group);
-static void PokestarCount_LoadActorResources(PokestarCountWork *wk, u32 surface, const PokestarCountActorResource *res);
-static void PokestarCount_InitActors(PokestarCountWork *wk);
-static void PokestarCount_FreeActors(PokestarCountWork *wk);
-static void PokestarCount_PlayAnim(PokestarCountWork *wk, int isSub, int index, u32 sequence);
-static void PokestarCount_SetActorVisible(PokestarCountWork *wk, int isSub, int index, BOOL visible);
-static BOOL PokestarCount_IsActorAnimating(PokestarCountWork *wk, int isSub, int index);
-static BOOL PokestarCount_PlayLeader(PokestarCountWork *wk);
-static void PokestarCount_ScrollBG(PokestarCountWork *wk, u32 scene);
-static void PokestarCount_SetScene(PokestarCountWork *wk, u32 scene);
-static void PokestarCount_InitPaletteFade(PokestarCountWork *wk);
-static void PokestarCount_FreePaletteFade(PokestarCountWork *wk);
-static void PokestarCount_StartFade(PokestarCountWork *wk, BOOL fadeIn);
-static BOOL PokestarCount_IsFading(PokestarCountWork *wk);
-static void PokestarCount_SetTimer(PokestarCountWork *wk, u32 index, s32 frames);
-static s32 PokestarCount_TickTimer(PokestarCountWork *wk, u32 index);
-static void PokestarCount_InitWindows(PokestarCountWork *wk);
-static void PokestarCount_FreeWindows(PokestarCountWork *wk);
-static void PokestarCount_UpdateText(PokestarCountWork *wk);
-static void PokestarCount_PrintText(PokestarCountWork *wk, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
+static void PokestarCount_LoadActorResources(PokestarCountWork *work, u32 surface,
+                                             const PokestarCountActorResource *res);
+static void PokestarCount_InitActors(PokestarCountWork *work);
+static void PokestarCount_FreeActors(PokestarCountWork *work);
+static void PokestarCount_PlayAnim(PokestarCountWork *work, int isSub, int index, u32 sequence);
+static void PokestarCount_SetActorVisible(PokestarCountWork *work, int isSub, int index, BOOL visible);
+static BOOL PokestarCount_IsActorAnimating(PokestarCountWork *work, int isSub, int index);
+static BOOL PokestarCount_PlayLeader(PokestarCountWork *work);
+static void PokestarCount_ScrollBG(PokestarCountWork *work, u32 scene);
+static void PokestarCount_SetScene(PokestarCountWork *work, u32 scene);
+static void PokestarCount_InitPaletteFade(PokestarCountWork *work);
+static void PokestarCount_FreePaletteFade(PokestarCountWork *work);
+static void PokestarCount_StartFade(PokestarCountWork *work, BOOL fadeIn);
+static BOOL PokestarCount_IsFading(PokestarCountWork *work);
+static void PokestarCount_SetTimer(PokestarCountWork *work, u32 index, s32 frames);
+static s32 PokestarCount_TickTimer(PokestarCountWork *work, u32 index);
+static void PokestarCount_InitWindows(PokestarCountWork *work);
+static void PokestarCount_FreeWindows(PokestarCountWork *work);
+static void PokestarCount_UpdateText(PokestarCountWork *work);
+static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
                                     u32 align, u16 color);
 static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align);
-static void PokestarCount_PrintTitle(PokestarCountWork *wk);
-static u32 PokestarCount_GetTitleGraphicIdx(PokestarCountWork *wk);
+static void PokestarCount_PrintTitle(PokestarCountWork *work);
+static u32 PokestarCount_GetTitleGraphicIdx(PokestarCountWork *work);
 
 // The message of the first movie's title, which the others follow
 static const u32 sPokestarCountTitleMessageBase[1] = { PokewoodLines_Text_BrycenMan };
@@ -320,58 +321,58 @@ static const s16 sPokestarCountTaglines[41][2] = {
     { PokewoodLines_Text_MidlifeManJusticeVs, PokewoodLines_Text_MidlifeManJusticeVs_2 },
 };
 
-static BOOL PokestarCount_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PokestarCountWork *wk;
+static BOOL PokestarCount_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    PokestarCountWork *work;
 
     GFL_OvlLoad(OVERLAY_ID(139));
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKESTAR_COUNT, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PokestarCountWork), HEAPID_POKESTAR_COUNT);
-    MI_CpuFill8(wk, 0, sizeof(PokestarCountWork));
-    wk->heapId = HEAPID_POKESTAR_COUNT;
-    wk->param = param;
-    wk->graphic = PokestarCountGraphic_Create(1, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    PokestarCount_InitScreen(wk);
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(PokestarCountWork), HEAPID_POKESTAR_COUNT);
+    MI_CpuFill8(work, 0, sizeof(PokestarCountWork));
+    work->heapId = HEAPID_POKESTAR_COUNT;
+    work->param = param;
+    work->graphic = PokestarCountGraphic_Create(1, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    PokestarCount_InitScreen(work);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
     return TRUE;
 }
 
-static BOOL PokestarCount_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PokestarCountWork *wk = work;
+static BOOL PokestarCount_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    PokestarCountWork *work = data;
     HeapID heapId;
 
-    if (!PrintQueue_IsEmpty(wk->printQueue)) {
+    if (!PrintQueue_IsEmpty(work->printQueue)) {
         return FALSE;
     }
-    PokestarCount_FreeScreen(wk);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    PokestarCountGraphic_Free(wk->graphic);
-    heapId = wk->heapId;
+    PokestarCount_FreeScreen(work);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    PokestarCountGraphic_Free(work->graphic);
+    heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
     GFL_OvlUnload(OVERLAY_ID(139));
     return TRUE;
 }
 
-static BOOL PokestarCount_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PokestarCountWork *wk = work;
+static BOOL PokestarCount_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    PokestarCountWork *work = data;
 
     switch (*state) {
     case MAIN_WAIT_WIPE_IN:
         if (GFL_WipeIsFinished()) {
             (*state)++;
-            wk->flags |= FLAG_WIPE_IN_DONE;
+            work->flags |= FLAG_WIPE_IN_DONE;
         }
         break;
     case MAIN_RUN:
-        if (wk->step == STEP_END) {
+        if (work->step == STEP_END) {
             (*state)++;
         }
         break;
     case MAIN_WIPE_OUT:
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, work->heapId);
         (*state)++;
         break;
     case MAIN_WAIT_WIPE_OUT:
@@ -380,151 +381,151 @@ static BOOL PokestarCount_Main(GameProc *proc, u32 *state, void *param, void *wo
         }
         break;
     }
-    PokestarCount_Step(wk);
-    PokestarCount_UpdateText(wk);
-    PokestarCountGraphic_Update(wk->graphic);
-    PokestarCountGraphic_Unused1(wk->graphic);
-    PokestarCountGraphic_Unused2(wk->graphic);
+    PokestarCount_Step(work);
+    PokestarCount_UpdateText(work);
+    PokestarCountGraphic_Update(work->graphic);
+    PokestarCountGraphic_Unused1(work->graphic);
+    PokestarCountGraphic_Unused2(work->graphic);
     return FALSE;
 }
 
-static void PokestarCount_InitScreen(PokestarCountWork *wk) {
+static void PokestarCount_InitScreen(PokestarCountWork *work) {
     int i;
 
-    wk->step = STEP_START;
-    wk->scene = 0;
-    wk->flags = 0;
+    work->step = STEP_START;
+    work->scene = 0;
+    work->flags = 0;
     for (i = 0; i < TIMER_COUNT; i++) {
-        wk->timers[i] = 0;
+        work->timers[i] = 0;
     }
-    wk->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD_COUNT, 34, wk->heapId);
-    wk->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
-    wk->msgData[1] = NULL;
-    PokestarCount_LoadGraphics(wk);
-    PokestarCount_LoadTitleGraphics(wk, PokestarCount_GetTitleGraphicIdx(wk), FALSE);
-    PokestarCount_InitWindows(wk);
-    PokestarCount_InitActors(wk);
-    PokestarCount_InitPaletteFade(wk);
+    work->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD_COUNT, 34, work->heapId);
+    work->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->heapId);
+    work->msgData[1] = NULL;
+    PokestarCount_LoadGraphics(work);
+    PokestarCount_LoadTitleGraphics(work, PokestarCount_GetTitleGraphicIdx(work), FALSE);
+    PokestarCount_InitWindows(work);
+    PokestarCount_InitActors(work);
+    PokestarCount_InitPaletteFade(work);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0x3f, 8, 6);
     GFL_BGSystemSetBGEnabled(1, FALSE);
 }
 
-static void PokestarCount_Step(PokestarCountWork *wk) {
-    PokestarCount_StepSequence(wk);
+static void PokestarCount_Step(PokestarCountWork *work) {
+    PokestarCount_StepSequence(work);
 }
 
-static void PokestarCount_FreeScreen(PokestarCountWork *wk) {
+static void PokestarCount_FreeScreen(PokestarCountWork *work) {
     int i;
 
-    GFL_HeapFree(wk->positions);
-    PokestarCount_FreeWindows(wk);
+    GFL_HeapFree(work->positions);
+    PokestarCount_FreeWindows(work);
     for (i = 0; i < 2; i++) {
-        if (wk->msgData[i] != NULL) {
-            GFL_MessageDataFree(wk->msgData[i]);
-            wk->msgData[i] = NULL;
+        if (work->msgData[i] != NULL) {
+            GFL_MessageDataFree(work->msgData[i]);
+            work->msgData[i] = NULL;
         }
     }
-    PokestarCount_FreeActors(wk);
-    PokestarCount_FreePaletteFade(wk);
+    PokestarCount_FreeActors(work);
+    PokestarCount_FreePaletteFade(work);
 }
 
-static void PokestarCount_StepSequence(PokestarCountWork *wk) {
-    PokestarCount_RunSequence(wk);
+static void PokestarCount_StepSequence(PokestarCountWork *work) {
+    PokestarCount_RunSequence(work);
 }
 
-static void PokestarCount_RunSequence(PokestarCountWork *wk) {
-    switch (wk->step) {
+static void PokestarCount_RunSequence(PokestarCountWork *work) {
+    switch (work->step) {
     case STEP_START:
-        wk->step = STEP_WAIT_WIPE;
+        work->step = STEP_WAIT_WIPE;
         break;
     case STEP_WAIT_WIPE:
-        if (wk->flags & FLAG_WIPE_IN_DONE) {
-            wk->step = STEP_PLAY_LEADER;
-            PokestarCount_PlayAnim(wk, FALSE, 0, 0);
+        if (work->flags & FLAG_WIPE_IN_DONE) {
+            work->step = STEP_PLAY_LEADER;
+            PokestarCount_PlayAnim(work, FALSE, 0, 0);
             GFL_SoundSEPlay(SEQ_SE_SW_PKWOOD_01);
         }
         break;
     case STEP_PLAY_LEADER:
-        if (PokestarCount_PlayLeader(wk)) {
+        if (PokestarCount_PlayLeader(work)) {
             break;
         }
-        PokestarCount_SetScene(wk, SCENE_LEADER);
-        wk->step = STEP_SHOW_COUNT;
+        PokestarCount_SetScene(work, SCENE_LEADER);
+        work->step = STEP_SHOW_COUNT;
         break;
     case STEP_SHOW_COUNT:
-        PokestarCount_SetScene(wk, SCENE_COUNT);
-        PokestarCount_SetTimer(wk, 0, 60);
-        wk->step = STEP_WAIT_COUNT;
+        PokestarCount_SetScene(work, SCENE_COUNT);
+        PokestarCount_SetTimer(work, 0, 60);
+        work->step = STEP_WAIT_COUNT;
         break;
     case STEP_WAIT_COUNT:
-        if (PokestarCount_TickTimer(wk, 0) != 0) {
+        if (PokestarCount_TickTimer(work, 0) != 0) {
             break;
         }
-        PokestarCount_StartFade(wk, FALSE);
-        wk->step = STEP_SHOW_NUMBERS;
+        PokestarCount_StartFade(work, FALSE);
+        work->step = STEP_SHOW_NUMBERS;
         break;
     case STEP_SHOW_NUMBERS:
-        PokestarCount_SetScene(wk, SCENE_NUMBERS);
-        PokestarCount_SetTimer(wk, 1, 180);
-        wk->step = STEP_WAIT_NUMBERS;
+        PokestarCount_SetScene(work, SCENE_NUMBERS);
+        PokestarCount_SetTimer(work, 1, 180);
+        work->step = STEP_WAIT_NUMBERS;
         GFL_SoundSEPlay(SEQ_SE_SW_PKWOOD_02);
         break;
     case STEP_WAIT_NUMBERS:
-        if (PokestarCount_TickTimer(wk, 1) != 0) {
+        if (PokestarCount_TickTimer(work, 1) != 0) {
             break;
         }
-        if (PokestarCount_IsFading(wk)) {
+        if (PokestarCount_IsFading(work)) {
             break;
         }
-        PokestarCount_StartFade(wk, TRUE);
-        wk->step = STEP_WAIT_NUMBERS_FADE;
+        PokestarCount_StartFade(work, TRUE);
+        work->step = STEP_WAIT_NUMBERS_FADE;
         break;
     case STEP_WAIT_NUMBERS_FADE:
-        if (PokestarCount_IsFading(wk)) {
+        if (PokestarCount_IsFading(work)) {
             break;
         }
-        wk->step = STEP_WAIT_BLANK;
+        work->step = STEP_WAIT_BLANK;
         GFL_BGSystemSetBGEnabled(1, FALSE);
         GFL_BGSystemSetBGEnabled(3, FALSE);
         GFL_BGSystemSetBGEnabled(2, FALSE);
-        PokestarCount_SetActorVisible(wk, TRUE, 0, FALSE);
-        PokestarCount_SetActorVisible(wk, TRUE, 1, FALSE);
-        PokestarCount_SetActorVisible(wk, TRUE, 2, FALSE);
-        PokestarCount_SetActorVisible(wk, TRUE, 3, FALSE);
-        PokestarCount_SetActorVisible(wk, TRUE, 4, FALSE);
-        PokestarCount_SetActorVisible(wk, TRUE, 5, FALSE);
-        PokestarCount_SetTimer(wk, 2, 60);
+        PokestarCount_SetActorVisible(work, TRUE, 0, FALSE);
+        PokestarCount_SetActorVisible(work, TRUE, 1, FALSE);
+        PokestarCount_SetActorVisible(work, TRUE, 2, FALSE);
+        PokestarCount_SetActorVisible(work, TRUE, 3, FALSE);
+        PokestarCount_SetActorVisible(work, TRUE, 4, FALSE);
+        PokestarCount_SetActorVisible(work, TRUE, 5, FALSE);
+        PokestarCount_SetTimer(work, 2, 60);
         break;
     case STEP_WAIT_BLANK:
-        if (PokestarCount_TickTimer(wk, 2) != 0) {
+        if (PokestarCount_TickTimer(work, 2) != 0) {
             break;
         }
-        PokestarCount_LoadTitleGraphics(wk, PokestarCount_GetTitleGraphicIdx(wk), TRUE);
-        PokestarCount_PrintTitle(wk);
+        PokestarCount_LoadTitleGraphics(work, PokestarCount_GetTitleGraphicIdx(work), TRUE);
+        PokestarCount_PrintTitle(work);
         GFL_BGSystemSetBGEnabled(1, TRUE);
         GFL_BGSystemSetBGEnabled(3, TRUE);
-        PokestarCount_StartFade(wk, FALSE);
-        wk->step = STEP_WAIT_TITLE_FADE_IN;
+        PokestarCount_StartFade(work, FALSE);
+        work->step = STEP_WAIT_TITLE_FADE_IN;
         break;
     case STEP_WAIT_TITLE_FADE_IN:
-        if (PokestarCount_IsFading(wk)) {
+        if (PokestarCount_IsFading(work)) {
             break;
         }
-        wk->step = STEP_WAIT_TITLE;
-        PokestarCount_SetTimer(wk, 2, 180);
+        work->step = STEP_WAIT_TITLE;
+        PokestarCount_SetTimer(work, 2, 180);
         break;
     case STEP_WAIT_TITLE:
-        if (PokestarCount_TickTimer(wk, 2) != 0) {
+        if (PokestarCount_TickTimer(work, 2) != 0) {
             break;
         }
-        PokestarCount_StartFade(wk, TRUE);
-        wk->step = STEP_WAIT_TITLE_FADE_OUT;
+        PokestarCount_StartFade(work, TRUE);
+        work->step = STEP_WAIT_TITLE_FADE_OUT;
         break;
     case STEP_WAIT_TITLE_FADE_OUT:
-        if (PokestarCount_IsFading(wk)) {
+        if (PokestarCount_IsFading(work)) {
             break;
         }
-        wk->step = STEP_END;
+        work->step = STEP_END;
         break;
     case STEP_END:
         break;
@@ -532,18 +533,18 @@ static void PokestarCount_RunSequence(PokestarCountWork *wk) {
 }
 
 // The x or the y of a position that the opening's file holds, or 0 past its three positions
-static s16 PokestarCount_GetPosition(PokestarCountWork *wk, u32 index) {
+static s16 PokestarCount_GetPosition(PokestarCountWork *work, u32 index) {
     if (index >= 6) {
         return 0;
     }
-    return wk->positions[index];
+    return work->positions[index];
 }
 
-static void PokestarCount_LoadGraphics(PokestarCountWork *wk) {
+static void PokestarCount_LoadGraphics(PokestarCountWork *work) {
     const PokestarCountLoad *palette = sPokestarCountPaletteLoads;
     const PokestarCountLoad *chars = sPokestarCountCharLoads;
     const PokestarCountLoad *screen = sPokestarCountScreenLoads;
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, work->heapId);
     int i;
 
     for (i = 0; i < LOAD_COUNT_MAX; i++, palette++) {
@@ -551,20 +552,20 @@ static void PokestarCount_LoadGraphics(PokestarCountWork *wk) {
             break;
         }
         GFL_G2DIOLoadArcNCLRDefault(arc, palette->fileId, palette->target, palette->offset << 5, palette->extra << 5,
-                                    wk->heapId);
+                                    work->heapId);
     }
     for (i = 0; i < LOAD_COUNT_MAX; i++, chars++) {
         if (chars->target == TABLE_END) {
             break;
         }
-        GFL_BGSystemLoadArcNCGRStatic(arc, chars->fileId, chars->target, chars->offset, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, chars->fileId, chars->target, chars->offset, 0, FALSE, work->heapId);
     }
     for (i = 0; i < LOAD_COUNT_MAX; i++, screen++) {
         if (screen->target == TABLE_END) {
             break;
         }
         loadBGScreenToVramByFileNoReserveNegAlign(arc, screen->fileId, screen->target, screen->offset, 0, FALSE,
-                                                  wk->heapId);
+                                                  work->heapId);
         if (screen->extra != 0) {
             u16 *screenBuf = GFL_BGSystemIsScriptHeapExists(screen->target);
             int row;
@@ -582,22 +583,22 @@ static void PokestarCount_LoadGraphics(PokestarCountWork *wk) {
     GFL_BGSystemResetStdPalette(0, 0);
 }
 
-static void PokestarCount_LoadTitleGraphics(PokestarCountWork *wk, u32 graphicIdx, BOOL loadScreen) {
+static void PokestarCount_LoadTitleGraphics(PokestarCountWork *work, u32 graphicIdx, BOOL loadScreen) {
     const PokestarCountLoad *palette = sPokestarCountTitlePalettes;
     const PokestarCountLoad *chars = sPokestarCountTitleChars;
     const PokestarCountLoad *screen = sPokestarCountTitleScreens;
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, work->heapId);
 
     if (!loadScreen) {
         palette += graphicIdx;
         GFL_G2DIOLoadArcNCLRDefault(arc, palette->fileId, palette->target, palette->offset << 5, palette->extra << 5,
-                                    wk->heapId);
+                                    work->heapId);
     } else {
         chars += graphicIdx;
-        GFL_BGSystemLoadArcNCGRStatic(arc, chars->fileId, chars->target, chars->offset, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, chars->fileId, chars->target, chars->offset, 0, FALSE, work->heapId);
         screen += graphicIdx;
         loadBGScreenToVramByFileNoReserveNegAlign(arc, screen->fileId, screen->target, screen->offset, 0, FALSE,
-                                                  wk->heapId);
+                                                  work->heapId);
         if (screen->extra != 0) {
             u16 *screenBuf = GFL_BGSystemIsScriptHeapExists(screen->target);
             int row;
@@ -615,10 +616,10 @@ static void PokestarCount_LoadTitleGraphics(PokestarCountWork *wk, u32 graphicId
     GFL_BGSystemResetStdPalette(0, 0);
 }
 
-static void PokestarCount_CreateActors(PokestarCountWork *wk, u32 surface, const PokestarCountActorEntry *entries,
+static void PokestarCount_CreateActors(PokestarCountWork *work, u32 surface, const PokestarCountActorEntry *entries,
                                        const PokestarCountActorGroup *group) {
     int i;
-    CellActorUnit *unit = PokestarCountGraphic_GetCellActorUnit(wk->graphic);
+    CellActorUnit *unit = PokestarCountGraphic_GetCellActorUnit(work->graphic);
     CellActorSetup setup;
     CellActor **actors;
     s16 count;
@@ -634,9 +635,9 @@ static void PokestarCount_CreateActors(PokestarCountWork *wk, u32 surface, const
     cellSlot = group->cellSlot;
     count = group->count;
     if (isSub == 0) {
-        actors = wk->mainActors;
+        actors = work->mainActors;
     } else {
-        actors = wk->subActors;
+        actors = work->subActors;
     }
     for (i = 0; i < count; entries++, i++) {
         u32 positionIdx;
@@ -649,15 +650,15 @@ static void PokestarCount_CreateActors(PokestarCountWork *wk, u32 surface, const
             break;
         }
         positionIdx = entries->positionIdx * 2;
-        x = PokestarCount_GetPosition(wk, positionIdx);
-        y = PokestarCount_GetPosition(wk, positionIdx + 1);
+        x = PokestarCount_GetPosition(work, positionIdx);
+        y = PokestarCount_GetPosition(work, positionIdx + 1);
         setup.x = x;
         setup.y = y;
         setup.sequence = entries->sequence;
         setup.priority = entries->priority;
         setup.bgPriority = entries->bgPriority;
-        actors[i] = CellActor_Create(unit, wk->resources[charsSlot], wk->resources[paletteSlot],
-                                     wk->resources[cellSlot], &setup, surface, wk->heapId);
+        actors[i] = CellActor_Create(unit, work->resources[charsSlot], work->resources[paletteSlot],
+                                     work->resources[cellSlot], &setup, surface, work->heapId);
         visible = FALSE;
         if (entries->visible == 1) {
             visible = TRUE;
@@ -677,81 +678,81 @@ static void PokestarCount_CreateActors(PokestarCountWork *wk, u32 surface, const
     }
 }
 
-static void PokestarCount_LoadActorResources(PokestarCountWork *wk, u32 surface,
+static void PokestarCount_LoadActorResources(PokestarCountWork *work, u32 surface,
                                              const PokestarCountActorResource *res) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PKWD_COUNT, work->heapId);
 
-    PokestarCountGraphic_GetCellActorUnit(wk->graphic);
-    wk->resources[res->paletteSlot] = CellActorSystem_LoadPlttRange(
-        arc, res->paletteFile, surface, res->paletteOffset << 5, 0, res->paletteCount, wk->heapId);
-    wk->resources[res->charsSlot] = CellActorSystem_LoadChars(arc, res->charsFile, FALSE, surface, wk->heapId);
-    wk->resources[res->cellSlot] = CellActorSystem_LoadCellAnims(arc, res->cellFile, res->animFile, wk->heapId);
+    PokestarCountGraphic_GetCellActorUnit(work->graphic);
+    work->resources[res->paletteSlot] = CellActorSystem_LoadPlttRange(
+        arc, res->paletteFile, surface, res->paletteOffset << 5, 0, res->paletteCount, work->heapId);
+    work->resources[res->charsSlot] = CellActorSystem_LoadChars(arc, res->charsFile, FALSE, surface, work->heapId);
+    work->resources[res->cellSlot] = CellActorSystem_LoadCellAnims(arc, res->cellFile, res->animFile, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void PokestarCount_InitActors(PokestarCountWork *wk) {
-    PokestarCountGraphic_GetCellActorUnit(wk->graphic);
-    PokestarCount_LoadActorResources(wk, 0, &sPokestarCountActorResource0);
-    PokestarCount_LoadActorResources(wk, 0, &sPokestarCountActorResource1);
-    PokestarCount_CreateActors(wk, 0, sPokestarCountMainActors, &sPokestarCountMainActorGroup);
-    PokestarCount_CreateActors(wk, 0, sPokestarCountSubActors, &sPokestarCountSubActorGroup);
-    CellActor_SetObjMode(wk->mainActors[0], 1);
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
+static void PokestarCount_InitActors(PokestarCountWork *work) {
+    PokestarCountGraphic_GetCellActorUnit(work->graphic);
+    PokestarCount_LoadActorResources(work, 0, &sPokestarCountActorResource0);
+    PokestarCount_LoadActorResources(work, 0, &sPokestarCountActorResource1);
+    PokestarCount_CreateActors(work, 0, sPokestarCountMainActors, &sPokestarCountMainActorGroup);
+    PokestarCount_CreateActors(work, 0, sPokestarCountSubActors, &sPokestarCountSubActorGroup);
+    CellActor_SetObjMode(work->mainActors[0], 1);
+    GFL_NetSetIconScreen(FALSE, work->heapId);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void PokestarCount_FreeActors(PokestarCountWork *wk) {
+static void PokestarCount_FreeActors(PokestarCountWork *work) {
     int i;
 
-    CellActor_Delete(wk->mainActors[0]);
+    CellActor_Delete(work->mainActors[0]);
     for (i = 0; i < SUB_ACTOR_COUNT; i++) {
-        CellActor_Delete(wk->subActors[i]);
+        CellActor_Delete(work->subActors[i]);
     }
-    CellActorSystem_FreePltt(wk->resources[0]);
-    CellActorSystem_FreeChars(wk->resources[1]);
-    CellActorSystem_FreeCellAnims(wk->resources[2]);
-    CellActorSystem_FreePltt(wk->resources[3]);
-    CellActorSystem_FreeChars(wk->resources[4]);
-    CellActorSystem_FreeCellAnims(wk->resources[5]);
+    CellActorSystem_FreePltt(work->resources[0]);
+    CellActorSystem_FreeChars(work->resources[1]);
+    CellActorSystem_FreeCellAnims(work->resources[2]);
+    CellActorSystem_FreePltt(work->resources[3]);
+    CellActorSystem_FreeChars(work->resources[4]);
+    CellActorSystem_FreeCellAnims(work->resources[5]);
 }
 
-static void PokestarCount_PlayAnim(PokestarCountWork *wk, int isSub, int index, u32 sequence) {
+static void PokestarCount_PlayAnim(PokestarCountWork *work, int isSub, int index, u32 sequence) {
     if (isSub == 0) {
         if (index < MAIN_ACTOR_COUNT) {
-            CellActor_SetSequence(wk->mainActors[index], (u16)sequence);
-            CellActor_SetAutoAnim(wk->mainActors[index], TRUE);
+            CellActor_SetSequence(work->mainActors[index], (u16)sequence);
+            CellActor_SetAutoAnim(work->mainActors[index], TRUE);
         }
     } else if (index < SUB_ACTOR_COUNT) {
-        CellActor_SetSequence(wk->subActors[index], (u16)sequence);
-        CellActor_SetAutoAnim(wk->subActors[index], TRUE);
+        CellActor_SetSequence(work->subActors[index], (u16)sequence);
+        CellActor_SetAutoAnim(work->subActors[index], TRUE);
     }
 }
 
-static void PokestarCount_SetActorVisible(PokestarCountWork *wk, int isSub, int index, BOOL visible) {
+static void PokestarCount_SetActorVisible(PokestarCountWork *work, int isSub, int index, BOOL visible) {
     if (isSub == 0) {
         if (index < MAIN_ACTOR_COUNT) {
-            CellActor_SetVisible(wk->mainActors[index], visible);
+            CellActor_SetVisible(work->mainActors[index], visible);
         }
     } else if (index < SUB_ACTOR_COUNT) {
-        CellActor_SetVisible(wk->subActors[index], visible);
+        CellActor_SetVisible(work->subActors[index], visible);
     }
 }
 
-static BOOL PokestarCount_IsActorAnimating(PokestarCountWork *wk, int isSub, int index) {
+static BOOL PokestarCount_IsActorAnimating(PokestarCountWork *work, int isSub, int index) {
     BOOL result = TRUE;
 
     if (isSub == 0) {
         if (index >= MAIN_ACTOR_COUNT) {
             return FALSE;
         }
-        if (!CellActor_IsAnimActive(wk->mainActors[index])) {
+        if (!CellActor_IsAnimActive(work->mainActors[index])) {
             result = FALSE;
         }
     } else {
         if (index >= SUB_ACTOR_COUNT) {
             return FALSE;
         }
-        if (!CellActor_IsAnimActive(wk->subActors[index])) {
+        if (!CellActor_IsAnimActive(work->subActors[index])) {
             result = FALSE;
         }
     }
@@ -759,73 +760,73 @@ static BOOL PokestarCount_IsActorAnimating(PokestarCountWork *wk, int isSub, int
 }
 
 // Runs the leader's animation, which has three parts. Returns whether it is still running
-static BOOL PokestarCount_PlayLeader(PokestarCountWork *wk) {
+static BOOL PokestarCount_PlayLeader(PokestarCountWork *work) {
     BOOL running = TRUE;
 
-    if (!PokestarCount_IsActorAnimating(wk, FALSE, 0)) {
-        PokestarCount_PlayAnim(wk, FALSE, 0, 0);
-        wk->scene++;
-        if (wk->scene > 2) {
-            wk->scene = 2;
-            wk->flags |= FLAG_LEADER_DONE;
+    if (!PokestarCount_IsActorAnimating(work, FALSE, 0)) {
+        PokestarCount_PlayAnim(work, FALSE, 0, 0);
+        work->scene++;
+        if (work->scene > 2) {
+            work->scene = 2;
+            work->flags |= FLAG_LEADER_DONE;
             running = FALSE;
         }
-        PokestarCount_ScrollBG(wk, wk->scene);
+        PokestarCount_ScrollBG(work, work->scene);
     }
     return running;
 }
 
-static void PokestarCount_ScrollBG(PokestarCountWork *wk, u32 scene) {
+static void PokestarCount_ScrollBG(PokestarCountWork *work, u32 scene) {
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, sPokestarCountSceneScrolls[scene].x);
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_Y, sPokestarCountSceneScrolls[scene].y);
 }
 
-static void PokestarCount_SetScene(PokestarCountWork *wk, u32 scene) {
+static void PokestarCount_SetScene(PokestarCountWork *work, u32 scene) {
     if (scene == SCENE_LEADER) {
         CellActorPosition pos;
 
-        PokestarCount_SetActorVisible(wk, FALSE, 0, FALSE);
-        CellActor_GetSurfacePosition(wk->mainActors[0], &pos, 0);
+        PokestarCount_SetActorVisible(work, FALSE, 0, FALSE);
+        CellActor_GetSurfacePosition(work->mainActors[0], &pos, 0);
         pos.y = 256;
-        CellActor_SetSurfacePosition(wk->mainActors[0], &pos, 0);
+        CellActor_SetSurfacePosition(work->mainActors[0], &pos, 0);
     } else if (scene == SCENE_COUNT) {
         GFL_BGSystemSetBGEnabled(3, FALSE);
         GFL_BGSystemSetBGEnabled(2, FALSE);
     } else {
         GFL_BGSystemSetBGEnabled(1, TRUE);
-        PokestarCount_SetActorVisible(wk, TRUE, 0, TRUE);
-        PokestarCount_SetActorVisible(wk, TRUE, 1, TRUE);
-        PokestarCount_SetActorVisible(wk, TRUE, 2, TRUE);
-        PokestarCount_SetActorVisible(wk, TRUE, 3, TRUE);
-        PokestarCount_SetActorVisible(wk, TRUE, 4, TRUE);
-        PokestarCount_SetActorVisible(wk, TRUE, 5, TRUE);
-        PokestarCount_PlayAnim(wk, TRUE, 0, 0);
-        PokestarCount_PlayAnim(wk, TRUE, 1, 1);
-        PokestarCount_PlayAnim(wk, TRUE, 2, 2);
-        PokestarCount_PlayAnim(wk, TRUE, 3, 3);
-        PokestarCount_PlayAnim(wk, TRUE, 4, 4);
-        PokestarCount_PlayAnim(wk, TRUE, 5, 5);
+        PokestarCount_SetActorVisible(work, TRUE, 0, TRUE);
+        PokestarCount_SetActorVisible(work, TRUE, 1, TRUE);
+        PokestarCount_SetActorVisible(work, TRUE, 2, TRUE);
+        PokestarCount_SetActorVisible(work, TRUE, 3, TRUE);
+        PokestarCount_SetActorVisible(work, TRUE, 4, TRUE);
+        PokestarCount_SetActorVisible(work, TRUE, 5, TRUE);
+        PokestarCount_PlayAnim(work, TRUE, 0, 0);
+        PokestarCount_PlayAnim(work, TRUE, 1, 1);
+        PokestarCount_PlayAnim(work, TRUE, 2, 2);
+        PokestarCount_PlayAnim(work, TRUE, 3, 3);
+        PokestarCount_PlayAnim(work, TRUE, 4, 4);
+        PokestarCount_PlayAnim(work, TRUE, 5, 5);
     }
 }
 
-static void PokestarCount_InitPaletteFade(PokestarCountWork *wk) {
-    PaletteFade *fade = PokestarCountGraphic_GetPaletteFade(wk->graphic);
+static void PokestarCount_InitPaletteFade(PokestarCountWork *work) {
+    PaletteFade *fade = PokestarCountGraphic_GetPaletteFade(work->graphic);
 
-    PaletteFade_AllocBuffer(fade, 0, 0x180, wk->heapId);
-    PaletteFade_AllocBuffer(fade, 2, 0x180, wk->heapId);
+    PaletteFade_AllocBuffer(fade, 0, 0x180, work->heapId);
+    PaletteFade_AllocBuffer(fade, 2, 0x180, work->heapId);
     PaletteFade_LoadFromVRAM(fade, 0, 0, 0x180);
     PaletteFade_LoadFromVRAM(fade, 2, 0, 0x180);
 }
 
-static void PokestarCount_FreePaletteFade(PokestarCountWork *wk) {
-    PaletteFade *fade = PokestarCountGraphic_GetPaletteFade(wk->graphic);
+static void PokestarCount_FreePaletteFade(PokestarCountWork *work) {
+    PaletteFade *fade = PokestarCountGraphic_GetPaletteFade(work->graphic);
 
     PaletteFade_FreeBuffer(fade, 0);
     PaletteFade_FreeBuffer(fade, 2);
 }
 
-static void PokestarCount_StartFade(PokestarCountWork *wk, BOOL fadeIn) {
-    PaletteFade *fade = PokestarCountGraphic_GetPaletteFade(wk->graphic);
+static void PokestarCount_StartFade(PokestarCountWork *work, BOOL fadeIn) {
+    PaletteFade *fade = PokestarCountGraphic_GetPaletteFade(work->graphic);
     u8 start;
     u8 end;
     s8 delay;
@@ -843,28 +844,28 @@ static void PokestarCount_StartFade(PokestarCountWork *wk, BOOL fadeIn) {
     PaletteFade_StartFade(fade, 4, 0xfff, delay, start, end, 0, GFL_VBlankGetTCBManager());
 }
 
-static BOOL PokestarCount_IsFading(PokestarCountWork *wk) {
+static BOOL PokestarCount_IsFading(PokestarCountWork *work) {
     BOOL fading = TRUE;
 
-    if (PaletteFade_GetActiveMask(PokestarCountGraphic_GetPaletteFade(wk->graphic)) == 0) {
+    if (PaletteFade_GetActiveMask(PokestarCountGraphic_GetPaletteFade(work->graphic)) == 0) {
         fading = FALSE;
     }
     return fading;
 }
 
-static void PokestarCount_SetTimer(PokestarCountWork *wk, u32 index, s32 frames) {
-    wk->timers[index] = frames;
+static void PokestarCount_SetTimer(PokestarCountWork *work, u32 index, s32 frames) {
+    work->timers[index] = frames;
 }
 
-static s32 PokestarCount_TickTimer(PokestarCountWork *wk, u32 index) {
-    wk->timers[index]--;
-    if (wk->timers[index] <= 0) {
-        wk->timers[index] = 0;
+static s32 PokestarCount_TickTimer(PokestarCountWork *work, u32 index) {
+    work->timers[index]--;
+    if (work->timers[index] <= 0) {
+        work->timers[index] = 0;
     }
-    return wk->timers[index];
+    return work->timers[index];
 }
 
-static void PokestarCount_InitWindows(PokestarCountWork *wk) {
+static void PokestarCount_InitWindows(PokestarCountWork *work) {
     int i;
     const PokestarCountWindowSetup *setup = sPokestarCountWindowSetups;
     ArcTool *arc;
@@ -873,50 +874,51 @@ static void PokestarCount_InitWindows(PokestarCountWork *wk) {
         if (setup->bg == TABLE_END) {
             break;
         }
-        wk->windows[i].window =
+        work->windows[i].window =
             BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, TRUE);
-        BmpWindow_FlushMap(wk->windows[i].window);
-        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->windows[i].window));
+        BmpWindow_FlushMap(work->windows[i].window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->windows[i].window));
     }
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_MAIN_BG, 0x140, 0x20, wk->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 6, PALTYPE_MAIN_BG, 0x140, 0x20, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void PokestarCount_FreeWindows(PokestarCountWork *wk) {
+static void PokestarCount_FreeWindows(PokestarCountWork *work) {
     int i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (wk->windows[i].window != NULL) {
-            BmpWindow_Free(wk->windows[i].window);
-            wk->windows[i].window = NULL;
+        if (work->windows[i].window != NULL) {
+            BmpWindow_Free(work->windows[i].window);
+            work->windows[i].window = NULL;
         }
     }
 }
 
-static void PokestarCount_UpdateText(PokestarCountWork *wk) {
+static void PokestarCount_UpdateText(PokestarCountWork *work) {
     int i;
 
-    PrintQueue_Main(wk->printQueue);
+    PrintQueue_Main(work->printQueue);
     for (i = 0; i < WINDOW_COUNT; i++) {
-        PrintQueue *queue = wk->printQueue;
+        PrintQueue *queue = work->printQueue;
 
-        if (wk->windows[i].printing && !PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(wk->windows[i].window))) {
-            BmpWindow_FlushChar(wk->windows[i].window);
-            wk->windows[i].printing = FALSE;
+        if (work->windows[i].printing &&
+            !PrintQueue_IsBitmapPending(queue, BmpWindow_GetBitmap(work->windows[i].window))) {
+            BmpWindow_FlushChar(work->windows[i].window);
+            work->windows[i].printing = FALSE;
         }
     }
 }
 
 // Prints a text so that its left, right or center is at x
-static void PokestarCount_PrintText(PokestarCountWork *wk, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
+static void PokestarCount_PrintText(PokestarCountWork *work, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
                                     u32 align, u16 color) {
-    u16 offset = PokestarCount_GetAlignOffset(stringBuffer, wk->font, align);
-    PrintQueue *queue = wk->printQueue;
+    u16 offset = PokestarCount_GetAlignOffset(stringBuffer, work->font, align);
+    PrintQueue *queue = work->printQueue;
 
-    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(wk->windows[window].window), x - offset, y, stringBuffer, wk->font,
-                          color);
-    wk->windows[window].printing = TRUE;
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(work->windows[window].window), x - offset, y, stringBuffer,
+                          work->font, color);
+    work->windows[window].printing = TRUE;
 }
 
 static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align) {
@@ -929,32 +931,32 @@ static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, 
 }
 
 // Prints the movie's title and its tagline
-static void PokestarCount_PrintTitle(PokestarCountWork *wk) {
+static void PokestarCount_PrintTitle(PokestarCountWork *work) {
     s32 lineId;
-    WordSet *wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+    WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     StrBuf *title =
-        GFL_MessageDataLoadStringBufferNew(wk->msgData[0], sPokestarCountTitleMessageBase[0] + wk->param->movie);
+        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sPokestarCountTitleMessageBase[0] + work->param->movie);
     StrBuf *tagline;
     StrBuf *buf;
 
-    PokestarCount_PrintText(wk, 0, 0x68, 0, title, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+    PokestarCount_PrintText(work, 0, 0x68, 0, title, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(title);
-    lineId = sPokestarCountTaglines[wk->param->movie][wk->param->gender];
-    if (wk->param->title != NULL) {
-        buf = GFL_StringBufCreate(0x100, wk->heapId);
-        GFL_WordSetSetStringBuffer(wordSet, 0, wk->param->title, 0, 1, 2);
-        tagline = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], lineId);
+    lineId = sPokestarCountTaglines[work->param->movie][work->param->gender];
+    if (work->param->title != NULL) {
+        buf = GFL_StringBufCreate(0x100, work->heapId);
+        GFL_WordSetSetStringBuffer(wordSet, 0, work->param->title, 0, 1, 2);
+        tagline = GFL_MessageDataLoadStringBufferNew(work->msgData[0], lineId);
         GFL_WordSetFormatStringBuffer(wordSet, buf, tagline);
-        PokestarCount_PrintText(wk, 1, 0x68, 0, buf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+        PokestarCount_PrintText(work, 1, 0x68, 0, buf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(tagline);
     } else {
-        buf = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], lineId);
-        PokestarCount_PrintText(wk, 1, 0x68, 0, buf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+        buf = GFL_MessageDataLoadStringBufferNew(work->msgData[0], lineId);
+        PokestarCount_PrintText(work, 1, 0x68, 0, buf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
     }
     GFL_StringBufFree(buf);
     GFL_WordSetSystemFree(wordSet);
 }
 
-static u32 PokestarCount_GetTitleGraphicIdx(PokestarCountWork *wk) {
-    return sPokestarCountTitleGraphics[wk->param->movie];
+static u32 PokestarCount_GetTitleGraphicIdx(PokestarCountWork *work) {
+    return sPokestarCountTitleGraphics[work->param->movie];
 }

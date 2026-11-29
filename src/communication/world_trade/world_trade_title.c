@@ -59,38 +59,38 @@ typedef struct {
 
 static void Title_BgInit(void);
 static void Title_BgExit(void);
-static void Title_DemoBgSet(WorldTradeWork *wk);
-static void Title_BgGraphicSet(WorldTradeWork *wk);
-static void Title_SetCellActor(WorldTradeWork *wk);
-static void Title_DelCellActor(WorldTradeWork *wk);
-static void Title_BmpWindowInit(WorldTradeWork *wk);
-static void Title_BmpWindowDelete(WorldTradeWork *wk);
-static void Title_InitWork(WorldTradeWork *wk);
-static void Title_FreeWork(WorldTradeWork *wk);
-static int Title_SubSequenceOpening(WorldTradeWork *wk);
-static int Title_SubSequenceOpeningMessage(WorldTradeWork *wk);
-static int Title_SubSequenceOpeningFade(WorldTradeWork *wk);
-static int Title_SubSequenceOpeningFadeWait(WorldTradeWork *wk);
-static int Title_SubSequenceOpeningWait(WorldTradeWork *wk);
-static int Title_SubSequenceStart(WorldTradeWork *wk);
-static int Title_TouchPanelFunction(WorldTradeWork *wk);
-static void Title_DecideFunction(WorldTradeWork *wk, int decide);
-static int Title_SubSequenceMain(WorldTradeWork *wk);
-static int Title_SubSequenceEndDemo(WorldTradeWork *wk);
-static int Title_SubSequenceEndDemoWait(WorldTradeWork *wk);
-static int Title_SubSequenceEnd(WorldTradeWork *wk);
-static int Title_SubSequenceYesNumber(WorldTradeWork *wk);
-static int Title_SubSequenceYesNoSelect(WorldTradeWork *wk);
-static int Title_SubSequenceCursorAnimWait(WorldTradeWork *wk);
-static int Title_SubSequenceMessageWait(WorldTradeWork *wk);
-static int Title_SubSequenceMessage1MinWait(WorldTradeWork *wk);
-static void Title_MenuPrint(WorldTradeWork *wk);
-static void Title_MessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat);
-static void Title_TalkPrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat);
+static void Title_DemoBgSet(WorldTradeWork *work);
+static void Title_BgGraphicSet(WorldTradeWork *work);
+static void Title_SetCellActor(WorldTradeWork *work);
+static void Title_DelCellActor(WorldTradeWork *work);
+static void Title_BmpWindowInit(WorldTradeWork *work);
+static void Title_BmpWindowDelete(WorldTradeWork *work);
+static void Title_InitWork(WorldTradeWork *work);
+static void Title_FreeWork(WorldTradeWork *work);
+static int Title_SubSequenceOpening(WorldTradeWork *work);
+static int Title_SubSequenceOpeningMessage(WorldTradeWork *work);
+static int Title_SubSequenceOpeningFade(WorldTradeWork *work);
+static int Title_SubSequenceOpeningFadeWait(WorldTradeWork *work);
+static int Title_SubSequenceOpeningWait(WorldTradeWork *work);
+static int Title_SubSequenceStart(WorldTradeWork *work);
+static int Title_TouchPanelFunction(WorldTradeWork *work);
+static void Title_DecideFunction(WorldTradeWork *work, int decide);
+static int Title_SubSequenceMain(WorldTradeWork *work);
+static int Title_SubSequenceEndDemo(WorldTradeWork *work);
+static int Title_SubSequenceEndDemoWait(WorldTradeWork *work);
+static int Title_SubSequenceEnd(WorldTradeWork *work);
+static int Title_SubSequenceYesNumber(WorldTradeWork *work);
+static int Title_SubSequenceYesNoSelect(WorldTradeWork *work);
+static int Title_SubSequenceCursorAnimWait(WorldTradeWork *work);
+static int Title_SubSequenceMessageWait(WorldTradeWork *work);
+static int Title_SubSequenceMessage1MinWait(WorldTradeWork *work);
+static void Title_MenuPrint(WorldTradeWork *work);
+static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
+static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
 static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 dat,
                                  WorldTradePrint *print, u16 color);
 
-static int (*sTitleSubSequenceTable[])(WorldTradeWork *wk) = {
+static int (*sTitleSubSequenceTable[])(WorldTradeWork *work) = {
     Title_SubSequenceOpening,        Title_SubSequenceOpeningMessage,
     Title_SubSequenceOpeningFade,    Title_SubSequenceOpeningFadeWait,
     Title_SubSequenceOpeningWait,    Title_SubSequenceStart,
@@ -101,63 +101,63 @@ static int (*sTitleSubSequenceTable[])(WorldTradeWork *wk) = {
     Title_SubSequenceCursorAnimWait,
 };
 
-int WorldTrade_Title_Init(WorldTradeWork *wk, int seq) {
-    Title_InitWork(wk);
+int WorldTrade_Title_Init(WorldTradeWork *work, int seq) {
+    Title_InitWork(work);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     Title_BgInit();
-    Title_BgGraphicSet(wk);
-    Title_BmpWindowInit(wk);
-    WorldTrade_SubLcdBgInit(wk, 0, FALSE);
-    WorldTrade_SubLcdBgGraphicSet(wk);
-    if (wk->openingFlag == 0) {
+    Title_BgGraphicSet(work);
+    Title_BmpWindowInit(work);
+    WorldTrade_SubLcdBgInit(work, 0, FALSE);
+    WorldTrade_SubLcdBgGraphicSet(work);
+    if (work->openingFlag == 0) {
         GFL_BGSystemSetBGEnabled(4, FALSE);
     } else {
-        WorldTrade_SubLcdWindowGraphicSet(wk);
+        WorldTrade_SubLcdWindowGraphicSet(work);
         GFL_BGSystemSetBGEnabled(4, TRUE);
     }
-    WorldTrade_SubLcdExplainPut(wk, 0);
-    wk->subLcdBgKeep = 0;
-    Title_SetCellActor(wk);
-    WorldTrade_WifiIconAdd(wk);
-    Title_MenuPrint(wk);
+    WorldTrade_SubLcdExplainPut(work, 0);
+    work->subLcdBgKeep = 0;
+    Title_SetCellActor(work);
+    WorldTrade_WifiIconAdd(work);
+    Title_MenuPrint(work);
 
-    if (wk->openingFlag == 0) {
+    if (work->openingFlag == 0) {
         // The first visit walks the player into the trade room
-        Title_DemoBgSet(wk);
+        Title_DemoBgSet(work);
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
-        wk->subprocessSequence = TITLE_SEQUENCE_OPENING;
-        wk->openingFlag = 1;
-        WorldTrade_HeroDemo(wk);
+        work->subprocessSequence = TITLE_SEQUENCE_OPENING;
+        work->openingFlag = 1;
+        WorldTrade_HeroDemo(work);
     } else {
-        if (wk->subOutFlag == 1 && GXS_GetMasterBrightness() != 0) {
-            WorldTrade_SetPartnerExchangePosition(wk);
+        if (work->subOutFlag == 1 && GXS_GetMasterBrightness() != 0) {
+            WorldTrade_SetPartnerExchangePosition(work);
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
         } else {
             GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
         }
-        wk->subprocessSequence = TITLE_SEQUENCE_START;
+        work->subprocessSequence = TITLE_SEQUENCE_START;
     }
-    wk->subOutFlag = 0;
-    WorldTrade_SubLcdMatchObjHide(wk);
+    work->subOutFlag = 0;
+    WorldTrade_SubLcdMatchObjHide(work);
     return WT_SEQUENCE_FADEIN;
 }
 
-int WorldTrade_Title_Main(WorldTradeWork *wk, int seq) {
-    return sTitleSubSequenceTable[wk->subprocessSequence](wk);
+int WorldTrade_Title_Main(WorldTradeWork *work, int seq) {
+    return sTitleSubSequenceTable[work->subprocessSequence](work);
 }
 
-int WorldTrade_Title_End(WorldTradeWork *wk, int seq) {
-    Title_DelCellActor(wk);
-    Title_FreeWork(wk);
-    Title_BmpWindowDelete(wk);
+int WorldTrade_Title_End(WorldTradeWork *work, int seq) {
+    Title_DelCellActor(work);
+    Title_FreeWork(work);
+    Title_BmpWindowDelete(work);
     Title_BgExit();
     // The search and box screens keep the trade room
-    if (wk->subNextProcess == WORLDTRADE_SEARCH || wk->subNextProcess == WORLDTRADE_MYBOX) {
-        wk->subLcdBgKeep = 1;
+    if (work->subNextProcess == WORLDTRADE_SEARCH || work->subNextProcess == WORLDTRADE_MYBOX) {
+        work->subLcdBgKeep = 1;
     }
-    WorldTrade_SubLcdBgExit(wk);
-    CellActor_SetVisible(wk->promptDsActor, FALSE);
-    WorldTrade_SubProcessUpdate(wk);
+    WorldTrade_SubLcdBgExit(work);
+    CellActor_SetVisible(work->promptDsActor, FALSE);
+    WorldTrade_SubProcessUpdate(work);
     return WT_SEQUENCE_INIT;
 }
 
@@ -232,9 +232,9 @@ static void Title_BgInit(void) {
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-void WorldTrade_SubLcdBgInit(WorldTradeWork *wk, int bg1YOffset, BOOL bg2NoClear) {
-    if (wk->subLcdBgInit == 0) {
-        wk->subLcdBgInit = 1;
+void WorldTrade_SubLcdBgInit(WorldTradeWork *work, int bg1YOffset, BOOL bg2NoClear) {
+    if (work->subLcdBgInit == 0) {
+        work->subLcdBgInit = 1;
         {
             BGSetup setup = {
                 0,
@@ -321,9 +321,9 @@ void WorldTrade_SubLcdBgInit(WorldTradeWork *wk, int bg1YOffset, BOOL bg2NoClear
     GFL_BGSystemSetBGEnabled(7, TRUE);
 }
 
-void WorldTrade_SubLcdBgExit(WorldTradeWork *wk) {
-    if (wk->subLcdBgInit == 1 && wk->subLcdBgKeep == 0) {
-        wk->subLcdBgInit = 0;
+void WorldTrade_SubLcdBgExit(WorldTradeWork *work) {
+    if (work->subLcdBgInit == 1 && work->subLcdBgKeep == 0) {
+        work->subLcdBgInit = 0;
         GFL_BGSystemReleaseBG(6);
         GFL_BGSystemReleaseBG(5);
         GFL_BGSystemReleaseBG(4);
@@ -338,14 +338,14 @@ static void Title_BgExit(void) {
 }
 
 // Hides the menu while the player walks in
-static void Title_DemoBgSet(WorldTradeWork *wk) {
+static void Title_DemoBgSet(WorldTradeWork *work) {
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
-    CellActor_SetVisible(wk->cursorActor, FALSE);
+    CellActor_SetVisible(work->cursorActor, FALSE);
 }
 
-static void Title_BgGraphicSet(WorldTradeWork *wk) {
+static void Title_BgGraphicSet(WorldTradeWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 3, 0, 0, 0x60, HEAPID_WORLDTRADE);
@@ -365,120 +365,121 @@ static const TitleCursorPosition sTitleCursorPosition[] = {
     { 128, 136 },
 };
 
-static void Title_SetCellActor(WorldTradeWork *wk) {
+static void Title_SetCellActor(WorldTradeWork *work) {
     CellActorSetup setup;
 
-    setup.x = sTitleCursorPosition[wk->titleCursorPosition].x;
-    setup.y = sTitleCursorPosition[wk->titleCursorPosition].y;
+    setup.x = sTitleCursorPosition[work->titleCursorPosition].x;
+    setup.y = sTitleCursorPosition[work->titleCursorPosition].y;
     setup.sequence = 0;
     setup.priority = 0;
     setup.bgPriority = 1;
-    wk->cursorActor = CellActor_Create(
-        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    CellActor_SetAutoAnim(wk->cursorActor, TRUE);
-    CellActor_SetSequence(wk->cursorActor, 0);
+    work->cursorActor = CellActor_Create(
+        work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
+        HEAPID_WORLDTRADE);
+    CellActor_SetAutoAnim(work->cursorActor, TRUE);
+    CellActor_SetSequence(work->cursorActor, 0);
     // The cursor only shows while the keys are used
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        CellActor_SetVisible(wk->cursorActor, FALSE);
+        CellActor_SetVisible(work->cursorActor, FALSE);
     } else {
-        CellActor_SetSequence(wk->cursorActor, 0);
-        CellActor_SetVisible(wk->cursorActor, TRUE);
+        CellActor_SetSequence(work->cursorActor, 0);
+        CellActor_SetVisible(work->cursorActor, TRUE);
     }
     GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
 }
 
-static void Title_DelCellActor(WorldTradeWork *wk) {
-    CellActor_Delete(wk->cursorActor);
+static void Title_DelCellActor(WorldTradeWork *work) {
+    CellActor_Delete(work->cursorActor);
 }
 
-static void Title_BmpWindowInit(WorldTradeWork *wk) {
+static void Title_BmpWindowInit(WorldTradeWork *work) {
     int i;
 
-    wk->titleWindow = BmpWindow_CreateDynamic(1, 2, 1, 28, 2, 1, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->titleWindow), 10);
-    BmpWindow_TransferNow(wk->titleWindow);
-    WorldTrade_PrintColor(wk->titleWindow, 0, wk->titleString, 0, 2, 0, 0x35ca, &wk->print);
+    work->titleWindow = BmpWindow_CreateDynamic(1, 2, 1, 28, 2, 1, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->titleWindow), 10);
+    BmpWindow_TransferNow(work->titleWindow);
+    WorldTrade_PrintColor(work->titleWindow, 0, work->titleString, 0, 2, 0, 0x35ca, &work->print);
 
     for (i = 0; i < 3; i++) {
-        wk->menuWin[i] = BmpWindow_CreateDynamic(1, 9, i * 5 + 6, 15, 2, 1, TRUE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 1);
-        BmpWindow_TransferNow(wk->menuWin[i]);
+        work->menuWin[i] = BmpWindow_CreateDynamic(1, 9, i * 5 + 6, 15, 2, 1, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 1);
+        BmpWindow_TransferNow(work->menuWin[i]);
     }
 
-    wk->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 15);
-    wk->talkWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->talkWindow), 15);
+    work->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
+    work->talkWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->talkWindow), 15);
 }
 
-static void Title_BmpWindowDelete(WorldTradeWork *wk) {
+static void Title_BmpWindowDelete(WorldTradeWork *work) {
     int i;
 
-    WorldTrade_PrintClear(&wk->print);
-    BmpWindow_Free(wk->explainWindow);
-    BmpWindow_Free(wk->talkWindow);
-    BmpWindow_Free(wk->msgWin);
+    WorldTrade_PrintClear(&work->print);
+    BmpWindow_Free(work->explainWindow);
+    BmpWindow_Free(work->talkWindow);
+    BmpWindow_Free(work->msgWin);
     for (i = 0; i < 3; i++) {
-        BmpWindow_Free(wk->menuWin[i]);
+        BmpWindow_Free(work->menuWin[i]);
     }
-    BmpWindow_Free(wk->titleWindow);
+    BmpWindow_Free(work->titleWindow);
 }
 
-static void Title_InitWork(WorldTradeWork *wk) {
-    wk->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
-    wk->titleString = GFL_MessageDataLoadStringBufferNew(wk->messageManager, 0x2d);
+static void Title_InitWork(WorldTradeWork *work) {
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->titleString = GFL_MessageDataLoadStringBufferNew(work->messageManager, 0x2d);
 }
 
-static void Title_FreeWork(WorldTradeWork *wk) {
-    GFL_StringBufFree(wk->talkString);
-    GFL_StringBufFree(wk->titleString);
+static void Title_FreeWork(WorldTradeWork *work) {
+    GFL_StringBufFree(work->talkString);
+    GFL_StringBufFree(work->titleString);
 }
 
 // Waits for the player's walk, then checks the server for a trade of the deposited Pokémon
-static int Title_SubSequenceOpening(WorldTradeWork *wk) {
-    if (wk->demoEnd) {
+static int Title_SubSequenceOpening(WorldTradeWork *work) {
+    if (work->demoEnd) {
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG2, FALSE);
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_UPLOAD, WT_MODE_SERVER_CHECK);
-        wk->subReturnProcess = WORLDTRADE_TITLE;
-        wk->subprocessSequence = TITLE_SEQUENCE_END;
+        WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_SERVER_CHECK);
+        work->subReturnProcess = WORLDTRADE_TITLE;
+        work->subprocessSequence = TITLE_SEQUENCE_END;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceOpeningMessage(WorldTradeWork *wk) {
-    WorldTrade_SetNextSequence(wk, TITLE_SEQUENCE_MES_WAIT, TITLE_SEQUENCE_OPENING_FADE);
+static int Title_SubSequenceOpeningMessage(WorldTradeWork *work) {
+    WorldTrade_SetNextSequence(work, TITLE_SEQUENCE_MES_WAIT, TITLE_SEQUENCE_OPENING_FADE);
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceOpeningFade(WorldTradeWork *wk) {
+static int Title_SubSequenceOpeningFade(WorldTradeWork *work) {
     GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
-    wk->subprocessSequence = TITLE_SEQUENCE_OPENING_FADE_WAIT;
+    work->subprocessSequence = TITLE_SEQUENCE_OPENING_FADE_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceOpeningFadeWait(WorldTradeWork *wk) {
+static int Title_SubSequenceOpeningFadeWait(WorldTradeWork *work) {
     if (GFL_WipeIsFinished()) {
-        wk->subprocessSequence = TITLE_SEQUENCE_START;
+        work->subprocessSequence = TITLE_SEQUENCE_START;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceOpeningWait(WorldTradeWork *wk) {
+static int Title_SubSequenceOpeningWait(WorldTradeWork *work) {
     if (GFL_WipeIsFinished()) {
-        wk->subprocessSequence = TITLE_SEQUENCE_START;
+        work->subprocessSequence = TITLE_SEQUENCE_START;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceStart(WorldTradeWork *wk) {
-    Title_MessagePrint(wk, 4, 1, 0, 0xf0f);
-    WorldTrade_SetNextSequence(wk, TITLE_SEQUENCE_MES_WAIT, TITLE_SEQUENCE_MAIN);
-    CellActor_SetAutoAnim(wk->cursorActor, TRUE);
-    WorldTrade_BoxPokemonNumberGetStart(wk);
+static int Title_SubSequenceStart(WorldTradeWork *work) {
+    Title_MessagePrint(work, 4, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(work, TITLE_SEQUENCE_MES_WAIT, TITLE_SEQUENCE_MAIN);
+    CellActor_SetAutoAnim(work->cursorActor, TRUE);
+    WorldTrade_BoxPokemonNumberGetStart(work);
     return WT_SEQUENCE_MAIN;
 }
 
@@ -489,54 +490,54 @@ static const TouchRect sTitleTouchRects[] = {
     { TOUCH_RECT_END },
 };
 
-static int Title_TouchPanelFunction(WorldTradeWork *wk) {
+static int Title_TouchPanelFunction(WorldTradeWork *work) {
     return GFL_HIDGetTouchPressedRect(sTitleTouchRects);
 }
 
-static void Title_DecideFunction(WorldTradeWork *wk, int decide) {
+static void Title_DecideFunction(WorldTradeWork *work, int decide) {
     switch (decide) {
     case TITLE_MENU_DEPOSIT:
-        if (wk->depositFlag == 0) {
-            WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
-            wk->subprocessSequence = TITLE_SEQUENCE_END;
-        } else if (wk->serverWaitTime == 0) {
+        if (work->depositFlag == 0) {
+            WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+            work->subprocessSequence = TITLE_SEQUENCE_END;
+        } else if (work->serverWaitTime == 0) {
             // Checks the server, then waits a minute before it may again
-            WorldTrade_SubProcessChange(wk, WORLDTRADE_UPLOAD, WT_MODE_SERVER_CHECK);
-            wk->subReturnProcess = WORLDTRADE_MY_POKEMON;
-            wk->subprocessSequence = TITLE_SEQUENCE_END;
-            wk->serverWaitTime = 60 * 60;
+            WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_SERVER_CHECK);
+            work->subReturnProcess = WORLDTRADE_MY_POKEMON;
+            work->subprocessSequence = TITLE_SEQUENCE_END;
+            work->serverWaitTime = 60 * 60;
         } else {
-            Title_MessagePrint(wk, 40, 1, 0, 0xf0f);
-            WorldTrade_SetNextSequence(wk, TITLE_SEQUENCE_MES_1MIN_WAIT, TITLE_SEQUENCE_START);
+            Title_MessagePrint(work, 40, 1, 0, 0xf0f);
+            WorldTrade_SetNextSequence(work, TITLE_SEQUENCE_MES_1MIN_WAIT, TITLE_SEQUENCE_START);
             GFL_SoundSEPlay(SEQ_SE_BEEP);
-            wk->wait = 0;
+            work->wait = 0;
         }
         break;
     case TITLE_MENU_SEARCH:
-        wk->subLcdTouchOK = 0;
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_SEARCH, WT_MODE_SEARCH_FROM_TITLE);
-        wk->subprocessSequence = TITLE_SEQUENCE_END;
+        work->subLcdTouchOK = 0;
+        WorldTrade_SubProcessChange(work, WORLDTRADE_SEARCH, WT_MODE_SEARCH_FROM_TITLE);
+        work->subprocessSequence = TITLE_SEQUENCE_END;
         break;
     case TITLE_MENU_EXIT:
-        Title_TalkPrint(wk, 7, WorldTrade_GetTalkSpeed(wk), 0, 0xf0f);
-        WorldTrade_SetNextSequence(wk, TITLE_SEQUENCE_MES_WAIT, TITLE_SEQUENCE_YESNO);
+        Title_TalkPrint(work, 7, WorldTrade_GetTalkSpeed(work), 0, 0xf0f);
+        WorldTrade_SetNextSequence(work, TITLE_SEQUENCE_MES_WAIT, TITLE_SEQUENCE_YESNO);
         break;
     }
 }
 
-static int Title_SubSequenceMain(WorldTradeWork *wk) {
-    int touch = Title_TouchPanelFunction(wk);
+static int Title_SubSequenceMain(WorldTradeWork *work) {
+    int touch = Title_TouchPanelFunction(work);
 
     if (touch != TOUCH_RECT_NONE) {
-        wk->titleCursorPosition = touch;
+        work->titleCursorPosition = touch;
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
-        WorldTrade_CellActor_PositionChange(wk->cursorActor, sTitleCursorPosition[wk->titleCursorPosition].x,
-                                            sTitleCursorPosition[wk->titleCursorPosition].y);
-        CellActor_SetVisible(wk->cursorActor, TRUE);
-        CellActor_SetSequence(wk->cursorActor, 1);
-        wk->subprocessSequence = TITLE_SEQUENCE_CURSOR_ANIM_WAIT;
+        WorldTrade_CellActor_PositionChange(work->cursorActor, sTitleCursorPosition[work->titleCursorPosition].x,
+                                            sTitleCursorPosition[work->titleCursorPosition].y);
+        CellActor_SetVisible(work->cursorActor, TRUE);
+        CellActor_SetSequence(work->cursorActor, 1);
+        work->subprocessSequence = TITLE_SEQUENCE_CURSOR_ANIM_WAIT;
         GCTX_HIDSetUsingTouch(TRUE);
-        if (wk->titleCursorPosition == TITLE_MENU_EXIT) {
+        if (work->titleCursorPosition == TITLE_MENU_EXIT) {
             GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else {
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
@@ -546,74 +547,74 @@ static int Title_SubSequenceMain(WorldTradeWork *wk) {
 
     // A key in touch mode only shows the cursor
     if (GCTX_HIDGetPressedKeys() && GCTX_HIDIsUsingTouch() == TRUE) {
-        CellActor_SetVisible(wk->cursorActor, TRUE);
+        CellActor_SetVisible(work->cursorActor, TRUE);
         GCTX_HIDSetUsingTouch(FALSE);
         GFL_SoundSEPlay(SEQ_SE_SELECT1);
         return WT_SEQUENCE_MAIN;
     }
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        wk->titleCursorPosition = TITLE_MENU_EXIT;
-        WorldTrade_CellActor_PositionChange(wk->cursorActor, sTitleCursorPosition[wk->titleCursorPosition].x,
-                                            sTitleCursorPosition[wk->titleCursorPosition].y);
-        CellActor_SetVisible(wk->cursorActor, TRUE);
-        CellActor_SetSequence(wk->cursorActor, 1);
-        wk->subprocessSequence = TITLE_SEQUENCE_CURSOR_ANIM_WAIT;
+        work->titleCursorPosition = TITLE_MENU_EXIT;
+        WorldTrade_CellActor_PositionChange(work->cursorActor, sTitleCursorPosition[work->titleCursorPosition].x,
+                                            sTitleCursorPosition[work->titleCursorPosition].y);
+        CellActor_SetVisible(work->cursorActor, TRUE);
+        CellActor_SetSequence(work->cursorActor, 1);
+        work->subprocessSequence = TITLE_SEQUENCE_CURSOR_ANIM_WAIT;
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
-        CellActor_SetVisible(wk->cursorActor, TRUE);
-        CellActor_SetSequence(wk->cursorActor, 1);
-        wk->subprocessSequence = TITLE_SEQUENCE_CURSOR_ANIM_WAIT;
+        CellActor_SetVisible(work->cursorActor, TRUE);
+        CellActor_SetSequence(work->cursorActor, 1);
+        work->subprocessSequence = TITLE_SEQUENCE_CURSOR_ANIM_WAIT;
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
-        if (wk->titleCursorPosition != 0) {
-            wk->titleCursorPosition--;
+        if (work->titleCursorPosition != 0) {
+            work->titleCursorPosition--;
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
-            CellActor_SetVisible(wk->cursorActor, TRUE);
-            CellActor_RestartAnim(wk->cursorActor);
-            WorldTrade_CellActor_PositionChange(wk->cursorActor, sTitleCursorPosition[wk->titleCursorPosition].x,
-                                                sTitleCursorPosition[wk->titleCursorPosition].y);
+            CellActor_SetVisible(work->cursorActor, TRUE);
+            CellActor_RestartAnim(work->cursorActor);
+            WorldTrade_CellActor_PositionChange(work->cursorActor, sTitleCursorPosition[work->titleCursorPosition].x,
+                                                sTitleCursorPosition[work->titleCursorPosition].y);
         }
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_DOWN) {
-        if (wk->titleCursorPosition < 2) {
-            wk->titleCursorPosition++;
+        if (work->titleCursorPosition < 2) {
+            work->titleCursorPosition++;
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
-            CellActor_SetVisible(wk->cursorActor, TRUE);
-            CellActor_RestartAnim(wk->cursorActor);
-            WorldTrade_CellActor_PositionChange(wk->cursorActor, sTitleCursorPosition[wk->titleCursorPosition].x,
-                                                sTitleCursorPosition[wk->titleCursorPosition].y);
+            CellActor_SetVisible(work->cursorActor, TRUE);
+            CellActor_RestartAnim(work->cursorActor);
+            WorldTrade_CellActor_PositionChange(work->cursorActor, sTitleCursorPosition[work->titleCursorPosition].x,
+                                                sTitleCursorPosition[work->titleCursorPosition].y);
         }
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceEndDemo(WorldTradeWork *wk) {
-    WorldTrade_ReturnHeroDemo(wk);
-    wk->subprocessSequence = TITLE_SEQUENCE_END_DEMO_WAIT;
-    wk->demoEnd = 0;
+static int Title_SubSequenceEndDemo(WorldTradeWork *work) {
+    WorldTrade_ReturnHeroDemo(work);
+    work->subprocessSequence = TITLE_SEQUENCE_END_DEMO_WAIT;
+    work->demoEnd = 0;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceEndDemoWait(WorldTradeWork *wk) {
-    if (wk->demoEnd) {
-        wk->subprocessSequence = TITLE_SEQUENCE_END;
+static int Title_SubSequenceEndDemoWait(WorldTradeWork *work) {
+    if (work->demoEnd) {
+        work->subprocessSequence = TITLE_SEQUENCE_END;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceEnd(WorldTradeWork *wk) {
-    if (wk->subNextProcess == WORLDTRADE_ENTER) {
+static int Title_SubSequenceEnd(WorldTradeWork *work) {
+    if (work->subNextProcess == WORLDTRADE_ENTER) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
     } else {
         GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
     }
-    wk->subprocessSequence = TITLE_SEQUENCE_OPENING;
+    work->subprocessSequence = TITLE_SEQUENCE_OPENING;
     return WT_SEQUENCE_FADEOUT;
 }
 
-static int Title_SubSequenceYesNumber(WorldTradeWork *wk) {
-    WorldTrade_TouchWindowYesNoMake(wk, 18, 0x102, 3, TRUE);
-    wk->subprocessSequence = TITLE_SEQUENCE_YESNO_SELECT;
+static int Title_SubSequenceYesNumber(WorldTradeWork *work) {
+    WorldTrade_TouchWindowYesNoMake(work, 18, 0x102, 3, TRUE);
+    work->subprocessSequence = TITLE_SEQUENCE_YESNO_SELECT;
     return WT_SEQUENCE_MAIN;
 }
 
@@ -622,56 +623,56 @@ static inline void Title_ClearWindow(BmpWin *win) {
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win));
 }
 
-static int Title_SubSequenceYesNoSelect(WorldTradeWork *wk) {
-    u32 ret = WorldTrade_TouchSwMain(wk);
+static int Title_SubSequenceYesNoSelect(WorldTradeWork *work) {
+    u32 ret = WorldTrade_TouchSwMain(work);
 
     if (ret == WT_YESNO_YES) {
         // Leaves the station
-        WorldTrade_TouchWindowYesNoDel(wk);
-        BmpWindow_ClearFrame(wk->talkWindow, 2);
-        Title_ClearWindow(wk->talkWindow);
-        Title_ClearWindow(wk->explainWindow);
+        WorldTrade_TouchWindowYesNoDel(work);
+        BmpWindow_ClearFrame(work->talkWindow, 2);
+        Title_ClearWindow(work->talkWindow);
+        Title_ClearWindow(work->explainWindow);
         GFL_BGSystemSetBGEnabled(6, FALSE);
-        CellActor_SetVisible(wk->promptDsActor, FALSE);
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_ENTER, WT_MODE_LOGOUT);
-        wk->subprocessSequence = TITLE_SEQUENCE_END_DEMO;
+        CellActor_SetVisible(work->promptDsActor, FALSE);
+        WorldTrade_SubProcessChange(work, WORLDTRADE_ENTER, WT_MODE_LOGOUT);
+        work->subprocessSequence = TITLE_SEQUENCE_END_DEMO;
     } else if (ret == WT_YESNO_NUMBER) {
-        WorldTrade_TouchWindowYesNoDel(wk);
-        BmpWindow_ClearFrame(wk->talkWindow, 2);
-        Title_ClearWindow(wk->talkWindow);
-        CellActor_SetAutoAnim(wk->cursorActor, TRUE);
-        wk->subprocessSequence = TITLE_SEQUENCE_START;
-        CellActor_SetVisible(wk->cursorActor, TRUE);
+        WorldTrade_TouchWindowYesNoDel(work);
+        BmpWindow_ClearFrame(work->talkWindow, 2);
+        Title_ClearWindow(work->talkWindow);
+        CellActor_SetAutoAnim(work->cursorActor, TRUE);
+        work->subprocessSequence = TITLE_SEQUENCE_START;
+        CellActor_SetVisible(work->cursorActor, TRUE);
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceCursorAnimWait(WorldTradeWork *wk) {
-    if (!CellActor_IsAnimActive(wk->cursorActor)) {
-        CellActor_SetSequence(wk->cursorActor, 0);
+static int Title_SubSequenceCursorAnimWait(WorldTradeWork *work) {
+    if (!CellActor_IsAnimActive(work->cursorActor)) {
+        CellActor_SetSequence(work->cursorActor, 0);
         if (GCTX_HIDIsUsingTouch() == TRUE) {
-            CellActor_SetVisible(wk->cursorActor, FALSE);
+            CellActor_SetVisible(work->cursorActor, FALSE);
         } else {
-            CellActor_SetVisible(wk->cursorActor, TRUE);
+            CellActor_SetVisible(work->cursorActor, TRUE);
         }
-        Title_DecideFunction(wk, wk->titleCursorPosition);
+        Title_DecideFunction(work, work->titleCursorPosition);
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceMessageWait(WorldTradeWork *wk) {
-    if (!WorldTrade_PrintIsBusy(&wk->print)) {
-        wk->subprocessSequence = wk->subprocessNextSequence;
+static int Title_SubSequenceMessageWait(WorldTradeWork *work) {
+    if (!WorldTrade_PrintIsBusy(&work->print)) {
+        work->subprocessSequence = work->subprocessNextSequence;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Title_SubSequenceMessage1MinWait(WorldTradeWork *wk) {
-    if (!WorldTrade_PrintIsBusy(&wk->print)) {
-        wk->wait++;
-        if (wk->wait > 45) {
-            wk->wait = 0;
-            wk->subprocessSequence = wk->subprocessNextSequence;
+static int Title_SubSequenceMessage1MinWait(WorldTradeWork *work) {
+    if (!WorldTrade_PrintIsBusy(&work->print)) {
+        work->wait++;
+        if (work->wait > 45) {
+            work->wait = 0;
+            work->subprocessSequence = work->subprocessNextSequence;
         }
     }
     return WT_SEQUENCE_MAIN;
@@ -683,30 +684,30 @@ static const u32 sTitleMenuMessageTable[][3] = {
     { 0x2e, 0x30, 0x31 },
 };
 
-static void Title_MenuPrint(WorldTradeWork *wk) {
-    const u32 *msgs = sTitleMenuMessageTable[wk->depositFlag];
+static void Title_MenuPrint(WorldTradeWork *work) {
+    const u32 *msgs = sTitleMenuMessageTable[work->depositFlag];
     int i;
 
     for (i = 0; i < 3; i++) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->menuWin[i]), 1);
-        Title_BmpWindowPrint(wk->menuWin[i], wk->messageManager, 0, msgs[i], 0, &wk->print, 0x3dc1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 1);
+        Title_BmpWindowPrint(work->menuWin[i], work->messageManager, 0, msgs[i], 0, &work->print, 0x3dc1);
     }
 }
 
-static void Title_MessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat) {
-    GFL_MessageDataLoadStringBuffer(wk->messageManager, messageNumber, wk->talkString);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 15);
-    BmpWindow_TransferNow(wk->msgWin);
-    BmpWindow_DrawFrame(wk->msgWin, 0, 1, 14);
-    WorldTrade_Print(wk->msgWin, 0, wk->talkString, 0, 0, &wk->print);
+static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+    GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
+    BmpWindow_TransferNow(work->msgWin);
+    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
+    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
 }
 
-static void Title_TalkPrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat) {
-    GFL_MessageDataLoadStringBuffer(wk->messageManager, messageNumber, wk->talkString);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->talkWindow), 15);
-    BmpWindow_DrawFrame(wk->talkWindow, 0, 1, 14);
-    WorldTrade_Print(wk->talkWindow, 0, wk->talkString, 0, 0, &wk->print);
-    BmpWindow_TransferNow(wk->talkWindow);
+static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+    GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->talkWindow), 15);
+    BmpWindow_DrawFrame(work->talkWindow, 0, 1, 14);
+    WorldTrade_Print(work->talkWindow, 0, work->talkString, 0, 0, &work->print);
+    BmpWindow_TransferNow(work->talkWindow);
 }
 
 static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 dat,
@@ -717,8 +718,8 @@ static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font,
     GFL_StringBufFree(str);
 }
 
-void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *wk) {
-    if (wk->subLcdBgInit == 1 && wk->subLcdBgKeep == 0) {
+void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *work) {
+    if (work->subLcdBgInit == 1 && work->subLcdBgKeep == 0) {
         ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
 
         GFL_G2DIOLoadArcNCLR(arc, 4, 4, 0x160, 0x160, 0xa0, HEAPID_WORLDTRADE);
@@ -729,8 +730,8 @@ void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *wk) {
     }
 }
 
-void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *wk) {
-    if (wk->subLcdBgInit == 1 && wk->subLcdBgKeep == 0) {
+void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *work) {
+    if (work->subLcdBgInit == 1 && work->subLcdBgKeep == 0) {
         ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
 
         GFL_G2DIOLoadArcNCLRDefault(arc, 5, 4, 0, 0x20, HEAPID_WORLDTRADE);
@@ -738,12 +739,12 @@ void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *wk) {
         GFL_G2DIOLoadNSCRAsync(arc, 34, 6, 0, 0, 0, FALSE, HEAPID_WORLDTRADE);
         GFL_ArcToolFree(arc);
     }
-    CellActor_SetVisible(wk->promptDsActor, TRUE);
+    CellActor_SetVisible(work->promptDsActor, TRUE);
 }
 
-void WorldTrade_SubLcdExplainPut(WorldTradeWork *wk, int explain) {
-    wk->explainWindow = BmpWindow_CreateDynamic(4, 12, 19, 18, 4, 1, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->explainWindow), 0);
-    WorldTrade_ExplainPrint(wk->explainWindow, wk->messageManager, explain, &wk->print);
-    BmpWindow_Transfer(wk->explainWindow);
+void WorldTrade_SubLcdExplainPut(WorldTradeWork *work, int explain) {
+    work->explainWindow = BmpWindow_CreateDynamic(4, 12, 19, 18, 4, 1, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->explainWindow), 0);
+    WorldTrade_ExplainPrint(work->explainWindow, work->messageManager, explain, &work->print);
+    BmpWindow_Transfer(work->explainWindow);
 }

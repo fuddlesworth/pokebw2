@@ -11,23 +11,23 @@
 // pokemontrade_demo_common.c
 
 // Creates the sprite that the scene's effects use, or restarts it
-void PokemonTradeIrcDemo_ShowActor(PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_ShowActor(PokemonTradeWork *work);
 // Loads the sprite's resources
-void PokemonTradeIrcDemo_LoadResources(PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_LoadResources(PokemonTradeWork *work);
 // Does nothing and returns its argument. The frame that a step happens at goes through it
 int PokemonTradeIrcDemo_Frames(int frame);
 // Sets the frame counter of the scene
-void PokemonTradeIrcDemo_SetTimer(PokemonTradeWork *wk, int timer);
+void PokemonTradeIrcDemo_SetTimer(PokemonTradeWork *work, int timer);
 // Frees the effects and goes on to the save
-void PokemonTradeIrcDemo_Finish(PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_Finish(PokemonTradeWork *work);
 // Shows a sprite still, in front of the scene
-void PokemonTradeIrcDemo_ShowSprite(MULTI_CELL_SPRITE *multiCellSprite, PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_ShowSprite(MULTI_CELL_SPRITE *multiCellSprite, PokemonTradeWork *work);
 // Plays the voice of the other machine's Pokémon and makes a sprite hop or bounce where it is
-void PokemonTradeIrcDemo_StartMove(PokemonTradeWork *wk, int index);
+void PokemonTradeIrcDemo_StartMove(PokemonTradeWork *work, int index);
 
 // pokemontrade_ircdemo.c
 
 // The step that sets the scene up, after the common file's steps
-void PokemonTradeIrcDemo_Init(PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_Init(PokemonTradeWork *work);
 
 #endif // POKEBW2_COMMUNICATION_POKEMON_TRADE_POKEMON_TRADE_IRC_DEMO_H

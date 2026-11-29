@@ -15,7 +15,7 @@
 // How long the search's result stays without a key or a touch
 #define RESULT_FRAMES 90
 
-static void PokedexSearchUI_MoveCursor(PokedexSearchWork *wk, u32 pos);
+static void PokedexSearchUI_MoveCursor(PokedexSearchWork *work, u32 pos);
 static void PokedexSearchUI_CursorOn(void *work, int pos, int previousPosition);
 static void PokedexSearchUI_CursorOff(void *work, int pos, int previousPosition);
 static void PokedexSearchUI_CursorMove(void *work, int pos, int previousPosition);
@@ -135,37 +135,37 @@ static const CursorMoveData sPokedexSearchCursorData[] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, { TOUCH_RECT_END, 0, 0, 0 } },
 };
 
-void PokedexSearchUI_InitCursor(PokedexSearchWork *wk, u32 pos) {
+void PokedexSearchUI_InitCursor(PokedexSearchWork *work, u32 pos) {
     if (GCTX_HIDIsUsingTouch() == TRUE) {
-        wk->cursorMove = CursorMove_Create(sPokedexSearchCursorData, &sPokedexSearchCursorCallbacks, wk, FALSE, pos,
-                                           HEAPID_POKEDEX_SEARCH);
+        work->cursorMove = CursorMove_Create(sPokedexSearchCursorData, &sPokedexSearchCursorCallbacks, work, FALSE, pos,
+                                             HEAPID_POKEDEX_SEARCH);
     } else {
-        wk->cursorMove = CursorMove_Create(sPokedexSearchCursorData, &sPokedexSearchCursorCallbacks, wk, TRUE, pos,
-                                           HEAPID_POKEDEX_SEARCH);
-        PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
+        work->cursorMove = CursorMove_Create(sPokedexSearchCursorData, &sPokedexSearchCursorCallbacks, work, TRUE, pos,
+                                             HEAPID_POKEDEX_SEARCH);
+        PokedexSearchUI_SetCursorPalette(work, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
     }
-    CursorMove_SetHideOnTouch(wk->cursorMove);
+    CursorMove_SetHideOnTouch(work->cursorMove);
 }
 
-void PokedexSearchUI_ExitCursor(PokedexSearchWork *wk) {
-    if (wk->cursorMove != NULL) {
-        CursorMove_Delete(wk->cursorMove);
-        wk->cursorMove = NULL;
+void PokedexSearchUI_ExitCursor(PokedexSearchWork *work) {
+    if (work->cursorMove != NULL) {
+        CursorMove_Delete(work->cursorMove);
+        work->cursorMove = NULL;
     }
 }
 
 // Sets the palette of a position's frame: the criteria and the two buttons under them
-void PokedexSearchUI_SetCursorPalette(PokedexSearchWork *wk, u32 pos, u32 palette) {
+void PokedexSearchUI_SetCursorPalette(PokedexSearchWork *work, u32 pos, u32 palette) {
     if (pos <= POKEDEX_SEARCH_UI_RESET) {
-        const CursorMoveData *data = CursorMove_GetData(wk->cursorMove, pos);
+        const CursorMoveData *data = CursorMove_GetData(work->cursorMove, pos);
 
         GFL_BGSystemSetScriptPaletteNumber(0, data->x, data->y, data->width, data->height, palette);
         GFL_BGSystemQueueScriptLoad(0);
     }
 }
 
-u32 PokedexSearchUI_Main(PokedexSearchWork *wk) {
-    u32 ret = CursorMove_Update(wk->cursorMove);
+u32 PokedexSearchUI_Main(PokedexSearchWork *work) {
+    u32 ret = CursorMove_Update(work->cursorMove);
 
     if (ret != CURSOR_MOVE_NONE) {
         return ret;
@@ -176,98 +176,98 @@ u32 PokedexSearchUI_Main(PokedexSearchWork *wk) {
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) {
         if (GCTX_HIDIsUsingTouch() == TRUE) {
-            CursorMove_SetCursorVisible(wk->cursorMove, TRUE);
+            CursorMove_SetCursorVisible(work->cursorMove, TRUE);
         }
         GCTX_HIDSetUsingTouch(FALSE);
         return POKEDEX_SEARCH_UI_SHORTCUT;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
         if (GCTX_HIDIsUsingTouch() == TRUE) {
-            CursorMove_SetCursorVisible(wk->cursorMove, TRUE);
+            CursorMove_SetCursorVisible(work->cursorMove, TRUE);
         }
         GCTX_HIDSetUsingTouch(FALSE);
-        PokedexSearchUI_MoveCursor(wk, POKEDEX_SEARCH_UI_START);
+        PokedexSearchUI_MoveCursor(work, POKEDEX_SEARCH_UI_START);
         return POKEDEX_SEARCH_UI_START;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
         if (GCTX_HIDIsUsingTouch() == TRUE) {
-            CursorMove_SetCursorVisible(wk->cursorMove, TRUE);
+            CursorMove_SetCursorVisible(work->cursorMove, TRUE);
         }
         GCTX_HIDSetUsingTouch(FALSE);
-        PokedexSearchUI_MoveCursor(wk, POKEDEX_SEARCH_UI_RESET);
+        PokedexSearchUI_MoveCursor(work, POKEDEX_SEARCH_UI_RESET);
         return POKEDEX_SEARCH_UI_RESET;
     }
     // Any other key only shows the cursor again
     if (GCTX_HIDGetPressedKeys() != 0 && GCTX_HIDIsUsingTouch() == TRUE) {
         GCTX_HIDSetUsingTouch(FALSE);
-        CursorMove_SetCursorVisible(wk->cursorMove, TRUE);
+        CursorMove_SetCursorVisible(work->cursorMove, TRUE);
         return CURSOR_MOVE_CURSOR_ON;
     }
     return ret;
 }
 
-static void PokedexSearchUI_MoveCursor(PokedexSearchWork *wk, u32 pos) {
-    PokedexSearchUI_SetCursorPalette(wk, CursorMove_GetPosition(wk->cursorMove), POKEDEX_SEARCH_UI_PALETTE_OFF);
-    PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-    CursorMove_SetPosition(wk->cursorMove, pos);
+static void PokedexSearchUI_MoveCursor(PokedexSearchWork *work, u32 pos) {
+    PokedexSearchUI_SetCursorPalette(work, CursorMove_GetPosition(work->cursorMove), POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(work, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
+    CursorMove_SetPosition(work->cursorMove, pos);
 }
 
-static void PokedexSearchUI_CursorOn(void *work, int pos, int previousPosition) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchUI_CursorOn(void *data, int pos, int previousPosition) {
+    PokedexSearchWork *work = data;
     u32 keys = GCTX_HIDGetPressedKeys();
 
     // B alone only shows the cursor
     if (!(keys & PAD_BUTTON_B) || (keys & (PAD_BUTTON_A | PAD_KEY_RIGHT | PAD_KEY_LEFT | PAD_KEY_UP | PAD_KEY_DOWN))) {
-        PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-        BlinkPaletteAnim_InitAnim(wk->blinkAnim);
+        PokedexSearchUI_SetCursorPalette(work, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
+        BlinkPaletteAnim_InitAnim(work->blinkAnim);
     }
 }
 
-static void PokedexSearchUI_CursorOff(void *work, int pos, int previousPosition) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchUI_CursorOff(void *data, int pos, int previousPosition) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchUI_SetCursorPalette(wk, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
-    PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(work, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(work, pos, POKEDEX_SEARCH_UI_PALETTE_OFF);
 }
 
-static void PokedexSearchUI_CursorMove(void *work, int pos, int previousPosition) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchUI_CursorMove(void *data, int pos, int previousPosition) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchUI_SetCursorPalette(wk, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
-    PokedexSearchUI_SetCursorPalette(wk, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
-    BlinkPaletteAnim_InitAnim(wk->blinkAnim);
+    PokedexSearchUI_SetCursorPalette(work, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(work, pos, POKEDEX_SEARCH_UI_PALETTE_ON);
+    BlinkPaletteAnim_InitAnim(work->blinkAnim);
 }
 
 // The shortcut button doesn't take the cursor
-static void PokedexSearchUI_CursorTouch(void *work, int pos, int previousPosition) {
-    PokedexSearchWork *wk = work;
+static void PokedexSearchUI_CursorTouch(void *data, int pos, int previousPosition) {
+    PokedexSearchWork *work = data;
 
-    PokedexSearchUI_SetCursorPalette(wk, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
+    PokedexSearchUI_SetCursorPalette(work, previousPosition, POKEDEX_SEARCH_UI_PALETTE_OFF);
     if (pos == POKEDEX_SEARCH_UI_SHORTCUT) {
-        CursorMove_SetPosition(wk->cursorMove, previousPosition);
+        CursorMove_SetPosition(work->cursorMove, previousPosition);
     }
 }
 
-BOOL PokedexSearchUI_WaitResult(PokedexSearchWork *wk) {
-    if (wk->timer == RESULT_FRAMES) {
-        wk->timer = 0;
+BOOL PokedexSearchUI_WaitResult(PokedexSearchWork *work) {
+    if (work->timer == RESULT_FRAMES) {
+        work->timer = 0;
         return TRUE;
     }
-    wk->timer++;
+    work->timer++;
     if (GFL_HIDIsTouchPressed()) {
         GCTX_HIDSetUsingTouch(TRUE);
-        wk->timer = 0;
+        work->timer = 0;
         return TRUE;
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         GCTX_HIDSetUsingTouch(FALSE);
-        wk->timer = 0;
+        work->timer = 0;
         return TRUE;
     }
     return FALSE;
 }
 
-int PokedexSearchUI_ListMain(PokedexSearchWork *wk) {
+int PokedexSearchUI_ListMain(PokedexSearchWork *work) {
     int ret = GFL_HIDGetTouchPressedRect(sPokedexSearchListTouch);
 
     if (ret != TOUCH_RECT_NONE) {
@@ -285,14 +285,14 @@ int PokedexSearchUI_ListMain(PokedexSearchWork *wk) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             GCTX_HIDSetUsingTouch(FALSE);
-            FrameList_ShowCursor(wk->frameList);
+            FrameList_ShowCursor(work->frameList);
         }
         return POKEDEX_SEARCH_UI_LIST_RESET;
     }
     return ret;
 }
 
-int PokedexSearchUI_ShapeListMain(PokedexSearchWork *wk) {
+int PokedexSearchUI_ShapeListMain(PokedexSearchWork *work) {
     int ret = GFL_HIDGetTouchPressedRect(sPokedexSearchShapeListTouch);
 
     if (ret != TOUCH_RECT_NONE) {
@@ -310,7 +310,7 @@ int PokedexSearchUI_ShapeListMain(PokedexSearchWork *wk) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             GCTX_HIDSetUsingTouch(FALSE);
-            FrameList_ShowCursor(wk->frameList);
+            FrameList_ShowCursor(work->frameList);
         }
         return POKEDEX_SEARCH_UI_LIST_RESET;
     }

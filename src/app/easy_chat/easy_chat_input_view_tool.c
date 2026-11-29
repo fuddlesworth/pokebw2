@@ -16,21 +16,21 @@ static void EasyChatInputViewTool_BrightTask(TCB *tcb, void *data);
 
 const CellActorPosition EASY_CHAT_INPUT_VIEW_CURSOR_HIDE_POSITION = { 400, 300 };
 
-void EasyChatInputViewTool_SetupScrollWork(EasyChatInputViewToolScrollWork *wk, u32 bg, int direction, int vector,
+void EasyChatInputViewTool_SetupScrollWork(EasyChatInputViewToolScrollWork *work, u32 bg, int direction, int vector,
                                            int wait) {
-    wk->bg = bg;
+    work->bg = bg;
     if (direction == EASY_CHAT_INPUT_VIEW_TOOL_SCROLL_X) {
-        wk->pos = GFL_BGSystemGetBGOffsetX2(bg);
-        wk->op = BG_MOVE_SET_X;
+        work->pos = GFL_BGSystemGetBGOffsetX2(bg);
+        work->op = BG_MOVE_SET_X;
     } else {
-        wk->pos = GFL_BGSystemGetBGOffsetY2(bg);
-        wk->op = BG_MOVE_SET_Y;
+        work->pos = GFL_BGSystemGetBGOffsetY2(bg);
+        work->op = BG_MOVE_SET_Y;
     }
-    wk->endPosition = (wk->pos + vector) & 0x1ff;
-    wk->pos <<= FX32_SHIFT;
-    wk->step = (vector << FX32_SHIFT) / wait;
-    wk->timer = wait;
-    wk->seq = 0;
+    work->endPosition = (work->pos + vector) & 0x1ff;
+    work->pos <<= FX32_SHIFT;
+    work->step = (vector << FX32_SHIFT) / wait;
+    work->timer = wait;
+    work->seq = 0;
 }
 
 enum {
@@ -39,16 +39,16 @@ enum {
     STEP_DONE,
 };
 
-BOOL EasyChatInputViewTool_WaitScroll(EasyChatInputViewToolScrollWork *wk) {
-    switch (wk->seq) {
+BOOL EasyChatInputViewTool_WaitScroll(EasyChatInputViewToolScrollWork *work) {
+    switch (work->seq) {
     case STEP_ADD_TASK:
-        wk->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_ScrollTask, wk, 0);
-        wk->seq++;
+        work->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_ScrollTask, work, 0);
+        work->seq++;
         break;
     case STEP_WAIT_TIMER:
-        if (wk->timer == 0) {
-            GFL_TCBRemove(wk->tcb);
-            wk->seq++;
+        if (work->timer == 0) {
+            GFL_TCBRemove(work->tcb);
+            work->seq++;
             return TRUE;
         }
         break;
@@ -59,34 +59,34 @@ BOOL EasyChatInputViewTool_WaitScroll(EasyChatInputViewToolScrollWork *wk) {
 }
 
 static void EasyChatInputViewTool_ScrollTask(TCB *tcb, void *data) {
-    EasyChatInputViewToolScrollWork *wk = data;
+    EasyChatInputViewToolScrollWork *work = data;
 
-    if (wk->timer) {
-        wk->pos += wk->step;
-        GFL_BGSystemMoveBG(wk->bg, wk->op, wk->pos >> FX32_SHIFT);
-        wk->timer--;
+    if (work->timer) {
+        work->pos += work->step;
+        GFL_BGSystemMoveBG(work->bg, work->op, work->pos >> FX32_SHIFT);
+        work->timer--;
     } else {
-        GFL_BGSystemMoveBG(wk->bg, wk->op, wk->endPosition);
+        GFL_BGSystemMoveBG(work->bg, work->op, work->endPosition);
     }
 }
 
-void EasyChatInputViewTool_SetupBlendWork(EasyChatInputViewToolBlendWork *wk, int plane1, int plane2, int start,
+void EasyChatInputViewTool_SetupBlendWork(EasyChatInputViewToolBlendWork *work, int plane1, int plane2, int start,
                                           int end, int wait) {
-    wk->plane1 = plane1;
-    wk->plane2 = plane2;
-    wk->wait = wait;
-    wk->ev = start;
-    wk->evStep = (end - start) / wait;
-    wk->evEnd = end;
-    wk->seq = 0;
-    wk->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_BlendTask, wk, 0);
+    work->plane1 = plane1;
+    work->plane2 = plane2;
+    work->wait = wait;
+    work->ev = start;
+    work->evStep = (end - start) / wait;
+    work->evEnd = end;
+    work->seq = 0;
+    work->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_BlendTask, work, 0);
 }
 
-BOOL EasyChatInputViewTool_WaitBlend(EasyChatInputViewToolBlendWork *wk) {
-    if (wk->seq == 0) {
-        if (wk->wait == 0) {
-            GFL_TCBRemove(wk->tcb);
-            wk->seq++;
+BOOL EasyChatInputViewTool_WaitBlend(EasyChatInputViewToolBlendWork *work) {
+    if (work->seq == 0) {
+        if (work->wait == 0) {
+            GFL_TCBRemove(work->tcb);
+            work->seq++;
             return TRUE;
         }
     } else {
@@ -96,39 +96,39 @@ BOOL EasyChatInputViewTool_WaitBlend(EasyChatInputViewToolBlendWork *wk) {
 }
 
 static void EasyChatInputViewTool_BlendTask(TCB *tcb, void *data) {
-    EasyChatInputViewToolBlendWork *wk = data;
+    EasyChatInputViewToolBlendWork *work = data;
     int ev;
 
-    if (wk->wait) {
-        wk->ev += wk->evStep;
-        ev = wk->ev >> 3;
-        wk->wait--;
+    if (work->wait) {
+        work->ev += work->evStep;
+        ev = work->ev >> 3;
+        work->wait--;
     } else {
-        ev = wk->evEnd >> 3;
+        ev = work->evEnd >> 3;
     }
     if (ev > 16) {
         ev = 16;
     }
-    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, wk->plane1, wk->plane2, ev, 16 - ev);
+    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, work->plane1, work->plane2, ev, 16 - ev);
 }
 
-void EasyChatInputViewTool_SetupBrightWork(EasyChatInputViewToolBlendWork *wk, int plane, int start, int end,
+void EasyChatInputViewTool_SetupBrightWork(EasyChatInputViewToolBlendWork *work, int plane, int start, int end,
                                            int wait) {
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, plane, start);
-    wk->plane1 = plane;
-    wk->wait = wait;
-    wk->ev = start << FX32_SHIFT;
-    wk->evEnd = end << FX32_SHIFT;
-    wk->evStep = (wk->evEnd - wk->ev) / wait;
-    wk->seq = 0;
-    wk->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_BrightTask, wk, 0);
+    work->plane1 = plane;
+    work->wait = wait;
+    work->ev = start << FX32_SHIFT;
+    work->evEnd = end << FX32_SHIFT;
+    work->evStep = (work->evEnd - work->ev) / wait;
+    work->seq = 0;
+    work->tcb = EasyChatInputView_AddVTask(EasyChatInputViewTool_BrightTask, work, 0);
 }
 
-BOOL EasyChatInputViewTool_WaitBright(EasyChatInputViewToolBlendWork *wk) {
-    if (wk->seq == 0) {
-        if (wk->wait == 0) {
-            GFL_TCBRemove(wk->tcb);
-            wk->seq++;
+BOOL EasyChatInputViewTool_WaitBright(EasyChatInputViewToolBlendWork *work) {
+    if (work->seq == 0) {
+        if (work->wait == 0) {
+            GFL_TCBRemove(work->tcb);
+            work->seq++;
             return TRUE;
         }
     } else {
@@ -138,15 +138,15 @@ BOOL EasyChatInputViewTool_WaitBright(EasyChatInputViewToolBlendWork *wk) {
 }
 
 static void EasyChatInputViewTool_BrightTask(TCB *tcb, void *data) {
-    EasyChatInputViewToolBlendWork *wk = data;
+    EasyChatInputViewToolBlendWork *work = data;
     int brightness;
 
-    if (wk->wait) {
-        wk->ev += wk->evStep;
-        brightness = wk->ev >> FX32_SHIFT;
-        wk->wait--;
+    if (work->wait) {
+        work->ev += work->evStep;
+        brightness = work->ev >> FX32_SHIFT;
+        work->wait--;
     } else {
-        brightness = wk->evEnd >> FX32_SHIFT;
+        brightness = work->evEnd >> FX32_SHIFT;
     }
-    G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, wk->plane1, brightness);
+    G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, work->plane1, brightness);
 }

@@ -212,16 +212,16 @@ BOOL TrainerCard_Main(GameProc *proc, u32 *state, void *param, void *work);
 BOOL TrainerCard_Exit(GameProc *proc, u32 *state, void *param, void *work);
 
 // trcard_bmp.c
-void TrainerCardBmp_Init(TrainerCardWork *wk);
-void TrainerCardBmp_Exit(TrainerCardWork *wk);
-void TrainerCardBmp_DrawFront(TrainerCardWork *wk, BmpWin **win, const TrainerCardData *data);
-void TrainerCardBmp_DrawUnionView(TrainerCardWork *wk, u32 view, BOOL flush);
-void TrainerCardBmp_DrawPersonality(TrainerCardWork *wk, u32 personality, BOOL flush);
-void TrainerCardBmp_Flush(TrainerCardWork *wk, BmpWin **win);
-void TrainerCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData *data);
-void TrainerCardBmp_InitRows(TrainerCardWork *wk, TrainerCardData *shown, TrainerCardData *own);
-void TrainerCardBmp_DrawList(TrainerCardWork *wk, int scroll, BOOL flush, int color);
-void TrainerCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *stringBuffer);
+void TrainerCardBmp_Init(TrainerCardWork *work);
+void TrainerCardBmp_Exit(TrainerCardWork *work);
+void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWin **win, const TrainerCardData *data);
+void TrainerCardBmp_DrawUnionView(TrainerCardWork *work, u32 view, BOOL flush);
+void TrainerCardBmp_DrawPersonality(TrainerCardWork *work, u32 personality, BOOL flush);
+void TrainerCardBmp_Flush(TrainerCardWork *work, BmpWin **win);
+void TrainerCardBmp_DrawBack(TrainerCardWork *work, BmpWin **win, TrainerCardData *data);
+void TrainerCardBmp_InitRows(TrainerCardWork *work, TrainerCardData *shown, TrainerCardData *own);
+void TrainerCardBmp_DrawList(TrainerCardWork *work, int scroll, BOOL flush, int color);
+void TrainerCardBmp_Stub(TrainerCardWork *work, BmpWin *win, u32 a2, StrBuf *stringBuffer);
 
 // trcard_obj.c
 void TrainerCardObj_Init(TrainerCardObjWork *obj, const BGSystemVRAMConfig *vram);

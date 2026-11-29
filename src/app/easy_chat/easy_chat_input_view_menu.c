@@ -79,29 +79,29 @@ typedef struct {
     u8 anim;
 } EasyChatInputViewMenuArrow;
 
-static void EasyChatInputViewMenu_Clear(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_StartSearchBackButton(PMSIVMenu *wk);
-static BOOL EasyChatInputViewMenu_WaitSearchBackButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_StartCategoryModeButton(PMSIVMenu *wk);
-static BOOL EasyChatInputViewMenu_WaitCategoryModeButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_EndCategoryModeButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_StartSearchEraseButton(PMSIVMenu *wk);
-static BOOL EasyChatInputViewMenu_WaitSearchEraseButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_StartSearchSubmitButton(PMSIVMenu *wk);
-static BOOL EasyChatInputViewMenu_WaitSearchSubmitButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_SetupTypeButtons(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_FreeTypeButtons(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_SetTypeButtonAnim(PMSIVMenu *wk, u32 button, BOOL on);
-static void EasyChatInputViewMenu_SetupArrows(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_FreeArrows(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_SetupReturnButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_ShowReturnButton(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_SetupSearchButtons(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_SetupColors(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_FreeColors(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_UpdateColors(PMSIVMenu *wk);
-static void EasyChatInputViewMenu_StartTypeButtonPulse(PMSIVMenu *wk, u32 button);
-static void EasyChatInputViewMenu_EndTypeButtonPulse(PMSIVMenu *wk, u32 button);
+static void EasyChatInputViewMenu_Clear(PMSIVMenu *work);
+static void EasyChatInputViewMenu_StartSearchBackButton(PMSIVMenu *work);
+static BOOL EasyChatInputViewMenu_WaitSearchBackButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_StartCategoryModeButton(PMSIVMenu *work);
+static BOOL EasyChatInputViewMenu_WaitCategoryModeButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_EndCategoryModeButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_StartSearchEraseButton(PMSIVMenu *work);
+static BOOL EasyChatInputViewMenu_WaitSearchEraseButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_StartSearchSubmitButton(PMSIVMenu *work);
+static BOOL EasyChatInputViewMenu_WaitSearchSubmitButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_SetupTypeButtons(PMSIVMenu *work);
+static void EasyChatInputViewMenu_FreeTypeButtons(PMSIVMenu *work);
+static void EasyChatInputViewMenu_SetTypeButtonAnim(PMSIVMenu *work, u32 button, BOOL on);
+static void EasyChatInputViewMenu_SetupArrows(PMSIVMenu *work);
+static void EasyChatInputViewMenu_FreeArrows(PMSIVMenu *work);
+static void EasyChatInputViewMenu_SetupReturnButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_ShowReturnButton(PMSIVMenu *work);
+static void EasyChatInputViewMenu_SetupSearchButtons(PMSIVMenu *work);
+static void EasyChatInputViewMenu_SetupColors(PMSIVMenu *work);
+static void EasyChatInputViewMenu_FreeColors(PMSIVMenu *work);
+static void EasyChatInputViewMenu_UpdateColors(PMSIVMenu *work);
+static void EasyChatInputViewMenu_StartTypeButtonPulse(PMSIVMenu *work, u32 button);
+static void EasyChatInputViewMenu_EndTypeButtonPulse(PMSIVMenu *work, u32 button);
 
 // The button of each sentence type
 static const u8 sEasyChatInputViewMenuTypeButtons[EASY_CHAT_INPUT_VIEW_MENU_SENTENCE_TYPE_COUNT] = { 1, 2, 3, 4, 5 };
@@ -117,155 +117,155 @@ static const u8 sEasyChatInputViewMenuTypeButtonAnims[EASY_CHAT_INPUT_VIEW_MENU_
 };
 
 PMSIVMenu *EasyChatInputViewMenu_Create(PMSInputView *vwk, const PMSInputWork *mwk, const PMSInputData *dwk) {
-    PMSIVMenu *wk = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSIVMenu), TRUE, "pmsiv_menu.c", 309);
+    PMSIVMenu *work = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT, sizeof(PMSIVMenu), TRUE, "pmsiv_menu.c", 309);
     int i;
 
-    wk->vwk = vwk;
-    wk->mwk = mwk;
-    wk->dwk = dwk;
-    wk->keyMode = EasyChatInput_GetKeyModePtr(mwk);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MENU_MESSAGE_FILE,
-                                            HEAPID_EASY_CHAT_INPUT);
+    work->vwk = vwk;
+    work->mwk = mwk;
+    work->dwk = dwk;
+    work->keyMode = EasyChatInput_GetKeyModePtr(mwk);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MENU_MESSAGE_FILE,
+                                              HEAPID_EASY_CHAT_INPUT);
     for (i = 0; i < 3; i++) {
-        wk->taskMenuResource[i] =
-            AppTaskMenuResource_Create(0, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EasyChatInputView_GetFont(wk->vwk),
-                                       EasyChatInputView_GetPrintQueue(wk->vwk), HEAPID_EASY_CHAT_INPUT);
+        work->taskMenuResource[i] = AppTaskMenuResource_Create(
+            0, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EasyChatInputView_GetFont(work->vwk),
+            EasyChatInputView_GetPrintQueue(work->vwk), HEAPID_EASY_CHAT_INPUT);
     }
     GFL_BGSystemLoadNCLRDefault(ARCID_PMSI, 9, 0, 0x1c0, 0x40, HEAPID_EASY_CHAT_INPUT);
-    EasyChatInputViewMenu_SetupReturnButton(wk);
-    EasyChatInputViewMenu_SetupTypeButtons(wk);
-    EasyChatInputViewMenu_SetupArrows(wk);
-    EasyChatInputViewMenu_SetupColors(wk);
-    return wk;
+    EasyChatInputViewMenu_SetupReturnButton(work);
+    EasyChatInputViewMenu_SetupTypeButtons(work);
+    EasyChatInputViewMenu_SetupArrows(work);
+    EasyChatInputViewMenu_SetupColors(work);
+    return work;
 }
 
-void EasyChatInputViewMenu_Delete(PMSIVMenu *wk) {
+void EasyChatInputViewMenu_Delete(PMSIVMenu *work) {
     int i;
 
-    EasyChatInputViewMenu_Clear(wk);
-    CellActor_Delete(wk->returnButton);
-    CellActorSystem_FreePltt(wk->returnPalette);
-    CellActorSystem_FreeChars(wk->returnChars);
-    CellActorSystem_FreeCellAnims(wk->returnCellAnims);
+    EasyChatInputViewMenu_Clear(work);
+    CellActor_Delete(work->returnButton);
+    CellActorSystem_FreePltt(work->returnPalette);
+    CellActorSystem_FreeChars(work->returnChars);
+    CellActorSystem_FreeCellAnims(work->returnCellAnims);
     for (i = 0; i < 3; i++) {
-        AppTaskMenuResource_Free(wk->taskMenuResource[i]);
+        AppTaskMenuResource_Free(work->taskMenuResource[i]);
     }
-    EasyChatInputViewMenu_FreeColors(wk);
-    EasyChatInputViewMenu_FreeArrows(wk);
-    EasyChatInputViewMenu_FreeTypeButtons(wk);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_HeapFree(wk);
+    EasyChatInputViewMenu_FreeColors(work);
+    EasyChatInputViewMenu_FreeArrows(work);
+    EasyChatInputViewMenu_FreeTypeButtons(work);
+    GFL_MessageDataFree(work->msgData);
+    GFL_HeapFree(work);
 }
 
-void EasyChatInputViewMenu_Main(PMSIVMenu *wk) {
+void EasyChatInputViewMenu_Main(PMSIVMenu *work) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (wk->buttons[i] != NULL) {
-            AppTaskMenuWindow_Update(wk->buttons[i]);
+        if (work->buttons[i] != NULL) {
+            AppTaskMenuWindow_Update(work->buttons[i]);
         }
     }
-    switch (wk->returnSequence) {
+    switch (work->returnSequence) {
     case RETURN_SEQUENCE_NONE:
         break;
     case RETURN_SEQUENCE_START:
-        wk->returnSequence = RETURN_SEQUENCE_WAIT;
+        work->returnSequence = RETURN_SEQUENCE_WAIT;
         // fallthrough
     case RETURN_SEQUENCE_WAIT:
-        if (!CellActor_IsAnimActive(wk->returnButton)) {
-            wk->returnSequence = RETURN_SEQUENCE_END;
+        if (!CellActor_IsAnimActive(work->returnButton)) {
+            work->returnSequence = RETURN_SEQUENCE_END;
         }
         break;
     case RETURN_SEQUENCE_END:
-        wk->returnSequence = RETURN_SEQUENCE_NONE;
+        work->returnSequence = RETURN_SEQUENCE_NONE;
         break;
     }
-    EasyChatInputViewMenu_UpdateColors(wk);
+    EasyChatInputViewMenu_UpdateColors(work);
 }
 
-static void EasyChatInputViewMenu_Clear(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_Clear(PMSIVMenu *work) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (wk->items[i].str != NULL) {
-            GFL_StringBufFree(wk->items[i].str);
-            wk->items[i].str = NULL;
+        if (work->items[i].str != NULL) {
+            GFL_StringBufFree(work->items[i].str);
+            work->items[i].str = NULL;
         }
-        if (wk->buttons[i] != NULL) {
-            AppTaskMenuWindow_Free(wk->buttons[i]);
-            wk->buttons[i] = NULL;
+        if (work->buttons[i] != NULL) {
+            AppTaskMenuWindow_Free(work->buttons[i]);
+            work->buttons[i] = NULL;
         }
     }
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_COUNT; i++) {
-        CellActor_SetVisible(wk->typeButtons[i], FALSE);
+        CellActor_SetVisible(work->typeButtons[i], FALSE);
     }
     for (i = 0; i < 2; i++) {
-        CellActor_SetVisible(wk->arrows[i], FALSE);
+        CellActor_SetVisible(work->arrows[i], FALSE);
     }
     GFL_BGSystemLoadScript(0);
-    CellActor_SetVisible(wk->returnButton, FALSE);
+    CellActor_SetVisible(work->returnButton, FALSE);
 }
 
-void EasyChatInputViewMenu_SetupEditButtons(PMSIVMenu *wk) {
+void EasyChatInputViewMenu_SetupEditButtons(PMSIVMenu *work) {
     int i;
 
-    EasyChatInputViewMenu_Clear(wk);
+    EasyChatInputViewMenu_Clear(work);
     for (i = 0; i < 2; i++) {
-        AppTaskMenuItem *item = &wk->items[i];
+        AppTaskMenuItem *item = &work->items[i];
 
-        wk->items[i].str = GFL_MessageDataLoadStringBufferNew(wk->msgData, i + 14);
-        wk->items[i].color = EASY_CHAT_INPUT_VIEW_MENU_TEXT_COLOR;
-        wk->items[i].type = i == 1 ? APP_TASKMENU_ITEM_RETURN : 0;
-        wk->buttons[i] =
-            AppTaskMenuWindow_Create(wk->taskMenuResource[i], item, 23, i * 3 + 18, 9, HEAPID_EASY_CHAT_INPUT);
-        AppTaskMenuWindow_SetPalette(wk->buttons[i], wk->taskMenuResource[i], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE,
-                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
+        work->items[i].str = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 14);
+        work->items[i].color = EASY_CHAT_INPUT_VIEW_MENU_TEXT_COLOR;
+        work->items[i].type = i == 1 ? APP_TASKMENU_ITEM_RETURN : 0;
+        work->buttons[i] =
+            AppTaskMenuWindow_Create(work->taskMenuResource[i], item, 23, i * 3 + 18, 9, HEAPID_EASY_CHAT_INPUT);
+        AppTaskMenuWindow_SetPalette(work->buttons[i], work->taskMenuResource[i],
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
     }
-    EasyChatInputViewMenu_UpdateEditButtons(wk);
+    EasyChatInputViewMenu_UpdateEditButtons(work);
     GFL_BGSystemLoadScript(0);
-    if (!EasyChatInput_HasStartSentence(wk->mwk) &&
-        EasyChatInput_GetInputMode(wk->mwk) == EASY_CHAT_INPUT_MODE_SENTENCE) {
-        CellActor_SetVisible(wk->typeButtons[0], TRUE);
-        CellActor_SetVisible(wk->typeButtons[1], TRUE);
-        CellActor_SetVisible(wk->typeButtons[2], TRUE);
-        CellActor_SetVisible(wk->typeButtons[3], TRUE);
-        CellActor_SetVisible(wk->typeButtons[4], TRUE);
-        CellActor_SetVisible(wk->typeButtons[5], TRUE);
-        CellActor_SetVisible(wk->typeButtons[6], TRUE);
+    if (!EasyChatInput_HasStartSentence(work->mwk) &&
+        EasyChatInput_GetInputMode(work->mwk) == EASY_CHAT_INPUT_MODE_SENTENCE) {
+        CellActor_SetVisible(work->typeButtons[0], TRUE);
+        CellActor_SetVisible(work->typeButtons[1], TRUE);
+        CellActor_SetVisible(work->typeButtons[2], TRUE);
+        CellActor_SetVisible(work->typeButtons[3], TRUE);
+        CellActor_SetVisible(work->typeButtons[4], TRUE);
+        CellActor_SetVisible(work->typeButtons[5], TRUE);
+        CellActor_SetVisible(work->typeButtons[6], TRUE);
         for (i = 0; i < 2; i++) {
-            CellActor_SetVisible(wk->arrows[i], TRUE);
+            CellActor_SetVisible(work->arrows[i], TRUE);
         }
     }
-    EasyChatInputViewMenu_UpdateSentenceType(wk);
+    EasyChatInputViewMenu_UpdateSentenceType(work);
 }
 
-void EasyChatInputViewMenu_SetupCategoryButtons(PMSIVMenu *wk) {
-    EasyChatInputViewMenu_Clear(wk);
-    CellActor_SetVisible(wk->typeButtons[EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE], TRUE);
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
-        EasyChatInputViewMenu_ShowReturnButton(wk);
+void EasyChatInputViewMenu_SetupCategoryButtons(PMSIVMenu *work) {
+    EasyChatInputViewMenu_Clear(work);
+    CellActor_SetVisible(work->typeButtons[EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE], TRUE);
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_GROUP) {
+        EasyChatInputViewMenu_ShowReturnButton(work);
     } else {
-        EasyChatInputViewMenu_SetupSearchButtons(wk);
+        EasyChatInputViewMenu_SetupSearchButtons(work);
     }
 }
 
-void EasyChatInputViewMenu_SetupWordWindowButtons(PMSIVMenu *wk) {
-    EasyChatInputViewMenu_Clear(wk);
-    CellActor_SetVisible(wk->returnButton, TRUE);
-    CellActor_SetSequence(wk->returnButton, 1);
-    wk->returnSequence = RETURN_SEQUENCE_NONE;
+void EasyChatInputViewMenu_SetupWordWindowButtons(PMSIVMenu *work) {
+    EasyChatInputViewMenu_Clear(work);
+    CellActor_SetVisible(work->returnButton, TRUE);
+    CellActor_SetSequence(work->returnButton, 1);
+    work->returnSequence = RETURN_SEQUENCE_NONE;
 }
 
-void EasyChatInputViewMenu_UpdateSentenceType(PMSIVMenu *wk) {
+void EasyChatInputViewMenu_UpdateSentenceType(PMSIVMenu *work) {
     int prev = -1;
     int cur = -1;
-    u32 type = EasyChatInput_GetSentenceType(wk->mwk);
+    u32 type = EasyChatInput_GetSentenceType(work->mwk);
     int i;
     u16 anim;
 
     for (i = 1; i <= EASY_CHAT_INPUT_VIEW_MENU_SENTENCE_TYPE_COUNT; i++) {
-        anim = CellActor_GetSequence(wk->typeButtons[i]);
+        anim = CellActor_GetSequence(work->typeButtons[i]);
         if (anim == sEasyChatInputViewMenuTypeButtonAnims[i][1]) {
             prev = i;
             break;
@@ -278,62 +278,64 @@ void EasyChatInputViewMenu_UpdateSentenceType(PMSIVMenu *wk) {
         }
     }
     if (prev >= 0 && prev != cur) {
-        EasyChatInputViewMenu_EndTypeButtonPulse(wk, prev);
+        EasyChatInputViewMenu_EndTypeButtonPulse(work, prev);
     }
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_MENU_SENTENCE_TYPE_COUNT; i++) {
-        EasyChatInputViewMenu_SetTypeButtonAnim(wk, sEasyChatInputViewMenuTypeButtons[i], i == type ? TRUE : FALSE);
+        EasyChatInputViewMenu_SetTypeButtonAnim(work, sEasyChatInputViewMenuTypeButtons[i], i == type ? TRUE : FALSE);
     }
     if (cur >= 0 && prev != cur) {
-        EasyChatInputViewMenu_StartTypeButtonPulse(wk, cur);
+        EasyChatInputViewMenu_StartTypeButtonPulse(work, cur);
     }
 }
 
-void EasyChatInputViewMenu_UpdateEditButtons(PMSIVMenu *wk) {
-    if (EasyChatInput_IsEditComplete(wk->mwk)) {
-        AppTaskMenuWindow_SetPalette(wk->buttons[0], wk->taskMenuResource[0], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE,
+void EasyChatInputViewMenu_UpdateEditButtons(PMSIVMenu *work) {
+    if (EasyChatInput_IsEditComplete(work->mwk)) {
+        AppTaskMenuWindow_SetPalette(work->buttons[0], work->taskMenuResource[0],
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
+    } else {
+        AppTaskMenuWindow_SetPalette(
+            work->buttons[0], work->taskMenuResource[0], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE_OFF,
+            EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
+    }
+}
+
+void EasyChatInputViewMenu_UpdateSearchButtons(PMSIVMenu *work) {
+    if (EasyChatInput_GetSearchResultCount(work->mwk)) {
+        AppTaskMenuWindow_SetPalette(work->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
+                                     work->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
+    } else {
+        AppTaskMenuWindow_SetPalette(work->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
+                                     work->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE_OFF,
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
-    } else {
-        AppTaskMenuWindow_SetPalette(
-            wk->buttons[0], wk->taskMenuResource[0], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE_OFF,
-            EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
     }
-}
-
-void EasyChatInputViewMenu_UpdateSearchButtons(PMSIVMenu *wk) {
-    if (EasyChatInput_GetSearchResultCount(wk->mwk)) {
-        AppTaskMenuWindow_SetPalette(wk->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
-                                     wk->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
+    if (EasyChatInput_GetSearchInputLen(work->mwk)) {
+        AppTaskMenuWindow_SetPalette(work->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
+                                     work->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
     } else {
-        AppTaskMenuWindow_SetPalette(
-            wk->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT],
-            wk->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE_OFF,
-            EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
-    }
-    if (EasyChatInput_GetSearchInputLen(wk->mwk)) {
-        AppTaskMenuWindow_SetPalette(wk->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
-                                     wk->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
-                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
+        AppTaskMenuWindow_SetPalette(work->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
+                                     work->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE_OFF,
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
-    } else {
-        AppTaskMenuWindow_SetPalette(
-            wk->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE],
-            wk->taskMenuResource[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE_OFF,
-            EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
     }
 }
 
-static void EasyChatInputViewMenu_StartSearchBackButton(PMSIVMenu *wk) {
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
-        EasyChatInputViewMenu_FlashButton(wk, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK, TRUE);
+static void EasyChatInputViewMenu_StartSearchBackButton(PMSIVMenu *work) {
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+        EasyChatInputViewMenu_FlashButton(work, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK, TRUE);
     }
 }
 
-static BOOL EasyChatInputViewMenu_WaitSearchBackButton(PMSIVMenu *wk) {
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
-        if (EasyChatInputViewMenu_IsFlashFinished(wk, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK)) {
+static BOOL EasyChatInputViewMenu_WaitSearchBackButton(PMSIVMenu *work) {
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+        if (EasyChatInputViewMenu_IsFlashFinished(work, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK)) {
             return TRUE;
         }
         return FALSE;
@@ -341,31 +343,31 @@ static BOOL EasyChatInputViewMenu_WaitSearchBackButton(PMSIVMenu *wk) {
     return TRUE;
 }
 
-static void EasyChatInputViewMenu_StartCategoryModeButton(PMSIVMenu *wk) {
-    EasyChatInputViewMenu_SetTypeButtonAnim(wk, EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE, TRUE);
+static void EasyChatInputViewMenu_StartCategoryModeButton(PMSIVMenu *work) {
+    EasyChatInputViewMenu_SetTypeButtonAnim(work, EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE, TRUE);
 }
 
-static BOOL EasyChatInputViewMenu_WaitCategoryModeButton(PMSIVMenu *wk) {
-    if (!CellActor_IsAnimActive(wk->typeButtons[EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE])) {
+static BOOL EasyChatInputViewMenu_WaitCategoryModeButton(PMSIVMenu *work) {
+    if (!CellActor_IsAnimActive(work->typeButtons[EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE])) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void EasyChatInputViewMenu_EndCategoryModeButton(PMSIVMenu *wk) {
-    EasyChatInputViewMenu_SetTypeButtonAnim(wk, EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE, FALSE);
+static void EasyChatInputViewMenu_EndCategoryModeButton(PMSIVMenu *work) {
+    EasyChatInputViewMenu_SetTypeButtonAnim(work, EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE, FALSE);
 }
 
-static void EasyChatInputViewMenu_StartSearchEraseButton(PMSIVMenu *wk) {
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
-        EasyChatInputViewMenu_FlashButton(wk, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE, TRUE);
+static void EasyChatInputViewMenu_StartSearchEraseButton(PMSIVMenu *work) {
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+        EasyChatInputViewMenu_FlashButton(work, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE, TRUE);
     }
 }
 
-static BOOL EasyChatInputViewMenu_WaitSearchEraseButton(PMSIVMenu *wk) {
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
-        if (EasyChatInputViewMenu_IsFlashFinished(wk, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE)) {
-            AppTaskMenuWindow_ResetFlash(wk->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE]);
+static BOOL EasyChatInputViewMenu_WaitSearchEraseButton(PMSIVMenu *work) {
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+        if (EasyChatInputViewMenu_IsFlashFinished(work, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE)) {
+            AppTaskMenuWindow_ResetFlash(work->buttons[EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_ERASE]);
             return TRUE;
         }
     } else {
@@ -374,121 +376,121 @@ static BOOL EasyChatInputViewMenu_WaitSearchEraseButton(PMSIVMenu *wk) {
     return FALSE;
 }
 
-static void EasyChatInputViewMenu_StartSearchSubmitButton(PMSIVMenu *wk) {
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
-        EasyChatInputViewMenu_FlashButton(wk, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT, TRUE);
+static void EasyChatInputViewMenu_StartSearchSubmitButton(PMSIVMenu *work) {
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+        EasyChatInputViewMenu_FlashButton(work, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT, TRUE);
     }
 }
 
-static BOOL EasyChatInputViewMenu_WaitSearchSubmitButton(PMSIVMenu *wk) {
-    if (EasyChatInput_GetCategoryMode(wk->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
-        return EasyChatInputViewMenu_IsFlashFinished(wk, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT) ? TRUE : FALSE;
+static BOOL EasyChatInputViewMenu_WaitSearchSubmitButton(PMSIVMenu *work) {
+    if (EasyChatInput_GetCategoryMode(work->mwk) == EASY_CHAT_INPUT_CATEGORY_MODE_INITIAL) {
+        return EasyChatInputViewMenu_IsFlashFinished(work, EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_SUBMIT) ? TRUE : FALSE;
     }
     return TRUE;
 }
 
-void EasyChatInputViewMenu_StartButton(PMSIVMenu *wk, u32 button) {
+void EasyChatInputViewMenu_StartButton(PMSIVMenu *work, u32 button) {
     switch (button) {
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_BACK:
-        EasyChatInputViewMenu_StartSearchBackButton(wk);
+        EasyChatInputViewMenu_StartSearchBackButton(work);
         break;
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_CATEGORY_MODE:
-        EasyChatInputViewMenu_StartCategoryModeButton(wk);
+        EasyChatInputViewMenu_StartCategoryModeButton(work);
         break;
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_ERASE:
-        EasyChatInputViewMenu_StartSearchEraseButton(wk);
+        EasyChatInputViewMenu_StartSearchEraseButton(work);
         break;
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT:
-        EasyChatInputViewMenu_StartSearchSubmitButton(wk);
+        EasyChatInputViewMenu_StartSearchSubmitButton(work);
         break;
     }
 }
 
-void EasyChatInputViewMenu_SetSentenceArrow(PMSIVMenu *wk, u32 which) {
+void EasyChatInputViewMenu_SetSentenceArrow(PMSIVMenu *work, u32 which) {
     switch (which) {
     case EASY_CHAT_INPUT_VIEW_SENTENCE_ARROW_PREVIOUS:
-        EasyChatInputViewMenu_SetTypeButtonAnim(wk, 0, TRUE);
+        EasyChatInputViewMenu_SetTypeButtonAnim(work, 0, TRUE);
         break;
     case EASY_CHAT_INPUT_VIEW_SENTENCE_ARROW_NEXT:
-        EasyChatInputViewMenu_SetTypeButtonAnim(wk, 6, TRUE);
+        EasyChatInputViewMenu_SetTypeButtonAnim(work, 6, TRUE);
         break;
     }
 }
 
-BOOL EasyChatInputViewMenu_WaitButton(PMSIVMenu *wk, u32 button) {
+BOOL EasyChatInputViewMenu_WaitButton(PMSIVMenu *work, u32 button) {
     switch (button) {
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_BACK:
-        return EasyChatInputViewMenu_WaitSearchBackButton(wk);
+        return EasyChatInputViewMenu_WaitSearchBackButton(work);
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_CATEGORY_MODE:
-        return EasyChatInputViewMenu_WaitCategoryModeButton(wk);
+        return EasyChatInputViewMenu_WaitCategoryModeButton(work);
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_ERASE:
-        return EasyChatInputViewMenu_WaitSearchEraseButton(wk);
+        return EasyChatInputViewMenu_WaitSearchEraseButton(work);
     case EASY_CHAT_INPUT_VIEW_MENU_ACTION_SEARCH_SUBMIT:
-        return EasyChatInputViewMenu_WaitSearchSubmitButton(wk);
+        return EasyChatInputViewMenu_WaitSearchSubmitButton(work);
     }
     return TRUE;
 }
 
-void EasyChatInputViewMenu_EndButton(PMSIVMenu *wk, u32 button) {
+void EasyChatInputViewMenu_EndButton(PMSIVMenu *work, u32 button) {
     if (button == EASY_CHAT_INPUT_VIEW_MENU_ACTION_CATEGORY_MODE) {
-        EasyChatInputViewMenu_EndCategoryModeButton(wk);
+        EasyChatInputViewMenu_EndCategoryModeButton(work);
     }
 }
 
-void EasyChatInputViewMenu_SetCursor(PMSIVMenu *wk, u8 pos, BOOL active) {
+void EasyChatInputViewMenu_SetCursor(PMSIVMenu *work, u8 pos, BOOL active) {
     int i;
 
-    if (wk->buttons[pos] != NULL) {
+    if (work->buttons[pos] != NULL) {
         for (i = 0; i < 3; i++) {
-            if (wk->buttons[i] != NULL) {
-                AppTaskMenuWindow_SetActive(wk->buttons[i], FALSE);
+            if (work->buttons[i] != NULL) {
+                AppTaskMenuWindow_SetActive(work->buttons[i], FALSE);
             }
         }
-        AppTaskMenuWindow_SetActive(wk->buttons[pos], active);
+        AppTaskMenuWindow_SetActive(work->buttons[pos], active);
     }
 }
 
-void EasyChatInputViewMenu_FlashButton(PMSIVMenu *wk, u8 pos, BOOL flash) {
+void EasyChatInputViewMenu_FlashButton(PMSIVMenu *work, u8 pos, BOOL flash) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (wk->buttons[i] != NULL) {
-            AppTaskMenuWindow_SetActive(wk->buttons[i], FALSE);
+        if (work->buttons[i] != NULL) {
+            AppTaskMenuWindow_SetActive(work->buttons[i], FALSE);
         }
     }
-    if (wk->buttons[pos] != NULL) {
-        AppTaskMenuWindow_SetFlashing(wk->buttons[pos], flash);
+    if (work->buttons[pos] != NULL) {
+        AppTaskMenuWindow_SetFlashing(work->buttons[pos], flash);
     }
 }
 
-BOOL EasyChatInputViewMenu_IsFlashFinished(PMSIVMenu *wk, u8 pos) {
-    return AppTaskMenuWindow_IsFlashFinished(wk->buttons[pos]);
+BOOL EasyChatInputViewMenu_IsFlashFinished(PMSIVMenu *work, u8 pos) {
+    return AppTaskMenuWindow_IsFlashFinished(work->buttons[pos]);
 }
 
-BOOL EasyChatInputViewMenu_StartReturn(PMSIVMenu *wk) {
-    if (CellActor_IsVisible(wk->returnButton) && wk->returnSequence == RETURN_SEQUENCE_NONE) {
-        CellActor_SetSequence(wk->returnButton, 9);
-        wk->returnSequence = RETURN_SEQUENCE_START;
+BOOL EasyChatInputViewMenu_StartReturn(PMSIVMenu *work) {
+    if (CellActor_IsVisible(work->returnButton) && work->returnSequence == RETURN_SEQUENCE_NONE) {
+        CellActor_SetSequence(work->returnButton, 9);
+        work->returnSequence = RETURN_SEQUENCE_START;
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL EasyChatInputViewMenu_WaitReturn(PMSIVMenu *wk) {
-    if (CellActor_IsVisible(wk->returnButton) && wk->returnSequence != RETURN_SEQUENCE_END) {
+BOOL EasyChatInputViewMenu_WaitReturn(PMSIVMenu *work) {
+    if (CellActor_IsVisible(work->returnButton) && work->returnSequence != RETURN_SEQUENCE_END) {
         return FALSE;
     }
     return TRUE;
 }
 
-static void EasyChatInputViewMenu_SetupTypeButtons(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_SetupTypeButtons(PMSIVMenu *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_PMSI, HEAPID_EASY_CHAT_INPUT);
     int i;
 
-    EasyChatInputView_GetObjResource(wk->vwk, &wk->typeButtonResource, 0, 0);
-    wk->typeButtonResource.chars =
+    EasyChatInputView_GetObjResource(work->vwk, &work->typeButtonResource, 0, 0);
+    work->typeButtonResource.chars =
         CellActorSystem_LoadChars(arc, 13, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_EASY_CHAT_INPUT);
-    wk->typeButtonResource.cellAnims = CellActorSystem_LoadCellAnims(arc, 35, 41, HEAPID_EASY_CHAT_INPUT);
+    work->typeButtonResource.cellAnims = CellActorSystem_LoadCellAnims(arc, 35, 41, HEAPID_EASY_CHAT_INPUT);
     GFL_ArcToolFree(arc);
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_COUNT; i++) {
         s16 x = i * 24;
@@ -496,58 +498,59 @@ static void EasyChatInputViewMenu_SetupTypeButtons(PMSIVMenu *wk) {
         if (i == EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_CATEGORY_MODE) {
             x = 0;
         }
-        wk->typeButtons[i] =
-            EasyChatInputView_AddActor(wk->vwk, &wk->typeButtonResource, x, 168, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
-        EasyChatInputViewMenu_SetTypeButtonAnim(wk, i, FALSE);
-        CellActor_SetVisible(wk->typeButtons[i], FALSE);
+        work->typeButtons[i] =
+            EasyChatInputView_AddActor(work->vwk, &work->typeButtonResource, x, 168, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
+        EasyChatInputViewMenu_SetTypeButtonAnim(work, i, FALSE);
+        CellActor_SetVisible(work->typeButtons[i], FALSE);
     }
 }
 
-static void EasyChatInputViewMenu_FreeTypeButtons(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_FreeTypeButtons(PMSIVMenu *work) {
     int i;
 
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_MENU_TYPE_BUTTON_COUNT; i++) {
-        CellActor_Delete(wk->typeButtons[i]);
+        CellActor_Delete(work->typeButtons[i]);
     }
-    CellActorSystem_FreeChars(wk->typeButtonResource.chars);
-    CellActorSystem_FreeCellAnims(wk->typeButtonResource.cellAnims);
+    CellActorSystem_FreeChars(work->typeButtonResource.chars);
+    CellActorSystem_FreeCellAnims(work->typeButtonResource.cellAnims);
 }
 
-static void EasyChatInputViewMenu_SetTypeButtonAnim(PMSIVMenu *wk, u32 button, BOOL on) {
-    CellActor_SetSequence(wk->typeButtons[button], sEasyChatInputViewMenuTypeButtonAnims[button][on]);
+static void EasyChatInputViewMenu_SetTypeButtonAnim(PMSIVMenu *work, u32 button, BOOL on) {
+    CellActor_SetSequence(work->typeButtons[button], sEasyChatInputViewMenuTypeButtonAnims[button][on]);
 }
 
-static void EasyChatInputViewMenu_SetupArrows(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_SetupArrows(PMSIVMenu *work) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
         const EasyChatInputViewMenuArrow *arrow = &sEasyChatInputViewMenuArrows[i];
 
-        wk->arrows[i] = EasyChatInputView_AddActor(wk->vwk, &wk->typeButtonResource, sEasyChatInputViewMenuArrows[i].x,
-                                                   arrow->y, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
-        CellActor_SetSequence(wk->arrows[i], arrow->anim);
-        CellActor_SetVisible(wk->arrows[i], FALSE);
+        work->arrows[i] =
+            EasyChatInputView_AddActor(work->vwk, &work->typeButtonResource, sEasyChatInputViewMenuArrows[i].x,
+                                       arrow->y, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
+        CellActor_SetSequence(work->arrows[i], arrow->anim);
+        CellActor_SetVisible(work->arrows[i], FALSE);
     }
 }
 
-static void EasyChatInputViewMenu_FreeArrows(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_FreeArrows(PMSIVMenu *work) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        CellActor_Delete(wk->arrows[i]);
+        CellActor_Delete(work->arrows[i]);
     }
 }
 
-static void EasyChatInputViewMenu_SetupReturnButton(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_SetupReturnButton(PMSIVMenu *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_EASY_CHAT_INPUT);
     CellActorSetup setup;
 
-    wk->returnPalette = CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_MAIN,
-                                                      0x180, 0, 3, HEAPID_EASY_CHAT_INPUT);
-    wk->returnChars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN,
-                                                HEAPID_EASY_CHAT_INPUT);
-    wk->returnCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(1),
-                                                        AppMenuCommon_GetTouchBarAnimFile(1), HEAPID_EASY_CHAT_INPUT);
+    work->returnPalette = CellActorSystem_LoadPlttRange(arc, AppMenuCommon_GetTouchBarPaletteFile(),
+                                                        CELL_ACTOR_VRAM_MAIN, 0x180, 0, 3, HEAPID_EASY_CHAT_INPUT);
+    work->returnChars = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN,
+                                                  HEAPID_EASY_CHAT_INPUT);
+    work->returnCellAnims = CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(1),
+                                                          AppMenuCommon_GetTouchBarAnimFile(1), HEAPID_EASY_CHAT_INPUT);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.x = 232;
@@ -555,85 +558,86 @@ static void EasyChatInputViewMenu_SetupReturnButton(PMSIVMenu *wk) {
     setup.sequence = 1;
     setup.priority = 0;
     setup.bgPriority = 3;
-    wk->returnButton = CellActor_Create(EasyChatInputView_GetActorUnit(wk->vwk), wk->returnChars, wk->returnPalette,
-                                        wk->returnCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, HEAPID_EASY_CHAT_INPUT);
-    CellActor_SetAutoAnim(wk->returnButton, TRUE);
-    CellActor_SetVisible(wk->returnButton, FALSE);
-    wk->returnSequence = RETURN_SEQUENCE_NONE;
+    work->returnButton =
+        CellActor_Create(EasyChatInputView_GetActorUnit(work->vwk), work->returnChars, work->returnPalette,
+                         work->returnCellAnims, &setup, CELL_ACTOR_SURFACE_MAIN, HEAPID_EASY_CHAT_INPUT);
+    CellActor_SetAutoAnim(work->returnButton, TRUE);
+    CellActor_SetVisible(work->returnButton, FALSE);
+    work->returnSequence = RETURN_SEQUENCE_NONE;
 }
 
-static void EasyChatInputViewMenu_ShowReturnButton(PMSIVMenu *wk) {
-    CellActor_SetVisible(wk->returnButton, TRUE);
-    CellActor_SetSequence(wk->returnButton, 1);
-    wk->returnSequence = RETURN_SEQUENCE_NONE;
+static void EasyChatInputViewMenu_ShowReturnButton(PMSIVMenu *work) {
+    CellActor_SetVisible(work->returnButton, TRUE);
+    CellActor_SetSequence(work->returnButton, 1);
+    work->returnSequence = RETURN_SEQUENCE_NONE;
 }
 
-static void EasyChatInputViewMenu_SetupSearchButtons(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_SetupSearchButtons(PMSIVMenu *work) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        AppTaskMenuItem *item = &wk->items[i];
+        AppTaskMenuItem *item = &work->items[i];
 
-        wk->items[i].str = GFL_MessageDataLoadStringBufferNew(wk->msgData, i + 18);
-        wk->items[i].color = EASY_CHAT_INPUT_VIEW_MENU_TEXT_COLOR;
-        wk->items[i].type = i == EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK ? APP_TASKMENU_ITEM_RETURN : 0;
-        wk->buttons[i] =
-            AppTaskMenuWindow_Create(wk->taskMenuResource[i], item, i * 9 + 5, 21, 9, HEAPID_EASY_CHAT_INPUT);
-        AppTaskMenuWindow_SetPalette(wk->buttons[i], wk->taskMenuResource[i], EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE,
-                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
+        work->items[i].str = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 18);
+        work->items[i].color = EASY_CHAT_INPUT_VIEW_MENU_TEXT_COLOR;
+        work->items[i].type = i == EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK ? APP_TASKMENU_ITEM_RETURN : 0;
+        work->buttons[i] =
+            AppTaskMenuWindow_Create(work->taskMenuResource[i], item, i * 9 + 5, 21, 9, HEAPID_EASY_CHAT_INPUT);
+        AppTaskMenuWindow_SetPalette(work->buttons[i], work->taskMenuResource[i],
+                                     EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_1,
                                      EASY_CHAT_INPUT_VIEW_MENU_BUTTON_COLOR_2);
     }
-    EasyChatInputViewMenu_UpdateSearchButtons(wk);
+    EasyChatInputViewMenu_UpdateSearchButtons(work);
     GFL_BGSystemLoadScript(0);
 }
 
-static void EasyChatInputViewMenu_SetupColors(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_SetupColors(PMSIVMenu *work) {
     NNSG2dPaletteData *palette;
     void *buf = GFL_G2DIOReadNCLR(ARCID_PMSI, 7, &palette, HEAPID_EASY_CHAT_INPUT);
     u16 *colors = palette->pRawData;
 
-    MI_CpuCopy8(&colors[75], wk->pulseFrom, sizeof(wk->pulseFrom));
-    MI_CpuCopy8(&colors[59], wk->pulseTo, sizeof(wk->pulseTo));
+    MI_CpuCopy8(&colors[75], work->pulseFrom, sizeof(work->pulseFrom));
+    MI_CpuCopy8(&colors[59], work->pulseTo, sizeof(work->pulseTo));
     GFL_HeapFree(buf);
-    MI_CpuCopy8(wk->pulseFrom, wk->pulse, sizeof(wk->pulse));
-    wk->pulseAngle = 0;
+    MI_CpuCopy8(work->pulseFrom, work->pulse, sizeof(work->pulse));
+    work->pulseAngle = 0;
 }
 
-static void EasyChatInputViewMenu_FreeColors(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_FreeColors(PMSIVMenu *work) {
 }
 
-static void EasyChatInputViewMenu_UpdateColors(PMSIVMenu *wk) {
+static void EasyChatInputViewMenu_UpdateColors(PMSIVMenu *work) {
     fx16 ratio;
     u8 i;
 
-    if (wk->pulseAngle + 0x400 >= 0x10000) {
-        wk->pulseAngle = wk->pulseAngle - 0xfc00;
+    if (work->pulseAngle + 0x400 >= 0x10000) {
+        work->pulseAngle = work->pulseAngle - 0xfc00;
     } else {
-        wk->pulseAngle = wk->pulseAngle + 0x400;
+        work->pulseAngle = work->pulseAngle + 0x400;
     }
-    ratio = (FX_CosIdx(wk->pulseAngle) + FX32_ONE) / 2;
+    ratio = (FX_CosIdx(work->pulseAngle) + FX32_ONE) / 2;
     for (i = 0; i < EASY_CHAT_INPUT_VIEW_MENU_PULSE_COLOR_COUNT; i++) {
-        u8 fromR = wk->pulseFrom[i] & GX_RGB_R_MASK;
-        u8 fromG = (wk->pulseFrom[i] & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT;
-        u8 fromB = (wk->pulseFrom[i] & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT;
-        u8 toR = wk->pulseTo[i] & GX_RGB_R_MASK;
-        u8 toG = (wk->pulseTo[i] & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT;
-        u8 toB = (wk->pulseTo[i] & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT;
+        u8 fromR = work->pulseFrom[i] & GX_RGB_R_MASK;
+        u8 fromG = (work->pulseFrom[i] & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT;
+        u8 fromB = (work->pulseFrom[i] & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT;
+        u8 toR = work->pulseTo[i] & GX_RGB_R_MASK;
+        u8 toG = (work->pulseTo[i] & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT;
+        u8 toB = (work->pulseTo[i] & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT;
         u8 r = fromR + (((toR - fromR) * ratio) >> FX32_SHIFT);
         u8 g = fromG + (((toG - fromG) * ratio) >> FX32_SHIFT);
         u8 b = fromB + (((toB - fromB) * ratio) >> FX32_SHIFT);
 
-        wk->pulse[i] = GX_RGB(r, g, b);
+        work->pulse[i] = GX_RGB(r, g, b);
     }
-    NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_OBJ_PLTT_MAIN, 0x56, wk->pulse, sizeof(wk->pulse));
+    NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_2D_OBJ_PLTT_MAIN, 0x56, work->pulse, sizeof(work->pulse));
 }
 
-static void EasyChatInputViewMenu_StartTypeButtonPulse(PMSIVMenu *wk, u32 button) {
-    CellActor_SetPalette(wk->typeButtons[button], 2, 1);
-    MI_CpuCopy8(wk->pulseFrom, wk->pulse, sizeof(wk->pulse));
-    wk->pulseAngle = 0;
+static void EasyChatInputViewMenu_StartTypeButtonPulse(PMSIVMenu *work, u32 button) {
+    CellActor_SetPalette(work->typeButtons[button], 2, 1);
+    MI_CpuCopy8(work->pulseFrom, work->pulse, sizeof(work->pulse));
+    work->pulseAngle = 0;
 }
 
-static void EasyChatInputViewMenu_EndTypeButtonPulse(PMSIVMenu *wk, u32 button) {
-    CellActor_SetPalette(wk->typeButtons[button], 6, 1);
+static void EasyChatInputViewMenu_EndTypeButtonPulse(PMSIVMenu *work, u32 button) {
+    CellActor_SetPalette(work->typeButtons[button], 6, 1);
 }

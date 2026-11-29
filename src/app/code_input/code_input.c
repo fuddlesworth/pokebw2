@@ -49,12 +49,12 @@ static BGSystemVRAMConfig sCodeInputVRAMConfig = {
     GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    CodeInputWork *wk;
+static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
+    CodeInputWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_CODE_INPUT, 0x40000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(CodeInputWork), HEAPID_CODE_INPUT);
-    MI_CpuFill8(wk, 0, sizeof(CodeInputWork));
+    work = GFL_ProcInitSubsystem(proc, sizeof(CodeInputWork), HEAPID_CODE_INPUT);
+    MI_CpuFill8(work, 0, sizeof(CodeInputWork));
     if (param == NULL) {
         int blocks[CODE_INPUT_BLOCK_COUNT];
         CodeInParam *friendCode;
@@ -64,35 +64,35 @@ static BOOL CodeInput_ProcInit(GameProc *proc, u32 *state, void *param, void *wo
         blocks[2] = CODE_INPUT_FRIEND_CODE_BLOCK;
         friendCode =
             CodeInputParam_Create(HEAPID_CODE_INPUT, CODE_INPUT_MODE_FRIEND_CODE, 0, FRIEND_CODE_LENGTH, blocks);
-        wk->param = *friendCode;
+        work->param = *friendCode;
         GFL_HeapFree(friendCode);
     } else {
-        wk->param = *(CodeInParam *)param;
+        work->param = *(CodeInParam *)param;
     }
     GFL_BGSystemDisableAllA();
     GFL_BGSystemDisableAllB();
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
-    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_CODEIN, HEAPID_CODE_INPUT);
+    work->arc = GFL_ArcSystemCreateFileHandle(ARCID_CODEIN, HEAPID_CODE_INPUT);
     GFL_BGSystemCreate(HEAPID_CODE_INPUT);
     BmpWindow_InitAllocator(HEAPID_CODE_INPUT);
-    wk->fade = PaletteFade_Create(HEAPID_CODE_INPUT);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CODE_INPUT);
-    PaletteFade_SetTransferAll(wk->fade, TRUE);
-    PaletteFade_AllocBuffer(wk->fade, 0, 0x200, HEAPID_CODE_INPUT);
+    work->fade = PaletteFade_Create(HEAPID_CODE_INPUT);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CODE_INPUT);
+    PaletteFade_SetTransferAll(work->fade, TRUE);
+    PaletteFade_AllocBuffer(work->fade, 0, 0x200, HEAPID_CODE_INPUT);
     CodeInput_InitBG();
-    CodeInputDisplay_InitActors(wk, &sCodeInputVRAMConfig);
-    CodeInput_InitParam(wk);
-    CodeInput_InitButtons(wk);
+    CodeInputDisplay_InitActors(work, &sCodeInputVRAMConfig);
+    CodeInput_InitParam(work);
+    CodeInput_InitButtons(work);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, 15, 7);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 7, 8);
-    wk->vblankTask = GFL_VBlankTCBAdd(CodeInput_VBlank, wk, 16);
+    work->vblankTask = GFL_VBlankTCBAdd(CodeInput_VBlank, work, 16);
     GFL_NetSetIconScreen(TRUE, HEAPID_CODE_INPUT);
     return TRUE;
 }
 
-static BOOL CodeInput_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BOOL done = CodeInput_Main(work);
+static BOOL CodeInput_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BOOL done = CodeInput_Main(data);
 
     CellActorSystem_Draw();
     if (done) {
@@ -101,12 +101,12 @@ static BOOL CodeInput_ProcMain(GameProc *proc, u32 *state, void *param, void *wo
     return FALSE;
 }
 
-static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    CodeInputWork *wk = work;
+static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    CodeInputWork *work = data;
 
-    GFL_TCBRemove(wk->vblankTask);
-    GFL_FontFree(wk->font);
-    CodeInputDisplay_Free(wk);
+    GFL_TCBRemove(work->vblankTask);
+    GFL_FontFree(work->font);
+    CodeInputDisplay_Free(work);
     BmpWindow_FreeAllocator();
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG0, FALSE);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1, FALSE);
@@ -124,13 +124,13 @@ static BOOL CodeInput_ProcExit(GameProc *proc, u32 *state, void *param, void *wo
     GFL_BGSystemReleaseBG(6);
     GFL_BGSystemReleaseBG(7);
     GFL_BGSystemFree();
-    PaletteFade_FreeBuffer(wk->fade, 0);
-    PaletteFade_Free(wk->fade);
-    GFL_ArcToolFree(wk->arc);
-    GFL_BMN_Delete(wk->buttons);
+    PaletteFade_FreeBuffer(work->fade, 0);
+    PaletteFade_Free(work->fade);
+    GFL_ArcToolFree(work->arc);
+    GFL_BMN_Delete(work->buttons);
     // The screen's own parameter was freed without its string
     if (param == NULL) {
-        GFL_StringBufFree(wk->param.str);
+        GFL_StringBufFree(work->param.str);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_CODE_INPUT);
@@ -194,8 +194,8 @@ static void CodeInput_InitBG(void) {
 }
 
 static void CodeInput_VBlank(TCB *tcb, void *data) {
-    CodeInputWork *wk = data;
+    CodeInputWork *work = data;
 
-    PaletteFade_Transfer(wk->fade);
+    PaletteFade_Transfer(work->fade);
     CellActorSystem_VBlank();
 }

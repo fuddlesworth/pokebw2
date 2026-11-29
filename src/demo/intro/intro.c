@@ -34,55 +34,56 @@ const GameProcFunctions INTRO_PROC_FUNCTIONS = { IntroProc_Init, IntroProc_Main,
 
 const u32 INTRO_SOUND_COUNT = NELEMS(INTRO_SOUNDS);
 
-BOOL IntroProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    IntroWork *wk;
+BOOL IntroProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    IntroWork *work;
 
     GFL_OvlLoad(OVERLAY_ID(139));
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_INTRO, 0x100000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IntroWork), HEAPID_INTRO);
-    MI_CpuFill8(wk, 0, sizeof(IntroWork));
-    wk->heapId = HEAPID_INTRO;
-    wk->param = param;
-    wk->graphic = IntroGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->param->mode, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, wk->heapId);
-    wk->multiCellSprite = IntroMultiCellSprite_Create(wk->heapId, wk->param->mode);
-    wk->g3d = IntroG3d_Create(wk->graphic, wk->param->mode, wk->heapId);
-    wk->particle = IntroParticle_Create(wk->graphic, wk->heapId);
-    wk->cmd = IntroCommand_Create(wk->g3d, wk->particle, wk->multiCellSprite, wk->param, wk->graphic, wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IntroWork), HEAPID_INTRO);
+    MI_CpuFill8(work, 0, sizeof(IntroWork));
+    work->heapId = HEAPID_INTRO;
+    work->param = param;
+    work->graphic = IntroGraphic_Create(GX_DISP_SELECT_MAIN_SUB, work->param->mode, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, work->heapId);
+    work->multiCellSprite = IntroMultiCellSprite_Create(work->heapId, work->param->mode);
+    work->g3d = IntroG3d_Create(work->graphic, work->param->mode, work->heapId);
+    work->particle = IntroParticle_Create(work->graphic, work->heapId);
+    work->cmd =
+        IntroCommand_Create(work->g3d, work->particle, work->multiCellSprite, work->param, work->graphic, work->heapId);
     return TRUE;
 }
 
-BOOL IntroProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    IntroWork *wk = work;
+BOOL IntroProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    IntroWork *work = data;
     HeapID heapId;
 
-    IntroParticle_Free(wk->particle);
-    IntroMultiCellSprite_Free(wk->multiCellSprite);
-    IntroG3d_Free(wk->g3d);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_FontFree(wk->font);
-    IntroCommand_Free(wk->cmd);
-    IntroGraphic_Free(wk->graphic);
-    heapId = wk->heapId;
+    IntroParticle_Free(work->particle);
+    IntroMultiCellSprite_Free(work->multiCellSprite);
+    IntroG3d_Free(work->g3d);
+    GFL_MessageDataFree(work->msgData);
+    GFL_FontFree(work->font);
+    IntroCommand_Free(work->cmd);
+    IntroGraphic_Free(work->graphic);
+    heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
     GFL_OvlUnload(OVERLAY_ID(139));
     return TRUE;
 }
 
-BOOL IntroProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    IntroWork *wk = work;
+BOOL IntroProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    IntroWork *work = data;
 
-    if (!IntroCommand_Update(wk->cmd)) {
+    if (!IntroCommand_Update(work->cmd)) {
         return TRUE;
     }
-    IntroGraphic_Update(wk->graphic);
-    IntroGraphic_Begin3D(wk->graphic);
-    IntroMultiCellSprite_Update(wk->multiCellSprite);
-    IntroMultiCellSprite_Draw(wk->multiCellSprite);
-    IntroParticle_Update(wk->particle);
-    IntroG3d_Draw(wk->g3d);
-    IntroGraphic_End3D(wk->graphic);
+    IntroGraphic_Update(work->graphic);
+    IntroGraphic_Begin3D(work->graphic);
+    IntroMultiCellSprite_Update(work->multiCellSprite);
+    IntroMultiCellSprite_Draw(work->multiCellSprite);
+    IntroParticle_Update(work->particle);
+    IntroG3d_Draw(work->g3d);
+    IntroGraphic_End3D(work->graphic);
     return FALSE;
 }

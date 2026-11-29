@@ -37,15 +37,15 @@ enum {
     POKEDEX_SEARCH_UI_PALETTE_ON,
 };
 
-void PokedexSearchUI_InitCursor(PokedexSearchWork *wk, u32 pos);
-void PokedexSearchUI_ExitCursor(PokedexSearchWork *wk);
+void PokedexSearchUI_InitCursor(PokedexSearchWork *work, u32 pos);
+void PokedexSearchUI_ExitCursor(PokedexSearchWork *work);
 // palette is a POKEDEX_SEARCH_UI_PALETTE_*
-void PokedexSearchUI_SetCursorPalette(PokedexSearchWork *wk, u32 pos, u32 palette);
+void PokedexSearchUI_SetCursorPalette(PokedexSearchWork *work, u32 pos, u32 palette);
 // The main page: a position chosen, or a CURSOR_MOVE_* code
-u32 PokedexSearchUI_Main(PokedexSearchWork *wk);
+u32 PokedexSearchUI_Main(PokedexSearchWork *work);
 // Whether the search's result has been read: a touch, A or B, or 90 frames
-BOOL PokedexSearchUI_WaitResult(PokedexSearchWork *wk);
-int PokedexSearchUI_ListMain(PokedexSearchWork *wk);
-int PokedexSearchUI_ShapeListMain(PokedexSearchWork *wk);
+BOOL PokedexSearchUI_WaitResult(PokedexSearchWork *work);
+int PokedexSearchUI_ListMain(PokedexSearchWork *work);
+int PokedexSearchUI_ShapeListMain(PokedexSearchWork *work);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_SEARCH_UI_H

@@ -54,9 +54,9 @@ typedef struct {
     s32 overlayId;
     const GameProcFunctions *procFunctions;
     // Makes the process's parameter, from the step that ran before
-    void *(*setup)(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 previousStep);
+    void *(*setup)(HeapID heapId, WorldTournamentDownloadNetWork *work, u32 previousStep);
     // Takes the result, and frees the parameter
-    void (*finish)(void *param, WorldTournamentDownloadNetWork *wk);
+    void (*finish)(void *param, WorldTournamentDownloadNetWork *work);
 } WorldTournamentDownloadNetStep;
 
 // Runs the steps one after the other, each as a process of its own
@@ -90,17 +90,18 @@ static void WorldTournamentDownloadNetSequence_Init(WorldTournamentDownloadNetSe
 static BOOL WorldTournamentDownloadNetSequence_Update(WorldTournamentDownloadNetSequence *p_work);
 static void WorldTournamentDownloadNetSequence_Free(WorldTournamentDownloadNetSequence *p_work);
 static void WorldTournamentDownloadNetSequence_SetNext(WorldTournamentDownloadNetSequence *p_work, u32 step);
-static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 previousStep);
-static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentDownloadNetWork *wk);
-static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamentDownloadNetWork *work,
+                                                   u32 previousStep);
+static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentDownloadNetWork *work);
+static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                     u32 previousStep);
-static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournamentDownloadNetWork *wk);
-static void *WorldTournamentDownloadNet_SetupDownload(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournamentDownloadNetWork *work);
+static void *WorldTournamentDownloadNet_SetupDownload(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                       u32 previousStep);
-static void WorldTournamentDownloadNet_FinishDownload(void *param, WorldTournamentDownloadNetWork *wk);
-static void *WorldTournamentDownloadNet_SetupTournaments(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void WorldTournamentDownloadNet_FinishDownload(void *param, WorldTournamentDownloadNetWork *work);
+static void *WorldTournamentDownloadNet_SetupTournaments(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                          u32 previousStep);
-static void WorldTournamentDownloadNet_FinishTournaments(void *param, WorldTournamentDownloadNetWork *wk);
+static void WorldTournamentDownloadNet_FinishTournaments(void *param, WorldTournamentDownloadNetWork *work);
 
 const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_NET_PROC_FUNCTIONS = {
     WorldTournamentDownloadNet_Init,
@@ -119,40 +120,40 @@ static const WorldTournamentDownloadNetStep sWorldTournamentDownloadNetSteps[] =
       WorldTournamentDownloadNet_SetupTournaments, WorldTournamentDownloadNet_FinishTournaments },
 };
 
-static BOOL WorldTournamentDownloadNet_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    WorldTournamentDownloadNetWork *wk;
+static BOOL WorldTournamentDownloadNet_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    WorldTournamentDownloadNetWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET, 0x20000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetWork), HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET);
-    MI_CpuFill8(wk, 0, sizeof(WorldTournamentDownloadNetWork));
-    wk->buffer = GFL_HeapAllocate(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET, 0xe000, TRUE, "wbt_download_sys.c", 225);
-    wk->param = param;
-    WorldTournamentDownloadNetSequence_Init(&wk->seq, sWorldTournamentDownloadNetSteps, wk,
+    work = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetWork), HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET);
+    MI_CpuFill8(work, 0, sizeof(WorldTournamentDownloadNetWork));
+    work->buffer = GFL_HeapAllocate(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET, 0xe000, TRUE, "wbt_download_sys.c", 225);
+    work->param = param;
+    WorldTournamentDownloadNetSequence_Init(&work->seq, sWorldTournamentDownloadNetSteps, work,
                                             HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET);
     GFL_SoundBGMPush();
-    WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN);
+    WorldTournamentDownloadNetSequence_SetNext(&work->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN);
     return TRUE;
 }
 
-static BOOL WorldTournamentDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WorldTournamentDownloadNetWork *wk = work;
+static BOOL WorldTournamentDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    WorldTournamentDownloadNetWork *work = data;
 
-    WorldTournamentDownloadNetSequence_Free(&wk->seq);
-    GFL_HeapFree(wk->buffer);
+    WorldTournamentDownloadNetSequence_Free(&work->seq);
+    GFL_HeapFree(work->buffer);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET);
     return TRUE;
 }
 
-static BOOL WorldTournamentDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WorldTournamentDownloadNetWork *wk = work;
+static BOOL WorldTournamentDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    WorldTournamentDownloadNetWork *work = data;
 
     switch (*state) {
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_DEFER:
         (*state)++;
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_RUN_STEPS:
-        if (WorldTournamentDownloadNetSequence_Update(&wk->seq)) {
+        if (WorldTournamentDownloadNetSequence_Update(&work->seq)) {
             (*state)++;
         }
         break;
@@ -234,11 +235,11 @@ static void WorldTournamentDownloadNetSequence_SetNext(WorldTournamentDownloadNe
     p_work->nextStep = step;
 }
 
-static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                    u32 previousStep) {
     WifiLoginParam *login = GFL_HeapAllocate(heapId, sizeof(WifiLoginParam), TRUE, "wbt_download_sys.c", 494);
 
-    login->gameData = wk->param->gameData;
+    login->gameData = work->param->gameData;
     login->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
     login->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     login->buffer = NULL;
@@ -254,12 +255,12 @@ static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamen
     return login;
 }
 
-static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentDownloadNetWork *wk) {
+static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentDownloadNetWork *work) {
     WifiLoginParam *login = param;
 
     switch (login->result) {
     case WIFILOGIN_RESULT_OK:
-        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_DOWNLOAD);
+        WorldTournamentDownloadNetSequence_SetNext(&work->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_DOWNLOAD);
         break;
     case WIFILOGIN_RESULT_FAILED:
         GFL_SoundBGMPop();
@@ -268,11 +269,11 @@ static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentD
     GFL_HeapFree(login);
 }
 
-static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                     u32 previousStep) {
     WifiLogoutParam *logout = GFL_HeapAllocate(heapId, sizeof(WifiLogoutParam), TRUE, "wbt_download_sys.c", 559);
 
-    logout->gameData = wk->param->gameData;
+    logout->gameData = work->param->gameData;
     logout->displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
     logout->messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
     logout->keepBgm = 1;
@@ -280,12 +281,12 @@ static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTourname
     return logout;
 }
 
-static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournamentDownloadNetWork *wk) {
+static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournamentDownloadNetWork *work) {
     WifiLogoutParam *logout = param;
 
-    switch (wk->result) {
+    switch (work->result) {
     case WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_SHOW_TOURNAMENTS:
-        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_TOURNAMENTS);
+        WorldTournamentDownloadNetSequence_SetNext(&work->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_TOURNAMENTS);
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_END:
         break;
@@ -295,47 +296,47 @@ static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournament
     GFL_HeapFree(logout);
 }
 
-static void *WorldTournamentDownloadNet_SetupDownload(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void *WorldTournamentDownloadNet_SetupDownload(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                       u32 previousStep) {
     WorldTournamentDownloadNetNetParam *net =
         GFL_HeapAllocate(heapId, sizeof(WorldTournamentDownloadNetNetParam), TRUE, "wbt_download_sys.c", 614);
 
-    net->gameData = wk->param->gameData;
-    net->buffer = wk->buffer;
+    net->gameData = work->param->gameData;
+    net->buffer = work->buffer;
     return net;
 }
 
-static void WorldTournamentDownloadNet_FinishDownload(void *param, WorldTournamentDownloadNetWork *wk) {
+static void WorldTournamentDownloadNet_FinishDownload(void *param, WorldTournamentDownloadNetWork *work) {
     WorldTournamentDownloadNetNetParam *net = param;
 
     switch (net->result) {
     case WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_VALID_FILE:
     default:
-        wk->result = WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_SHOW_TOURNAMENTS;
-        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT);
+        work->result = WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_SHOW_TOURNAMENTS;
+        WorldTournamentDownloadNetSequence_SetNext(&work->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT);
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_NO_VALID_FILE:
-        wk->result = WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_END;
-        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT);
+        work->result = WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_END;
+        WorldTournamentDownloadNetSequence_SetNext(&work->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT);
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_RETRY_LOGIN:
-        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN);
+        WorldTournamentDownloadNetSequence_SetNext(&work->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN);
         break;
     }
     GFL_HeapFree(net);
 }
 
-static void *WorldTournamentDownloadNet_SetupTournaments(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+static void *WorldTournamentDownloadNet_SetupTournaments(HeapID heapId, WorldTournamentDownloadNetWork *work,
                                                          u32 previousStep) {
     WorldTournamentOv326Param2 *tournaments =
         GFL_HeapAllocate(heapId, sizeof(WorldTournamentOv326Param2), TRUE, "wbt_download_sys.c", 673);
 
-    tournaments->gsys = wk->param->gsys;
-    tournaments->downloadBuffer = (u32)wk->buffer;
+    tournaments->gsys = work->param->gsys;
+    tournaments->downloadBuffer = (u32)work->buffer;
     tournaments->mode = 1;
     return tournaments;
 }
 
-static void WorldTournamentDownloadNet_FinishTournaments(void *param, WorldTournamentDownloadNetWork *wk) {
+static void WorldTournamentDownloadNet_FinishTournaments(void *param, WorldTournamentDownloadNetWork *work) {
     GFL_HeapFree(param);
 }

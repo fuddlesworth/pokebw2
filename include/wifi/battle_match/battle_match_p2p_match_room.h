@@ -80,8 +80,8 @@ typedef struct WIFI_MATCHROOM WIFI_MATCHROOM;
 typedef struct MCR_MOVEOBJ MCR_MOVEOBJ;
 
 // Returns TRUE when the character is to be deleted
-typedef BOOL (*MCR_MOVEFUNC)(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
-typedef void (*MCR_DRAWFUNC)(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
+typedef BOOL (*MCR_MOVEFUNC)(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj);
+typedef void (*MCR_DRAWFUNC)(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj);
 
 // A character of the room
 struct MCR_MOVEOBJ {
@@ -150,39 +150,39 @@ struct WIFI_MATCHROOM {
 
 // heroView is the player's character (a WF_2DC_CHARA_*), friendNum the number of friends in the friend list, which
 // picks the map, and arcId the archive of arc
-void WIFI_MCR_Init(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNum, u32 arcId,
+void WIFI_MCR_Init(WIFI_MATCHROOM *work, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNum, u32 arcId,
                    CellActorUnit *unit, CellActorRenderer *renderer);
-void WIFI_MCR_Dest(WIFI_MATCHROOM *wk);
-BOOL WIFI_MCR_GetInitFlag(const WIFI_MATCHROOM *wk);
+void WIFI_MCR_Dest(WIFI_MATCHROOM *work);
+BOOL WIFI_MCR_GetInitFlag(const WIFI_MATCHROOM *work);
 // Returns a WIFI_MCR_RET_*
-u32 WIFI_MCR_Main(WIFI_MATCHROOM *wk);
+u32 WIFI_MCR_Main(WIFI_MATCHROOM *work);
 // The friend number the player pressed A in front of, or 0
-u8 WIFI_MCR_PlayerSelect(const WIFI_MATCHROOM *wk);
+u8 WIFI_MCR_PlayerSelect(const WIFI_MATCHROOM *work);
 // The WIFI_MCR_MAPPM_* of the square the player stands on, and of the square below it
-u32 WIFI_MCR_GetPlayerOnMapParam(const WIFI_MATCHROOM *wk);
-u32 WIFI_MCR_GetPlayerOnUnderMapParam(const WIFI_MATCHROOM *wk);
+u32 WIFI_MCR_GetPlayerOnMapParam(const WIFI_MATCHROOM *work);
+u32 WIFI_MCR_GetPlayerOnUnderMapParam(const WIFI_MATCHROOM *work);
 // Shows the cursor over a character, whose shadow it hides
-void WIFI_MCR_CursorOn(WIFI_MATCHROOM *wk, const MCR_MOVEOBJ *obj);
-void WIFI_MCR_ShadowOn(WIFI_MATCHROOM *wk, const MCR_MOVEOBJ *obj);
-void WIFI_MCR_CursorOff(WIFI_MATCHROOM *wk);
-void WIFI_MCR_PlayerMovePause(WIFI_MATCHROOM *wk, BOOL pause);
-BOOL WIFI_MCR_PlayerMovePauseGet(const WIFI_MATCHROOM *wk);
-MCR_MOVEOBJ *WIFI_MCR_SetPlayer(WIFI_MATCHROOM *wk, u32 view);
+void WIFI_MCR_CursorOn(WIFI_MATCHROOM *work, const MCR_MOVEOBJ *obj);
+void WIFI_MCR_ShadowOn(WIFI_MATCHROOM *work, const MCR_MOVEOBJ *obj);
+void WIFI_MCR_CursorOff(WIFI_MATCHROOM *work);
+void WIFI_MCR_PlayerMovePause(WIFI_MATCHROOM *work, BOOL pause);
+BOOL WIFI_MCR_PlayerMovePauseGet(const WIFI_MATCHROOM *work);
+MCR_MOVEOBJ *WIFI_MCR_SetPlayer(WIFI_MATCHROOM *work, u32 view);
 // friendNo is the friend's index in the friend list, plus 1. Returns NULL when the player stands on the friend's seat
-MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *wk, u32 view, u32 friendNo);
+MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNo);
 // Makes the character spin away, after which it is deleted
-void WIFI_MCR_DelPeopleRequest(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
+void WIFI_MCR_DelPeopleRequest(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj);
 void WIFI_MCR_DelPeople(MCR_MOVEOBJ *obj);
 u8 WIFI_MCR_GetFriendNumber(const MCR_MOVEOBJ *obj);
 // The way opposite to the one the character faces
 u32 WIFI_MCR_GetRetWay(const MCR_MOVEOBJ *obj);
-void WIFI_MCR_NpcPauseOn(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj, u32 way);
-void WIFI_MCR_NpcPauseOff(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj);
+void WIFI_MCR_NpcPauseOn(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, u32 way);
+void WIFI_MCR_NpcPauseOff(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj);
 // moveId is a WIFI_MCR_NPC_MOVE_*
-void WIFI_MCR_NpcMoveSet(WIFI_MATCHROOM *wk, MCR_MOVEOBJ *obj, u32 moveId);
+void WIFI_MCR_NpcMoveSet(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, u32 moveId);
 // The animation of the PC in front of the player
-void WIFI_MCR_PCAnimStart(WIFI_MATCHROOM *wk);
-void WIFI_MCR_PCAnimOff(WIFI_MATCHROOM *wk);
-void WIFI_MCR_PCAnimMain(WIFI_MATCHROOM *wk);
+void WIFI_MCR_PCAnimStart(WIFI_MATCHROOM *work);
+void WIFI_MCR_PCAnimOff(WIFI_MATCHROOM *work);
+void WIFI_MCR_PCAnimMain(WIFI_MATCHROOM *work);
 
 #endif // POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_P2P_MATCH_ROOM_H

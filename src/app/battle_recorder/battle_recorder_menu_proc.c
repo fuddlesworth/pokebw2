@@ -41,28 +41,29 @@ const GameProcFunctions BATTLE_RECORDER_MENU_PROC_FUNCTIONS = {
     BattleRecorderMenu_ProcExit,
 };
 
-static BOOL BattleRecorderMenu_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMenu_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderMenuProcParam *p = param;
-    BattleRecorderMenuWork *wk;
+    BattleRecorderMenuWork *work;
 
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMenuWork), BattleRecorderProcSystem_GetHeapID(p->procSystem));
-    MI_CpuFill8(wk, 0, sizeof(BattleRecorderMenuWork));
-    wk->param = p;
-    wk->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
+    work =
+        GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMenuWork), BattleRecorderProcSystem_GetHeapID(p->procSystem));
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderMenuWork));
+    work->param = p;
+    work->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
 
     BattleRecorderResource_UnloadCommonPltt(p->res, CELL_ACTOR_SURFACE_MAIN);
     BattleRecorderResource_UnloadCommonPltt(p->res, CELL_ACTOR_SURFACE_SUB);
-    BattleRecorderResource_LoadCommonPltt(p->res, CELL_ACTOR_SURFACE_MAIN, wk->heapId);
-    BattleRecorderResource_LoadCommonPltt(p->res, CELL_ACTOR_SURFACE_SUB, wk->heapId);
+    BattleRecorderResource_LoadCommonPltt(p->res, CELL_ACTOR_SURFACE_MAIN, work->heapId);
+    BattleRecorderResource_LoadCommonPltt(p->res, CELL_ACTOR_SURFACE_SUB, work->heapId);
     if (p->menuID < BATTLE_RECORDER_MENUID_GBV_TOP) {
-        BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_MENU_BROWSE, wk->heapId);
+        BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_MENU_BROWSE, work->heapId);
     } else {
-        BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_MENU_ONLINE, wk->heapId);
+        BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_MENU_ONLINE, work->heapId);
     }
 
-    wk->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CELL_ACTOR_SURFACE_SUB, wk->heapId);
-    wk->buttonSystem = BattleRecorderButtonSystem_Init(p->menuID, p->unit, p->res, p->recordInfo, p->buttonRecovery,
-                                                       wk->ballEffect, wk->heapId);
+    work->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CELL_ACTOR_SURFACE_SUB, work->heapId);
+    work->buttonSystem = BattleRecorderButtonSystem_Init(p->menuID, p->unit, p->res, p->recordInfo, p->buttonRecovery,
+                                                         work->ballEffect, work->heapId);
 
     if (p->fadeType == BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA) {
         BattleRecorderFade_SetAlpha(p->fade, BATTLE_RECORDER_FADE_DISPLAY_SUB, 0);
@@ -72,22 +73,22 @@ static BOOL BattleRecorderMenu_ProcInit(GameProc *proc, u32 *state, void *param,
     return TRUE;
 }
 
-static BOOL BattleRecorderMenu_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMenu_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderMenuProcParam *p = param;
-    BattleRecorderMenuWork *wk = work;
+    BattleRecorderMenuWork *work = data;
 
     if (p->menuID < BATTLE_RECORDER_MENUID_GBV_TOP) {
         BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_MENU_BROWSE);
     } else {
         BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_MENU_ONLINE);
     }
-    BattleRecorderButtonSystem_Exit(wk->buttonSystem);
-    BattleRecorderBallEffect_Exit(wk->ballEffect);
+    BattleRecorderButtonSystem_Exit(work->buttonSystem);
+    BattleRecorderBallEffect_Exit(work->ballEffect);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
-static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
@@ -105,7 +106,7 @@ static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param,
     // The colors, in the order that touching a sidebar goes through them
     static const u32 sBattleRecorderMenuColors[BATTLE_RECORDER_MENU_COLOR_NUMBER] = { 0, 2, 3, 4, 5, 6, 7 };
     BattleRecorderMenuProcParam *p = param;
-    BattleRecorderMenuWork *wk = work;
+    BattleRecorderMenuWork *work = data;
 
     switch (*state) {
     case SEQUENCE_FADEIN_START:
@@ -121,7 +122,7 @@ static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param,
     case SEQUENCE_MAIN:
         // Only the top menus change the color, when a sidebar is touched
         if (p->menuID <= BATTLE_RECORDER_MENUID_BROWSE_DELETE_OTHER &&
-            !BattleRecorderButtonSystem_IsBusy(wk->buttonSystem)) {
+            !BattleRecorderButtonSystem_IsBusy(work->buttonSystem)) {
             u32 x;
             u32 y;
 
@@ -131,8 +132,8 @@ static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param,
                 break;
             }
         }
-        BattleRecorderButtonSystem_Main(wk->buttonSystem);
-        if (BattleRecorderButtonSystem_GetInput(wk->buttonSystem, &p->nextProcID, &p->nextMode) !=
+        BattleRecorderButtonSystem_Main(work->buttonSystem);
+        if (BattleRecorderButtonSystem_GetInput(work->buttonSystem, &p->nextProcID, &p->nextMode) !=
             BATTLE_RECORDER_BUTTON_INPUT_NONE) {
             *state = SEQUENCE_FADEOUT_START;
         }
@@ -153,13 +154,13 @@ static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param,
         }
         break;
     case SEQUENCE_END:
-        switch (BattleRecorderButtonSystem_GetInput(wk->buttonSystem, &p->nextProcID, &p->nextMode)) {
+        switch (BattleRecorderButtonSystem_GetInput(work->buttonSystem, &p->nextProcID, &p->nextMode)) {
         case BATTLE_RECORDER_BUTTON_INPUT_SELECT:
             BattleRecorderProcSystem_Push(p->procSystem, p->nextProcID);
             return TRUE;
         case BATTLE_RECORDER_BUTTON_INPUT_EXIT:
             BattleRecorderProcSystem_Pop(p->procSystem);
-            *p->result = BattleRecorderButtonSystem_GetExitResult(wk->buttonSystem);
+            *p->result = BattleRecorderButtonSystem_GetExitResult(work->buttonSystem);
             return TRUE;
         }
         break;
@@ -187,13 +188,13 @@ static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param,
         }
         break;
     case SEQUENCE_COLOR_LOAD_START:
-        wk->vblankTcb = GFL_VBlankTCBAdd(BattleRecorderMenu_VBlankLoadColor, wk, 0);
-        wk->isColorLoaded = FALSE;
+        work->vblankTcb = GFL_VBlankTCBAdd(BattleRecorderMenu_VBlankLoadColor, work, 0);
+        work->isColorLoaded = FALSE;
         *state = SEQUENCE_COLOR_LOAD_WAIT;
         break;
     case SEQUENCE_COLOR_LOAD_WAIT:
-        if (wk->isColorLoaded) {
-            GFL_TCBRemove(wk->vblankTcb);
+        if (work->isColorLoaded) {
+            GFL_TCBRemove(work->vblankTcb);
             *state = SEQUENCE_COLOR_FADEIN_START;
         }
         break;
@@ -209,17 +210,17 @@ static BOOL BattleRecorderMenu_ProcMain(GameProc *proc, u32 *state, void *param,
         break;
     }
 
-    BattleRecorderBallEffect_Main(wk->ballEffect);
+    BattleRecorderBallEffect_Main(work->ballEffect);
     return FALSE;
 }
 
 // Loads the palettes of the new color, once
 static void BattleRecorderMenu_VBlankLoadColor(TCB *tcb, void *data) {
-    BattleRecorderMenuWork *wk = data;
-    BattleRecorderMenuProcParam *p = wk->param;
+    BattleRecorderMenuWork *work = data;
+    BattleRecorderMenuProcParam *p = work->param;
 
-    if (!wk->isColorLoaded) {
-        BattleRecorderResource_LoadColorPlttToFade(p->res, p->fade, wk->heapId);
+    if (!work->isColorLoaded) {
+        BattleRecorderResource_LoadColorPlttToFade(p->res, p->fade, work->heapId);
     }
-    wk->isColorLoaded = TRUE;
+    work->isColorLoaded = TRUE;
 }

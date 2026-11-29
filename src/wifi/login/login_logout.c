@@ -67,108 +67,108 @@ const GameProcFunctions WIFILOGOUT_PROC_FUNCTIONS = {
     WifiLogoutProc_Exit,
 };
 
-static BOOL WifiLogoutProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiLogoutProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     WifiLogoutParam *logoutParam = param;
-    WifiLogoutWork *wk;
+    WifiLogoutWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFILOGOUT, 0x18000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiLogoutWork), HEAPID_WIFILOGOUT);
-    MI_CpuFill8(wk, 0, sizeof(WifiLogoutWork));
-    wk->param = logoutParam;
-    wk->heapId = HEAPID_WIFILOGOUT;
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiLogoutWork), HEAPID_WIFILOGOUT);
+    MI_CpuFill8(work, 0, sizeof(WifiLogoutWork));
+    work->param = logoutParam;
+    work->heapId = HEAPID_WIFILOGOUT;
     if (logoutParam->wipeFlags == 0) {
         logoutParam->wipeFlags = 6;
     }
-    wk->disp = WifiLoginDisplay_Create(wk->heapId, logoutParam->displayStyle, logoutParam->messageStyle);
-    wk->msg = WifiLoginMessage_Create(wk->heapId, TEXT_BANK_WIFI_ERROR, logoutParam->messageStyle);
-    WifiLogout_ChangeState(wk, WifiLogout_StateStartFadeIn, 173);
+    work->disp = WifiLoginDisplay_Create(work->heapId, logoutParam->displayStyle, logoutParam->messageStyle);
+    work->msg = WifiLoginMessage_Create(work->heapId, TEXT_BANK_WIFI_ERROR, logoutParam->messageStyle);
+    WifiLogout_ChangeState(work, WifiLogout_StateStartFadeIn, 173);
     if (logoutParam->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-        WifiLoginMessage_PrintTitle(wk->msg, WifiError_Text_DisconnectFromNintendoWfc);
+        WifiLoginMessage_PrintTitle(work->msg, WifiError_Text_DisconnectFromNintendoWfc);
         if (logoutParam->keepBgm == 0) {
             GFL_SoundBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
         }
     }
     if (logoutParam->messageStyle == WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT) {
-        GFL_NetSetIconScreen(FALSE, wk->heapId);
+        GFL_NetSetIconScreen(FALSE, work->heapId);
     } else {
-        GFL_NetSetIconScreen(TRUE, wk->heapId);
+        GFL_NetSetIconScreen(TRUE, work->heapId);
     }
     return TRUE;
 }
 
-static BOOL WifiLogoutProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiLogoutProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     WifiLogoutParam *logoutParam = param;
-    WifiLogoutWork *wk = work;
+    WifiLogoutWork *work = data;
 
     if (logoutParam->displayStyle == WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT) {
-        WifiLoginMessage_ClearTitle(wk->msg);
+        WifiLoginMessage_ClearTitle(work->msg);
     }
-    WifiLoginMessage_Free(wk->msg);
-    WifiLoginDisplay_Free(wk->disp);
+    WifiLoginMessage_Free(work->msg);
+    WifiLoginDisplay_Free(work->disp);
     GFL_NetErrClear();
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFILOGOUT);
     return TRUE;
 }
 
-static BOOL WifiLogoutProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiLogoutWork *wk = work;
+static BOOL WifiLogoutProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiLogoutWork *work = data;
     BOOL done;
 
-    if (wk->menu != NULL) {
-        WifiLoginMessage_UpdateMenu(wk->menu);
+    if (work->menu != NULL) {
+        WifiLoginMessage_UpdateMenu(work->menu);
     }
-    WifiLoginDisplay_Main(wk->disp);
-    WifiLoginMessage_Update(wk->msg);
+    WifiLoginDisplay_Main(work->disp);
+    WifiLoginMessage_Update(work->msg);
     done = FALSE;
-    if (WifiLogout_RunState(wk)) {
+    if (WifiLogout_RunState(work)) {
         done = TRUE;
     }
     return done;
 }
 
-static void WifiLogout_SetState(WifiLogoutWork *work, WifiLogoutStateFunction state) {
-    work->state = state;
+static void WifiLogout_SetState(WifiLogoutWork *data, WifiLogoutStateFunction state) {
+    data->state = state;
 }
 
 // Every state change gives the line it is on
-static void WifiLogout_ChangeState(WifiLogoutWork *work, WifiLogoutStateFunction state, int line) {
-    WifiLogout_SetState(work, state);
+static void WifiLogout_ChangeState(WifiLogoutWork *data, WifiLogoutStateFunction state, int line) {
+    WifiLogout_SetState(data, state);
 }
 
 // Runs the state, returning whether it has ended
-static BOOL WifiLogout_RunState(WifiLogoutWork *work) {
-    if (work->state != NULL) {
-        work->state(work);
+static BOOL WifiLogout_RunState(WifiLogoutWork *data) {
+    if (data->state != NULL) {
+        data->state(data);
         return FALSE;
     }
     return TRUE;
 }
 
-static void WifiLogout_StateStartFadeIn(WifiLogoutWork *work) {
+static void WifiLogout_StateStartFadeIn(WifiLogoutWork *data) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN,
-                (work->param->wipeFlags & 8) ? WIPE_COLOR_WHITE : WIPE_COLOR_BLACK, 6, 1, work->heapId);
-    WifiLogout_ChangeState(work, WifiLogout_StateWaitFadeIn, 352);
+                (data->param->wipeFlags & 8) ? WIPE_COLOR_WHITE : WIPE_COLOR_BLACK, 6, 1, data->heapId);
+    WifiLogout_ChangeState(data, WifiLogout_StateWaitFadeIn, 352);
 }
 
-static void WifiLogout_StateWaitFadeIn(WifiLogoutWork *work) {
+static void WifiLogout_StateWaitFadeIn(WifiLogoutWork *data) {
     if (GFL_WipeIsFinished()) {
-        WifiLogout_ChangeState(work, WifiLogout_StatePrintDisconnecting, 366);
+        WifiLogout_ChangeState(data, WifiLogout_StatePrintDisconnecting, 366);
     }
 }
 
-static void WifiLogout_StatePrintDisconnecting(WifiLogoutWork *work) {
-    WifiLoginMessage_PrintWaiting(work->msg, WifiError_Text_DisconnectingFromNintendoWi);
-    WifiLogout_ChangeState(work, WifiLogout_StateWaitDisconnecting, 409);
+static void WifiLogout_StatePrintDisconnecting(WifiLogoutWork *data) {
+    WifiLoginMessage_PrintWaiting(data->msg, WifiError_Text_DisconnectingFromNintendoWi);
+    WifiLogout_ChangeState(data, WifiLogout_StateWaitDisconnecting, 409);
 }
 
-static void WifiLogout_StateWaitDisconnecting(WifiLogoutWork *work) {
-    if (WifiLoginMessage_IsDone(work->msg)) {
-        WifiLogout_ChangeState(work, WifiLogout_StateDisconnect, 423);
+static void WifiLogout_StateWaitDisconnecting(WifiLogoutWork *data) {
+    if (WifiLoginMessage_IsDone(data->msg)) {
+        WifiLogout_ChangeState(data, WifiLogout_StateDisconnect, 423);
     }
 }
 
-static void WifiLogout_StateDisconnect(WifiLogoutWork *work) {
+static void WifiLogout_StateDisconnect(WifiLogoutWork *data) {
     if (GFL_NetErrCheck()) {
         GFL_NetCancelEnd();
         GFL_NetIwFree();
@@ -177,47 +177,47 @@ static void WifiLogout_StateDisconnect(WifiLogoutWork *work) {
         GFL_NetErrClear();
     }
     if (GFL_NetIsEnded()) {
-        WifiLogout_ChangeState(work, WifiLogout_StatePrintDisconnected, 452);
+        WifiLogout_ChangeState(data, WifiLogout_StatePrintDisconnected, 452);
     } else if (GFL_NetExit(WifiLogout_OnDisconnected)) {
-        WifiLogout_ChangeState(work, WifiLogout_StateWaitDisconnected, 460);
+        WifiLogout_ChangeState(data, WifiLogout_StateWaitDisconnected, 460);
     }
 }
 
-static void WifiLogout_StateWaitDisconnected(WifiLogoutWork *work) {
-    if (work->disconnected) {
-        WifiLogout_ChangeState(work, WifiLogout_StatePrintDisconnected, 477);
+static void WifiLogout_StateWaitDisconnected(WifiLogoutWork *data) {
+    if (data->disconnected) {
+        WifiLogout_ChangeState(data, WifiLogout_StatePrintDisconnected, 477);
     }
 }
 
-static void WifiLogout_StatePrintDisconnected(WifiLogoutWork *work) {
-    WifiLoginMessage_PrintWaiting(work->msg, WifiError_Text_HaveBeenDisconnectedFrom);
-    WifiLogout_ChangeState(work, WifiLogout_StateWaitDisconnectedMessage, 491);
+static void WifiLogout_StatePrintDisconnected(WifiLogoutWork *data) {
+    WifiLoginMessage_PrintWaiting(data->msg, WifiError_Text_HaveBeenDisconnectedFrom);
+    WifiLogout_ChangeState(data, WifiLogout_StateWaitDisconnectedMessage, 491);
 }
 
-static void WifiLogout_StateWaitDisconnectedMessage(WifiLogoutWork *work) {
-    if (WifiLoginMessage_IsDone(work->msg)) {
-        WifiLogout_ChangeState(work, WifiLogout_StateStartFadeOut, 505);
+static void WifiLogout_StateWaitDisconnectedMessage(WifiLogoutWork *data) {
+    if (WifiLoginMessage_IsDone(data->msg)) {
+        WifiLogout_ChangeState(data, WifiLogout_StateStartFadeOut, 505);
     }
 }
 
-static void WifiLogout_StateStartFadeOut(WifiLogoutWork *work) {
-    u32 color = (work->param->wipeFlags & 0x10) ? WIPE_COLOR_WHITE : WIPE_COLOR_BLACK;
+static void WifiLogout_StateStartFadeOut(WifiLogoutWork *data) {
+    u32 color = (data->param->wipeFlags & 0x10) ? WIPE_COLOR_WHITE : WIPE_COLOR_BLACK;
 
-    if (work->param->keepBgm == 0) {
+    if (data->param->keepBgm == 0) {
         GFL_SoundBGMFadeOut(6);
     }
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, color, 6, 1, work->heapId);
-    WifiLogout_ChangeState(work, WifiLogout_StateWaitFadeOut, 536);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, color, 6, 1, data->heapId);
+    WifiLogout_ChangeState(data, WifiLogout_StateWaitFadeOut, 536);
 }
 
-static void WifiLogout_StateWaitFadeOut(WifiLogoutWork *work) {
+static void WifiLogout_StateWaitFadeOut(WifiLogoutWork *data) {
     if (GFL_WipeIsFinished()) {
-        WifiLogout_ChangeState(work, NULL, 550);
+        WifiLogout_ChangeState(data, NULL, 550);
     }
 }
 
-static void WifiLogout_OnDisconnected(void *work) {
-    WifiLogoutWork *wk = work;
+static void WifiLogout_OnDisconnected(void *data) {
+    WifiLogoutWork *work = data;
 
-    wk->disconnected = TRUE;
+    work->disconnected = TRUE;
 }

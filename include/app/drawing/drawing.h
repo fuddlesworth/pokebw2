@@ -299,16 +299,16 @@ extern const GameProcFunctions DRAWING_PROC_FUNCTIONS;
 
 // drawing.c
 // Called by the net commands: sets the screen's sequence
-void Drawing_SetStatus(DrawingWork *wk, int seq, int netId);
+void Drawing_SetStatus(DrawingWork *work, int seq, int netId);
 // Has the frame's update send a command, unless one is waiting already
-void Drawing_RequestSend(DrawingWork *wk, int command, int arg);
+void Drawing_RequestSend(DrawingWork *work, int command, int arg);
 // Puts a member's touch in the frame that is being filled
 void Drawing_QueuePush(DrawingTouchInfo *touch, DrawingQueue *queue, int netId);
 
 // drawing_comm.c
 // Adds the net commands
-void DrawingComm_AddCommands(DrawingWork *wk);
+void DrawingComm_AddCommands(DrawingWork *work);
 // Lets up to `limit` more players enter
-void DrawingComm_LimitEntry(DrawingWork *wk, u8 limit);
+void DrawingComm_LimitEntry(DrawingWork *work, u8 limit);
 
 #endif // POKEBW2_APP_DRAWING_H

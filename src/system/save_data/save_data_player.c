@@ -94,22 +94,22 @@ void PlayerSave_LoadWeather(PlayerSave *playerSave, u8 *weather) {
     *weather = playerSave->weather;
 }
 
-void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWk *wk) {
-    playerSave->followIndex = wk->index;
-    playerSave->followIsPersistent = wk->isPersistent;
-    playerSave->followOriginActorId = wk->originActorId;
-    playerSave->followObjCode = wk->objCode;
-    playerSave->followScriptId = wk->scrId;
-    playerSave->followTrainerId = wk->trainerId;
+void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWk *work) {
+    playerSave->followIndex = work->index;
+    playerSave->followIsPersistent = work->isPersistent;
+    playerSave->followOriginActorId = work->originActorId;
+    playerSave->followObjCode = work->objCode;
+    playerSave->followScriptId = work->scrId;
+    playerSave->followTrainerId = work->trainerId;
 }
 
-void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWk *wk) {
-    wk->index = playerSave->followIndex;
-    wk->isPersistent = playerSave->followIsPersistent;
-    wk->originActorId = playerSave->followOriginActorId;
-    wk->objCode = playerSave->followObjCode;
-    wk->scrId = playerSave->followScriptId;
-    wk->trainerId = playerSave->followTrainerId;
+void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWk *work) {
+    work->index = playerSave->followIndex;
+    work->isPersistent = playerSave->followIsPersistent;
+    work->originActorId = playerSave->followOriginActorId;
+    work->objCode = playerSave->followObjCode;
+    work->scrId = playerSave->followScriptId;
+    work->trainerId = playerSave->followTrainerId;
 }
 
 void PlayerSave_SetEggCycleSubsteps(PlayerSave *playerSave, u32 substeps) {

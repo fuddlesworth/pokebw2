@@ -29,15 +29,15 @@ GameEvent *EventWorldTournamentWifi_Create(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event =
         GameEvent_Create(gsys, NULL, EventWorldTournamentWifi_Callback, sizeof(EventWorldTournamentWifi));
-    EventWorldTournamentWifi *wk = GameEvent_GetData(event);
+    EventWorldTournamentWifi *work = GameEvent_GetData(event);
     WorldTournamentDownloadNetParam *param;
 
-    MI_CpuFill8(wk, 0, sizeof(EventWorldTournamentWifi));
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->param =
+    MI_CpuFill8(work, 0, sizeof(EventWorldTournamentWifi));
+    work->gsys = gsys;
+    work->field = field;
+    work->param =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(WorldTournamentDownloadNetParam), TRUE, "event_wbt_wifi.c", 105);
-    param = wk->param;
+    param = work->param;
     param->gsys = gsys;
     param->gameData = GSYS_GetGameData(gsys);
     if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
@@ -47,23 +47,23 @@ GameEvent *EventWorldTournamentWifi_Create(GameSystem *gsys, void *args) {
 }
 
 GameEventReturnCode EventWorldTournamentWifi_Callback(GameEvent *event, u32 *state, void *data) {
-    EventWorldTournamentWifi *wk = data;
+    EventWorldTournamentWifi *work = data;
 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(work->gsys))) {
             *state = STEP_START_DOWNLOAD;
         }
         break;
     case STEP_START_DOWNLOAD:
         GameEvent_ChainNext(
-            event, EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_WORLD_TOURNAMENT_DOWNLOAD_NET,
-                                                         &WORLD_TOURNAMENT_DOWNLOAD_NET_PROC_FUNCTIONS, wk->param));
+            event, EventFieldSubprocessTransition_Create(work->gsys, work->field, OVERLAY_WORLD_TOURNAMENT_DOWNLOAD_NET,
+                                                         &WORLD_TOURNAMENT_DOWNLOAD_NET_PROC_FUNCTIONS, work->param));
         *state = STEP_END;
         break;
     case STEP_END:
-        GFL_HeapFree(wk->param);
+        GFL_HeapFree(work->param);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

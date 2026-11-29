@@ -545,28 +545,28 @@ u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item) {
 }
 
 // Formats into wk->stringBuf what receiving or sending a key says, and returns whether the key goes
-BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive) {
+BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive) {
     BOOL exchange;
     u16 msgId;
     StrBuf *str;
 
     if (receive) {
         exchange = FALSE;
-        if (!wk->keys.enabled[key] && wk->partnerKeys.unlocked[key] == TRUE) {
+        if (!work->keys.enabled[key] && work->partnerKeys.unlocked[key] == TRUE) {
             exchange = TRUE;
         }
     } else {
         exchange = FALSE;
-        if (wk->keys.unlocked[key] == TRUE && !wk->partnerKeys.enabled[key]) {
+        if (work->keys.unlocked[key] == TRUE && !work->partnerKeys.enabled[key]) {
             exchange = TRUE;
         }
     }
-    if (key == KEY_SYSTEM_KEY_CITY && wk->keys.version == wk->partnerKeys.version) {
+    if (key == KEY_SYSTEM_KEY_CITY && work->keys.version == work->partnerKeys.version) {
         return FALSE;
     }
     if (exchange) {
         // With the other player's name or without it
-        if (wk->partnerSaveInfo.hasSave) {
+        if (work->partnerSaveInfo.hasSave) {
             msgId = receive ? KeySystem_Text_EasyModeUnlockedBy : KeySystem_Text_SentEasyKey;
         } else {
             msgId = receive ? KeySystem_Text_EasyModeUnlockedBy_2 : KeySystem_Text_SentEasyKey_2;
@@ -582,11 +582,11 @@ BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive) {
             key++;
         }
         msgId += (u16)key;
-        str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
-        if (wk->partnerSaveInfo.hasSave) {
-            copyVarForText(wk->wordSet, 0, &wk->partnerSaveInfo.player);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+        if (work->partnerSaveInfo.hasSave) {
+            copyVarForText(work->wordSet, 0, &work->partnerSaveInfo.player);
         }
-        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->stringBuf, str);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
         GFL_StringBufFree(str);
         return TRUE;
     }
@@ -889,9 +889,9 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
 }
 
 // The infrared phase ended; the exchange continues over wireless.
-void KeySystemFlow_OnInfraredEnded(void *work) {
-    KeySystemWork *wk = work;
+void KeySystemFlow_OnInfraredEnded(void *data) {
+    KeySystemWork *work = data;
 
-    wk->choice = TRUE;
-    wk->noCancel = TRUE;
+    work->choice = TRUE;
+    work->noCancel = TRUE;
 }

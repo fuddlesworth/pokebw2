@@ -48,14 +48,14 @@ static GameEvent *PlasmaFrigate_CreatePasswordEvent(GameSystem *gsys, u16 *resul
 static u8 PlasmaFrigate_GetPasswordIndex(PlayerInfo *playerInfo);
 
 static BOOL ScriptCommand_PlasmaFrigate_PressSwitch(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = GimmickPlasmaFrigate_CallSwitchEvent(gsys, VM_Read16(vm));
 
     if (event == NULL) {
         return FALSE;
     }
-    ScriptWork_CallEvent(work, event);
+    ScriptWork_CallEvent(data, event);
     return TRUE;
 }
 
@@ -85,14 +85,14 @@ static BOOL ScriptCommand_PlasmaFrigate_PlayGroupBSecond(VM *vm, FieldScriptEnv 
 
 // Lets the player enter a password, and sets a variable to whether it is the player's
 static BOOL ScriptCommand_PlasmaFrigate_EnterPassword(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = PlasmaFrigate_CreatePasswordEvent(gsys, ScriptReadVar(vm, env));
 
     if (event == NULL) {
         return FALSE;
     }
-    ScriptWork_CallEvent(work, event);
+    ScriptWork_CallEvent(data, event);
     return TRUE;
 }
 
@@ -129,37 +129,37 @@ static BOOL ScriptCommand_PlasmaFrigate_PlaySwitchLightAnim(VM *vm, FieldScriptE
     return FALSE;
 }
 
-static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *wk, NameEntryParam *nameEntry);
+static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *work, NameEntryParam *nameEntry);
 static GameEventReturnCode PlasmaFrigate_PasswordEvent(GameEvent *event, u32 *state, void *data);
 
 static GameEvent *PlasmaFrigate_CreatePasswordEvent(GameSystem *gsys, u16 *result) {
     GameEvent *event = GameEvent_Create(gsys, NULL, PlasmaFrigate_PasswordEvent, sizeof(PlasmaFrigatePassword));
-    PlasmaFrigatePassword *wk = GameEvent_GetData(event);
+    PlasmaFrigatePassword *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->field = GSYS_GetField(gsys);
-    wk->result = result;
-    wk->heapId = HEAPID_GAMEEVENT;
-    wk->gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(wk->gameData));
-    wk->playerInfo = GetGameDataPlayerInfo(wk->gameData);
-    wk->nameEntry =
-        setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_PLASMA_PASSWORD, 0, 0, PASSWORD_MAX_LENGTH, NULL, wk->gameInfo);
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->field = GSYS_GetField(gsys);
+    work->result = result;
+    work->heapId = HEAPID_GAMEEVENT;
+    work->gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(work->gameData));
+    work->playerInfo = GetGameDataPlayerInfo(work->gameData);
+    work->nameEntry =
+        setupNameEntry(HEAPID_GAMEEVENT, NAME_ENTRY_PLASMA_PASSWORD, 0, 0, PASSWORD_MAX_LENGTH, NULL, work->gameInfo);
     return event;
 }
 
 static GameEventReturnCode PlasmaFrigate_PasswordEvent(GameEvent *event, u32 *state, void *data) {
-    PlasmaFrigatePassword *wk = data;
+    PlasmaFrigatePassword *work = data;
 
     switch (*state) {
     case PASSWORD_STEP_NAME_ENTRY:
-        GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_ID(280),
-                                                                         &NAME_ENTRY_PROC_FUNCTIONS, wk->nameEntry));
+        GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(work->gsys, work->field, OVERLAY_ID(280),
+                                                                         &NAME_ENTRY_PROC_FUNCTIONS, work->nameEntry));
         (*state)++;
         break;
     case PASSWORD_STEP_CHECK:
-        PlasmaFrigate_CheckPassword(wk, wk->nameEntry);
-        NameEntryParam_Free(wk->nameEntry);
+        PlasmaFrigate_CheckPassword(work, work->nameEntry);
+        NameEntryParam_Free(work->nameEntry);
         (*state)++;
         break;
     case PASSWORD_STEP_END:
@@ -168,23 +168,23 @@ static GameEventReturnCode PlasmaFrigate_PasswordEvent(GameEvent *event, u32 *st
     return GAMEEVENT_CONTINUE;
 }
 
-static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *wk, NameEntryParam *nameEntry) {
+static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *work, NameEntryParam *nameEntry) {
     StrBuf *password;
     MsgData *msgData;
 
-    if (wk->result == NULL) {
+    if (work->result == NULL) {
         return;
     }
     if (NameEntryParam_IsCanceled(nameEntry) == TRUE) {
-        *wk->result = FALSE;
+        *work->result = FALSE;
         return;
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLASMA_FRIGATE, wk->heapId);
-    password = GFL_MessageDataLoadStringBufferNew(msgData, PlasmaFrigate_GetPasswordIndex(wk->playerInfo));
+    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLASMA_FRIGATE, work->heapId);
+    password = GFL_MessageDataLoadStringBufferNew(msgData, PlasmaFrigate_GetPasswordIndex(work->playerInfo));
     if (GFL_StringBufCmpIgnoreAccents(nameEntry->name, password) == TRUE) {
-        *wk->result = TRUE;
+        *work->result = TRUE;
     } else {
-        *wk->result = FALSE;
+        *work->result = FALSE;
     }
     GFL_StringBufFree(password);
     GFL_MessageDataFree(msgData);

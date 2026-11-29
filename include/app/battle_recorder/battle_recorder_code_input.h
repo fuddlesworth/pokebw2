@@ -39,12 +39,12 @@ typedef struct {
 typedef struct BattleRecorderCodeInputWork BattleRecorderCodeInputWork;
 
 BattleRecorderCodeInputWork *BattleRecorderCodeInput_Init(const BattleRecorderCodeInputParam *param, HeapID heapId);
-void BattleRecorderCodeInput_Main(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInput_Main(BattleRecorderCodeInputWork *work);
 // BR_CODEIN_RESULT_*
-int BattleRecorderCodeInput_GetResult(const BattleRecorderCodeInputWork *wk);
+int BattleRecorderCodeInput_GetResult(const BattleRecorderCodeInputWork *work);
 // The number typed, once the result is BATTLE_RECORDER_CODE_INPUT_RESULT_DECIDE
-u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *wk);
+u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *work);
 // blocks holds the number of digits of each group
 BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
                                                                   BrRes *res, BrBallEffect *ballEffect,

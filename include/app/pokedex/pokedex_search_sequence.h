@@ -29,6 +29,6 @@ enum {
 };
 
 // Runs a frame; FALSE once the screen has ended
-BOOL PokedexSearchSequence_Main(PokedexSearchWork *wk);
+BOOL PokedexSearchSequence_Main(PokedexSearchWork *work);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_SEARCH_SEQUENCE_H

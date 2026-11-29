@@ -57,13 +57,13 @@ static void BattleRecorderMusicalSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequ
 static void BattleRecorderMusicalSend_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
 static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs);
-static void BattleRecorderMusicalSend_CreatePhoto(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_CreatePhoto(BattleRecorderMusicalSendWork *work,
                                                   BattleRecorderMusicalSendProcParam *param);
-static void BattleRecorderMusicalSend_DeletePhoto(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_DeletePhoto(BattleRecorderMusicalSendWork *work,
                                                   BattleRecorderMusicalSendProcParam *param);
-static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWork *work,
                                                     BattleRecorderMusicalSendProcParam *param);
-static void BattleRecorderMusicalSend_DeleteButtons(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_DeleteButtons(BattleRecorderMusicalSendWork *work,
                                                     BattleRecorderMusicalSendProcParam *param);
 
 const GameProcFunctions BATTLE_RECORDER_MUSICAL_SEND_PROC_FUNCTIONS = {
@@ -72,53 +72,53 @@ const GameProcFunctions BATTLE_RECORDER_MUSICAL_SEND_PROC_FUNCTIONS = {
     BattleRecorderMusicalSend_ProcExit,
 };
 
-static BOOL BattleRecorderMusicalSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMusicalSend_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderMusicalSendProcParam *p = param;
-    BattleRecorderMusicalSendWork *wk;
+    BattleRecorderMusicalSendWork *work;
     CellActorUnit *unit;
     int i;
 
     GFL_OvlLoad(OVERLAY_ID(209));
     GFL_OvlLoad(OVERLAY_ID(210));
 
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMusicalSendWork),
-                               BattleRecorderProcSystem_GetHeapID(p->procSystem));
-    MI_CpuFill8(wk, 0, sizeof(BattleRecorderMusicalSendWork));
-    wk->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
-    wk->param = p;
+    work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderMusicalSendWork),
+                                 BattleRecorderProcSystem_GetHeapID(p->procSystem));
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderMusicalSendWork));
+    work->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
+    work->param = p;
 
-    wk->que = PrintQueue_CreateDefault(wk->heapId);
+    work->que = PrintQueue_CreateDefault(work->heapId);
     unit = BattleRecorderGraphic_GetClunit(p->graphic);
-    wk->bmpoam = BmpOam_Init(wk->heapId, unit);
+    work->bmpoam = BmpOam_Init(work->heapId, unit);
     for (i = 0; i < 2; i++) {
-        wk->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, wk->heapId);
+        work->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, work->heapId);
     }
-    wk->shot = MusicalSave_GetShot(getAddressOfMusicalDataInfo(GameData_GetSaveControl(p->gameData)));
+    work->shot = MusicalSave_GetShot(getAddressOfMusicalDataInfo(GameData_GetSaveControl(p->gameData)));
 
-    BattleRecorderMusicalSend_CreatePhoto(wk, p);
-    BattleRecorderMusicalSend_CreateButtons(wk, p);
+    BattleRecorderMusicalSend_CreatePhoto(work, p);
+    BattleRecorderMusicalSend_CreateButtons(work, p);
 
-    wk->seq = BattleRecorderSequence_Init(wk, BattleRecorderMusicalSend_SequenceFadeIn, wk->heapId);
+    work->seq = BattleRecorderSequence_Init(work, BattleRecorderMusicalSend_SequenceFadeIn, work->heapId);
     return TRUE;
 }
 
-static BOOL BattleRecorderMusicalSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderMusicalSend_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderMusicalSendProcParam *p = param;
-    BattleRecorderMusicalSendWork *wk = work;
+    BattleRecorderMusicalSendWork *work = data;
     int i;
 
-    BattleRecorderSequence_Exit(wk->seq);
-    BattleRecorderMusicalSend_DeleteButtons(wk, p);
-    BattleRecorderMusicalSend_DeletePhoto(wk, p);
+    BattleRecorderSequence_Exit(work->seq);
+    BattleRecorderMusicalSend_DeleteButtons(work, p);
+    BattleRecorderMusicalSend_DeletePhoto(work, p);
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Exit(wk->ballEffect[i]);
+        BattleRecorderBallEffect_Exit(work->ballEffect[i]);
     }
-    if (wk->text != NULL) {
-        BattleRecorderText_Exit(wk->text, p->res);
-        wk->text = NULL;
+    if (work->text != NULL) {
+        BattleRecorderText_Exit(work->text, p->res);
+        work->text = NULL;
     }
-    BmpOam_Exit(wk->bmpoam);
-    PrintQueue_Free(wk->que);
+    BmpOam_Exit(work->bmpoam);
+    PrintQueue_Free(work->que);
 
     GFL_ProcReleaseSubsystem(proc);
     GFL_OvlUnload(OVERLAY_ID(209));
@@ -126,29 +126,29 @@ static BOOL BattleRecorderMusicalSend_ProcExit(GameProc *proc, u32 *state, void 
     return TRUE;
 }
 
-static BOOL BattleRecorderMusicalSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderMusicalSendWork *wk = work;
+static BOOL BattleRecorderMusicalSend_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderMusicalSendWork *work = data;
     int i;
 
-    if (BattleRecorderNet_CheckError(wk->param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
-        BattleRecorderProcSystem_Abort(wk->param->procSystem);
+    if (BattleRecorderNet_CheckError(work->param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {
+        BattleRecorderProcSystem_Abort(work->param->procSystem);
         return TRUE;
     }
 
-    BattleRecorderSequence_Main(wk->seq);
-    if (BattleRecorderSequence_IsEnd(wk->seq)) {
+    BattleRecorderSequence_Main(work->seq);
+    if (BattleRecorderSequence_IsEnd(work->seq)) {
         return TRUE;
     }
 
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Main(wk->ballEffect[i]);
+        BattleRecorderBallEffect_Main(work->ballEffect[i]);
     }
-    PrintQueue_Main(wk->que);
-    if (wk->text != NULL) {
-        BattleRecorderText_Main(wk->text);
+    PrintQueue_Main(work->que);
+    if (work->text != NULL) {
+        BattleRecorderText_Main(work->text);
     }
-    if (wk->photo != NULL) {
-        MusicalShotPhoto_Main(wk->photo);
+    if (work->photo != NULL) {
+        MusicalShotPhoto_Main(work->photo);
     }
     return FALSE;
 }
@@ -160,16 +160,16 @@ static void BattleRecorderMusicalSend_SequenceFadeIn(BrSeq *p_seqwk, u32 *p_sequ
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalSendWork *wk = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_NEXT;
         }
         break;
@@ -186,51 +186,51 @@ static void BattleRecorderMusicalSend_SequenceReturn(BrSeq *p_seqwk, u32 *p_sequ
         SEQUENCE_FADEOUT_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderMusicalSendWork *wk = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
-        BattleRecorderSequence_End(wk->seq);
-        BattleRecorderProcSystem_Pop(wk->param->procSystem);
+        BattleRecorderSequence_End(work->seq);
+        BattleRecorderProcSystem_Pop(work->param->procSystem);
         break;
     }
 }
 
 // Waits for the player to touch a button
 static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_sequence, void *p_work_adrs) {
-    BattleRecorderMusicalSendWork *wk = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = p_work_adrs;
     u32 x;
     u32 y;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        if (BattleRecorderButton_GetTrg(wk->btn[BUTTON_RETURN], x, y)) {
+        if (BattleRecorderButton_GetTrg(work->btn[BUTTON_RETURN], x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
-            wk->param->isSend = FALSE;
+            work->param->isSend = FALSE;
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalSend_SequenceReturn);
         }
-        if (BattleRecorderButton_GetTrg(wk->btn[BUTTON_SEND], x, y)) {
+        if (BattleRecorderButton_GetTrg(work->btn[BUTTON_SEND], x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
-            wk->param->isSend = TRUE;
+            work->param->isSend = TRUE;
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalSend_SequenceSend);
         }
     }
@@ -252,39 +252,40 @@ static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequen
         SEQUENCE_END_FADEOUT_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderMusicalSendWork *wk = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = p_work_adrs;
 
     switch (*p_sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN: {
         BattleRecorderPoint pos;
 
-        BattleRecorderMusicalSend_DeleteButtons(wk, wk->param);
-        BattleRecorderMusicalSend_DeletePhoto(wk, wk->param);
-        wk->text = BattleRecorderText_Init(wk->param->res, wk->que, wk->heapId);
-        BattleRecorderText_Print(wk->text, wk->param->res, 0x145);
+        BattleRecorderMusicalSend_DeleteButtons(work, work->param);
+        BattleRecorderMusicalSend_DeletePhoto(work, work->param);
+        work->text = BattleRecorderText_Init(work->param->res, work->que, work->heapId);
+        BattleRecorderText_Print(work->text, work->param->res, 0x145);
         pos.x = 0x80;
         pos.y = 0x60;
-        BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT, &pos);
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
+                                       &pos);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     }
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
         *p_sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_SEND_START;
         }
         break;
@@ -292,17 +293,17 @@ static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequen
         BattleRecorderNetRequestParam req;
 
         MI_CpuFill8(&req, 0, sizeof(BattleRecorderNetRequestParam));
-        req.data = wk->shot;
-        BattleRecorderNet_StartRequest(wk->param->net, BATTLE_RECORDER_NET_REQUEST_UPLOAD_MUSICAL_SHOT, &req);
-        wk->cnt = 0;
+        req.data = work->shot;
+        BattleRecorderNet_StartRequest(work->param->net, BATTLE_RECORDER_NET_REQUEST_UPLOAD_MUSICAL_SHOT, &req);
+        work->cnt = 0;
         *p_sequence = SEQUENCE_SEND_WAIT;
         break;
     }
     case SEQUENCE_SEND_WAIT:
         // The balls turn for at least 96 frames
-        wk->cnt++;
-        if (BattleRecorderNet_IsRequestEnd(wk->param->net) && wk->cnt > 96) {
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
+        work->cnt++;
+        if (BattleRecorderNet_IsRequestEnd(work->param->net) && work->cnt > 96) {
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
                                            NULL);
             *p_sequence = SEQUENCE_RESULT;
         }
@@ -310,10 +311,10 @@ static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequen
     case SEQUENCE_RESULT: {
         u32 messageID;
 
-        if (!BattleRecorderNet_GetResultMessage(wk->param->net, &messageID)) {
+        if (!BattleRecorderNet_GetResultMessage(work->param->net, &messageID)) {
             *p_sequence = SEQUENCE_END_FADEOUT_START;
         } else {
-            BattleRecorderText_Print(wk->text, wk->param->res, messageID);
+            BattleRecorderText_Print(work->text, work->param->res, messageID);
             *p_sequence = SEQUENCE_TOUCH_WAIT;
         }
         break;
@@ -327,54 +328,54 @@ static void BattleRecorderMusicalSend_SequenceSend(BrSeq *p_seqwk, u32 *p_sequen
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(wk->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
             GFL_SoundSEPlay(SEQ_SE_BREC_06);
             *p_sequence = SEQUENCE_END_FADEOUT_START;
         }
         break;
     case SEQUENCE_END_FADEOUT_START:
-        BattleRecorderFade_StartFade(wk->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
         *p_sequence = SEQUENCE_END_FADEOUT_WAIT;
         break;
     case SEQUENCE_END_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(wk->param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             *p_sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
         BattleRecorderSequence_End(p_seqwk);
-        BattleRecorderProcSystem_Pop(wk->param->procSystem);
+        BattleRecorderProcSystem_Pop(work->param->procSystem);
         break;
     }
 }
 
 // Shows the photo on the main screen in place of its BG and sidebars
-static void BattleRecorderMusicalSend_CreatePhoto(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_CreatePhoto(BattleRecorderMusicalSendWork *work,
                                                   BattleRecorderMusicalSendProcParam *param) {
-    if (wk->photo == NULL) {
+    if (work->photo == NULL) {
         BattleRecorderSidebar_SetVisible(param->sidebar, CELL_ACTOR_SURFACE_MAIN, FALSE);
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M);
         BattleRecorderResource_UnloadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN);
-        BattleRecorderGraphic_StartMain3D(param->graphic, wk->heapId);
-        wk->photo = MusicalShotPhoto_Create(wk->shot, wk->heapId);
+        BattleRecorderGraphic_StartMain3D(param->graphic, work->heapId);
+        work->photo = MusicalShotPhoto_Create(work->shot, work->heapId);
     }
 }
 
-static void BattleRecorderMusicalSend_DeletePhoto(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_DeletePhoto(BattleRecorderMusicalSendWork *work,
                                                   BattleRecorderMusicalSendProcParam *param) {
-    if (wk->photo != NULL) {
-        MusicalShotPhoto_Delete(wk->photo);
-        wk->photo = NULL;
-        BattleRecorderGraphic_EndMain3D(param->graphic, wk->heapId);
-        BattleRecorderResource_LoadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN, wk->heapId);
-        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, wk->heapId);
+    if (work->photo != NULL) {
+        MusicalShotPhoto_Delete(work->photo);
+        work->photo = NULL;
+        BattleRecorderGraphic_EndMain3D(param->graphic, work->heapId);
+        BattleRecorderResource_LoadCommonPltt(param->res, CELL_ACTOR_VRAM_MAIN, work->heapId);
+        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, work->heapId);
         BattleRecorderSidebar_SetVisible(param->sidebar, CELL_ACTOR_SURFACE_MAIN, TRUE);
     }
 }
 
-static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWork *work,
                                                     BattleRecorderMusicalSendProcParam *param) {
     CellActorUnit *unit;
     Font *font;
@@ -384,9 +385,9 @@ static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWor
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
 
-    if (wk->btn[0] == NULL) {
-        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND, wk->heapId);
-        BattleRecorderResource_LoadOBJ(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON, wk->heapId);
+    if (work->btn[0] == NULL) {
+        BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND, work->heapId);
+        BattleRecorderResource_LoadOBJ(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON, work->heapId);
         font = BattleRecorderResource_GetFont(param->res);
         msg = BattleRecorderResource_GetMessageData(param->res);
 
@@ -406,22 +407,22 @@ static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWor
                 setup.x = 128;
                 setup.sequence = 4;
             }
-            wk->btn[i] = BattleRecorderButton_InitEx(&setup, messageID, 96, CELL_ACTOR_SURFACE_SUB, unit, wk->bmpoam,
-                                                     font, msg, &obj, wk->heapId);
+            work->btn[i] = BattleRecorderButton_InitEx(&setup, messageID, 96, CELL_ACTOR_SURFACE_SUB, unit,
+                                                       work->bmpoam, font, msg, &obj, work->heapId);
         }
     }
 }
 
-static void BattleRecorderMusicalSend_DeleteButtons(BattleRecorderMusicalSendWork *wk,
+static void BattleRecorderMusicalSend_DeleteButtons(BattleRecorderMusicalSendWork *work,
                                                     BattleRecorderMusicalSendProcParam *param) {
     int i;
 
-    if (wk->btn[0] != NULL) {
+    if (work->btn[0] != NULL) {
         BattleRecorderResource_UnloadOBJ(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON);
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND);
         for (i = 0; i < BUTTON_MAX; i++) {
-            BattleRecorderButton_Exit(wk->btn[i]);
-            wk->btn[i] = NULL;
+            BattleRecorderButton_Exit(work->btn[i]);
+            work->btn[i] = NULL;
         }
     }
 }

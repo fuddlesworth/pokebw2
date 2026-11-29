@@ -11,10 +11,10 @@
 #define WIFI_2D_MAP_SCRCONT_CENTER_X 112
 #define WIFI_2D_MAP_SCRCONT_CENTER_Y 96
 
-void Wifi2DMap_ScriptContSystemMain(WIFI_2D_MAP_SCROLL *scroll, const WIFI_2D_MAP_OBJWK *wk) {
+void Wifi2DMap_ScriptContSystemMain(WIFI_2D_MAP_SCROLL *scroll, const WIFI_2D_MAP_OBJWK *work) {
     WIFI_2D_MAP_POSITION pos;
 
-    pos = Wifi2DMap_OBJWorkFrameMatrixGet(wk);
+    pos = Wifi2DMap_OBJWorkFrameMatrixGet(work);
     Wifi2DMap_SCROLLSystemDataSet(scroll, pos.y - WIFI_2D_MAP_SCRCONT_CENTER_Y, pos.x - WIFI_2D_MAP_SCRCONT_CENTER_X);
 }
 

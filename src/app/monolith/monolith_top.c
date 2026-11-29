@@ -91,9 +91,9 @@ static void MonolithTop_DeleteReturnButton(MonolithTopWork *mtw);
 static void MonolithTop_UpdateReturnButton(MonolithTopWork *mtw);
 static void MonolithTop_CreateBG(void);
 static void MonolithTop_ReleaseBG(void);
-static void MonolithTop_CreateMessageWindow(MonolithTopWork *mtw, MonolithWork *wk);
+static void MonolithTop_CreateMessageWindow(MonolithTopWork *mtw, MonolithWork *work);
 static void MonolithTop_FreeMessageWindow(MonolithTopWork *mtw);
-static BOOL MonolithTop_UpdateMessage(MonolithWork *wk, MonolithTopWork *mtw);
+static BOOL MonolithTop_UpdateMessage(MonolithWork *work, MonolithTopWork *mtw);
 static void MonolithTop_ClearMessage(MonolithTopWork *mtw);
 static BOOL MonolithTop_Input(MonolithScreenParam *screen, MonolithTopWork *mtw);
 static void MonolithTop_InitCursor(MonolithScreenParam *screen, MonolithTopWork *mtw);
@@ -145,7 +145,7 @@ static const BGSetup sMonolithTopBGSetup = {
 
 const GameProcFunctions MONOLITH_TOP_PROC_FUNCTIONS = { MonolithTop_Init, MonolithTop_Main, MonolithTop_Exit };
 
-static BOOL MonolithTop_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithTop_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
     MonolithTopWork *mtw;
 
@@ -161,9 +161,9 @@ static BOOL MonolithTop_Init(GameProc *proc, u32 *state, void *param, void *work
     return TRUE;
 }
 
-static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithTopWork *mtw = work;
+    MonolithTopWork *mtw = data;
 
     GSYS_GetGameCommSystem(screen->param->gsys);
     MonolithTop_Update(screen, mtw);
@@ -210,9 +210,9 @@ static BOOL MonolithTop_Main(GameProc *proc, u32 *state, void *param, void *work
     return FALSE;
 }
 
-static BOOL MonolithTop_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithTop_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithTopWork *mtw = work;
+    MonolithTopWork *mtw = data;
 
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
@@ -293,9 +293,9 @@ static void MonolithTop_ReleaseBG(void) {
     GFL_BGSystemReleaseBG(MONOLITH_TOP_BG);
 }
 
-static void MonolithTop_CreateMessageWindow(MonolithTopWork *mtw, MonolithWork *wk) {
+static void MonolithTop_CreateMessageWindow(MonolithTopWork *mtw, MonolithWork *work) {
     LoadSystemMessageBoxBGChar(MONOLITH_TOP_BG, 1, 0, HEAPID_MONOLITH);
-    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
+    PaletteFade_LoadNCLREx(work->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
                            PALFADE_BUFFER_SUB_BG, 0x20, 11 * 0x10, 0);
     mtw->msgWindow = BmpWindow_CreateDynamic(MONOLITH_TOP_BG, 1, 19, 30, 4, 13, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(mtw->msgWindow), 0xff);
@@ -307,8 +307,8 @@ static void MonolithTop_FreeMessageWindow(MonolithTopWork *mtw) {
     BmpWindow_Free(mtw->msgWindow);
 }
 
-static BOOL MonolithTop_UpdateMessage(MonolithWork *wk, MonolithTopWork *mtw) {
-    return AppPrintSystemCommon_Update(&wk->printSystem, mtw->print_stream);
+static BOOL MonolithTop_UpdateMessage(MonolithWork *work, MonolithTopWork *mtw) {
+    return AppPrintSystemCommon_Update(&work->printSystem, mtw->print_stream);
 }
 
 static void MonolithTop_ClearMessage(MonolithTopWork *mtw) {

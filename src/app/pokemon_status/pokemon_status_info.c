@@ -55,52 +55,52 @@ struct PStaInfoWork {
     PokemonStatusScreen screens[4];
 };
 
-static void PokemonStatusInfo_PrintInfo(PStatusWork *wk, PStaInfoWork *info, BoxPkm *pkm);
-static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, BoxPkm *pkm);
-static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *wk, PStaInfoWork *info, u32 location);
+static void PokemonStatusInfo_PrintInfo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm);
+static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm);
+static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *work, PStaInfoWork *info, u32 location);
 
 static const PokemonStatusWindowSetup sWindows[INFO_WINDOW_COUNT] = {
     { 2, 1, 16, 2 },  { 2, 3, 16, 2 },  { 2, 5, 8, 2 },   { 2, 7, 16, 2 },  { 2, 9, 16, 2 },
     { 2, 11, 17, 2 }, { 10, 13, 8, 2 }, { 2, 15, 16, 2 }, { 6, 17, 12, 2 }, { 10, 19, 8, 1 },
 };
 
-PStaInfoWork *PokemonStatusInfo_Create(PStatusWork *wk) {
-    PStaInfoWork *info = GFL_HeapAllocate(wk->heapId, sizeof(PStaInfoWork), FALSE, "p_sta_info.c", 197);
+PStaInfoWork *PokemonStatusInfo_Create(PStatusWork *work) {
+    PStaInfoWork *info = GFL_HeapAllocate(work->heapId, sizeof(PStaInfoWork), FALSE, "p_sta_info.c", 197);
 
     info->isPrinted = FALSE;
     info->isShown = FALSE;
-    info->regionalDex = PML_PersonalLoadRegionalDexTable(wk->heapId, 0);
+    info->regionalDex = PML_PersonalLoadRegionalDexTable(work->heapId, 0);
     return info;
 }
 
-void PokemonStatusInfo_Free(PStatusWork *wk, PStaInfoWork *info) {
+void PokemonStatusInfo_Free(PStatusWork *work, PStaInfoWork *info) {
     GFL_HeapFree(info->regionalDex);
     GFL_HeapFree(info);
 }
 
-void PokemonStatusInfo_Main(PStatusWork *wk, PStaInfoWork *info) {
+void PokemonStatusInfo_Main(PStatusWork *work, PStaInfoWork *info) {
 }
 
-void PokemonStatusInfo_LoadResources(PStatusWork *wk, PStaInfoWork *info, ArcTool *arc) {
-    info->screens[0].file = GFL_G2DIOReadNSCRArc(arc, 65, FALSE, &info->screens[0].screen, wk->heapId);
-    info->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 74, FALSE, &info->screens[1].screen, wk->heapId);
-    info->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 66, FALSE, &info->screens[2].screen, wk->heapId);
-    info->screens[3].file = GFL_G2DIOReadNSCRArc(arc, 67, FALSE, &info->screens[3].screen, wk->heapId);
+void PokemonStatusInfo_LoadResources(PStatusWork *work, PStaInfoWork *info, ArcTool *arc) {
+    info->screens[0].file = GFL_G2DIOReadNSCRArc(arc, 65, FALSE, &info->screens[0].screen, work->heapId);
+    info->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 74, FALSE, &info->screens[1].screen, work->heapId);
+    info->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 66, FALSE, &info->screens[2].screen, work->heapId);
+    info->screens[3].file = GFL_G2DIOReadNSCRArc(arc, 67, FALSE, &info->screens[3].screen, work->heapId);
     info->msgData[INFO_MESSAGE_MEMO] =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEMO, wk->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEMO, work->heapId);
     info->msgData[INFO_MESSAGE_PLACES_UNOVA] =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_UNOVA, wk->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_UNOVA, work->heapId);
     info->msgData[INFO_MESSAGE_PLACES_SPECIAL] =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_SPECIAL, wk->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_SPECIAL, work->heapId);
     info->msgData[INFO_MESSAGE_PLACES_EVENT] =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EVENT, wk->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EVENT, work->heapId);
     info->msgData[INFO_MESSAGE_PLACES_EXTERNAL] =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EXTERNAL, wk->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EXTERNAL, work->heapId);
 }
 
-void PokemonStatusInfo_FreeResources(PStatusWork *wk, PStaInfoWork *info) {
+void PokemonStatusInfo_FreeResources(PStatusWork *work, PStaInfoWork *info) {
     if (info->isShown == TRUE) {
-        PokemonStatusInfo_Unload(wk, info);
+        PokemonStatusInfo_Unload(work, info);
     }
     GFL_MessageDataFree(info->msgData[INFO_MESSAGE_MEMO]);
     GFL_MessageDataFree(info->msgData[INFO_MESSAGE_PLACES_UNOVA]);
@@ -113,8 +113,8 @@ void PokemonStatusInfo_FreeResources(PStatusWork *wk, PStaInfoWork *info) {
     GFL_HeapFree(info->screens[3].file);
 }
 
-void PokemonStatusInfo_Load(PStatusWork *wk, PStaInfoWork *info) {
-    BoxPkm *pkm = PokemonStatus_GetBoxPkm(wk);
+void PokemonStatusInfo_Load(PStatusWork *work, PStaInfoWork *info) {
+    BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u8 i;
 
     for (i = 0; i < INFO_WINDOW_COUNT; i++) {
@@ -122,13 +122,13 @@ void PokemonStatusInfo_Load(PStatusWork *wk, PStaInfoWork *info) {
             BmpWindow_CreateDynamic(1, sWindows[i].x, sWindows[i].y, sWindows[i].width, sWindows[i].height, 14, 1);
     }
     info->memoWindow = BmpWindow_CreateDynamic(4, 4, 5, 24, 20, 14, 1);
-    PokemonStatusInfo_PrintInfo(wk, info, pkm);
-    PokemonStatusInfo_PrintMemo(wk, info, pkm);
+    PokemonStatusInfo_PrintInfo(work, info, pkm);
+    PokemonStatusInfo_PrintMemo(work, info, pkm);
     info->isShown = TRUE;
 }
 
-void PokemonStatusInfo_Draw(PStatusWork *wk, PStaInfoWork *info) {
-    BoxPkm *pkm = PokemonStatus_GetBoxPkm(wk);
+void PokemonStatusInfo_Draw(PStatusWork *work, PStaInfoWork *info) {
+    BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u8 i;
     BmpWin *window;
     u32 type1;
@@ -137,7 +137,7 @@ void PokemonStatusInfo_Draw(PStatusWork *wk, PStaInfoWork *info) {
     NNSG2dImageProxy proxy1;
     NNSG2dImageProxy proxy2;
 
-    if (wk->isEgg == FALSE) {
+    if (work->isEgg == FALSE) {
         GFL_BGSystemLoadScriptArea(2, 0, 0, 32, 24, info->screens[0].screen->rawData, 0, 0, 32, 32);
     } else {
         GFL_BGSystemLoadScriptArea(2, 0, 0, 32, 24, info->screens[1].screen->rawData, 0, 0, 32, 32);
@@ -158,37 +158,37 @@ void PokemonStatusInfo_Draw(PStatusWork *wk, PStaInfoWork *info) {
     BmpWindow_FlushMap(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 
-    if (wk->isEgg == FALSE) {
+    if (work->isEgg == FALSE) {
         type1 = PML_PkmGetParam(pkm, PKM_PARAM_TYPE1, NULL);
         type2 = PML_PkmGetParam(pkm, PKM_PARAM_TYPE2, NULL);
-        CellActorSystem_GetCharProxy(wk->typeIconChars[type1], &proxy1);
-        CellActor_SetImageProxy(wk->typeIcons[0], &proxy1);
-        CellActor_SetPalette(wk->typeIcons[0], AppMenuCommon_GetTypeIconPaletteIndex(type1), 1);
+        CellActorSystem_GetCharProxy(work->typeIconChars[type1], &proxy1);
+        CellActor_SetImageProxy(work->typeIcons[0], &proxy1);
+        CellActor_SetPalette(work->typeIcons[0], AppMenuCommon_GetTypeIconPaletteIndex(type1), 1);
         pos.x = 96;
         pos.y = 48;
-        CellActor_SetSurfacePosition(wk->typeIcons[0], &pos, 0);
-        CellActor_SetVisible(wk->typeIcons[0], TRUE);
-        CellActor_SetBgPriority(wk->typeIcons[0], 1);
+        CellActor_SetSurfacePosition(work->typeIcons[0], &pos, 0);
+        CellActor_SetVisible(work->typeIcons[0], TRUE);
+        CellActor_SetBgPriority(work->typeIcons[0], 1);
         if (type1 != type2) {
-            CellActorSystem_GetCharProxy(wk->typeIconChars[type2], &proxy2);
-            CellActor_SetImageProxy(wk->typeIcons[1], &proxy2);
-            CellActor_SetPalette(wk->typeIcons[1], AppMenuCommon_GetTypeIconPaletteIndex(type2), 1);
+            CellActorSystem_GetCharProxy(work->typeIconChars[type2], &proxy2);
+            CellActor_SetImageProxy(work->typeIcons[1], &proxy2);
+            CellActor_SetPalette(work->typeIcons[1], AppMenuCommon_GetTypeIconPaletteIndex(type2), 1);
             pos.x = 130;
             pos.y = 48;
-            CellActor_SetSurfacePosition(wk->typeIcons[1], &pos, 0);
-            CellActor_SetVisible(wk->typeIcons[1], TRUE);
-            CellActor_SetBgPriority(wk->typeIcons[1], 1);
+            CellActor_SetSurfacePosition(work->typeIcons[1], &pos, 0);
+            CellActor_SetVisible(work->typeIcons[1], TRUE);
+            CellActor_SetBgPriority(work->typeIcons[1], 1);
         } else {
-            CellActor_SetVisible(wk->typeIcons[1], FALSE);
+            CellActor_SetVisible(work->typeIcons[1], FALSE);
         }
     } else {
-        CellActor_SetVisible(wk->typeIcons[0], FALSE);
-        CellActor_SetVisible(wk->typeIcons[1], FALSE);
+        CellActor_SetVisible(work->typeIcons[0], FALSE);
+        CellActor_SetVisible(work->typeIcons[1], FALSE);
     }
-    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_INFO], 3);
+    CellActor_SetSequence(work->buttons[PSTA_BUTTON_INFO], 3);
 }
 
-void PokemonStatusInfo_Unload(PStatusWork *wk, PStaInfoWork *info) {
+void PokemonStatusInfo_Unload(PStatusWork *work, PStaInfoWork *info) {
     u8 i;
 
     for (i = 0; i < INFO_WINDOW_COUNT; i++) {
@@ -198,14 +198,14 @@ void PokemonStatusInfo_Unload(PStatusWork *wk, PStaInfoWork *info) {
     info->isShown = FALSE;
 }
 
-void PokemonStatusInfo_Clear(PStatusWork *wk, PStaInfoWork *info) {
+void PokemonStatusInfo_Clear(PStatusWork *work, PStaInfoWork *info) {
     GFL_BGSystemFillScriptArea(1, 0, 0, 0, 19, 21, 16);
     GFL_BGSystemQueueScriptLoad(1);
     GFL_BGSystemFillScriptAsync(4, 0);
     GFL_BGSystemQueueScriptLoad(4);
-    CellActor_SetVisible(wk->typeIcons[0], FALSE);
-    CellActor_SetVisible(wk->typeIcons[1], FALSE);
-    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_INFO], 0);
+    CellActor_SetVisible(work->typeIcons[0], FALSE);
+    CellActor_SetVisible(work->typeIcons[1], FALSE);
+    CellActor_SetSequence(work->buttons[PSTA_BUTTON_INFO], 0);
 }
 
 // A new string of a species' name
@@ -213,7 +213,7 @@ static inline StrBuf *PokemonStatusInfo_LoadSpeciesName(u32 species) {
     return GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, species);
 }
 
-static void PokemonStatusInfo_PrintInfo(PStatusWork *wk, PStaInfoWork *info, BoxPkm *pkm) {
+static void PokemonStatusInfo_PrintInfo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm) {
     WordSet *wordSet;
     u32 dexNumber;
     u16 color;
@@ -230,39 +230,39 @@ static void PokemonStatusInfo_PrintInfo(PStatusWork *wk, PStaInfoWork *info, Box
     u32 gained;
     u32 width;
 
-    if (wk->isEgg == FALSE) {
-        PokemonStatus_PrintToWindow(wk, info->windows[0], 8, 1, 1, PRINT_COLOR(15, 2, 0));
-        wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+    if (work->isEgg == FALSE) {
+        PokemonStatus_PrintToWindow(work, info->windows[0], 8, 1, 1, PRINT_COLOR(15, 2, 0));
+        wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         dexNumber = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
         color = PRINT_COLOR(1, 2, 0);
-        if (wk->param->isNationalDex == FALSE) {
+        if (work->param->isNationalDex == FALSE) {
             dexNumber = info->regionalDex[dexNumber];
         }
         if (PML_PkmIsRare(pkm) == TRUE) {
             color = PRINT_COLOR(3, 4, 0);
         }
         if (dexNumber == DEX_NUMBER_NONE) {
-            PokemonStatus_PrintFormattedToWindow(wk, info->windows[0], wordSet, 22, 65, 1, color);
+            PokemonStatus_PrintFormattedToWindow(work, info->windows[0], wordSet, 22, 65, 1, color);
         } else {
             WordSetNumber(wordSet, 0, dexNumber, 3, 2, 1);
-            PokemonStatus_PrintFormattedToWindow(wk, info->windows[0], wordSet, 9, 65, 1, color);
+            PokemonStatus_PrintFormattedToWindow(work, info->windows[0], wordSet, 9, 65, 1, color);
         }
         GFL_WordSetSystemFree(wordSet);
 
-        PokemonStatus_PrintToWindow(wk, info->windows[1], 10, 1, 1, PRINT_COLOR(15, 2, 0));
-        if (wk->isEgg == FALSE) {
+        PokemonStatus_PrintToWindow(work, info->windows[1], 10, 1, 1, PRINT_COLOR(15, 2, 0));
+        if (work->isEgg == FALSE) {
             str = PokemonStatusInfo_LoadSpeciesName(PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL));
         } else {
             str = PokemonStatusInfo_LoadSpeciesName(SPECIES_EGG);
         }
-        PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(info->windows[1]), 65, 1, str, wk->font,
+        PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->windows[1]), 65, 1, str, work->font,
                               PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(str);
 
-        PokemonStatus_PrintToWindow(wk, info->windows[2], 12, 1, 1, PRINT_COLOR(15, 2, 0));
-        PokemonStatus_PrintToWindow(wk, info->windows[3], 13, 1, 1, PRINT_COLOR(15, 2, 0));
-        name = GFL_StringBufCreate(32, wk->heapId);
-        nameWordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+        PokemonStatus_PrintToWindow(work, info->windows[2], 12, 1, 1, PRINT_COLOR(15, 2, 0));
+        PokemonStatus_PrintToWindow(work, info->windows[3], 13, 1, 1, PRINT_COLOR(15, 2, 0));
+        name = GFL_StringBufCreate(32, work->heapId);
+        nameWordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         color = PRINT_COLOR(1, 2, 0);
         sex = PML_PkmGetParam(pkm, PKM_PARAM_OT_GENDER, name);
         if (sex == GENDER_MALE) {
@@ -272,15 +272,15 @@ static void PokemonStatusInfo_PrintInfo(PStatusWork *wk, PStaInfoWork *info, Box
         }
         PML_PkmGetParam(pkm, PKM_PARAM_OT_NAME, name);
         GFL_WordSetSetStringBuffer(nameWordSet, 0, name, 0, 1, 2);
-        PokemonStatus_PrintFormattedToWindow(wk, info->windows[3], nameWordSet, 14, 65, 1, color);
+        PokemonStatus_PrintFormattedToWindow(work, info->windows[3], nameWordSet, 14, 65, 1, color);
         GFL_WordSetSystemFree(nameWordSet);
         GFL_StringBufFree(name);
 
-        PokemonStatus_PrintToWindow(wk, info->windows[4], 15, 1, 1, PRINT_COLOR(15, 2, 0));
-        wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+        PokemonStatus_PrintToWindow(work, info->windows[4], 15, 1, 1, PRINT_COLOR(15, 2, 0));
+        wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         id = PML_PkmGetParam(pkm, PKM_PARAM_ID, NULL);
         WordSetNumber(wordSet, 0, id, 5, 2, 1);
-        PokemonStatus_PrintFormattedToWindow(wk, info->windows[4], wordSet, 16, 65, 1, PRINT_COLOR(1, 2, 0));
+        PokemonStatus_PrintFormattedToWindow(work, info->windows[4], wordSet, 16, 65, 1, PRINT_COLOR(1, 2, 0));
         GFL_WordSetSystemFree(wordSet);
 
         level = PML_PkmGetParam(pkm, PKM_PARAM_LEVEL, NULL);
@@ -293,16 +293,16 @@ static void PokemonStatusInfo_PrintInfo(PStatusWork *wk, PStaInfoWork *info, Box
         if (level == LEVEL_MAX) {
             toNext = 0;
         }
-        PokemonStatus_PrintToWindow(wk, info->windows[5], 17, 1, 1, PRINT_COLOR(15, 2, 0));
-        wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+        PokemonStatus_PrintToWindow(work, info->windows[5], 17, 1, 1, PRINT_COLOR(15, 2, 0));
+        wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         WordSetNumber(wordSet, 0, exp, 7, 0, 1);
-        PokemonStatus_PrintFormattedToWindow(wk, info->windows[6], wordSet, 18, 1, 1, PRINT_COLOR(1, 2, 0));
+        PokemonStatus_PrintFormattedToWindow(work, info->windows[6], wordSet, 18, 1, 1, PRINT_COLOR(1, 2, 0));
         GFL_WordSetSystemFree(wordSet);
-        PokemonStatus_PrintToWindow(wk, info->windows[7], 19, 1, 1, PRINT_COLOR(15, 2, 0));
-        PokemonStatus_PrintToWindow(wk, info->windows[8], 20, 1, 1, PRINT_COLOR(1, 2, 0));
-        wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+        PokemonStatus_PrintToWindow(work, info->windows[7], 19, 1, 1, PRINT_COLOR(15, 2, 0));
+        PokemonStatus_PrintToWindow(work, info->windows[8], 20, 1, 1, PRINT_COLOR(1, 2, 0));
+        wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         WordSetNumber(wordSet, 0, toNext, 6, 0, 1);
-        PokemonStatus_PrintFormattedToWindow(wk, info->windows[8], wordSet, 21, 33, 1, PRINT_COLOR(1, 2, 0));
+        PokemonStatus_PrintFormattedToWindow(work, info->windows[8], wordSet, 21, 33, 1, PRINT_COLOR(1, 2, 0));
         GFL_WordSetSystemFree(wordSet);
         if (level != LEVEL_MAX) {
             gained = nextExp - levelExp - toNext;
@@ -327,7 +327,7 @@ enum {
     EVENT_LOCATION_BEASTS_USED,
 };
 
-static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, BoxPkm *pkm) {
+static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, BoxPkm *pkm) {
     u32 y = 0;
     BOOL foreignOT;
     BOOL isEgg = PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL);
@@ -346,7 +346,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, Box
     u32 pid = PML_PkmGetParam(pkm, PKM_PARAM_PID, NULL);
     u32 eggLocation = PML_PkmGetParam(pkm, PKM_PARAM_EGG_LOCATION, NULL);
     u32 metLocation = PML_PkmGetParam(pkm, PKM_PARAM_MET_LOCATION, NULL);
-    PlayerInfo *playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
+    PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
     BOOL transfer0 = special_transfers(pkm, 0, playerInfo);
     BOOL transfer1 = special_transfers(pkm, 1, playerInfo);
     BOOL transfer2 = special_transfers(pkm, 2, playerInfo);
@@ -363,13 +363,13 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, Box
     foreignOT = PML_UtilCheckForeignOT(pkm, playerInfo);
     if (isEgg == FALSE) {
         str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], nature);
-        PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, 1, str, wk->font,
+        PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, 1, str, work->font,
                               PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(str);
         y = 16;
     }
-    buf = GFL_StringBufCreate(256, wk->heapId);
-    wordSet = GFL_WordSetSystemCreate(10, 32, wk->heapId);
+    buf = GFL_StringBufCreate(256, work->heapId);
+    wordSet = GFL_WordSetSystemCreate(10, 32, work->heapId);
     if (isEgg == FALSE) {
         if (metLocation == LOCATION_POKE_TRANSFER) {
             originMessage = 0x29;
@@ -462,8 +462,8 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, Box
             msg = 0x57;
         }
     }
-    eggPlace = PokemonStatusInfo_GetPlaceName(wk, info, eggLocation);
-    metPlace = PokemonStatusInfo_GetPlaceName(wk, info, metLocation);
+    eggPlace = PokemonStatusInfo_GetPlaceName(work, info, eggLocation);
+    metPlace = PokemonStatusInfo_GetPlaceName(work, info, metLocation);
     {
         u8 best;
 
@@ -480,7 +480,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, Box
         GFL_WordSetSetStringBuffer(wordSet, 8, eggPlace, 0, 1, 2);
         str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], msg);
         GFL_WordSetFormatStringBuffer(wordSet, buf, str);
-        PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, buf, wk->font,
+        PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, buf, work->font,
                               PRINT_COLOR(1, 2, 0));
         GFL_WordSetSystemFree(wordSet);
         y += GFL_FontGetLineCount(buf) * 16;
@@ -511,7 +511,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, Box
                 }
             }
             str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], maxIV % 5 + (0x36 + best * 5));
-            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, str, wk->font,
+            PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, str, work->font,
                                   PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(str);
         } else {
@@ -527,14 +527,14 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *wk, PStaInfoWork *info, Box
                 hatchMessage = 0x5b;
             }
             str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], hatchMessage);
-            PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, str, wk->font,
+            PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, str, work->font,
                                   PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(str);
         }
     }
 }
 
-static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *wk, PStaInfoWork *info, u32 location) {
+static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *work, PStaInfoWork *info, u32 location) {
     u32 file = MetLocation_GetNameFile(location);
     u32 index = MetLocation_GetNameIndex(location);
 

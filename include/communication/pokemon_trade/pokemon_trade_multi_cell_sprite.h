@@ -30,8 +30,8 @@ TradeMcssMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprit
                                                HeapID heapId);
 TradeMcssMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
                                                        const VecFx32 *end, const VecFx32 *path, HeapID heapId);
-void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *wk);
-void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *wk);
+void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *work);
+void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *work);
 void TradeMultiCellSpriteMove_Free(TradeMcssMove *move);
 
 #endif // POKEBW2_COMMUNICATION_POKEMON_TRADE_POKEMON_TRADE_MULTI_CELL_SPRITE_H

@@ -80,7 +80,7 @@ static const BattleRecorderBattleVideoDeleteMessageWindowData
         [MSGWIN_NUMBER] = { 18, 6, 9, 2, 0xa0 },
     };
 
-static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoDeleteProcParam *p_param = param;
     BattleRecorderBattleVideoDeleteWork *p_work;
     int i;
@@ -106,9 +106,9 @@ static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state,
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoDelete_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoDelete_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoDeleteProcParam *p_param = param;
-    BattleRecorderBattleVideoDeleteWork *p_work = work;
+    BattleRecorderBattleVideoDeleteWork *p_work = data;
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -126,8 +126,8 @@ static BOOL BattleRecorderBattleVideoDelete_ProcExit(GameProc *proc, u32 *state,
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoDeleteWork *p_work = work;
+static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderBattleVideoDeleteWork *p_work = data;
     int i;
 
     BattleRecorderSequence_Main(p_work->seq);

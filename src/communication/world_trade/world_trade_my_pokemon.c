@@ -64,28 +64,28 @@ typedef struct {
 
 static void MyPokemon_BgInit(void);
 static void MyPokemon_BgExit(void);
-static void MyPokemon_BgGraphicSet(WorldTradeWork *wk);
-static void MyPokemon_SetCellActor(WorldTradeWork *wk);
-static void MyPokemon_DelCellActor(WorldTradeWork *wk);
-static void MyPokemon_BmpWindowInit(WorldTradeWork *wk);
-static void MyPokemon_BmpWindowDelete(WorldTradeWork *wk);
-static void MyPokemon_InitWork(WorldTradeWork *wk);
-static void MyPokemon_FreeWork(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceStart(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceMain(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceEnd(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceYesNumber(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceSelectList(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceMessageWait(WorldTradeWork *wk);
-static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *wk);
-static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat,
+static void MyPokemon_BgGraphicSet(WorldTradeWork *work);
+static void MyPokemon_SetCellActor(WorldTradeWork *work);
+static void MyPokemon_DelCellActor(WorldTradeWork *work);
+static void MyPokemon_BmpWindowInit(WorldTradeWork *work);
+static void MyPokemon_BmpWindowDelete(WorldTradeWork *work);
+static void MyPokemon_InitWork(WorldTradeWork *work);
+static void MyPokemon_FreeWork(WorldTradeWork *work);
+static int MyPokemon_SubSequenceStart(WorldTradeWork *work);
+static int MyPokemon_SubSequenceMain(WorldTradeWork *work);
+static int MyPokemon_SubSequenceEnd(WorldTradeWork *work);
+static int MyPokemon_SubSequenceYesNumber(WorldTradeWork *work);
+static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *work);
+static int MyPokemon_SubSequenceSelectList(WorldTradeWork *work);
+static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work);
+static int MyPokemon_SubSequenceMessageWait(WorldTradeWork *work);
+static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *work);
+static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat,
                                               PartyPkm *pkm);
 static u16 MyPokemon_SexMarkColor(int sex);
-static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *wk);
+static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *work);
 
-static int (*sMyPokemonSubSequenceTable[])(WorldTradeWork *wk) = {
+static int (*sMyPokemonSubSequenceTable[])(WorldTradeWork *work) = {
     MyPokemon_SubSequenceStart,
     MyPokemon_SubSequenceMain,
     MyPokemon_SubSequenceEnd,
@@ -97,46 +97,46 @@ static int (*sMyPokemonSubSequenceTable[])(WorldTradeWork *wk) = {
     MyPokemon_SubSequenceSelectWait,
 };
 
-int WorldTrade_MyPokemon_Init(WorldTradeWork *wk, int seq) {
-    PartyPkm *pkm = WorldTradeData_GetPkmPtr(wk->param->worldtrade_data);
+int WorldTrade_MyPokemon_Init(WorldTradeWork *work, int seq) {
+    PartyPkm *pkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
 
-    MyPokemon_InitWork(wk);
+    MyPokemon_InitWork(work);
     MyPokemon_BgInit();
-    WorldTrade_SubLcdBgInit(wk, 0, 0);
-    MyPokemon_BgGraphicSet(wk);
-    MyPokemon_BmpWindowInit(wk);
-    MyPokemon_SetCellActor(wk);
+    WorldTrade_SubLcdBgInit(work, 0, 0);
+    MyPokemon_BgGraphicSet(work);
+    MyPokemon_BmpWindowInit(work);
+    MyPokemon_SetCellActor(work);
 
-    WorldTrade_MyPokemonInfoPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0],
-                                  PokemonParty_GetBoxPkm(pkm), &wk->uploadPokemonData.postSimple, &wk->print);
-    WorldTrade_PokemonInfoPrint2(wk->messageManager, &wk->infoWindow[7], GetPlayerName(wk->param->mystatus), pkm,
-                                 &wk->infoWindow[12], &wk->print);
-    WorldTrade_MyPokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[9],
-                                  wk->uploadPokemonData.wantSimple.characterNo, wk->uploadPokemonData.wantSimple.gender,
-                                  WorldTrade_LevelTermGet(wk->uploadPokemonData.wantSimple.level_min,
-                                                          wk->uploadPokemonData.wantSimple.level_max,
-                                                          LEVEL_PRINT_TABLE_DEPOSIT),
-                                  &wk->print);
+    WorldTrade_MyPokemonInfoPrint(work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[0],
+                                  PokemonParty_GetBoxPkm(pkm), &work->uploadPokemonData.postSimple, &work->print);
+    WorldTrade_PokemonInfoPrint2(work->messageManager, &work->infoWindow[7], GetPlayerName(work->param->mystatus), pkm,
+                                 &work->infoWindow[12], &work->print);
+    WorldTrade_MyPokemonWantPrint(
+        work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[9],
+        work->uploadPokemonData.wantSimple.characterNo, work->uploadPokemonData.wantSimple.gender,
+        WorldTrade_LevelTermGet(work->uploadPokemonData.wantSimple.level_min,
+                                work->uploadPokemonData.wantSimple.level_max, LEVEL_PRINT_TABLE_DEPOSIT),
+        &work->print);
     WorldTrade_TransPokemonGraphic(pkm);
 
     GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
-    wk->subprocessSequence = MY_POKEMON_SEQUENCE_START;
-    wk->subLcdBgKeep = 0;
+    work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
+    work->subLcdBgKeep = 0;
     return WT_SEQUENCE_FADEIN;
 }
 
-int WorldTrade_MyPokemon_Main(WorldTradeWork *wk, int seq) {
-    return sMyPokemonSubSequenceTable[wk->subprocessSequence](wk);
+int WorldTrade_MyPokemon_Main(WorldTradeWork *work, int seq) {
+    return sMyPokemonSubSequenceTable[work->subprocessSequence](work);
 }
 
-int WorldTrade_MyPokemon_End(WorldTradeWork *wk, int seq) {
-    MyPokemon_DelCellActor(wk);
-    MyPokemon_FreeWork(wk);
-    MyPokemon_BmpWindowDelete(wk);
+int WorldTrade_MyPokemon_End(WorldTradeWork *work, int seq) {
+    MyPokemon_DelCellActor(work);
+    MyPokemon_FreeWork(work);
+    MyPokemon_BmpWindowDelete(work);
     MyPokemon_BgExit();
-    WorldTrade_SubLcdBgExit(wk);
-    CellActor_SetVisible(wk->promptDsActor, FALSE);
-    WorldTrade_SubProcessUpdate(wk);
+    WorldTrade_SubLcdBgExit(work);
+    CellActor_SetVisible(work->promptDsActor, FALSE);
+    WorldTrade_SubProcessUpdate(work);
     return WT_SEQUENCE_INIT;
 }
 
@@ -219,7 +219,7 @@ static void MyPokemon_BgExit(void) {
     GFL_BGSystemReleaseBG(3);
 }
 
-static void MyPokemon_BgGraphicSet(WorldTradeWork *wk) {
+static void MyPokemon_BgGraphicSet(WorldTradeWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0, 0x60, HEAPID_WORLDTRADE);
@@ -229,29 +229,30 @@ static void MyPokemon_BgGraphicSet(WorldTradeWork *wk) {
     GFL_BGSystemLoadArcNCGRStatic(arc, 16, 1, 0, 0, TRUE, HEAPID_WORLDTRADE);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 22, 1, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x20, 0x20, HEAPID_WORLDTRADE);
-    WorldTrade_SubLcdWindowGraphicSet(wk);
+    WorldTrade_SubLcdWindowGraphicSet(work);
     GFL_ArcToolFree(arc);
 }
 
-static void MyPokemon_SetCellActor(WorldTradeWork *wk) {
+static void MyPokemon_SetCellActor(WorldTradeWork *work) {
     CellActorSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 208;
     setup.y = 58;
-    wk->pokemonActor = CellActor_Create(
-        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    CellActor_SetAutoAnim(wk->pokemonActor, TRUE);
-    CellActor_SetSequence(wk->pokemonActor, 36);
-    CellActor_SetBgPriority(wk->pokemonActor, 1);
-    CellActor_SetVisible(wk->pokemonActor, TRUE);
+    work->pokemonActor = CellActor_Create(
+        work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
+        HEAPID_WORLDTRADE);
+    CellActor_SetAutoAnim(work->pokemonActor, TRUE);
+    CellActor_SetSequence(work->pokemonActor, 36);
+    CellActor_SetBgPriority(work->pokemonActor, 1);
+    CellActor_SetVisible(work->pokemonActor, TRUE);
     GFL_NetSetIconScreen(FALSE, HEAPID_WORLDTRADE);
 }
 
-static void MyPokemon_DelCellActor(WorldTradeWork *wk) {
-    CellActor_Delete(wk->pokemonActor);
+static void MyPokemon_DelCellActor(WorldTradeWork *work) {
+    CellActor_Delete(work->pokemonActor);
 }
 
 // The windows of the Pokémon's information
@@ -261,192 +262,193 @@ static const MyPokemonWindowPosition sMyPokemonInfoWindowPosition[MY_POKEMON_INF
     { 2, 18, 10, 2 }, { 13, 18, 12, 2 }, { 1, 7, 5, 2 },   { 7, 7, 9, 2 },
 };
 
-static void MyPokemon_BmpWindowInit(WorldTradeWork *wk) {
+static void MyPokemon_BmpWindowInit(WorldTradeWork *work) {
     BmpWin *win;
     int i;
 
-    wk->msgWin = BmpWindow_CreateDynamic(2, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 0);
-    win = wk->msgWin;
+    work->msgWin = BmpWindow_CreateDynamic(2, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 0);
+    win = work->msgWin;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
-    wk->menuWin[0] = BmpWindow_CreateDynamic(2, 21, 15, 10, 4, 13, TRUE);
-    win = wk->menuWin[0];
+    work->menuWin[0] = BmpWindow_CreateDynamic(2, 21, 15, 10, 4, 13, TRUE);
+    win = work->menuWin[0];
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
     for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
-        wk->infoWindow[i] =
+        work->infoWindow[i] =
             BmpWindow_CreateDynamic(3, sMyPokemonInfoWindowPosition[i].x, sMyPokemonInfoWindowPosition[i].y,
                                     sMyPokemonInfoWindowPosition[i].w, sMyPokemonInfoWindowPosition[i].h, 13, TRUE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->infoWindow[i]), 0);
-        win = wk->infoWindow[i];
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->infoWindow[i]), 0);
+        win = work->infoWindow[i];
         BmpWindow_FlushChar(win);
         BmpWindow_FlushMap(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
     }
 
-    WorldTrade_SubLcdExplainPut(wk, 2);
+    WorldTrade_SubLcdExplainPut(work, 2);
 }
 
-static void MyPokemon_BmpWindowDelete(WorldTradeWork *wk) {
+static void MyPokemon_BmpWindowDelete(WorldTradeWork *work) {
     int i;
 
-    WorldTrade_PrintClear(&wk->print);
-    BmpWindow_Free(wk->explainWindow);
-    BmpWindow_Free(wk->msgWin);
-    BmpWindow_Free(wk->menuWin[0]);
+    WorldTrade_PrintClear(&work->print);
+    BmpWindow_Free(work->explainWindow);
+    BmpWindow_Free(work->msgWin);
+    BmpWindow_Free(work->menuWin[0]);
     for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
-        BmpWindow_Free(wk->infoWindow[i]);
+        BmpWindow_Free(work->infoWindow[i]);
     }
 }
 
-static void MyPokemon_InitWork(WorldTradeWork *wk) {
+static void MyPokemon_InitWork(WorldTradeWork *work) {
     int i;
 
-    wk->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
-    wk->titleString = GFL_MessageDataLoadStringBufferNew(wk->messageManager, 0x2d);
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->titleString = GFL_MessageDataLoadStringBufferNew(work->messageManager, 0x2d);
     for (i = 0; i < 10; i++) {
-        wk->infoString[i] = GFL_StringBufCreate(20, HEAPID_WORLDTRADE);
+        work->infoString[i] = GFL_StringBufCreate(20, HEAPID_WORLDTRADE);
     }
 }
 
-static void MyPokemon_FreeWork(WorldTradeWork *wk) {
+static void MyPokemon_FreeWork(WorldTradeWork *work) {
     int i;
 
     for (i = 0; i < 10; i++) {
-        GFL_StringBufFree(wk->infoString[i]);
+        GFL_StringBufFree(work->infoString[i]);
     }
-    GFL_StringBufFree(wk->talkString);
-    GFL_StringBufFree(wk->titleString);
+    GFL_StringBufFree(work->talkString);
+    GFL_StringBufFree(work->titleString);
 }
 
-static int MyPokemon_SubSequenceStart(WorldTradeWork *wk) {
-    wk->subprocessSequence = MY_POKEMON_SEQUENCE_MAIN;
+static int MyPokemon_SubSequenceStart(WorldTradeWork *work) {
+    work->subprocessSequence = MY_POKEMON_SEQUENCE_MAIN;
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceMain(WorldTradeWork *wk) {
-    PartyPkm *pkm = WorldTradeData_GetPkmPtr(wk->param->worldtrade_data);
+static int MyPokemon_SubSequenceMain(WorldTradeWork *work) {
+    PartyPkm *pkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
 
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || GFL_HIDIsTouchPressed()) {
-        MyPokemon_SubSequenceMessagePrint(wk, 5, 1, 0, 0xf0f, pkm);
-        WorldTrade_SetNextSequence(wk, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_SELECT_LIST);
+        MyPokemon_SubSequenceMessagePrint(work, 5, 1, 0, 0xf0f, pkm);
+        WorldTrade_SetNextSequence(work, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_SELECT_LIST);
         GFL_SoundSEPlay(0x54c);
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        wk->subprocessSequence = MY_POKEMON_SEQUENCE_END;
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_TITLE, 0);
+        work->subprocessSequence = MY_POKEMON_SEQUENCE_END;
+        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
         GFL_SoundSEPlay(0x551);
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceEnd(WorldTradeWork *wk) {
+static int MyPokemon_SubSequenceEnd(WorldTradeWork *work) {
     GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
-    wk->subprocessSequence = MY_POKEMON_SEQUENCE_START;
+    work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
     return WT_SEQUENCE_FADEOUT;
 }
 
-static int MyPokemon_SubSequenceYesNumber(WorldTradeWork *wk) {
-    WorldTrade_TouchWindowYesNoMakeEx(wk, 20, 0x16a, 8, 2, TRUE);
+static int MyPokemon_SubSequenceYesNumber(WorldTradeWork *work) {
+    WorldTrade_TouchWindowYesNoMakeEx(work, 20, 0x16a, 8, 2, TRUE);
     WorldTrade_ClearPassive();
     WorldTrade_SetPassiveKeepBG2(TRUE);
-    wk->subprocessSequence = MY_POKEMON_SEQUENCE_YESNO_SELECT;
+    work->subprocessSequence = MY_POKEMON_SEQUENCE_YESNO_SELECT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *wk) {
-    u32 ret = WorldTrade_TouchSwMain(wk);
+static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *work) {
+    u32 ret = WorldTrade_TouchSwMain(work);
 
     if (ret == WT_YESNO_YES) {
-        WorldTrade_TouchWindowYesNoDel(wk);
-        wk->subprocessSequence = MY_POKEMON_SEQUENCE_END;
-        wk->subOutFlag = 1;
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_UPLOAD, WT_MODE_DOWNLOAD);
-        MyPokemon_WantPokemonPrintReWrite(wk);
+        WorldTrade_TouchWindowYesNoDel(work);
+        work->subprocessSequence = MY_POKEMON_SEQUENCE_END;
+        work->subOutFlag = 1;
+        WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_DOWNLOAD);
+        MyPokemon_WantPokemonPrintReWrite(work);
     } else if (ret == WT_YESNO_NUMBER) {
-        WorldTrade_TouchWindowYesNoDel(wk);
-        wk->subprocessSequence = MY_POKEMON_SEQUENCE_START;
-        BmpWindow_ClearFrame(wk->msgWin, 0);
-        MyPokemon_WantPokemonPrintReWrite(wk);
+        WorldTrade_TouchWindowYesNoDel(work);
+        work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
+        BmpWindow_ClearFrame(work->msgWin, 0);
+        MyPokemon_WantPokemonPrintReWrite(work);
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceSelectList(WorldTradeWork *wk) {
-    wk->menuList = ListMenuCore_CreateOptionList(2, HEAPID_WORLDTRADE);
-    ListMenuCore_AppendMessageOption(wk->menuList, wk->messageManager, 0x3d, MY_POKEMON_MENU_TAKE_BACK,
+static int MyPokemon_SubSequenceSelectList(WorldTradeWork *work) {
+    work->menuList = ListMenuCore_CreateOptionList(2, HEAPID_WORLDTRADE);
+    ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x3d, MY_POKEMON_MENU_TAKE_BACK,
                                      HEAPID_WORLDTRADE);
-    ListMenuCore_AppendMessageOption(wk->menuList, wk->messageManager, 0x3e, MY_POKEMON_MENU_QUIT, HEAPID_WORLDTRADE);
-    WorldTrade_SelectBoxInit(wk, 2, 2, 20);
+    ListMenuCore_AppendMessageOption(work->menuList, work->messageManager, 0x3e, MY_POKEMON_MENU_QUIT,
+                                     HEAPID_WORLDTRADE);
+    WorldTrade_SelectBoxInit(work, 2, 2, 20);
     WorldTrade_SetPassiveKeepBG2(TRUE);
-    wk->subprocessSequence = MY_POKEMON_SEQUENCE_SELECT_WAIT;
+    work->subprocessSequence = MY_POKEMON_SEQUENCE_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *wk) {
+static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work) {
     PartyPkm *pkm;
-    int ret = WorldTrade_SelectBoxMain(wk);
+    int ret = WorldTrade_SelectBoxMain(work);
 
     if (ret == MY_POKEMON_MENU_TAKE_BACK) {
-        WorldTrade_SelectBoxEnd(wk);
-        ListMenuCore_FreeOptionList(wk->menuList);
-        pkm = WorldTradeData_GetPkmPtr(wk->param->worldtrade_data);
+        WorldTrade_SelectBoxEnd(work);
+        ListMenuCore_FreeOptionList(work->menuList);
+        pkm = WorldTradeData_GetPkmPtr(work->param->worldtrade_data);
         // A Pokémon with mail goes to the party, which must have room
-        if (WorldTrade_PokemonMailCheck(pkm) && PokemonParty_GetPkmCount(wk->param->myparty) == PARTY_SIZE) {
-            MyPokemon_SubSequenceMessagePrint(wk, 0x2a, 1, 0, 0xf0f, pkm);
-            WorldTrade_SetNextSequence(wk, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_MAIN);
+        if (WorldTrade_PokemonMailCheck(pkm) && PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+            MyPokemon_SubSequenceMessagePrint(work, 0x2a, 1, 0, 0xf0f, pkm);
+            WorldTrade_SetNextSequence(work, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_MAIN);
             return WT_SEQUENCE_MAIN;
         }
-        MyPokemon_SubSequenceMessagePrint(wk, 6, 1, 0, 0xf0f, pkm);
-        WorldTrade_SetNextSequence(wk, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_YESNO);
-        MyPokemon_WantPokemonPrintReWrite(wk);
+        MyPokemon_SubSequenceMessagePrint(work, 6, 1, 0, 0xf0f, pkm);
+        WorldTrade_SetNextSequence(work, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_YESNO);
+        MyPokemon_WantPokemonPrintReWrite(work);
     } else if (ret == MY_POKEMON_MENU_QUIT || ret == BMPMENULIST_CANCEL) {
-        WorldTrade_SelectBoxEnd(wk);
-        ListMenuCore_FreeOptionList(wk->menuList);
-        wk->subprocessSequence = MY_POKEMON_SEQUENCE_END;
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_TITLE, 0);
-        MyPokemon_WantPokemonPrintReWrite(wk);
+        WorldTrade_SelectBoxEnd(work);
+        ListMenuCore_FreeOptionList(work->menuList);
+        work->subprocessSequence = MY_POKEMON_SEQUENCE_END;
+        WorldTrade_SubProcessChange(work, WORLDTRADE_TITLE, 0);
+        MyPokemon_WantPokemonPrintReWrite(work);
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceMessageWait(WorldTradeWork *wk) {
-    if (!WorldTrade_PrintIsBusy(&wk->print)) {
-        wk->subprocessSequence = wk->subprocessNextSequence;
+static int MyPokemon_SubSequenceMessageWait(WorldTradeWork *work) {
+    if (!WorldTrade_PrintIsBusy(&work->print)) {
+        work->subprocessSequence = work->subprocessNextSequence;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *wk) {
-    if (!WorldTrade_PrintIsBusy(&wk->print)) {
-        wk->wait++;
-        if (wk->wait > 45) {
-            wk->wait = 0;
-            wk->subprocessSequence = wk->subprocessNextSequence;
+static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *work) {
+    if (!WorldTrade_PrintIsBusy(&work->print)) {
+        work->wait++;
+        if (work->wait > 45) {
+            work->wait = 0;
+            work->subprocessSequence = work->subprocessNextSequence;
         }
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat,
+static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat,
                                               PartyPkm *pkm) {
     StrBuf *str;
     BmpWin *win;
 
-    setPartyPokemonSpeciesNameToStringBuffer(wk->wordSet, 0, pkm);
-    str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, messageNumber);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->talkString, str);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 15);
-    BmpWindow_DrawFrame(wk->msgWin, 0, 1, 14);
-    win = wk->msgWin;
+    setPartyPokemonSpeciesNameToStringBuffer(work->wordSet, 0, pkm);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
+    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
+    win = work->msgWin;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-    WorldTrade_Print(wk->msgWin, 0, wk->talkString, 0, 0, &wk->print);
+    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
     GFL_StringBufFree(str);
 }
 
@@ -564,11 +566,11 @@ void WorldTrade_TransPokemonGraphic(PartyPkm *pkm) {
     GFL_BGSystemLoadNCLRDefault(GetPokemonGraphicsARCID(), palette, 1, 0x1a0, 0x20, HEAPID_WORLDTRADE);
 }
 
-static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *wk) {
-    WorldTrade_MyPokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[9],
-                                  wk->uploadPokemonData.wantSimple.characterNo, wk->uploadPokemonData.wantSimple.gender,
-                                  WorldTrade_LevelTermGet(wk->uploadPokemonData.wantSimple.level_min,
-                                                          wk->uploadPokemonData.wantSimple.level_max,
-                                                          LEVEL_PRINT_TABLE_DEPOSIT),
-                                  &wk->print);
+static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *work) {
+    WorldTrade_MyPokemonWantPrint(
+        work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[9],
+        work->uploadPokemonData.wantSimple.characterNo, work->uploadPokemonData.wantSimple.gender,
+        WorldTrade_LevelTermGet(work->uploadPokemonData.wantSimple.level_min,
+                                work->uploadPokemonData.wantSimple.level_max, LEVEL_PRINT_TABLE_DEPOSIT),
+        &work->print);
 }

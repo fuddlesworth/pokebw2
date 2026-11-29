@@ -216,7 +216,7 @@ static const WifiBattleMatchStep sWifiBattleMatchSystemSteps[STEP_COUNT] = {
 
 // clang-format on
 
-static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchParam *matchParam = param;
     WifiBattleMatchSystem *sys;
     WifiBattleMatchPlayer *player;
@@ -280,8 +280,8 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBattleMatchSystem *sys = work;
+static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiBattleMatchSystem *sys = data;
 
     WifiBattleMatchSystem_ChainFree(sys->chain);
     WifiBattleMatchSystem_FreePlayers(sys);
@@ -305,8 +305,8 @@ static BOOL WifiBattleMatchSystem_Exit(GameProc *proc, u32 *state, void *param, 
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSystem_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBattleMatchSystem *sys = work;
+static BOOL WifiBattleMatchSystem_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiBattleMatchSystem *sys = data;
     u32 result;
 
     switch (*state) {

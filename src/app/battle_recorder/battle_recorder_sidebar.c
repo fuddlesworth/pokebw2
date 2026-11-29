@@ -54,7 +54,7 @@ struct BattleRecorderSidebarWork {
 };
 
 struct BrSidebar {
-    BattleRecorderSidebarWork wk[BATTLE_RECORDER_SIDEBAR_MAX];
+    BattleRecorderSidebarWork work[BATTLE_RECORDER_SIDEBAR_MAX];
 };
 
 // How a sidebar moves
@@ -101,7 +101,7 @@ BrSidebar *BattleRecorderSidebar_Init(CellActorUnit *unit, BrFade *fade, BrRes *
     BattleRecorderResource_LoadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M, heapId);
     BattleRecorderResource_LoadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_S, heapId);
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        BattleRecorderSidebarWork_Init(&p_work->wk[i], unit, res, &sc_sidebar_data[i], heapId);
+        BattleRecorderSidebarWork_Init(&p_work->work[i], unit, res, &sc_sidebar_data[i], heapId);
     }
     return p_work;
 }
@@ -110,8 +110,8 @@ void BattleRecorderSidebar_Exit(BrSidebar *p_work, BrRes *res) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
-            BattleRecorderSidebarWork_Exit(&p_work->wk[i]);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->work[i])) {
+            BattleRecorderSidebarWork_Exit(&p_work->work[i]);
         }
     }
     BattleRecorderResource_UnloadOBJ(res, BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M);
@@ -123,8 +123,8 @@ void BattleRecorderSidebar_Main(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
-            BattleRecorderSidebarWork_Main(&p_work->wk[i]);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->work[i])) {
+            BattleRecorderSidebarWork_Main(&p_work->work[i]);
         }
     }
 }
@@ -133,8 +133,8 @@ void BattleRecorderSidebar_StartOpen(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
-            BattleRecorderSidebarWork_StartMove(&p_work->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_OPEN);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->work[i])) {
+            BattleRecorderSidebarWork_StartMove(&p_work->work[i], BATTLE_RECORDER_SIDEBAR_MOVE_OPEN);
         }
     }
 }
@@ -143,8 +143,8 @@ void BattleRecorderSidebar_StartBound(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
-            BattleRecorderSidebarWork_StartMove(&p_work->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_BOUND);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->work[i])) {
+            BattleRecorderSidebarWork_StartMove(&p_work->work[i], BATTLE_RECORDER_SIDEBAR_MOVE_BOUND);
         }
     }
 }
@@ -153,8 +153,8 @@ void BattleRecorderSidebar_StartClose(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
-            BattleRecorderSidebarWork_StartMove(&p_work->wk[i], BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->work[i])) {
+            BattleRecorderSidebarWork_StartMove(&p_work->work[i], BATTLE_RECORDER_SIDEBAR_MOVE_CLOSE);
         }
     }
 }
@@ -163,8 +163,8 @@ void BattleRecorderSidebar_SetEndPosition(BrSidebar *p_work) {
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
-        if (BattleRecorderSidebarWork_IsUse(&p_work->wk[i])) {
-            BattleRecorderSidebarWork_SetEndPosition(&p_work->wk[i]);
+        if (BattleRecorderSidebarWork_IsUse(&p_work->work[i])) {
+            BattleRecorderSidebarWork_SetEndPosition(&p_work->work[i]);
         }
     }
 }
@@ -174,7 +174,7 @@ void BattleRecorderSidebar_SetVisible(BrSidebar *p_work, u32 display, BOOL isVis
 
     for (i = 0; i < BATTLE_RECORDER_SIDEBAR_MAX; i++) {
         if (display == sc_sidebar_data[i].display) {
-            BattleRecorderSidebarWork_SetVisible(&p_work->wk[i], isVisible);
+            BattleRecorderSidebarWork_SetVisible(&p_work->work[i], isVisible);
         }
     }
 }

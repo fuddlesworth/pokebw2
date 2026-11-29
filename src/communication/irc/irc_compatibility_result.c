@@ -151,7 +151,7 @@ typedef struct {
 } IrcCompatibilityFlashStep;
 
 typedef struct IrcCompatibilityResultWork IrcCompatibilityResultWork;
-typedef void (*IrcCompatibilityStepFunction)(IrcCompatibilityResultWork *wk, u16 *state);
+typedef void (*IrcCompatibilityStepFunction)(IrcCompatibilityResultWork *work, u16 *state);
 
 struct IrcCompatibilityResultWork {
     IrcCompatibilityGraphic graphic;
@@ -217,11 +217,11 @@ static void IrcCompatibilityWindow_PrintMessagePlayers(IrcCompatibilityWindow *w
                                                        const CompatibleIrcProfile *other, HeapID heapId);
 static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
                                                       const CompatibleIrcProfile *own, u32 count, u32 msgId);
-static void IrcCompatibilityResult_SetStep(IrcCompatibilityResultWork *wk, IrcCompatibilityStepFunction step);
-static void IrcCompatibilityResult_SetStepDone(IrcCompatibilityResultWork *wk);
-static void IrcCompatibilityResult_StartStep(IrcCompatibilityResultWork *wk, u16 *state);
-static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 *state);
-static void IrcCompatibilityResult_FinishStep(IrcCompatibilityResultWork *wk, u16 *state);
+static void IrcCompatibilityResult_SetStep(IrcCompatibilityResultWork *work, IrcCompatibilityStepFunction step);
+static void IrcCompatibilityResult_SetStepDone(IrcCompatibilityResultWork *work);
+static void IrcCompatibilityResult_StartStep(IrcCompatibilityResultWork *work, u16 *state);
+static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *work, u16 *state);
+static void IrcCompatibilityResult_FinishStep(IrcCompatibilityResultWork *work, u16 *state);
 static void IrcCompatibilityDigits_Init(IrcCompatibilityDigits *digits, IrcCompatibilityGraphic *graphic, int score);
 static void IrcCompatibilityDigits_Show(IrcCompatibilityDigits *digits, int index);
 static BOOL IrcCompatibilityDigits_Update(IrcCompatibilityDigits *digits);
@@ -236,7 +236,7 @@ static void IrcCompatibilityFlash_BlendColor(u16 *dest, u16 frame, u16 duration,
                                              u16 to);
 static u32 IrcCompatibility_GetTier(u8 score, BOOL *carry);
 static u32 IrcCompatibility_GetRewardCount(u32 score, BOOL bothLogs);
-static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *wk);
+static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *work);
 
 const GameProcFunctions IRC_COMPATIBILITY_RESULT_PROC_FUNCTIONS = {
     IrcCompatibilityResult_Init,
@@ -284,8 +284,8 @@ static const BGSetup sIrcCompatibilityBGSetups[BG_COUNT] = {
       GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
 };
 
-static BOOL IrcCompatibilityResult_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibilityResultWork *wk;
+static BOOL IrcCompatibilityResult_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibilityResultWork *work;
     CompatibleIrcProfile own;
     CompatibleIrcProfile profile;
     IrcCompatibleParam3 *resultParam = param;
@@ -294,63 +294,63 @@ static BOOL IrcCompatibilityResult_Init(GameProc *proc, u32 *state, void *param,
     PrintQueue *queue;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_IRC_COMPATIBILITY, 0x20000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityResultWork), HEAPID_IRC_COMPATIBILITY);
-    MI_CpuFill8(wk, 0, sizeof(IrcCompatibilityResultWork));
-    wk->param = resultParam;
-    IrcCompatibilityGraphic_Create(&wk->graphic, HEAPID_IRC_COMPATIBILITY);
-    IrcCompatibilityText_Init(&wk->text, FALSE, HEAPID_IRC_COMPATIBILITY);
-    if (wk->param->gsys != NULL) {
-        GSYS_GetGameCommSystem(wk->param->gsys);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityResultWork), HEAPID_IRC_COMPATIBILITY);
+    MI_CpuFill8(work, 0, sizeof(IrcCompatibilityResultWork));
+    work->param = resultParam;
+    IrcCompatibilityGraphic_Create(&work->graphic, HEAPID_IRC_COMPATIBILITY);
+    IrcCompatibilityText_Init(&work->text, FALSE, HEAPID_IRC_COMPATIBILITY);
+    if (work->param->gsys != NULL) {
+        GSYS_GetGameCommSystem(work->param->gsys);
     }
-    IrcCompatibilityWindow_Init(&wk->windowA, 5, 1, 18, 30, 5, 5, HEAPID_IRC_COMPATIBILITY);
-    BmpWindow_DrawFrame(wk->windowA.window, 0, (u16)wk->graphic.frameChars, 6);
-    IrcCompatibilityWindow_InitWithColor(&wk->windowB, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAPID_IRC_COMPATIBILITY);
-    IrcCompatibilityWindow_PrintMessageCentered(&wk->windowB, &wk->text, 1);
+    IrcCompatibilityWindow_Init(&work->windowA, 5, 1, 18, 30, 5, 5, HEAPID_IRC_COMPATIBILITY);
+    BmpWindow_DrawFrame(work->windowA.window, 0, (u16)work->graphic.frameChars, 6);
+    IrcCompatibilityWindow_InitWithColor(&work->windowB, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAPID_IRC_COMPATIBILITY);
+    IrcCompatibilityWindow_PrintMessageCentered(&work->windowB, &work->text, 1);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
-    IrcCompatibilityDigits_Init(&wk->digits, &wk->graphic, wk->param->result);
-    if (wk->param->gsys != NULL) {
-        CompatibleIrcSystem_BuildProfile(wk->param->gsys, &own);
-        IrcCompatibilityWindow_PrintMessagePlayers(&wk->windowA, &wk->text, 0, &own, wk->param->profile,
+    IrcCompatibilityDigits_Init(&work->digits, &work->graphic, work->param->result);
+    if (work->param->gsys != NULL) {
+        CompatibleIrcSystem_BuildProfile(work->param->gsys, &own);
+        IrcCompatibilityWindow_PrintMessagePlayers(&work->windowA, &work->text, 0, &own, work->param->profile,
                                                    HEAPID_IRC_COMPATIBILITY);
     }
-    unit = IrcCompatibilityGraphic_GetUnit(&wk->graphic);
-    font = IrcCompatibilityText_GetFont(&wk->text);
-    queue = IrcCompatibilityText_GetQueue(&wk->text);
-    wk->button = IrcAppBar_Create(2, unit, 0, 13, 13, 2, font, queue, HEAPID_IRC_COMPATIBILITY);
-    IrcAppBar_SetVisible(wk->button, FALSE);
-    IrcCompatibilityFlash_Init(&wk->flash, 3, wk->param->result, HEAPID_IRC_COMPATIBILITY);
-    if (wk->param->gsys != NULL) {
-        CompatibleIrcSystem_BuildProfile(wk->param->gsys, &profile);
-        if (profile.isFourteenth != 0 && wk->param->profile->isFourteenth != 0) {
-            wk->bothLogs = TRUE;
+    unit = IrcCompatibilityGraphic_GetUnit(&work->graphic);
+    font = IrcCompatibilityText_GetFont(&work->text);
+    queue = IrcCompatibilityText_GetQueue(&work->text);
+    work->button = IrcAppBar_Create(2, unit, 0, 13, 13, 2, font, queue, HEAPID_IRC_COMPATIBILITY);
+    IrcAppBar_SetVisible(work->button, FALSE);
+    IrcCompatibilityFlash_Init(&work->flash, 3, work->param->result, HEAPID_IRC_COMPATIBILITY);
+    if (work->param->gsys != NULL) {
+        CompatibleIrcSystem_BuildProfile(work->param->gsys, &profile);
+        if (profile.isFourteenth != 0 && work->param->profile->isFourteenth != 0) {
+            work->bothLogs = TRUE;
         } else {
-            wk->bothLogs = FALSE;
+            work->bothLogs = FALSE;
         }
-        wk->reward = IrcCompatibility_GetRewardCount(wk->param->result, wk->bothLogs);
+        work->reward = IrcCompatibility_GetRewardCount(work->param->result, work->bothLogs);
     }
-    IrcCompatibilityResult_SetStep(wk, IrcCompatibilityResult_StartStep);
+    IrcCompatibilityResult_SetStep(work, IrcCompatibilityResult_StartStep);
     return TRUE;
 }
 
-static BOOL IrcCompatibilityResult_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibilityResultWork *wk = work;
+static BOOL IrcCompatibilityResult_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibilityResultWork *work = data;
 
-    IrcCompatibilityFlash_Free(&wk->flash);
-    IrcCompatibilityWindow_Free(&wk->windowB);
-    IrcAppBar_Free(wk->button);
-    IrcCompatibilityWindow_Free(&wk->windowA);
-    IrcCompatibilityGraphic_Free(&wk->graphic);
-    IrcCompatibilityText_Free(&wk->text);
+    IrcCompatibilityFlash_Free(&work->flash);
+    IrcCompatibilityWindow_Free(&work->windowB);
+    IrcAppBar_Free(work->button);
+    IrcCompatibilityWindow_Free(&work->windowA);
+    IrcCompatibilityGraphic_Free(&work->graphic);
+    IrcCompatibilityText_Free(&work->text);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_IRC_COMPATIBILITY);
     return TRUE;
 }
 
-static BOOL IrcCompatibilityResult_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibilityResultWork *wk = work;
+static BOOL IrcCompatibilityResult_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibilityResultWork *work = data;
 
     switch (*state) {
     case 0:
@@ -367,8 +367,8 @@ static BOOL IrcCompatibilityResult_Main(GameProc *proc, u32 *state, void *param,
         *state = 3;
         break;
     case 3:
-        wk->step(wk, &wk->stepState);
-        if (wk->stepDone) {
+        work->step(work, &work->stepState);
+        if (work->stepDone) {
             *state = 4;
         }
         break;
@@ -385,15 +385,15 @@ static BOOL IrcCompatibilityResult_Main(GameProc *proc, u32 *state, void *param,
     case 6:
         return TRUE;
     }
-    if (IrcCompatibilityText_Update(&wk->text)) {
-        IrcCompatibilityWindow_Flush(&wk->windowA, &wk->text);
-        IrcCompatibilityWindow_Flush(&wk->windowB, &wk->text);
+    if (IrcCompatibilityText_Update(&work->text)) {
+        IrcCompatibilityWindow_Flush(&work->windowA, &work->text);
+        IrcCompatibilityWindow_Flush(&work->windowB, &work->text);
     }
-    IrcCompatibilityGraphic_Update(&wk->graphic);
-    IrcCompatibilityFlash_Update(&wk->flash);
-    IrcAppBar_Update(wk->button);
-    if (wk->param->sys != NULL) {
-        CompatibleIrcSystem_Update(wk->param->sys);
+    IrcCompatibilityGraphic_Update(&work->graphic);
+    IrcCompatibilityFlash_Update(&work->flash);
+    IrcAppBar_Update(work->button);
+    if (work->param->sys != NULL) {
+        CompatibleIrcSystem_Update(work->param->sys);
     }
     return FALSE;
 }
@@ -721,58 +721,58 @@ static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *wi
     PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
 }
 
-static void IrcCompatibilityResult_SetStep(IrcCompatibilityResultWork *wk, IrcCompatibilityStepFunction step) {
-    wk->step = step;
-    wk->stepState = 0;
+static void IrcCompatibilityResult_SetStep(IrcCompatibilityResultWork *work, IrcCompatibilityStepFunction step) {
+    work->step = step;
+    work->stepState = 0;
 }
 
-static void IrcCompatibilityResult_SetStepDone(IrcCompatibilityResultWork *wk) {
-    wk->stepDone = TRUE;
+static void IrcCompatibilityResult_SetStepDone(IrcCompatibilityResultWork *work) {
+    work->stepDone = TRUE;
 }
 
-static void IrcCompatibilityResult_StartStep(IrcCompatibilityResultWork *wk, u16 *state) {
-    IrcCompatibilityResult_SetStep(wk, IrcCompatibilityResult_ShowStep);
+static void IrcCompatibilityResult_StartStep(IrcCompatibilityResultWork *work, u16 *state) {
+    IrcCompatibilityResult_SetStep(work, IrcCompatibilityResult_ShowStep);
 }
 
-static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 *state) {
+static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *work, u16 *state) {
     CompatibleIrcProfile profile;
     u32 result;
 
     switch (*state) {
     case STEP_WAIT_START:
-        if (wk->counter++ > 30) {
-            wk->counter = 0;
+        if (work->counter++ > 30) {
+            work->counter = 0;
             *state = STEP_START_FLASH;
         }
         break;
     case STEP_START_FLASH:
-        IrcCompatibilityFlash_Start(&wk->flash);
+        IrcCompatibilityFlash_Start(&work->flash);
         *state = STEP_WAIT_FLASH;
         break;
     case STEP_WAIT_FLASH:
-        if (!IrcCompatibilityFlash_IsDone(&wk->flash)) {
+        if (!IrcCompatibilityFlash_IsDone(&work->flash)) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_20);
-        IrcCompatibilityDigits_Show(&wk->digits, 0);
-        IrcCompatibilityDigits_Show(&wk->digits, 1);
-        IrcCompatibilityDigits_Show(&wk->digits, 2);
+        IrcCompatibilityDigits_Show(&work->digits, 0);
+        IrcCompatibilityDigits_Show(&work->digits, 1);
+        IrcCompatibilityDigits_Show(&work->digits, 2);
         *state = STEP_WAIT_DIGITS;
         break;
     case STEP_WAIT_DIGITS:
-        if (!IrcCompatibilityDigits_IsShown(&wk->digits, 0)) {
+        if (!IrcCompatibilityDigits_IsShown(&work->digits, 0)) {
             break;
         }
-        if (!IrcCompatibilityDigits_IsShown(&wk->digits, 1)) {
+        if (!IrcCompatibilityDigits_IsShown(&work->digits, 1)) {
             break;
         }
-        if (!IrcCompatibilityDigits_IsShown(&wk->digits, 2)) {
+        if (!IrcCompatibilityDigits_IsShown(&work->digits, 2)) {
             break;
         }
         *state = STEP_PRINT_SCORE;
         break;
     case STEP_PRINT_SCORE: {
-        u8 score = wk->param->result;
+        u8 score = work->param->result;
         u16 msgId = (u8)(score / 10 + 2);
 
         if (msgId > 12) {
@@ -780,16 +780,16 @@ static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 
         } else if (msgId < 2) {
             msgId = 2;
         }
-        IrcCompatibilityWindow_PrintMessageNumber(&wk->windowA, &wk->text, msgId, score, 2);
+        IrcCompatibilityWindow_PrintMessageNumber(&work->windowA, &work->text, msgId, score, 2);
         *state = STEP_JINGLE;
         break;
     }
     case STEP_JINGLE:
-        if (wk->counter++ > 50) {
-            MedalBox *medalBox = SaveControl_GetMedalBox(GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys)));
+        if (work->counter++ > 50) {
+            MedalBox *medalBox = SaveControl_GetMedalBox(GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys)));
 
-            wk->counter = 0;
-            switch (IrcCompatibility_GetTier(wk->param->result, NULL)) {
+            work->counter = 0;
+            switch (IrcCompatibility_GetTier(work->param->result, NULL)) {
             case 5:
                 GFL_SoundBGMPlay(SEQ_ME_AISHOU_H, SND_CHANNEL_MASK_ALL);
                 MedalBox_GiveMedal(medalBox, MEDAL_COMPATIBILITY);
@@ -814,8 +814,8 @@ static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 
         if (GFL_SoundBGMIsPlaying()) {
             break;
         }
-        if (wk->counter++ > 30) {
-            wk->counter = 0;
+        if (work->counter++ > 30) {
+            work->counter = 0;
             *state = STEP_REWARD;
         }
         break;
@@ -823,49 +823,49 @@ static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *wk, u16 
         if (!GFL_HIDIsTouchPressed()) {
             break;
         }
-        if (wk->param->gsys != NULL) {
-            CompatibleIrcSystem_BuildProfile(wk->param->gsys, &profile);
+        if (work->param->gsys != NULL) {
+            CompatibleIrcSystem_BuildProfile(work->param->gsys, &profile);
         }
-        result = IrcCompatibilityResult_GiveReward(wk);
+        result = IrcCompatibilityResult_GiveReward(work);
         if (result == REWARD_GIVEN) {
-            if (wk->bothLogs == FALSE) {
-                IrcCompatibilityWindow_PrintMessageReward(&wk->windowA, &wk->text, &profile, (u8)wk->reward, 13);
+            if (work->bothLogs == FALSE) {
+                IrcCompatibilityWindow_PrintMessageReward(&work->windowA, &work->text, &profile, (u8)work->reward, 13);
             } else {
-                IrcCompatibilityWindow_PrintMessageReward(&wk->windowA, &wk->text, &profile, (u8)wk->reward, 14);
+                IrcCompatibilityWindow_PrintMessageReward(&work->windowA, &work->text, &profile, (u8)work->reward, 14);
             }
             *state = STEP_WAIT_BUTTON_DELAY;
         } else if (result == REWARD_NO_ROOM) {
-            IrcCompatibilityWindow_PrintMessage(&wk->windowA, &wk->text, 15, 0, 0);
+            IrcCompatibilityWindow_PrintMessage(&work->windowA, &work->text, 15, 0, 0);
             *state = STEP_WAIT_BUTTON_DELAY;
         } else {
             *state = STEP_SHOW_BUTTON;
         }
         break;
     case STEP_WAIT_BUTTON_DELAY:
-        if (wk->counter++ > 30) {
-            IrcAppBar_SetVisible(wk->button, TRUE);
-            wk->counter = 0;
+        if (work->counter++ > 30) {
+            IrcAppBar_SetVisible(work->button, TRUE);
+            work->counter = 0;
             *state = STEP_SHOW_BUTTON;
         }
         break;
     case STEP_SHOW_BUTTON:
-        IrcAppBar_SetVisible(wk->button, TRUE);
+        IrcAppBar_SetVisible(work->button, TRUE);
         *state = STEP_WAIT_SAVE;
         break;
     case STEP_WAIT_SAVE:
         if (GFL_HIDIsTouchPressed()) {
-            IrcCompatibilityResult_SetStep(wk, IrcCompatibilityResult_FinishStep);
+            IrcCompatibilityResult_SetStep(work, IrcCompatibilityResult_FinishStep);
         }
         break;
     }
-    if (IrcAppBar_GetResult(wk->button) == 1) {
-        IrcCompatibilityResult_SetStepDone(wk);
+    if (IrcAppBar_GetResult(work->button) == 1) {
+        IrcCompatibilityResult_SetStepDone(work);
     }
-    IrcCompatibilityDigits_Update(&wk->digits);
+    IrcCompatibilityDigits_Update(&work->digits);
 }
 
-static void IrcCompatibilityResult_FinishStep(IrcCompatibilityResultWork *wk, u16 *state) {
-    IrcCompatibilityResult_SetStepDone(wk);
+static void IrcCompatibilityResult_FinishStep(IrcCompatibilityResultWork *work, u16 *state) {
+    IrcCompatibilityResult_SetStepDone(work);
 }
 
 static void IrcCompatibilityDigits_Init(IrcCompatibilityDigits *digits, IrcCompatibilityGraphic *graphic, int score) {
@@ -1101,20 +1101,20 @@ static u32 IrcCompatibility_GetRewardCount(u32 score, BOOL bothLogs) {
     return count;
 }
 
-static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *wk) {
+static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *work) {
     u32 result = REWARD_NONE;
-    TrainerLogSave *log = TrainerLogSave_Get(GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys)));
-    CompatibleIrcProfile *other = wk->param->profile;
+    TrainerLogSave *log = TrainerLogSave_Get(GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys)));
+    CompatibleIrcProfile *other = work->param->profile;
     PlayerInfo *info = &other->trainer;
 
-    if (!TrainerLogSave_WasMetToday(log, getIDAsUInt(info)) && wk->param->gsys != NULL) {
-        BagSave *bag = GameData_GetBag(GSYS_GetGameData(wk->param->gsys));
+    if (!TrainerLogSave_WasMetToday(log, getIDAsUInt(info)) && work->param->gsys != NULL) {
+        BagSave *bag = GameData_GetBag(GSYS_GetGameData(work->param->gsys));
         u32 owned = BagSave_GetItemCountByID(bag, ITEM_SWEET_HEART, HEAPID_IRC_COMPATIBILITY);
 
         if (owned == SWEET_HEART_MAX) {
             result = REWARD_NO_ROOM;
         } else {
-            u32 count = wk->reward;
+            u32 count = work->reward;
 
             if (SWEET_HEART_MAX - owned < count) {
                 count = SWEET_HEART_MAX - owned;
@@ -1126,15 +1126,15 @@ static u32 IrcCompatibilityResult_GiveReward(IrcCompatibilityResultWork *wk) {
             }
         }
     }
-    if (wk->param->profile != NULL) {
+    if (work->param->profile != NULL) {
         u16 *name = GetPlayerName(info);
         u8 isMale = getTrainerGender(info) != 0 ? 0 : 1;
 
-        TrainerLogSave_AddTrainer(log, name, wk->param->result, isMale, other->birthMonth, other->birthDay,
+        TrainerLogSave_AddTrainer(log, name, work->param->result, isMale, other->birthMonth, other->birthDay,
                                   getIDAsUInt(info), other->species, other->form, other->sex, other->isEgg);
     }
-    if (wk->param->gsys != NULL) {
-        RecordAddOne(GameData_GetRecords(GSYS_GetGameData(wk->param->gsys)), RECORD_COMPATIBILITY_CHECKS);
+    if (work->param->gsys != NULL) {
+        RecordAddOne(GameData_GetRecords(GSYS_GetGameData(work->param->gsys)), RECORD_COMPATIBILITY_CHECKS);
     }
     return result;
 }

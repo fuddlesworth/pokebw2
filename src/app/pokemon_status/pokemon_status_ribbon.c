@@ -85,65 +85,65 @@ struct PStaRibbonWork {
     RibbonEntry entries[RIBBON_COUNT];
 };
 
-static void PokemonStatusRibbon_HandleInput(PStatusWork *wk, PStaRibbonWork *ribbon);
-static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *wk, PStaRibbonWork *ribbon);
-static void PokemonStatusRibbon_HandleDetailTouch(PStatusWork *wk, PStaRibbonWork *ribbon);
-static s32 PokemonStatusRibbon_GetTouchedRow(PStatusWork *wk, PStaRibbonWork *ribbon);
-static void PokemonStatusRibbon_SelectVisibleRow(PStatusWork *wk, PStaRibbonWork *ribbon);
-static void PokemonStatusRibbon_MoveCursor(PStatusWork *wk, PStaRibbonWork *ribbon, u8 row);
-static void PokemonStatusRibbon_Scroll(PStatusWork *wk, PStaRibbonWork *ribbon, s16 dy);
-static void PokemonStatusRibbon_DrawRow(PStatusWork *wk, PStaRibbonWork *ribbon, RibbonRow *row);
-static void PokemonStatusRibbon_Update(PStatusWork *wk, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_HandleInput(PStatusWork *work, PStaRibbonWork *ribbon);
+static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *work, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_HandleDetailTouch(PStatusWork *work, PStaRibbonWork *ribbon);
+static s32 PokemonStatusRibbon_GetTouchedRow(PStatusWork *work, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_SelectVisibleRow(PStatusWork *work, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_MoveCursor(PStatusWork *work, PStaRibbonWork *ribbon, u8 row);
+static void PokemonStatusRibbon_Scroll(PStatusWork *work, PStaRibbonWork *ribbon, s16 dy);
+static void PokemonStatusRibbon_DrawRow(PStatusWork *work, PStaRibbonWork *ribbon, RibbonRow *row);
+static void PokemonStatusRibbon_Update(PStatusWork *work, PStaRibbonWork *ribbon);
 static u8 PokemonStatusRibbon_GetRowIndex(PStaRibbonWork *ribbon, u8 row);
 static u32 PokemonStatusRibbon_GetRowEntry(PStaRibbonWork *ribbon, u8 row);
 static s16 PokemonStatusRibbon_GetRowY(PStaRibbonWork *ribbon, u8 row);
-static void PokemonStatusRibbon_PrintDetail(PStatusWork *wk, PStaRibbonWork *ribbon);
-static void PokemonStatusRibbon_ShowDetail(PStatusWork *wk, PStaRibbonWork *ribbon);
-static void PokemonStatusRibbon_FreeDetailWindows(PStatusWork *wk, PStaRibbonWork *ribbon);
-static void PokemonStatusRibbon_HideDetail(PStatusWork *wk, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_PrintDetail(PStatusWork *work, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_ShowDetail(PStatusWork *work, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_FreeDetailWindows(PStatusWork *work, PStaRibbonWork *ribbon);
+static void PokemonStatusRibbon_HideDetail(PStatusWork *work, PStaRibbonWork *ribbon);
 
-PStaRibbonWork *PokemonStatusRibbon_Create(PStatusWork *wk) {
-    PStaRibbonWork *ribbon = GFL_HeapAllocate(wk->heapId, sizeof(PStaRibbonWork), FALSE, "p_sta_ribbon.c", 175);
+PStaRibbonWork *PokemonStatusRibbon_Create(PStatusWork *work) {
+    PStaRibbonWork *ribbon = GFL_HeapAllocate(work->heapId, sizeof(PStaRibbonWork), FALSE, "p_sta_ribbon.c", 175);
 
     ribbon->isShown = FALSE;
     ribbon->seWait = 0;
-    ribbon->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_RIBBON_NAMES, wk->heapId);
+    ribbon->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_RIBBON_NAMES, work->heapId);
     return ribbon;
 }
 
-void PokemonStatusRibbon_Free(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_Free(PStatusWork *work, PStaRibbonWork *ribbon) {
     GFL_MessageDataFree(ribbon->msgData);
     GFL_HeapFree(ribbon);
 }
 
-void PokemonStatusRibbon_Main(PStatusWork *wk, PStaRibbonWork *ribbon) {
-    PokemonStatusRibbon_HandleInput(wk, ribbon);
+void PokemonStatusRibbon_Main(PStatusWork *work, PStaRibbonWork *ribbon) {
+    PokemonStatusRibbon_HandleInput(work, ribbon);
     if (ribbon->isDetailPending == TRUE) {
-        if (PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
-            PokemonStatusRibbon_HideDetail(wk, ribbon);
-            PokemonStatusRibbon_ShowDetail(wk, ribbon);
+        if (PrintQueue_IsEmpty(work->printQueue) == TRUE) {
+            PokemonStatusRibbon_HideDetail(work, ribbon);
+            PokemonStatusRibbon_ShowDetail(work, ribbon);
             ribbon->isDetailPending = FALSE;
         }
     } else {
-        PokemonStatusRibbon_Update(wk, ribbon);
+        PokemonStatusRibbon_Update(work, ribbon);
     }
     if (ribbon->seWait != 0) {
         ribbon->seWait--;
     }
 }
 
-void PokemonStatusRibbon_LoadResources(PStatusWork *wk, PStaRibbonWork *ribbon, ArcTool *arc) {
-    ribbon->screens[0].file = GFL_G2DIOReadNSCRArc(arc, 68, FALSE, &ribbon->screens[0].screen, wk->heapId);
-    ribbon->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 69, FALSE, &ribbon->screens[1].screen, wk->heapId);
-    ribbon->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 70, FALSE, &ribbon->screens[2].screen, wk->heapId);
-    ribbon->screens[3].file = GFL_G2DIOReadNSCRArc(arc, 71, FALSE, &ribbon->screens[3].screen, wk->heapId);
-    ribbon->rowCharsFile = GFL_G2DIOReadOBJNCGRArc(arc, 14, FALSE, &ribbon->rowChars, wk->heapId);
-    ribbon->oam = PokemonStatusOam_Create(wk->heapId, wk->actorUnit);
+void PokemonStatusRibbon_LoadResources(PStatusWork *work, PStaRibbonWork *ribbon, ArcTool *arc) {
+    ribbon->screens[0].file = GFL_G2DIOReadNSCRArc(arc, 68, FALSE, &ribbon->screens[0].screen, work->heapId);
+    ribbon->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 69, FALSE, &ribbon->screens[1].screen, work->heapId);
+    ribbon->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 70, FALSE, &ribbon->screens[2].screen, work->heapId);
+    ribbon->screens[3].file = GFL_G2DIOReadNSCRArc(arc, 71, FALSE, &ribbon->screens[3].screen, work->heapId);
+    ribbon->rowCharsFile = GFL_G2DIOReadOBJNCGRArc(arc, 14, FALSE, &ribbon->rowChars, work->heapId);
+    ribbon->oam = PokemonStatusOam_Create(work->heapId, work->actorUnit);
 }
 
-void PokemonStatusRibbon_FreeResources(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_FreeResources(PStatusWork *work, PStaRibbonWork *ribbon) {
     if (ribbon->isShown == TRUE) {
-        PokemonStatusRibbon_Unload(wk, ribbon);
+        PokemonStatusRibbon_Unload(work, ribbon);
     }
     PokemonStatusOam_Free(ribbon->oam);
     GFL_HeapFree(ribbon->rowCharsFile);
@@ -153,7 +153,7 @@ void PokemonStatusRibbon_FreeResources(PStatusWork *wk, PStaRibbonWork *ribbon) 
     GFL_HeapFree(ribbon->screens[3].file);
 }
 
-void PokemonStatusRibbon_CreateActors(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_CreateActors(PStatusWork *work, PStaRibbonWork *ribbon) {
     CellActorSetup setup;
     PokemonStatusOamSetup oamSetup;
     u8 i;
@@ -164,12 +164,12 @@ void PokemonStatusRibbon_CreateActors(PStatusWork *wk, PStaRibbonWork *ribbon) {
     setup.priority = 10;
     setup.bgPriority = 0;
     setup.sequence = 0;
-    ribbon->cursor = CellActor_Create(wk->actorUnit, wk->clResources[PSTA_RESOURCE_CHAR(12)],
-                                      wk->clResources[PSTA_RESOURCE_PLTT(11)], wk->clResources[PSTA_RESOURCE_CELL(12)],
-                                      &setup, 0, wk->heapId);
+    ribbon->cursor = CellActor_Create(work->actorUnit, work->clResources[PSTA_RESOURCE_CHAR(12)],
+                                      work->clResources[PSTA_RESOURCE_PLTT(11)],
+                                      work->clResources[PSTA_RESOURCE_CELL(12)], &setup, 0, work->heapId);
     CellActor_SetVisible(ribbon->cursor, FALSE);
     oamSetup.x = ROW_X;
-    oamSetup.palette = wk->clResources[PSTA_RESOURCE_PLTT(8)];
+    oamSetup.palette = work->clResources[PSTA_RESOURCE_PLTT(8)];
     oamSetup.paletteOffset = 0;
     oamSetup.priority = 0;
     oamSetup.bgPriority = 2;
@@ -178,14 +178,14 @@ void PokemonStatusRibbon_CreateActors(PStatusWork *wk, PStaRibbonWork *ribbon) {
     vram = (u8 *)G2_GetOBJCharPtr() + 0x20000;
     for (i = 0; i < ROW_COUNT; i++) {
         oamSetup.y = PokemonStatusRibbon_GetRowY(ribbon, i);
-        ribbon->rows[i].bitmap = GFL_BitmapWrapVRAM(vram - (i + 1) * ROW_CHAR_SIZE, 17, 3, 32, wk->heapId);
+        ribbon->rows[i].bitmap = GFL_BitmapWrapVRAM(vram - (i + 1) * ROW_CHAR_SIZE, 17, 3, 32, work->heapId);
         oamSetup.bitmap = ribbon->rows[i].bitmap;
         ribbon->rows[i].oam = PokemonStatusOam_CreateActor(ribbon->oam, &oamSetup);
         PokemonStatusOam_SetVisible(ribbon->rows[i].oam, FALSE);
     }
 }
 
-void PokemonStatusRibbon_FreeActors(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_FreeActors(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 i;
 
     CellActor_Delete(ribbon->cursor);
@@ -195,56 +195,56 @@ void PokemonStatusRibbon_FreeActors(PStatusWork *wk, PStaRibbonWork *ribbon) {
     }
 }
 
-static void PokemonStatusRibbon_HandleInput(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_HandleInput(PStatusWork *work, PStaRibbonWork *ribbon) {
     s32 hit;
 
-    if (wk->isInputEnabled == TRUE) {
+    if (work->isInputEnabled == TRUE) {
         if (ribbon->ribbonCount == 0) {
             return;
         }
-        hit = PokemonStatusRibbon_GetTouchedRow(wk, ribbon);
+        hit = PokemonStatusRibbon_GetTouchedRow(work, ribbon);
         if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A || hit != TOUCH_RECT_NONE) {
             ribbon->scrollSpeed = 0;
-            PokemonStatus_EnableInput(wk, FALSE);
+            PokemonStatus_EnableInput(work, FALSE);
             if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A) {
-                PokemonStatusRibbon_SelectVisibleRow(wk, ribbon);
-                wk->isTouch = FALSE;
+                PokemonStatusRibbon_SelectVisibleRow(work, ribbon);
+                work->isTouch = FALSE;
             } else {
                 ribbon->isDragging = TRUE;
                 ribbon->cursorRow = hit;
                 ribbon->cursorMoved = TRUE;
                 ribbon->cursorEntry = PokemonStatusRibbon_GetRowEntry(ribbon, hit);
-                PokemonStatus_EnableInput(wk, FALSE);
-                wk->isTouch = TRUE;
+                PokemonStatus_EnableInput(work, FALSE);
+                work->isTouch = TRUE;
             }
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
-            PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-            PokemonStatusRibbon_PrintDetail(wk, ribbon);
+            PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+            PokemonStatusRibbon_PrintDetail(work, ribbon);
         }
-    } else if (ribbon->isDetailPending == FALSE && PokemonStatusRibbon_HandleDetailKeys(wk, ribbon) == FALSE) {
-        PokemonStatusRibbon_HandleDetailTouch(wk, ribbon);
+    } else if (ribbon->isDetailPending == FALSE && PokemonStatusRibbon_HandleDetailKeys(work, ribbon) == FALSE) {
+        PokemonStatusRibbon_HandleDetailTouch(work, ribbon);
     }
 }
 
-static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 i;
     s16 y;
     u8 row;
 
     if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_B) {
-        PokemonStatus_EnableInput(wk, TRUE);
-        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+        PokemonStatus_EnableInput(work, TRUE);
+        CellActor_SetSequence(work->buttons[PSTA_BUTTON_BACK], 9);
         CellActor_SetVisible(ribbon->cursor, FALSE);
         ribbon->cursorRow = ROW_NONE;
         ribbon->cursorEntry = CURSOR_NONE;
         ribbon->cursorMoved = TRUE;
-        PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-        PokemonStatusRibbon_HideDetail(wk, ribbon);
-        wk->isTouch = FALSE;
+        PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+        PokemonStatusRibbon_HideDetail(work, ribbon);
+        work->isTouch = FALSE;
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return TRUE;
     }
-    if (wk->isTouch == TRUE) {
+    if (work->isTouch == TRUE) {
         if (GCTX_HIDGetPressedKeys() == PAD_BUTTON_A || GCTX_HIDGetPressedKeys() == PAD_KEY_DOWN ||
             GCTX_HIDGetPressedKeys() == PAD_KEY_UP) {
             y = -16;
@@ -256,12 +256,12 @@ static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *wk, PStaRibbonWork
                 }
             }
             if (y < -4 || y > LIST_BOTTOM - ROW_HEIGHT) {
-                PokemonStatusRibbon_SelectVisibleRow(wk, ribbon);
+                PokemonStatusRibbon_SelectVisibleRow(work, ribbon);
             }
-            PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-            PokemonStatusRibbon_PrintDetail(wk, ribbon);
+            PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+            PokemonStatusRibbon_PrintDetail(work, ribbon);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
-            wk->isTouch = FALSE;
+            work->isTouch = FALSE;
             return TRUE;
         }
     } else if (GCTX_HIDGetTypedKeys() == PAD_KEY_DOWN) {
@@ -276,11 +276,11 @@ static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *wk, PStaRibbonWork
                 // The distance is a u8 going down, but an s16 going up
                 u8 dy = PokemonStatusRibbon_GetRowY(ribbon, ribbon->cursorRow) - CURSOR_Y_MAX;
 
-                PokemonStatusRibbon_Scroll(wk, ribbon, dy);
+                PokemonStatusRibbon_Scroll(work, ribbon, dy);
             }
-            PokemonStatusRibbon_MoveCursor(wk, ribbon, ribbon->cursorRow);
-            PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-            PokemonStatusRibbon_PrintDetail(wk, ribbon);
+            PokemonStatusRibbon_MoveCursor(work, ribbon, ribbon->cursorRow);
+            PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+            PokemonStatusRibbon_PrintDetail(work, ribbon);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         return TRUE;
@@ -296,11 +296,11 @@ static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *wk, PStaRibbonWork
             if (PokemonStatusRibbon_GetRowY(ribbon, ribbon->cursorRow) < LIST_TOP) {
                 s16 dy = PokemonStatusRibbon_GetRowY(ribbon, ribbon->cursorRow) - LIST_TOP;
 
-                PokemonStatusRibbon_Scroll(wk, ribbon, dy);
+                PokemonStatusRibbon_Scroll(work, ribbon, dy);
             }
-            PokemonStatusRibbon_MoveCursor(wk, ribbon, ribbon->cursorRow);
-            PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-            PokemonStatusRibbon_PrintDetail(wk, ribbon);
+            PokemonStatusRibbon_MoveCursor(work, ribbon, ribbon->cursorRow);
+            PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+            PokemonStatusRibbon_PrintDetail(work, ribbon);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
         }
         return TRUE;
@@ -308,26 +308,26 @@ static BOOL PokemonStatusRibbon_HandleDetailKeys(PStatusWork *wk, PStaRibbonWork
     return FALSE;
 }
 
-static void PokemonStatusRibbon_HandleDetailTouch(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_HandleDetailTouch(PStatusWork *work, PStaRibbonWork *ribbon) {
     s32 hit;
     s16 dy;
     int speed;
 
-    if (wk->touchHit == PSTA_BUTTON_BACK) {
-        PokemonStatus_EnableInput(wk, TRUE);
-        CellActor_SetSequence(wk->buttons[PSTA_BUTTON_BACK], 9);
+    if (work->touchHit == PSTA_BUTTON_BACK) {
+        PokemonStatus_EnableInput(work, TRUE);
+        CellActor_SetSequence(work->buttons[PSTA_BUTTON_BACK], 9);
         CellActor_SetVisible(ribbon->cursor, FALSE);
         ribbon->cursorRow = ROW_NONE;
         ribbon->cursorEntry = CURSOR_NONE;
         ribbon->cursorMoved = TRUE;
-        wk->isTouch = TRUE;
-        PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-        PokemonStatusRibbon_HideDetail(wk, ribbon);
+        work->isTouch = TRUE;
+        PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+        PokemonStatusRibbon_HideDetail(work, ribbon);
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         return;
     }
-    if (GFL_HIDIsTouchPressed() == TRUE && wk->touchX > ROW_X && wk->touchX < LIST_RIGHT) {
-        hit = PokemonStatusRibbon_GetTouchedRow(wk, ribbon);
+    if (GFL_HIDIsTouchPressed() == TRUE && work->touchX > ROW_X && work->touchX < LIST_RIGHT) {
+        hit = PokemonStatusRibbon_GetTouchedRow(work, ribbon);
         if (hit != TOUCH_RECT_NONE) {
             ribbon->cursorRow = hit;
             ribbon->cursorMoved = TRUE;
@@ -335,15 +335,15 @@ static void PokemonStatusRibbon_HandleDetailTouch(PStatusWork *wk, PStaRibbonWor
             ribbon->isDragging = TRUE;
             ribbon->scrollSpeed = 0;
             CellActor_SetVisible(ribbon->cursor, FALSE);
-            PokemonStatusRibbon_FreeDetailWindows(wk, ribbon);
-            PokemonStatusRibbon_PrintDetail(wk, ribbon);
+            PokemonStatusRibbon_FreeDetailWindows(work, ribbon);
+            PokemonStatusRibbon_PrintDetail(work, ribbon);
         }
-        wk->isTouch = TRUE;
-    } else if (GFL_HIDIsTouchHeld() == TRUE && ribbon->isDragging == TRUE && wk->touchX > ROW_X &&
-               wk->touchX < LIST_RIGHT) {
-        dy = wk->previousTouchY - wk->touchY;
+        work->isTouch = TRUE;
+    } else if (GFL_HIDIsTouchHeld() == TRUE && ribbon->isDragging == TRUE && work->touchX > ROW_X &&
+               work->touchX < LIST_RIGHT) {
+        dy = work->previousTouchY - work->touchY;
         speed = dy * 2;
-        PokemonStatusRibbon_Scroll(wk, ribbon, dy);
+        PokemonStatusRibbon_Scroll(work, ribbon, dy);
         if (speed >= 0 && ribbon->scrollSpeed > 0 && speed < ribbon->scrollSpeed) {
             ribbon->scrollSpeed = (ribbon->scrollSpeed + speed) / 2;
         } else if (speed <= 0 && ribbon->scrollSpeed < 0 && speed > ribbon->scrollSpeed) {
@@ -355,16 +355,16 @@ static void PokemonStatusRibbon_HandleDetailTouch(PStatusWork *wk, PStaRibbonWor
         ribbon->isDragging = FALSE;
         if (ribbon->scrollSpeed < 0) {
             ribbon->scrollSpeed++;
-            PokemonStatusRibbon_Scroll(wk, ribbon, ribbon->scrollSpeed / 2);
+            PokemonStatusRibbon_Scroll(work, ribbon, ribbon->scrollSpeed / 2);
         }
         if (ribbon->scrollSpeed > 0) {
             ribbon->scrollSpeed--;
-            PokemonStatusRibbon_Scroll(wk, ribbon, ribbon->scrollSpeed / 2);
+            PokemonStatusRibbon_Scroll(work, ribbon, ribbon->scrollSpeed / 2);
         }
     }
 }
 
-static s32 PokemonStatusRibbon_GetTouchedRow(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static s32 PokemonStatusRibbon_GetTouchedRow(PStatusWork *work, PStaRibbonWork *ribbon) {
     TouchRect rects[ROW_COUNT + 1];
     TouchRect *rect;
     u8 i;
@@ -401,11 +401,11 @@ static s32 PokemonStatusRibbon_GetTouchedRow(PStatusWork *wk, PStaRibbonWork *ri
     return GFL_HIDGetTouchPressedRect(rects);
 }
 
-static void PokemonStatusRibbon_SelectVisibleRow(PStatusWork *wk, PStaRibbonWork *ribbon) {
-    PokemonStatusRibbon_MoveCursor(wk, ribbon, (ribbon->scrollY + ROW_HEIGHT - 1) / ROW_HEIGHT % ROW_COUNT);
+static void PokemonStatusRibbon_SelectVisibleRow(PStatusWork *work, PStaRibbonWork *ribbon) {
+    PokemonStatusRibbon_MoveCursor(work, ribbon, (ribbon->scrollY + ROW_HEIGHT - 1) / ROW_HEIGHT % ROW_COUNT);
 }
 
-static void PokemonStatusRibbon_MoveCursor(PStatusWork *wk, PStaRibbonWork *ribbon, u8 row) {
+static void PokemonStatusRibbon_MoveCursor(PStatusWork *work, PStaRibbonWork *ribbon, u8 row) {
     CellActorPosition pos;
 
     pos.x = ROW_X;
@@ -416,7 +416,7 @@ static void PokemonStatusRibbon_MoveCursor(PStatusWork *wk, PStaRibbonWork *ribb
     ribbon->cursorEntry = PokemonStatusRibbon_GetRowEntry(ribbon, row);
 }
 
-static void PokemonStatusRibbon_Scroll(PStatusWork *wk, PStaRibbonWork *ribbon, s16 dy) {
+static void PokemonStatusRibbon_Scroll(PStatusWork *work, PStaRibbonWork *ribbon, s16 dy) {
     int max = (ribbon->ribbonCount - ROWS_SHOWN) * ROW_HEIGHT;
 
     if (max < 0) {
@@ -440,7 +440,7 @@ static void PokemonStatusRibbon_Scroll(PStatusWork *wk, PStaRibbonWork *ribbon, 
     }
 }
 
-void PokemonStatusRibbon_Load(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_Load(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 i;
 
     ribbon->cursorRow = ROW_NONE;
@@ -455,11 +455,11 @@ void PokemonStatusRibbon_Load(PStatusWork *wk, PStaRibbonWork *ribbon) {
     ribbon->descWindow = NULL;
     for (i = 0; i < ROW_COUNT; i++) {
         ribbon->rows[i].entry = PokemonStatusRibbon_GetRowEntry(ribbon, i);
-        PokemonStatusRibbon_DrawRow(wk, ribbon, &ribbon->rows[i]);
+        PokemonStatusRibbon_DrawRow(work, ribbon, &ribbon->rows[i]);
     }
 }
 
-void PokemonStatusRibbon_Draw(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_Draw(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 i;
     u16 entry;
 
@@ -485,10 +485,10 @@ void PokemonStatusRibbon_Draw(PStatusWork *wk, PStaRibbonWork *ribbon) {
     ribbon->previousCursorRow = ROW_NONE;
     ribbon->isShown = TRUE;
     ribbon->needsRedraw = TRUE;
-    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_RIBBON], 5);
+    CellActor_SetSequence(work->buttons[PSTA_BUTTON_RIBBON], 5);
 }
 
-void PokemonStatusRibbon_Unload(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_Unload(PStatusWork *work, PStaRibbonWork *ribbon) {
     ribbon->isShown = FALSE;
     if (ribbon->nameWindow != NULL) {
         BmpWindow_Free(ribbon->nameWindow);
@@ -500,7 +500,7 @@ void PokemonStatusRibbon_Unload(PStatusWork *wk, PStaRibbonWork *ribbon) {
     }
 }
 
-void PokemonStatusRibbon_Clear(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_Clear(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 i;
 
     for (i = 0; i < ROW_COUNT; i++) {
@@ -509,12 +509,12 @@ void PokemonStatusRibbon_Clear(PStatusWork *wk, PStaRibbonWork *ribbon) {
     GFL_BGSystemFillScriptArea(1, 0, 0, 0, 19, 21, 16);
     GFL_BGSystemLoadScript(1);
     ribbon->isShown = FALSE;
-    CellActor_SetSequence(wk->buttons[PSTA_BUTTON_RIBBON], 2);
+    CellActor_SetSequence(work->buttons[PSTA_BUTTON_RIBBON], 2);
 }
 
-void PokemonStatusRibbon_LoadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_LoadPokemon(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 counts[RIBBON_CATEGORY_COUNT] = { 1, 1, 1, 1, 1 };
-    BoxPkm *pkm = PokemonStatus_GetBoxPkm(wk);
+    BoxPkm *pkm = PokemonStatus_GetBoxPkm(work);
     u8 i;
     u8 count;
     u8 category;
@@ -540,10 +540,10 @@ void PokemonStatusRibbon_LoadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon) {
     }
 }
 
-void PokemonStatusRibbon_UnloadPokemon(PStatusWork *wk, PStaRibbonWork *ribbon) {
+void PokemonStatusRibbon_UnloadPokemon(PStatusWork *work, PStaRibbonWork *ribbon) {
 }
 
-static void PokemonStatusRibbon_DrawRow(PStatusWork *wk, PStaRibbonWork *ribbon, RibbonRow *row) {
+static void PokemonStatusRibbon_DrawRow(PStatusWork *work, PStaRibbonWork *ribbon, RibbonRow *row) {
     RibbonEntry *entry = &ribbon->entries[row->entry];
     u8 *src;
     u8 *dst;
@@ -559,12 +559,12 @@ static void PokemonStatusRibbon_DrawRow(PStatusWork *wk, PStaRibbonWork *ribbon,
         }
         MI_CpuCopy8(src, dst, ROW_CHAR_SIZE);
         format = GFL_MessageDataLoadStringBufferNew(ribbon->msgData, MESSAGE_CATEGORY_FIRST + entry->category);
-        str = GFL_StringBufCreate(32, wk->heapId);
-        wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+        str = GFL_StringBufCreate(32, work->heapId);
+        wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         WordSetNumber(wordSet, 0, entry->number, 2, 2, 1);
         GFL_WordSetFormatStringBuffer(wordSet, str, format);
         GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-        GFL_TextRendererDrawToBitmap(row->bitmap, 10, 6, str, wk->font);
+        GFL_TextRendererDrawToBitmap(row->bitmap, 10, 6, str, work->font);
         GFL_TextRndResetColorIndexLUT();
         GFL_StringBufFree(format);
         GFL_StringBufFree(str);
@@ -573,7 +573,7 @@ static void PokemonStatusRibbon_DrawRow(PStatusWork *wk, PStaRibbonWork *ribbon,
     }
 }
 
-static void PokemonStatusRibbon_Update(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_Update(PStatusWork *work, PStaRibbonWork *ribbon) {
     BOOL redrawn = FALSE;
     u8 i;
     u32 entry;
@@ -590,12 +590,12 @@ static void PokemonStatusRibbon_Update(PStatusWork *wk, PStaRibbonWork *ribbon) 
             } else if (entry != ribbon->rows[i].entry) {
                 redrawn = TRUE;
                 ribbon->rows[i].entry = entry;
-                PokemonStatusRibbon_DrawRow(wk, ribbon, &ribbon->rows[i]);
+                PokemonStatusRibbon_DrawRow(work, ribbon, &ribbon->rows[i]);
                 PokemonStatusOam_SetVisible(ribbon->rows[i].oam, TRUE);
             }
         }
         if (ribbon->rows[i].isPrinting == TRUE &&
-            PrintQueue_IsBitmapPending(wk->printQueue, ribbon->rows[i].bitmap) == FALSE) {
+            PrintQueue_IsBitmapPending(work->printQueue, ribbon->rows[i].bitmap) == FALSE) {
             ribbon->rows[i].isPrinting = FALSE;
             PokemonStatusOam_Upload(ribbon->rows[i].oam);
         }
@@ -606,10 +606,10 @@ static void PokemonStatusRibbon_Update(PStatusWork *wk, PStaRibbonWork *ribbon) 
     }
     if (ribbon->cursorMoved == TRUE) {
         if (ribbon->cursorRow < ROW_COUNT) {
-            PokemonStatusRibbon_DrawRow(wk, ribbon, &ribbon->rows[ribbon->cursorRow]);
+            PokemonStatusRibbon_DrawRow(work, ribbon, &ribbon->rows[ribbon->cursorRow]);
         }
         if (ribbon->previousCursorRow < ROW_COUNT) {
-            PokemonStatusRibbon_DrawRow(wk, ribbon, &ribbon->rows[ribbon->previousCursorRow]);
+            PokemonStatusRibbon_DrawRow(work, ribbon, &ribbon->rows[ribbon->previousCursorRow]);
         }
         ribbon->previousCursorRow = ribbon->cursorRow;
         ribbon->cursorMoved = FALSE;
@@ -653,7 +653,7 @@ static s16 PokemonStatusRibbon_GetRowY(PStaRibbonWork *ribbon, u8 row) {
     return offset * ROW_HEIGHT + LIST_TOP - scroll;
 }
 
-static void PokemonStatusRibbon_PrintDetail(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_PrintDetail(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 id;
     StrBuf *str;
 
@@ -661,17 +661,17 @@ static void PokemonStatusRibbon_PrintDetail(PStatusWork *wk, PStaRibbonWork *rib
     ribbon->descWindow = BmpWindow_CreateDynamic(4, 1, 16, 30, 4, 14, 1);
     id = ribbon->entries[ribbon->cursorEntry].ribbon;
     str = GFL_MessageDataLoadStringBufferNew(ribbon->msgData, Ribbon_GetData(id, RIBBON_DATA_NAME));
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(ribbon->nameWindow), 1, 1, str, wk->font,
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(ribbon->nameWindow), 1, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
     str = GFL_MessageDataLoadStringBufferNew(ribbon->msgData, Ribbon_GetDescription(id));
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(ribbon->descWindow), 1, 1, str, wk->font,
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(ribbon->descWindow), 1, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
     ribbon->isDetailPending = TRUE;
 }
 
-static void PokemonStatusRibbon_ShowDetail(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_ShowDetail(PStatusWork *work, PStaRibbonWork *ribbon) {
     u8 id = ribbon->entries[ribbon->cursorEntry].ribbon;
     BmpWin *window;
     ArcTool *arc;
@@ -685,16 +685,16 @@ static void PokemonStatusRibbon_ShowDetail(PStatusWork *wk, PStaRibbonWork *ribb
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_P_STATUS, wk->heapId);
-    ribbon->iconChars = CellActorSystem_LoadChars(arc, Ribbon_GetData(id, RIBBON_DATA_ICON), FALSE, 1, wk->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_P_STATUS, work->heapId);
+    ribbon->iconChars = CellActorSystem_LoadChars(arc, Ribbon_GetData(id, RIBBON_DATA_ICON), FALSE, 1, work->heapId);
     GFL_ArcToolFree(arc);
     setup.x = 128;
     setup.y = 100;
     setup.priority = 10;
     setup.bgPriority = 0;
     setup.sequence = 0;
-    ribbon->icon = CellActor_Create(wk->actorUnit, ribbon->iconChars, wk->clResources[PSTA_RESOURCE_PLTT(7)],
-                                    wk->clResources[PSTA_RESOURCE_CELL(11)], &setup, 1, wk->heapId);
+    ribbon->icon = CellActor_Create(work->actorUnit, ribbon->iconChars, work->clResources[PSTA_RESOURCE_PLTT(7)],
+                                    work->clResources[PSTA_RESOURCE_CELL(11)], &setup, 1, work->heapId);
     CellActor_SetPalette(ribbon->icon, (u8)Ribbon_GetData(id, RIBBON_DATA_PALETTE), 1);
     CellActor_SetVisible(ribbon->icon, TRUE);
     GFL_BGSystemBufferScriptDefault(6, ribbon->screens[2].screen->rawData, ribbon->screens[2].screen->szByte);
@@ -702,7 +702,7 @@ static void PokemonStatusRibbon_ShowDetail(PStatusWork *wk, PStaRibbonWork *ribb
     ribbon->isDetailShown = TRUE;
 }
 
-static void PokemonStatusRibbon_FreeDetailWindows(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_FreeDetailWindows(PStatusWork *work, PStaRibbonWork *ribbon) {
     if (ribbon->nameWindow != NULL) {
         BmpWindow_Free(ribbon->nameWindow);
         ribbon->nameWindow = NULL;
@@ -713,7 +713,7 @@ static void PokemonStatusRibbon_FreeDetailWindows(PStatusWork *wk, PStaRibbonWor
     }
 }
 
-static void PokemonStatusRibbon_HideDetail(PStatusWork *wk, PStaRibbonWork *ribbon) {
+static void PokemonStatusRibbon_HideDetail(PStatusWork *work, PStaRibbonWork *ribbon) {
     if (ribbon->isDetailShown == TRUE) {
         CellActorSystem_FreeChars(ribbon->iconChars);
         CellActor_Delete(ribbon->icon);

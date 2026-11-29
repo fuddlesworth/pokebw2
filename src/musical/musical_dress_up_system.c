@@ -35,28 +35,28 @@ GameProcFunctions MUSICAL_DRESS_UP_PROC_FUNCTIONS = {
     MusicalDressUpProc_Exit,
 };
 
-static BOOL MusicalDressUpProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MusicalDressUpProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MusicalDressUpParam *dressUp = param;
-    MusicalDressUpWork *wk;
+    MusicalDressUpWork *work;
 
     *state = MUSICAL_DRESS_UP_STEP_CREATE;
     GFL_OvlLoad(OVERLAY_ID(208));
     GFL_OvlLoad(OVERLAY_ID(209));
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MUSICAL_DRESS_UP, 0x40000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(MusicalDressUpWork), HEAPID_MUSICAL_DRESS_UP);
-    wk->dressUp =
+    work = GFL_ProcInitSubsystem(proc, sizeof(MusicalDressUpWork), HEAPID_MUSICAL_DRESS_UP);
+    work->dressUp =
         GFL_HeapAllocate(HEAPID_MUSICAL_DRESS_UP, sizeof(MusicalDressUpParam), FALSE, "musical_dressup_sys.c", 80);
-    wk->param = dressUp;
-    wk->dressUp->comm = dressUp->comm;
-    wk->dressUp->poke = dressUp->poke;
-    wk->dressUp->save = dressUp->save;
+    work->param = dressUp;
+    work->dressUp->comm = dressUp->comm;
+    work->dressUp->poke = dressUp->poke;
+    work->dressUp->save = dressUp->save;
     return TRUE;
 }
 
-static BOOL MusicalDressUpProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalDressUpWork *wk = work;
+static BOOL MusicalDressUpProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    MusicalDressUpWork *work = data;
 
-    GFL_HeapFree(wk->dressUp);
+    GFL_HeapFree(work->dressUp);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_MUSICAL_DRESS_UP);
     GFL_OvlUnload(OVERLAY_ID(209));
@@ -64,27 +64,27 @@ static BOOL MusicalDressUpProc_Exit(GameProc *proc, u32 *state, void *param, voi
     return TRUE;
 }
 
-static BOOL MusicalDressUpProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalDressUpWork *wk = work;
+static BOOL MusicalDressUpProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    MusicalDressUpWork *work = data;
     u32 result;
 
     switch (*state) {
     case MUSICAL_DRESS_UP_STEP_CREATE:
-        wk->work = DressUpFitting_Create(wk->dressUp, HEAPID_MUSICAL_DRESS_UP);
+        work->work = DressUpFitting_Create(work->dressUp, HEAPID_MUSICAL_DRESS_UP);
         *state = MUSICAL_DRESS_UP_STEP_MAIN;
-        if (wk->param->comm != NULL && MusicalComm_IsParent(wk->param->comm) == TRUE) {
-            MusicalComm_StartSendingSound(wk->param->comm);
+        if (work->param->comm != NULL && MusicalComm_IsParent(work->param->comm) == TRUE) {
+            MusicalComm_StartSendingSound(work->param->comm);
         }
         break;
     case MUSICAL_DRESS_UP_STEP_MAIN:
-        result = DressUpFitting_Main(wk->work);
+        result = DressUpFitting_Main(work->work);
         if (result != 0) {
-            wk->result = result;
+            work->result = result;
             *state = MUSICAL_DRESS_UP_STEP_FREE;
         }
         break;
     case MUSICAL_DRESS_UP_STEP_FREE:
-        DressUpFitting_Free(wk->work);
+        DressUpFitting_Free(work->work);
         return TRUE;
     }
     return FALSE;

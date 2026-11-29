@@ -72,31 +72,31 @@ static const TheEndBGSetup sUnusedBGSetups[1] = {
 };
 
 // Counts a frame, and whether the time to wait is over
-static inline BOOL TheEnd_CountFrame(TheEndWork *work) {
+static inline BOOL TheEnd_CountFrame(TheEndWork *data) {
     BOOL over = FALSE;
 
-    if (++work->counter > WAIT_FRAMES) {
+    if (++data->counter > WAIT_FRAMES) {
         over = TRUE;
     }
     return over;
 }
 
-static BOOL TheEnd_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL TheEnd_Init(GameProc *proc, u32 *state, void *param, void *data) {
     u16 color[1] = { 0xffff };
-    TheEndWork *wk;
+    TheEndWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_THE_END, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(TheEndWork), HEAPID_THE_END);
-    MI_CpuFill8(wk, 0, sizeof(TheEndWork));
-    wk->heapId = HEAPID_THE_END;
-    wk->param = param;
-    wk->graphic = TheEndGraphic_Create(1, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(TheEndWork), HEAPID_THE_END);
+    MI_CpuFill8(work, 0, sizeof(TheEndWork));
+    work->heapId = HEAPID_THE_END;
+    work->param = param;
+    work->graphic = TheEndGraphic_Create(1, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
     GFL_BGSystemSetBGPriority(1, 1);
     GFL_BGSystemSetBGPriority(2, 0);
-    wk->vblankTask = GFL_VBlankTCBAdd(TheEnd_VBlank, wk, 1);
-    TheEnd_LoadGraphics(wk);
+    work->vblankTask = GFL_VBlankTCBAdd(TheEnd_VBlank, work, 1);
+    TheEnd_LoadGraphics(work);
     if (getGameVersion() == VERSION_WHITE2) {
         GXS_LoadBGPltt(color, 0, 2);
     }
@@ -104,8 +104,8 @@ static BOOL TheEnd_Init(GameProc *proc, u32 *state, void *param, void *work) {
     return TRUE;
 }
 
-static BOOL TheEnd_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    TheEndWork *wk = work;
+static BOOL TheEnd_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    TheEndWork *work = data;
     int i;
 
     for (i = 0; i < NELEMS(sUnusedBGSetups); i++) {
@@ -113,19 +113,19 @@ static BOOL TheEnd_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    TheEnd_Unused(wk);
-    GFL_TCBRemove(wk->vblankTask);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    TheEndGraphic_Free(wk->graphic);
+    TheEnd_Unused(work);
+    GFL_TCBRemove(work->vblankTask);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    TheEndGraphic_Free(work->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_THE_END);
     return TRUE;
 }
 
-static BOOL TheEnd_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    TheEndWork *wk = work;
+static BOOL TheEnd_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    TheEndWork *work = data;
 
     switch (*state) {
     case STEP_START:
@@ -137,21 +137,21 @@ static BOOL TheEnd_Main(GameProc *proc, u32 *state, void *param, void *work) {
         }
         break;
     case STEP_WAIT_TIME:
-        if (TheEnd_CountFrame(wk)) {
+        if (TheEnd_CountFrame(work)) {
             *state = STEP_WAIT_FADE_OUT;
             TheEnd_Fade(0, 16, 0);
         }
         break;
     case STEP_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning()) {
-            TheEnd_LoadGraphics(wk);
+            TheEnd_LoadGraphics(work);
             TheEnd_Fade(16, 0, 0);
             *state = STEP_WAIT_FADE_IN;
         }
         break;
     case STEP_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            wk->counter = 0;
+            work->counter = 0;
             *state = STEP_WAIT_INPUT;
         }
         break;
@@ -169,20 +169,20 @@ static BOOL TheEnd_Main(GameProc *proc, u32 *state, void *param, void *work) {
     case STEP_END:
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    TheEndGraphic_Update(wk->graphic);
+    PrintQueue_Main(work->printQueue);
+    TheEndGraphic_Update(work->graphic);
     return FALSE;
 }
 
 static void TheEnd_VBlank(TCB *tcb, void *data) {
 }
 
-static void TheEnd_LoadGraphics(TheEndWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_THE_END, work->heapId);
+static void TheEnd_LoadGraphics(TheEndWork *data) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_THE_END, data->heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_MAIN_BG, 0, 0, work->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 3, BG_PICTURE, 0, 0, FALSE, work->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, BG_PICTURE, 0, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_MAIN_BG, 0, 0, data->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, BG_PICTURE, 0, 0, FALSE, data->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, BG_PICTURE, 0, 0, FALSE, data->heapId);
     if (getGameVersion() == VERSION_WHITE2) {
         GFL_BGSystemSetScriptPaletteNumber(BG_PICTURE, 0, 0, 32, 24, 1);
     }
@@ -192,7 +192,7 @@ static void TheEnd_LoadGraphics(TheEndWork *work) {
     GFL_BGSystemSetBGEnabled(BG_UNUSED, FALSE);
 }
 
-static void TheEnd_Unused(TheEndWork *work) {
+static void TheEnd_Unused(TheEndWork *data) {
 }
 
 // Fades both screens, to black in Black 2 and to white in White 2

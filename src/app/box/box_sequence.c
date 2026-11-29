@@ -909,7 +909,7 @@ static int Box2Sequence_OpenMenu(Box2SysWork *syswk) {
 // Scrolls the box list by touch
 static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
     u32 x, y;
-    Box2BoxListDrag *work;
+    Box2BoxListDrag *data;
     u32 oldY;
     int diff;
 
@@ -923,14 +923,14 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
         }
         return syswk->nextSequence;
     }
-    work = syswk->app->subWork;
+    data = syswk->app->subWork;
     oldY = syswk->app->tpy;
     syswk->app->tpy = y;
     diff = oldY - y;
     if (MATH_ABS(diff) >= 3) {
-        work->cnt = MATH_ABS(diff) / 8;
+        data->cnt = MATH_ABS(diff) / 8;
         if (y < oldY) {
-            work->dir = 1;
+            data->dir = 1;
             Box2Main_StartBoxListScroll(syswk, 1);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
@@ -941,7 +941,7 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
                                              BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
         }
         if (y > oldY) {
-            work->dir = -1;
+            data->dir = -1;
             Box2Main_StartBoxListScroll(syswk, -1);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
@@ -952,9 +952,9 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
                                              BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
         }
     }
-    if (work->cnt != 0) {
-        work->cnt--;
-        if (work->dir == 1) {
+    if (data->cnt != 0) {
+        data->cnt--;
+        if (data->dir == 1) {
             Box2Main_StartBoxListScroll(syswk, 1);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
@@ -964,7 +964,7 @@ static int Box2Sequence_BoxListScrollTouch(Box2SysWork *syswk) {
             return Box2Sequence_RunVFunction(syswk, Box2Main_VFunctionBoxJumpScrollNext,
                                              BOX2_SEQUENCE_BOX_LIST_SCROLL_TOUCH);
         }
-        if (work->dir == -1) {
+        if (data->dir == -1) {
             Box2Main_StartBoxListScroll(syswk, -1);
             GFL_SoundSEPlay(SEQ_SE_SELECT1);
             if (syswk->nextSequence == BOX2_SEQUENCE_ARRANGE_MOVE_MAIN) {
@@ -4203,8 +4203,8 @@ static int Box2Sequence_WithdrawTake(Box2SysWork *syswk) {
 
 // Withdraw mode: after a Pokémon was taken into the party
 static int Box2Sequence_WithdrawEnd(Box2SysWork *syswk) {
-    Box2PokemonMoveWork *work = syswk->app->vfunk.work;
-    u32 pos = work->getPosition;
+    Box2PokemonMoveWork *data = syswk->app->vfunk.work;
+    u32 pos = data->getPosition;
 
     Box2Main_PokemonDataMove(syswk);
     FreePokemonMoveWork(syswk);
@@ -5084,16 +5084,16 @@ static int Box2Sequence_ItemPartyAway(Box2SysWork *syswk) {
 
 // The item arrangement: an item was dropped on a Pokémon by the cursor
 static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
-    Box2ItemMoveWork *work;
+    Box2ItemMoveWork *data;
     u16 item;
 
     if (syswk->moveMode == BOX2_MOVE_MODE_MENU) {
         syswk->moveDone = 1;
     }
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
-    work = syswk->app->vfunk.work;
-    if (work->putPosition == syswk->pos && (syswk->getTray == BOX2_GET_NONE || syswk->getTray == syswk->tray)) {
-        u16 setPosition = work->setPosition;
+    data = syswk->app->vfunk.work;
+    if (data->putPosition == syswk->pos && (syswk->getTray == BOX2_GET_NONE || syswk->getTray == syswk->tray)) {
+        u16 setPosition = data->setPosition;
 
         FreeItemMoveWork(syswk);
         Box2Obj_SetIconBlend(syswk->app, syswk->pos, FALSE);
@@ -5111,15 +5111,15 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
     if (syswk->getTray == syswk->tray || syswk->pos >= BOX2_PARTY_POSITION) {
         Box2Obj_SetIconBlend(syswk->app, syswk->pos, TRUE);
     }
-    Box2Obj_SetIconBlend(syswk->app, work->putPosition, FALSE);
-    item = Box2Main_GetPokemonParam(syswk, work->putPosition, syswk->tray, PKM_PARAM_ITEM, NULL);
-    Box2Main_SetPokemonParam(syswk, work->putPosition, syswk->tray, PKM_PARAM_ITEM, syswk->app->getItem);
-    if (Box2Main_PokemonItemFormChange(syswk, Box2Main_GetBoxPkm(syswk, syswk->tray, work->putPosition)) == TRUE) {
-        Box2Main_RecalcPartyStats(syswk, work->putPosition);
-        Box2Obj_SetTrayPokemonIcon(syswk, syswk->tray, work->putPosition, syswk->app->pokemonIconId[work->putPosition]);
+    Box2Obj_SetIconBlend(syswk->app, data->putPosition, FALSE);
+    item = Box2Main_GetPokemonParam(syswk, data->putPosition, syswk->tray, PKM_PARAM_ITEM, NULL);
+    Box2Main_SetPokemonParam(syswk, data->putPosition, syswk->tray, PKM_PARAM_ITEM, syswk->app->getItem);
+    if (Box2Main_PokemonItemFormChange(syswk, Box2Main_GetBoxPkm(syswk, syswk->tray, data->putPosition)) == TRUE) {
+        Box2Main_RecalcPartyStats(syswk, data->putPosition);
+        Box2Obj_SetTrayPokemonIcon(syswk, syswk->tray, data->putPosition, syswk->app->pokemonIconId[data->putPosition]);
     }
-    Box2Main_PokemonInfoPut(syswk, work->putPosition);
-    CursorMove_SetPosition(syswk->app->cursorMove, work->putPosition);
+    Box2Main_PokemonInfoPut(syswk, data->putPosition);
+    CursorMove_SetPosition(syswk->app->cursorMove, data->putPosition);
 
     syswk->app->getItem = item;
     Box2Main_SetPokemonParam(syswk, syswk->pos, syswk->getTray, PKM_PARAM_ITEM, syswk->app->getItem);
@@ -5131,7 +5131,7 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
     }
 
     if (syswk->app->getItem == 0) {
-        syswk->pos = work->putPosition;
+        syswk->pos = data->putPosition;
         FreeItemMoveWork(syswk);
         Box2Obj_SetButtons(syswk, BOX2_BUTTON_ENABLED, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN, BOX2_BUTTON_HIDDEN);
         return BOX2_SEQUENCE_ITEM_PARTY_OUT_MAIN;
@@ -5147,7 +5147,7 @@ static int Box2Sequence_ItemDropKey(Box2SysWork *syswk) {
 
 // The item arrangement: an item was dropped on a Pokémon by touch
 static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk) {
-    Box2ItemMoveWork *work;
+    Box2ItemMoveWork *data;
     u8 oldPosition;
     u16 setPosition;
     u16 item;
@@ -5156,11 +5156,11 @@ static int Box2Sequence_ItemDropTouch(Box2SysWork *syswk) {
     if (syswk->moveMode == BOX2_MOVE_MODE_MENU) {
         syswk->moveDone = 1;
     }
-    work = syswk->app->vfunk.work;
-    Box2Obj_SetIconBlend(syswk->app, work->putPosition, FALSE);
+    data = syswk->app->vfunk.work;
+    Box2Obj_SetIconBlend(syswk->app, data->putPosition, FALSE);
     oldPosition = syswk->pos;
-    setPosition = work->setPosition;
-    syswk->pos = work->putPosition;
+    setPosition = data->setPosition;
+    syswk->pos = data->putPosition;
     FreeItemMoveWork(syswk);
     item = syswk->app->getItem;
     syswk->app->getItem = 0;
@@ -5400,7 +5400,7 @@ static int Box2Sequence_ItemPartyMenuClose(Box2SysWork *syswk) {
 
 // The item arrangement in the party: an item was dropped
 static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
-    Box2ItemMoveWork *work = syswk->app->vfunk.work;
+    Box2ItemMoveWork *data = syswk->app->vfunk.work;
 
     if (syswk->app->getItem == 0) {
         FreeItemMoveWork(syswk);
@@ -5411,8 +5411,8 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
         Box2Obj_ShowCursor(syswk, TRUE);
         return BOX2_SEQUENCE_ITEM_PARTY_MAIN;
     }
-    if (work->putPosition == syswk->pos) {
-        u16 setPosition = work->setPosition;
+    if (data->putPosition == syswk->pos) {
+        u16 setPosition = data->setPosition;
 
         FreeItemMoveWork(syswk);
         CursorMove_SetPosition(syswk->app->cursorMove, BOX2_ITEM_PARTY_INPUT_MOVE);
@@ -5442,7 +5442,7 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
         syswk->nextSequence = BOX2_SEQUENCE_OPEN_MENU;
         return Box2Sequence_Goto(syswk, BOX2_SEQUENCE_TRGWAIT);
     }
-    Box2Obj_SetIconBlend(syswk->app, work->putPosition, FALSE);
+    Box2Obj_SetIconBlend(syswk->app, data->putPosition, FALSE);
     Box2Obj_SetIconBlend(syswk->app, syswk->pos, TRUE);
     Box2Obj_ShowPokemonOutline(syswk, FALSE);
     Box2Obj_SetItemIconAffine(syswk->app, TRUE);
@@ -5452,7 +5452,7 @@ static int Box2Sequence_ItemPartyDrop(Box2SysWork *syswk) {
 
 // The item arrangement in the party: swaps the items once the icon has landed
 static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
-    Box2ItemMoveWork *work;
+    Box2ItemMoveWork *data;
     u16 item;
 
     if (Box2Obj_IsAnimActive(syswk->app, BOX2_ACTOR_ITEM_ICON) == TRUE) {
@@ -5460,14 +5460,14 @@ static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
     }
     Box2Obj_SetItemIconAffine(syswk->app, FALSE);
     Box2Obj_SetVisible(syswk->app, BOX2_ACTOR_ITEM_ICON, FALSE);
-    work = syswk->app->vfunk.work;
-    item = Box2Main_GetPokemonParam(syswk, work->putPosition, syswk->tray, PKM_PARAM_ITEM, NULL);
-    Box2Main_SetPokemonParam(syswk, work->putPosition, syswk->tray, PKM_PARAM_ITEM, syswk->app->getItem);
-    if (Box2Main_PokemonItemFormChange(syswk, Box2Main_GetBoxPkm(syswk, syswk->tray, work->putPosition)) == TRUE) {
-        Box2Main_RecalcPartyStats(syswk, work->putPosition);
-        Box2Obj_SetTrayPokemonIcon(syswk, syswk->tray, work->putPosition, syswk->app->pokemonIconId[work->putPosition]);
+    data = syswk->app->vfunk.work;
+    item = Box2Main_GetPokemonParam(syswk, data->putPosition, syswk->tray, PKM_PARAM_ITEM, NULL);
+    Box2Main_SetPokemonParam(syswk, data->putPosition, syswk->tray, PKM_PARAM_ITEM, syswk->app->getItem);
+    if (Box2Main_PokemonItemFormChange(syswk, Box2Main_GetBoxPkm(syswk, syswk->tray, data->putPosition)) == TRUE) {
+        Box2Main_RecalcPartyStats(syswk, data->putPosition);
+        Box2Obj_SetTrayPokemonIcon(syswk, syswk->tray, data->putPosition, syswk->app->pokemonIconId[data->putPosition]);
     }
-    Box2Main_PokemonInfoPut(syswk, work->putPosition);
+    Box2Main_PokemonInfoPut(syswk, data->putPosition);
 
     syswk->app->getItem = item;
     Box2Main_SetPokemonParam(syswk, syswk->pos, syswk->getTray, PKM_PARAM_ITEM, syswk->app->getItem);
@@ -5479,7 +5479,7 @@ static int Box2Sequence_ItemPartySwap(Box2SysWork *syswk) {
     }
 
     if (syswk->app->getItem == 0) {
-        syswk->pos = work->putPosition;
+        syswk->pos = data->putPosition;
         FreeItemMoveWork(syswk);
         Box2Frame_ShowBoxListButton(syswk->app);
         CursorMove_SetPosition(syswk->app->cursorMove, syswk->pos - BOX2_PARTY_POSITION);
@@ -7875,12 +7875,12 @@ static int Box2Sequence_ScrollToPickedBox(Box2SysWork *syswk, int seq) {
 
 // Allocates the work of a drag of the box list
 static void AllocBoxListDragWork(Box2SysWork *syswk) {
-    Box2BoxListDrag *work =
+    Box2BoxListDrag *data =
         GFL_HeapAllocate(HEAPID_TAIL(HEAPID_BOX2_APP), sizeof(Box2BoxListDrag), FALSE, "box2_seq.c", 11290);
 
-    work->cnt = 0;
-    work->dir = 0;
-    syswk->app->subWork = work;
+    data->cnt = 0;
+    data->dir = 0;
+    syswk->app->subWork = data;
 }
 
 // Moves the party's frame in or out, then goes to seq

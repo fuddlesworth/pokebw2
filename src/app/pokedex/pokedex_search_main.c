@@ -63,46 +63,46 @@ static const u16 sPokedexSearchTypeMsgs[POKEDEX_SEARCH_TYPE_COUNT + 1] = {
 // The shapes in the order of the list
 static const u8 sPokedexSearchShapeOrder[POKEDEX_SEARCH_SHAPE_COUNT] = { 0, 13, 1, 7, 5, 12, 8, 4, 6, 3, 2, 9, 11, 10 };
 
-void PokedexSearchMain_InitVBlank(PokedexSearchWork *wk) {
-    wk->vblankTask = GFL_VBlankTCBAdd(PokedexSearchMain_VBlankTask, wk, 0);
+void PokedexSearchMain_InitVBlank(PokedexSearchWork *work) {
+    work->vblankTask = GFL_VBlankTCBAdd(PokedexSearchMain_VBlankTask, work, 0);
 }
 
-void PokedexSearchMain_ExitVBlank(PokedexSearchWork *wk) {
-    GFL_TCBRemove(wk->vblankTask);
+void PokedexSearchMain_ExitVBlank(PokedexSearchWork *work) {
+    GFL_TCBRemove(work->vblankTask);
 }
 
 static void PokedexSearchMain_VBlankTask(TCB *tcb, void *data) {
-    PokedexSearchWork *wk = data;
+    PokedexSearchWork *work = data;
 
     GFL_BGSystemUpdate();
     CellActorSystem_VBlank();
-    PaletteFade_Transfer(wk->paletteFade);
-    if (wk->bgRequest == POKEDEX_SEARCH_BG_REQUEST_ON) {
+    PaletteFade_Transfer(work->paletteFade);
+    if (work->bgRequest == POKEDEX_SEARCH_BG_REQUEST_ON) {
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3, TRUE);
         GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, TRUE);
-        wk->bgRequest = POKEDEX_SEARCH_BG_REQUEST_NONE;
-    } else if (wk->bgRequest == POKEDEX_SEARCH_BG_REQUEST_OFF) {
+        work->bgRequest = POKEDEX_SEARCH_BG_REQUEST_NONE;
+    } else if (work->bgRequest == POKEDEX_SEARCH_BG_REQUEST_OFF) {
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3, FALSE);
         GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_BG1, FALSE);
-        wk->bgRequest = POKEDEX_SEARCH_BG_REQUEST_NONE;
+        work->bgRequest = POKEDEX_SEARCH_BG_REQUEST_NONE;
     }
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
-void PokedexSearchMain_InitHBlank(PokedexSearchWork *wk) {
-    wk->hblankTask = GFL_HBlankTCBAdd(PokedexSearchMain_HBlankTask, wk, 0);
+void PokedexSearchMain_InitHBlank(PokedexSearchWork *work) {
+    work->hblankTask = GFL_HBlankTCBAdd(PokedexSearchMain_HBlankTask, work, 0);
 }
 
-void PokedexSearchMain_ExitHBlank(PokedexSearchWork *wk) {
-    GFL_TCBRemove(wk->hblankTask);
+void PokedexSearchMain_ExitHBlank(PokedexSearchWork *work) {
+    GFL_TCBRemove(work->hblankTask);
 }
 
 // The blend of the top screen's list changes down the screen, by the height of the list's rows
 static void PokedexSearchMain_HBlankTask(TCB *tcb, void *data) {
-    PokedexSearchWork *wk = data;
+    PokedexSearchWork *work = data;
     s32 vcount = GX_GetVCount();
 
-    if (wk->page == POKEDEX_SEARCH_PAGE_SHAPE) {
+    if (work->page == POKEDEX_SEARCH_PAGE_SHAPE) {
         if (vcount >= 152) {
             G2S_ChangeBlendAlpha(11, 5);
         } else if (vcount >= 112) {
@@ -374,35 +374,35 @@ void PokedexSearchMain_LoadGraphics(void) {
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 15 * 0x20, 0x20, HEAPID_POKEDEX_SEARCH);
 }
 
-void PokedexSearchMain_InitPaletteFade(PokedexSearchWork *wk) {
-    wk->paletteFade = PaletteFade_Create(HEAPID_POKEDEX_SEARCH);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_BG, 0x200, HEAPID_POKEDEX_SEARCH);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_BG, 0x200, HEAPID_POKEDEX_SEARCH);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_POKEDEX_SEARCH);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0x200, HEAPID_POKEDEX_SEARCH);
-    PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_BUFFER_MAIN_BG, 0, 0x200);
-    PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_BUFFER_SUB_BG, 0, 0x200);
-    PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0, 0x200);
-    PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0, 0x200);
+void PokedexSearchMain_InitPaletteFade(PokedexSearchWork *work) {
+    work->paletteFade = PaletteFade_Create(HEAPID_POKEDEX_SEARCH);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_BG, 0x200, HEAPID_POKEDEX_SEARCH);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_SUB_BG, 0x200, HEAPID_POKEDEX_SEARCH);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_POKEDEX_SEARCH);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0x200, HEAPID_POKEDEX_SEARCH);
+    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_BUFFER_MAIN_BG, 0, 0x200);
+    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_BUFFER_SUB_BG, 0, 0x200);
+    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0, 0x200);
+    PaletteFade_LoadFromVRAM(work->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0, 0x200);
 }
 
-void PokedexSearchMain_ExitPaletteFade(PokedexSearchWork *wk) {
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_BG);
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_BG);
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_OBJ);
-    PaletteFade_Free(wk->paletteFade);
+void PokedexSearchMain_ExitPaletteFade(PokedexSearchWork *work) {
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_BG);
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_SUB_BG);
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_SUB_OBJ);
+    PaletteFade_Free(work->paletteFade);
 }
 
 // Fades everything but the touch bar and its buttons, which slide instead
-void PokedexSearchMain_StartFade(PokedexSearchWork *wk, u8 start, u8 end) {
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
+void PokedexSearchMain_StartFade(PokedexSearchWork *work, u8 start, u8 end) {
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_SUB_BG, 0x7fef, -14, start, end, GX_RGB(0, 0, 0),
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_SUB_BG, 0x7fef, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xfe1f, -14, start, end, GX_RGB(0, 0, 0),
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xfe1f, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_SUB_OBJ, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_SUB_OBJ, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
 }
 
@@ -430,50 +430,50 @@ void PokedexSearchMain_ExitWindow(void) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
 }
 
-void PokedexSearchMain_InitMessage(PokedexSearchWork *wk) {
-    wk->msgData =
+void PokedexSearchMain_InitMessage(PokedexSearchWork *work) {
+    work->msgData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_SEARCH_MAIN, HEAPID_POKEDEX_SEARCH);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_SEARCH);
-    wk->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_SEARCH);
-    wk->stringBuffer = GFL_StringBufCreate(0x80, HEAPID_POKEDEX_SEARCH);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
+    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_SEARCH);
+    work->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_SEARCH);
+    work->stringBuffer = GFL_StringBufCreate(0x80, HEAPID_POKEDEX_SEARCH);
 }
 
-void PokedexSearchMain_ExitMessage(PokedexSearchWork *wk) {
-    GFL_StringBufFree(wk->stringBuffer);
-    PrintQueue_Free(wk->printQueue);
-    GFL_WordSetSystemFree(wk->wordSet);
-    GFL_FontFree(wk->font);
-    GFL_MessageDataFree(wk->msgData);
+void PokedexSearchMain_ExitMessage(PokedexSearchWork *work) {
+    GFL_StringBufFree(work->stringBuffer);
+    PrintQueue_Free(work->printQueue);
+    GFL_WordSetSystemFree(work->wordSet);
+    GFL_FontFree(work->font);
+    GFL_MessageDataFree(work->msgData);
 }
 
-void PokedexSearchMain_InitBlinkAnim(PokedexSearchWork *wk) {
+void PokedexSearchMain_InitBlinkAnim(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
-    wk->blinkAnim = BlinkPaletteAnim_Create(3 * 0x10, 0x10, 1, HEAPID_POKEDEX_SEARCH);
-    BlinkPaletteAnim_SetPaletteBufferArcTool(wk->blinkAnim, arc, 75, 2 * 0x10, 3 * 0x10);
+    work->blinkAnim = BlinkPaletteAnim_Create(3 * 0x10, 0x10, 1, HEAPID_POKEDEX_SEARCH);
+    BlinkPaletteAnim_SetPaletteBufferArcTool(work->blinkAnim, arc, 75, 2 * 0x10, 3 * 0x10);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_ExitBlinkAnim(PokedexSearchWork *wk) {
-    BlinkPaletteAnim_Free(wk->blinkAnim);
+void PokedexSearchMain_ExitBlinkAnim(PokedexSearchWork *work) {
+    BlinkPaletteAnim_Free(work->blinkAnim);
 }
 
-void PokedexSearchMain_InitBGWindowFrame(PokedexSearchWork *wk) {
+void PokedexSearchMain_InitBGWindowFrame(PokedexSearchWork *work) {
     u16 *screen = GFL_BGSystemIsScriptHeapExists(0);
 
-    wk->bgWindowFrame = BGWindowFrame_Create(2, 1, HEAPID_POKEDEX_SEARCH);
-    BGWindowFrame_InitFrame(wk->bgWindowFrame, 0, 0, 32, TOUCHBAR_HEIGHT);
-    BGWindowFrame_SetScreen(wk->bgWindowFrame, 0, &screen[TOUCHBAR_Y * 32]);
+    work->bgWindowFrame = BGWindowFrame_Create(2, 1, HEAPID_POKEDEX_SEARCH);
+    BGWindowFrame_InitFrame(work->bgWindowFrame, 0, 0, 32, TOUCHBAR_HEIGHT);
+    BGWindowFrame_SetScreen(work->bgWindowFrame, 0, &screen[TOUCHBAR_Y * 32]);
     GFL_BGSystemFillScriptArea(0, 0, 0, TOUCHBAR_Y, 32, TOUCHBAR_HEIGHT, 0);
     GFL_BGSystemQueueScriptLoad(0);
 }
 
-void PokedexSearchMain_ExitBGWindowFrame(PokedexSearchWork *wk) {
-    BGWindowFrame_Delete(wk->bgWindowFrame);
+void PokedexSearchMain_ExitBGWindowFrame(PokedexSearchWork *work) {
+    BGWindowFrame_Delete(work->bgWindowFrame);
 }
 
-void PokedexSearchMain_LoadMainScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadMainScreen(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 95, 0, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
@@ -481,97 +481,98 @@ void PokedexSearchMain_LoadMainScreen(PokedexSearchWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_LoadOrderScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadOrderScreen(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 91, 3, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_LoadInitialScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadInitialScreen(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 90, 3, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_LoadTypeScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadTypeScreen(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 92, 3, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_LoadColorScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadColorScreen(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 88, 3, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_LoadShapeScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadShapeScreen(PokedexSearchWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
 
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 89, 3, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_LoadLoadingScreen(PokedexSearchWork *wk) {
+void PokedexSearchMain_LoadLoadingScreen(PokedexSearchWork *work) {
     ArcTool *arc;
     NNSG2dScreenData *screen;
     void *file;
 
-    wk->loadingScreen =
+    work->loadingScreen =
         GFL_HeapAllocate(HEAPID_POKEDEX_SEARCH, 32 * LOADING_HEIGHT * sizeof(u16), FALSE, "zknsearch_main.c", 944);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     file = GFL_G2DIOReadNSCRArc(arc, 93, FALSE, &screen, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
-    MIi_CpuCopy16(screen->rawData, wk->loadingScreen, 32 * LOADING_HEIGHT * sizeof(u16));
+    MIi_CpuCopy16(screen->rawData, work->loadingScreen, 32 * LOADING_HEIGHT * sizeof(u16));
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
 }
 
-void PokedexSearchMain_FreeLoadingScreen(PokedexSearchWork *wk) {
-    GFL_HeapFree(wk->loadingScreen);
+void PokedexSearchMain_FreeLoadingScreen(PokedexSearchWork *work) {
+    GFL_HeapFree(work->loadingScreen);
 }
 
-void PokedexSearchMain_ShowLoading(PokedexSearchWork *wk) {
-    GFL_BGSystemLoadScriptAreaAll(1, wk->loadingScreen, 0, LOADING_Y, 32, LOADING_HEIGHT);
+void PokedexSearchMain_ShowLoading(PokedexSearchWork *work) {
+    GFL_BGSystemLoadScriptAreaAll(1, work->loadingScreen, 0, LOADING_Y, 32, LOADING_HEIGHT);
     GFL_BGSystemQueueScriptLoad(1);
-    PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_RETURN, POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN_SEARCHING);
-    PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_EXIT, POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT_SEARCHING);
-    if (GameData_IsShortcutRegistered(wk->param->gameData, SHORTCUT_POKEDEX_SEARCH) == TRUE) {
-        PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_ON_SEARCHING);
+    PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_RETURN, POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN_SEARCHING);
+    PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_EXIT, POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT_SEARCHING);
+    if (GameData_IsShortcutRegistered(work->param->gameData, SHORTCUT_POKEDEX_SEARCH) == TRUE) {
+        PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_ON_SEARCHING);
     } else {
-        PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_OFF_SEARCHING);
+        PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_SHORTCUT,
+                                 POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_OFF_SEARCHING);
     }
-    PokedexSearchObj_SetBGPriority(wk, POKEDEX_SEARCH_OBJ_RETURN, 1);
-    PokedexSearchObj_SetBGPriority(wk, POKEDEX_SEARCH_OBJ_EXIT, 1);
-    PokedexSearchObj_SetBGPriority(wk, POKEDEX_SEARCH_OBJ_SHORTCUT, 1);
+    PokedexSearchObj_SetBGPriority(work, POKEDEX_SEARCH_OBJ_RETURN, 1);
+    PokedexSearchObj_SetBGPriority(work, POKEDEX_SEARCH_OBJ_EXIT, 1);
+    PokedexSearchObj_SetBGPriority(work, POKEDEX_SEARCH_OBJ_SHORTCUT, 1);
 }
 
-void PokedexSearchMain_HideLoading(PokedexSearchWork *wk) {
-    PokedexSearchObj_SetVisible(wk, POKEDEX_SEARCH_OBJ_LOADING_BAR, FALSE);
+void PokedexSearchMain_HideLoading(PokedexSearchWork *work) {
+    PokedexSearchObj_SetVisible(work, POKEDEX_SEARCH_OBJ_LOADING_BAR, FALSE);
     GFL_BGSystemFillScriptArea(1, 0, 0, LOADING_Y, 32, LOADING_HEIGHT, 0);
     GFL_BGSystemQueueScriptLoad(1);
-    PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_RETURN, POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN);
-    PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_EXIT, POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT);
-    if (GameData_IsShortcutRegistered(wk->param->gameData, SHORTCUT_POKEDEX_SEARCH) == TRUE) {
-        PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_ON);
+    PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_RETURN, POKEDEX_SEARCH_TOUCHBAR_ANIM_RETURN);
+    PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_EXIT, POKEDEX_SEARCH_TOUCHBAR_ANIM_EXIT);
+    if (GameData_IsShortcutRegistered(work->param->gameData, SHORTCUT_POKEDEX_SEARCH) == TRUE) {
+        PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_ON);
     } else {
-        PokedexSearchObj_SetAnim(wk, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_OFF);
+        PokedexSearchObj_SetAnim(work, POKEDEX_SEARCH_OBJ_SHORTCUT, POKEDEX_SEARCH_TOUCHBAR_ANIM_SHORTCUT_OFF);
     }
-    PokedexSearchObj_SetBGPriority(wk, POKEDEX_SEARCH_OBJ_RETURN, 0);
-    PokedexSearchObj_SetBGPriority(wk, POKEDEX_SEARCH_OBJ_EXIT, 0);
-    PokedexSearchObj_SetBGPriority(wk, POKEDEX_SEARCH_OBJ_SHORTCUT, 0);
-    PokedexSearchBmp_PutStart(wk);
+    PokedexSearchObj_SetBGPriority(work, POKEDEX_SEARCH_OBJ_RETURN, 0);
+    PokedexSearchObj_SetBGPriority(work, POKEDEX_SEARCH_OBJ_EXIT, 0);
+    PokedexSearchObj_SetBGPriority(work, POKEDEX_SEARCH_OBJ_SHORTCUT, 0);
+    PokedexSearchBmp_PutStart(work);
 }
 
-void PokedexSearchMain_RequestBGOn(PokedexSearchWork *wk) {
-    wk->bgRequest = POKEDEX_SEARCH_BG_REQUEST_ON;
+void PokedexSearchMain_RequestBGOn(PokedexSearchWork *work) {
+    work->bgRequest = POKEDEX_SEARCH_BG_REQUEST_ON;
 }
 
-void PokedexSearchMain_ClearPage(PokedexSearchWork *wk) {
-    wk->bgRequest = POKEDEX_SEARCH_BG_REQUEST_OFF;
+void PokedexSearchMain_ClearPage(PokedexSearchWork *work) {
+    work->bgRequest = POKEDEX_SEARCH_BG_REQUEST_OFF;
     GFL_BGSystemClearScript(1);
     GFL_BGSystemClearScript(3);
     GFL_BGSystemClearScript(5);
@@ -584,77 +585,77 @@ void PokedexSearchMain_ClearPage(PokedexSearchWork *wk) {
     GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_Y, 0);
 }
 
-void PokedexSearchMain_InitFramePosition(PokedexSearchWork *wk) {
+void PokedexSearchMain_InitFramePosition(PokedexSearchWork *work) {
     u32 i;
     s16 x, y;
 
     GFL_BGSystemMoveBGRequest(4, BG_MOVE_SET_Y, TOUCHBAR_SLIDE);
     GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, TOUCHBAR_SLIDE);
-    BGWindowFrame_Put(wk->bgWindowFrame, 0, 0, TOUCHBAR_Y + TOUCHBAR_SLIDE / 8);
-    BGWindowFrame_UpdateMoves(wk->bgWindowFrame);
+    BGWindowFrame_Put(work->bgWindowFrame, 0, 0, TOUCHBAR_Y + TOUCHBAR_SLIDE / 8);
+    BGWindowFrame_UpdateMoves(work->bgWindowFrame);
     for (i = POKEDEX_SEARCH_OBJ_RETURN; i <= POKEDEX_SEARCH_OBJ_SHORTCUT; i++) {
-        PokedexSearchObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexSearchObj_GetPosition(work, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
         y += TOUCHBAR_SLIDE;
-        PokedexSearchObj_SetPosition(wk, i, x, y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexSearchObj_SetPosition(work, i, x, y, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
-void PokedexSearchMain_StartFrameMove(PokedexSearchWork *wk, s16 speed) {
-    wk->frameMoveLeft = TOUCHBAR_SLIDE;
-    wk->frameMoveSpeed = speed;
-    BGWindowFrame_StartMove(wk->bgWindowFrame, 0, 0, speed / MATH_ABS(speed), TOUCHBAR_SLIDE / MATH_ABS(speed));
+void PokedexSearchMain_StartFrameMove(PokedexSearchWork *work, s16 speed) {
+    work->frameMoveLeft = TOUCHBAR_SLIDE;
+    work->frameMoveSpeed = speed;
+    BGWindowFrame_StartMove(work->bgWindowFrame, 0, 0, speed / MATH_ABS(speed), TOUCHBAR_SLIDE / MATH_ABS(speed));
 }
 
-BOOL PokedexSearchMain_UpdateFrameMove(PokedexSearchWork *wk) {
+BOOL PokedexSearchMain_UpdateFrameMove(PokedexSearchWork *work) {
     u32 i;
     s16 x, y;
 
-    if (wk->frameMoveLeft == 0) {
+    if (work->frameMoveLeft == 0) {
         return FALSE;
     }
-    BGWindowFrame_UpdateMoves(wk->bgWindowFrame);
-    GFL_BGSystemMoveBGRequest(4, BG_MOVE_DOWN, wk->frameMoveSpeed);
-    GFL_BGSystemMoveBGRequest(7, BG_MOVE_DOWN, wk->frameMoveSpeed);
+    BGWindowFrame_UpdateMoves(work->bgWindowFrame);
+    GFL_BGSystemMoveBGRequest(4, BG_MOVE_DOWN, work->frameMoveSpeed);
+    GFL_BGSystemMoveBGRequest(7, BG_MOVE_DOWN, work->frameMoveSpeed);
     for (i = POKEDEX_SEARCH_OBJ_RETURN; i <= POKEDEX_SEARCH_OBJ_SHORTCUT; i++) {
-        PokedexSearchObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
-        y += wk->frameMoveSpeed;
-        PokedexSearchObj_SetPosition(wk, i, x, y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexSearchObj_GetPosition(work, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        y += work->frameMoveSpeed;
+        PokedexSearchObj_SetPosition(work, i, x, y, CELL_ACTOR_SURFACE_MAIN);
     }
-    wk->frameMoveLeft -= MATH_ABS(wk->frameMoveSpeed);
+    work->frameMoveLeft -= MATH_ABS(work->frameMoveSpeed);
     return TRUE;
 }
 
-u32 PokedexSearchMain_ListPositionToType(PokedexSearchWork *wk, u32 pos) {
+u32 PokedexSearchMain_ListPositionToType(PokedexSearchWork *work, u32 pos) {
     return pos;
 }
 
-u32 PokedexSearchMain_TypeToListPosition(PokedexSearchWork *wk, u32 type) {
+u32 PokedexSearchMain_TypeToListPosition(PokedexSearchWork *work, u32 type) {
     return type;
 }
 
-u32 PokedexSearchMain_GetListPositionTypeMessage(PokedexSearchWork *wk, u32 pos) {
+u32 PokedexSearchMain_GetListPositionTypeMessage(PokedexSearchWork *work, u32 pos) {
     return sPokedexSearchTypeMsgs[pos];
 }
 
-u32 PokedexSearchMain_GetTypeMessage(PokedexSearchWork *wk, u32 type) {
+u32 PokedexSearchMain_GetTypeMessage(PokedexSearchWork *work, u32 type) {
     return sPokedexSearchTypeMsgs[type];
 }
 
-void PokedexSearchMain_ShapeToListPosition(PokedexSearchWork *wk) {
+void PokedexSearchMain_ShapeToListPosition(PokedexSearchWork *work) {
     u32 i;
 
-    if (wk->param->criteria->shape != POKEDEX_SEARCH_NONE) {
+    if (work->param->criteria->shape != POKEDEX_SEARCH_NONE) {
         for (i = 0; i < POKEDEX_SEARCH_SHAPE_COUNT; i++) {
-            if (wk->param->criteria->shape == sPokedexSearchShapeOrder[i]) {
-                wk->param->criteria->shape = i;
+            if (work->param->criteria->shape == sPokedexSearchShapeOrder[i]) {
+                work->param->criteria->shape = i;
                 return;
             }
         }
     }
 }
 
-void PokedexSearchMain_ListPositionToShape(PokedexSearchWork *wk) {
-    PokedexSearchCriteria *criteria = wk->param->criteria;
+void PokedexSearchMain_ListPositionToShape(PokedexSearchWork *work) {
+    PokedexSearchCriteria *criteria = work->param->criteria;
 
     if (criteria->shape != POKEDEX_SEARCH_NONE) {
         criteria->shape = sPokedexSearchShapeOrder[criteria->shape];

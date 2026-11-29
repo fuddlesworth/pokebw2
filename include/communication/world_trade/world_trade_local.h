@@ -261,7 +261,7 @@ typedef struct {
 
 typedef struct WorldTradeWork WorldTradeWork;
 
-typedef void (*WorldTradeVBlankFunction)(WorldTradeWork *wk);
+typedef void (*WorldTradeVBlankFunction)(WorldTradeWork *work);
 
 struct WorldTradeWork {
     WorldTradeParam *param;
@@ -449,47 +449,47 @@ struct WorldTradeWork {
 };
 
 // worldtrade.c
-void WorldTrade_TouchWindowYesNoMake(WorldTradeWork *wk, int y, int cgx, int palette, u8 passive);
-void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int palette, int frame, u8 passive);
-void WorldTrade_TouchWindowYesNoDel(WorldTradeWork *wk);
-u32 WorldTrade_TouchSwMain(WorldTradeWork *wk);
-void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y);
-int WorldTrade_SelectBoxMain(WorldTradeWork *wk);
-void WorldTrade_SelectBoxEnd(WorldTradeWork *wk);
-void WorldTrade_SetNextSequence(WorldTradeWork *wk, int toSequence, int nextSequence);
+void WorldTrade_TouchWindowYesNoMake(WorldTradeWork *work, int y, int cgx, int palette, u8 passive);
+void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *work, int y, int cgx, int palette, int frame, u8 passive);
+void WorldTrade_TouchWindowYesNoDel(WorldTradeWork *work);
+u32 WorldTrade_TouchSwMain(WorldTradeWork *work);
+void WorldTrade_SelectBoxInit(WorldTradeWork *work, u8 frame, int count, int y);
+int WorldTrade_SelectBoxMain(WorldTradeWork *work);
+void WorldTrade_SelectBoxEnd(WorldTradeWork *work);
+void WorldTrade_SetNextSequence(WorldTradeWork *work, int toSequence, int nextSequence);
 void WorldTrade_ActorPosition(CellActor *act, int x, int y);
-void WorldTrade_SubProcessChange(WorldTradeWork *wk, int subProcess, int mode);
-void WorldTrade_SubProcessUpdate(WorldTradeWork *wk);
-int WorldTrade_GetTalkSpeed(WorldTradeWork *wk);
-void WorldTrade_BoxPokemonNumberGetStart(WorldTradeWork *wk);
-void WorldTrade_TimeIconAdd(WorldTradeWork *wk);
-void WorldTrade_TimeIconDel(WorldTradeWork *wk);
+void WorldTrade_SubProcessChange(WorldTradeWork *work, int subProcess, int mode);
+void WorldTrade_SubProcessUpdate(WorldTradeWork *work);
+int WorldTrade_GetTalkSpeed(WorldTradeWork *work);
+void WorldTrade_BoxPokemonNumberGetStart(WorldTradeWork *work);
+void WorldTrade_TimeIconAdd(WorldTradeWork *work);
+void WorldTrade_TimeIconDel(WorldTradeWork *work);
 void WorldTrade_CellActor_PositionChange(CellActor *act, int x, int y);
 void WorldTrade_SetPassiveKeepBG2(BOOL main);
 void WorldTrade_ClearPassive(void);
-void WorldTrade_InitGraphics(WorldTradeWork *wk);
-void WorldTrade_ExitGraphics(WorldTradeWork *wk);
-void WorldTrade_ShowFatalError(WorldTradeWork *wk);
+void WorldTrade_InitGraphics(WorldTradeWork *work);
+void WorldTrade_ExitGraphics(WorldTradeWork *work);
+void WorldTrade_ShowFatalError(WorldTradeWork *work);
 
 // worldtrade_box.c
-int WorldTrade_Box_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Box_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Box_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Box_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Box_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Box_End(WorldTradeWork *work, int seq);
 BOOL WorldTrade_GetPPorPPP(int tray);
 BoxPkm *WorldTrade_GetPokemonPtr(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
 int WorldTrade_GetBoxPokemonNumber(PokeParty *party, BoxSaveAccessor *box, int tray);
 BOOL WorldTrade_PokemonMailCheck(PartyPkm *pkm);
 
 // worldtrade_demo.c
-int WorldTrade_Demo_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Demo_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Demo_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Demo_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Demo_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Demo_End(WorldTradeWork *work, int seq);
 PlayerInfo *WorldTrade_MakePartnerStatus(Dpw_Tr_Data *dtd);
 
 // worldtrade_deposit.c
-int WorldTrade_Deposit_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Deposit_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Deposit_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Deposit_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Deposit_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Deposit_End(WorldTradeWork *work, int seq);
 BOOL WorldTrade_SexSelectionCheck(Dpw_Tr_PokemonSearchData *dtps, int sexSelection);
 void WorldTrade_PokemonNamePrint(BmpWin *win, MsgData *nameManager, int monsno, int flag, int y, u16 color,
                                  WorldTradePrint *print);
@@ -514,14 +514,14 @@ void WorldTrade_PokemonInfoPrint(MsgData *messageManager, WordSet *wordSet, BmpW
 u16 *WorldTrade_PokedexSortDataGet(int heapId, int idx, int *num);
 void WorldTrade_HeadwordRangeGet(int select, int *start, int *end);
 u8 *WorldTrade_SinnohPokedexDataGet(int heapId);
-void WorldTrade_PostPokemonBaseDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *wk);
-BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *wk, ListMenuOption **menulist, BmpWin *win,
+void WorldTrade_PostPokemonBaseDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *work);
+BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption **menulist, BmpWin *win,
                                             MsgData *messageManager, MsgData *monsNameManager,
                                             WorldTradeDepositWork *dw, PokeDexSave *dex);
 int WorldTrade_LevelListAdd(ListMenuOption **menulist, MsgData *messageManager, int tableSelect);
 void WorldTrade_LevelMinMaxSet(Dpw_Tr_PokemonSearchData *dtps, int index, int tableSelect);
 int WorldTrade_LevelTermGet(int min, int max, int tableSelect);
-void WorldTrade_CountryCodeSet(WorldTradeWork *wk, int countryCode);
+void WorldTrade_CountryCodeSet(WorldTradeWork *work, int countryCode);
 int WorldTrade_NationSortListNumberGet(int start, int *number);
 int WorldTrade_NationSortListMake(ListMenuOption **menulist, MsgData *countryNameManager, int start);
 void WorldTrade_SelectListPositionInit(WorldTradeSelectListPosition *slp);
@@ -531,28 +531,28 @@ extern const u32 WorldTrade_CountryListNumber;
 extern const u32 WorldTrade_SexStringTable[];
 
 // worldtrade_enter.c
-int WorldTrade_Enter_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Enter_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Enter_End(WorldTradeWork *wk, int seq);
-void Enter_MessagePrint(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat);
-void Enter_MessagePrintNoStream(WorldTradeWork *wk, MsgData *messageManager, int messageNumber, int wait, u16 dat);
+int WorldTrade_Enter_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Enter_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Enter_End(WorldTradeWork *work, int seq);
+void Enter_MessagePrint(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat);
+void Enter_MessagePrintNoStream(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat);
 // Print a string at x, or centered for flag 1 or right-aligned for flag 2
 void WorldTrade_SystemPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
 void WorldTrade_TouchPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
 void WorldTrade_ExplainPrint(BmpWin *win, MsgData *messageManager, int no, WorldTradePrint *print);
-void WorldTrade_WifiIconAdd(WorldTradeWork *wk);
+void WorldTrade_WifiIconAdd(WorldTradeWork *work);
 
 // worldtrade_input.c
 WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int frame, int situation);
-void WorldTrade_Input_Start(WorldTradeInputWork *wk, int type);
-void WorldTrade_Input_Exit(WorldTradeInputWork *wk);
+void WorldTrade_Input_Start(WorldTradeInputWork *work, int type);
+void WorldTrade_Input_Exit(WorldTradeInputWork *work);
 // The value chosen, or -1 while the input runs or -2 when it was cancelled
-u32 WorldTrade_Input_Main(WorldTradeInputWork *wk);
+u32 WorldTrade_Input_Main(WorldTradeInputWork *work);
 
 // worldtrade_mypoke.c
-int WorldTrade_MyPokemon_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_MyPokemon_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_MyPokemon_End(WorldTradeWork *wk, int seq);
+int WorldTrade_MyPokemon_Init(WorldTradeWork *work, int seq);
+int WorldTrade_MyPokemon_Main(WorldTradeWork *work, int seq);
+int WorldTrade_MyPokemon_End(WorldTradeWork *work, int seq);
 // Prints a Pokémon's nickname, gender, species, level and item into seven windows
 void WorldTrade_MyPokemonInfoPrint(MsgData *messageManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
                                    BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print);
@@ -563,54 +563,54 @@ void WorldTrade_PokemonInfoPrint2(MsgData *messageManager, BmpWin **win, u16 *na
 void WorldTrade_TransPokemonGraphic(PartyPkm *pkm);
 
 // worldtrade_partner.c
-int WorldTrade_Partner_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Partner_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Partner_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Partner_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Partner_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Partner_End(WorldTradeWork *work, int seq);
 
 // worldtrade_search.c
-int WorldTrade_Search_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Search_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Search_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Search_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Search_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Search_End(WorldTradeWork *work, int seq);
 
 // worldtrade_status.c
-int WorldTrade_Status_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Status_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Status_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Status_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Status_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Status_End(WorldTradeWork *work, int seq);
 
 // worldtrade_sublcd.c
-void WorldTrade_SubLcdActorAdd(WorldTradeWork *wk);
+void WorldTrade_SubLcdActorAdd(WorldTradeWork *work);
 // Walks the player into the trade room, or out of it
-void WorldTrade_HeroDemo(WorldTradeWork *wk);
-void WorldTrade_ReturnHeroDemo(WorldTradeWork *wk);
+void WorldTrade_HeroDemo(WorldTradeWork *work);
+void WorldTrade_ReturnHeroDemo(WorldTradeWork *work);
 // The person of the lower screen that is touched, of the first count, or -1
 int WorldTrade_SubLcdObjHitCheck(int count);
 // Shows the first count people of the lower screen as the trainers a search found, appearing when appear is set
-void WorldTrade_SubLcdMatchObjAppear(WorldTradeWork *wk, int count, int appear);
+void WorldTrade_SubLcdMatchObjAppear(WorldTradeWork *work, int count, int appear);
 // Hides the people of the lower screen that a search found
-void WorldTrade_SubLcdMatchObjHide(WorldTradeWork *wk);
-void WorldTrade_FreeFieldObjData(WorldTradeWork *wk);
+void WorldTrade_SubLcdMatchObjHide(WorldTradeWork *work);
+void WorldTrade_FreeFieldObjData(WorldTradeWork *work);
 // Puts the partner cursor on a person of the lower screen, offset by y
-void WorldTrade_SetPartnerCursorPosition(WorldTradeWork *wk, int index, int offsetY);
+void WorldTrade_SetPartnerCursorPosition(WorldTradeWork *work, int index, int offsetY);
 // Puts the people back where they stand, or 32 pixels lower
-void WorldTrade_SetPartnerExchangePosition(WorldTradeWork *wk);
-void WorldTrade_SetPartnerExchangePositionIsReturns(WorldTradeWork *wk);
+void WorldTrade_SetPartnerExchangePosition(WorldTradeWork *work);
+void WorldTrade_SetPartnerExchangePositionIsReturns(WorldTradeWork *work);
 
 // worldtrade_title.c
-int WorldTrade_Title_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Title_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Title_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Title_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Title_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Title_End(WorldTradeWork *work, int seq);
 // Sets up the lower screen's BGs, the trade room, with the room's BG moved down by bg1YOffset
-void WorldTrade_SubLcdBgInit(WorldTradeWork *wk, int bg1YOffset, BOOL bg2NoClear);
-void WorldTrade_SubLcdBgExit(WorldTradeWork *wk);
-void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *wk);
-void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *wk);
+void WorldTrade_SubLcdBgInit(WorldTradeWork *work, int bg1YOffset, BOOL bg2NoClear);
+void WorldTrade_SubLcdBgExit(WorldTradeWork *work);
+void WorldTrade_SubLcdBgGraphicSet(WorldTradeWork *work);
+void WorldTrade_SubLcdWindowGraphicSet(WorldTradeWork *work);
 // Shows a text that explains the screen on the lower screen
-void WorldTrade_SubLcdExplainPut(WorldTradeWork *wk, int explain);
+void WorldTrade_SubLcdExplainPut(WorldTradeWork *work, int explain);
 
 // worldtrade_upload.c
-int WorldTrade_Upload_Init(WorldTradeWork *wk, int seq);
-int WorldTrade_Upload_Main(WorldTradeWork *wk, int seq);
-int WorldTrade_Upload_End(WorldTradeWork *wk, int seq);
+int WorldTrade_Upload_Init(WorldTradeWork *work, int seq);
+int WorldTrade_Upload_Main(WorldTradeWork *work, int seq);
+int WorldTrade_Upload_End(WorldTradeWork *work, int seq);
 
 // worldtrade_adapter.c
 void WorldTrade_SetBoxPkmNickname(WordSet *wordSet, u32 index, BoxPkm *pkm);

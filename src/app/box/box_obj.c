@@ -776,66 +776,66 @@ void Box2Obj_MovePartyIconsWithFrame(Box2SysWork *syswk) {
     }
 }
 
-void Box2PokemonFree_Start(Box2PokemonFreeWork *wk) {
+void Box2PokemonFree_Start(Box2PokemonFreeWork *work) {
     CellActorScale scale;
     CellActorPosition center;
 
-    wk->scale = 4096.0f;
-    wk->scaleCount = 0;
-    CellActor_SetAffineMode(wk->cap, NNS_G2D_RND_AFFINE_OVERWRITE_NORMAL);
-    scale.x = wk->scale;
-    scale.y = wk->scale;
-    CellActor_SetScale(wk->cap, &scale);
+    work->scale = 4096.0f;
+    work->scaleCount = 0;
+    CellActor_SetAffineMode(work->cap, NNS_G2D_RND_AFFINE_OVERWRITE_NORMAL);
+    scale.x = work->scale;
+    scale.y = work->scale;
+    CellActor_SetScale(work->cap, &scale);
     center.x = 0;
     center.y = 8;
-    CellActor_SetAffineCenter(wk->cap, &center);
+    CellActor_SetAffineCenter(work->cap, &center);
 }
 
-BOOL Box2PokemonFree_Shrink(Box2PokemonFreeWork *wk) {
+BOOL Box2PokemonFree_Shrink(Box2PokemonFreeWork *work) {
     CellActorScale scale;
 
-    wk->scaleCount++;
-    wk->scale -= 102.0f;
-    if (wk->scaleCount == 40) {
+    work->scaleCount++;
+    work->scale -= 102.0f;
+    if (work->scaleCount == 40) {
         return FALSE;
     }
-    scale.x = wk->scale;
-    scale.y = wk->scale;
-    CellActor_SetScale(wk->cap, &scale);
+    scale.x = work->scale;
+    scale.y = work->scale;
+    CellActor_SetScale(work->cap, &scale);
     return TRUE;
 }
 
-BOOL Box2PokemonFree_Grow(Box2PokemonFreeWork *wk) {
+BOOL Box2PokemonFree_Grow(Box2PokemonFreeWork *work) {
     CellActorScale scale;
 
-    wk->scaleCount -= 2;
-    wk->scale += 102.0f;
-    wk->scale += 102.0f;
-    if (wk->scaleCount == 0) {
+    work->scaleCount -= 2;
+    work->scale += 102.0f;
+    work->scale += 102.0f;
+    if (work->scaleCount == 0) {
         return FALSE;
     }
-    scale.x = wk->scale;
-    scale.y = wk->scale;
-    CellActor_SetScale(wk->cap, &scale);
+    scale.x = work->scale;
+    scale.y = work->scale;
+    CellActor_SetScale(work->cap, &scale);
     return TRUE;
 }
 
-void Box2PokemonFree_End(Box2PokemonFreeWork *wk) {
-    CellActor_SetVisible(wk->cap, FALSE);
-    Box2PokemonFree_ResetActor(wk);
+void Box2PokemonFree_End(Box2PokemonFreeWork *work) {
+    CellActor_SetVisible(work->cap, FALSE);
+    Box2PokemonFree_ResetActor(work);
 }
 
-void Box2PokemonFree_ResetActor(Box2PokemonFreeWork *wk) {
+void Box2PokemonFree_ResetActor(Box2PokemonFreeWork *work) {
     CellActorScale scale;
     CellActorPosition center;
 
     center.x = 0;
     center.y = 0;
-    CellActor_SetAffineCenter(wk->cap, &center);
+    CellActor_SetAffineCenter(work->cap, &center);
     scale.x = FX32_ONE;
     scale.y = FX32_ONE;
-    CellActor_SetScale(wk->cap, &scale);
-    CellActor_SetAffineMode(wk->cap, NNS_G2D_RND_AFFINE_OVERWRITE_NONE);
+    CellActor_SetScale(work->cap, &scale);
+    CellActor_SetAffineMode(work->cap, NNS_G2D_RND_AFFINE_OVERWRITE_NONE);
 }
 
 static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BOOL check) {

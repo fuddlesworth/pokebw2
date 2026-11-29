@@ -41,36 +41,36 @@ enum {
 static void FieldFadeTCB_Callback(TCB *tcb, void *data);
 
 void FieldFadeTCB_Start(GameSystem *gsys, Field *field, u32 type, u32 white, u32 skipWait) {
-    FieldFadeWork *wk;
+    FieldFadeWork *work;
     TCBManager *mgr = Field_GetTCBManager(field);
 
-    wk = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(FieldFadeWork), TRUE, "field_fade.c", 56);
-    GFL_TCBManagerAddTask(mgr, FieldFadeTCB_Callback, wk, 0);
+    work = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(FieldFadeWork), TRUE, "field_fade.c", 56);
+    GFL_TCBManagerAddTask(mgr, FieldFadeTCB_Callback, work, 0);
     Field_SetFadeFlag(field, TRUE);
-    wk->stage = FIELD_FADE_STAGE_START;
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->white = white;
-    wk->skipWait = skipWait;
-    wk->type = type;
+    work->stage = FIELD_FADE_STAGE_START;
+    work->gsys = gsys;
+    work->field = field;
+    work->white = white;
+    work->skipWait = skipWait;
+    work->type = type;
 }
 
 static void FieldFadeTCB_Callback(TCB *tcb, void *data) {
-    FieldFadeWork *wk = data;
+    FieldFadeWork *work = data;
 
-    switch (wk->stage) {
+    switch (work->stage) {
     case FIELD_FADE_STAGE_START: {
         s32 speed;
         s32 start;
         s32 end;
         u32 mode;
 
-        if (wk->type <= FIELD_FADE_TYPE_OUT_QUICK) {
+        if (work->type <= FIELD_FADE_TYPE_OUT_QUICK) {
             speed = -1;
         } else {
             speed = 4;
         }
-        if (wk->type == FIELD_FADE_TYPE_IN_QUICK || wk->type == FIELD_FADE_TYPE_IN) {
+        if (work->type == FIELD_FADE_TYPE_IN_QUICK || work->type == FIELD_FADE_TYPE_IN) {
             u32 enabled;
 
             start = 16;
@@ -78,33 +78,33 @@ static void FieldFadeTCB_Callback(TCB *tcb, void *data) {
             enabled = GFL_BGSystemGetEnabledBGsA();
             FieldG2D_SetLCDConfig();
             GFL_BGSystemSetEnabledBGsA(enabled);
-            FieldG2D_Prepare3DSurface(wk->field);
+            FieldG2D_Prepare3DSurface(work->field);
         } else {
             start = 0;
             end = 16;
         }
-        if (wk->white == FALSE) {
+        if (work->white == FALSE) {
             mode = FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK;
         } else {
             mode = FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE;
         }
         GFL_FadeSet(mode, start, end, speed);
-        wk->stage++;
+        work->stage++;
         break;
     }
     case FIELD_FADE_STAGE_WAIT: {
         BOOL done = FALSE;
 
-        if (wk->skipWait == TRUE) {
+        if (work->skipWait == TRUE) {
             done = TRUE;
         }
         if (!GFL_FadeIsRunning()) {
             done = TRUE;
         }
         if (done) {
-            Field_SetFadeFlag(wk->field, FALSE);
+            Field_SetFadeFlag(work->field, FALSE);
             GFL_TCBRemove(tcb);
-            GFL_HeapFree(wk);
+            GFL_HeapFree(work);
         }
         break;
     }
@@ -137,63 +137,63 @@ static GameEventReturnCode EventQuicksandArrive_RunMoveAnim(GameEvent *event, u3
 
 GameEvent *EventQuicksandArrive_Create(GameEvent *parent, GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventQuicksandArrive_Callback, 0x68);
-    FallEventWork *wk = GameEvent_GetData(event);
+    FallEventWork *work = GameEvent_GetData(event);
 
-    wk->field = field;
-    wk->gsys = gsys;
+    work->field = field;
+    work->gsys = gsys;
     return event;
 }
 
 GameEvent *EventQuicksandArrive_CreateSpinZoom(GameEvent *parent, GameSystem *gsys, Field *field, BOOL seasonChanged,
                                                u32 previousSeason, u32 nextSeason) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventQuicksandArrive_RunSpinZoom, 0x68);
-    SpinEventWork *wk = GameEvent_GetData(event);
+    SpinEventWork *work = GameEvent_GetData(event);
 
-    wk->field = field;
-    wk->gsys = gsys;
-    wk->hasWarp = seasonChanged;
-    wk->warpA = previousSeason;
-    wk->warpB = nextSeason;
+    work->field = field;
+    work->gsys = gsys;
+    work->hasWarp = seasonChanged;
+    work->warpA = previousSeason;
+    work->warpB = nextSeason;
     return event;
 }
 
 GameEvent *EventQuicksandArrive_CreateSpinZoomAlt(GameEvent *parent, GameSystem *gsys, Field *field, BOOL seasonChanged,
                                                   u32 previousSeason, u32 nextSeason) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventQuicksandArrive_RunSpinZoomAlt, 0x68);
-    SpinEventWork *wk = GameEvent_GetData(event);
+    SpinEventWork *work = GameEvent_GetData(event);
 
-    wk->field = field;
-    wk->gsys = gsys;
-    wk->hasWarp = seasonChanged;
-    wk->warpA = previousSeason;
-    wk->warpB = nextSeason;
+    work->field = field;
+    work->gsys = gsys;
+    work->hasWarp = seasonChanged;
+    work->warpA = previousSeason;
+    work->warpB = nextSeason;
     return event;
 }
 
 GameEvent *EventQuicksandArrive_CreateSpinZoomSmoke(GameEvent *parent, GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventQuicksandArrive_RunSpinZoomSmoke, 0x68);
-    SpinEventWork *wk = GameEvent_GetData(event);
+    SpinEventWork *work = GameEvent_GetData(event);
 
-    wk->field = field;
-    wk->gsys = gsys;
+    work->field = field;
+    work->gsys = gsys;
     return event;
 }
 
 GameEvent *EventPlayerSpinDown_Create(GameEvent *parent, GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventPlayerSpinDown_Callback, 0x68);
-    FallEventWork *wk = GameEvent_GetData(event);
+    FallEventWork *work = GameEvent_GetData(event);
 
-    wk->field = field;
-    wk->gsys = gsys;
+    work->field = field;
+    work->gsys = gsys;
     return event;
 }
 
 GameEvent *EventQuicksandArrive_CreateMoveAnim(GameEvent *parent, GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventQuicksandArrive_RunMoveAnim, 0x68);
-    FallEventWork *wk = GameEvent_GetData(event);
+    FallEventWork *work = GameEvent_GetData(event);
 
-    wk->field = field;
-    wk->gsys = gsys;
+    work->field = field;
+    work->gsys = gsys;
     return event;
 }
 
@@ -207,36 +207,36 @@ enum {
 };
 
 static GameEventReturnCode EventQuicksandArrive_Callback(GameEvent *event, u32 *state, void *data) {
-    FallEventWork *wk = data;
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
+    FallEventWork *work = data;
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
 
     switch (*state) {
     case PLAYER_ANIM_START:
-        wk->transformType = FieldCamera_GetTransformType(camera);
+        work->transformType = FieldCamera_GetTransformType(camera);
         FieldCamera_ChangeTransformType(camera, 0);
         {
             VecFx32 offset = { 0, FX32_CONST(250), 0 };
             FieldActor *actor;
             FieldTask *task;
 
-            actor = FieldPlayer_GetActor(Field_GetPlayer(wk->field));
+            actor = FieldPlayer_GetActor(Field_GetPlayer(work->field));
             SetActorWPositionOffset(actor, &offset);
             FieldActor_SetActionCommand(actor, ACTION_COMMAND_FACE + DIR_DOWN);
-            GameEvent_ChainNext(
-                event, CallFieldMapEntranceInTransition(wk->gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 1, 1, 0, 0));
-            actor = FieldPlayer_GetActor(Field_GetPlayer(wk->field));
-            task = FieldActorFallTask_Create(wk->field, actor, 0x28, 0xfa);
-            FieldTaskManager_AddTask(Field_GetTaskManager(wk->field), task, 0);
+            GameEvent_ChainNext(event, CallFieldMapEntranceInTransition(work->gsys, work->field,
+                                                                        FIELD_TRANSITION_FADE_BLACK, 1, 1, 0, 0));
+            actor = FieldPlayer_GetActor(Field_GetPlayer(work->field));
+            task = FieldActorFallTask_Create(work->field, actor, 0x28, 0xfa);
+            FieldTaskManager_AddTask(Field_GetTaskManager(work->field), task, 0);
         }
         (*state)++;
         break;
     case PLAYER_ANIM_WAIT:
-        if (FieldTaskManager_IsIdle(Field_GetTaskManager(wk->field))) {
+        if (FieldTaskManager_IsIdle(Field_GetTaskManager(work->field))) {
             (*state)++;
         }
         break;
     case PLAYER_ANIM_RESTORE_CAMERA:
-        FieldCamera_ChangeTransformType(camera, wk->transformType);
+        FieldCamera_ChangeTransformType(camera, work->transformType);
         (*state)++;
         break;
     case PLAYER_ANIM_END:
@@ -245,10 +245,10 @@ static GameEventReturnCode EventQuicksandArrive_Callback(GameEvent *event, u32 *
     return GAMEEVENT_CONTINUE;
 }
 
-static void EventQuicksandArrive_StartPlayerSpin(SpinEventWork *wk);
-static void EventQuicksandArrive_StartZoomOut(SpinEventWork *wk);
-static GameEvent *EventQuicksandArrive_CreateFadeIn(SpinEventWork *wk);
-static void EventQuicksandArrive_EndZoomOut(SpinEventWork *wk);
+static void EventQuicksandArrive_StartPlayerSpin(SpinEventWork *work);
+static void EventQuicksandArrive_StartZoomOut(SpinEventWork *work);
+static GameEvent *EventQuicksandArrive_CreateFadeIn(SpinEventWork *work);
+static void EventQuicksandArrive_EndZoomOut(SpinEventWork *work);
 
 // The steps of the quicksand arrival's spins: finish the camera's delay and wait for it, start the player's spin and
 // the camera's zoom out (the season banner's callback starts them when the season changes), chain the fade in, wait
@@ -263,8 +263,8 @@ enum {
 };
 
 static GameEventReturnCode EventQuicksandArrive_RunSpinZoom(GameEvent *event, u32 *state, void *data) {
-    SpinEventWork *wk = data;
-    Field *field = wk->field;
+    SpinEventWork *work = data;
+    Field *field = work->field;
     FieldCamera *camera = Field_GetCameraSystem(field);
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
 
@@ -279,14 +279,14 @@ static GameEventReturnCode EventQuicksandArrive_RunSpinZoom(GameEvent *event, u3
         }
         break;
     case SPIN_ZOOM_START:
-        if (wk->hasWarp == 0) {
-            EventQuicksandArrive_StartPlayerSpin(wk);
-            EventQuicksandArrive_StartZoomOut(wk);
+        if (work->hasWarp == 0) {
+            EventQuicksandArrive_StartPlayerSpin(work);
+            EventQuicksandArrive_StartZoomOut(work);
         }
         (*state)++;
         break;
     case SPIN_ZOOM_FADE_IN:
-        GameEvent_ChainNext(event, EventQuicksandArrive_CreateFadeIn(wk));
+        GameEvent_ChainNext(event, EventQuicksandArrive_CreateFadeIn(work));
         (*state)++;
         break;
     case SPIN_ZOOM_WAIT:
@@ -295,69 +295,69 @@ static GameEventReturnCode EventQuicksandArrive_RunSpinZoom(GameEvent *event, u3
         }
         break;
     case SPIN_ZOOM_END:
-        EventQuicksandArrive_EndZoomOut(wk);
+        EventQuicksandArrive_EndZoomOut(work);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static void EventQuicksandArrive_StartZoomOut(SpinEventWork *wk) {
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
-    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(wk->field);
+static void EventQuicksandArrive_StartZoomOut(SpinEventWork *work) {
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
+    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(work->field);
 
-    wk->anim.frames = 0x3c;
-    wk->anim.releaseBind = TRUE;
-    wk->anim.disableBoundary = TRUE;
-    wk->controller = controller;
-    FieldCameraAnimationController_SetAnimation(controller, &wk->anim);
-    FieldCameraAnimationController_PrepareCamera(wk->controller);
-    FieldCamera_GetAnimationCoords(camera, &wk->anim.dst);
-    wk->anim.src = wk->anim.dst;
-    wk->anim.src.distance -= FX32_CONST(100);
-    FieldCameraAnimationController_CommitSrcCoords(wk->controller);
-    FieldCameraAnimationController_StartAnimation(wk->controller);
+    work->anim.frames = 0x3c;
+    work->anim.releaseBind = TRUE;
+    work->anim.disableBoundary = TRUE;
+    work->controller = controller;
+    FieldCameraAnimationController_SetAnimation(controller, &work->anim);
+    FieldCameraAnimationController_PrepareCamera(work->controller);
+    FieldCamera_GetAnimationCoords(camera, &work->anim.dst);
+    work->anim.src = work->anim.dst;
+    work->anim.src.distance -= FX32_CONST(100);
+    FieldCameraAnimationController_CommitSrcCoords(work->controller);
+    FieldCameraAnimationController_StartAnimation(work->controller);
 }
 
-static void EventQuicksandArrive_EndZoomOut(SpinEventWork *wk) {
-    FieldCameraAnimationController_FinishCamera(wk->controller);
-    FieldCameraAnimationController_FreeAnimation(wk->controller);
+static void EventQuicksandArrive_EndZoomOut(SpinEventWork *work) {
+    FieldCameraAnimationController_FinishCamera(work->controller);
+    FieldCameraAnimationController_FreeAnimation(work->controller);
 }
 
-static void EventQuicksandArrive_StartPlayerSpin(SpinEventWork *wk) {
-    FieldTaskManager *taskManager = Field_GetTaskManager(wk->field);
-    FieldTask *task = FieldActorSpinTask_CreatePlayerDeaccel(wk->field, 0x3c, 8, 1);
+static void EventQuicksandArrive_StartPlayerSpin(SpinEventWork *work) {
+    FieldTaskManager *taskManager = Field_GetTaskManager(work->field);
+    FieldTask *task = FieldActorSpinTask_CreatePlayerDeaccel(work->field, 0x3c, 8, 1);
 
     FieldTaskManager_AddTask(taskManager, task, 0);
 }
 
 static void EventQuicksandArrive_OnScoreboardEnd(void *data);
 
-static GameEvent *EventQuicksandArrive_CreateFadeIn(SpinEventWork *wk) {
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+static GameEvent *EventQuicksandArrive_CreateFadeIn(SpinEventWork *work) {
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
-    if (wk->hasWarp != 0) {
-        return EventGameTransition_CreateSeasonFadeInEventWithCallback(gsys, field, wk->warpA, wk->warpB,
-                                                                       EventQuicksandArrive_OnScoreboardEnd, wk);
+    if (work->hasWarp != 0) {
+        return EventGameTransition_CreateSeasonFadeInEventWithCallback(gsys, field, work->warpA, work->warpB,
+                                                                       EventQuicksandArrive_OnScoreboardEnd, work);
     }
     return CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_FADE_WHITE, 1, 1, 0, 0);
 }
 
 static void EventQuicksandArrive_OnScoreboardEnd(void *data) {
-    SpinEventWork *wk = data;
+    SpinEventWork *work = data;
 
-    EventQuicksandArrive_StartPlayerSpin(wk);
-    EventQuicksandArrive_StartZoomOut(wk);
+    EventQuicksandArrive_StartPlayerSpin(work);
+    EventQuicksandArrive_StartZoomOut(work);
 }
 
-static void EventQuicksandArrive_StartZoomOutAlt(SpinEventWork *wk);
-static GameEvent *EventQuicksandArrive_CreateFadeInAlt(SpinEventWork *wk);
-static void EventQuicksandArrive_EndZoomOutAlt(SpinEventWork *wk);
-static void EventQuicksandArrive_StartPlayerSpinAlt(SpinEventWork *wk);
+static void EventQuicksandArrive_StartZoomOutAlt(SpinEventWork *work);
+static GameEvent *EventQuicksandArrive_CreateFadeInAlt(SpinEventWork *work);
+static void EventQuicksandArrive_EndZoomOutAlt(SpinEventWork *work);
+static void EventQuicksandArrive_StartPlayerSpinAlt(SpinEventWork *work);
 
 static GameEventReturnCode EventQuicksandArrive_RunSpinZoomAlt(GameEvent *event, u32 *state, void *data) {
-    SpinEventWork *wk = data;
-    Field *field = wk->field;
+    SpinEventWork *work = data;
+    Field *field = work->field;
     FieldCamera *camera = Field_GetCameraSystem(field);
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
 
@@ -372,14 +372,14 @@ static GameEventReturnCode EventQuicksandArrive_RunSpinZoomAlt(GameEvent *event,
         }
         break;
     case SPIN_ZOOM_START:
-        if (wk->hasWarp == 0) {
-            EventQuicksandArrive_StartPlayerSpinAlt(wk);
-            EventQuicksandArrive_StartZoomOutAlt(wk);
+        if (work->hasWarp == 0) {
+            EventQuicksandArrive_StartPlayerSpinAlt(work);
+            EventQuicksandArrive_StartZoomOutAlt(work);
         }
         (*state)++;
         break;
     case SPIN_ZOOM_FADE_IN:
-        GameEvent_ChainNext(event, EventQuicksandArrive_CreateFadeInAlt(wk));
+        GameEvent_ChainNext(event, EventQuicksandArrive_CreateFadeInAlt(work));
         (*state)++;
         break;
     case SPIN_ZOOM_WAIT:
@@ -388,65 +388,65 @@ static GameEventReturnCode EventQuicksandArrive_RunSpinZoomAlt(GameEvent *event,
         }
         break;
     case SPIN_ZOOM_END:
-        EventQuicksandArrive_EndZoomOutAlt(wk);
+        EventQuicksandArrive_EndZoomOutAlt(work);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static void EventQuicksandArrive_StartZoomOutAlt(SpinEventWork *wk) {
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
-    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(wk->field);
+static void EventQuicksandArrive_StartZoomOutAlt(SpinEventWork *work) {
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
+    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(work->field);
 
-    wk->anim.frames = 0x3c;
-    wk->anim.releaseBind = TRUE;
-    wk->anim.disableBoundary = TRUE;
-    wk->controller = controller;
-    FieldCameraAnimationController_SetAnimation(controller, &wk->anim);
-    FieldCameraAnimationController_PrepareCamera(wk->controller);
-    FieldCamera_GetAnimationCoords(camera, &wk->anim.dst);
-    wk->anim.src = wk->anim.dst;
-    wk->anim.src.distance -= FX32_CONST(100);
-    FieldCameraAnimationController_CommitSrcCoords(wk->controller);
-    FieldCameraAnimationController_StartAnimation(wk->controller);
+    work->anim.frames = 0x3c;
+    work->anim.releaseBind = TRUE;
+    work->anim.disableBoundary = TRUE;
+    work->controller = controller;
+    FieldCameraAnimationController_SetAnimation(controller, &work->anim);
+    FieldCameraAnimationController_PrepareCamera(work->controller);
+    FieldCamera_GetAnimationCoords(camera, &work->anim.dst);
+    work->anim.src = work->anim.dst;
+    work->anim.src.distance -= FX32_CONST(100);
+    FieldCameraAnimationController_CommitSrcCoords(work->controller);
+    FieldCameraAnimationController_StartAnimation(work->controller);
 }
 
-static void EventQuicksandArrive_EndZoomOutAlt(SpinEventWork *wk) {
-    FieldCameraAnimationController_FinishCamera(wk->controller);
-    FieldCameraAnimationController_FreeAnimation(wk->controller);
+static void EventQuicksandArrive_EndZoomOutAlt(SpinEventWork *work) {
+    FieldCameraAnimationController_FinishCamera(work->controller);
+    FieldCameraAnimationController_FreeAnimation(work->controller);
 }
 
-static void EventQuicksandArrive_StartPlayerSpinAlt(SpinEventWork *wk) {
-    FieldTaskManager *taskManager = Field_GetTaskManager(wk->field);
-    FieldTask *task = FieldActorSpinTask_CreatePlayerDeaccel(wk->field, 0x3c, 8, 1);
+static void EventQuicksandArrive_StartPlayerSpinAlt(SpinEventWork *work) {
+    FieldTaskManager *taskManager = Field_GetTaskManager(work->field);
+    FieldTask *task = FieldActorSpinTask_CreatePlayerDeaccel(work->field, 0x3c, 8, 1);
 
     FieldTaskManager_AddTask(taskManager, task, 0);
 }
 
 static void EventQuicksandArrive_OnScoreboardEndAlt(void *data);
 
-static GameEvent *EventQuicksandArrive_CreateFadeInAlt(SpinEventWork *wk) {
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+static GameEvent *EventQuicksandArrive_CreateFadeInAlt(SpinEventWork *work) {
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
-    if (wk->hasWarp != 0) {
-        return EventGameTransition_CreateSeasonFadeInEventWithCallback(gsys, field, wk->warpA, wk->warpB,
-                                                                       EventQuicksandArrive_OnScoreboardEndAlt, wk);
+    if (work->hasWarp != 0) {
+        return EventGameTransition_CreateSeasonFadeInEventWithCallback(gsys, field, work->warpA, work->warpB,
+                                                                       EventQuicksandArrive_OnScoreboardEndAlt, work);
     }
     return CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_FADE_WHITE, 1, 1, 0, 0);
 }
 
 static void EventQuicksandArrive_OnScoreboardEndAlt(void *data) {
-    SpinEventWork *wk = data;
+    SpinEventWork *work = data;
 
-    EventQuicksandArrive_StartPlayerSpinAlt(wk);
-    EventQuicksandArrive_StartZoomOutAlt(wk);
+    EventQuicksandArrive_StartPlayerSpinAlt(work);
+    EventQuicksandArrive_StartZoomOutAlt(work);
 }
 
 static GameEventReturnCode EventQuicksandArrive_RunSpinZoomSmoke(GameEvent *event, u32 *state, void *data) {
-    SpinEventWork *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+    SpinEventWork *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
     FieldCamera *camera = Field_GetCameraSystem(field);
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
 
@@ -465,17 +465,17 @@ static GameEventReturnCode EventQuicksandArrive_RunSpinZoomSmoke(GameEvent *even
 
         FieldTaskManager_AddTask(taskManager, FieldActorSpinTask_CreatePlayerDeaccel(field, 0x3c, 8, 1), 0);
         controller = Field_CreateCameraAnimationController(field);
-        wk->anim.frames = 0x3c;
-        wk->anim.releaseBind = TRUE;
-        wk->anim.disableBoundary = TRUE;
-        wk->controller = controller;
-        FieldCameraAnimationController_SetAnimation(controller, &wk->anim);
-        FieldCameraAnimationController_PrepareCamera(wk->controller);
-        FieldCamera_GetAnimationCoords(camera, &wk->anim.dst);
-        wk->anim.src = wk->anim.dst;
-        wk->anim.src.distance -= FX32_CONST(100);
-        FieldCameraAnimationController_CommitSrcCoords(wk->controller);
-        FieldCameraAnimationController_StartAnimation(wk->controller);
+        work->anim.frames = 0x3c;
+        work->anim.releaseBind = TRUE;
+        work->anim.disableBoundary = TRUE;
+        work->controller = controller;
+        FieldCameraAnimationController_SetAnimation(controller, &work->anim);
+        FieldCameraAnimationController_PrepareCamera(work->controller);
+        FieldCamera_GetAnimationCoords(camera, &work->anim.dst);
+        work->anim.src = work->anim.dst;
+        work->anim.src.distance -= FX32_CONST(100);
+        FieldCameraAnimationController_CommitSrcCoords(work->controller);
+        FieldCameraAnimationController_StartAnimation(work->controller);
         (*state)++;
         break;
     }
@@ -491,8 +491,8 @@ static GameEventReturnCode EventQuicksandArrive_RunSpinZoomSmoke(GameEvent *even
         }
         break;
     case SPIN_ZOOM_END:
-        FieldCameraAnimationController_FinishCamera(wk->controller);
-        FieldCameraAnimationController_FreeAnimation(wk->controller);
+        FieldCameraAnimationController_FinishCamera(work->controller);
+        FieldCameraAnimationController_FreeAnimation(work->controller);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -509,13 +509,13 @@ enum {
 };
 
 static GameEventReturnCode EventPlayerSpinDown_Callback(GameEvent *event, u32 *state, void *data) {
-    FallEventWork *wk = data;
-    Field *field = wk->field;
+    FallEventWork *work = data;
+    Field *field = work->field;
     FieldCamera *camera = Field_GetCameraSystem(field);
 
     switch (*state) {
     case SPIN_DOWN_START:
-        wk->transformType = FieldCamera_GetTransformType(camera);
+        work->transformType = FieldCamera_GetTransformType(camera);
         FieldCamera_ChangeTransformType(camera, 0);
         {
             VecFx32 offset;
@@ -526,8 +526,8 @@ static GameEventReturnCode EventPlayerSpinDown_Callback(GameEvent *event, u32 *s
             offset.z = 0;
             SetActorWPositionOffset(actor, &offset);
         }
-        GameEvent_ChainNext(event,
-                            CallFieldMapEntranceInTransition(wk->gsys, field, FIELD_TRANSITION_FADE_BLACK, 1, 1, 0, 0));
+        GameEvent_ChainNext(
+            event, CallFieldMapEntranceInTransition(work->gsys, field, FIELD_TRANSITION_FADE_BLACK, 1, 1, 0, 0));
         {
             VecFx32 move;
             FieldTask *spin;
@@ -551,12 +551,12 @@ static GameEventReturnCode EventPlayerSpinDown_Callback(GameEvent *event, u32 *s
         }
         break;
     case SPIN_DOWN_LAND:
-        FieldEffectDust_Start(FieldPlayer_GetActor(Field_GetPlayer(field)), Field_GetFieldEffects(wk->field));
+        FieldEffectDust_Start(FieldPlayer_GetActor(Field_GetPlayer(field)), Field_GetFieldEffects(work->field));
         GFL_SoundSEPlay(SEQ_SE_FLD_10);
         (*state)++;
         break;
     case SPIN_DOWN_RESTORE_CAMERA:
-        FieldCamera_ChangeTransformType(camera, wk->transformType);
+        FieldCamera_ChangeTransformType(camera, work->transformType);
         (*state)++;
         break;
     case SPIN_DOWN_END:
@@ -566,17 +566,17 @@ static GameEventReturnCode EventPlayerSpinDown_Callback(GameEvent *event, u32 *s
 }
 
 static GameEventReturnCode EventQuicksandArrive_RunMoveAnim(GameEvent *event, u32 *state, void *data) {
-    FallEventWork *wk = data;
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
-    FieldActor *actor = FieldPlayer_GetActor(Field_GetPlayer(wk->field));
+    FallEventWork *work = data;
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
+    FieldActor *actor = FieldPlayer_GetActor(Field_GetPlayer(work->field));
 
     switch (*state) {
     case PLAYER_ANIM_START:
-        wk->transformType = FieldCamera_GetTransformType(camera);
+        work->transformType = FieldCamera_GetTransformType(camera);
         FieldCamera_ChangeTransformType(camera, 0);
         FieldActor_SetActionCommand(actor, 0x44);
         GameEvent_ChainNext(
-            event, CallFieldMapEntranceInTransition(wk->gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 1, 1, 0, 0));
+            event, CallFieldMapEntranceInTransition(work->gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 1, 1, 0, 0));
         (*state)++;
         break;
     case PLAYER_ANIM_WAIT:
@@ -586,7 +586,7 @@ static GameEventReturnCode EventQuicksandArrive_RunMoveAnim(GameEvent *event, u3
         }
         break;
     case PLAYER_ANIM_RESTORE_CAMERA:
-        FieldCamera_ChangeTransformType(camera, wk->transformType);
+        FieldCamera_ChangeTransformType(camera, work->transformType);
         (*state)++;
         break;
     case PLAYER_ANIM_END:
@@ -617,58 +617,58 @@ static GameEventReturnCode EventDig_RunRisingSpin(GameEvent *event, u32 *state, 
 
 GameEvent *EventQuicksandDrawIn_Create(GameEvent *parent, GameSystem *gsys, Field *field, const VecFx32 *pos) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventQuicksandDrawIn_Callback, 0x7c);
-    EffectEventWork *wk = GameEvent_GetData(event);
+    EffectEventWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->frame = 0;
-    wk->propHandle = NULL;
-    VEC_Set(&wk->pos, pos->x, pos->y, pos->z);
+    work->gsys = gsys;
+    work->field = field;
+    work->frame = 0;
+    work->propHandle = NULL;
+    VEC_Set(&work->pos, pos->x, pos->y, pos->z);
     return event;
 }
 
 GameEvent *EventEscapeRope_Create(GameEvent *parent, GameSystem *gsys, Field *field, BOOL seasonChanged) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventEscapeRope_Callback, 0x7c);
-    EffectEventWork *wk = GameEvent_GetData(event);
+    EffectEventWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->frame = 0;
-    wk->timer = 0;
-    wk->seasonChanged = seasonChanged;
+    work->gsys = gsys;
+    work->field = field;
+    work->frame = 0;
+    work->timer = 0;
+    work->seasonChanged = seasonChanged;
     return event;
 }
 
 GameEvent *EventDig_Create(GameEvent *parent, GameSystem *gsys, Field *field, BOOL seasonChanged) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventDig_Callback, 0x7c);
-    EffectEventWork *wk = GameEvent_GetData(event);
+    EffectEventWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->frame = 0;
-    wk->timer = 0;
-    wk->seasonChanged = seasonChanged;
+    work->gsys = gsys;
+    work->field = field;
+    work->frame = 0;
+    work->timer = 0;
+    work->seasonChanged = seasonChanged;
     return event;
 }
 
 GameEvent *EventTeleportEffect_Create(GameEvent *parent, GameSystem *gsys, Field *field, BOOL teleport) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventTeleportEffect_Callback, 0x7c);
-    EffectEventWork *wk = GameEvent_GetData(event);
+    EffectEventWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->frame = 0;
-    wk->teleportFlag = teleport;
+    work->gsys = gsys;
+    work->field = field;
+    work->frame = 0;
+    work->teleportFlag = teleport;
     return event;
 }
 
 GameEvent *EventDig_CreateRisingSpin(GameEvent *parent, GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, parent, EventDig_RunRisingSpin, 0x7c);
-    EffectEventWork *wk = GameEvent_GetData(event);
+    EffectEventWork *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->frame = 0;
+    work->gsys = gsys;
+    work->field = field;
+    work->frame = 0;
     return event;
 }
 
@@ -685,15 +685,15 @@ enum {
 };
 
 static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *state, void *data) {
-    EffectEventWork *wk = data;
-    FieldPlayer *player = Field_GetPlayer(wk->field);
+    EffectEventWork *work = data;
+    FieldPlayer *player = Field_GetPlayer(work->field);
     FieldActor *actor = FieldPlayer_GetActor(player);
-    FieldEffects *effects = Field_GetFieldEffects(wk->field);
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
+    FieldEffects *effects = Field_GetFieldEffects(work->field);
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
 
     switch (*state) {
     case QUICKSAND_DRAW_IN_START:
-        wk->transformType = FieldCamera_GetTransformType(camera);
+        work->transformType = FieldCamera_GetTransformType(camera);
         FieldCamera_ChangeTransformType(camera, 0);
         *state = QUICKSAND_DRAW_IN_FIND_PROP;
         break;
@@ -704,17 +704,17 @@ static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *
         u32 count;
 
         GFL_SEPlayKeepVol(SEQ_SE_FLD_15, GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_15));
-        propSystem = FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(wk->field));
-        bounds.minX = wk->pos.x - FX32_CONST(32);
-        bounds.maxX = wk->pos.x + FX32_CONST(32);
-        bounds.minZ = wk->pos.z - FX32_CONST(32);
-        bounds.maxZ = wk->pos.z + FX32_CONST(32);
+        propSystem = FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(work->field));
+        bounds.minX = work->pos.x - FX32_CONST(32);
+        bounds.maxX = work->pos.x + FX32_CONST(32);
+        bounds.minZ = work->pos.z - FX32_CONST(32);
+        bounds.maxZ = work->pos.z + FX32_CONST(32);
         props = FieldPropSystem_FindPropsInArea(propSystem, &bounds, 2, &count);
         if (*props != NULL) {
-            wk->propHandle = FieldPropSystem_CreateHandleFromExisting(propSystem, *props);
-            FieldPropHandle_CallAnimCommand(wk->propHandle, 0, 0);
+            work->propHandle = FieldPropSystem_CreateHandleFromExisting(propSystem, *props);
+            FieldPropHandle_CallAnimCommand(work->propHandle, 0, 0);
         } else {
-            wk->propHandle = NULL;
+            work->propHandle = NULL;
         }
         GFL_HeapFree(props);
         *state = QUICKSAND_DRAW_IN_CHECK_DISTANCE;
@@ -727,8 +727,8 @@ static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *
         s32 duration;
 
         FieldPlayer_GetWPosition(player, &playerPosition);
-        dx = (playerPosition.x >> 12) / 16 - (wk->pos.x >> 12) / 16;
-        dz = (playerPosition.z >> 12) / 16 - (wk->pos.z >> 12) / 16;
+        dx = (playerPosition.x >> 12) / 16 - (work->pos.x >> 12) / 16;
+        dz = (playerPosition.z >> 12) / 16 - (work->pos.z >> 12) / 16;
         if (dx < 0) {
             dx = -dx;
         }
@@ -743,21 +743,21 @@ static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *
             duration = 0x78;
         }
         if (duration > 0) {
-            FieldTask *task = FieldPlayerMoveTask_Create(wk->field, duration, &wk->pos);
+            FieldTask *task = FieldPlayerMoveTask_Create(work->field, duration, &work->pos);
 
-            FieldTaskManager_AddTask(Field_GetTaskManager(wk->field), task, 0);
+            FieldTaskManager_AddTask(Field_GetTaskManager(work->field), task, 0);
             *state = QUICKSAND_DRAW_IN_PULL;
         } else {
             *state = QUICKSAND_DRAW_IN_SINK;
         }
-        wk->frame = 0;
+        work->frame = 0;
         break;
     }
     case QUICKSAND_DRAW_IN_PULL: {
         u32 keys;
 
-        if (wk->propHandle != NULL && FieldPropHandle_IsAnimIdle(wk->propHandle, 0)) {
-            FieldPropHandle_CallAnimCommand(wk->propHandle, 0, 0);
+        if (work->propHandle != NULL && FieldPropHandle_IsAnimIdle(work->propHandle, 0)) {
+            FieldPropHandle_CallAnimCommand(work->propHandle, 0, 0);
         }
         keys = GCTX_HIDGetHeldKeys();
         if (keys & PAD_KEY_UP) {
@@ -772,10 +772,10 @@ static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *
         if (keys & PAD_KEY_RIGHT) {
             FieldActor_SetActionCommand(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_RIGHT);
         }
-        if (wk->frame++ % 10 == 0) {
+        if (work->frame++ % 10 == 0) {
             FieldEffectDust_Start(actor, effects);
         }
-        if (FieldTaskManager_IsIdle(Field_GetTaskManager(wk->field))) {
+        if (FieldTaskManager_IsIdle(Field_GetTaskManager(work->field))) {
             *state = QUICKSAND_DRAW_IN_SINK;
         }
         break;
@@ -793,43 +793,43 @@ static GameEventReturnCode EventQuicksandDrawIn_Callback(GameEvent *event, u32 *
         move.x = 0;
         move.y = FX32_CONST(-30);
         move.z = 0;
-        moveTask = FieldActorMoveTask_CreatePlayer(wk->field, 0x22, &move);
-        spin = FieldActorSpinTask_CreatePlayer(wk->field, 0x22, 5);
-        zoom = FieldCameraMoveTaskZoom_Create(wk->field, 0x1e, FX32_CONST(180));
-        fade = FieldFadeTask_Create(wk->field, FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
-        taskManager = Field_GetTaskManager(wk->field);
+        moveTask = FieldActorMoveTask_CreatePlayer(work->field, 0x22, &move);
+        spin = FieldActorSpinTask_CreatePlayer(work->field, 0x22, 5);
+        zoom = FieldCameraMoveTaskZoom_Create(work->field, 0x1e, FX32_CONST(180));
+        fade = FieldFadeTask_Create(work->field, FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
+        taskManager = Field_GetTaskManager(work->field);
         FieldTaskManager_AddTask(taskManager, moveTask, 0);
         FieldTaskManager_AddTask(taskManager, spin, 0);
         FieldTaskManager_AddTask(taskManager, zoom, 0);
         FieldTaskManager_AddTask(taskManager, fade, zoom);
-        wk->frame = 0;
+        work->frame = 0;
         *state = QUICKSAND_DRAW_IN_WAIT;
         break;
     }
     case QUICKSAND_DRAW_IN_WAIT:
-        if (FieldTaskManager_IsIdle(Field_GetTaskManager(wk->field))) {
+        if (FieldTaskManager_IsIdle(Field_GetTaskManager(work->field))) {
             *state = QUICKSAND_DRAW_IN_END;
         }
         break;
     case QUICKSAND_DRAW_IN_END:
         GFL_SoundPlayerStop(GFL_SoundSequenceGetPlayerIndex(SEQ_SE_FLD_15));
-        FieldCamera_ChangeTransformType(camera, wk->transformType);
-        if (wk->propHandle != NULL) {
-            FieldPropHandle_Free(wk->propHandle);
+        FieldCamera_ChangeTransformType(camera, work->transformType);
+        if (work->propHandle != NULL) {
+            FieldPropHandle_Free(work->propHandle);
         }
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static void EventEscapeRope_StartSpinTasks(EffectEventWork *wk);
-static void EventEscapeRope_StartCameraAnimation(EffectEventWork *wk);
-static void EventEscapeRope_FreeCameraAnimation(EffectEventWork *wk);
-static GameEvent *EventEscapeRope_CreateExitTransition(EffectEventWork *wk);
-static void EventDig_StartEffectTasks(EffectEventWork *wk);
-static void EventDig_StartCameraAnimation(EffectEventWork *wk);
-static void EventDig_FreeCameraAnimation(EffectEventWork *wk);
-static GameEvent *EventDig_CreateExitTransition(EffectEventWork *wk);
+static void EventEscapeRope_StartSpinTasks(EffectEventWork *work);
+static void EventEscapeRope_StartCameraAnimation(EffectEventWork *work);
+static void EventEscapeRope_FreeCameraAnimation(EffectEventWork *work);
+static GameEvent *EventEscapeRope_CreateExitTransition(EffectEventWork *work);
+static void EventDig_StartEffectTasks(EffectEventWork *work);
+static void EventDig_StartCameraAnimation(EffectEventWork *work);
+static void EventDig_FreeCameraAnimation(EffectEventWork *work);
+static GameEvent *EventDig_CreateExitTransition(EffectEventWork *work);
 
 // The steps of an Escape Rope and of Dig: start the spin and the camera, chain the exit after 36 frames (until then
 // fall into the wait), wait for the tasks, end
@@ -841,18 +841,18 @@ enum {
 };
 
 static GameEventReturnCode EventEscapeRope_Callback(GameEvent *event, u32 *state, void *data) {
-    EffectEventWork *wk = data;
-    FieldTaskManager *taskManager = Field_GetTaskManager(wk->field);
+    EffectEventWork *work = data;
+    FieldTaskManager *taskManager = Field_GetTaskManager(work->field);
 
     switch (*state) {
     case ESCAPE_START:
-        EventEscapeRope_StartSpinTasks(wk);
-        EventEscapeRope_StartCameraAnimation(wk);
+        EventEscapeRope_StartSpinTasks(work);
+        EventEscapeRope_StartCameraAnimation(work);
         (*state)++;
         break;
     case ESCAPE_CHAIN_EXIT:
-        if (wk->timer++ > 0x23) {
-            GameEvent_ChainNext(event, EventEscapeRope_CreateExitTransition(wk));
+        if (work->timer++ > 0x23) {
+            GameEvent_ChainNext(event, EventEscapeRope_CreateExitTransition(work));
             (*state)++;
             break;
         }
@@ -863,14 +863,14 @@ static GameEventReturnCode EventEscapeRope_Callback(GameEvent *event, u32 *state
         }
         break;
     case ESCAPE_END:
-        EventEscapeRope_FreeCameraAnimation(wk);
+        EventEscapeRope_FreeCameraAnimation(work);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static void EventEscapeRope_StartSpinTasks(EffectEventWork *wk) {
-    Field *field = wk->field;
+static void EventEscapeRope_StartSpinTasks(EffectEventWork *work) {
+    Field *field = work->field;
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
     FieldTask *accel = FieldActorSpinTask_CreatePlayerAccel(field, 0x14, 3);
     FieldTask *spin = FieldActorSpinTask_CreatePlayer(field, 0x14, 5);
@@ -879,52 +879,52 @@ static void EventEscapeRope_StartSpinTasks(EffectEventWork *wk) {
     FieldTaskManager_AddTask(taskManager, spin, accel);
 }
 
-static void EventEscapeRope_StartCameraAnimation(EffectEventWork *wk) {
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
-    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(wk->field);
+static void EventEscapeRope_StartCameraAnimation(EffectEventWork *work) {
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
+    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(work->field);
 
-    wk->anim.frames = 0x3c;
-    wk->anim.releaseBind = TRUE;
-    wk->anim.disableBoundary = TRUE;
-    wk->controller = controller;
-    FieldCameraAnimationController_SetAnimation(controller, &wk->anim);
-    FieldCameraAnimationController_PrepareCamera(wk->controller);
-    FieldCamera_GetAnimationCoords(camera, &wk->anim.src);
-    wk->anim.dst = wk->anim.src;
-    wk->anim.dst.distance -= FX32_CONST(100);
-    FieldCameraAnimationController_CommitSrcCoords(wk->controller);
-    FieldCameraAnimationController_StartAnimation(wk->controller);
+    work->anim.frames = 0x3c;
+    work->anim.releaseBind = TRUE;
+    work->anim.disableBoundary = TRUE;
+    work->controller = controller;
+    FieldCameraAnimationController_SetAnimation(controller, &work->anim);
+    FieldCameraAnimationController_PrepareCamera(work->controller);
+    FieldCamera_GetAnimationCoords(camera, &work->anim.src);
+    work->anim.dst = work->anim.src;
+    work->anim.dst.distance -= FX32_CONST(100);
+    FieldCameraAnimationController_CommitSrcCoords(work->controller);
+    FieldCameraAnimationController_StartAnimation(work->controller);
 }
 
-static void EventEscapeRope_FreeCameraAnimation(EffectEventWork *wk) {
-    FieldCameraAnimationController_FinishCamera(wk->controller);
-    FieldCameraAnimationController_FreeAnimation(wk->controller);
+static void EventEscapeRope_FreeCameraAnimation(EffectEventWork *work) {
+    FieldCameraAnimationController_FinishCamera(work->controller);
+    FieldCameraAnimationController_FreeAnimation(work->controller);
 }
 
-static GameEvent *EventEscapeRope_CreateExitTransition(EffectEventWork *wk) {
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+static GameEvent *EventEscapeRope_CreateExitTransition(EffectEventWork *work) {
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
-    if (wk->seasonChanged) {
+    if (work->seasonChanged) {
         return CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0);
     }
     return CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_WHITE, 0);
 }
 
 static GameEventReturnCode EventDig_Callback(GameEvent *event, u32 *state, void *data) {
-    EffectEventWork *wk = data;
-    FieldTaskManager *taskManager = Field_GetTaskManager(wk->field);
+    EffectEventWork *work = data;
+    FieldTaskManager *taskManager = Field_GetTaskManager(work->field);
 
     switch (*state) {
     case ESCAPE_START:
-        EventDig_StartEffectTasks(wk);
-        EventDig_StartCameraAnimation(wk);
+        EventDig_StartEffectTasks(work);
+        EventDig_StartCameraAnimation(work);
         GFL_SoundSEPlay(SEQ_SE_FLD_80);
         (*state)++;
         break;
     case ESCAPE_CHAIN_EXIT:
-        if (wk->timer++ > 0x23) {
-            GameEvent_ChainNext(event, EventDig_CreateExitTransition(wk));
+        if (work->timer++ > 0x23) {
+            GameEvent_ChainNext(event, EventDig_CreateExitTransition(work));
             (*state)++;
             break;
         }
@@ -935,14 +935,14 @@ static GameEventReturnCode EventDig_Callback(GameEvent *event, u32 *state, void 
         }
         break;
     case ESCAPE_END:
-        EventDig_FreeCameraAnimation(wk);
+        EventDig_FreeCameraAnimation(work);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static void EventDig_StartEffectTasks(EffectEventWork *wk) {
-    Field *field = wk->field;
+static void EventDig_StartEffectTasks(EffectEventWork *work) {
+    Field *field = work->field;
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
     FieldTask *effect = FieldActorEffectTask_Create(field, FieldPlayer_GetActor(Field_GetPlayer(field)), 0x28, 6);
     FieldTask *accel = FieldActorSpinTask_CreatePlayerAccel(field, 0x14, 4);
@@ -953,33 +953,33 @@ static void EventDig_StartEffectTasks(EffectEventWork *wk) {
     FieldTaskManager_AddTask(taskManager, spin, accel);
 }
 
-static void EventDig_StartCameraAnimation(EffectEventWork *wk) {
-    FieldCamera *camera = Field_GetCameraSystem(wk->field);
-    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(wk->field);
+static void EventDig_StartCameraAnimation(EffectEventWork *work) {
+    FieldCamera *camera = Field_GetCameraSystem(work->field);
+    FieldCameraAnimationController *controller = Field_CreateCameraAnimationController(work->field);
 
-    wk->anim.frames = 0x3c;
-    wk->anim.releaseBind = TRUE;
-    wk->anim.disableBoundary = TRUE;
-    wk->controller = controller;
-    FieldCameraAnimationController_SetAnimation(controller, &wk->anim);
-    FieldCameraAnimationController_PrepareCamera(wk->controller);
-    FieldCamera_GetAnimationCoords(camera, &wk->anim.src);
-    wk->anim.dst = wk->anim.src;
-    wk->anim.dst.distance -= FX32_CONST(100);
-    FieldCameraAnimationController_CommitSrcCoords(wk->controller);
-    FieldCameraAnimationController_StartAnimation(wk->controller);
+    work->anim.frames = 0x3c;
+    work->anim.releaseBind = TRUE;
+    work->anim.disableBoundary = TRUE;
+    work->controller = controller;
+    FieldCameraAnimationController_SetAnimation(controller, &work->anim);
+    FieldCameraAnimationController_PrepareCamera(work->controller);
+    FieldCamera_GetAnimationCoords(camera, &work->anim.src);
+    work->anim.dst = work->anim.src;
+    work->anim.dst.distance -= FX32_CONST(100);
+    FieldCameraAnimationController_CommitSrcCoords(work->controller);
+    FieldCameraAnimationController_StartAnimation(work->controller);
 }
 
-static void EventDig_FreeCameraAnimation(EffectEventWork *wk) {
-    FieldCameraAnimationController_FinishCamera(wk->controller);
-    FieldCameraAnimationController_FreeAnimation(wk->controller);
+static void EventDig_FreeCameraAnimation(EffectEventWork *work) {
+    FieldCameraAnimationController_FinishCamera(work->controller);
+    FieldCameraAnimationController_FreeAnimation(work->controller);
 }
 
-static GameEvent *EventDig_CreateExitTransition(EffectEventWork *wk) {
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+static GameEvent *EventDig_CreateExitTransition(EffectEventWork *work) {
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
-    if (wk->seasonChanged) {
+    if (work->seasonChanged) {
         return CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0);
     }
     return CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_WHITE, 0);
@@ -993,13 +993,13 @@ enum {
 };
 
 static GameEventReturnCode EventTeleportEffect_Callback(GameEvent *event, u32 *state, void *data) {
-    EffectEventWork *wk = data;
-    Field *field = wk->field;
+    EffectEventWork *work = data;
+    Field *field = work->field;
     FieldCamera *camera;
     FieldTaskManager *taskManager;
 
     Field_GetPlayer(field);
-    camera = Field_GetCameraSystem(wk->field);
+    camera = Field_GetCameraSystem(work->field);
     taskManager = Field_GetTaskManager(field);
     switch (*state) {
     case TELEPORT_START: {
@@ -1013,23 +1013,23 @@ static GameEventReturnCode EventTeleportEffect_Callback(GameEvent *event, u32 *s
         FieldTaskManager_AddTask(taskManager, spin, accel);
         FieldTaskManager_AddTask(taskManager, wait, 0);
         FieldTaskManager_AddTask(taskManager, fade, wait);
-        if (wk->teleportFlag) {
+        if (work->teleportFlag) {
             GFL_SoundSEPlay(SEQ_SE_FLD_86);
         } else {
             GFL_SoundSEPlay(SEQ_SE_FLD_05);
         }
         controller = Field_CreateCameraAnimationController(field);
-        wk->anim.frames = 0x3c;
-        wk->anim.releaseBind = TRUE;
-        wk->anim.disableBoundary = TRUE;
-        wk->controller = controller;
-        FieldCameraAnimationController_SetAnimation(controller, &wk->anim);
-        FieldCameraAnimationController_PrepareCamera(wk->controller);
-        FieldCamera_GetAnimationCoords(camera, &wk->anim.src);
-        wk->anim.dst = wk->anim.src;
-        wk->anim.dst.distance -= FX32_CONST(100);
-        FieldCameraAnimationController_CommitSrcCoords(wk->controller);
-        FieldCameraAnimationController_StartAnimation(wk->controller);
+        work->anim.frames = 0x3c;
+        work->anim.releaseBind = TRUE;
+        work->anim.disableBoundary = TRUE;
+        work->controller = controller;
+        FieldCameraAnimationController_SetAnimation(controller, &work->anim);
+        FieldCameraAnimationController_PrepareCamera(work->controller);
+        FieldCamera_GetAnimationCoords(camera, &work->anim.src);
+        work->anim.dst = work->anim.src;
+        work->anim.dst.distance -= FX32_CONST(100);
+        FieldCameraAnimationController_CommitSrcCoords(work->controller);
+        FieldCameraAnimationController_StartAnimation(work->controller);
         (*state)++;
         break;
     }
@@ -1039,16 +1039,16 @@ static GameEventReturnCode EventTeleportEffect_Callback(GameEvent *event, u32 *s
         }
         break;
     case TELEPORT_END:
-        FieldCameraAnimationController_FinishCamera(wk->controller);
-        FieldCameraAnimationController_FreeAnimation(wk->controller);
+        FieldCameraAnimationController_FinishCamera(work->controller);
+        FieldCameraAnimationController_FreeAnimation(work->controller);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
 static GameEventReturnCode EventDig_RunRisingSpin(GameEvent *event, u32 *state, void *data) {
-    EffectEventWork *wk = data;
-    Field *field = wk->field;
+    EffectEventWork *work = data;
+    Field *field = work->field;
     FieldCamera *camera;
 
     Field_GetPlayer(field);
@@ -1061,7 +1061,7 @@ static GameEventReturnCode EventDig_RunRisingSpin(GameEvent *event, u32 *state, 
         FieldTask *moveTask;
         FieldTaskManager *taskManager;
 
-        wk->transformType = FieldCamera_GetTransformType(camera);
+        work->transformType = FieldCamera_GetTransformType(camera);
         FieldCamera_ChangeTransformType(camera, 0);
         move.y = FX32_CONST(150);
         move.x = 0;
@@ -1083,7 +1083,7 @@ static GameEventReturnCode EventDig_RunRisingSpin(GameEvent *event, u32 *state, 
         }
         break;
     case PLAYER_ANIM_RESTORE_CAMERA:
-        FieldCamera_ChangeTransformType(camera, wk->transformType);
+        FieldCamera_ChangeTransformType(camera, work->transformType);
         (*state)++;
         break;
     case PLAYER_ANIM_END:

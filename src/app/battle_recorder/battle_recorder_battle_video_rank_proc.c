@@ -122,7 +122,7 @@ static const BattleRecorderListParam sBattleRecorderBattleVideoRankListParam = {
     NULL, 0, 2, 8, 10, 15, 14, 1, 3, BATTLE_RECORDER_LIST_TYPE_CURSOR, NULL, NULL, NULL, NULL, NULL,
 };
 
-static BOOL BattleRecorderBattleVideoRank_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoRank_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoRankProcParam *p_param = param;
     BattleRecorderBattleVideoRankWork *p_work;
     int i;
@@ -149,9 +149,9 @@ static BOOL BattleRecorderBattleVideoRank_ProcInit(GameProc *proc, u32 *state, v
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoRankProcParam *p_param = param;
-    BattleRecorderBattleVideoRankWork *p_work = work;
+    BattleRecorderBattleVideoRankWork *p_work = data;
     int i;
 
     if (p_work->isListCreated) {
@@ -189,8 +189,8 @@ static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, v
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoRank_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoRankWork *p_work = work;
+static BOOL BattleRecorderBattleVideoRank_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderBattleVideoRankWork *p_work = data;
     int i;
 
     if (BattleRecorderNet_CheckError(p_work->p_param->net) == BATTLE_RECORDER_NET_ERROR_FAILED) {

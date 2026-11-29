@@ -84,7 +84,7 @@ typedef struct {
 } IrcCompatibleSubProc;
 
 typedef struct IrcCompatibleWork IrcCompatibleWork;
-typedef void (*IrcCompatibleStep)(IrcCompatibleWork *wk, u16 *state);
+typedef void (*IrcCompatibleStep)(IrcCompatibleWork *work, u16 *state);
 
 struct IrcCompatibleWork {
     CompatibleIrcSystem *sys;
@@ -109,34 +109,34 @@ struct IrcCompatibleWork {
 typedef struct {
     u32 overlayId;
     const GameProcFunctions *procFunctions;
-    void *(*createParam)(HeapID heapId, IrcCompatibleWork *wk);
-    void (*freeParam)(void *param, IrcCompatibleWork *wk);
+    void *(*createParam)(HeapID heapId, IrcCompatibleWork *work);
+    void (*freeParam)(void *param, IrcCompatibleWork *work);
 } IrcCompatibleSubProcDef;
 
 static BOOL IrcCompatible_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL IrcCompatible_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL IrcCompatible_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void IrcCompatible_SetStep(IrcCompatibleWork *wk, IrcCompatibleStep step);
-static void IrcCompatible_Finish(IrcCompatibleWork *wk);
-static void IrcCompatible_StepStart(IrcCompatibleWork *wk, u16 *state);
-static void IrcCompatible_StepEnd(IrcCompatibleWork *wk, u16 *state);
-static void IrcCompatible_StepMenu(IrcCompatibleWork *wk, u16 *state);
-static void IrcCompatible_StepFlowA(IrcCompatibleWork *wk, u16 *state);
-static void IrcCompatible_StepFlowB(IrcCompatibleWork *wk, u16 *state);
+static void IrcCompatible_SetStep(IrcCompatibleWork *work, IrcCompatibleStep step);
+static void IrcCompatible_Finish(IrcCompatibleWork *work);
+static void IrcCompatible_StepStart(IrcCompatibleWork *work, u16 *state);
+static void IrcCompatible_StepEnd(IrcCompatibleWork *work, u16 *state);
+static void IrcCompatible_StepMenu(IrcCompatibleWork *work, u16 *state);
+static void IrcCompatible_StepFlowA(IrcCompatibleWork *work, u16 *state);
+static void IrcCompatible_StepFlowB(IrcCompatibleWork *work, u16 *state);
 static void IrcCompatible_InitSubProc(IrcCompatibleSubProc *subProc, HeapID heapId);
 static BOOL IrcCompatible_UpdateSubProc(IrcCompatibleSubProc *subProc);
 static void IrcCompatible_FreeSubProc(IrcCompatibleSubProc *subProc);
-static BOOL IrcCompatible_RunSubProc(IrcCompatibleSubProc *subProc, int index, HeapID heapId, IrcCompatibleWork *wk);
-static void *IrcCompatible_CreateParam0(HeapID heapId, IrcCompatibleWork *wk);
-static void IrcCompatible_FreeParam0(void *param, IrcCompatibleWork *wk);
-static void *IrcCompatible_CreateParam1(HeapID heapId, IrcCompatibleWork *wk);
-static void IrcCompatible_FreeParam1(void *param, IrcCompatibleWork *wk);
-static void *IrcCompatible_CreateParam2(HeapID heapId, IrcCompatibleWork *wk);
-static void IrcCompatible_FreeParam2(void *param, IrcCompatibleWork *wk);
-static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *wk);
-static void IrcCompatible_FreeParam3(void *param, IrcCompatibleWork *wk);
-static void *IrcCompatible_CreateParam4(HeapID heapId, IrcCompatibleWork *wk);
-static void IrcCompatible_FreeParam4(void *param, IrcCompatibleWork *wk);
+static BOOL IrcCompatible_RunSubProc(IrcCompatibleSubProc *subProc, int index, HeapID heapId, IrcCompatibleWork *work);
+static void *IrcCompatible_CreateParam0(HeapID heapId, IrcCompatibleWork *work);
+static void IrcCompatible_FreeParam0(void *param, IrcCompatibleWork *work);
+static void *IrcCompatible_CreateParam1(HeapID heapId, IrcCompatibleWork *work);
+static void IrcCompatible_FreeParam1(void *param, IrcCompatibleWork *work);
+static void *IrcCompatible_CreateParam2(HeapID heapId, IrcCompatibleWork *work);
+static void IrcCompatible_FreeParam2(void *param, IrcCompatibleWork *work);
+static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *work);
+static void IrcCompatible_FreeParam3(void *param, IrcCompatibleWork *work);
+static void *IrcCompatible_CreateParam4(HeapID heapId, IrcCompatibleWork *work);
+static void IrcCompatible_FreeParam4(void *param, IrcCompatibleWork *work);
 static int IrcCompatible_CalculationCompatibility(u32 rhythmScore, u32 syncScore, u32 tapDiff, u32 syncRetries,
                                                   CompatibleIrcProfile *mine, CompatibleIrcProfile *other, BOOL isNew,
                                                   u32 date, HeapID heapId);
@@ -158,44 +158,44 @@ static const IrcCompatibleSubProcDef sIrcCompatibleSubProcs[SUB_PROC_COUNT] = {
     { OVERLAY_ID(180), &IRC_RANKING_PROC_FUNCTIONS, IrcCompatible_CreateParam4, IrcCompatible_FreeParam4 },
 };
 
-static BOOL IrcCompatible_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibleWork *wk;
+static BOOL IrcCompatible_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibleWork *work;
     GameData *gameData;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x8000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibleWork), HEAP_ID);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibleWork), HEAP_ID);
     gameData = NULL;
-    MI_CpuFill8(wk, 0, sizeof(IrcCompatibleWork));
-    wk->param = param;
-    wk->profile = GFL_HeapAllocate(HEAP_ID, sizeof(CompatibleIrcProfile), FALSE, "irc_compatible.c", 281);
-    MI_CpuFill8(wk->profile, 0, sizeof(CompatibleIrcProfile));
-    IrcCompatible_InitSubProc(&wk->subProc, HEAP_ID);
-    if (wk->param->gsys != NULL) {
-        gameData = GSYS_GetGameData(wk->param->gsys);
+    MI_CpuFill8(work, 0, sizeof(IrcCompatibleWork));
+    work->param = param;
+    work->profile = GFL_HeapAllocate(HEAP_ID, sizeof(CompatibleIrcProfile), FALSE, "irc_compatible.c", 281);
+    MI_CpuFill8(work->profile, 0, sizeof(CompatibleIrcProfile));
+    IrcCompatible_InitSubProc(&work->subProc, HEAP_ID);
+    if (work->param->gsys != NULL) {
+        gameData = GSYS_GetGameData(work->param->gsys);
     }
-    wk->sys = CompatibleIrcSystem_Create(-1, gameData, HEAP_ID, FALSE);
-    wk->firstVisit = TRUE;
-    IrcCompatible_SetStep(wk, IrcCompatible_StepStart);
+    work->sys = CompatibleIrcSystem_Create(-1, gameData, HEAP_ID, FALSE);
+    work->firstVisit = TRUE;
+    IrcCompatible_SetStep(work, IrcCompatible_StepStart);
     GFL_SoundBGMSetPaused(TRUE);
     GFL_SoundBGMPush();
     return TRUE;
 }
 
-static BOOL IrcCompatible_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibleWork *wk = work;
+static BOOL IrcCompatible_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibleWork *work = data;
 
     GFL_SoundBGMPop();
     GFL_SoundBGMSetPaused(FALSE);
-    CompatibleIrcSystem_Free(wk->sys);
-    IrcCompatible_FreeSubProc(&wk->subProc);
-    GFL_HeapFree(wk->profile);
+    CompatibleIrcSystem_Free(work->sys);
+    IrcCompatible_FreeSubProc(&work->subProc);
+    GFL_HeapFree(work->profile);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAP_ID);
     return TRUE;
 }
 
-static BOOL IrcCompatible_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibleWork *wk = work;
+static BOOL IrcCompatible_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibleWork *work = data;
 
     switch (*state) {
     case MAIN_WAIT_BGM:
@@ -204,10 +204,10 @@ static BOOL IrcCompatible_Main(GameProc *proc, u32 *state, void *param, void *wo
         }
         break;
     case MAIN_RUN:
-        if (!IrcCompatible_UpdateSubProc(&wk->subProc)) {
-            wk->step(wk, &wk->stepState);
+        if (!IrcCompatible_UpdateSubProc(&work->subProc)) {
+            work->step(work, &work->stepState);
         }
-        if (wk->done) {
+        if (work->done) {
             return TRUE;
         }
         break;
@@ -215,117 +215,117 @@ static BOOL IrcCompatible_Main(GameProc *proc, u32 *state, void *param, void *wo
     return FALSE;
 }
 
-static void IrcCompatible_SetStep(IrcCompatibleWork *wk, IrcCompatibleStep step) {
-    wk->step = step;
-    wk->stepState = 0;
+static void IrcCompatible_SetStep(IrcCompatibleWork *work, IrcCompatibleStep step) {
+    work->step = step;
+    work->stepState = 0;
 }
 
-static void IrcCompatible_Finish(IrcCompatibleWork *wk) {
-    wk->done = TRUE;
+static void IrcCompatible_Finish(IrcCompatibleWork *work) {
+    work->done = TRUE;
 }
 
-static void IrcCompatible_StepStart(IrcCompatibleWork *wk, u16 *state) {
+static void IrcCompatible_StepStart(IrcCompatibleWork *work, u16 *state) {
     if (*state == 0) {
-        IrcCompatible_SetStep(wk, IrcCompatible_StepMenu);
+        IrcCompatible_SetStep(work, IrcCompatible_StepMenu);
     }
 }
 
-static void IrcCompatible_StepEnd(IrcCompatibleWork *wk, u16 *state) {
+static void IrcCompatible_StepEnd(IrcCompatibleWork *work, u16 *state) {
     switch (*state) {
     case END_DELAY:
         *state = END_FINISH;
         break;
     case END_FINISH:
-        IrcCompatible_Finish(wk);
+        IrcCompatible_Finish(work);
         break;
     }
 }
 
-static void IrcCompatible_StepMenu(IrcCompatibleWork *wk, u16 *state) {
+static void IrcCompatible_StepMenu(IrcCompatibleWork *work, u16 *state) {
     switch (*state) {
     case MENU_RUN_SCREEN:
-        if (IrcCompatible_RunSubProc(&wk->subProc, SCREEN_MENU, HEAP_ID, wk)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_MENU, HEAP_ID, work)) {
             *state = MENU_NEXT;
         }
         break;
     case MENU_NEXT:
-        switch (wk->mode) {
+        switch (work->mode) {
         case IRC_COMPATIBILITY_MENU_RESULT_CHECK:
-            IrcCompatible_SetStep(wk, IrcCompatible_StepFlowA);
+            IrcCompatible_SetStep(work, IrcCompatible_StepFlowA);
             break;
         case IRC_COMPATIBILITY_MENU_RESULT_RANKING:
-            IrcCompatible_SetStep(wk, IrcCompatible_StepFlowB);
+            IrcCompatible_SetStep(work, IrcCompatible_StepFlowB);
             break;
         case IRC_COMPATIBILITY_MENU_RESULT_QUIT:
-            IrcCompatible_SetStep(wk, IrcCompatible_StepEnd);
+            IrcCompatible_SetStep(work, IrcCompatible_StepEnd);
             break;
         }
         break;
     }
 }
 
-static void IrcCompatible_StepFlowA(IrcCompatibleWork *wk, u16 *state) {
+static void IrcCompatible_StepFlowA(IrcCompatibleWork *work, u16 *state) {
     switch (*state) {
     case FLOW_A_INIT:
-        wk->syncScore = 0;
-        wk->rhythmScore = 0;
+        work->syncScore = 0;
+        work->rhythmScore = 0;
         *state = FLOW_A_RHYTHM_CHECK;
         break;
     case FLOW_A_RHYTHM_CHECK:
-        if (IrcCompatible_RunSubProc(&wk->subProc, SCREEN_RHYTHM_CHECK, HEAP_ID, wk)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RHYTHM_CHECK, HEAP_ID, work)) {
             *state = FLOW_A_AFTER_RHYTHM_CHECK;
         }
         break;
     case FLOW_A_AFTER_RHYTHM_CHECK:
-        if (wk->rhythmResult == IRC_RHYTHM_CHECK_RESULT_DONE) {
+        if (work->rhythmResult == IRC_RHYTHM_CHECK_RESULT_DONE) {
             *state = FLOW_A_SYNC_CHECK;
-        } else if (wk->rhythmResult == IRC_RHYTHM_CHECK_RESULT_INTERRUPTED) {
-            wk->syncScore = 0;
-            wk->rhythmScore = 0;
+        } else if (work->rhythmResult == IRC_RHYTHM_CHECK_RESULT_INTERRUPTED) {
+            work->syncScore = 0;
+            work->rhythmScore = 0;
             *state = FLOW_A_RESULT;
         } else {
             *state = FLOW_A_BACK_TO_MENU;
         }
         break;
     case FLOW_A_SYNC_CHECK:
-        if (IrcCompatible_RunSubProc(&wk->subProc, SCREEN_SYNC_CHECK, HEAP_ID, wk)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_SYNC_CHECK, HEAP_ID, work)) {
             *state = FLOW_A_AFTER_SYNC_CHECK;
         }
         break;
     case FLOW_A_AFTER_SYNC_CHECK:
-        if (wk->syncResult == IRC_SYNC_CHECK_RESULT_DONE) {
+        if (work->syncResult == IRC_SYNC_CHECK_RESULT_DONE) {
             *state = FLOW_A_RESULT;
-        } else if (wk->syncResult == IRC_SYNC_CHECK_RESULT_INTERRUPTED) {
-            wk->syncScore = 0;
-            wk->rhythmScore = 0;
+        } else if (work->syncResult == IRC_SYNC_CHECK_RESULT_INTERRUPTED) {
+            work->syncScore = 0;
+            work->rhythmScore = 0;
             *state = FLOW_A_RESULT;
         } else {
             *state = FLOW_A_BACK_TO_MENU;
         }
         break;
     case FLOW_A_RESULT:
-        if (IrcCompatible_RunSubProc(&wk->subProc, SCREEN_RESULT, HEAP_ID, wk)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RESULT, HEAP_ID, work)) {
             *state = FLOW_A_BACK_TO_MENU;
         }
         break;
     case FLOW_A_BACK_TO_MENU:
-        IrcCompatible_SetStep(wk, IrcCompatible_StepMenu);
+        IrcCompatible_SetStep(work, IrcCompatible_StepMenu);
         break;
     }
 }
 
-static void IrcCompatible_StepFlowB(IrcCompatibleWork *wk, u16 *state) {
+static void IrcCompatible_StepFlowB(IrcCompatibleWork *work, u16 *state) {
     switch (*state) {
     case FLOW_B_INIT:
         *state = FLOW_B_RANKING;
         break;
     case FLOW_B_RANKING:
-        if (IrcCompatible_RunSubProc(&wk->subProc, SCREEN_RANKING, HEAP_ID, wk)) {
+        if (IrcCompatible_RunSubProc(&work->subProc, SCREEN_RANKING, HEAP_ID, work)) {
             *state = FLOW_B_BACK_TO_MENU;
         }
         break;
     case FLOW_B_BACK_TO_MENU:
-        IrcCompatible_SetStep(wk, IrcCompatible_StepMenu);
+        IrcCompatible_SetStep(work, IrcCompatible_StepMenu);
         break;
     }
 }
@@ -345,11 +345,11 @@ static void IrcCompatible_FreeSubProc(IrcCompatibleSubProc *subProc) {
 }
 
 // Runs a screen, and returns TRUE once it has ended and given its result back
-static BOOL IrcCompatible_RunSubProc(IrcCompatibleSubProc *subProc, int index, HeapID heapId, IrcCompatibleWork *wk) {
+static BOOL IrcCompatible_RunSubProc(IrcCompatibleSubProc *subProc, int index, HeapID heapId, IrcCompatibleWork *work) {
     switch (subProc->state) {
     case SUB_PROC_CREATE_PARAM:
         if (sIrcCompatibleSubProcs[index].createParam != NULL) {
-            subProc->param = sIrcCompatibleSubProcs[index].createParam(heapId, wk);
+            subProc->param = sIrcCompatibleSubProcs[index].createParam(heapId, work);
         } else {
             subProc->param = NULL;
         }
@@ -362,7 +362,7 @@ static BOOL IrcCompatible_RunSubProc(IrcCompatibleSubProc *subProc, int index, H
         break;
     case SUB_PROC_FREE_PARAM:
         if (sIrcCompatibleSubProcs[index].freeParam != NULL) {
-            sIrcCompatibleSubProcs[index].freeParam(subProc->param, wk);
+            sIrcCompatibleSubProcs[index].freeParam(subProc->param, work);
         }
         subProc->state = SUB_PROC_DONE;
         break;
@@ -373,19 +373,19 @@ static BOOL IrcCompatible_RunSubProc(IrcCompatibleSubProc *subProc, int index, H
     return FALSE;
 }
 
-static void *IrcCompatible_CreateParam0(HeapID heapId, IrcCompatibleWork *wk) {
+static void *IrcCompatible_CreateParam0(HeapID heapId, IrcCompatibleWork *work) {
     IrcCompatibleParam0 *param = GFL_HeapAllocate(heapId, sizeof(IrcCompatibleParam0), FALSE, "irc_compatible.c", 878);
 
     MI_CpuFill8(param, 0, sizeof(IrcCompatibleParam0));
-    param->gsys = wk->param->gsys;
-    param->sys = wk->sys;
-    param->profile = wk->profile;
-    if (wk->firstVisit == TRUE) {
+    param->gsys = work->param->gsys;
+    param->sys = work->sys;
+    param->profile = work->profile;
+    if (work->firstVisit == TRUE) {
         param->visit = IRC_COMPATIBILITY_VISIT_FIRST;
-        wk->firstVisit = FALSE;
+        work->firstVisit = FALSE;
     } else {
-        if (wk->rankingVisited) {
-            wk->rankingVisited = FALSE;
+        if (work->rankingVisited) {
+            work->rankingVisited = FALSE;
             param->visit = IRC_COMPATIBILITY_VISIT_AFTER_RESULT;
         } else {
             param->visit = IRC_COMPATIBILITY_VISIT_AGAIN;
@@ -394,104 +394,104 @@ static void *IrcCompatible_CreateParam0(HeapID heapId, IrcCompatibleWork *wk) {
     return param;
 }
 
-static void IrcCompatible_FreeParam0(void *param, IrcCompatibleWork *wk) {
+static void IrcCompatible_FreeParam0(void *param, IrcCompatibleWork *work) {
     IrcCompatibleParam0 *p = param;
 
-    wk->mode = p->result;
+    work->mode = p->result;
     GFL_HeapFree(p);
 }
 
-static void *IrcCompatible_CreateParam1(HeapID heapId, IrcCompatibleWork *wk) {
+static void *IrcCompatible_CreateParam1(HeapID heapId, IrcCompatibleWork *work) {
     IrcCompatibleParam1 *param = GFL_HeapAllocate(heapId, sizeof(IrcCompatibleParam1), FALSE, "irc_compatible.c", 943);
 
     MI_CpuFill8(param, 0, sizeof(IrcCompatibleParam1));
-    param->gsys = wk->param->gsys;
-    param->sys = wk->sys;
-    param->profile = wk->profile;
+    param->gsys = work->param->gsys;
+    param->sys = work->sys;
+    param->profile = work->profile;
     return param;
 }
 
-static void IrcCompatible_FreeParam1(void *param, IrcCompatibleWork *wk) {
+static void IrcCompatible_FreeParam1(void *param, IrcCompatibleWork *work) {
     IrcCompatibleParam1 *p = param;
 
-    wk->syncResult = p->result;
-    wk->syncScore = p->score;
-    wk->syncRetries = p->retries;
-    wk->partnerIsNew = p->isNew;
+    work->syncResult = p->result;
+    work->syncScore = p->score;
+    work->syncRetries = p->retries;
+    work->partnerIsNew = p->isNew;
     GFL_HeapFree(p);
 }
 
-static void *IrcCompatible_CreateParam2(HeapID heapId, IrcCompatibleWork *wk) {
+static void *IrcCompatible_CreateParam2(HeapID heapId, IrcCompatibleWork *work) {
     IrcCompatibleParam2 *param = GFL_HeapAllocate(heapId, sizeof(IrcCompatibleParam2), FALSE, "irc_compatible.c", 996);
 
     MI_CpuFill8(param, 0, sizeof(IrcCompatibleParam2));
-    param->gsys = wk->param->gsys;
-    param->sys = wk->sys;
-    param->profile = wk->profile;
+    param->gsys = work->param->gsys;
+    param->sys = work->sys;
+    param->profile = work->profile;
     return param;
 }
 
-static void IrcCompatible_FreeParam2(void *param, IrcCompatibleWork *wk) {
+static void IrcCompatible_FreeParam2(void *param, IrcCompatibleWork *work) {
     IrcCompatibleParam2 *p = param;
 
-    wk->rhythmResult = p->result;
-    wk->rhythmScore = p->score;
-    wk->rhythmTapDiff = p->extraTapDiff;
+    work->rhythmResult = p->result;
+    work->rhythmScore = p->score;
+    work->rhythmTapDiff = p->extraTapDiff;
     GFL_HeapFree(p);
 }
 
-static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *wk) {
+static void *IrcCompatible_CreateParam3(HeapID heapId, IrcCompatibleWork *work) {
     IrcCompatibleParam3 *param = GFL_HeapAllocate(heapId, sizeof(IrcCompatibleParam3), FALSE, "irc_compatible.c", 1048);
 
     MI_CpuFill8(param, 0, sizeof(IrcCompatibleParam3));
-    param->gsys = wk->param->gsys;
-    param->sys = wk->sys;
-    param->profile = wk->profile;
-    if (wk->rhythmScore != 0 && wk->syncScore != 0) {
+    param->gsys = work->param->gsys;
+    param->sys = work->sys;
+    param->profile = work->profile;
+    if (work->rhythmScore != 0 && work->syncScore != 0) {
         CompatibleIrcProfile mine;
         TrainerLogSave *log;
         BOOL isNewTrainer;
         BOOL isNew = FALSE;
-        PlayerInfo *trainer = &wk->profile->trainer;
+        PlayerInfo *trainer = &work->profile->trainer;
         u32 date;
 
-        GSYS_GetGameData(wk->param->gsys);
-        log = TrainerLogSave_Get(GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys)));
+        GSYS_GetGameData(work->param->gsys);
+        log = TrainerLogSave_Get(GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys)));
         if (!TrainerLogSave_HasId(log, getIDAsUInt(trainer))) {
             isNew = TRUE;
         }
         isNewTrainer = FALSE;
-        if (wk->partnerIsNew != 0 && isNew) {
+        if (work->partnerIsNew != 0 && isNew) {
             isNewTrainer = TRUE;
         }
-        CompatibleIrcSystem_BuildProfile(wk->param->gsys, &mine);
+        CompatibleIrcSystem_BuildProfile(work->param->gsys, &mine);
         if (GFL_NetIsParent()) {
             date = mine.date;
         } else {
-            date = wk->profile->date;
+            date = work->profile->date;
         }
-        param->result =
-            IrcCompatible_CalculationCompatibility(wk->rhythmScore, wk->syncScore, wk->rhythmTapDiff, wk->syncRetries,
-                                                   &mine, wk->profile, isNewTrainer, date, HEAP_ID);
+        param->result = IrcCompatible_CalculationCompatibility(work->rhythmScore, work->syncScore, work->rhythmTapDiff,
+                                                               work->syncRetries, &mine, work->profile, isNewTrainer,
+                                                               date, HEAP_ID);
     }
     return param;
 }
 
-static void IrcCompatible_FreeParam3(void *param, IrcCompatibleWork *wk) {
+static void IrcCompatible_FreeParam3(void *param, IrcCompatibleWork *work) {
     GFL_HeapFree(param);
 }
 
-static void *IrcCompatible_CreateParam4(HeapID heapId, IrcCompatibleWork *wk) {
+static void *IrcCompatible_CreateParam4(HeapID heapId, IrcCompatibleWork *work) {
     IrcCompatibleParam4 *param = GFL_HeapAllocate(heapId, sizeof(IrcCompatibleParam4), FALSE, "irc_compatible.c", 1179);
 
     MI_CpuFill8(param, 0, sizeof(IrcCompatibleParam4));
-    param->gsys = wk->param->gsys;
+    param->gsys = work->param->gsys;
     return param;
 }
 
-static void IrcCompatible_FreeParam4(void *param, IrcCompatibleWork *wk) {
+static void IrcCompatible_FreeParam4(void *param, IrcCompatibleWork *work) {
     GFL_HeapFree(param);
-    wk->rankingVisited = TRUE;
+    work->rankingVisited = TRUE;
 }
 
 static int IrcCompatible_CalculationCompatibility(u32 rhythmScore, u32 syncScore, u32 tapDiff, u32 syncRetries,

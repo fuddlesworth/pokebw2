@@ -265,15 +265,15 @@ BOOL PlaceNameLetter_IsFinished(PlaceNameLetter *letter) {
     return FALSE;
 }
 
-static void PlaceNameText_Init(PlaceNameLetter *letter, void *work, const void *arg) {
-    PlaceNameTextWork *wk = work;
+static void PlaceNameText_Init(PlaceNameLetter *letter, void *data, const void *arg) {
+    PlaceNameTextWork *work = data;
     const PlaceNameTextSetup *setup = arg;
     BmpOamActorSetup oamSetup;
 
-    wk->queue = setup->printQueue;
+    work->queue = setup->printQueue;
     CellActor_SetSequence(letter->actor, 0);
-    wk->bitmap = GFL_BitmapCreate(25, 2, 32, letter->heapId);
-    oamSetup.bitmap = wk->bitmap;
+    work->bitmap = GFL_BitmapCreate(25, 2, 32, letter->heapId);
+    oamSetup.bitmap = work->bitmap;
     oamSetup.x = 0;
     oamSetup.y = 0;
     oamSetup.palette = setup->palette;
@@ -282,66 +282,67 @@ static void PlaceNameText_Init(PlaceNameLetter *letter, void *work, const void *
     oamSetup.bgPriority = 1;
     oamSetup.surface = letter->bgPriority;
     oamSetup.vramType = 0;
-    wk->oamActor = BmpOam_ActorAdd(setup->bmpOam, &oamSetup);
-    BmpOam_ActorSetDrawEnable(wk->oamActor, FALSE);
-    wk->palette = CellActorSystem_LoadPlttRange(letter->arc, 26, 0, 96, 0, 1, letter->heapId);
-    wk->chars = CellActorSystem_LoadChars(letter->arc, 25, 0, 0, letter->heapId);
-    wk->cellAnims = CellActorSystem_LoadCellAnims(letter->arc, 24, 23, letter->heapId);
+    work->oamActor = BmpOam_ActorAdd(setup->bmpOam, &oamSetup);
+    BmpOam_ActorSetDrawEnable(work->oamActor, FALSE);
+    work->palette = CellActorSystem_LoadPlttRange(letter->arc, 26, 0, 96, 0, 1, letter->heapId);
+    work->chars = CellActorSystem_LoadChars(letter->arc, 25, 0, 0, letter->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(letter->arc, 24, 23, letter->heapId);
     {
         CellActorSetup setup = { 0, 0, 0, 0, 0 };
-        wk->actor = CellActor_Create(letter->unit, wk->chars, wk->palette, wk->cellAnims, &setup, 0, letter->heapId);
+        work->actor =
+            CellActor_Create(letter->unit, work->chars, work->palette, work->cellAnims, &setup, 0, letter->heapId);
     }
-    CellActor_SetVisible(wk->actor, FALSE);
-    CellActor_SetBgPriority(wk->actor, 1);
-    CellActor_SetPriority(wk->actor, 3);
+    CellActor_SetVisible(work->actor, FALSE);
+    CellActor_SetBgPriority(work->actor, 1);
+    CellActor_SetPriority(work->actor, 3);
 }
 
-static void PlaceNameText_Exit(PlaceNameLetter *letter, void *work) {
-    PlaceNameTextWork *wk = work;
+static void PlaceNameText_Exit(PlaceNameLetter *letter, void *data) {
+    PlaceNameTextWork *work = data;
 
-    if (wk->actor != NULL) {
-        CellActor_Delete(wk->actor);
-        wk->actor = NULL;
+    if (work->actor != NULL) {
+        CellActor_Delete(work->actor);
+        work->actor = NULL;
     }
-    CellActorSystem_FreePltt(wk->palette);
-    CellActorSystem_FreeChars(wk->chars);
-    CellActorSystem_FreeCellAnims(wk->cellAnims);
-    if (wk->oamActor != NULL) {
-        BmpOam_ActorDel(wk->oamActor);
-        wk->oamActor = NULL;
+    CellActorSystem_FreePltt(work->palette);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    if (work->oamActor != NULL) {
+        BmpOam_ActorDel(work->oamActor);
+        work->oamActor = NULL;
     }
-    if (wk->bitmap != NULL) {
-        GFL_BitmapFree(wk->bitmap);
-        wk->bitmap = NULL;
+    if (work->bitmap != NULL) {
+        GFL_BitmapFree(work->bitmap);
+        work->bitmap = NULL;
     }
 }
 
-static void PlaceNameText_SetParam(PlaceNameLetter *letter, void *work, const void *arg) {
-    PlaceNameTextWork *wk = work;
+static void PlaceNameText_SetParam(PlaceNameLetter *letter, void *data, const void *arg) {
+    PlaceNameTextWork *work = data;
     const PlaceNameTextParam *text = arg;
 
-    wk->text = *text;
+    work->text = *text;
     PlaceNameLetter_SetState(letter, PLACE_NAME_LETTER_STATE_SET);
 }
 
-static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step);
-static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step);
-static u32 PlaceNameText_SlideOut(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step);
-static u32 PlaceNameText_Hide(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step);
+static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step);
+static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step);
+static u32 PlaceNameText_SlideOut(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step);
+static u32 PlaceNameText_Hide(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step);
 
-static u32 PlaceNameText_Update(PlaceNameLetter *letter, void *work) {
+static u32 PlaceNameText_Update(PlaceNameLetter *letter, void *data) {
     u32 (*handlers[PLACE_NAME_LETTER_STATE_COUNT])(PlaceNameLetter *, PlaceNameTextWork *, s32 *) = {
         NULL, PlaceNameText_SlideIn, PlaceNameText_SlideOut, PlaceNameText_Hide, PlaceNameText_Print,
     };
 
-    return handlers[letter->state](letter, work, &letter->step);
+    return handlers[letter->state](letter, data, &letter->step);
 }
 
-static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step) {
+static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step) {
     switch (*step) {
     case PLACE_NAME_TEXT_PRINT_CLEAR:
-        wk->iconId = GetZoneNameIcon(wk->text.zoneId);
-        GFL_BitmapFill(wk->bitmap, 0);
+        work->iconId = GetZoneNameIcon(work->text.zoneId);
+        GFL_BitmapFill(work->bitmap, 0);
         (*step)++;
         break;
     case PLACE_NAME_TEXT_PRINT_NAME: {
@@ -349,13 +350,13 @@ static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *wk, s
         if (getGameVersion() == VERSION_WHITE2) {
             color = 0x3c40;
         }
-        PrintQueue_PrintColor(wk->queue, wk->bitmap, 0, 0, wk->text.name, wk->text.font, color);
+        PrintQueue_PrintColor(work->queue, work->bitmap, 0, 0, work->text.name, work->text.font, color);
         (*step)++;
         break;
     }
     case PLACE_NAME_TEXT_PRINT_TRANSFER:
-        if (!PrintQueue_IsBitmapPending(wk->queue, wk->bitmap)) {
-            BmpOam_ActorBmpTrans(wk->oamActor);
+        if (!PrintQueue_IsBitmapPending(work->queue, work->bitmap)) {
+            BmpOam_ActorBmpTrans(work->oamActor);
             (*step)++;
         }
         break;
@@ -364,8 +365,8 @@ static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *wk, s
         break;
     case PLACE_NAME_TEXT_PRINT_ICON: {
         NNSG2dCharacterData *character;
-        void *file = GFL_G2DIOReadOBJNCGRArc(letter->arc, wk->iconId + 2, FALSE, &character, letter->heapId);
-        CellActorSystem_ReplaceCharData(wk->chars, character);
+        void *file = GFL_G2DIOReadOBJNCGRArc(letter->arc, work->iconId + 2, FALSE, &character, letter->heapId);
+        CellActorSystem_ReplaceCharData(work->chars, character);
         GFL_HeapFree(file);
         (*step)++;
         break;
@@ -384,10 +385,10 @@ static void PlaceNameMover_Init(Mover *mover, const MoveSpec *spec);
 static void PlaceNameMover_Update(Mover *mover);
 static BOOL PlaceNameMover_IsDone(Mover *mover);
 static void PlaceNameMover_GetPosition(Mover *mover, CellActorPosition *pos);
-static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *wk, const CellActorPosition *pos);
-static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const CellActorPosition *pos);
+static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *work, const CellActorPosition *pos);
+static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *work, const CellActorPosition *pos);
 
-static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step) {
+static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step) {
     // The slide in as a plain move, on the path of PLACE_NAME_LETTER_TEXT_ANIM_IN's. Nothing reads it, so which
     // function held it is a guess, one that gives the original's .rodata
     static const MoveSpec sMoveIn = { { { 0, -0x20 }, { 0, 0 } }, 0, 0 };
@@ -401,65 +402,65 @@ static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *wk,
         spec.swingStart =
             letter->startFrame >= spec.moveFrames ? letter->startFrame - spec.moveFrames : letter->startFrame;
         spec.swingFrames = (s16)(letter->frames * 0.4f);
-        PlaceNameAnim_Init(&wk->anim, &spec);
-        BmpOam_ActorSetDrawEnable(wk->oamActor, TRUE);
+        PlaceNameAnim_Init(&work->anim, &spec);
+        BmpOam_ActorSetDrawEnable(work->oamActor, TRUE);
         CellActor_SetVisible(letter->actor, TRUE);
-        CellActor_SetVisible(wk->actor, TRUE);
+        CellActor_SetVisible(work->actor, TRUE);
         (*step)++;
         break;
     }
     case PLACE_NAME_LETTER_SLIDE_MOVE:
-        PlaceNameAnim_Update(&wk->anim);
-        if (PlaceNameAnim_IsDone(&wk->anim)) {
+        PlaceNameAnim_Update(&work->anim);
+        if (PlaceNameAnim_IsDone(&work->anim)) {
             (*step)++;
         }
         break;
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameAnim_GetPosition(&wk->anim, &wk->pos);
-    PlaceNameText_SetPosition(letter, wk, &wk->pos);
+    PlaceNameAnim_GetPosition(&work->anim, &work->pos);
+    PlaceNameText_SetPosition(letter, work, &work->pos);
     return TRUE;
 }
 
-static u32 PlaceNameText_SlideOut(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step) {
+static u32 PlaceNameText_SlideOut(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step) {
     switch (*step) {
     case PLACE_NAME_LETTER_SLIDE_START: {
         MoveSpec spec = PLACE_NAME_LETTER_TEXT_MOVE_OUT;
 
-        spec.path.start.x = wk->pos.x;
-        spec.path.start.y = wk->pos.y;
+        spec.path.start.x = work->pos.x;
+        spec.path.start.y = work->pos.y;
         spec.startFrame = letter->startFrame;
         spec.frames = letter->frames;
-        PlaceNameMover_Init(&wk->mover, &spec);
+        PlaceNameMover_Init(&work->mover, &spec);
         (*step)++;
         break;
     }
     case PLACE_NAME_LETTER_SLIDE_MOVE:
-        PlaceNameMover_Update(&wk->mover);
-        if (PlaceNameMover_IsDone(&wk->mover)) {
+        PlaceNameMover_Update(&work->mover);
+        if (PlaceNameMover_IsDone(&work->mover)) {
             CellActor_SetVisible(letter->actor, FALSE);
-            CellActor_SetVisible(wk->actor, FALSE);
-            BmpOam_ActorSetDrawEnable(wk->oamActor, FALSE);
+            CellActor_SetVisible(work->actor, FALSE);
+            BmpOam_ActorSetDrawEnable(work->oamActor, FALSE);
             (*step)++;
         }
         break;
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameMover_GetPosition(&wk->mover, &wk->pos);
-    PlaceNameText_SetPosition(letter, wk, &wk->pos);
+    PlaceNameMover_GetPosition(&work->mover, &work->pos);
+    PlaceNameText_SetPosition(letter, work, &work->pos);
     return TRUE;
 }
 
-static u32 PlaceNameText_Hide(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step) {
+static u32 PlaceNameText_Hide(PlaceNameLetter *letter, PlaceNameTextWork *work, s32 *step) {
     CellActor_SetVisible(letter->actor, FALSE);
-    CellActor_SetVisible(wk->actor, FALSE);
-    BmpOam_ActorSetDrawEnable(wk->oamActor, FALSE);
+    CellActor_SetVisible(work->actor, FALSE);
+    BmpOam_ActorSetDrawEnable(work->oamActor, FALSE);
     return FALSE;
 }
 
-static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *wk, const CellActorPosition *pos) {
+static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *work, const CellActorPosition *pos) {
     CellActorPosition letterPosition;
     CellActorPosition oamPosition;
     CellActorPosition actorPosition;
@@ -471,63 +472,63 @@ static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork
     CellActor_SetSurfacePosition(letter->actor, &letterPosition, letter->bgPriority);
     actorPosition.x += pos->x;
     actorPosition.y += pos->y;
-    CellActor_SetSurfacePosition(wk->actor, &actorPosition, letter->bgPriority);
+    CellActor_SetSurfacePosition(work->actor, &actorPosition, letter->bgPriority);
     oamPosition.x += pos->x;
     oamPosition.y += pos->y;
-    BmpOam_ActorSetPosition(wk->oamActor, oamPosition.x, oamPosition.y);
+    BmpOam_ActorSetPosition(work->oamActor, oamPosition.x, oamPosition.y);
 }
 
-static void PlaceNameFrame_Init(PlaceNameLetter *letter, void *work, const void *arg) {
-    PlaceNameFrameWork *wk = work;
+static void PlaceNameFrame_Init(PlaceNameLetter *letter, void *data, const void *arg) {
+    PlaceNameFrameWork *work = data;
     const PlaceNameFrameSetup *frame = arg;
 
     CellActor_SetSequence(letter->actor, 1);
     {
         CellActorSetup setup = { 0, 0, 0, 0, 0 };
-        wk->actor =
+        work->actor =
             CellActor_Create(letter->unit, frame->chars, frame->palette, frame->cellAnims, &setup, 0, letter->heapId);
     }
-    CellActor_SetVisible(wk->actor, FALSE);
-    CellActor_SetBgPriority(wk->actor, 1);
-    CellActor_SetPriority(wk->actor, 3);
+    CellActor_SetVisible(work->actor, FALSE);
+    CellActor_SetBgPriority(work->actor, 1);
+    CellActor_SetPriority(work->actor, 3);
 }
 
-static void PlaceNameFrame_Exit(PlaceNameLetter *letter, void *work) {
-    PlaceNameFrameWork *wk = work;
+static void PlaceNameFrame_Exit(PlaceNameLetter *letter, void *data) {
+    PlaceNameFrameWork *work = data;
 
-    if (wk->actor != NULL) {
-        CellActor_Delete(wk->actor);
-        wk->actor = NULL;
+    if (work->actor != NULL) {
+        CellActor_Delete(work->actor);
+        work->actor = NULL;
     }
 }
 
-static void PlaceNameFrame_SetSeason(PlaceNameLetter *letter, void *work, const void *arg) {
-    PlaceNameFrameWork *wk = work;
+static void PlaceNameFrame_SetSeason(PlaceNameLetter *letter, void *data, const void *arg) {
+    PlaceNameFrameWork *work = data;
     const u32 *season = arg;
 
-    wk->iconId = *season;
+    work->iconId = *season;
     PlaceNameLetter_SetState(letter, PLACE_NAME_LETTER_STATE_SET);
 }
 
-static u32 PlaceNameFrame_SetIcon(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step);
-static u32 PlaceNameFrame_SlideIn(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step);
-static u32 PlaceNameFrame_SlideOut(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step);
-static u32 PlaceNameFrame_Hide(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step);
+static u32 PlaceNameFrame_SetIcon(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step);
+static u32 PlaceNameFrame_SlideIn(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step);
+static u32 PlaceNameFrame_SlideOut(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step);
+static u32 PlaceNameFrame_Hide(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step);
 
-static u32 PlaceNameFrame_Update(PlaceNameLetter *letter, void *work) {
+static u32 PlaceNameFrame_Update(PlaceNameLetter *letter, void *data) {
     u32 (*handlers[PLACE_NAME_LETTER_STATE_COUNT])(PlaceNameLetter *, PlaceNameFrameWork *, s32 *) = {
         NULL, PlaceNameFrame_SlideIn, PlaceNameFrame_SlideOut, PlaceNameFrame_Hide, PlaceNameFrame_SetIcon,
     };
 
-    return handlers[letter->state](letter, work, &letter->step);
+    return handlers[letter->state](letter, data, &letter->step);
 }
 
-static u32 PlaceNameFrame_SetIcon(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step) {
-    CellActor_SetSequence(wk->actor, (u16)(wk->iconId + 2));
+static u32 PlaceNameFrame_SetIcon(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step) {
+    CellActor_SetSequence(work->actor, (u16)(work->iconId + 2));
     return FALSE;
 }
 
-static u32 PlaceNameFrame_SlideIn(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step) {
+static u32 PlaceNameFrame_SlideIn(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step) {
     // The slide in as a plain move, on the path of PLACE_NAME_LETTER_FRAME_ANIM_IN's. Nothing reads it either
     static const MoveSpec sMoveIn = { { { 0, 0x20 }, { 0, 0 } }, 0, 0 };
 
@@ -540,62 +541,63 @@ static u32 PlaceNameFrame_SlideIn(PlaceNameLetter *letter, PlaceNameFrameWork *w
         spec.swingStart =
             letter->startFrame >= spec.moveFrames ? letter->startFrame - spec.moveFrames : letter->startFrame;
         spec.swingFrames = (s16)(letter->frames * 0.4f);
-        PlaceNameAnim_Init(&wk->anim, &spec);
+        PlaceNameAnim_Init(&work->anim, &spec);
         CellActor_SetVisible(letter->actor, TRUE);
-        CellActor_SetVisible(wk->actor, TRUE);
+        CellActor_SetVisible(work->actor, TRUE);
         (*step)++;
         break;
     }
     case PLACE_NAME_LETTER_SLIDE_MOVE:
-        PlaceNameAnim_Update(&wk->anim);
-        if (PlaceNameAnim_IsDone(&wk->anim)) {
+        PlaceNameAnim_Update(&work->anim);
+        if (PlaceNameAnim_IsDone(&work->anim)) {
             (*step)++;
         }
         break;
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameAnim_GetPosition(&wk->anim, &wk->pos);
-    PlaceNameFrame_SetPosition(letter, wk, &wk->pos);
+    PlaceNameAnim_GetPosition(&work->anim, &work->pos);
+    PlaceNameFrame_SetPosition(letter, work, &work->pos);
     return TRUE;
 }
 
-static u32 PlaceNameFrame_SlideOut(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step) {
+static u32 PlaceNameFrame_SlideOut(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step) {
     switch (*step) {
     case PLACE_NAME_LETTER_SLIDE_START: {
         MoveSpec spec = PLACE_NAME_LETTER_FRAME_MOVE_OUT;
 
-        spec.path.start.x = wk->pos.x;
-        spec.path.start.y = wk->pos.y;
+        spec.path.start.x = work->pos.x;
+        spec.path.start.y = work->pos.y;
         spec.startFrame = letter->startFrame;
         spec.frames = letter->frames;
-        PlaceNameMover_Init(&wk->mover, &spec);
+        PlaceNameMover_Init(&work->mover, &spec);
         (*step)++;
         break;
     }
     case PLACE_NAME_LETTER_SLIDE_MOVE:
-        PlaceNameMover_Update(&wk->mover);
-        if (PlaceNameMover_IsDone(&wk->mover)) {
+        PlaceNameMover_Update(&work->mover);
+        if (PlaceNameMover_IsDone(&work->mover)) {
             CellActor_SetVisible(letter->actor, FALSE);
-            CellActor_SetVisible(wk->actor, FALSE);
+            CellActor_SetVisible(work->actor, FALSE);
             (*step)++;
         }
         break;
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameMover_GetPosition(&wk->mover, &wk->pos);
-    PlaceNameFrame_SetPosition(letter, wk, &wk->pos);
+    PlaceNameMover_GetPosition(&work->mover, &work->pos);
+    PlaceNameFrame_SetPosition(letter, work, &work->pos);
     return TRUE;
 }
 
-static u32 PlaceNameFrame_Hide(PlaceNameLetter *letter, PlaceNameFrameWork *wk, s32 *step) {
+static u32 PlaceNameFrame_Hide(PlaceNameLetter *letter, PlaceNameFrameWork *work, s32 *step) {
     CellActor_SetVisible(letter->actor, FALSE);
-    CellActor_SetVisible(wk->actor, FALSE);
+    CellActor_SetVisible(work->actor, FALSE);
     return FALSE;
 }
 
-static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const CellActorPosition *pos) {
+static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *work,
+                                       const CellActorPosition *pos) {
     CellActorPosition letterPosition;
     CellActorPosition actorPosition;
 
@@ -606,7 +608,7 @@ static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWo
     CellActor_SetSurfacePosition(letter->actor, &letterPosition, letter->bgPriority);
     actorPosition.x += pos->x;
     actorPosition.y += pos->y;
-    CellActor_SetSurfacePosition(wk->actor, &actorPosition, letter->bgPriority);
+    CellActor_SetSurfacePosition(work->actor, &actorPosition, letter->bgPriority);
 }
 
 static void PlaceNameMover_Init(Mover *mover, const MoveSpec *spec) {

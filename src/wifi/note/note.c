@@ -488,8 +488,8 @@ static BOOL WifiNote_ProcInit(GameProc *proc, u32 *state, void *param, void *wor
 static BOOL WifiNote_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiNote_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static void WifiNote_VBlank(TCB *tcb, void *data);
-static void WifiNote_InitDraw(WifiNoteWork *wk, HeapID heapId);
-static void WifiNote_ExitDraw(WifiNoteWork *wk);
+static void WifiNote_InitDraw(WifiNoteWork *work, HeapID heapId);
+static void WifiNote_ExitDraw(WifiNoteWork *work);
 static void WifiNote_CreateWindow(WifiNoteDraw *draw, PrintWindow *window, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                   u8 palette, u32 charOffset, u8 color);
 static void WifiNoteData_Init(WifiNoteData *data, WifiNoteParam *param, HeapID heapId);
@@ -607,7 +607,7 @@ static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *cha
                                         HeapID heapId);
 static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens, s32 pos,
                                        HeapID heapId);
-static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *wk, WifiNoteData *data,
+static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *work, WifiNoteData *data,
                                    WifiNoteDraw *draw, HeapID heapId);
 static NameEntryParam *WifiNoteCodeInput_CreateNameParam(WifiNoteCodeInput *codeInput, WifiNoteData *data, BOOL isNew,
                                                          HeapID heapId);
@@ -911,78 +911,78 @@ static inline void WifiNote_LoadScreen(u8 bg, const NNSG2dScreenData *screen) {
     GFL_BGSystemLoadScriptAreaAll(bg, screen->rawData, 0, 0, screen->screenWidth / 8, screen->screenHeight / 8);
 }
 
-static BOOL WifiNote_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiNoteWork *wk;
+static BOOL WifiNote_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiNoteWork *work;
 
     GFL_OvlLoad(OVERLAY_WIFICLUB);
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_NOTE, 0xc0000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiNoteWork), HEAPID_WIFI_NOTE);
-    MI_CpuFill8(wk, 0, sizeof(WifiNoteWork));
-    wk->param = param;
-    wk->vblankTask = NULL;
-    WifiNoteData_Init(&wk->data, wk->param, HEAPID_WIFI_NOTE);
-    WifiNoteDraw_Init(&wk->draw, &wk->data, HEAPID_WIFI_NOTE);
-    if (wk->vblankTask == NULL) {
-        wk->vblankTask = GFL_VBlankTCBAdd(WifiNote_VBlank, wk, 16);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiNoteWork), HEAPID_WIFI_NOTE);
+    MI_CpuFill8(work, 0, sizeof(WifiNoteWork));
+    work->param = param;
+    work->vblankTask = NULL;
+    WifiNoteData_Init(&work->data, work->param, HEAPID_WIFI_NOTE);
+    WifiNoteDraw_Init(&work->draw, &work->data, HEAPID_WIFI_NOTE);
+    if (work->vblankTask == NULL) {
+        work->vblankTask = GFL_VBlankTCBAdd(WifiNote_VBlank, work, 16);
     }
     return TRUE;
 }
 
-static BOOL WifiNote_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiNoteWork *wk = work;
+static BOOL WifiNote_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiNoteWork *work = data;
     BOOL done;
 
     switch (*state) {
     case STATE_RUN:
-        switch (wk->mode) {
+        switch (work->mode) {
         case WIFI_NOTE_MODE_SELECT:
-            done = WifiNoteModeSelect_Main(&wk->modeSelect, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+            done = WifiNoteModeSelect_Main(&work->modeSelect, &work->data, &work->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_FRIEND_LIST:
-            done = WifiNoteFriendList_Main(&wk->friendList, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+            done = WifiNoteFriendList_Main(&work->friendList, &work->data, &work->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_CODE_INPUT:
-            done = WifiNoteCodeInput_Main(&wk->codeInput, wk, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+            done = WifiNoteCodeInput_Main(&work->codeInput, work, &work->data, &work->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_MY_CODE:
-            done = WifiNoteMyCode_Main(&wk->myCode, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+            done = WifiNoteMyCode_Main(&work->myCode, &work->data, &work->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_FRIEND_INFO:
-            done = WifiNoteFriendInfo_Main(&wk->friendInfo, &wk->data, &wk->draw, HEAPID_WIFI_NOTE);
+            done = WifiNoteFriendInfo_Main(&work->friendInfo, &work->data, &work->draw, HEAPID_WIFI_NOTE);
             break;
         case WIFI_NOTE_MODE_RETURN:
-            wk->param->result = WIFI_NOTE_RESULT_RETURN;
+            work->param->result = WIFI_NOTE_RESULT_RETURN;
             return TRUE;
         case WIFI_NOTE_MODE_EXIT:
-            wk->param->result = WIFI_NOTE_RESULT_EXIT;
+            work->param->result = WIFI_NOTE_RESULT_EXIT;
             return TRUE;
         }
         if (done == TRUE) {
-            wk->mode = wk->data.nextMode;
-            wk->data.seq = wk->data.nextSequence;
-            wk->wait = 4;
+            work->mode = work->data.nextMode;
+            work->data.seq = work->data.nextSequence;
+            work->wait = 4;
             *state = STATE_WAIT;
         }
         break;
     case STATE_WAIT:
-        wk->wait--;
-        if (wk->wait <= 0) {
+        work->wait--;
+        if (work->wait <= 0) {
             *state = STATE_RUN;
         }
         break;
     }
-    WifiNoteDraw_Main(&wk->draw);
+    WifiNoteDraw_Main(&work->draw);
     return FALSE;
 }
 
-static BOOL WifiNote_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiNoteWork *wk = work;
+static BOOL WifiNote_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiNoteWork *work = data;
 
-    GFL_TCBRemove(wk->vblankTask);
-    wk->vblankTask = NULL;
-    WifiNoteDraw_Exit(&wk->draw);
-    WifiNoteData_Exit(&wk->data, wk->param);
+    GFL_TCBRemove(work->vblankTask);
+    work->vblankTask = NULL;
+    WifiNoteDraw_Exit(&work->draw);
+    WifiNoteData_Exit(&work->data, work->param);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFI_NOTE);
     GFL_OvlUnload(OVERLAY_APP_UI);
@@ -991,23 +991,23 @@ static BOOL WifiNote_ProcExit(GameProc *proc, u32 *state, void *param, void *wor
 }
 
 static void WifiNote_VBlank(TCB *tcb, void *data) {
-    WifiNoteWork *wk = data;
+    WifiNoteWork *work = data;
 
-    WifiNoteDraw_VBlank(&wk->draw);
+    WifiNoteDraw_VBlank(&work->draw);
 }
 
 // Starts the screen's graphics again after the name or code entry, and ends them before it
-static void WifiNote_InitDraw(WifiNoteWork *wk, HeapID heapId) {
-    WifiNoteDraw_Init(&wk->draw, &wk->data, heapId);
-    if (wk->vblankTask == NULL) {
-        wk->vblankTask = GFL_VBlankTCBAdd(WifiNote_VBlank, wk, 16);
+static void WifiNote_InitDraw(WifiNoteWork *work, HeapID heapId) {
+    WifiNoteDraw_Init(&work->draw, &work->data, heapId);
+    if (work->vblankTask == NULL) {
+        work->vblankTask = GFL_VBlankTCBAdd(WifiNote_VBlank, work, 16);
     }
 }
 
-static void WifiNote_ExitDraw(WifiNoteWork *wk) {
-    GFL_TCBRemove(wk->vblankTask);
-    wk->vblankTask = NULL;
-    WifiNoteDraw_Exit(&wk->draw);
+static void WifiNote_ExitDraw(WifiNoteWork *work) {
+    GFL_TCBRemove(work->vblankTask);
+    work->vblankTask = NULL;
+    WifiNoteDraw_Exit(&work->draw);
 }
 
 // charOffset is not used
@@ -2729,7 +2729,7 @@ static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *dra
 
 // The name entry and then the code input for a new friend, or the name entry alone for a friend of the roster. The
 // screen's graphics and the menus' overlay make room for them
-static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *wk, WifiNoteData *data,
+static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *work, WifiNoteData *data,
                                    WifiNoteDraw *draw, HeapID heapId) {
     switch (data->seq) {
     case CODE_INPUT_SEQUENCE_NEW_INIT: {
@@ -2741,7 +2741,7 @@ static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *w
         blocks[1] = 4;
         blocks[2] = 4;
         codeInput->codeParam = CodeInputParam_Create(heapId, CODE_INPUT_MODE_FRIEND_CODE, 0, 12, blocks);
-        WifiNote_ExitDraw(wk);
+        WifiNote_ExitDraw(work);
         codeInput->procManager = CreateGameProcManager(heapId);
         QueueGameProc(codeInput->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeInput->nameParam);
         data->seq = CODE_INPUT_SEQUENCE_NEW_NAME;
@@ -2772,12 +2772,12 @@ static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *w
         NameEntryParam_Free(codeInput->nameParam);
         CodeInputParam_Free(codeInput->codeParam);
         GFL_OvlLoad(OVERLAY_APP_UI);
-        WifiNote_InitDraw(wk, heapId);
+        WifiNote_InitDraw(work, heapId);
         return TRUE;
     case CODE_INPUT_SEQUENCE_NAME_INIT:
         GFL_OvlUnload(OVERLAY_APP_UI);
         codeInput->nameParam = WifiNoteCodeInput_CreateNameParam(codeInput, data, FALSE, heapId);
-        WifiNote_ExitDraw(wk);
+        WifiNote_ExitDraw(work);
         codeInput->procManager = CreateGameProcManager(heapId);
         QueueGameProc(codeInput->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, codeInput->nameParam);
         data->seq = CODE_INPUT_SEQUENCE_NAME;
@@ -2799,7 +2799,7 @@ static BOOL WifiNoteCodeInput_Main(WifiNoteCodeInput *codeInput, WifiNoteWork *w
     case CODE_INPUT_SEQUENCE_NAME_END:
         NameEntryParam_Free(codeInput->nameParam);
         GFL_OvlLoad(OVERLAY_APP_UI);
-        WifiNote_InitDraw(wk, heapId);
+        WifiNote_InitDraw(work, heapId);
         return TRUE;
     }
     return FALSE;

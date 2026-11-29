@@ -45,13 +45,14 @@ typedef struct {
 } EasyChatInputViewToolScrollWork;
 
 // Scrolls a BG by vector pixels over wait frames, once EasyChatInputViewTool_WaitScroll is first called
-void EasyChatInputViewTool_SetupScrollWork(EasyChatInputViewToolScrollWork *wk, u32 bg, int direction, int vector,
+void EasyChatInputViewTool_SetupScrollWork(EasyChatInputViewToolScrollWork *work, u32 bg, int direction, int vector,
                                            int wait);
-BOOL EasyChatInputViewTool_WaitScroll(EasyChatInputViewToolScrollWork *wk);
-void EasyChatInputViewTool_SetupBlendWork(EasyChatInputViewToolBlendWork *wk, int plane1, int plane2, int start,
+BOOL EasyChatInputViewTool_WaitScroll(EasyChatInputViewToolScrollWork *work);
+void EasyChatInputViewTool_SetupBlendWork(EasyChatInputViewToolBlendWork *work, int plane1, int plane2, int start,
                                           int end, int wait);
-BOOL EasyChatInputViewTool_WaitBlend(EasyChatInputViewToolBlendWork *wk);
-void EasyChatInputViewTool_SetupBrightWork(EasyChatInputViewToolBlendWork *wk, int plane, int start, int end, int wait);
-BOOL EasyChatInputViewTool_WaitBright(EasyChatInputViewToolBlendWork *wk);
+BOOL EasyChatInputViewTool_WaitBlend(EasyChatInputViewToolBlendWork *work);
+void EasyChatInputViewTool_SetupBrightWork(EasyChatInputViewToolBlendWork *work, int plane, int start, int end,
+                                           int wait);
+BOOL EasyChatInputViewTool_WaitBright(EasyChatInputViewToolBlendWork *work);
 
 #endif // POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_TOOL_H

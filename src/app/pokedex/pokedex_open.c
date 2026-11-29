@@ -102,32 +102,32 @@ static u32 (*const sSteps[])(PokedexOpenWork *work) = {
     PokedexOpen_StepWaitWipeOut, PokedexOpen_StepWaitInput, PokedexOpen_StepOpen,
 };
 
-static BOOL PokedexOpen_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PokedexOpenWork *wk;
+static BOOL PokedexOpen_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    PokedexOpenWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEDEX_OPEN, 0x60000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PokedexOpenWork), HEAPID_POKEDEX_OPEN);
-    MI_CpuFill8(wk, 0, sizeof(PokedexOpenWork));
-    wk->param = param;
+    work = GFL_ProcInitSubsystem(proc, sizeof(PokedexOpenWork), HEAPID_POKEDEX_OPEN);
+    MI_CpuFill8(work, 0, sizeof(PokedexOpenWork));
+    work->param = param;
     return TRUE;
 }
 
-static BOOL PokedexOpen_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    if (PokedexOpen_RunStep(work) == FALSE) {
+static BOOL PokedexOpen_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    if (PokedexOpen_RunStep(data) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL PokedexOpen_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PokedexOpen_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_POKEDEX_OPEN);
     return TRUE;
 }
 
-static BOOL PokedexOpen_RunStep(PokedexOpenWork *work) {
-    work->step = sSteps[work->step](work);
-    if (work->step != STEP_DONE) {
+static BOOL PokedexOpen_RunStep(PokedexOpenWork *data) {
+    data->step = sSteps[data->step](data);
+    if (data->step != STEP_DONE) {
         return TRUE;
     }
     return FALSE;
@@ -158,12 +158,12 @@ static void PokedexOpen_VBlank(TCB *tcb, void *data) {
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
-static void PokedexOpen_AddVBlank(PokedexOpenWork *work) {
-    work->vblankTask = GFL_VBlankTCBAdd(PokedexOpen_VBlank, work, 0);
+static void PokedexOpen_AddVBlank(PokedexOpenWork *data) {
+    data->vblankTask = GFL_VBlankTCBAdd(PokedexOpen_VBlank, data, 0);
 }
 
-static void PokedexOpen_RemoveVBlank(PokedexOpenWork *work) {
-    GFL_TCBRemove(work->vblankTask);
+static void PokedexOpen_RemoveVBlank(PokedexOpenWork *data) {
+    GFL_TCBRemove(data->vblankTask);
 }
 
 static inline void PokedexOpen_InitCoverTopBG(void) {
@@ -281,10 +281,10 @@ static void PokedexOpen_FreeBG(void) {
     GFL_BGSystemFree();
 }
 
-static void PokedexOpen_LoadGraphics(PokedexOpenWork *work) {
+static void PokedexOpen_LoadGraphics(PokedexOpenWork *data) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_TAIL(HEAPID_POKEDEX_OPEN));
 
-    if (getTrainerGender(work->param->playerInfo) == GENDER_MALE) {
+    if (getTrainerGender(data->param->playerInfo) == GENDER_MALE) {
         GFL_G2DIOLoadArcNCLRDefault(arc, 0x68, PALTYPE_MAIN_BG_EX, 0x4000, 0, HEAPID_POKEDEX_OPEN);
         GFL_G2DIOLoadArcNCLRDefault(arc, 0x68, PALTYPE_MAIN_BG_EX, 0x6000, 0, HEAPID_POKEDEX_OPEN);
         GFL_G2DIOLoadArcNCLRDefault(arc, 0x68, PALTYPE_SUB_BG_EX, 0x4000, 0, HEAPID_POKEDEX_OPEN);
@@ -306,8 +306,8 @@ static void PokedexOpen_LoadGraphics(PokedexOpenWork *work) {
 }
 
 // Replaces the cover's characters and palette with the downloaded Pokédex skin, if there is a valid one
-static void PokedexOpen_LoadSkin(PokedexOpenWork *work) {
-    SaveControl *save = GameData_GetSaveControl(work->param->gameData);
+static void PokedexOpen_LoadSkin(PokedexOpenWork *data) {
+    SaveControl *save = GameData_GetSaveControl(data->param->gameData);
     void *block;
     void *characters;
     void *palette;
@@ -334,7 +334,7 @@ static void PokedexOpen_LoadSkin(PokedexOpenWork *work) {
     freeIntermediateSaveExtraBlksAfterLoad(save, SKIN_BLOCK);
 }
 
-static u32 PokedexOpen_StepSetup(PokedexOpenWork *work) {
+static u32 PokedexOpen_StepSetup(PokedexOpenWork *data) {
     GFL_BGSystemSetEnabledBGsA(0);
     GFL_BGSystemSetEnabledBGsB(0);
     G2_BlendNone();
@@ -342,17 +342,17 @@ static u32 PokedexOpen_StepSetup(PokedexOpenWork *work) {
     GFL_BGSystemSetDisplayLayout(0);
     PokedexOpen_SetVRAM();
     PokedexOpen_InitBG();
-    PokedexOpen_LoadGraphics(work);
-    PokedexOpen_LoadSkin(work);
+    PokedexOpen_LoadGraphics(data);
+    PokedexOpen_LoadSkin(data);
     GFL_NetSetIconScreen(TRUE, HEAPID_POKEDEX_OPEN);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    PokedexOpen_AddVBlank(work);
+    PokedexOpen_AddVBlank(data);
     PokedexCommon_WipeIn(HEAPID_POKEDEX_OPEN);
     return STEP_WAIT_WIPE_IN;
 }
 
-static u32 PokedexOpen_StepEnd(PokedexOpenWork *work) {
-    PokedexOpen_RemoveVBlank(work);
+static u32 PokedexOpen_StepEnd(PokedexOpenWork *data) {
+    PokedexOpen_RemoveVBlank(data);
     PokedexOpen_FreeBG();
     G2_BlendNone();
     G2S_BlendNone();
@@ -361,14 +361,14 @@ static u32 PokedexOpen_StepEnd(PokedexOpenWork *work) {
     return STEP_DONE;
 }
 
-static u32 PokedexOpen_StepWaitWipeIn(PokedexOpenWork *work) {
+static u32 PokedexOpen_StepWaitWipeIn(PokedexOpenWork *data) {
     if (GFL_WipeIsFinished() == TRUE) {
         return STEP_WAIT_INPUT;
     }
     return STEP_WAIT_WIPE_IN;
 }
 
-static u32 PokedexOpen_StepWaitWipeOut(PokedexOpenWork *work) {
+static u32 PokedexOpen_StepWaitWipeOut(PokedexOpenWork *data) {
     if (GFL_WipeIsFinished() == TRUE) {
         return STEP_END;
     }
@@ -376,11 +376,11 @@ static u32 PokedexOpen_StepWaitWipeOut(PokedexOpenWork *work) {
 }
 
 // Waits for the player to open the cover, or to leave
-static u32 PokedexOpen_StepWaitInput(PokedexOpenWork *work) {
-    if (work->timer == WAIT_FRAMES) {
+static u32 PokedexOpen_StepWaitInput(PokedexOpenWork *data) {
+    if (data->timer == WAIT_FRAMES) {
         return STEP_OPEN;
     }
-    work->timer++;
+    data->timer++;
     if (GFL_HIDIsTouchHeld() == TRUE) {
         GCTX_HIDSetUsingTouch(TRUE);
         return STEP_OPEN;
@@ -391,13 +391,13 @@ static u32 PokedexOpen_StepWaitInput(PokedexOpenWork *work) {
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         GCTX_HIDSetUsingTouch(FALSE);
-        work->param->result = POKEDEX_OPEN_RESULT_BACK;
+        data->param->result = POKEDEX_OPEN_RESULT_BACK;
         PokedexCommon_WipeOut(HEAPID_POKEDEX_OPEN);
         return STEP_WAIT_WIPE_OUT;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
         GCTX_HIDSetUsingTouch(FALSE);
-        work->param->result = POKEDEX_OPEN_RESULT_CLOSE;
+        data->param->result = POKEDEX_OPEN_RESULT_CLOSE;
         PokedexCommon_WipeOut(HEAPID_POKEDEX_OPEN);
         return STEP_WAIT_WIPE_OUT;
     }
@@ -405,49 +405,49 @@ static u32 PokedexOpen_StepWaitInput(PokedexOpenWork *work) {
 }
 
 // Slides the cover's halves apart, zooms into the cover and wipes out
-static u32 PokedexOpen_StepOpen(PokedexOpenWork *work) {
-    switch (work->part) {
+static u32 PokedexOpen_StepOpen(PokedexOpenWork *data) {
+    switch (data->part) {
     case OPEN_SLIDE:
-        if (work->frame == 26) {
+        if (data->frame == 26) {
             GFL_SoundSEPlay(SEQ_SE_SYS_76);
-            work->frame = 0;
-            work->part++;
+            data->frame = 0;
+            data->part++;
         } else {
             GFL_BGSystemMoveBGRequest(BG_COVER_TOP, BG_MOVE_UP, 8);
             GFL_BGSystemMoveBGRequest(BG_COVER_BACK, BG_MOVE_UP, 8);
             GFL_BGSystemMoveBGRequest(BG_COVER_FRONT, BG_MOVE_UP, 8);
             GFL_BGSystemMoveBGRequest(BG_COVER_SUB, BG_MOVE_UP, 8);
-            work->frame++;
+            data->frame++;
         }
         break;
     case OPEN_ZOOM_START:
-        if (work->frame == 32) {
+        if (data->frame == 32) {
             GFL_SoundSEPlay(SEQ_SE_SYS_77);
             GFL_BGSystemAdjustBGOriginRequest(BG_COVER_TOP, BG_CENTER_SET_X, 0x80);
             GFL_BGSystemAdjustBGOriginRequest(BG_COVER_TOP, BG_CENTER_SET_Y, 0x78);
             GFL_BGSystemAdjustBGOriginRequest(BG_SUB_TOP, BG_CENTER_SET_X, 0x80);
             GFL_BGSystemAdjustBGOriginRequest(BG_SUB_TOP, BG_CENTER_SET_Y, 0x60);
-            work->frame = 0;
-            work->part++;
+            data->frame = 0;
+            data->part++;
         } else {
-            work->frame++;
+            data->frame++;
         }
         break;
     case OPEN_ZOOM:
         PokedexOpen_ZoomCover();
-        if (work->frame == 4) {
+        if (data->frame == 4) {
             GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 4,
                         HEAPID_POKEDEX_OPEN);
-            work->frame = 0;
-            work->part++;
+            data->frame = 0;
+            data->part++;
         } else {
-            work->frame++;
+            data->frame++;
         }
         break;
     case OPEN_WIPE:
         PokedexOpen_ZoomCover();
         if (GFL_WipeIsFinished() == TRUE) {
-            work->param->result = POKEDEX_OPEN_RESULT_DONE;
+            data->param->result = POKEDEX_OPEN_RESULT_DONE;
             return STEP_END;
         }
         break;

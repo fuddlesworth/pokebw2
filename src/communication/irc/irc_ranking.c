@@ -215,7 +215,7 @@ typedef struct {
 
 typedef struct IrcRankingStepMan IrcRankingStepMan;
 typedef struct IrcRankingWork IrcRankingWork;
-typedef void (*IrcRankingStepFunction)(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
+typedef void (*IrcRankingStepFunction)(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work);
 
 struct IrcRankingStepMan {
     IrcRankingStepFunction step;
@@ -246,7 +246,7 @@ struct IrcRankingWork {
 static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL IrcRanking_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *wk, IrcRankingStepFunction step);
+static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *work, IrcRankingStepFunction step);
 static void IrcRankingStepMan_Free(IrcRankingStepMan *mgr);
 static void IrcRankingStepMan_Run(IrcRankingStepMan *mgr);
 static BOOL IrcRankingStepMan_IsDone(IrcRankingStepMan *mgr);
@@ -258,10 +258,10 @@ enum {
     STEP_FADE_DONE,
 };
 
-static void IrcRanking_StepFadeIn(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
-static void IrcRanking_StepFadeOut(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
-static void IrcRanking_StepInput(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
-static void IrcRanking_StepScrollToLatest(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk);
+static void IrcRanking_StepFadeIn(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work);
+static void IrcRanking_StepFadeOut(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work);
+static void IrcRanking_StepInput(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work);
+static void IrcRanking_StepScrollToLatest(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work);
 static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapId);
 static void IrcRankingBG_Free(IrcRankingBG *bg);
 static void IrcRankingBG_VBlank(IrcRankingBG *bg);
@@ -391,36 +391,36 @@ static const IrcRankingBGInfo sIrcRankingBGInfos[BG_COUNT] = {
       BGMODE_TEXT },
 };
 
-static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcRankingWork *wk;
+static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcRankingWork *work;
     IrcCompatibleParam4 *rankingParam = param;
     ArcTool *arc;
     CellActorSetup setup;
     int i;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x60000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcRankingWork), HEAP_ID);
-    MI_CpuFill8(wk, 0, sizeof(IrcRankingWork));
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcRankingWork), HEAP_ID);
+    MI_CpuFill8(work, 0, sizeof(IrcRankingWork));
     if (rankingParam->gsys != NULL) {
-        wk->gameData = GSYS_GetGameData(rankingParam->gsys);
+        work->gameData = GSYS_GetGameData(rankingParam->gsys);
     } else {
-        wk->gameData = GameData_Create(HEAPID_USER);
+        work->gameData = GameData_Create(HEAPID_USER);
     }
-    wk->queue = PrintQueue_CreateDefault(HEAP_ID);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAP_ID);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
-    wk->ranking = IrcRankingData_Create(wk->gameData, HEAP_ID);
-    IrcRankingGraphic_Create(&wk->graphic, wk->gameData, HEAP_ID);
-    wk->bmpOam = BmpOam_Init(HEAP_ID, IrcRankingGraphic_GetUnit(&wk->graphic));
-    IrcRankingStepMan_Init(&wk->stepMan, wk, IrcRanking_StepFadeIn);
-    IrcRankingTouch_Init(&wk->touch, HEAP_ID);
-    IrcRankingFling_Init(&wk->fling);
-    IrcRankingList_Init(&wk->list, 1, 2, 5, 6, IrcRankingGraphic_GetBG(&wk->graphic),
-                        IrcRankingGraphic_GetUnit(&wk->graphic), wk->msgData, wk->ranking, HEAP_ID);
-    wk->button =
-        IrcAppBar_Create(2, IrcRankingGraphic_GetUnit(&wk->graphic), 4, 13, 0, 2, wk->font, wk->queue, HEAP_ID);
+    work->queue = PrintQueue_CreateDefault(HEAP_ID);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAP_ID);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
+    work->ranking = IrcRankingData_Create(work->gameData, HEAP_ID);
+    IrcRankingGraphic_Create(&work->graphic, work->gameData, HEAP_ID);
+    work->bmpOam = BmpOam_Init(HEAP_ID, IrcRankingGraphic_GetUnit(&work->graphic));
+    IrcRankingStepMan_Init(&work->stepMan, work, IrcRanking_StepFadeIn);
+    IrcRankingTouch_Init(&work->touch, HEAP_ID);
+    IrcRankingFling_Init(&work->fling);
+    IrcRankingList_Init(&work->list, 1, 2, 5, 6, IrcRankingGraphic_GetBG(&work->graphic),
+                        IrcRankingGraphic_GetUnit(&work->graphic), work->msgData, work->ranking, HEAP_ID);
+    work->button =
+        IrcAppBar_Create(2, IrcRankingGraphic_GetUnit(&work->graphic), 4, 13, 0, 2, work->font, work->queue, HEAP_ID);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, HEAP_ID);
-    wk->palette = CellActorSystem_LoadPlttEx(arc, 5, CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAP_ID);
+    work->palette = CellActorSystem_LoadPlttEx(arc, 5, CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAP_ID);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 8;
@@ -430,62 +430,62 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *work)
     for (i = 0; i < LABEL_COUNT; i++) {
         setup.x = sIrcRankingLabelDefs[i].x;
         setup.y = sIrcRankingLabelDefs[i].y;
-        wk->labels[i] = IrcRankingLabel_Create(&setup, sIrcRankingLabelDefs[i].width, sIrcRankingLabelDefs[i].height,
-                                               wk->palette, 0, 0, wk->bmpOam, wk->queue, HEAP_ID);
-        IrcRankingLabel_SetColor(wk->labels[i], LABEL_COLOR);
-        IrcRankingLabel_SetPosition(wk->labels[i], 0, 0, LABEL_ALIGN_CENTER);
-        IrcRankingLabel_PrintMessage(wk->labels[i], wk->msgData, i + 1, wk->font);
+        work->labels[i] = IrcRankingLabel_Create(&setup, sIrcRankingLabelDefs[i].width, sIrcRankingLabelDefs[i].height,
+                                                 work->palette, 0, 0, work->bmpOam, work->queue, HEAP_ID);
+        IrcRankingLabel_SetColor(work->labels[i], LABEL_COLOR);
+        IrcRankingLabel_SetPosition(work->labels[i], 0, 0, LABEL_ALIGN_CENTER);
+        IrcRankingLabel_PrintMessage(work->labels[i], work->msgData, i + 1, work->font);
     }
     return TRUE;
 }
 
-static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcRankingWork *wk = work;
+static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcRankingWork *work = data;
     IrcCompatibleParam4 *rankingParam = param;
     int i;
 
     for (i = 0; i < LABEL_COUNT; i++) {
-        IrcRankingLabel_Free(wk->labels[i]);
+        IrcRankingLabel_Free(work->labels[i]);
     }
-    CellActorSystem_FreePltt(wk->palette);
-    IrcAppBar_Free(wk->button);
-    IrcRankingList_Free(&wk->list);
-    IrcRankingFling_Free(&wk->fling);
-    IrcRankingTouch_Free(&wk->touch);
-    IrcRankingStepMan_Free(&wk->stepMan);
-    BmpOam_Exit(wk->bmpOam);
-    IrcRankingGraphic_Free(&wk->graphic);
-    IrcRankingData_Free(wk->ranking);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_FontFree(wk->font);
-    PrintQueue_Free(wk->queue);
+    CellActorSystem_FreePltt(work->palette);
+    IrcAppBar_Free(work->button);
+    IrcRankingList_Free(&work->list);
+    IrcRankingFling_Free(&work->fling);
+    IrcRankingTouch_Free(&work->touch);
+    IrcRankingStepMan_Free(&work->stepMan);
+    BmpOam_Exit(work->bmpOam);
+    IrcRankingGraphic_Free(&work->graphic);
+    IrcRankingData_Free(work->ranking);
+    GFL_MessageDataFree(work->msgData);
+    GFL_FontFree(work->font);
+    PrintQueue_Free(work->queue);
     if (rankingParam->gsys == NULL) {
-        GameData_Free(wk->gameData);
+        GameData_Free(work->gameData);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAP_ID);
     return TRUE;
 }
 
-static BOOL IrcRanking_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcRankingWork *wk = work;
+static BOOL IrcRanking_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcRankingWork *work = data;
     int i;
 
-    IrcRankingStepMan_Run(&wk->stepMan);
-    IrcRankingGraphic_Update(&wk->graphic);
-    PrintQueue_Main(wk->queue);
+    IrcRankingStepMan_Run(&work->stepMan);
+    IrcRankingGraphic_Update(&work->graphic);
+    PrintQueue_Main(work->queue);
     for (i = 0; i < LABEL_COUNT; i++) {
-        IrcRankingLabel_Update(wk->labels[i]);
+        IrcRankingLabel_Update(work->labels[i]);
     }
-    if (IrcRankingStepMan_IsDone(&wk->stepMan)) {
+    if (IrcRankingStepMan_IsDone(&work->stepMan)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *wk, IrcRankingStepFunction step) {
+static void IrcRankingStepMan_Init(IrcRankingStepMan *mgr, IrcRankingWork *work, IrcRankingStepFunction step) {
     MI_CpuFill8(mgr, 0, sizeof(IrcRankingStepMan));
-    mgr->work = wk;
+    mgr->work = work;
     IrcRankingStepMan_SetStep(mgr, step);
 }
 
@@ -512,7 +512,7 @@ static void IrcRankingStepMan_SetDone(IrcRankingStepMan *mgr) {
     mgr->done = TRUE;
 }
 
-static void IrcRanking_StepFadeIn(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk) {
+static void IrcRanking_StepFadeIn(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work) {
     switch (*state) {
     case STEP_FADE_START:
         GFL_FadeSet(3, 16, 0, 0);
@@ -526,11 +526,11 @@ static void IrcRanking_StepFadeIn(IrcRankingStepMan *mgr, int *state, IrcRanking
     case STEP_FADE_DONE:
         // BUG: the list reports -1 when the player is not in it, and this compares with 0xffff
 #ifdef BUGFIX
-        if (IrcRankingList_FindLatest(&wk->list) != -1) {
+        if (IrcRankingList_FindLatest(&work->list) != -1) {
 #else
-        if (IrcRankingList_FindLatest(&wk->list) != 0xffff) {
+        if (IrcRankingList_FindLatest(&work->list) != 0xffff) {
 #endif
-            IrcRankingStepMan_SetStep(&wk->stepMan, IrcRanking_StepScrollToLatest);
+            IrcRankingStepMan_SetStep(&work->stepMan, IrcRanking_StepScrollToLatest);
         } else {
             IrcRankingStepMan_SetStep(mgr, IrcRanking_StepInput);
         }
@@ -538,7 +538,7 @@ static void IrcRanking_StepFadeIn(IrcRankingStepMan *mgr, int *state, IrcRanking
     }
 }
 
-static void IrcRanking_StepFadeOut(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk) {
+static void IrcRanking_StepFadeOut(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work) {
     switch (*state) {
     case STEP_FADE_START:
         GFL_FadeSet(3, 0, 16, 0);
@@ -556,87 +556,87 @@ static void IrcRanking_StepFadeOut(IrcRankingStepMan *mgr, int *state, IrcRankin
 }
 
 // Scrolls the list with the stylus, the Control Pad and the fling that follows
-static void IrcRanking_StepInput(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk) {
+static void IrcRanking_StepInput(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work) {
     u32 keyFrames;
     IrcRankingPoint delta;
     u32 moveFrames;
     VecFx32 release;
 
-    if (!IrcAppBar_IsPressedOrDone(wk->button)) {
-        if (IrcRankingTouch_GetHeldKeys(&wk->touch, &keyFrames) & PAD_KEY_DOWN) {
+    if (!IrcAppBar_IsPressedOrDone(work->button)) {
+        if (IrcRankingTouch_GetHeldKeys(&work->touch, &keyFrames) & PAD_KEY_DOWN) {
             if (FX32_CONST(keyFrames) > FX32_CONST(KEY_SCROLL_START_FRAMES)) {
-                IrcRankingFling_Start(&wk->fling,
+                IrcRankingFling_Start(&work->fling,
                                       FX_Mul(FX_Div(FX32_CONST(keyFrames) - FX32_CONST(KEY_SCROLL_START_FRAMES),
                                                     FX32_CONST(KEY_SCROLL_FRAMES)),
                                              FX32_CONST(60)),
                                       KEY_SCROLL_FRAMES_FLING);
             } else {
-                IrcRankingFling_Start(&wk->fling, FX32_CONST(2), KEY_SCROLL_FRAMES_FLING);
+                IrcRankingFling_Start(&work->fling, FX32_CONST(2), KEY_SCROLL_FRAMES_FLING);
             }
-        } else if (IrcRankingTouch_GetHeldKeys(&wk->touch, &keyFrames) & PAD_KEY_UP) {
+        } else if (IrcRankingTouch_GetHeldKeys(&work->touch, &keyFrames) & PAD_KEY_UP) {
             if (FX32_CONST(keyFrames) > FX32_CONST(KEY_SCROLL_START_FRAMES)) {
-                IrcRankingFling_Start(&wk->fling,
+                IrcRankingFling_Start(&work->fling,
                                       -FX_Mul(FX_Div(FX32_CONST(keyFrames) - FX32_CONST(KEY_SCROLL_START_FRAMES),
                                                      FX32_CONST(KEY_SCROLL_FRAMES)),
                                               FX32_CONST(60)),
                                       KEY_SCROLL_FRAMES_FLING);
             } else {
-                IrcRankingFling_Start(&wk->fling, -FX32_CONST(2), KEY_SCROLL_FRAMES_FLING);
+                IrcRankingFling_Start(&work->fling, -FX32_CONST(2), KEY_SCROLL_FRAMES_FLING);
             }
-        } else if (IrcRankingTouch_GetMove(&wk->touch, NULL, NULL, &delta)) {
-            IrcRankingList_Move(&wk->list, -delta.y);
-            IrcRankingFling_Stop(&wk->fling);
-        } else if (IrcRankingTouch_GetRelease(&wk->touch, NULL, NULL, &release, &moveFrames)) {
-            IrcRankingFling_Start(&wk->fling, VEC_DotProduct(&sIrcRankingUpVector, &release), moveFrames);
+        } else if (IrcRankingTouch_GetMove(&work->touch, NULL, NULL, &delta)) {
+            IrcRankingList_Move(&work->list, -delta.y);
+            IrcRankingFling_Stop(&work->fling);
+        } else if (IrcRankingTouch_GetRelease(&work->touch, NULL, NULL, &release, &moveFrames)) {
+            IrcRankingFling_Start(&work->fling, VEC_DotProduct(&sIrcRankingUpVector, &release), moveFrames);
         }
     }
-    if (IrcRankingFling_IsActive(&wk->fling)) {
-        IrcRankingList_Move(&wk->list, IrcRankingFling_Step(&wk->fling));
+    if (IrcRankingFling_IsActive(&work->fling)) {
+        IrcRankingList_Move(&work->list, IrcRankingFling_Step(&work->fling));
     }
-    if (IrcAppBar_GetResult(wk->button) == 1) {
+    if (IrcAppBar_GetResult(work->button) == 1) {
         IrcRankingStepMan_SetStep(mgr, IrcRanking_StepFadeOut);
     }
-    IrcRankingList_Settle(&wk->list);
-    IrcRankingTouch_Update(&wk->touch);
-    IrcRankingFling_Update(&wk->fling);
-    IrcAppBar_Update(wk->button);
+    IrcRankingList_Settle(&work->list);
+    IrcRankingTouch_Update(&work->touch);
+    IrcRankingFling_Update(&work->fling);
+    IrcAppBar_Update(work->button);
 }
 
 // Scrolls the list to the latest row, faster the longer it takes
-static void IrcRanking_StepScrollToLatest(IrcRankingStepMan *mgr, int *state, IrcRankingWork *wk) {
-    s16 target = IrcRankingList_FindLatest(&wk->list) - ROW_HEIGHT * 8;
+static void IrcRanking_StepScrollToLatest(IrcRankingStepMan *mgr, int *state, IrcRankingWork *work) {
+    s16 target = IrcRankingList_FindLatest(&work->list) - ROW_HEIGHT * 8;
     s16 scroll;
     s16 scrollMax;
     s16 frames;
 
     target = MATH_MAX(target, 0);
-    scroll = IrcRankingList_GetScroll(&wk->list);
-    scrollMax = IrcRankingList_GetScrollMax(&wk->list);
+    scroll = IrcRankingList_GetScroll(&work->list);
+    scrollMax = IrcRankingList_GetScrollMax(&work->list);
     if (target > scroll && scroll != scrollMax) {
-        wk->autoScrollFrames++;
-        frames = wk->autoScrollFrames;
+        work->autoScrollFrames++;
+        frames = work->autoScrollFrames;
         if (FX32_CONST(frames) > FX32_CONST(KEY_SCROLL_START_FRAMES)) {
             IrcRankingFling_Start(
-                &wk->fling,
+                &work->fling,
                 FX_Mul(FX_Div(FX32_CONST(frames) - FX32_CONST(KEY_SCROLL_START_FRAMES), FX32_CONST(KEY_SCROLL_FRAMES)),
                        FX32_CONST(60)),
                 KEY_SCROLL_FRAMES_FLING);
         } else {
-            IrcRankingFling_Start(&wk->fling, FX32_CONST(2), KEY_SCROLL_FRAMES_FLING);
+            IrcRankingFling_Start(&work->fling, FX32_CONST(2), KEY_SCROLL_FRAMES_FLING);
         }
     } else {
-        IrcRankingFling_Stop(&wk->fling);
-        IrcRankingStepMan_SetStep(&wk->stepMan, IrcRanking_StepInput);
+        IrcRankingFling_Stop(&work->fling);
+        IrcRankingStepMan_SetStep(&work->stepMan, IrcRanking_StepInput);
     }
-    if (IrcRankingFling_IsActive(&wk->fling)) {
-        IrcRankingList_Move(&wk->list, IrcRankingFling_Step(&wk->fling));
+    if (IrcRankingFling_IsActive(&work->fling)) {
+        IrcRankingList_Move(&work->list, IrcRankingFling_Step(&work->fling));
     }
-    if (IrcAppBar_GetResult(wk->button) == 1) {
+    if (IrcAppBar_GetResult(work->button) == 1) {
         IrcRankingStepMan_SetStep(mgr, IrcRanking_StepFadeOut);
     }
-    IrcRankingList_Settle(&wk->list);
-    IrcRankingFling_Update(&wk->fling);
-    IrcAppBar_Update(wk->button);
+    IrcRankingList_Settle(&work->list);
+    IrcRankingFling_Update(&work->fling);
+    IrcAppBar_Update(work->button);
 }
 
 static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapId) {

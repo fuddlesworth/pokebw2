@@ -78,29 +78,29 @@ static const FrameListSetup sPokedexListSetup = {
     NULL,
 };
 
-void PokedexListMain_InitVBlank(PokedexListWork *wk) {
-    wk->vblankTask = GFL_VBlankTCBAdd(PokedexListMain_VBlankTask, wk, 0);
+void PokedexListMain_InitVBlank(PokedexListWork *work) {
+    work->vblankTask = GFL_VBlankTCBAdd(PokedexListMain_VBlankTask, work, 0);
 }
 
-void PokedexListMain_ExitVBlank(PokedexListWork *wk) {
-    GFL_TCBRemove(wk->vblankTask);
+void PokedexListMain_ExitVBlank(PokedexListWork *work) {
+    GFL_TCBRemove(work->vblankTask);
 }
 
 static void PokedexListMain_VBlankTask(TCB *tcb, void *data) {
-    PokedexListWork *wk = data;
+    PokedexListWork *work = data;
 
     GFL_BGSystemUpdate();
     CellActorSystem_VBlank();
-    PaletteFade_Transfer(wk->paletteFade);
+    PaletteFade_Transfer(work->paletteFade);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
-void PokedexListMain_InitHBlank(PokedexListWork *wk) {
-    wk->hblankTask = GFL_HBlankTCBAdd(PokedexListMain_HBlankTask, wk, 0);
+void PokedexListMain_InitHBlank(PokedexListWork *work) {
+    work->hblankTask = GFL_HBlankTCBAdd(PokedexListMain_HBlankTask, work, 0);
 }
 
-void PokedexListMain_ExitHBlank(PokedexListWork *wk) {
-    GFL_TCBRemove(wk->hblankTask);
+void PokedexListMain_ExitHBlank(PokedexListWork *work) {
+    GFL_TCBRemove(work->hblankTask);
 }
 
 // The blend of the top screen's list changes down the screen, by the height of the list's rows
@@ -347,30 +347,30 @@ void PokedexListMain_LoadGraphics(void) {
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 15 * 0x20, 0x20, HEAPID_POKEDEX_LIST);
 }
 
-void PokedexListMain_InitPaletteFade(PokedexListWork *wk) {
-    wk->paletteFade = PaletteFade_Create(HEAPID_POKEDEX_LIST);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_BG, 0x200, HEAPID_POKEDEX_LIST);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_BG, 0x200, HEAPID_POKEDEX_LIST);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_POKEDEX_LIST);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0x200, HEAPID_POKEDEX_LIST);
+void PokedexListMain_InitPaletteFade(PokedexListWork *work) {
+    work->paletteFade = PaletteFade_Create(HEAPID_POKEDEX_LIST);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_BG, 0x200, HEAPID_POKEDEX_LIST);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_SUB_BG, 0x200, HEAPID_POKEDEX_LIST);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_POKEDEX_LIST);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_SUB_OBJ, 0x200, HEAPID_POKEDEX_LIST);
 }
 
-void PokedexListMain_ExitPaletteFade(PokedexListWork *wk) {
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_BG);
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_BG);
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_SUB_OBJ);
-    PaletteFade_Free(wk->paletteFade);
+void PokedexListMain_ExitPaletteFade(PokedexListWork *work) {
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_BG);
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_SUB_BG);
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_SUB_OBJ);
+    PaletteFade_Free(work->paletteFade);
 }
 
-void PokedexListMain_StartFade(PokedexListWork *wk, u8 start, u8 end) {
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
+void PokedexListMain_StartFade(PokedexListWork *work, u8 start, u8 end) {
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_SUB_BG, 0xffef, -14, start, end, GX_RGB(0, 0, 0),
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_SUB_BG, 0xffef, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xf87f, -14, start, end, GX_RGB(0, 0, 0),
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xf87f, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
-    PaletteFade_StartFade(wk->paletteFade, 1 << PALFADE_BUFFER_SUB_OBJ, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_SUB_OBJ, 0xbfff, -14, start, end, GX_RGB(0, 0, 0),
                           GFL_VBlankGetTCBManager());
 }
 
@@ -392,79 +392,79 @@ void PokedexListMain_ExitWindow(void) {
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
 }
 
-void PokedexListMain_InitMessage(PokedexListWork *wk) {
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_LIST, HEAPID_POKEDEX_LIST);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_LIST);
-    wk->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_LIST);
-    wk->stringBuffer = GFL_StringBufCreate(0x80, HEAPID_POKEDEX_LIST);
+void PokedexListMain_InitMessage(PokedexListWork *work) {
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_LIST, HEAPID_POKEDEX_LIST);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_LIST);
+    work->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_LIST);
+    work->stringBuffer = GFL_StringBufCreate(0x80, HEAPID_POKEDEX_LIST);
 }
 
-void PokedexListMain_ExitMessage(PokedexListWork *wk) {
-    GFL_StringBufFree(wk->stringBuffer);
-    PrintQueue_Free(wk->printQueue);
-    GFL_WordSetSystemFree(wk->wordSet);
-    GFL_FontFree(wk->font);
-    GFL_MessageDataFree(wk->msgData);
+void PokedexListMain_ExitMessage(PokedexListWork *work) {
+    GFL_StringBufFree(work->stringBuffer);
+    PrintQueue_Free(work->printQueue);
+    GFL_WordSetSystemFree(work->wordSet);
+    GFL_FontFree(work->font);
+    GFL_MessageDataFree(work->msgData);
 }
 
-void PokedexListMain_LoadRegionalNumbers(PokedexListWork *wk) {
-    wk->regionalNumbers = PML_PersonalLoadRegionalDexTable(HEAPID_POKEDEX_LIST, NULL);
+void PokedexListMain_LoadRegionalNumbers(PokedexListWork *work) {
+    work->regionalNumbers = PML_PersonalLoadRegionalDexTable(HEAPID_POKEDEX_LIST, NULL);
 }
 
-void PokedexListMain_FreeRegionalNumbers(PokedexListWork *wk) {
-    GFL_HeapFree(wk->regionalNumbers);
+void PokedexListMain_FreeRegionalNumbers(PokedexListWork *work) {
+    GFL_HeapFree(work->regionalNumbers);
 }
 
-void PokedexListMain_InitFramePosition(PokedexListWork *wk) {
+void PokedexListMain_InitFramePosition(PokedexListWork *work) {
     u32 i;
     s16 x, y;
 
     GFL_BGSystemMoveBGRequest(5, BG_MOVE_SET_Y, TOUCHBAR_SLIDE);
     GFL_BGSystemMoveBGRequest(1, BG_MOVE_SET_Y, -TOUCHBAR_SLIDE);
     for (i = POKEDEX_LIST_OBJ_RETURN; i <= POKEDEX_LIST_OBJ_START; i++) {
-        PokedexListObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexListObj_GetPosition(work, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
         y += TOUCHBAR_SLIDE;
-        PokedexListObj_SetPosition(wk, i, x, y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexListObj_SetPosition(work, i, x, y, CELL_ACTOR_SURFACE_MAIN);
     }
 }
 
-void PokedexListMain_StartFrameMove(PokedexListWork *wk, s16 speed) {
-    wk->frameMoveLeft = TOUCHBAR_SLIDE;
-    wk->frameMoveSpeed = speed;
+void PokedexListMain_StartFrameMove(PokedexListWork *work, s16 speed) {
+    work->frameMoveLeft = TOUCHBAR_SLIDE;
+    work->frameMoveSpeed = speed;
 }
 
-BOOL PokedexListMain_UpdateFrameMove(PokedexListWork *wk) {
+BOOL PokedexListMain_UpdateFrameMove(PokedexListWork *work) {
     u32 i;
     s16 x, y;
 
-    if (wk->frameMoveLeft == 0) {
+    if (work->frameMoveLeft == 0) {
         return FALSE;
     }
-    GFL_BGSystemMoveBGRequest(5, BG_MOVE_DOWN, wk->frameMoveSpeed);
-    GFL_BGSystemMoveBGRequest(1, BG_MOVE_UP, wk->frameMoveSpeed);
+    GFL_BGSystemMoveBGRequest(5, BG_MOVE_DOWN, work->frameMoveSpeed);
+    GFL_BGSystemMoveBGRequest(1, BG_MOVE_UP, work->frameMoveSpeed);
     for (i = POKEDEX_LIST_OBJ_RETURN; i <= POKEDEX_LIST_OBJ_START; i++) {
-        PokedexListObj_GetPosition(wk, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
-        y += wk->frameMoveSpeed;
-        PokedexListObj_SetPosition(wk, i, x, y, CELL_ACTOR_SURFACE_MAIN);
+        PokedexListObj_GetPosition(work, i, &x, &y, CELL_ACTOR_SURFACE_MAIN);
+        y += work->frameMoveSpeed;
+        PokedexListObj_SetPosition(work, i, x, y, CELL_ACTOR_SURFACE_MAIN);
     }
-    wk->frameMoveLeft -= MATH_ABS(wk->frameMoveSpeed);
+    work->frameMoveLeft -= MATH_ABS(work->frameMoveSpeed);
     return TRUE;
 }
 
-void PokedexListMain_InitList(PokedexListWork *wk) {
+void PokedexListMain_InitList(PokedexListWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
-    u16 last = PokemonDex_GetLastSpecies(wk->param->pokedex);
+    u16 last = PokemonDex_GetLastSpecies(work->param->pokedex);
     FrameListSetup setup = sPokedexListSetup;
     u32 i;
 
     setup.count = POKEDEX_LIST_SPECIES_COUNT;
-    setup.work = wk;
+    setup.work = work;
     // The cursor goes on the species that the Pokédex was last on
-    for (i = 0; i < wk->param->count; i++) {
-        if (last == wk->param->list[i]) {
-            if (i > wk->param->count - POKEDEX_LIST_ROW_COUNT) {
-                setup.cursorPos = i - (wk->param->count - POKEDEX_LIST_ROW_COUNT);
+    for (i = 0; i < work->param->count; i++) {
+        if (last == work->param->list[i]) {
+            if (i > work->param->count - POKEDEX_LIST_ROW_COUNT) {
+                setup.cursorPos = i - (work->param->count - POKEDEX_LIST_ROW_COUNT);
                 setup.scroll = i - setup.cursorPos;
             } else if (i < POKEDEX_LIST_ROW_COUNT) {
                 setup.cursorPos = i;
@@ -474,76 +474,76 @@ void PokedexListMain_InitList(PokedexListWork *wk) {
             break;
         }
     }
-    wk->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_LIST);
-    if (wk->param->count < POKEDEX_LIST_ROW_COUNT) {
-        wk->listRows = wk->param->count;
+    work->frameList = FrameList_Create(&setup, HEAPID_POKEDEX_LIST);
+    if (work->param->count < POKEDEX_LIST_ROW_COUNT) {
+        work->listRows = work->param->count;
     } else {
-        wk->listRows = POKEDEX_LIST_ROW_COUNT;
+        work->listRows = POKEDEX_LIST_ROW_COUNT;
     }
-    FrameList_LoadScreen(wk->frameList, arc, 68, FALSE, 0);
-    FrameList_LoadScreen(wk->frameList, arc, 69, FALSE, 1);
-    FrameList_LoadScreen(wk->frameList, arc, 70, FALSE, 2);
-    FrameList_LoadCursorPalette(wk->frameList, arc, 49, 2, 3);
+    FrameList_LoadScreen(work->frameList, arc, 68, FALSE, 0);
+    FrameList_LoadScreen(work->frameList, arc, 69, FALSE, 1);
+    FrameList_LoadScreen(work->frameList, arc, 70, FALSE, 2);
+    FrameList_LoadCursorPalette(work->frameList, arc, 49, 2, 3);
     GFL_ArcToolFree(arc);
 
-    for (i = 0; i < wk->param->count; i++) {
-        if (PokemonDex_IsCaught(wk->param->pokedex, wk->param->list[i]) == TRUE) {
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, wk->param->list[i]);
+    for (i = 0; i < work->param->count; i++) {
+        if (PokemonDex_IsCaught(work->param->pokedex, work->param->list[i]) == TRUE) {
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->list[i]);
 
-            wk->names[i] = GFL_StringBufClone(name, HEAPID_POKEDEX_LIST);
+            work->names[i] = GFL_StringBufClone(name, HEAPID_POKEDEX_LIST);
             GFL_StringBufFree(name);
-            FrameList_AddItem(wk->frameList, 0, wk->param->list[i] | POKEDEX_LIST_ITEM_CAUGHT);
-        } else if (PokemonDex_IsSeen(wk->param->pokedex, wk->param->list[i]) == TRUE) {
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, wk->param->list[i]);
+            FrameList_AddItem(work->frameList, 0, work->param->list[i] | POKEDEX_LIST_ITEM_CAUGHT);
+        } else if (PokemonDex_IsSeen(work->param->pokedex, work->param->list[i]) == TRUE) {
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, work->param->list[i]);
 
-            wk->names[i] = GFL_StringBufClone(name, HEAPID_POKEDEX_LIST);
+            work->names[i] = GFL_StringBufClone(name, HEAPID_POKEDEX_LIST);
             GFL_StringBufFree(name);
-            FrameList_AddItem(wk->frameList, 1, wk->param->list[i] | POKEDEX_LIST_ITEM_SEEN);
+            FrameList_AddItem(work->frameList, 1, work->param->list[i] | POKEDEX_LIST_ITEM_SEEN);
         } else {
-            wk->names[i] = GFL_MessageDataLoadStringBufferNew(wk->msgData, PokedexList_Text_Empty_3);
-            FrameList_AddItem(wk->frameList, 2, wk->param->list[i]);
+            work->names[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexList_Text_Empty_3);
+            FrameList_AddItem(work->frameList, 2, work->param->list[i]);
         }
     }
 }
 
-void PokedexListMain_ExitList(PokedexListWork *wk) {
+void PokedexListMain_ExitList(PokedexListWork *work) {
     u32 i;
 
-    FrameList_Free(wk->frameList);
+    FrameList_Free(work->frameList);
     for (i = 0; i < POKEDEX_LIST_SPECIES_COUNT; i++) {
-        if (wk->names[i] != NULL) {
-            GFL_StringBufFree(wk->names[i]);
+        if (work->names[i] != NULL) {
+            GFL_StringBufFree(work->names[i]);
         }
     }
 }
 
-static void PokedexListMain_ListPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    PokedexListWork *wk = work;
-    u32 value = FrameList_GetValue(wk->frameList, index);
+static void PokedexListMain_ListPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    PokedexListWork *work = data;
+    u32 value = FrameList_GetValue(work->frameList, index);
     u32 species = value & POKEDEX_LIST_ITEM_SPECIES_MASK;
 
-    PokedexListBmp_PrintItem(wk, window, wk->names[index], species);
+    PokedexListBmp_PrintItem(work, window, work->names[index], species);
     if ((value & POKEDEX_LIST_ITEM_STATE_MASK) >> POKEDEX_LIST_ITEM_STATE_SHIFT != 0) {
-        PokedexListObj_PutIcon(wk, species, y, firstBG);
+        PokedexListObj_PutIcon(work, species, y, firstBG);
     }
 }
 
-static void PokedexListMain_ListSelect(void *work, u32 index, BOOL moved) {
-    PokedexListWork *wk = work;
-    u32 value = FrameList_GetValue(wk->frameList, index);
+static void PokedexListMain_ListSelect(void *data, u32 index, BOOL moved) {
+    PokedexListWork *work = data;
+    u32 value = FrameList_GetValue(work->frameList, index);
 
     if ((value & POKEDEX_LIST_ITEM_STATE_MASK) >> POKEDEX_LIST_ITEM_STATE_SHIFT != 0) {
-        PokedexListObj_PutMon(wk, value & POKEDEX_LIST_ITEM_SPECIES_MASK);
+        PokedexListObj_PutMon(work, value & POKEDEX_LIST_ITEM_SPECIES_MASK);
     } else {
-        PokedexListObj_PutMon(wk, 0);
+        PokedexListObj_PutMon(work, 0);
     }
-    PokedexListObj_SelectIcon(wk, index - FrameList_GetScroll(wk->frameList));
+    PokedexListObj_SelectIcon(work, index - FrameList_GetScroll(work->frameList));
 }
 
-static void PokedexListMain_ListScroll(void *work, s16 delta) {
-    PokedexListWork *wk = work;
+static void PokedexListMain_ListScroll(void *data, s16 delta) {
+    PokedexListWork *work = data;
 
-    PokedexListObj_ScrollIcons(wk, -delta);
-    PokedexListObj_SelectIcon(wk, FrameList_GetCursor(wk->frameList));
-    PokedexListObj_SetPageButtons(wk, TRUE);
+    PokedexListObj_ScrollIcons(work, -delta);
+    PokedexListObj_SelectIcon(work, FrameList_GetCursor(work->frameList));
+    PokedexListObj_SetPageButtons(work, TRUE);
 }

@@ -100,23 +100,23 @@ typedef struct {
     u32 wipeNext;
 } HallOfFamePCWork;
 
-void HallOfFamePCMain_InitVBlank(HallOfFamePCWork *wk);
-void HallOfFamePCMain_ExitVBlank(HallOfFamePCWork *wk);
+void HallOfFamePCMain_InitVBlank(HallOfFamePCWork *work);
+void HallOfFamePCMain_ExitVBlank(HallOfFamePCWork *work);
 void HallOfFamePCMain_InitVram(void);
 const BGSystemVRAMConfig *HallOfFamePCMain_GetVramBanks(void);
 void HallOfFamePCMain_InitBg(void);
 void HallOfFamePCMain_ExitBg(void);
 void HallOfFamePCMain_LoadBgGraphic(void);
-void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *wk);
-void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *wk);
+void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *work);
+void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *work);
 // Darkens each Pokémon's palette by its fadeNow, and whether that is still being sent
-void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *wk);
-BOOL HallOfFamePCMain_IsPaletteFading(HallOfFamePCWork *wk);
+void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *work);
+BOOL HallOfFamePCMain_IsPaletteFading(HallOfFamePCWork *work);
 void HallOfFamePCMain_SetBlend(void);
-void HallOfFamePCMain_InitMessage(HallOfFamePCWork *wk);
-void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *wk);
+void HallOfFamePCMain_InitMessage(HallOfFamePCWork *work);
+void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *work);
 // Loads the teams of the screen's mode from the save
-void HallOfFamePCMain_LoadTeams(HallOfFamePCWork *wk);
-void HallOfFamePCMain_FreeTeams(HallOfFamePCWork *wk);
+void HallOfFamePCMain_LoadTeams(HallOfFamePCWork *work);
+void HallOfFamePCMain_FreeTeams(HallOfFamePCWork *work);
 
 #endif // POKEBW2_APP_HALL_OF_FAME_PC_HALL_OF_FAME_PC_MAIN_H

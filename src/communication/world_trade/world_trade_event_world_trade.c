@@ -44,75 +44,75 @@ GameEvent *EventWorldTrade_CreateFromArgs(GameSystem *gsys, void *data) {
 GameEvent *EventWorldTrade_Create(GameSystem *gsys, Field *field, u32 unused) {
     GameData *gameData = GSYS_GetGameData(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWorldTrade_Callback, sizeof(EventWorldTrade));
-    EventWorldTrade *wk;
+    EventWorldTrade *work;
 
     if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
         GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
-    wk = GameEvent_GetData(event);
-    MI_CpuFill8(wk, 0, sizeof(EventWorldTrade));
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->param.savedata = GameData_GetSaveControl(gameData);
-    wk->param.worldtrade_data = SaveControl_GetWorldTradeData(wk->param.savedata);
-    wk->param.systemdata = getSaveAdventureDataBlk(wk->param.savedata);
-    wk->param.myparty = SaveControl_GetPokemonPartySave(wk->param.savedata);
-    wk->param.mybox = GameData_GetBoxSaveAccessor(gameData);
-    wk->param.pokedex = GameData_GetPokedex(gameData);
-    wk->param.wifilist = GameData_GetWifiList(gameData);
-    wk->param.wifihistory = getUnityTower_SurveySaveBlkAddrress(wk->param.savedata);
-    wk->param.mystatus = SaveControl_GetPlayerInfo(wk->param.savedata);
-    wk->param.config = getTrainerDataBlkAddress(wk->param.savedata);
-    wk->param.record = getTrainerCardInfoBlkAddress(wk->param.savedata);
-    wk->param.bag = GameData_GetBag(gameData);
-    wk->param.gsys = gsys;
-    wk->param.isNationalDex = PokemonDex_IsNationalObtained(wk->param.pokedex);
-    wk->param.profileId = WifiList_GetMyGSID(wk->param.wifilist);
-    wk->param.unk34 = 0;
-    wk->param.unk38 = 0;
+    work = GameEvent_GetData(event);
+    MI_CpuFill8(work, 0, sizeof(EventWorldTrade));
+    work->gsys = gsys;
+    work->field = field;
+    work->param.savedata = GameData_GetSaveControl(gameData);
+    work->param.worldtrade_data = SaveControl_GetWorldTradeData(work->param.savedata);
+    work->param.systemdata = getSaveAdventureDataBlk(work->param.savedata);
+    work->param.myparty = SaveControl_GetPokemonPartySave(work->param.savedata);
+    work->param.mybox = GameData_GetBoxSaveAccessor(gameData);
+    work->param.pokedex = GameData_GetPokedex(gameData);
+    work->param.wifilist = GameData_GetWifiList(gameData);
+    work->param.wifihistory = getUnityTower_SurveySaveBlkAddrress(work->param.savedata);
+    work->param.mystatus = SaveControl_GetPlayerInfo(work->param.savedata);
+    work->param.config = getTrainerDataBlkAddress(work->param.savedata);
+    work->param.record = getTrainerCardInfoBlkAddress(work->param.savedata);
+    work->param.bag = GameData_GetBag(gameData);
+    work->param.gsys = gsys;
+    work->param.isNationalDex = PokemonDex_IsNationalObtained(work->param.pokedex);
+    work->param.profileId = WifiList_GetMyGSID(work->param.wifilist);
+    work->param.unk34 = 0;
+    work->param.unk38 = 0;
     return event;
 }
 
 GameEventReturnCode EventWorldTrade_Callback(GameEvent *event, u32 *state, void *data) {
-    EventWorldTrade *wk = data;
+    EventWorldTrade *work = data;
 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
-        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
+        if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(work->gsys))) {
             *state = STEP_FADE_OUT;
         }
         break;
     case STEP_FADE_OUT:
-        if (wk->useTransitions) {
-            GameEvent_ChainNext(
-                event, CallFieldMapEntranceOutTransitionDefault(wk->gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0));
+        if (work->useTransitions) {
+            GameEvent_ChainNext(event, CallFieldMapEntranceOutTransitionDefault(work->gsys, work->field,
+                                                                                FIELD_TRANSITION_FADE_BLACK, 0));
         }
-        wk->bgm = GFL_SoundBGMGetID();
+        work->bgm = GFL_SoundBGMGetID();
         GFL_SoundBGMFadeOut(6);
         *state = STEP_CLOSE_FIELD;
         break;
     case STEP_CLOSE_FIELD:
-        GameEvent_ChainNext(event, CreateFieldCloseEvent(wk->gsys, wk->field));
+        GameEvent_ChainNext(event, CreateFieldCloseEvent(work->gsys, work->field));
         *state = STEP_START_PROC;
         break;
     case STEP_START_PROC:
-        GSYS_QueueProc(wk->gsys, OVERLAY_WORLDTRADE, &WORLDTRADE_PROC_FUNCTIONS, &wk->param);
+        GSYS_QueueProc(work->gsys, OVERLAY_WORLDTRADE, &WORLDTRADE_PROC_FUNCTIONS, &work->param);
         *state = STEP_WAIT_PROC;
         break;
     case STEP_WAIT_PROC:
-        if (!GSYS_GetProcManagerState(wk->gsys)) {
-            GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        if (!GSYS_GetProcManagerState(work->gsys)) {
+            GFL_SoundBGMPlay(work->bgm, SND_CHANNEL_MASK_ALL);
             GFL_SoundBGMFadeIn(60);
-            GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(wk->gsys));
+            GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(work->gsys));
             *state = STEP_FADE_IN;
         }
         break;
     case STEP_FADE_IN:
-        if (wk->useTransitions) {
-            GameEvent_ChainNext(
-                event, CallFieldMapEntranceInTransition(wk->gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
+        if (work->useTransitions) {
+            GameEvent_ChainNext(event, CallFieldMapEntranceInTransition(work->gsys, work->field,
+                                                                        FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
         }
         *state = STEP_END;
         break;

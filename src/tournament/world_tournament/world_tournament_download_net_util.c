@@ -566,57 +566,57 @@ WorldTournamentDownloadNetStack_GetEntry(WorldTournamentDownloadNetStack *stack,
     return &stack->entries[index];
 }
 
-static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    WorldTournamentDownloadNetNetWork *wk;
+static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    WorldTournamentDownloadNetNetWork *work;
     NetCommonDownloadParam downloadParam;
 
     GFL_OvlLoad(OVERLAY_ID(196));
     GFL_OvlLoad(OVERLAY_ID(189));
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET, 0x50000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetNetWork),
-                               HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    MI_CpuFill8(wk, 0, sizeof(WorldTournamentDownloadNetNetWork));
-    wk->param = param;
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    wk->queue = PrintQueue_CreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD,
-                                            HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    wk->graphic = WorldTournamentDownloadNetGraphic_Create(1, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    WorldTournamentDownloadNetNetBG_Create(&wk->bg, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetNetWork),
+                                 HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    MI_CpuFill8(work, 0, sizeof(WorldTournamentDownloadNetNetWork));
+    work->param = param;
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->queue = PrintQueue_CreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD,
+                                              HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->graphic = WorldTournamentDownloadNetGraphic_Create(1, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    WorldTournamentDownloadNetNetBG_Create(&work->bg, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     MI_CpuFill8(&downloadParam, 0, sizeof(NetCommonDownloadParam));
     downloadParam.mode = 0;
-    downloadParam.gameData = wk->param->gameData;
+    downloadParam.gameData = work->param->gameData;
     downloadParam.dataSize = WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE;
     downloadParam.heapId = HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET;
-    wk->download = NetCommonDownload_Create(&downloadParam);
+    work->download = NetCommonDownload_Create(&downloadParam);
     GFL_NetSetIconScreen(TRUE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    wk->message = WorldTournamentDownloadNetMessage_Create(1, 1, 0x13, 0x1e, 4, 0xc, wk->font,
-                                                           HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    WorldTournamentDownloadNetMessage_SetColor(wk->message, PRINT_COLOR(1, 2, 15));
+    work->message = WorldTournamentDownloadNetMessage_Create(1, 1, 0x13, 0x1e, 4, 0xc, work->font,
+                                                             HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    WorldTournamentDownloadNetMessage_SetColor(work->message, PRINT_COLOR(1, 2, 15));
     WorldTournamentDownloadNetMessage_DrawFrame(
-        wk->message, WorldTournamentDownloadNetNetBG_GetFrameChars(&wk->bg, WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG1),
-        0xd);
-    WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+        work->message,
+        WorldTournamentDownloadNetNetBG_GetFrameChars(&work->bg, WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG1), 0xd);
+    WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
                                                    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_CONNECTING,
                                                    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT);
-    wk->stack = WorldTournamentDownloadNetStack_Create(5, wk, WorldTournamentDownloadNetNet_FirstStep,
-                                                       HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->stack = WorldTournamentDownloadNetStack_Create(5, work, WorldTournamentDownloadNetNet_FirstStep,
+                                                         HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     return TRUE;
 }
 
-static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WorldTournamentDownloadNetNetWork *wk = work;
+static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    WorldTournamentDownloadNetNetWork *work = data;
 
-    WorldTournamentDownloadNetStack_Free(wk->stack);
-    WorldTournamentDownloadNetMessage_Free(wk->message);
-    NetCommonDownload_Free(wk->download);
-    WorldTournamentDownloadNetNetBG_Free(&wk->bg);
-    WorldTournamentDownloadNetGraphic_Free(wk->graphic);
-    GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MessageDataFree(wk->msgData);
-    PrintQueue_Free(wk->queue);
-    GFL_FontFree(wk->font);
+    WorldTournamentDownloadNetStack_Free(work->stack);
+    WorldTournamentDownloadNetMessage_Free(work->message);
+    NetCommonDownload_Free(work->download);
+    WorldTournamentDownloadNetNetBG_Free(&work->bg);
+    WorldTournamentDownloadNetGraphic_Free(work->graphic);
+    GFL_WordSetSystemFree(work->wordSet);
+    GFL_MessageDataFree(work->msgData);
+    PrintQueue_Free(work->queue);
+    GFL_FontFree(work->font);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     GFL_OvlUnload(OVERLAY_ID(189));
@@ -624,28 +624,28 @@ static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void 
     return TRUE;
 }
 
-static BOOL WorldTournamentDownloadNetNet_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WorldTournamentDownloadNetNetWork *wk = work;
+static BOOL WorldTournamentDownloadNetNet_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    WorldTournamentDownloadNetNetWork *work = data;
 
-    switch (NetCommonDownload_Update(wk->download)) {
+    switch (NetCommonDownload_Update(work->download)) {
     case NET_COMMON_DOWNLOAD_UPDATE_RUNNING:
     default:
         break;
     case NET_COMMON_DOWNLOAD_UPDATE_ENDED:
-        NetCommonDownload_ResetUpdate(wk->download);
+        NetCommonDownload_ResetUpdate(work->download);
         return FALSE;
     case NET_COMMON_DOWNLOAD_UPDATE_ERROR:
-        wk->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_RETRY_LOGIN;
+        work->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_RETRY_LOGIN;
         return TRUE;
     }
-    NetCommonDownload_Start(wk->download);
-    WorldTournamentDownloadNetStack_Run(wk->stack);
-    WorldTournamentDownloadNetGraphic_Update(wk->graphic);
-    WorldTournamentDownloadNetNetBG_Update(&wk->bg);
-    PrintQueue_Main(wk->queue);
-    WorldTournamentDownloadNetMessage_Update(wk->message);
-    NetCommonDownload_Step(wk->download);
-    if (WorldTournamentDownloadNetStack_IsEmpty(wk->stack)) {
+    NetCommonDownload_Start(work->download);
+    WorldTournamentDownloadNetStack_Run(work->stack);
+    WorldTournamentDownloadNetGraphic_Update(work->graphic);
+    WorldTournamentDownloadNetNetBG_Update(&work->bg);
+    PrintQueue_Main(work->queue);
+    WorldTournamentDownloadNetMessage_Update(work->message);
+    NetCommonDownload_Step(work->download);
+    if (WorldTournamentDownloadNetStack_IsEmpty(work->stack)) {
         return TRUE;
     }
     return FALSE;
@@ -712,7 +712,7 @@ static inline BOOL WorldTournamentDownloadNetData_IsValid(const WorldTournamentD
 
 static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNetStack *stack, u32 *state,
                                                        void *userData) {
-    WorldTournamentDownloadNetNetWork *wk = userData;
+    WorldTournamentDownloadNetNetWork *work = userData;
 
     switch (*state) {
     case DOWNLOAD_REQUEST: {
@@ -726,26 +726,26 @@ static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNe
         args.attr3 = "\0";
         args.select = WorldTournamentDownloadNetNet_SelectFile;
         args.fileSize = WORLD_TOURNAMENT_DOWNLOAD_NET_FILE_SIZE;
-        if (NetCommonDownload_Request(wk->download, NET_COMMON_DOWNLOAD_FILE_LIST, &args)) {
+        if (NetCommonDownload_Request(work->download, NET_COMMON_DOWNLOAD_FILE_LIST, &args)) {
             (*state)++;
         }
         break;
     }
     case DOWNLOAD_WAIT:
-        if (NetCommonDownload_GetKind(wk->download) == NET_COMMON_DOWNLOAD_KIND_IDLE) {
-            void *data = NetCommonDownload_GetData(wk->download);
+        if (NetCommonDownload_GetKind(work->download) == NET_COMMON_DOWNLOAD_KIND_IDLE) {
+            void *data = NetCommonDownload_GetData(work->download);
 
-            if (NetCommonDownload_GetStatus(wk->download) == NET_COMMON_DOWNLOAD_STATUS_DONE) {
-                MI_CpuCopy8(data, wk->param->buffer, WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE);
+            if (NetCommonDownload_GetStatus(work->download) == NET_COMMON_DOWNLOAD_STATUS_DONE) {
+                MI_CpuCopy8(data, work->param->buffer, WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE);
             }
             (*state)++;
         }
         break;
     case DOWNLOAD_CHECK: {
-        WorldTournamentDownloadNetFile *file = NetCommonDownload_GetData(wk->download);
+        WorldTournamentDownloadNetFile *file = NetCommonDownload_GetData(work->download);
         BOOL success = FALSE;
 
-        switch (NetCommonDownload_GetStatus(wk->download)) {
+        switch (NetCommonDownload_GetStatus(work->download)) {
         case NET_COMMON_DOWNLOAD_STATUS_DONE: {
             int validCount;
             int i;
@@ -765,18 +765,18 @@ static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNe
             }
             if (validCount > 0) {
                 success = TRUE;
-                WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_RECEIVED,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             } else {
-                WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_INVALID,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             }
             break;
         }
         case NET_COMMON_DOWNLOAD_STATUS_TIMEOUT:
-            WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+            WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_TIMEOUT,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             break;
@@ -785,21 +785,21 @@ static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNe
         case NET_COMMON_DOWNLOAD_STATUS_CANCELLED:
         case NET_COMMON_DOWNLOAD_STATUS_ERROR:
         default:
-            WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+            WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_NO_FILE,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             break;
         }
         if (success) {
-            wk->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_VALID_FILE;
+            work->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_VALID_FILE;
         } else {
-            wk->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_NO_VALID_FILE;
+            work->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_NO_VALID_FILE;
         }
         (*state)++;
         break;
     }
     case DOWNLOAD_WAIT_MESSAGE:
-        if (WorldTournamentDownloadNetMessage_IsDone(wk->message)) {
+        if (WorldTournamentDownloadNetMessage_IsDone(work->message)) {
             (*state)++;
         }
         break;
@@ -892,8 +892,8 @@ static void WorldTournamentDownloadNetNetBG_Load(WorldTournamentDownloadNetBG *b
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x180, 0x20, heapId);
 }
 
-static void WorldTournamentDownloadNetNetBG_CyclePalette(TCB *task, void *work) {
-    WorldTournamentDownloadNetPaletteCycle *cycle = work;
+static void WorldTournamentDownloadNetNetBG_CyclePalette(TCB *task, void *data) {
+    WorldTournamentDownloadNetPaletteCycle *cycle = data;
 
     if (cycle->active) {
         cycle->skip ^= 1;

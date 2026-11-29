@@ -190,12 +190,12 @@ static void MicrophoneTest_InitDisplay(HeapID heapId);
 static void MicrophoneTest_ExitDisplay(void);
 static void MicrophoneTest_SetVRAM(void);
 static void MicrophoneTest_VBlank(TCB *tcb, void *data);
-static void MicrophoneTest_InitCellActor(MicrophoneTestWork *wk, u32 heapId);
-static void MicrophoneTest_FreeCellActor(MicrophoneTestWork *wk);
-static void MicrophoneTest_UpdateCellActor(MicrophoneTestWork *wk);
-static void MicrophoneTest_CreateActors(MicrophoneTestWork *wk, HeapID heapId);
-static void MicrophoneTest_FreeActors(MicrophoneTestWork *wk);
-static void MicrophoneTest_VBlankCellActor(MicrophoneTestWork *wk);
+static void MicrophoneTest_InitCellActor(MicrophoneTestWork *work, u32 heapId);
+static void MicrophoneTest_FreeCellActor(MicrophoneTestWork *work);
+static void MicrophoneTest_UpdateCellActor(MicrophoneTestWork *work);
+static void MicrophoneTest_CreateActors(MicrophoneTestWork *work, HeapID heapId);
+static void MicrophoneTest_FreeActors(MicrophoneTestWork *work);
+static void MicrophoneTest_VBlankCellActor(MicrophoneTestWork *work);
 static void MicrophoneTest_InitBG(MicrophoneTestBG *bg, u32 heapId);
 static void MicrophoneTest_FreeBG(MicrophoneTestBG *bg);
 static void MicrophoneTest_UpdateBG(MicrophoneTestBG *bg);
@@ -211,12 +211,12 @@ static void MicrophoneTestMicrophone_Stop(MicrophoneTestMicrophone *mic);
 static int MicrophoneTestMicrophone_GetPeak(MicrophoneTestMicrophone *mic);
 static void MicrophoneTest_OnBufferFull(MICResult result, void *arg);
 static u32 MicrophoneTest_GetLevel(u8 peak);
-static BOOL MicrophoneTest_AreNotesFree(MicrophoneTestWork *wk);
-static BOOL MicrophoneTest_SpawnNote(MicrophoneTestWork *wk, u32 heapId, s16 x, s16 y, TCBManager *tcbManager);
+static BOOL MicrophoneTest_AreNotesFree(MicrophoneTestWork *work);
+static BOOL MicrophoneTest_SpawnNote(MicrophoneTestWork *work, u32 heapId, s16 x, s16 y, TCBManager *tcbManager);
 static void MicrophoneTestNote_Start(TCBManager *tcbManager, CellActor *actor, MicrophoneTestNote *note, s16 x, s16 y,
                                      fx32 speed, int angle, int swayRadius, u32 delay);
 static void MicrophoneTestNote_Task(TCB *tcb, void *data);
-static void MicrophoneTest_StopNotes(MicrophoneTestWork *wk);
+static void MicrophoneTest_StopNotes(MicrophoneTestWork *work);
 static s32 MicrophoneTest_GetTouchedRect(void);
 static BOOL MicrophoneTest_IsExitPressed(void);
 
@@ -281,43 +281,43 @@ static const MicrophoneTestBGSetup sMicrophoneTestBGSetups[BG_COUNT] = {
       BGMODE_TEXT },
 };
 
-static BOOL MicrophoneTest_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    MicrophoneTestWork *wk;
+static BOOL MicrophoneTest_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    MicrophoneTestWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MICTEST, 0x70000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(MicrophoneTestWork), HEAPID_MICTEST);
-    MI_CpuFill8(wk, 0, sizeof(MicrophoneTestWork));
-    wk->heapId = HEAPID_MICTEST;
+    work = GFL_ProcInitSubsystem(proc, sizeof(MicrophoneTestWork), HEAPID_MICTEST);
+    MI_CpuFill8(work, 0, sizeof(MicrophoneTestWork));
+    work->heapId = HEAPID_MICTEST;
     MicrophoneTest_InitDisplay(HEAPID_MICTEST);
     MicrophoneTest_SetVRAM();
-    wk->tcbMemory = GFL_HeapAllocate(wk->heapId, GFL_TCBManagerCalculationAllocSize(5), FALSE, "mictest.c", 541);
-    wk->tcbManager = GFL_TCBManagerCreate(5, wk->tcbMemory);
-    wk->vblankTask = GFL_VBlankTCBAdd(MicrophoneTest_VBlank, wk, 1);
-    MicrophoneTest_InitBG(&wk->bg, wk->heapId);
-    MicrophoneTest_LoadGraphics(&wk->bg, wk->heapId);
-    MicrophoneTest_CreateWindows(&wk->bg, wk->heapId);
-    MicrophoneTest_InitCellActor(wk, wk->heapId);
-    MicrophoneTest_CreateActors(wk, wk->heapId);
-    MicrophoneTestMicrophone_Init(&wk->mic, wk->heapId, MicrophoneTest_OnBufferFull, wk);
-    MicrophoneTestSequence_Init(&wk->seq, wk, MicrophoneTest_SequenceWipeIn);
+    work->tcbMemory = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(5), FALSE, "mictest.c", 541);
+    work->tcbManager = GFL_TCBManagerCreate(5, work->tcbMemory);
+    work->vblankTask = GFL_VBlankTCBAdd(MicrophoneTest_VBlank, work, 1);
+    MicrophoneTest_InitBG(&work->bg, work->heapId);
+    MicrophoneTest_LoadGraphics(&work->bg, work->heapId);
+    MicrophoneTest_CreateWindows(&work->bg, work->heapId);
+    MicrophoneTest_InitCellActor(work, work->heapId);
+    MicrophoneTest_CreateActors(work, work->heapId);
+    MicrophoneTestMicrophone_Init(&work->mic, work->heapId, MicrophoneTest_OnBufferFull, work);
+    MicrophoneTestSequence_Init(&work->seq, work, MicrophoneTest_SequenceWipeIn);
     GFL_SoundBGMFadeOut(10);
     return TRUE;
 }
 
-static BOOL MicrophoneTest_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    MicrophoneTestWork *wk = work;
+static BOOL MicrophoneTest_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    MicrophoneTestWork *work = data;
     HeapID heapId;
 
-    MicrophoneTestMicrophone_Free(&wk->mic);
-    GFL_TCBRemove(wk->vblankTask);
-    GFL_TCBManagerDelete(wk->tcbManager);
-    GFL_HeapFree(wk->tcbMemory);
-    MicrophoneTest_FreeActors(wk);
-    MicrophoneTest_FreeCellActor(wk);
-    MicrophoneTest_FreeWindows(&wk->bg);
-    MicrophoneTest_FreeBG(&wk->bg);
+    MicrophoneTestMicrophone_Free(&work->mic);
+    GFL_TCBRemove(work->vblankTask);
+    GFL_TCBManagerDelete(work->tcbManager);
+    GFL_HeapFree(work->tcbMemory);
+    MicrophoneTest_FreeActors(work);
+    MicrophoneTest_FreeCellActor(work);
+    MicrophoneTest_FreeWindows(&work->bg);
+    MicrophoneTest_FreeBG(&work->bg);
     MicrophoneTest_ExitDisplay();
-    heapId = wk->heapId;
+    heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
     GFL_SoundBGMFadeIn(10);
@@ -325,22 +325,22 @@ static BOOL MicrophoneTest_Exit(GameProc *proc, u32 *state, void *param, void *w
     return TRUE;
 }
 
-static BOOL MicrophoneTest_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    MicrophoneTestWork *wk = work;
+static BOOL MicrophoneTest_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    MicrophoneTestWork *work = data;
 
-    if (MicrophoneTestSequence_IsHalted(&wk->seq)) {
+    if (MicrophoneTestSequence_IsHalted(&work->seq)) {
         return TRUE;
     }
-    MicrophoneTestSequence_Run(&wk->seq);
-    MicrophoneTest_UpdateCellActor(wk);
-    MicrophoneTest_UpdateBG(&wk->bg);
-    MicrophoneTestMicrophone_Update(&wk->mic);
-    GFL_TCBManagerUpdate(wk->tcbManager);
+    MicrophoneTestSequence_Run(&work->seq);
+    MicrophoneTest_UpdateCellActor(work);
+    MicrophoneTest_UpdateBG(&work->bg);
+    MicrophoneTestMicrophone_Update(&work->mic);
+    GFL_TCBManagerUpdate(work->tcbManager);
     return FALSE;
 }
 
-static void MicrophoneTestSequence_Init(MicrophoneTestSequence *seq, void *work, MicrophoneTestSequenceFunction func) {
-    seq->work = work;
+static void MicrophoneTestSequence_Init(MicrophoneTestSequence *seq, void *data, MicrophoneTestSequenceFunction func) {
+    seq->work = data;
     seq->halted = FALSE;
     MicrophoneTestSequence_SetFunction(seq, func);
 }
@@ -369,11 +369,11 @@ static void MicrophoneTestSequence_Halt(MicrophoneTestSequence *seq) {
 }
 
 static void MicrophoneTest_SequenceWipeIn(MicrophoneTestSequence *seq, u32 *state) {
-    MicrophoneTestWork *wk = MicrophoneTestSequence_GetWork(seq);
+    MicrophoneTestWork *work = MicrophoneTestSequence_GetWork(seq);
 
     switch (*state) {
     case WIPE_IN_STEP_START:
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, wk->heapId);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, work->heapId);
         *state = WIPE_IN_STEP_WAIT;
         break;
     case WIPE_IN_STEP_WAIT:
@@ -388,11 +388,11 @@ static void MicrophoneTest_SequenceWipeIn(MicrophoneTestSequence *seq, u32 *stat
 }
 
 static void MicrophoneTest_SequenceListen(MicrophoneTestSequence *seq, u32 *state) {
-    MicrophoneTestWork *wk = MicrophoneTestSequence_GetWork(seq);
+    MicrophoneTestWork *work = MicrophoneTestSequence_GetWork(seq);
 
     switch (*state) {
     case LISTEN_STEP_START_MICROPHONE:
-        MicrophoneTestMicrophone_Start(&wk->mic);
+        MicrophoneTestMicrophone_Start(&work->mic);
         *state = LISTEN_STEP_WAIT_EXIT;
         break;
     case LISTEN_STEP_WAIT_EXIT:
@@ -404,7 +404,7 @@ static void MicrophoneTest_SequenceListen(MicrophoneTestSequence *seq, u32 *stat
         }
         break;
     case LISTEN_STEP_STOP_MICROPHONE:
-        MicrophoneTestMicrophone_Stop(&wk->mic);
+        MicrophoneTestMicrophone_Stop(&work->mic);
         *state = LISTEN_STEP_NEXT;
         break;
     case LISTEN_STEP_NEXT:
@@ -414,15 +414,15 @@ static void MicrophoneTest_SequenceListen(MicrophoneTestSequence *seq, u32 *stat
 }
 
 static void MicrophoneTest_SequencePressBack(MicrophoneTestSequence *seq, u32 *state) {
-    MicrophoneTestWork *wk = MicrophoneTestSequence_GetWork(seq);
+    MicrophoneTestWork *work = MicrophoneTestSequence_GetWork(seq);
 
     switch (*state) {
     case PRESS_BACK_STEP_START:
-        CellActor_SetSequence(wk->actors[ACTOR_BACK_BUTTON], 1);
+        CellActor_SetSequence(work->actors[ACTOR_BACK_BUTTON], 1);
         *state = PRESS_BACK_STEP_WAIT;
         break;
     case PRESS_BACK_STEP_WAIT:
-        if (!CellActor_IsAnimActive(wk->actors[ACTOR_BACK_BUTTON])) {
+        if (!CellActor_IsAnimActive(work->actors[ACTOR_BACK_BUTTON])) {
             *state = PRESS_BACK_STEP_NEXT;
         }
         break;
@@ -433,11 +433,11 @@ static void MicrophoneTest_SequencePressBack(MicrophoneTestSequence *seq, u32 *s
 }
 
 static void MicrophoneTest_SequenceWipeOut(MicrophoneTestSequence *seq, u32 *state) {
-    MicrophoneTestWork *wk = MicrophoneTestSequence_GetWork(seq);
+    MicrophoneTestWork *work = MicrophoneTestSequence_GetWork(seq);
 
     switch (*state) {
     case WIPE_OUT_STEP_START:
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, wk->heapId);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, work->heapId);
         *state = WIPE_OUT_STEP_WAIT;
         break;
     case WIPE_OUT_STEP_WAIT:
@@ -477,76 +477,76 @@ static void MicrophoneTest_SetVRAM(void) {
 }
 
 static void MicrophoneTest_VBlank(TCB *tcb, void *data) {
-    MicrophoneTestWork *wk = data;
+    MicrophoneTestWork *work = data;
 
     NNS_GfdDoVramTransfer();
-    MicrophoneTest_VBlankCellActor(wk);
-    MicrophoneTest_VBlankBG(&wk->bg);
+    MicrophoneTest_VBlankCellActor(work);
+    MicrophoneTest_VBlankBG(&work->bg);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
-static void MicrophoneTest_InitCellActor(MicrophoneTestWork *wk, u32 heapId) {
+static void MicrophoneTest_InitCellActor(MicrophoneTestWork *work, u32 heapId) {
     CellActorSystem_Create(&gCellActorSystemSetupSplitScreens, &sMicrophoneTestVRAMConfig, heapId);
     GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void MicrophoneTest_FreeCellActor(MicrophoneTestWork *wk) {
+static void MicrophoneTest_FreeCellActor(MicrophoneTestWork *work) {
     CellActorSystem_Delete();
 }
 
-static void MicrophoneTest_UpdateCellActor(MicrophoneTestWork *wk) {
+static void MicrophoneTest_UpdateCellActor(MicrophoneTestWork *work) {
     u16 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        CellActor_SetAnimSpeed(wk->actors[i], FX32_ONE);
+        CellActor_SetAnimSpeed(work->actors[i], FX32_ONE);
     }
     CellActorSystem_Draw();
 }
 
-static void MicrophoneTest_CreateActors(MicrophoneTestWork *wk, HeapID heapId) {
+static void MicrophoneTest_CreateActors(MicrophoneTestWork *work, HeapID heapId) {
     u16 i;
     ArcTool *arc;
     ArcTool *commonArc;
 
-    wk->unit = CellActorUnit_Create(32, 0, heapId);
+    work->unit = CellActorUnit_Create(32, 0, heapId);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_MIC_TEST, heapId);
     commonArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), heapId);
-    wk->resources[RESOURCE_SPEAKER + 1] = CellActorSystem_LoadPltt(arc, 6, 0, 0, heapId);
-    wk->resources[RESOURCE_SPEAKER] = CellActorSystem_LoadChars(arc, 7, 0, 0, heapId);
-    wk->resources[RESOURCE_SPEAKER + 2] = CellActorSystem_LoadCellAnims(arc, 8, 9, heapId);
-    wk->resources[RESOURCE_CENTER + 1] = CellActorSystem_LoadPltt(arc, 10, 0, 32, heapId);
-    wk->resources[RESOURCE_CENTER] = CellActorSystem_LoadChars(arc, 11, 0, 0, heapId);
-    wk->resources[RESOURCE_CENTER + 2] = CellActorSystem_LoadCellAnims(arc, 12, 13, heapId);
-    wk->resources[RESOURCE_NOTE + 1] = CellActorSystem_LoadPltt(arc, 14, 0, 64, heapId);
-    wk->resources[RESOURCE_NOTE] = CellActorSystem_LoadChars(arc, 15, 0, 0, heapId);
-    wk->resources[RESOURCE_NOTE + 2] = CellActorSystem_LoadCellAnims(arc, 16, 17, heapId);
-    wk->resources[RESOURCE_BACK_BUTTON + 1] = CellActorSystem_LoadPltt(commonArc, 31, 1, 0, heapId);
-    wk->resources[RESOURCE_BACK_BUTTON] = CellActorSystem_LoadChars(commonArc, 32, 0, 1, heapId);
-    wk->resources[RESOURCE_BACK_BUTTON + 2] = CellActorSystem_LoadCellAnims(arc, 18, 19, heapId);
+    work->resources[RESOURCE_SPEAKER + 1] = CellActorSystem_LoadPltt(arc, 6, 0, 0, heapId);
+    work->resources[RESOURCE_SPEAKER] = CellActorSystem_LoadChars(arc, 7, 0, 0, heapId);
+    work->resources[RESOURCE_SPEAKER + 2] = CellActorSystem_LoadCellAnims(arc, 8, 9, heapId);
+    work->resources[RESOURCE_CENTER + 1] = CellActorSystem_LoadPltt(arc, 10, 0, 32, heapId);
+    work->resources[RESOURCE_CENTER] = CellActorSystem_LoadChars(arc, 11, 0, 0, heapId);
+    work->resources[RESOURCE_CENTER + 2] = CellActorSystem_LoadCellAnims(arc, 12, 13, heapId);
+    work->resources[RESOURCE_NOTE + 1] = CellActorSystem_LoadPltt(arc, 14, 0, 64, heapId);
+    work->resources[RESOURCE_NOTE] = CellActorSystem_LoadChars(arc, 15, 0, 0, heapId);
+    work->resources[RESOURCE_NOTE + 2] = CellActorSystem_LoadCellAnims(arc, 16, 17, heapId);
+    work->resources[RESOURCE_BACK_BUTTON + 1] = CellActorSystem_LoadPltt(commonArc, 31, 1, 0, heapId);
+    work->resources[RESOURCE_BACK_BUTTON] = CellActorSystem_LoadChars(commonArc, 32, 0, 1, heapId);
+    work->resources[RESOURCE_BACK_BUTTON + 2] = CellActorSystem_LoadCellAnims(arc, 18, 19, heapId);
     GFL_ArcToolFree(commonArc);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ACTOR_COUNT; i++) {
         const MicrophoneTestActorSetup *actor = &sMicrophoneTestActors[i];
 
-        wk->actors[i] = CellActor_Create(wk->unit, wk->resources[actor->resource], wk->resources[actor->resource + 1],
-                                         wk->resources[actor->resource + 2], &sMicrophoneTestActorSetups[actor->setup],
-                                         (u16)actor->surface, heapId);
-        CellActor_SetAutoAnim(wk->actors[i], TRUE);
+        work->actors[i] = CellActor_Create(work->unit, work->resources[actor->resource],
+                                           work->resources[actor->resource + 1], work->resources[actor->resource + 2],
+                                           &sMicrophoneTestActorSetups[actor->setup], (u16)actor->surface, heapId);
+        CellActor_SetAutoAnim(work->actors[i], TRUE);
     }
     for (i = 0; i < NOTE_COUNT; i++) {
-        CellActor_SetVisible(wk->actors[ACTOR_NOTE_FIRST + i], FALSE);
+        CellActor_SetVisible(work->actors[ACTOR_NOTE_FIRST + i], FALSE);
     }
-    CellActor_SetAffineMode(wk->actors[0], 0);
-    CellActor_SetFlip(wk->actors[0], 1, 1);
-    wk->spawnTimer = NOTE_INTERVAL;
+    CellActor_SetAffineMode(work->actors[0], 0);
+    CellActor_SetFlip(work->actors[0], 1, 1);
+    work->spawnTimer = NOTE_INTERVAL;
 }
 
-static void MicrophoneTest_FreeActors(MicrophoneTestWork *wk) {
-    CellActorUnit_Delete(wk->unit);
+static void MicrophoneTest_FreeActors(MicrophoneTestWork *work) {
+    CellActorUnit_Delete(work->unit);
 }
 
-static void MicrophoneTest_VBlankCellActor(MicrophoneTestWork *wk) {
+static void MicrophoneTest_VBlankCellActor(MicrophoneTestWork *work) {
     CellActorSystem_VBlank();
 }
 
@@ -718,7 +718,7 @@ static int MicrophoneTestMicrophone_GetPeak(MicrophoneTestMicrophone *mic) {
 }
 
 static void MicrophoneTest_OnBufferFull(MICResult result, void *arg) {
-    MicrophoneTestWork *wk = arg;
+    MicrophoneTestWork *work = arg;
     MicrophoneTestMicrophone *mic;
     int peak;
     u32 level;
@@ -726,7 +726,7 @@ static void MicrophoneTest_OnBufferFull(MICResult result, void *arg) {
     if (result != MIC_RESULT_SUCCESS) {
         return;
     }
-    mic = &wk->mic;
+    mic = &work->mic;
     peak = MicrophoneTestMicrophone_GetPeak(mic);
     if (mic->peak < peak) {
         level = MicrophoneTest_GetLevel(peak);
@@ -738,24 +738,24 @@ static void MicrophoneTest_OnBufferFull(MICResult result, void *arg) {
     }
     if (level != 0) {
         if (mic->newPeak) {
-            CellActor_SetSequence(wk->actors[ACTOR_CENTER], 1);
+            CellActor_SetSequence(work->actors[ACTOR_CENTER], 1);
             mic->newPeak = FALSE;
         }
-        if (MicrophoneTest_AreNotesFree(wk)) {
-            MicrophoneTest_SpawnNote(wk, wk->heapId, 128, 64, wk->tcbManager);
+        if (MicrophoneTest_AreNotesFree(work)) {
+            MicrophoneTest_SpawnNote(work, work->heapId, 128, 64, work->tcbManager);
         } else {
-            wk->spawnTimer--;
-            if (wk->spawnTimer == 0) {
-                MicrophoneTest_SpawnNote(wk, wk->heapId, 128, 64, wk->tcbManager);
-                wk->spawnTimer = NOTE_INTERVAL;
+            work->spawnTimer--;
+            if (work->spawnTimer == 0) {
+                MicrophoneTest_SpawnNote(work, work->heapId, 128, 64, work->tcbManager);
+                work->spawnTimer = NOTE_INTERVAL;
             }
         }
-        CellActor_SetSequence(wk->actors[0], level);
-        CellActor_SetSequence(wk->actors[1], level);
+        CellActor_SetSequence(work->actors[0], level);
+        CellActor_SetSequence(work->actors[1], level);
     } else if (level == 0) {
-        CellActor_SetSequence(wk->actors[ACTOR_CENTER], 0);
-        CellActor_SetSequence(wk->actors[0], 0);
-        CellActor_SetSequence(wk->actors[1], 0);
+        CellActor_SetSequence(work->actors[ACTOR_CENTER], 0);
+        CellActor_SetSequence(work->actors[0], 0);
+        CellActor_SetSequence(work->actors[1], 0);
     }
     sMicrophoneTestBufferFullCount++;
 }
@@ -779,26 +779,26 @@ static u32 MicrophoneTest_GetLevel(u8 peak) {
     }
 }
 
-static BOOL MicrophoneTest_AreNotesFree(MicrophoneTestWork *wk) {
+static BOOL MicrophoneTest_AreNotesFree(MicrophoneTestWork *work) {
     int i;
 
     for (i = 0; i < NOTE_COUNT; i++) {
-        if (wk->notes[i].task != NULL) {
+        if (work->notes[i].task != NULL) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-static BOOL MicrophoneTest_SpawnNote(MicrophoneTestWork *wk, u32 heapId, s16 x, s16 y, TCBManager *tcbManager) {
+static BOOL MicrophoneTest_SpawnNote(MicrophoneTestWork *work, u32 heapId, s16 x, s16 y, TCBManager *tcbManager) {
     CellActor *actor = NULL;
     MicrophoneTestNote *note = NULL;
     int i;
 
     for (i = 0; i < NOTE_COUNT; i++) {
-        if (wk->notes[i].task == NULL) {
-            note = &wk->notes[i];
-            actor = wk->actors[ACTOR_NOTE_FIRST + i];
+        if (work->notes[i].task == NULL) {
+            note = &work->notes[i];
+            actor = work->actors[ACTOR_NOTE_FIRST + i];
             break;
         }
     }
@@ -815,23 +815,23 @@ static BOOL MicrophoneTest_SpawnNote(MicrophoneTestWork *wk, u32 heapId, s16 x, 
 
 static void MicrophoneTestNote_Start(TCBManager *tcbManager, CellActor *actor, MicrophoneTestNote *note, s16 x, s16 y,
                                      fx32 speed, int angle, int swayRadius, u32 delay) {
-    MicrophoneTestNote *work;
+    MicrophoneTestNote *data;
 
     note->task = GFL_TCBManagerAddTask(tcbManager, MicrophoneTestNote_Task, note, 0);
-    work = GFL_TCBGetData(note->task);
-    work->actor = actor;
-    work->delay = delay;
-    work->position.x = FX32_CONST(x);
-    work->position.y = FX32_CONST(y);
-    work->position.z = 0;
-    work->velocity.x = FX_Mul(speed, GFL_MathSinDeg(angle + 90));
-    work->velocity.y = -FX_Mul(speed, GFL_MathSinDeg(angle));
-    work->velocity.z = 0;
-    work->phase = 0;
-    work->phaseStep = FX32_CONST(6);
-    work->swayRadius = swayRadius;
-    CellActor_SetPositionAxis(work->actor, x, 0);
-    CellActor_SetPositionAxis(work->actor, y, 1);
+    data = GFL_TCBGetData(note->task);
+    data->actor = actor;
+    data->delay = delay;
+    data->position.x = FX32_CONST(x);
+    data->position.y = FX32_CONST(y);
+    data->position.z = 0;
+    data->velocity.x = FX_Mul(speed, GFL_MathSinDeg(angle + 90));
+    data->velocity.y = -FX_Mul(speed, GFL_MathSinDeg(angle));
+    data->velocity.z = 0;
+    data->phase = 0;
+    data->phaseStep = FX32_CONST(6);
+    data->swayRadius = swayRadius;
+    CellActor_SetPositionAxis(data->actor, x, 0);
+    CellActor_SetPositionAxis(data->actor, y, 1);
 }
 
 static void MicrophoneTestNote_Task(TCB *tcb, void *data) {
@@ -865,13 +865,13 @@ static void MicrophoneTestNote_Task(TCB *tcb, void *data) {
     }
 }
 
-static void MicrophoneTest_StopNotes(MicrophoneTestWork *wk) {
+static void MicrophoneTest_StopNotes(MicrophoneTestWork *work) {
     int i;
 
     for (i = 0; i < NOTE_COUNT; i++) {
-        if (wk->notes[i].task != NULL) {
-            GFL_TCBRemove(wk->notes[i].task);
-            wk->notes[i].task = NULL;
+        if (work->notes[i].task != NULL) {
+            GFL_TCBRemove(work->notes[i].task);
+            work->notes[i].task = NULL;
         }
     }
 }

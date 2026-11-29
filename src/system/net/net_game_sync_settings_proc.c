@@ -42,67 +42,67 @@ const GameProcFunctions GAME_SYNC_SETTINGS_PROC_FUNCTIONS = {
 };
 
 // With an account, the proc skips the login and only shows the Game Sync ID
-static BOOL GameSyncSettings_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    GameSyncSettingsWork *wk;
+static BOOL GameSyncSettings_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    GameSyncSettingsWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAMESYNC, 0x78000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(GameSyncSettingsWork), HEAPID_GAMESYNC);
-    MI_CpuFill8(wk, 0, sizeof(GameSyncSettingsWork));
-    wk->heapId = HEAPID_GAMESYNC;
-    wk->gameData = GameData_Create(HEAPID_GAMESYNC);
-    if (DreamWorldSave_GetIDShown(getDreamWorldStuffAddress(GameData_GetSaveControl(wk->gameData)))) {
-        wk->state = GAME_SYNC_SETTINGS_ACCOUNT;
-        wk->account.mode = PDW_ACCOUNT_MODE_SHOW_ID;
+    work = GFL_ProcInitSubsystem(proc, sizeof(GameSyncSettingsWork), HEAPID_GAMESYNC);
+    MI_CpuFill8(work, 0, sizeof(GameSyncSettingsWork));
+    work->heapId = HEAPID_GAMESYNC;
+    work->gameData = GameData_Create(HEAPID_GAMESYNC);
+    if (DreamWorldSave_GetIDShown(getDreamWorldStuffAddress(GameData_GetSaveControl(work->gameData)))) {
+        work->state = GAME_SYNC_SETTINGS_ACCOUNT;
+        work->account.mode = PDW_ACCOUNT_MODE_SHOW_ID;
     } else {
-        wk->state = GAME_SYNC_SETTINGS_LOGIN;
-        wk->account.mode = PDW_ACCOUNT_MODE_CREATE;
+        work->state = GAME_SYNC_SETTINGS_LOGIN;
+        work->account.mode = PDW_ACCOUNT_MODE_CREATE;
     }
     return TRUE;
 }
 
-static BOOL GameSyncSettings_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    GameSyncSettingsWork *wk = work;
+static BOOL GameSyncSettings_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    GameSyncSettingsWork *work = data;
 
-    switch (wk->state) {
+    switch (work->state) {
     case GAME_SYNC_SETTINGS_LOGIN:
-        wk->login.gameData = wk->gameData;
-        wk->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
-        wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
-        wk->login.serviceId = WIFILOGIN_SERVICE_GAME_SYNC_ACCOUNT;
-        wk->login.buffer = wk->loginBuffer;
-        GCTX_ProcManagerQueueProc(OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &wk->login);
-        wk->state++;
+        work->login.gameData = work->gameData;
+        work->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+        work->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
+        work->login.serviceId = WIFILOGIN_SERVICE_GAME_SYNC_ACCOUNT;
+        work->login.buffer = work->loginBuffer;
+        GCTX_ProcManagerQueueProc(OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &work->login);
+        work->state++;
         break;
     case GAME_SYNC_SETTINGS_ACCOUNT:
-        if (wk->login.result == WIFILOGIN_RESULT_FAILED) {
-            wk->state = GAME_SYNC_SETTINGS_END;
+        if (work->login.result == WIFILOGIN_RESULT_FAILED) {
+            work->state = GAME_SYNC_SETTINGS_END;
         } else {
-            wk->account.gameData = wk->gameData;
-            wk->account.heapId = wk->heapId;
-            wk->account.loginBuffer = wk->loginBuffer;
-            GCTX_ProcManagerQueueProc(OVERLAY_GAME_SYNC, &PDW_ACCOUNT_PROC_FUNCTIONS, &wk->account);
-            wk->state++;
+            work->account.gameData = work->gameData;
+            work->account.heapId = work->heapId;
+            work->account.loginBuffer = work->loginBuffer;
+            GCTX_ProcManagerQueueProc(OVERLAY_GAME_SYNC, &PDW_ACCOUNT_PROC_FUNCTIONS, &work->account);
+            work->state++;
         }
         break;
     case GAME_SYNC_SETTINGS_CHECK_ERROR:
-        if (wk->account.mode == PDW_ACCOUNT_MODE_SHOW_ID) {
-            wk->state = GAME_SYNC_SETTINGS_END;
+        if (work->account.mode == PDW_ACCOUNT_MODE_SHOW_ID) {
+            work->state = GAME_SYNC_SETTINGS_END;
         } else {
             GFL_NetErrShow(0);
-            wk->state++;
+            work->state++;
         }
         break;
     case GAME_SYNC_SETTINGS_LOGOUT:
         // Without a connection left, it logs in again
-        if (!GFL_NetIsInitialized() || wk->account.disconnected == TRUE) {
-            wk->login.mode = WIFILOGIN_MODE_RETRY;
-            wk->state = GAME_SYNC_SETTINGS_LOGIN;
+        if (!GFL_NetIsInitialized() || work->account.disconnected == TRUE) {
+            work->login.mode = WIFILOGIN_MODE_RETRY;
+            work->state = GAME_SYNC_SETTINGS_LOGIN;
         } else {
-            wk->logout.gameData = wk->gameData;
-            wk->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
-            wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
-            GCTX_ProcManagerQueueProc(OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &wk->logout);
-            wk->state++;
+            work->logout.gameData = work->gameData;
+            work->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+            work->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
+            GCTX_ProcManagerQueueProc(OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &work->logout);
+            work->state++;
         }
         break;
     default:
@@ -111,10 +111,10 @@ static BOOL GameSyncSettings_Main(GameProc *proc, u32 *state, void *param, void 
     return FALSE;
 }
 
-static BOOL freeMemResetSystem(GameProc *proc, u32 *state, void *param, void *work) {
-    GameSyncSettingsWork *wk = work;
+static BOOL freeMemResetSystem(GameProc *proc, u32 *state, void *param, void *data) {
+    GameSyncSettingsWork *work = data;
 
-    GameData_Free(wk->gameData);
+    GameData_Free(work->gameData);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_GAMESYNC);
     OS_ResetSystem(0);

@@ -115,8 +115,8 @@ typedef struct {
 } CommXtransceiverFieldRoomBeacon;
 
 typedef struct CommXtransceiverFieldWork CommXtransceiverFieldWork;
-typedef void (*CommXtransceiverFieldFunction)(CommXtransceiverFieldWork *wk);
-typedef BOOL (*CommXtransceiverFieldButtonFunction)(u32 button, CommXtransceiverFieldWork *wk);
+typedef void (*CommXtransceiverFieldFunction)(CommXtransceiverFieldWork *work);
+typedef BOOL (*CommXtransceiverFieldButtonFunction)(u32 button, CommXtransceiverFieldWork *work);
 
 struct CommXtransceiverFieldWork {
     // The function that runs each frame, none to leave
@@ -182,43 +182,43 @@ struct CommXtransceiverFieldWork {
 static BOOL CommXtransceiverFieldApp_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL CommXtransceiverFieldApp_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL CommXtransceiverFieldApp_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void CommXtransceiverField_SetFunction(CommXtransceiverFieldWork *wk, CommXtransceiverFieldFunction func);
-static void CommXtransceiverField_SetFunctionLine(CommXtransceiverFieldWork *wk, CommXtransceiverFieldFunction func,
+static void CommXtransceiverField_SetFunction(CommXtransceiverFieldWork *work, CommXtransceiverFieldFunction func);
+static void CommXtransceiverField_SetFunctionLine(CommXtransceiverFieldWork *work, CommXtransceiverFieldFunction func,
                                                   int line);
-static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds, CommXtransceiverFieldWork *wk,
+static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds, CommXtransceiverFieldWork *work,
                                                 CommXtransceiverFieldWindowParam *params, const int *centersX,
                                                 const int *centersY);
-static void CommXtransceiverField_CreateWindow(u32 index, CommXtransceiverFieldWork *wk,
+static void CommXtransceiverField_CreateWindow(u32 index, CommXtransceiverFieldWork *work,
                                                CommXtransceiverFieldWindowParam *param, const int *centersX,
                                                const int *centersY);
-static void CommXtransceiverField_FreeWindow5(u32 index, CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_FreeWindow7(u32 index, CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_FreeWindows(CommXtransceiverFieldWork *wk);
+static void CommXtransceiverField_FreeWindow5(u32 index, CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_FreeWindow7(u32 index, CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_FreeWindows(CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_ButtonCallback(u32 button, u32 event, void *work);
 static void CommXtransceiverField_AddPaletteOffsets(u16 (*palettes)[16], const u16 *offsets, int count);
-static void CommXtransceiverField_InitActors(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_InitGraphics(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_InitUI(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_FreeGraphics(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_WaitExitWipe(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_StartExit(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_QueueStartExit(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_Idle(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_StartPress(CommXtransceiverFieldWork *wk);
-static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork *wk);
+static void CommXtransceiverField_InitActors(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_InitGraphics(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_InitUI(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_FreeGraphics(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_WaitExitWipe(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_StartExit(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_QueueStartExit(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_Idle(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_StartPress(CommXtransceiverFieldWork *work);
+static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_DrawWindowText(u32 index, u32 msgId, BOOL redraw, BOOL format,
-                                                 CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_Run(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_InitMessage(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_AnimateIcon(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_SetAnswerMode(CommXtransceiverFieldWork *wk, int index);
-static void CommXtransceiverField_SetCallMode(CommXtransceiverFieldWork *wk);
-static void CommXtransceiverField_UpdateCalls(CommXtransceiverFieldWork *wk);
+                                                 CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_Run(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_InitMessage(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_AnimateIcon(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_SetAnswerMode(CommXtransceiverFieldWork *work, int index);
+static void CommXtransceiverField_SetCallMode(CommXtransceiverFieldWork *work);
+static void CommXtransceiverField_UpdateCalls(CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_OnBeacon(void *arg, const void *beacon, int gameCommandBase, u8 childCount);
-static void CommXtransceiverField_TickRoomBeacons(CommXtransceiverFieldWork *wk);
-static u32 CommXtransceiverField_CountRoomPlayers(CommXtransceiverFieldWork *wk);
+static void CommXtransceiverField_TickRoomBeacons(CommXtransceiverFieldWork *work);
+static u32 CommXtransceiverField_CountRoomPlayers(CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_VBlank(TCB *tcb, void *data);
 
 static const int sTitleCenterX[1] = { 40 };
@@ -250,16 +250,16 @@ static CommXtransceiverFieldWindowParam sStatusWindows[10] = {
     { 18, 15, 8, 2 }, { 2, 18, 16, 2 }, { 18, 18, 8, 2 }, { 2, 21, 16, 2 }, { 18, 21, 8, 2 },
 };
 
-static void CommXtransceiverField_SetFunction(CommXtransceiverFieldWork *wk, CommXtransceiverFieldFunction func) {
-    wk->func = func;
+static void CommXtransceiverField_SetFunction(CommXtransceiverFieldWork *work, CommXtransceiverFieldFunction func) {
+    work->func = func;
 }
 
-static void CommXtransceiverField_SetFunctionLine(CommXtransceiverFieldWork *wk, CommXtransceiverFieldFunction func,
+static void CommXtransceiverField_SetFunctionLine(CommXtransceiverFieldWork *work, CommXtransceiverFieldFunction func,
                                                   int line) {
-    CommXtransceiverField_SetFunction(wk, func);
+    CommXtransceiverField_SetFunction(work, func);
 }
 
-static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *work) {
     {
         BGSetup setup = { 0,
                           0,
@@ -361,125 +361,127 @@ static void CommXtransceiverField_InitBG(CommXtransceiverFieldWork *wk) {
     }
 }
 
-static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds, CommXtransceiverFieldWork *wk,
+static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds, CommXtransceiverFieldWork *work,
                                                 CommXtransceiverFieldWindowParam *params, const int *centersX,
                                                 const int *centersY) {
     int i;
     int j;
 
-    wk->windowCount = count;
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x180, 0x20, wk->heapId);
+    work->windowCount = count;
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x180, 0x20, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (wk->windows[i] != NULL) {
-            BmpWindow_ClearScreen(wk->windows[i]);
-            BmpWindow_ClearFrame(wk->windows[i], 2);
-            BmpWindow_Free(wk->windows[i]);
+        if (work->windows[i] != NULL) {
+            BmpWindow_ClearScreen(work->windows[i]);
+            BmpWindow_ClearFrame(work->windows[i], 2);
+            BmpWindow_Free(work->windows[i]);
         }
-        wk->windows[i] = NULL;
+        work->windows[i] = NULL;
     }
     for (j = 0; j < count; j++) {
         s32 x;
         s32 y;
 
-        wk->windows[j] =
+        work->windows[j] =
             BmpWindow_CreateDynamic(7, params[j].x, params[j].y, params[j].width, params[j].height, 13, FALSE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[j]), 0);
-        GFL_MessageDataLoadStringBuffer(wk->msgData, messageIds[j], wk->textBuffer);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[j]), 0);
+        GFL_MessageDataLoadStringBuffer(work->msgData, messageIds[j], work->textBuffer);
         if (centersX != NULL) {
-            x = centersX[j] - GFL_FontGetBlockWidth(wk->textBuffer, wk->font, 0) / 2;
+            x = centersX[j] - GFL_FontGetBlockWidth(work->textBuffer, work->font, 0) / 2;
         } else {
             x = 0;
         }
         if (centersY != NULL) {
-            y = centersY[j] - GFL_FontGetBlockHeight(wk->textBuffer, wk->font) / 2;
+            y = centersY[j] - GFL_FontGetBlockHeight(work->textBuffer, work->font) / 2;
         } else {
             y = 0;
         }
-        GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->windows[j]), x, y, wk->textBuffer, wk->font, TEXT_COLOR);
-        BmpWindow_FlushChar(wk->windows[j]);
-        BmpWindow_FlushMap(wk->windows[j]);
+        GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[j]), x, y, work->textBuffer, work->font,
+                                       TEXT_COLOR);
+        BmpWindow_FlushChar(work->windows[j]);
+        BmpWindow_FlushMap(work->windows[j]);
     }
-    if (wk->buttonManager != NULL) {
-        GFL_BMN_Delete(wk->buttonManager);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
-    wk->buttonManager = NULL;
+    work->buttonManager = NULL;
     GFL_BGSystemQueueScriptLoad(7);
 }
 
-static void CommXtransceiverField_CreateWindow(u32 index, CommXtransceiverFieldWork *wk,
+static void CommXtransceiverField_CreateWindow(u32 index, CommXtransceiverFieldWork *work,
                                                CommXtransceiverFieldWindowParam *param, const int *centersX,
                                                const int *centersY) {
     s32 x;
     s32 y;
 
-    if (wk->windows[index] != NULL) {
-        BmpWindow_ClearScreen(wk->windows[index]);
-        BmpWindow_ClearFrame(wk->windows[index], 2);
-        BmpWindow_Free(wk->windows[index]);
-        wk->windows[index] = NULL;
+    if (work->windows[index] != NULL) {
+        BmpWindow_ClearScreen(work->windows[index]);
+        BmpWindow_ClearFrame(work->windows[index], 2);
+        BmpWindow_Free(work->windows[index]);
+        work->windows[index] = NULL;
     }
-    wk->windows[index] = BmpWindow_CreateDynamic(7, param->x, param->y, param->width, param->height, 13, FALSE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[index]), 0);
+    work->windows[index] = BmpWindow_CreateDynamic(7, param->x, param->y, param->width, param->height, 13, FALSE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[index]), 0);
     if (centersX != NULL) {
-        x = centersX[index] - GFL_FontGetBlockWidth(wk->textBuffer, wk->font, 0) / 2;
+        x = centersX[index] - GFL_FontGetBlockWidth(work->textBuffer, work->font, 0) / 2;
     } else {
         x = 0;
     }
     if (centersY != NULL) {
-        y = centersY[index] - GFL_FontGetBlockHeight(wk->textBuffer, wk->font) / 2;
+        y = centersY[index] - GFL_FontGetBlockHeight(work->textBuffer, work->font) / 2;
     } else {
         y = 0;
     }
-    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->windows[index]), x, y, wk->textBuffer, wk->font, TEXT_COLOR);
-    BmpWindow_FlushChar(wk->windows[index]);
-    BmpWindow_FlushMap(wk->windows[index]);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[index]), x, y, work->textBuffer, work->font,
+                                   TEXT_COLOR);
+    BmpWindow_FlushChar(work->windows[index]);
+    BmpWindow_FlushMap(work->windows[index]);
     GFL_BGSystemQueueScriptLoad(7);
 }
 
-static void CommXtransceiverField_FreeWindow5(u32 index, CommXtransceiverFieldWork *wk) {
-    if (wk->windows[index] != NULL) {
-        BmpWindow_ClearScreen(wk->windows[index]);
-        BmpWindow_ClearFrame(wk->windows[index], 2);
-        BmpWindow_Free(wk->windows[index]);
+static void CommXtransceiverField_FreeWindow5(u32 index, CommXtransceiverFieldWork *work) {
+    if (work->windows[index] != NULL) {
+        BmpWindow_ClearScreen(work->windows[index]);
+        BmpWindow_ClearFrame(work->windows[index], 2);
+        BmpWindow_Free(work->windows[index]);
     }
-    wk->windows[index] = NULL;
+    work->windows[index] = NULL;
     GFL_BGSystemQueueScriptLoad(5);
 }
 
-static void CommXtransceiverField_FreeWindow7(u32 index, CommXtransceiverFieldWork *wk) {
-    if (wk->windows[index] != NULL) {
-        BmpWindow_ClearScreen(wk->windows[index]);
-        BmpWindow_ClearFrame(wk->windows[index], 2);
-        BmpWindow_Free(wk->windows[index]);
+static void CommXtransceiverField_FreeWindow7(u32 index, CommXtransceiverFieldWork *work) {
+    if (work->windows[index] != NULL) {
+        BmpWindow_ClearScreen(work->windows[index]);
+        BmpWindow_ClearFrame(work->windows[index], 2);
+        BmpWindow_Free(work->windows[index]);
     }
-    wk->windows[index] = NULL;
+    work->windows[index] = NULL;
     GFL_BGSystemQueueScriptLoad(7);
 }
 
-static void CommXtransceiverField_FreeWindows(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_FreeWindows(CommXtransceiverFieldWork *work) {
     int i;
 
-    if (wk->buttonManager != NULL) {
-        GFL_BMN_Delete(wk->buttonManager);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
-    wk->buttonManager = NULL;
+    work->buttonManager = NULL;
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (wk->windows[i] != NULL) {
-            BmpWindow_ClearScreen(wk->windows[i]);
+        if (work->windows[i] != NULL) {
+            BmpWindow_ClearScreen(work->windows[i]);
             GFL_BGSystemQueueScriptLoad(5);
-            BmpWindow_ClearFrame(wk->windows[i], 2);
-            BmpWindow_Free(wk->windows[i]);
+            BmpWindow_ClearFrame(work->windows[i], 2);
+            BmpWindow_Free(work->windows[i]);
         }
-        wk->windows[i] = NULL;
+        work->windows[i] = NULL;
     }
-    wk->windowCount = 0;
+    work->windowCount = 0;
 }
 
-static void CommXtransceiverField_ButtonCallback(u32 button, u32 event, void *work) {
-    CommXtransceiverFieldWork *wk = work;
+static void CommXtransceiverField_ButtonCallback(u32 button, u32 event, void *data) {
+    CommXtransceiverFieldWork *work = data;
 
-    if (event == BMN_EVENT_TOUCH && wk->buttonFunction != NULL) {
-        if (!wk->buttonFunction(button, wk)) {
+    if (event == BMN_EVENT_TOUCH && work->buttonFunction != NULL) {
+        if (!work->buttonFunction(button, work)) {
             return;
         }
     }
@@ -513,7 +515,7 @@ static void CommXtransceiverField_AddPaletteOffsets(u16 (*palettes)[16], const u
     }
 }
 
-static void CommXtransceiverField_InitActors(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_InitActors(CommXtransceiverFieldWork *work) {
     u8 xs[3] = { 0x80, 0x80, 0xe0 };
     u8 ys[3] = { 0x60, 0x60, 0xb1 };
     u8 sequences[3] = { COMM_XTRANSCEIVER_FIELD_ANIM_ENTRALINK_BUTTON, COMM_XTRANSCEIVER_FIELD_ANIM_XTRANSCEIVER_BUTTON,
@@ -527,73 +529,73 @@ static void CommXtransceiverField_InitActors(CommXtransceiverFieldWork *wk) {
         setup.sequence = sequences[i];
         setup.priority = 1;
         setup.bgPriority = 2;
-        wk->actors[i] = CellActor_Create(wk->unit, wk->chars, wk->palette, wk->cellAnims, &setup,
-                                         CELL_ACTOR_SURFACE_SUB, wk->heapId);
-        CellActor_SetAutoAnim(wk->actors[i], FALSE);
-        CellActor_SetVisible(wk->actors[i], TRUE);
-        CellActor_SetObjMode(wk->actors[i], TRUE);
+        work->actors[i] = CellActor_Create(work->unit, work->chars, work->palette, work->cellAnims, &setup,
+                                           CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetAutoAnim(work->actors[i], FALSE);
+        CellActor_SetVisible(work->actors[i], TRUE);
+        CellActor_SetObjMode(work->actors[i], TRUE);
     }
     setup.x = 128;
     setup.y = 96;
     setup.sequence = COMM_XTRANSCEIVER_FIELD_ANIM_CALL_IDLE;
     setup.priority = 0;
     setup.bgPriority = 2;
-    wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR] =
-        CellActor_Create(wk->unit, wk->chars, wk->palette, wk->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
-    CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR], TRUE);
-    CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR], TRUE);
-    CellActor_SetObjMode(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR], TRUE);
+    work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR] = CellActor_Create(
+        work->unit, work->chars, work->palette, work->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, work->heapId);
+    CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR], TRUE);
+    CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR], TRUE);
+    CellActor_SetObjMode(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR], TRUE);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = COMM_XTRANSCEIVER_FIELD_ANIM_CALLER_INDICATOR;
     setup.priority = 0;
     setup.bgPriority = 2;
-    wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR] =
-        CellActor_Create(wk->unit, wk->chars, wk->palette, wk->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
-    CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], TRUE);
-    CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], FALSE);
-    CellActor_SetObjMode(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], TRUE);
+    work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR] = CellActor_Create(
+        work->unit, work->chars, work->palette, work->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, work->heapId);
+    CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], TRUE);
+    CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], FALSE);
+    CellActor_SetObjMode(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], TRUE);
     setup.x = 128;
     setup.y = 96;
     setup.sequence = COMM_XTRANSCEIVER_FIELD_ANIM_LEGACY_NOTICE;
     setup.priority = 0;
     setup.bgPriority = 2;
-    wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE] =
-        CellActor_Create(wk->unit, wk->chars, wk->palette, wk->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, wk->heapId);
-    CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], TRUE);
-    CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
-    CellActor_SetObjMode(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], TRUE);
+    work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE] = CellActor_Create(
+        work->unit, work->chars, work->palette, work->cellAnims, &setup, CELL_ACTOR_SURFACE_SUB, work->heapId);
+    CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], TRUE);
+    CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
+    CellActor_SetObjMode(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], TRUE);
 }
 
-static void CommXtransceiverField_InitGraphics(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_InitGraphics(CommXtransceiverFieldWork *work) {
     ArcTool *arc;
     NNSG2dPaletteData *palette;
     void *file;
 
-    wk->textBuffer = GFL_StringBufCreate(200, wk->heapId);
-    wk->callerName = GFL_StringBufCreate(200, wk->heapId);
-    wk->formatBuffer = GFL_StringBufCreate(200, wk->heapId);
-    wk->nameWindow = BmpWindow_CreateDynamic(5, 16, 10, 10, 2, 13, FALSE);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, 26, wk->heapId);
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, wk->heapId);
-    file = GFL_G2DIOReadNCLRArc(arc, 1, &palette, wk->heapId);
-    MI_CpuCopy8(palette->pRawData, wk->palettes, sizeof(wk->palettes));
-    MI_CpuCopy8(palette->pRawData, wk->adjustedPalettes, sizeof(wk->palettes));
-    CommXtransceiverField_AddPaletteOffsets(wk->adjustedPalettes, sPaletteOffsets, PALETTE_COUNT);
+    work->textBuffer = GFL_StringBufCreate(200, work->heapId);
+    work->callerName = GFL_StringBufCreate(200, work->heapId);
+    work->formatBuffer = GFL_StringBufCreate(200, work->heapId);
+    work->nameWindow = BmpWindow_CreateDynamic(5, 16, 10, 10, 2, 13, FALSE);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, 26, work->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, work->heapId);
+    file = GFL_G2DIOReadNCLRArc(arc, 1, &palette, work->heapId);
+    MI_CpuCopy8(palette->pRawData, work->palettes, sizeof(work->palettes));
+    MI_CpuCopy8(palette->pRawData, work->adjustedPalettes, sizeof(work->palettes));
+    CommXtransceiverField_AddPaletteOffsets(work->adjustedPalettes, sPaletteOffsets, PALETTE_COUNT);
     GFL_HeapFree(file);
-    wk->backgroundChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, wk->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 9, 4, 0, (u16)wk->backgroundChars, 0, FALSE, wk->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 15, 6, 0, (u16)wk->backgroundChars, 0, FALSE, wk->heapId);
-    wk->chars = CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_SUB, wk->heapId);
-    wk->palette = CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_SUB, 0, 0, 10, wk->heapId);
-    wk->cellAnims = CellActorSystem_LoadCellAnims(arc, 7, 16, wk->heapId);
+    work->backgroundChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 9, 4, 0, (u16)work->backgroundChars, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 15, 6, 0, (u16)work->backgroundChars, 0, FALSE, work->heapId);
+    work->chars = CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_SUB, work->heapId);
+    work->palette = CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_SUB, 0, 0, 10, work->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(arc, 7, 16, work->heapId);
     GFL_ArcToolFree(arc);
-    wk->frameChars = LoadCursorImageEndOfHeap(5, 11, 0, wk->heapId);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x180, 0x20, wk->heapId);
-    CommXtransceiverField_InitActors(wk);
+    work->frameChars = LoadCursorImageEndOfHeap(5, 11, 0, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x180, 0x20, work->heapId);
+    CommXtransceiverField_InitActors(work);
 }
 
 static const int sTitleCenterY[1] = { 16 };
@@ -603,375 +605,376 @@ static const TouchRect sCommXtransceiverFieldTouchRects[6] = {
     { 80, 104, 8, 64 },  { 80, 104, 192, 248 }, { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static void CommXtransceiverField_InitUI(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_InitUI(CommXtransceiverFieldWork *work) {
     u32 messageIds[2] = { Bank0026_Text_Entralink, Bank0026_Text_Xtransceiver };
 
-    CommXtransceiverField_CreateWindows(2, messageIds, wk, sButtonWindows, sButtonCenterX, sButtonCenterY);
-    wk->buttonManager =
-        GFL_BMN_Create(sCommXtransceiverFieldTouchRects, CommXtransceiverField_ButtonCallback, wk, wk->heapId);
-    wk->buttonFunction = CommXtransceiverField_OnButton;
-    CommXtransceiverField_InitMessage(wk);
-    CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_Run, 795);
+    CommXtransceiverField_CreateWindows(2, messageIds, work, sButtonWindows, sButtonCenterX, sButtonCenterY);
+    work->buttonManager =
+        GFL_BMN_Create(sCommXtransceiverFieldTouchRects, CommXtransceiverField_ButtonCallback, work, work->heapId);
+    work->buttonFunction = CommXtransceiverField_OnButton;
+    CommXtransceiverField_InitMessage(work);
+    CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_Run, 795);
 }
 
-static void CommXtransceiverField_FreeGraphics(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_FreeGraphics(CommXtransceiverFieldWork *work) {
     GFL_TextRndResetColorIndexLUT();
-    CommXtransceiverField_FreeWindows(wk);
+    CommXtransceiverField_FreeWindows(work);
     GFL_BGSystemFreeFilledChar(5, 1, 0);
-    GFL_BGSystemFreeCharMemory(5, (u16)wk->frameChars, (u16)(wk->frameChars >> 16));
+    GFL_BGSystemFreeCharMemory(5, (u16)work->frameChars, (u16)(work->frameChars >> 16));
     GFL_BGSystemReleaseBG(5);
     GFL_BGSystemReleaseBG(4);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_FontFree(wk->font);
-    GFL_StringBufFree(wk->textBuffer);
-    GFL_StringBufFree(wk->formatBuffer);
-    GFL_StringBufFree(wk->callerName);
-    BmpWindow_Free(wk->nameWindow);
+    GFL_MessageDataFree(work->msgData);
+    GFL_FontFree(work->font);
+    GFL_StringBufFree(work->textBuffer);
+    GFL_StringBufFree(work->formatBuffer);
+    GFL_StringBufFree(work->callerName);
+    BmpWindow_Free(work->nameWindow);
 }
 
-static void CommXtransceiverField_WaitExitWipe(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_WaitExitWipe(CommXtransceiverFieldWork *work) {
     if (GFL_WipeIsFinished()) {
-        if (wk->mode == COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT) {
-            if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
-                CommXtransceiverField_SetFunctionLine(wk, NULL, 833);
+        if (work->mode == COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT) {
+            if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(work->gsys))) {
+                CommXtransceiverField_SetFunctionLine(work, NULL, 833);
             }
         } else {
-            CommXtransceiverField_SetFunctionLine(wk, NULL, 837);
+            CommXtransceiverField_SetFunctionLine(work, NULL, 837);
         }
     }
 }
 
-static void CommXtransceiverField_StartExit(CommXtransceiverFieldWork *wk) {
-    wk->leaving = TRUE;
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, wk->heapId);
+static void CommXtransceiverField_StartExit(CommXtransceiverFieldWork *work) {
+    work->leaving = TRUE;
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, work->heapId);
     NetWhpipe_SetScanCallback(NULL, NULL);
-    if (wk->mode == COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT) {
-        if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
-            GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(wk->gsys));
+    if (work->mode == COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT) {
+        if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(work->gsys))) {
+            GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(work->gsys));
         }
     }
-    CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_WaitExitWipe, 862);
+    CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_WaitExitWipe, 862);
 }
 
-static void CommXtransceiverField_QueueStartExit(CommXtransceiverFieldWork *wk) {
-    CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_StartExit, 879);
+static void CommXtransceiverField_QueueStartExit(CommXtransceiverFieldWork *work) {
+    CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_StartExit, 879);
 }
 
-static void CommXtransceiverField_Idle(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_Idle(CommXtransceiverFieldWork *work) {
 }
 
-static void CommXtransceiverField_StartPress(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_StartPress(CommXtransceiverFieldWork *work) {
     CellActorCallback callback;
-    int index = wk->selected;
+    int index = work->selected;
 
     callback.type = CELL_ACTOR_CALLBACK_LAST_FRAME;
-    callback.param = (u32)wk;
+    callback.param = (u32)work;
     callback.func = (NNSG2dAnmCallBackPtr)CommXtransceiverField_QueueStartExit;
     if (index == COMM_XTRANSCEIVER_FIELD_TOUCH_ENTRALINK_ALTERNATE) {
         index = COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON;
     } else if (index == COMM_XTRANSCEIVER_FIELD_TOUCH_XTRANSCEIVER_ALTERNATE) {
         index = COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON;
     }
-    CellActor_SetAutoAnim(wk->actors[index], TRUE);
-    CellActor_SetAnimCallback(wk->actors[index], &callback);
-    CellActor_RestartAnim(wk->actors[index]);
-    CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_Idle, 912);
+    CellActor_SetAutoAnim(work->actors[index], TRUE);
+    CellActor_SetAnimCallback(work->actors[index], &callback);
+    CellActor_RestartAnim(work->actors[index]);
+    CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_Idle, 912);
 }
 
-static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork *wk) {
-    GameCommSys *comm = GSYS_GetGameCommSystem(wk->gsys);
+static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork *work) {
+    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
 
-    wk->selected = button;
+    work->selected = button;
     switch (button) {
     case COMM_XTRANSCEIVER_FIELD_TOUCH_ENTRALINK:
     case COMM_XTRANSCEIVER_FIELD_TOUCH_ENTRALINK_ALTERNATE:
-        wk->param->exitArgument = Intrude_GetAlertState(comm);
-        wk->mode = COMM_XTRANSCEIVER_FIELD_MODE_ENTRALINK_RETURN;
+        work->param->exitArgument = Intrude_GetAlertState(comm);
+        work->mode = COMM_XTRANSCEIVER_FIELD_MODE_ENTRALINK_RETURN;
         GFL_SoundSEPlay(SEQ_SE_SYS_69);
-        CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_StartPress, 964);
+        CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_StartPress, 964);
         break;
     case COMM_XTRANSCEIVER_FIELD_TOUCH_XTRANSCEIVER:
     case COMM_XTRANSCEIVER_FIELD_TOUCH_XTRANSCEIVER_ALTERNATE:
-        wk->mode = COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT;
+        work->mode = COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT;
         GFL_SoundSEPlay(SEQ_SE_SYS_69);
-        CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_StartPress, 973);
+        CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_StartPress, 973);
         break;
     case COMM_XTRANSCEIVER_FIELD_TOUCH_CLOSE:
         GFL_SoundSEPlay(SEQ_SE_SYS_70);
-        wk->mode = COMM_XTRANSCEIVER_FIELD_MODE_CLOSE;
-        CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_StartPress, 979);
+        work->mode = COMM_XTRANSCEIVER_FIELD_MODE_CLOSE;
+        CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_StartPress, 979);
         break;
     }
     return TRUE;
 }
 
 static void CommXtransceiverField_DrawWindowText(u32 index, u32 msgId, BOOL redraw, BOOL format,
-                                                 CommXtransceiverFieldWork *wk) {
-    if (wk->windows[index] != NULL && redraw == 0) {
+                                                 CommXtransceiverFieldWork *work) {
+    if (work->windows[index] != NULL && redraw == 0) {
         return;
     }
-    if (wk->windows[index] == NULL) {
-        wk->windows[index] =
+    if (work->windows[index] == NULL) {
+        work->windows[index] =
             BmpWindow_CreateDynamic(7, sStatusWindows[index].x, sStatusWindows[index].y, sStatusWindows[index].width,
                                     sStatusWindows[index].height, 13, FALSE);
     }
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[index]), 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[index]), 0);
     if (format != 0) {
-        GFL_MessageDataLoadStringBuffer(wk->msgData, msgId, wk->formatBuffer);
-        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->textBuffer, wk->formatBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->formatBuffer);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->textBuffer, work->formatBuffer);
     } else {
-        GFL_MessageDataLoadStringBuffer(wk->msgData, msgId, wk->textBuffer);
+        GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->textBuffer);
     }
-    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->windows[index]), 0, 0, wk->textBuffer, wk->font, TEXT_COLOR);
-    BmpWindow_FlushChar(wk->windows[index]);
-    BmpWindow_FlushMap(wk->windows[index]);
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[index]), 0, 0, work->textBuffer, work->font,
+                                   TEXT_COLOR);
+    BmpWindow_FlushChar(work->windows[index]);
+    BmpWindow_FlushMap(work->windows[index]);
 }
 
-static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *work) {
     BOOL changed = FALSE;
     int newIndex = 0;
-    GameCommSys *comm = GSYS_GetGameCommSystem(wk->gsys);
+    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
     u32 state = Intrude_GetAlertState(comm);
 
-    if (wk->newBeaconSeen == 0) {
+    if (work->newBeaconSeen == 0) {
         newIndex = 0;
         if (GameBeaconSystem_GetNextNew(&newIndex) != GAME_BEACON_LOG_MAX) {
-            wk->newBeaconSeen = 1;
+            work->newBeaconSeen = 1;
         }
     }
-    if (wk->roomPlayerCount != wk->previousRoomPlayerCount) {
+    if (work->roomPlayerCount != work->previousRoomPlayerCount) {
         changed = TRUE;
     }
-    if (wk->previousWifiState != wk->wifiState) {
+    if (work->previousWifiState != work->wifiState) {
         changed = TRUE;
     }
     CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_ROOM_LABEL, Bank0026_Text_UnionRoom, FALSE,
-                                         FALSE, wk);
+                                         FALSE, work);
     CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_DISTRIBUTION_LABEL,
-                                         Bank0026_Text_WirelessDistribution, FALSE, FALSE, wk);
+                                         Bank0026_Text_WirelessDistribution, FALSE, FALSE, work);
     CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_CGEAR_LABEL, Bank0026_Text_CGearDetected, FALSE,
-                                         FALSE, wk);
+                                         FALSE, work);
     if (state == 0) {
-        WordSetNumber(wk->wordSet, 0, wk->roomPlayerCount, 2, 0, TRUE);
+        WordSetNumber(work->wordSet, 0, work->roomPlayerCount, 2, 0, TRUE);
         CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_ROOM_COUNT, Bank0026_Text_Ppl, changed,
-                                             TRUE, wk);
-        if (wk->wifiState & 0x20) {
+                                             TRUE, work);
+        if (work->wifiState & 0x20) {
             CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_DISTRIBUTION_STATUS, Bank0026_Text_Yes,
-                                                 changed, TRUE, wk);
+                                                 changed, TRUE, work);
         } else {
             CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_DISTRIBUTION_STATUS, Bank0026_Text_No,
-                                                 changed, TRUE, wk);
+                                                 changed, TRUE, work);
         }
-        if (wk->newBeaconSeen != 0) {
+        if (work->newBeaconSeen != 0) {
             CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_CGEAR_STATUS, Bank0026_Text_Yes,
-                                                 changed, TRUE, wk);
+                                                 changed, TRUE, work);
         } else {
             CommXtransceiverField_DrawWindowText(COMM_XTRANSCEIVER_FIELD_WINDOW_CGEAR_STATUS, Bank0026_Text_No, changed,
-                                                 TRUE, wk);
+                                                 TRUE, work);
         }
     } else {
-        CommXtransceiverField_FreeWindow5(COMM_XTRANSCEIVER_FIELD_WINDOW_ROOM_COUNT, wk);
-        CommXtransceiverField_FreeWindow5(COMM_XTRANSCEIVER_FIELD_WINDOW_DISTRIBUTION_STATUS, wk);
-        CommXtransceiverField_FreeWindow5(COMM_XTRANSCEIVER_FIELD_WINDOW_CGEAR_STATUS, wk);
+        CommXtransceiverField_FreeWindow5(COMM_XTRANSCEIVER_FIELD_WINDOW_ROOM_COUNT, work);
+        CommXtransceiverField_FreeWindow5(COMM_XTRANSCEIVER_FIELD_WINDOW_DISTRIBUTION_STATUS, work);
+        CommXtransceiverField_FreeWindow5(COMM_XTRANSCEIVER_FIELD_WINDOW_CGEAR_STATUS, work);
     }
     if (state == 2) {
-        if (wk->shownPeerResult != Intrude_CountEventPeers(comm)) {
-            wk->shownAlertState = 0;
+        if (work->shownPeerResult != Intrude_CountEventPeers(comm)) {
+            work->shownAlertState = 0;
         }
     }
-    if (wk->shownAlertState != state) {
+    if (work->shownAlertState != state) {
         switch (state) {
         case 0:
-            CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
-            CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, wk);
-            GFL_MessageDataLoadStringBuffer(wk->msgData, Bank0026_Text_Entralink, wk->textBuffer);
-            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, wk, &sMessageWindow,
+            CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
+            CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work);
+            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Entralink, work->textBuffer);
+            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sMessageWindow,
                                                sTitleCenterX, sTitleCenterY);
             break;
         case 1:
-            CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
-            CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, wk);
-            GFL_MessageDataLoadStringBuffer(wk->msgData, Bank0026_Text_Empty_8, wk->textBuffer);
-            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, wk, &sCallWindow,
+            CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
+            CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work);
+            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_8, work->textBuffer);
+            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sCallWindow,
                                                sTitleCenterX, sTitleCenterY);
             break;
         case 2: {
             u32 caller = Intrude_CountEventPeers(comm);
 
-            wk->shownPeerResult = caller;
-            CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
-            CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, wk);
-            WordSetNumber(wk->wordSet, 0, caller, 1, 0, TRUE);
-            GFL_MessageDataLoadStringBuffer(wk->msgData, Bank0026_Text_Empty_9, wk->formatBuffer);
-            GFL_WordSetFormatStringBuffer(wk->wordSet, wk->textBuffer, wk->formatBuffer);
-            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, wk, &sCallWindow,
+            work->shownPeerResult = caller;
+            CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
+            CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work);
+            WordSetNumber(work->wordSet, 0, caller, 1, 0, TRUE);
+            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_9, work->formatBuffer);
+            GFL_WordSetFormatStringBuffer(work->wordSet, work->textBuffer, work->formatBuffer);
+            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sCallWindow,
                                                sTitleCenterX, sTitleCenterY);
             break;
         }
         case 3:
-            GFL_MessageDataLoadStringBuffer(wk->msgData, Bank0026_Text_Empty_10, wk->textBuffer);
-            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, wk, &sCallWindow,
+            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_10, work->textBuffer);
+            CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sCallWindow,
                                                sTitleCenterX, sTitleCenterY);
-            if (Intrude_GetRequesterStatus(comm, wk->textBuffer)) {
-                CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, wk, &sNoticeWindow,
+            if (Intrude_GetRequesterStatus(comm, work->textBuffer)) {
+                CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work, &sNoticeWindow,
                                                    NULL, NULL);
-                CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], TRUE);
+                CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], TRUE);
             }
             break;
         }
-        wk->shownAlertState = state;
+        work->shownAlertState = state;
     }
     GFL_BGSystemQueueScriptLoad(7);
 }
 
-static void CommXtransceiverField_Run(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_Run(CommXtransceiverFieldWork *work) {
     if (GFL_WipeIsFinished()) {
-        GFL_BMN_Main(wk->buttonManager);
+        GFL_BMN_Main(work->buttonManager);
     }
-    CommXtransceiverField_AnimateIcon(wk);
-    CommXtransceiverField_UpdateStatus(wk);
+    CommXtransceiverField_AnimateIcon(work);
+    CommXtransceiverField_UpdateStatus(work);
 }
 
-static void CommXtransceiverField_InitMessage(CommXtransceiverFieldWork *wk) {
-    wk->unusedMessage = GFL_StringBufCreate(100, wk->heapId);
-    GFL_MessageDataLoadStringBuffer(wk->msgData, Bank0026_Text_Empty_3, wk->unusedMessage);
-    wk->statusColor = TEXT_COLOR;
-    wk->statusFlags = 1;
-    GFL_StringBufFree(wk->unusedMessage);
+static void CommXtransceiverField_InitMessage(CommXtransceiverFieldWork *work) {
+    work->unusedMessage = GFL_StringBufCreate(100, work->heapId);
+    GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_3, work->unusedMessage);
+    work->statusColor = TEXT_COLOR;
+    work->statusFlags = 1;
+    GFL_StringBufFree(work->unusedMessage);
 }
 
-static void CommXtransceiverField_AnimateIcon(CommXtransceiverFieldWork *wk) {
-    switch (Intrude_GetAlertState(GSYS_GetGameCommSystem(wk->gsys))) {
+static void CommXtransceiverField_AnimateIcon(CommXtransceiverFieldWork *work) {
+    switch (Intrude_GetAlertState(GSYS_GetGameCommSystem(work->gsys))) {
     case 0:
     case 1:
-        if (CellActor_GetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON]) == 20) {
-            CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON], FALSE);
-            CellActor_SetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON],
+        if (CellActor_GetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON]) == 20) {
+            CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON], FALSE);
+            CellActor_SetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON],
                                   COMM_XTRANSCEIVER_FIELD_ANIM_ENTRALINK_BUTTON);
         }
         break;
     case 2:
     case 3:
-        if (CellActor_GetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON]) ==
+        if (CellActor_GetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON]) ==
             COMM_XTRANSCEIVER_FIELD_ANIM_ENTRALINK_BUTTON) {
-            CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON], TRUE);
-            CellActor_SetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON], 20);
+            CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON], TRUE);
+            CellActor_SetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_ENTRALINK_BUTTON], 20);
         }
         break;
     }
 }
 
-static void CommXtransceiverField_SetAnswerMode(CommXtransceiverFieldWork *wk, int index) {
+static void CommXtransceiverField_SetAnswerMode(CommXtransceiverFieldWork *work, int index) {
     u8 *mac;
 
     GFL_NetGetInitData();
     mac = GFL_NetGetBeaconMac(index);
-    wk->param->commParam.startMode = COMM_XTRANSCEIVER_START_ANSWER;
-    MI_CpuCopy8(mac, wk->param->commParam.parentMac, 6);
+    work->param->commParam.startMode = COMM_XTRANSCEIVER_START_ANSWER;
+    MI_CpuCopy8(mac, work->param->commParam.parentMac, 6);
 }
 
-static void CommXtransceiverField_SetCallMode(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_SetCallMode(CommXtransceiverFieldWork *work) {
     u8 mac[6] = { 0, 0, 0, 0, 0, 0 };
 
     GFL_NetGetInitData();
-    wk->param->commParam.startMode = COMM_XTRANSCEIVER_START_CALL;
-    MI_CpuCopy8(mac, wk->param->commParam.parentMac, 6);
+    work->param->commParam.startMode = COMM_XTRANSCEIVER_START_CALL;
+    MI_CpuCopy8(mac, work->param->commParam.parentMac, 6);
 }
 
-static void CommXtransceiverField_UpdateCalls(CommXtransceiverFieldWork *wk) {
-    int found = WirelessScanDwc_FindFriendInvite(GameData_GetWifiList(wk->gameData));
+static void CommXtransceiverField_UpdateCalls(CommXtransceiverFieldWork *work) {
+    int found = WirelessScanDwc_FindFriendInvite(GameData_GetWifiList(work->gameData));
 
     if (found != -1) {
         void *beacon = GFL_NetGetBeaconData(found);
-        StrBuf *name = GFL_StringBufCreate(200, wk->heapId);
+        StrBuf *name = GFL_StringBufCreate(200, work->heapId);
 
         GFL_StringBufLoadFixedString(name, XtransceiverCommBeacon_GetPlayerName(beacon), 8);
-        if (!CellActor_IsVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR])) {
-            GFL_StringBufLoadFixedString(wk->callerName, XtransceiverCommBeacon_GetPlayerName(beacon), 8);
-            GFL_BitmapFill(BmpWindow_GetBitmap(wk->nameWindow), 0);
-            GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->nameWindow), 0, 0, wk->callerName, wk->font,
+        if (!CellActor_IsVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR])) {
+            GFL_StringBufLoadFixedString(work->callerName, XtransceiverCommBeacon_GetPlayerName(beacon), 8);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->nameWindow), 0);
+            GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->nameWindow), 0, 0, work->callerName, work->font,
                                            TEXT_COLOR);
-            BmpWindow_FlushChar(wk->nameWindow);
-            BmpWindow_FlushMap(wk->nameWindow);
-            CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], TRUE);
+            BmpWindow_FlushChar(work->nameWindow);
+            BmpWindow_FlushMap(work->nameWindow);
+            CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], TRUE);
             GFL_BGSystemQueueScriptLoad(5);
-            CommXtransceiverField_SetAnswerMode(wk, found);
+            CommXtransceiverField_SetAnswerMode(work, found);
         }
         GFL_StringBufFree(name);
-        FieldSound_RingRingtone(GameData_GetFieldSoundSystem(wk->gameData));
-        if (CellActor_GetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR]) ==
+        FieldSound_RingRingtone(GameData_GetFieldSoundSystem(work->gameData));
+        if (CellActor_GetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR]) ==
             COMM_XTRANSCEIVER_FIELD_ANIM_CALL_IDLE) {
-            CellActor_SetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR],
+            CellActor_SetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR],
                                   COMM_XTRANSCEIVER_FIELD_ANIM_CALL_RINGING);
         }
-        if (CellActor_GetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON]) ==
+        if (CellActor_GetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON]) ==
             COMM_XTRANSCEIVER_FIELD_ANIM_XTRANSCEIVER_BUTTON) {
-            CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON], TRUE);
-            CellActor_SetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON],
+            CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON], TRUE);
+            CellActor_SetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON],
                                   COMM_XTRANSCEIVER_FIELD_ANIM_XTRANSCEIVER_RINGING);
         }
     } else {
-        FieldSound_StopRingtone(GameData_GetFieldSoundSystem(wk->gameData));
-        CellActor_SetVisible(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], FALSE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->nameWindow), 0);
-        BmpWindow_FlushChar(wk->nameWindow);
-        CommXtransceiverField_SetCallMode(wk);
-        if (CellActor_GetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON]) ==
+        FieldSound_StopRingtone(GameData_GetFieldSoundSystem(work->gameData));
+        CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR], FALSE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->nameWindow), 0);
+        BmpWindow_FlushChar(work->nameWindow);
+        CommXtransceiverField_SetCallMode(work);
+        if (CellActor_GetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON]) ==
             COMM_XTRANSCEIVER_FIELD_ANIM_XTRANSCEIVER_RINGING) {
-            CellActor_SetAutoAnim(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON], FALSE);
-            CellActor_SetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON],
+            CellActor_SetAutoAnim(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON], FALSE);
+            CellActor_SetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_XTRANSCEIVER_BUTTON],
                                   COMM_XTRANSCEIVER_FIELD_ANIM_XTRANSCEIVER_BUTTON);
         }
-        if (CellActor_GetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR]) ==
+        if (CellActor_GetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR]) ==
             COMM_XTRANSCEIVER_FIELD_ANIM_CALL_RINGING) {
-            CellActor_SetSequence(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR],
+            CellActor_SetSequence(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR],
                                   COMM_XTRANSCEIVER_FIELD_ANIM_CALL_IDLE);
         }
     }
 }
 
 static void CommXtransceiverField_OnBeacon(void *arg, const void *beacon, int gameCommandBase, u8 childCount) {
-    CommXtransceiverFieldWork *wk = arg;
+    CommXtransceiverFieldWork *work = arg;
     int i;
     int j;
 
     if (gameCommandBase >= 20 && gameCommandBase <= 27) {
         for (i = 0; i < ROOM_BEACON_COUNT; i++) {
-            if (wk->roomBeacons[i].timer != 0 &&
-                GFL_STD_MemCmp(wk->roomBeacons[i].mac, (const u8 *)beacon + 4, 6) == 0) {
-                wk->roomBeacons[i].timer = ROOM_BEACON_FRAMES;
-                wk->roomBeacons[i].count = childCount;
+            if (work->roomBeacons[i].timer != 0 &&
+                GFL_STD_MemCmp(work->roomBeacons[i].mac, (const u8 *)beacon + 4, 6) == 0) {
+                work->roomBeacons[i].timer = ROOM_BEACON_FRAMES;
+                work->roomBeacons[i].count = childCount;
                 return;
             }
         }
         for (j = 0; j < ROOM_BEACON_COUNT; j++) {
-            if (wk->roomBeacons[j].timer == 0) {
-                MI_CpuCopy8((const u8 *)beacon + 4, wk->roomBeacons[j].mac, 6);
-                wk->roomBeacons[j].timer = ROOM_BEACON_FRAMES;
-                wk->roomBeacons[j].count = childCount;
+            if (work->roomBeacons[j].timer == 0) {
+                MI_CpuCopy8((const u8 *)beacon + 4, work->roomBeacons[j].mac, 6);
+                work->roomBeacons[j].timer = ROOM_BEACON_FRAMES;
+                work->roomBeacons[j].count = childCount;
                 return;
             }
         }
     }
 }
 
-static void CommXtransceiverField_TickRoomBeacons(CommXtransceiverFieldWork *wk) {
+static void CommXtransceiverField_TickRoomBeacons(CommXtransceiverFieldWork *work) {
     int i;
 
     for (i = 0; i < ROOM_BEACON_COUNT; i++) {
-        if (wk->roomBeacons[i].timer != 0) {
-            wk->roomBeacons[i].timer--;
+        if (work->roomBeacons[i].timer != 0) {
+            work->roomBeacons[i].timer--;
         }
     }
 }
 
-static u32 CommXtransceiverField_CountRoomPlayers(CommXtransceiverFieldWork *wk) {
+static u32 CommXtransceiverField_CountRoomPlayers(CommXtransceiverFieldWork *work) {
     int i;
     u32 total = 0;
 
     for (i = 0; i < ROOM_BEACON_COUNT; i++) {
-        if (wk->roomBeacons[i].timer != 0) {
-            total += wk->roomBeacons[i].count;
+        if (work->roomBeacons[i].timer != 0) {
+            total += work->roomBeacons[i].count;
         }
     }
     return total;
@@ -990,21 +993,21 @@ const GameProcFunctions COMM_XTRANSCEIVER_FIELD_PROC_FUNCTIONS = {
     CommXtransceiverFieldApp_Exit,
 };
 
-static BOOL CommXtransceiverFieldApp_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    CommXtransceiverFieldWork *wk;
+static BOOL CommXtransceiverFieldApp_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    CommXtransceiverFieldWork *work;
     CommXtransceiverFieldParam *fieldParam = param;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_XTRANSCEIVER_FIELD, 0x18000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(CommXtransceiverFieldWork), HEAPID_COMM_XTRANSCEIVER_FIELD);
-    MI_CpuFill8(wk, 0, sizeof(CommXtransceiverFieldWork));
-    wk->heapId = HEAPID_COMM_XTRANSCEIVER_FIELD;
-    wk->gameData = fieldParam->gameData;
-    wk->gsys = fieldParam->gsys;
+    work = GFL_ProcInitSubsystem(proc, sizeof(CommXtransceiverFieldWork), HEAPID_COMM_XTRANSCEIVER_FIELD);
+    MI_CpuFill8(work, 0, sizeof(CommXtransceiverFieldWork));
+    work->heapId = HEAPID_COMM_XTRANSCEIVER_FIELD;
+    work->gameData = fieldParam->gameData;
+    work->gsys = fieldParam->gsys;
     GFL_BGSystemSetDisplayLayout(1);
     GXS_DispOn();
     GX_DispOn();
-    GFL_BGSystemCreate(wk->heapId);
-    BmpWindow_InitAllocator(wk->heapId);
+    GFL_BGSystemCreate(work->heapId);
+    BmpWindow_InitAllocator(work->heapId);
     GFL_TextRndInitColorIndexLUT();
     GFL_BGSystemSetVRAMBanks(&sCommXtransceiverFieldVRAMConfig);
     {
@@ -1014,63 +1017,63 @@ static BOOL CommXtransceiverFieldApp_Init(GameProc *proc, u32 *state, void *para
     }
     GFL_BGSystemSetEnabledBGsA(0);
     GFL_BGSystemSetEnabledBGsB(0);
-    CellActorSystem_Create(&sCommXtransceiverFieldCellActorSetup, &sCommXtransceiverFieldVRAMConfig, wk->heapId);
-    wk->unit = CellActorUnit_Create(40, 0, wk->heapId);
-    wk->vblankTask = GFL_VBlankTCBAdd(CommXtransceiverField_VBlank, wk, 0);
-    CommXtransceiverField_InitBG(wk);
-    CommXtransceiverField_InitGraphics(wk);
-    wk->wordSet = GFL_WordSetSystemCreate(11, 200, wk->heapId);
-    wk->tcbManager = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 1, 0);
-    wk->queue = PrintQueue_CreateDefault(wk->heapId);
-    wk->taskMenuResource = AppTaskMenuResource_Create(5, 13, wk->font, wk->queue, wk->heapId);
+    CellActorSystem_Create(&sCommXtransceiverFieldCellActorSetup, &sCommXtransceiverFieldVRAMConfig, work->heapId);
+    work->unit = CellActorUnit_Create(40, 0, work->heapId);
+    work->vblankTask = GFL_VBlankTCBAdd(CommXtransceiverField_VBlank, work, 0);
+    CommXtransceiverField_InitBG(work);
+    CommXtransceiverField_InitGraphics(work);
+    work->wordSet = GFL_WordSetSystemCreate(11, 200, work->heapId);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
+    work->queue = PrintQueue_CreateDefault(work->heapId);
+    work->taskMenuResource = AppTaskMenuResource_Create(5, 13, work->font, work->queue, work->heapId);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0, 15, 4);
-    GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, wk->heapId);
+    GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, work->heapId);
     GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_ALL);
-    CommXtransceiverField_SetFunctionLine(wk, CommXtransceiverField_InitUI, 1739);
-    wk->param = fieldParam;
+    CommXtransceiverField_SetFunctionLine(work, CommXtransceiverField_InitUI, 1739);
+    work->param = fieldParam;
     GFL_NetGetInitData();
-    wk->param->commParam.startMode = COMM_XTRANSCEIVER_START_CALL;
-    wk->param->commParam.gameData = wk->gameData;
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
+    work->param->commParam.startMode = COMM_XTRANSCEIVER_START_CALL;
+    work->param->commParam.gameData = work->gameData;
+    GFL_NetSetIconScreen(FALSE, work->heapId);
     if (GFL_NetIsInitialized()) {
         // The callback takes the command as an int; net_whpipe.h says u8
-        NetWhpipe_SetScanCallback((void (*)(void *, const void *, u8, u8))CommXtransceiverField_OnBeacon, wk);
+        NetWhpipe_SetScanCallback((void (*)(void *, const void *, u8, u8))CommXtransceiverField_OnBeacon, work);
     }
     GCTX_HIDSetUsingTouch(TRUE);
     return TRUE;
 }
 
-static BOOL CommXtransceiverFieldApp_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    CommXtransceiverFieldWork *wk = work;
+static BOOL CommXtransceiverFieldApp_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    CommXtransceiverFieldWork *work = data;
     BOOL result = TRUE;
 
-    if (wk->func != NULL) {
-        wk->func(wk);
+    if (work->func != NULL) {
+        work->func(work);
         result = FALSE;
     }
-    if (wk->taskMenu != NULL) {
-        AppTaskMenu_Update(wk->taskMenu);
+    if (work->taskMenu != NULL) {
+        AppTaskMenu_Update(work->taskMenu);
     }
-    if (wk->mode != COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT) {
-        CommXtransceiverField_UpdateCalls(wk);
+    if (work->mode != COMM_XTRANSCEIVER_FIELD_MODE_VIDEO_CHAT) {
+        CommXtransceiverField_UpdateCalls(work);
     }
-    CommXtransceiverField_TickRoomBeacons(wk);
+    CommXtransceiverField_TickRoomBeacons(work);
     CellActorSystem_Draw();
     if (GFL_NetIsInitialized()) {
-        wk->previousWifiState = wk->wifiState;
-        wk->wifiState = WirelessScanDwc_GetStatus(GameData_GetWifiList(wk->gameData));
-        wk->previousRoomPlayerCount = wk->roomPlayerCount;
-        wk->roomPlayerCount = CommXtransceiverField_CountRoomPlayers(wk);
+        work->previousWifiState = work->wifiState;
+        work->wifiState = WirelessScanDwc_GetStatus(GameData_GetWifiList(work->gameData));
+        work->previousRoomPlayerCount = work->roomPlayerCount;
+        work->roomPlayerCount = CommXtransceiverField_CountRoomPlayers(work);
     }
-    GFL_TCBExManagerUpdate(wk->tcbManager);
-    PrintQueue_Main(wk->queue);
-    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, wk->scroll);
-    wk->scroll--;
-    if (GFL_WipeIsFinished() && !wk->leaving) {
-        GSYS_TryBootGameComm(wk->gsys);
+    GFL_TCBExManagerUpdate(work->tcbManager);
+    PrintQueue_Main(work->queue);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, work->scroll);
+    work->scroll--;
+    if (GFL_WipeIsFinished() && !work->leaving) {
+        GSYS_TryBootGameComm(work->gsys);
     }
-    if (GFL_WipeIsFinished() && GSYS_IsLowBatteryCGearOff(wk->gsys)) {
-        wk->mode = COMM_XTRANSCEIVER_FIELD_MODE_CLOSE;
+    if (GFL_WipeIsFinished() && GSYS_IsLowBatteryCGearOff(work->gsys)) {
+        work->mode = COMM_XTRANSCEIVER_FIELD_MODE_CLOSE;
         result = TRUE;
         Wipe_SetScreenCovered(0, 0);
         Wipe_SetScreenCovered(1, 0);
@@ -1078,8 +1081,8 @@ static BOOL CommXtransceiverFieldApp_Main(GameProc *proc, u32 *state, void *para
     return result;
 }
 
-static BOOL CommXtransceiverFieldApp_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    CommXtransceiverFieldWork *wk = work;
+static BOOL CommXtransceiverFieldApp_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    CommXtransceiverFieldWork *work = data;
     CommXtransceiverFieldParam *fieldParam = param;
     int i;
 
@@ -1089,36 +1092,36 @@ static BOOL CommXtransceiverFieldApp_Exit(GameProc *proc, u32 *state, void *para
     if (GFL_NetIsInitialized()) {
         NetWhpipe_SetScanCallback(NULL, NULL);
     }
-    CommXtransceiverField_FreeGraphics(wk);
-    fieldParam->mode = wk->mode;
-    GFL_TCBExManagerFree(wk->tcbManager);
+    CommXtransceiverField_FreeGraphics(work);
+    fieldParam->mode = work->mode;
+    GFL_TCBExManagerFree(work->tcbManager);
     GFL_BGSystemReleaseBG(5);
-    PrintQueue_Clear(wk->queue);
-    PrintQueue_Free(wk->queue);
+    PrintQueue_Clear(work->queue);
+    PrintQueue_Free(work->queue);
     for (i = 0; i < 3; i++) {
-        CellActor_Delete(wk->actors[i]);
+        CellActor_Delete(work->actors[i]);
     }
-    CellActor_Delete(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR]);
-    CellActor_Delete(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR]);
-    CellActor_Delete(wk->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE]);
-    CellActorSystem_FreePltt(wk->palette);
-    CellActorSystem_FreeChars(wk->chars);
-    CellActorSystem_FreeCellAnims(wk->cellAnims);
-    GFL_TCBRemove(wk->vblankTask);
-    CellActorUnit_Delete(wk->unit);
+    CellActor_Delete(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALL_INDICATOR]);
+    CellActor_Delete(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_CALLER_INDICATOR]);
+    CellActor_Delete(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE]);
+    CellActorSystem_FreePltt(work->palette);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    GFL_TCBRemove(work->vblankTask);
+    CellActorUnit_Delete(work->unit);
     CellActorSystem_Delete();
-    if (wk->stream != NULL) {
-        PrintStream_Delete(wk->stream);
+    if (work->stream != NULL) {
+        PrintStream_Delete(work->stream);
     }
-    GFL_WordSetSystemFree(wk->wordSet);
-    if (wk->taskMenu != NULL) {
-        AppTaskMenu_Free(wk->taskMenu);
-        wk->taskMenu = NULL;
+    GFL_WordSetSystemFree(work->wordSet);
+    if (work->taskMenu != NULL) {
+        AppTaskMenu_Free(work->taskMenu);
+        work->taskMenu = NULL;
     }
-    if (wk->bmpWindow != NULL) {
-        BmpWindow_Free(wk->bmpWindow);
+    if (work->bmpWindow != NULL) {
+        BmpWindow_Free(work->bmpWindow);
     }
-    AppTaskMenuResource_Free(wk->taskMenuResource);
+    AppTaskMenuResource_Free(work->taskMenuResource);
     BmpWindow_FreeAllocator();
     GFL_BGSystemFree();
     GFL_ProcReleaseSubsystem(proc);

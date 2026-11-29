@@ -76,23 +76,23 @@ enum {
 static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
+static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *work,
                                                  PokemonListParam *pokemonList);
-static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
+static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *work,
                                             PokemonStatusParam *status);
 static BOOL WifiBattleMatchExchange_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchExchange_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBattleMatchExchange_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WifiBattleMatchExchange_InitWifi(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static void WifiBattleMatchExchange_InitWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                              HeapID heapId);
-static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                              u32 *state);
-static void WifiBattleMatchExchange_ExitWifi(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param);
-static void WifiBattleMatchExchange_InitIrc(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static void WifiBattleMatchExchange_ExitWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param);
+static void WifiBattleMatchExchange_InitIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                             HeapID heapId);
-static BOOL WifiBattleMatchExchange_MainIrc(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static BOOL WifiBattleMatchExchange_MainIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                             u32 *state);
-static void WifiBattleMatchExchange_ExitIrc(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param);
+static void WifiBattleMatchExchange_ExitIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param);
 
 const GameProcFunctions WIFIBATTLEMATCH_LIST_PROC_FUNCTIONS = {
     WifiBattleMatchList_Init,
@@ -106,55 +106,55 @@ const GameProcFunctions WIFIBATTLEMATCH_EXCHANGE_PROC_FUNCTIONS = {
     WifiBattleMatchExchange_Exit,
 };
 
-static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchList_Init(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchListParam *list = param;
-    WifiBattleMatchListWork *wk;
+    WifiBattleMatchListWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_SUBPROC, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchListWork), HEAPID_WIFIBATTLEMATCH_SUBPROC);
-    MI_CpuFill8(wk, 0, sizeof(WifiBattleMatchListWork));
-    wk->param = *list;
-    wk->heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
-    wk->procManager = CreateGameProcManager(wk->heapId);
-    wk->party = list->party;
-    WifiBattleMatchList_SetupPokemonList(list, wk, &wk->pokemonList);
-    WifiBattleMatchList_SetupStatus(list, wk, &wk->status);
-    wk->frames = 0;
-    wk->lastVBlankCount = OS_GetVBlankCount();
-    wk->state = 0;
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchListWork), HEAPID_WIFIBATTLEMATCH_SUBPROC);
+    MI_CpuFill8(work, 0, sizeof(WifiBattleMatchListWork));
+    work->param = *list;
+    work->heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
+    work->procManager = CreateGameProcManager(work->heapId);
+    work->party = list->party;
+    WifiBattleMatchList_SetupPokemonList(list, work, &work->pokemonList);
+    WifiBattleMatchList_SetupStatus(list, work, &work->status);
+    work->frames = 0;
+    work->lastVBlankCount = OS_GetVBlankCount();
+    work->state = 0;
     list->result = WIFIBATTLEMATCH_LIST_RESULT_PICKED;
     return TRUE;
 }
 
-static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchListParam *list = param;
-    WifiBattleMatchListWork *wk = work;
+    WifiBattleMatchListWork *work = data;
     u8 i;
 
     for (i = 0; i < 6; i++) {
-        if (wk->pokemonList.picked[i] != 0) {
-            PokemonParty_AddPkm(list->selected, PokemonParty_GetPkm(list->party, wk->pokemonList.picked[i] - 1));
+        if (work->pokemonList.picked[i] != 0) {
+            PokemonParty_AddPkm(list->selected, PokemonParty_GetPkm(list->party, work->pokemonList.picked[i] - 1));
         }
     }
-    NetSync_Exit((NetSyncWork *)&wk->pokemonList);
+    NetSync_Exit((NetSyncWork *)&work->pokemonList);
     GFL_OvlUnload(OVERLAY_ID(164));
-    FreeGameProcManager(wk->procManager);
+    FreeGameProcManager(work->procManager);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH_SUBPROC);
     return TRUE;
 }
 
-static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchListParam *list = param;
-    WifiBattleMatchListWork *wk = work;
+    WifiBattleMatchListWork *work = data;
 
-    if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft != 0) {
+    if (work->pokemonList.timerEnabled == TRUE && work->pokemonList.timeLeft != 0) {
         u32 vblankCount = OS_GetVBlankCount();
-        wk->frames += (u8)(vblankCount - wk->lastVBlankCount);
-        wk->lastVBlankCount = vblankCount;
-        if (wk->frames > 60) {
-            wk->pokemonList.timeLeft--;
-            wk->frames -= 60;
+        work->frames += (u8)(vblankCount - work->lastVBlankCount);
+        work->lastVBlankCount = vblankCount;
+        if (work->frames > 60) {
+            work->pokemonList.timeLeft--;
+            work->frames -= 60;
         }
     }
 
@@ -164,8 +164,8 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
             if (GFL_NetErrCheck()) {
                 GFL_NetErrMarkShown();
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_IRC_ERROR;
-                wk->pokemonList.forceExit = 1;
-                wk->status.forceExit = TRUE;
+                work->pokemonList.forceExit = 1;
+                work->status.forceExit = TRUE;
             }
         } else {
             switch (DWCRapCommon_CheckError(1, 1)) {
@@ -174,77 +174,77 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
                 break;
             case DWCRAP_RESULT_TIMEOUT:
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_WIFI_TIMEOUT;
-                wk->pokemonList.forceExit = 1;
-                wk->status.forceExit = TRUE;
+                work->pokemonList.forceExit = 1;
+                work->status.forceExit = TRUE;
                 break;
             case DWCRAP_RESULT_DISCONNECTED:
             case DWCRAP_RESULT_FAILED:
             default:
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_WIFI_ERROR;
-                wk->pokemonList.forceExit = 1;
-                wk->status.forceExit = TRUE;
+                work->pokemonList.forceExit = 1;
+                work->status.forceExit = TRUE;
                 break;
             }
         }
     }
 
-    switch (wk->state) {
+    switch (work->state) {
     case LIST_START_PARTY_LIST:
         GFL_OvlLoad(OVERLAY_ID(165));
-        QueueGameProc(wk->procManager, OVERLAY_NONE, &PARTY_LIST_PROC_FUNCTIONS, &wk->pokemonList);
-        wk->state = LIST_WAIT_PARTY_LIST;
+        QueueGameProc(work->procManager, OVERLAY_NONE, &PARTY_LIST_PROC_FUNCTIONS, &work->pokemonList);
+        work->state = LIST_WAIT_PARTY_LIST;
         break;
     case LIST_WAIT_PARTY_LIST:
-        if (!GFL_ProcManagerUpdate(wk->procManager)) {
-            wk->state = LIST_PARTY_LIST_DONE;
+        if (!GFL_ProcManagerUpdate(work->procManager)) {
+            work->state = LIST_PARTY_LIST_DONE;
         }
         break;
     case LIST_PARTY_LIST_DONE:
         GFL_OvlUnload(OVERLAY_ID(165));
-        if (wk->pokemonList.result == 1) {
-            wk->status.partyIndex = wk->pokemonList.index;
-            wk->state = LIST_START_STATUS;
+        if (work->pokemonList.result == 1) {
+            work->status.partyIndex = work->pokemonList.index;
+            work->state = LIST_START_STATUS;
         } else {
             return TRUE;
         }
         break;
     case LIST_START_STATUS:
         GFL_OvlLoad(OVERLAY_PSTATUS);
-        QueueGameProc(wk->procManager, OVERLAY_NONE, &PSTATUS_PROC_FUNCTIONS, &wk->status);
-        wk->state = LIST_WAIT_STATUS;
+        QueueGameProc(work->procManager, OVERLAY_NONE, &PSTATUS_PROC_FUNCTIONS, &work->status);
+        work->state = LIST_WAIT_STATUS;
         break;
     case LIST_WAIT_STATUS:
-        if (wk->pokemonList.timerEnabled == TRUE && wk->pokemonList.timeLeft == 0) {
-            wk->status.forceExit = TRUE;
+        if (work->pokemonList.timerEnabled == TRUE && work->pokemonList.timeLeft == 0) {
+            work->status.forceExit = TRUE;
         }
-        if (!GFL_ProcManagerUpdate(wk->procManager)) {
-            wk->state = LIST_STATUS_DONE;
+        if (!GFL_ProcManagerUpdate(work->procManager)) {
+            work->state = LIST_STATUS_DONE;
         }
         break;
     case LIST_STATUS_DONE:
         GFL_OvlUnload(OVERLAY_PSTATUS);
-        if (!wk->pokemonList.forceExit) {
-            wk->pokemonList.index = wk->status.partyIndex;
-            wk->state = LIST_START_PARTY_LIST;
+        if (!work->pokemonList.forceExit) {
+            work->pokemonList.index = work->status.partyIndex;
+            work->state = LIST_START_PARTY_LIST;
         } else {
             return TRUE;
         }
         break;
     }
 
-    if (!wk->pokemonList.forceExit) {
-        NetSync_Update((NetSyncWork *)&wk->pokemonList);
+    if (!work->pokemonList.forceExit) {
+        NetSync_Update((NetSyncWork *)&work->pokemonList);
     }
     return FALSE;
 }
 
-static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
+static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param, WifiBattleMatchListWork *work,
                                                  PokemonListParam *pokemonList) {
     Regulation *regulation = param->regulation;
     u8 i;
 
     GameData_GetSaveControl(param->gameData);
-    PokemonListParam_Setup(pokemonList, param->gameData, PARTY_LIST_MODE_NETWORK_TEAM, wk->party);
+    PokemonListParam_Setup(pokemonList, param->gameData, PARTY_LIST_MODE_NETWORK_TEAM, work->party);
     pokemonList->regulation = regulation;
     switch (regulation->battleType) {
     case REGULATION_BATTLE_SINGLE:
@@ -294,19 +294,19 @@ static void WifiBattleMatchList_SetupPokemonList(WifiBattleMatchListParam *param
     NetSync_Init((NetSyncWork *)pokemonList);
 }
 
-static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *wk,
+static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, WifiBattleMatchListWork *work,
                                             PokemonStatusParam *status) {
     SaveControl *save = GameData_GetSaveControl(param->gameData);
     PokeDexSave *pokedex;
 
     GetGameDataPlayerInfo(param->gameData);
     pokedex = GameData_GetPokedex(param->gameData);
-    status->party = wk->party;
+    status->party = work->party;
     status->gameData = param->gameData;
     status->trainerData = getTrainerDataBlkAddress(save);
     status->dataType = PSTATUS_DATA_PARTY;
     status->mode = PSTATUS_MODE_1;
-    status->partyCount = PokemonParty_GetPkmCount(wk->party);
+    status->partyCount = PokemonParty_GetPkmCount(work->party);
     status->partyIndex = 0;
     status->page = PSTATUS_PAGE_INFO;
     status->slot = 0;
@@ -317,35 +317,35 @@ static void WifiBattleMatchList_SetupStatus(WifiBattleMatchListParam *param, Wif
     status->forceExit = FALSE;
 }
 
-static BOOL WifiBattleMatchExchange_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchExchange_Init(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchExchangeParam *exchange = param;
-    WifiBattleMatchExchangeWork *wk;
+    WifiBattleMatchExchangeWork *work;
     HeapID heapId = HEAPID_WIFIBATTLEMATCH_SUBPROC;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_SUBPROC, 0x10000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchExchangeWork), HEAPID_WIFIBATTLEMATCH_SUBPROC);
-    MI_CpuFill8(wk, 0, sizeof(WifiBattleMatchExchangeWork));
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchExchangeWork), HEAPID_WIFIBATTLEMATCH_SUBPROC);
+    MI_CpuFill8(work, 0, sizeof(WifiBattleMatchExchangeWork));
     exchange->result = WIFIBATTLEMATCH_EXCHANGE_RESULT_DONE;
     switch (exchange->mode) {
     case WIFIBATTLEMATCH_EXCHANGE_WIFI:
-        WifiBattleMatchExchange_InitWifi(wk, exchange, heapId);
+        WifiBattleMatchExchange_InitWifi(work, exchange, heapId);
         break;
     case WIFIBATTLEMATCH_EXCHANGE_IRC:
-        WifiBattleMatchExchange_InitIrc(wk, exchange, heapId);
+        WifiBattleMatchExchange_InitIrc(work, exchange, heapId);
         break;
     }
     return TRUE;
 }
 
-static BOOL WifiBattleMatchExchange_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchExchange_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchExchangeParam *exchange = param;
 
     switch (exchange->mode) {
     case WIFIBATTLEMATCH_EXCHANGE_WIFI:
-        WifiBattleMatchExchange_ExitWifi(work, exchange);
+        WifiBattleMatchExchange_ExitWifi(data, exchange);
         break;
     case WIFIBATTLEMATCH_EXCHANGE_IRC:
-        WifiBattleMatchExchange_ExitIrc(work, exchange);
+        WifiBattleMatchExchange_ExitIrc(data, exchange);
         break;
     }
     GFL_ProcReleaseSubsystem(proc);
@@ -353,16 +353,16 @@ static BOOL WifiBattleMatchExchange_Exit(GameProc *proc, u32 *state, void *param
     return TRUE;
 }
 
-static BOOL WifiBattleMatchExchange_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchExchange_Main(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchExchangeParam *exchange = param;
     BOOL done;
 
     switch (exchange->mode) {
     case WIFIBATTLEMATCH_EXCHANGE_WIFI:
-        done = WifiBattleMatchExchange_MainWifi(work, exchange, state);
+        done = WifiBattleMatchExchange_MainWifi(data, exchange, state);
         break;
     case WIFIBATTLEMATCH_EXCHANGE_IRC:
-        done = WifiBattleMatchExchange_MainIrc(work, exchange, state);
+        done = WifiBattleMatchExchange_MainIrc(data, exchange, state);
         break;
     }
     if (done) {
@@ -371,11 +371,11 @@ static BOOL WifiBattleMatchExchange_Main(GameProc *proc, u32 *state, void *param
     return FALSE;
 }
 
-static void WifiBattleMatchExchange_InitWifi(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static void WifiBattleMatchExchange_InitWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                              HeapID heapId) {
 }
 
-static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                              u32 *state) {
     if (GFL_NetIsInitialized()) {
         switch (DWCRapCommon_CheckError(1, 1)) {
@@ -407,7 +407,7 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *wk, Wi
         GFL_OvlLoad(OVERLAY_ID(139));
         GFL_OvlLoad(OVERLAY_ID(189));
         GFL_OvlLoad(OVERLAY_ID(260));
-        wk->link = WifiBattleMatchNet_Create(param->netData, *param->gameData, 0, HEAPID_WIFIBATTLEMATCH_SUBPROC);
+        work->link = WifiBattleMatchNet_Create(param->netData, *param->gameData, 0, HEAPID_WIFIBATTLEMATCH_SUBPROC);
         (*state)++;
         break;
     case WIFI_TIMING2_SEND:
@@ -420,12 +420,12 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *wk, Wi
         }
         break;
     case WIFI_SEND_PARTY:
-        if (WifiBattleMatchNet_SendParty(wk->link, param->party)) {
+        if (WifiBattleMatchNet_SendParty(work->link, param->party)) {
             (*state)++;
         }
         break;
     case WIFI_TAKE_PARTY:
-        if (WifiBattleMatchNet_TakeParty(wk->link, param->otherParty)) {
+        if (WifiBattleMatchNet_TakeParty(work->link, param->otherParty)) {
             (*state)++;
         }
         break;
@@ -439,8 +439,8 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *wk, Wi
         }
         break;
     case WIFI_DELETE_LINK:
-        WifiBattleMatchNet_Delete(wk->link);
-        wk->link = NULL;
+        WifiBattleMatchNet_Delete(work->link);
+        work->link = NULL;
         GFL_OvlUnload(OVERLAY_ID(260));
         GFL_OvlUnload(OVERLAY_ID(189));
         GFL_OvlUnload(OVERLAY_ID(139));
@@ -459,22 +459,22 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *wk, Wi
     return FALSE;
 }
 
-static void WifiBattleMatchExchange_ExitWifi(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param) {
-    if (wk->link != NULL) {
-        WifiBattleMatchNet_Delete(wk->link);
+static void WifiBattleMatchExchange_ExitWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param) {
+    if (work->link != NULL) {
+        WifiBattleMatchNet_Delete(work->link);
         GFL_OvlUnload(OVERLAY_ID(260));
         GFL_OvlUnload(OVERLAY_ID(189));
         GFL_OvlUnload(OVERLAY_ID(139));
     }
 }
 
-static void WifiBattleMatchExchange_InitIrc(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static void WifiBattleMatchExchange_InitIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                             HeapID heapId) {
     GFL_OvlLoad(OVERLAY_ID(261));
-    wk->link = LiveBattleMatchIrc_Create(*param->gameData, heapId);
+    work->link = LiveBattleMatchIrc_Create(*param->gameData, heapId);
 }
 
-static BOOL WifiBattleMatchExchange_MainIrc(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param,
+static BOOL WifiBattleMatchExchange_MainIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                             u32 *state) {
     if (GFL_NetErrCheck()) {
         GFL_NetErrMarkShown();
@@ -496,23 +496,23 @@ static BOOL WifiBattleMatchExchange_MainIrc(WifiBattleMatchExchangeWork *wk, Wif
         }
         break;
     case IRC_SEND_PARTY:
-        if (LiveBattleMatchIrc_SendParty(wk->link, param->party)) {
+        if (LiveBattleMatchIrc_SendParty(work->link, param->party)) {
             (*state)++;
         }
         break;
     case IRC_TAKE_PARTY:
-        if (LiveBattleMatchIrc_TakeParty(wk->link, param->otherParty)) {
+        if (LiveBattleMatchIrc_TakeParty(work->link, param->otherParty)) {
             (*state)++;
         }
         break;
     case IRC_DONE:
         return TRUE;
     }
-    LiveBattleMatchIrc_Main(wk->link);
+    LiveBattleMatchIrc_Main(work->link);
     return FALSE;
 }
 
-static void WifiBattleMatchExchange_ExitIrc(WifiBattleMatchExchangeWork *wk, WifiBattleMatchExchangeParam *param) {
-    LiveBattleMatchIrc_Delete(wk->link);
+static void WifiBattleMatchExchange_ExitIrc(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param) {
+    LiveBattleMatchIrc_Delete(work->link);
     GFL_OvlUnload(OVERLAY_ID(261));
 }

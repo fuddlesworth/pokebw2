@@ -331,19 +331,20 @@ typedef struct {
 } PokestarBriefingMovieFile;
 
 static BOOL PokestarBriefing_Init(GameProc *proc, u32 *state, void *param, void *work);
-static void PokestarBriefing_CheckSkip(PokestarBriefingWork *wk);
+static void PokestarBriefing_CheckSkip(PokestarBriefingWork *work);
 static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void PokestarBriefing_GetParties(PokestarBriefingWork *wk);
-static void PokestarBriefing_FreeParties(PokestarBriefingWork *wk);
+static void PokestarBriefing_GetParties(PokestarBriefingWork *work);
+static void PokestarBriefing_FreeParties(PokestarBriefingWork *work);
 static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PokestarBriefing_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static void PokestarBriefing_ResetDisplay(void);
 static void PokestarBriefing_SetVRAM(void);
-static void PokestarBriefing_Update(PokestarBriefingWork *wk);
+static void PokestarBriefing_Update(PokestarBriefingWork *work);
 static void PokestarBriefing_VBlank(TCB *tcb, void *data);
 static void PokestarBriefing_CreditsVBlank(TCB *tcb, void *data);
-static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId);
-static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId);
+static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *work, HeapID heapId);
+static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *work,
+                                               HeapID heapId);
 static void PokestarBriefingSystem_Update(PokestarBriefingSystem *system, HeapID heapId);
 static void PokestarBriefingSystem_Free(PokestarBriefingSystem *system);
 static void PokestarBriefingText_InitBG(PokestarBriefingText *text, s32 movie, HeapID heapId);
@@ -375,12 +376,12 @@ static void PokestarBriefingSet_Free(PokestarBriefingSet *set);
 static void PokestarBriefingCellActor_Init(PokestarBriefingCellActor *cellActor, HeapID heapId);
 static void PokestarBriefingCellActor_Update(PokestarBriefingCellActor *cellActor, HeapID heapId);
 static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *cellActor);
-static void PokestarBriefing_RunBriefing(PokestarBriefingWork *wk);
+static void PokestarBriefing_RunBriefing(PokestarBriefingWork *work);
 static void PokestarBriefing_InitWindow(void);
 static void PokestarBriefing_SetCreditsWindow(u32 side);
 static void PokestarBriefingText_PrintLine(PokestarBriefingText *text, s32 line, u32 sex);
 static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex);
-static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *wk);
+static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *work);
 static void PokestarBriefingAudience_Init(PokestarBriefingAudience *audience, HeapID heapId);
 static void PokestarBriefingAudience_Free(PokestarBriefingAudience *audience);
 static u32 PokestarBriefingAudience_IsSeatTaken(u32 seats, u32 seat);
@@ -388,7 +389,7 @@ static void PokestarBriefingAudience_TakeSeat(u32 *seats, u32 seat);
 static void PokestarBriefingAudience_HideEmptySeats(PokestarBriefingAudience *audience, u32 seats);
 static u32 PokestarBriefingAudience_PickSeats(PokestarBriefingAudience *audience, s32 count);
 static void PokestarBriefingAudience_SetDelays(PokestarBriefingAudience *audience, u32 seats);
-static void PokestarBriefing_InitAudience(PokestarBriefingWork *wk, BOOL pickSeats, HeapID heapId);
+static void PokestarBriefing_InitAudience(PokestarBriefingWork *work, BOOL pickSeats, HeapID heapId);
 static void PokestarBriefingAudience_SetVisible(PokestarBriefingAudience *audience, s32 seat, BOOL visible);
 static void PokestarBriefingAudience_SetSequence(PokestarBriefingAudience *audience, s32 seat, u32 sequence);
 static void PokestarBriefingAudience_SetAllSequences(PokestarBriefingAudience *audience, u32 sequence, u32 seats);
@@ -400,13 +401,13 @@ static void PokestarBriefingAudience_UpdatePalettes(PokestarBriefingAudience *au
 static void PokestarBriefingAudience_SetPattern(PokestarBriefingAudience *audience, s32 pattern);
 static s32 PokestarBriefingAudience_PickPattern(PokestarBriefingAudience *audience, s32 pattern);
 static u32 PokestarBriefingAudience_Random(PokestarBriefingAudience *audience, u32 max);
-static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *wk);
-static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk);
-static void PokestarBriefing_React(PokestarBriefingWork *wk, BtlSetup *setup);
-static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *wk);
+static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *work);
+static void PokestarBriefing_RunCredits(PokestarBriefingWork *work);
+static void PokestarBriefing_React(PokestarBriefingWork *work, BtlSetup *setup);
+static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *work);
 static void PokestarBriefingText_ShowCreditsWindows(PokestarBriefingText *text);
-static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *wk, s32 scroll, u32 layout, HeapID heapId);
-static s32 PokestarBriefing_GetLineWait(PokestarBriefingWork *wk);
+static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *work, s32 scroll, u32 layout, HeapID heapId);
+static s32 PokestarBriefing_GetLineWait(PokestarBriefingWork *work);
 
 // MWCC sorts a file's data by size with a heapsort, which leaves objects of one size in an order that depends on
 // where every object is declared. The declarations below are in an order that gives the ROM's layout, found by
@@ -1026,96 +1027,96 @@ static const BGSetup sPokestarBriefingTextBGSetup = { 0,
                                                       GX_BG_AREAOVER_XLU,
                                                       0 };
 
-static BOOL PokestarBriefing_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PokestarBriefing_Init(GameProc *proc, u32 *state, void *param, void *data) {
     PokestarBriefingParam *briefingParam = param;
-    PokestarBriefingWork *wk;
+    PokestarBriefingWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKESTAR_BRIEFING, 0x120000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PokestarBriefingWork), HEAPID_POKESTAR_BRIEFING);
-    MI_CpuFill8(wk, 0, sizeof(PokestarBriefingWork));
-    wk->heapId = HEAPID_POKESTAR_BRIEFING;
-    wk->param = briefingParam;
+    work = GFL_ProcInitSubsystem(proc, sizeof(PokestarBriefingWork), HEAPID_POKESTAR_BRIEFING);
+    MI_CpuFill8(work, 0, sizeof(PokestarBriefingWork));
+    work->heapId = HEAPID_POKESTAR_BRIEFING;
+    work->param = briefingParam;
     briefingParam->skip = FALSE;
-    wk->sex = getTrainerGender(wk->param->playerInfo);
-    wk->lineWait = PokestarBriefing_GetLineWait(wk);
+    work->sex = getTrainerGender(work->param->playerInfo);
+    work->lineWait = PokestarBriefing_GetLineWait(work);
     GFL_OvlLoad(OVERLAY_ID(168));
     return TRUE;
 }
 
 // Ends the screen when the B Button is pressed
-static void PokestarBriefing_CheckSkip(PokestarBriefingWork *wk) {
-    if (wk->param->noSkip == FALSE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
-        wk->state = STATE_WAIT_VOICE;
-        wk->param->skip = TRUE;
+static void PokestarBriefing_CheckSkip(PokestarBriefingWork *work) {
+    if (work->param->noSkip == FALSE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
+        work->state = STATE_WAIT_VOICE;
+        work->param->skip = TRUE;
         GFL_BGSystemSetBGEnabled(6, TRUE);
     }
 }
 
-static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PokestarBriefingWork *wk = work;
+static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    PokestarBriefingWork *work = data;
 
-    switch (wk->state) {
+    switch (work->state) {
     case STATE_INIT:
         PokestarBriefing_ResetDisplay();
         PokestarBriefing_SetVRAM();
         PokestarBriefing_InitWindow();
-        wk->state = STATE_LOAD;
+        work->state = STATE_LOAD;
         break;
     case STATE_LOAD:
-        PokestarBriefing_GetParties(wk);
-        PokestarBriefingSystem_Init(&wk->system, wk, wk->heapId);
-        PokestarBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
-        PokestarBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
-        PokestarBriefingCellActor_Init(&wk->cellActor, wk->heapId);
-        PokestarBriefing_InitAudience(wk, TRUE, wk->heapId);
-        PokestarBriefingText_LoadBriefing(&wk->text, wk->param->movie, wk->param->playerInfo, wk->heapId);
-        PokestarBriefingText_CreateBriefingWindows(&wk->text, wk->heapId);
-        PokestarBriefingText_CountLines(&wk->text, wk->sex);
-        PokestarBriefingText_PrintLine(&wk->text, 0, wk->sex);
-        InfoWindow_Init(6, 15, wk->param->gameData, wk->heapId);
-        GFL_NetSetIconScreen(FALSE, wk->heapId);
+        PokestarBriefing_GetParties(work);
+        PokestarBriefingSystem_Init(&work->system, work, work->heapId);
+        PokestarBriefingText_InitBG(&work->text, work->param->movie, work->heapId);
+        PokestarBriefingSet_Init(&work->set, work->heapId, work->param->movie);
+        PokestarBriefingCellActor_Init(&work->cellActor, work->heapId);
+        PokestarBriefing_InitAudience(work, TRUE, work->heapId);
+        PokestarBriefingText_LoadBriefing(&work->text, work->param->movie, work->param->playerInfo, work->heapId);
+        PokestarBriefingText_CreateBriefingWindows(&work->text, work->heapId);
+        PokestarBriefingText_CountLines(&work->text, work->sex);
+        PokestarBriefingText_PrintLine(&work->text, 0, work->sex);
+        InfoWindow_Init(6, 15, work->param->gameData, work->heapId);
+        GFL_NetSetIconScreen(FALSE, work->heapId);
         GFL_FadeSet(3, 16, 0, 2);
-        wk->state = STATE_WAIT_FADE_IN;
-        wk->lastVBlank = OS_GetVBlankCount();
+        work->state = STATE_WAIT_FADE_IN;
+        work->lastVBlank = OS_GetVBlankCount();
         break;
     case STATE_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_RUN;
+            work->state = STATE_RUN;
         }
-        PokestarBriefing_Update(wk);
+        PokestarBriefing_Update(work);
         break;
     case STATE_RUN:
-        PokestarBriefing_Update(wk);
-        PokestarBriefing_CheckSkip(wk);
-        PokestarBriefing_RunBriefing(wk);
+        PokestarBriefing_Update(work);
+        PokestarBriefing_CheckSkip(work);
+        PokestarBriefing_RunBriefing(work);
         break;
     case STATE_WAIT_VOICE:
-        if (!PokemonVoice_IsPlaying(wk->voice)) {
-            wk->state = STATE_FADE_OUT;
+        if (!PokemonVoice_IsPlaying(work->voice)) {
+            work->state = STATE_FADE_OUT;
         }
-        PokestarBriefing_Update(wk);
+        PokestarBriefing_Update(work);
         break;
     case STATE_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 2);
-        wk->state = STATE_WAIT_FADE_OUT;
-        PokestarBriefing_Update(wk);
+        work->state = STATE_WAIT_FADE_OUT;
+        PokestarBriefing_Update(work);
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning() && !GFL_SoundBGMIsFading()) {
-            wk->state = STATE_FREE;
+            work->state = STATE_FREE;
         }
-        PokestarBriefing_Update(wk);
+        PokestarBriefing_Update(work);
         break;
     case STATE_FREE:
-        PokestarBriefingText_FreeBriefingWindows(&wk->text);
-        PokestarBriefingText_FreeBriefing(&wk->text);
-        PokestarBriefing_FreeParties(wk);
+        PokestarBriefingText_FreeBriefingWindows(&work->text);
+        PokestarBriefingText_FreeBriefing(&work->text);
+        PokestarBriefing_FreeParties(work);
         InfoWindow_Exit();
-        PokestarBriefingAudience_Free(&wk->audience);
-        PokestarBriefingCellActor_Free(&wk->cellActor);
-        PokestarBriefingSet_Free(&wk->set);
-        PokestarBriefingText_FreeBG(&wk->text);
-        PokestarBriefingSystem_Free(&wk->system);
+        PokestarBriefingAudience_Free(&work->audience);
+        PokestarBriefingCellActor_Free(&work->cellActor);
+        PokestarBriefingSet_Free(&work->set);
+        PokestarBriefingText_FreeBG(&work->text);
+        PokestarBriefingSystem_Free(&work->system);
         return TRUE;
     case STATE_DONE:
         return TRUE;
@@ -1124,45 +1125,45 @@ static BOOL PokestarBriefing_Main(GameProc *proc, u32 *state, void *param, void 
 }
 
 // Takes the parties of the movie's battle
-static void PokestarBriefing_GetParties(PokestarBriefingWork *wk) {
-    if (wk->param->setup != NULL) {
-        wk->text.playerParty = wk->param->setup->party[0];
-        wk->text.enemyParty = wk->param->setup->party[1];
+static void PokestarBriefing_GetParties(PokestarBriefingWork *work) {
+    if (work->param->setup != NULL) {
+        work->text.playerParty = work->param->setup->party[0];
+        work->text.enemyParty = work->param->setup->party[1];
     }
 }
 
-static void PokestarBriefing_FreeParties(PokestarBriefingWork *wk) {
+static void PokestarBriefing_FreeParties(PokestarBriefingWork *work) {
 }
 
-static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *work) {
-    PokestarBriefingWork *wk = work;
+static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param, void *data) {
+    PokestarBriefingWork *work = data;
     s32 i;
 
-    switch (wk->state) {
+    switch (work->state) {
     case STATE_INIT:
         PokestarBriefing_ResetDisplay();
         PokestarBriefing_SetVRAM();
         PokestarBriefing_InitWindow();
-        wk->state = STATE_LOAD;
-        wk->layout = GFL_RandomLC(CREDITS_LAYOUT_COUNT);
+        work->state = STATE_LOAD;
+        work->layout = GFL_RandomLC(CREDITS_LAYOUT_COUNT);
         break;
     case STATE_LOAD:
-        PokestarBriefing_GetParties(wk);
-        PokestarBriefingSystem_InitCredits(&wk->system, wk, wk->heapId);
-        PokestarBriefingText_InitBG(&wk->text, wk->param->movie, wk->heapId);
-        PokestarBriefingSet_Init(&wk->set, wk->heapId, wk->param->movie);
-        PokestarBriefingCellActor_Init(&wk->cellActor, wk->heapId);
-        PokestarBriefingText_LoadCreditsBG(&wk->text, wk->heapId, wk->layout);
-        PokestarBriefing_InitAudience(wk, FALSE, wk->heapId);
-        PokestarBriefing_LoadCredits(wk->param, &wk->text, wk->param->movie, wk->heapId);
-        PokestarBriefingText_CreateCreditsWindows(&wk->text, wk->heapId, wk->layout);
-        InfoWindow_Init(6, 15, wk->param->gameData, wk->heapId);
-        GFL_NetSetIconScreen(FALSE, wk->heapId);
-        wk->state = STATE_WAIT_PRINT;
-        wk->lastVBlank = OS_GetVBlankCount();
-        wk->text.scroll = -192;
-        PokestarBriefingText_ShowCreditsWindows(&wk->text);
-        if ((wk->text.line & 1) == 0) {
+        PokestarBriefing_GetParties(work);
+        PokestarBriefingSystem_InitCredits(&work->system, work, work->heapId);
+        PokestarBriefingText_InitBG(&work->text, work->param->movie, work->heapId);
+        PokestarBriefingSet_Init(&work->set, work->heapId, work->param->movie);
+        PokestarBriefingCellActor_Init(&work->cellActor, work->heapId);
+        PokestarBriefingText_LoadCreditsBG(&work->text, work->heapId, work->layout);
+        PokestarBriefing_InitAudience(work, FALSE, work->heapId);
+        PokestarBriefing_LoadCredits(work->param, &work->text, work->param->movie, work->heapId);
+        PokestarBriefingText_CreateCreditsWindows(&work->text, work->heapId, work->layout);
+        InfoWindow_Init(6, 15, work->param->gameData, work->heapId);
+        GFL_NetSetIconScreen(FALSE, work->heapId);
+        work->state = STATE_WAIT_PRINT;
+        work->lastVBlank = OS_GetVBlankCount();
+        work->text.scroll = -192;
+        PokestarBriefingText_ShowCreditsWindows(&work->text);
+        if ((work->text.line & 1) == 0) {
             GFL_BGSystemSetBGEnabled(1, TRUE);
             GFL_BGSystemSetBGEnabled(2, FALSE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16);
@@ -1173,60 +1174,60 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
         }
         break;
     case STATE_WAIT_PRINT:
-        if (PrintQueue_Main(wk->text.printQueue) == TRUE) {
+        if (PrintQueue_Main(work->text.printQueue) == TRUE) {
             GFL_FadeSet(3, 16, 0, 2);
-            wk->state = STATE_WAIT_FADE_IN;
+            work->state = STATE_WAIT_FADE_IN;
         }
-        for (i = 0; i < wk->text.windowCount; i++) {
-            PrintWindow_Flush(&wk->text.printWindows[i], wk->text.printQueue);
+        for (i = 0; i < work->text.windowCount; i++) {
+            PrintWindow_Flush(&work->text.printWindows[i], work->text.printQueue);
         }
         break;
     case STATE_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_RUN;
+            work->state = STATE_RUN;
         }
-        PokestarBriefing_Update(wk);
-        PrintQueue_Main(wk->text.printQueue);
-        for (i = 0; i < wk->text.windowCount; i++) {
-            PrintWindow_Flush(&wk->text.printWindows[i], wk->text.printQueue);
+        PokestarBriefing_Update(work);
+        PrintQueue_Main(work->text.printQueue);
+        for (i = 0; i < work->text.windowCount; i++) {
+            PrintWindow_Flush(&work->text.printWindows[i], work->text.printQueue);
         }
         break;
     case STATE_RUN:
-        PokestarBriefing_Update(wk);
-        PokestarBriefing_CheckSkip(wk);
-        PokestarBriefing_RunCredits(wk);
-        PrintQueue_Main(wk->text.printQueue);
-        for (i = 0; i < wk->text.windowCount; i++) {
-            PrintWindow_Flush(&wk->text.printWindows[i], wk->text.printQueue);
+        PokestarBriefing_Update(work);
+        PokestarBriefing_CheckSkip(work);
+        PokestarBriefing_RunCredits(work);
+        PrintQueue_Main(work->text.printQueue);
+        for (i = 0; i < work->text.windowCount; i++) {
+            PrintWindow_Flush(&work->text.printWindows[i], work->text.printQueue);
         }
         break;
     case STATE_WAIT_VOICE:
-        if (!PokemonVoice_IsPlaying(wk->voice)) {
-            wk->state = STATE_FADE_OUT;
+        if (!PokemonVoice_IsPlaying(work->voice)) {
+            work->state = STATE_FADE_OUT;
         }
-        PokestarBriefing_Update(wk);
+        PokestarBriefing_Update(work);
         break;
     case STATE_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 2);
-        wk->state = STATE_WAIT_FADE_OUT;
-        PokestarBriefing_Update(wk);
+        work->state = STATE_WAIT_FADE_OUT;
+        PokestarBriefing_Update(work);
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning() && !GFL_SoundBGMIsFading()) {
-            wk->state = STATE_FREE;
+            work->state = STATE_FREE;
         }
-        PokestarBriefing_Update(wk);
+        PokestarBriefing_Update(work);
         break;
     case STATE_FREE:
-        PokestarBriefingText_FreeCreditsWindows(&wk->text);
-        PokestarBriefingText_FreeCredits(&wk->text);
-        PokestarBriefing_FreeParties(wk);
+        PokestarBriefingText_FreeCreditsWindows(&work->text);
+        PokestarBriefingText_FreeCredits(&work->text);
+        PokestarBriefing_FreeParties(work);
         InfoWindow_Exit();
-        PokestarBriefingAudience_Free(&wk->audience);
-        PokestarBriefingCellActor_Free(&wk->cellActor);
-        PokestarBriefingSet_Free(&wk->set);
-        PokestarBriefingText_FreeBG(&wk->text);
-        PokestarBriefingSystem_Free(&wk->system);
+        PokestarBriefingAudience_Free(&work->audience);
+        PokestarBriefingCellActor_Free(&work->cellActor);
+        PokestarBriefingSet_Free(&work->set);
+        PokestarBriefingText_FreeBG(&work->text);
+        PokestarBriefingSystem_Free(&work->system);
         return TRUE;
     case STATE_DONE:
         return TRUE;
@@ -1234,7 +1235,7 @@ static BOOL PokestarBriefing_CreditsMain(GameProc *proc, u32 *state, void *param
     return FALSE;
 }
 
-static BOOL PokestarBriefing_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PokestarBriefing_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_POKESTAR_BRIEFING);
     GFL_OvlUnload(OVERLAY_ID(168));
@@ -1258,62 +1259,62 @@ static void PokestarBriefing_SetVRAM(void) {
 }
 
 // Runs what does not depend on the state, with the camera catching up on the frames that were dropped
-static void PokestarBriefing_Update(PokestarBriefingWork *wk) {
+static void PokestarBriefing_Update(PokestarBriefingWork *work) {
     u32 vblank = OS_GetVBlankCount();
-    s32 frames = vblank - wk->lastVBlank;
+    s32 frames = vblank - work->lastVBlank;
 
-    wk->lastVBlank = vblank;
-    PokestarBriefingSystem_Update(&wk->system, wk->heapId);
+    work->lastVBlank = vblank;
+    PokestarBriefingSystem_Update(&work->system, work->heapId);
     do {
-        PokestarBriefingSet_StepCamera(&wk->set, wk->heapId);
+        PokestarBriefingSet_StepCamera(&work->set, work->heapId);
     } while (--frames != 0);
-    PokestarBriefingSet_Draw(&wk->set, wk->heapId, wk->param->movie);
-    PokestarBriefingCellActor_Update(&wk->cellActor, wk->heapId);
-    PokestarBriefing_UpdateAudience(wk);
+    PokestarBriefingSet_Draw(&work->set, work->heapId, work->param->movie);
+    PokestarBriefingCellActor_Update(&work->cellActor, work->heapId);
+    PokestarBriefing_UpdateAudience(work);
     InfoWindow_Update();
 }
 
 static void PokestarBriefing_VBlank(TCB *tcb, void *data) {
-    PokestarBriefingWork *wk = data;
+    PokestarBriefingWork *work = data;
 
-    PrintQueue_Main(wk->text.printQueue);
-    PrintWindow_Flush(&wk->text.printWindows[0], wk->text.printQueue);
-    PrintWindow_Flush(&wk->text.printWindows[1], wk->text.printQueue);
+    PrintQueue_Main(work->text.printQueue);
+    PrintWindow_Flush(&work->text.printWindows[0], work->text.printQueue);
+    PrintWindow_Flush(&work->text.printWindows[1], work->text.printQueue);
     CellActorSystem_VBlank();
     GFL_BGSystemUpdate();
 }
 
 static void PokestarBriefing_CreditsVBlank(TCB *tcb, void *data) {
-    PokestarBriefingWork *wk = data;
+    PokestarBriefingWork *work = data;
 
-    if (wk->text.endScroll != 0) {
-        G2_SetBG3Offset(0, wk->text.endScroll);
+    if (work->text.endScroll != 0) {
+        G2_SetBG3Offset(0, work->text.endScroll);
     }
-    G2_SetBG1Offset(0, wk->text.scroll);
-    G2_SetBG2Offset(0, wk->text.scroll + 16);
+    G2_SetBG1Offset(0, work->text.scroll);
+    G2_SetBG2Offset(0, work->text.scroll + 16);
     CellActorSystem_VBlank();
     GFL_BGSystemUpdate();
 }
 
-static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *wk, HeapID heapId) {
+static void PokestarBriefingSystem_Init(PokestarBriefingSystem *system, PokestarBriefingWork *work, HeapID heapId) {
     GFL_BGSystemCreate(heapId);
     BmpWindow_InitAllocator(heapId);
     GFL_G3DSystemCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
     system->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 4, 32);
-    system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_VBlank, wk, 5);
+    system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_VBlank, work, 5);
     GFL_BGSystemSetDisplayLayout(1);
     GFL_BGSystemEnableEngines();
 }
 
-static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *wk,
+static void PokestarBriefingSystem_InitCredits(PokestarBriefingSystem *system, PokestarBriefingWork *work,
                                                HeapID heapId) {
     GFL_BGSystemCreate(heapId);
     BmpWindow_InitAllocator(heapId);
     GFL_G3DSystemCreate(FALSE, 2, FALSE, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
     system->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 4, 32);
-    system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_CreditsVBlank, wk, 5);
+    system->vblankTask = GFL_VBlankTCBAdd(PokestarBriefing_CreditsVBlank, work, 5);
     GFL_BGSystemSetDisplayLayout(1);
     GFL_BGSystemEnableEngines();
 }
@@ -1745,72 +1746,72 @@ static void PokestarBriefingCellActor_Free(PokestarBriefingCellActor *cellActor)
 
 // Shows the lines of the briefing one after the other. A line slides in as it fades in and waits for the A Button
 // or for the text speed's time
-static void PokestarBriefing_RunBriefing(PokestarBriefingWork *wk) {
-    switch (wk->step) {
+static void PokestarBriefing_RunBriefing(PokestarBriefingWork *work) {
+    switch (work->step) {
     case BRIEFING_START:
         GFL_BGSystemSetBGEnabled(1, TRUE);
         GFL_BGSystemSetBGEnabled(2, FALSE);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16);
-        wk->step = BRIEFING_WAIT;
+        work->step = BRIEFING_WAIT;
         break;
     case BRIEFING_WAIT:
-        wk->text.timer++;
-        if (wk->text.timer == 60) {
-            wk->step = BRIEFING_FADE_OUT_BLANK;
+        work->text.timer++;
+        if (work->text.timer == 60) {
+            work->step = BRIEFING_FADE_OUT_BLANK;
         }
         break;
     case BRIEFING_FADE_OUT_BLANK:
-        wk->text.alpha++;
-        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16 - wk->text.alpha);
-        if (wk->text.alpha == 8) {
-            wk->step = BRIEFING_WAIT_BLANK;
-            wk->text.alpha = 0;
-            wk->text.timer = 0;
+        work->text.alpha++;
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16 - work->text.alpha);
+        if (work->text.alpha == 8) {
+            work->step = BRIEFING_WAIT_BLANK;
+            work->text.alpha = 0;
+            work->text.timer = 0;
         }
         break;
     case BRIEFING_WAIT_BLANK:
-        if (wk->text.timer++ > 30) {
-            wk->step = BRIEFING_START_LINE;
+        if (work->text.timer++ > 30) {
+            work->step = BRIEFING_START_LINE;
         }
         break;
     case BRIEFING_START_LINE:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 8);
-        wk->step = BRIEFING_FADE_IN_LINE;
+        work->step = BRIEFING_FADE_IN_LINE;
         break;
     case BRIEFING_FADE_IN_LINE:
-        wk->text.alpha++;
-        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, wk->text.alpha, 8);
-        G2_SetBG1Offset((16 - wk->text.alpha) / 2, 0);
-        if (wk->text.alpha == 16) {
-            wk->step = BRIEFING_SHOW_LINE;
+        work->text.alpha++;
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, work->text.alpha, 8);
+        G2_SetBG1Offset((16 - work->text.alpha) / 2, 0);
+        if (work->text.alpha == 16) {
+            work->step = BRIEFING_SHOW_LINE;
         }
         break;
     case BRIEFING_SHOW_LINE:
-        if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || ++wk->text.timer > wk->lineWait) {
-            wk->step = BRIEFING_FADE_OUT_LINE;
-            wk->text.timer = 0;
+        if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || ++work->text.timer > work->lineWait) {
+            work->step = BRIEFING_FADE_OUT_LINE;
+            work->text.timer = 0;
         }
         break;
     case BRIEFING_FADE_OUT_LINE:
-        wk->text.alpha--;
-        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, wk->text.alpha, 8);
-        G2_SetBG1Offset(-(16 - wk->text.alpha) / 2, 0);
-        if (wk->text.alpha == 0) {
-            wk->step = BRIEFING_NEXT_LINE;
+        work->text.alpha--;
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, work->text.alpha, 8);
+        G2_SetBG1Offset(-(16 - work->text.alpha) / 2, 0);
+        if (work->text.alpha == 0) {
+            work->step = BRIEFING_NEXT_LINE;
         }
         break;
     case BRIEFING_NEXT_LINE:
-        wk->text.line++;
-        if (PokestarBriefing_IsLastLine(wk)) {
-            wk->state = STATE_WAIT_VOICE;
+        work->text.line++;
+        if (PokestarBriefing_IsLastLine(work)) {
+            work->state = STATE_WAIT_VOICE;
         } else {
-            wk->step = BRIEFING_WAIT_PRINT;
-            PokestarBriefingText_PrintLine(&wk->text, wk->text.line, wk->sex);
+            work->step = BRIEFING_WAIT_PRINT;
+            PokestarBriefingText_PrintLine(&work->text, work->text.line, work->sex);
         }
         break;
     case BRIEFING_WAIT_PRINT:
-        if (PrintQueue_IsEmpty(wk->text.printQueue) == TRUE) {
-            wk->step = BRIEFING_START_LINE;
+        if (PrintQueue_IsEmpty(work->text.printQueue) == TRUE) {
+            work->step = BRIEFING_START_LINE;
         }
         break;
     }
@@ -1874,16 +1875,16 @@ static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex)
 }
 
 // Whether the briefing has no line left, which the message that ends it shows
-static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *wk) {
-    s32 line = wk->text.line;
+static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *work) {
+    s32 line = work->text.line;
     s32 buffer = line % 2;
 
-    if (wk->sex == GENDER_MALE) {
-        GFL_MessageDataLoadStringBuffer(wk->text.msgData, line, wk->text.lines[buffer]);
+    if (work->sex == GENDER_MALE) {
+        GFL_MessageDataLoadStringBuffer(work->text.msgData, line, work->text.lines[buffer]);
     } else {
-        GFL_MessageDataLoadStringBuffer(wk->text.msgData, line + LINE_COUNT, wk->text.lines[buffer]);
+        GFL_MessageDataLoadStringBuffer(work->text.msgData, line + LINE_COUNT, work->text.lines[buffer]);
     }
-    return GFL_StringBufCmp(wk->text.lines[buffer], wk->text.empty);
+    return GFL_StringBufCmp(work->text.lines[buffer], work->text.empty);
 }
 
 static void PokestarBriefingAudience_Init(PokestarBriefingAudience *audience, HeapID heapId) {
@@ -1978,22 +1979,22 @@ static void PokestarBriefingAudience_SetDelays(PokestarBriefingAudience *audienc
     }
 }
 
-static void PokestarBriefing_InitAudience(PokestarBriefingWork *wk, BOOL pickSeats, HeapID heapId) {
-    PokestarBriefingAudience_Init(&wk->audience, heapId);
+static void PokestarBriefing_InitAudience(PokestarBriefingWork *work, BOOL pickSeats, HeapID heapId) {
+    PokestarBriefingAudience_Init(&work->audience, heapId);
     if (pickSeats == TRUE) {
-        wk->param->audience = PokestarBriefingAudience_PickSeats(&wk->audience, wk->param->audienceCount);
+        work->param->audience = PokestarBriefingAudience_PickSeats(&work->audience, work->param->audienceCount);
     } else {
-        PokestarBriefingAudience_HideEmptySeats(&wk->audience, wk->param->audience);
+        PokestarBriefingAudience_HideEmptySeats(&work->audience, work->param->audience);
     }
-    PokestarBriefingAudience_SetDelays(&wk->audience, wk->param->audience);
+    PokestarBriefingAudience_SetDelays(&work->audience, work->param->audience);
     GFL_BGSystemSetBGEnabled(4, FALSE);
     GFL_BGSystemSetBGEnabled(5, TRUE);
     GFL_BGSystemSetBGEnabled(6, TRUE);
     GFL_BGSystemSetBGEnabled(7, FALSE);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    GFL_BGSystemLoadArcNCGRStatic(wk->audience.arc, FILE_AUDIENCE_BG_CHARS, 5, 0, 0x400, FALSE, heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->audience.arc, FILE_AUDIENCE_BG_SCREEN, 5, 0, 0, FALSE, heapId);
-    GFL_G2DIOLoadArcNCLRDefault(wk->audience.arc, FILE_AUDIENCE_BG_PALETTE, 4, 0, 0xe0, heapId);
+    GFL_BGSystemLoadArcNCGRStatic(work->audience.arc, FILE_AUDIENCE_BG_CHARS, 5, 0, 0x400, FALSE, heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->audience.arc, FILE_AUDIENCE_BG_SCREEN, 5, 0, 0, FALSE, heapId);
+    GFL_G2DIOLoadArcNCLRDefault(work->audience.arc, FILE_AUDIENCE_BG_PALETTE, 4, 0, 0xe0, heapId);
 }
 
 static void PokestarBriefingAudience_SetVisible(PokestarBriefingAudience *audience, s32 seat, BOOL visible) {
@@ -2119,46 +2120,46 @@ static u32 PokestarBriefingAudience_Random(PokestarBriefingAudience *audience, u
 }
 
 // Starts each member of the audience moving once its delay is over
-static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *wk) {
+static void PokestarBriefing_UpdateAudience(PokestarBriefingWork *work) {
     s32 i;
 
     for (i = 0; i < SEAT_COUNT; i++) {
-        if (PokestarBriefingAudience_IsSeatTaken(wk->param->audience, i)) {
-            if (wk->audience.delays[i] != 0) {
-                wk->audience.delays[i]--;
+        if (PokestarBriefingAudience_IsSeatTaken(work->param->audience, i)) {
+            if (work->audience.delays[i] != 0) {
+                work->audience.delays[i]--;
             } else {
-                CellActor_SetAutoAnim(wk->audience.actors[i], TRUE);
+                CellActor_SetAutoAnim(work->audience.actors[i], TRUE);
             }
         }
     }
-    PokestarBriefingAudience_UpdatePalettes(&wk->audience);
+    PokestarBriefingAudience_UpdatePalettes(&work->audience);
 }
 
 // Scrolls the credits by, then has the audience react to the movie
-static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk) {
-    switch (wk->step) {
+static void PokestarBriefing_RunCredits(PokestarBriefingWork *work) {
+    switch (work->step) {
     case CREDITS_START:
-        wk->step = CREDITS_START_2;
+        work->step = CREDITS_START_2;
         break;
     case CREDITS_START_2:
-        wk->step = CREDITS_FADE_OUT_BLANK;
+        work->step = CREDITS_FADE_OUT_BLANK;
         break;
     case CREDITS_FADE_OUT_BLANK:
-        wk->text.alpha++;
-        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16 - wk->text.alpha);
-        if (wk->text.alpha == 8) {
-            wk->step = CREDITS_WAIT_BLANK;
-            wk->text.alpha = 0;
-            wk->text.timer = 0;
+        work->text.alpha++;
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 16 - work->text.alpha);
+        if (work->text.alpha == 8) {
+            work->step = CREDITS_WAIT_BLANK;
+            work->text.alpha = 0;
+            work->text.timer = 0;
         }
         break;
     case CREDITS_WAIT_BLANK:
-        if (wk->text.timer++ > 30) {
-            wk->step = CREDITS_SHOW;
+        if (work->text.timer++ > 30) {
+            work->step = CREDITS_SHOW;
         }
         break;
     case CREDITS_SHOW:
-        if ((wk->text.line & 1) == 0) {
+        if ((work->text.line & 1) == 0) {
             GFL_BGSystemSetBGEnabled(1, TRUE);
             GFL_BGSystemSetBGEnabled(2, FALSE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1, GX_PLANEMASK_BG0, 0, 8);
@@ -2167,56 +2168,56 @@ static void PokestarBriefing_RunCredits(PokestarBriefingWork *wk) {
             GFL_BGSystemSetBGEnabled(2, TRUE);
             G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG0, 0, 8);
         }
-        wk->step = CREDITS_FADE_IN;
+        work->step = CREDITS_FADE_IN;
         break;
     case CREDITS_FADE_IN:
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2,
-                           wk->text.alpha, 8);
-        wk->text.alpha++;
-        if (wk->text.alpha == 16) {
-            wk->step = CREDITS_SCROLL;
+                           work->text.alpha, 8);
+        work->text.alpha++;
+        if (work->text.alpha == 16) {
+            work->step = CREDITS_SCROLL;
         }
         break;
     case CREDITS_SCROLL:
-        PokestarBriefingText_ShowCreditsWindows(&wk->text);
-        wk->text.scroll++;
-        PokestarBriefing_ScrollCredits(wk, wk->text.scroll, wk->layout, wk->heapId);
+        PokestarBriefingText_ShowCreditsWindows(&work->text);
+        work->text.scroll++;
+        PokestarBriefing_ScrollCredits(work, work->text.scroll, work->layout, work->heapId);
         GFL_BGSystemSetBGEnabled(2, TRUE);
         GFL_BGSystemSetBGEnabled(1, TRUE);
-        PokestarBriefing_CheckCreditsEnd(wk);
+        PokestarBriefing_CheckCreditsEnd(work);
         break;
     case CREDITS_STOP_MUSIC:
-        if (wk->text.timer == 0) {
+        if (work->text.timer == 0) {
             GFL_SoundBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
-            wk->text.timer++;
-        } else if (wk->text.timer == 90) {
-            wk->step = CREDITS_REACT;
-            wk->text.timer = 0;
+            work->text.timer++;
+        } else if (work->text.timer == 90) {
+            work->step = CREDITS_REACT;
+            work->text.timer = 0;
         } else {
-            wk->text.timer++;
+            work->text.timer++;
         }
         break;
     case CREDITS_REACT:
-        PokestarBriefing_React(wk, wk->param->setup);
-        PokestarBriefingText_LoadCreditsEndScreen(&wk->text, wk->heapId);
+        PokestarBriefing_React(work, work->param->setup);
+        PokestarBriefingText_LoadCreditsEndScreen(&work->text, work->heapId);
         GX_SetVisibleWnd(GX_WNDMASK_W1);
         G2_SetBG3Offset(0, 0);
-        wk->step = CREDITS_WAIT_REACTION;
+        work->step = CREDITS_WAIT_REACTION;
         break;
     case CREDITS_WAIT_REACTION:
-        wk->text.timer++;
-        if (wk->text.timer > 90) {
-            wk->step = CREDITS_FINISH;
+        work->text.timer++;
+        if (work->text.timer > 90) {
+            work->step = CREDITS_FINISH;
         }
         break;
     case CREDITS_FINISH:
-        wk->state = STATE_WAIT_VOICE;
+        work->state = STATE_WAIT_VOICE;
         break;
     }
 }
 
 // Has the audience react to how the movie's battle went
-static void PokestarBriefing_React(PokestarBriefingWork *wk, BtlSetup *setup) {
+static void PokestarBriefing_React(PokestarBriefingWork *work, BtlSetup *setup) {
     u32 result = STUDIO_ENDING_FLOP;
 
     if (setup != NULL) {
@@ -2224,32 +2225,32 @@ static void PokestarBriefing_React(PokestarBriefingWork *wk, BtlSetup *setup) {
     }
     switch (result) {
     case STUDIO_ENDING_FLOP:
-        PokestarBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_FLOP, wk->param->audience);
-        PokestarBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_FLOP);
+        PokestarBriefingAudience_SetAllSequences(&work->audience, AUDIENCE_REACT_FLOP, work->param->audience);
+        PokestarBriefingAudience_PlaySE(work->param->audienceCount, AUDIENCE_REACT_FLOP);
         break;
     case STUDIO_ENDING_HIT:
-        PokestarBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_HIT, wk->param->audience);
-        PokestarBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_HIT);
+        PokestarBriefingAudience_SetAllSequences(&work->audience, AUDIENCE_REACT_HIT, work->param->audience);
+        PokestarBriefingAudience_PlaySE(work->param->audienceCount, AUDIENCE_REACT_HIT);
         break;
     case STUDIO_ENDING_STRANGE:
-        PokestarBriefingAudience_SetAllSequences(&wk->audience, AUDIENCE_REACT_STRANGE, wk->param->audience);
-        PokestarBriefingAudience_PlaySE(wk->param->audienceCount, AUDIENCE_REACT_STRANGE);
+        PokestarBriefingAudience_SetAllSequences(&work->audience, AUDIENCE_REACT_STRANGE, work->param->audience);
+        PokestarBriefingAudience_PlaySE(work->param->audienceCount, AUDIENCE_REACT_STRANGE);
         break;
     }
 }
 
 // Ends the scroll once the credits are past: at once when they are on one side, where the audience has reacted by
 // then
-static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *wk) {
-    if (wk->layout == CREDITS_BOTH) {
-        if (wk->text.scroll >= wk->text.height * 8 + 128) {
-            wk->step = CREDITS_STOP_MUSIC;
-            wk->text.timer = 0;
+static void PokestarBriefing_CheckCreditsEnd(PokestarBriefingWork *work) {
+    if (work->layout == CREDITS_BOTH) {
+        if (work->text.scroll >= work->text.height * 8 + 128) {
+            work->step = CREDITS_STOP_MUSIC;
+            work->text.timer = 0;
         }
     } else {
-        if (wk->text.scroll >= wk->text.height * 8 + 320) {
-            wk->step = CREDITS_FINISH;
-            wk->text.timer = 0;
+        if (work->text.scroll >= work->text.height * 8 + 320) {
+            work->step = CREDITS_FINISH;
+            work->text.timer = 0;
         }
     }
 }
@@ -2312,23 +2313,23 @@ static void PokestarBriefingText_ShowCreditsWindows(PokestarBriefingText *text) 
 
 // What the scroll of the credits sets off near their end: the picture of BG 3 scrolls along with them, and when
 // the credits are on one side, the frame changes and the music stops, and then the audience reacts
-static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *wk, s32 scroll, u32 layout, HeapID heapId) {
-    s32 end = wk->text.height * 8 - 128;
+static void PokestarBriefing_ScrollCredits(PokestarBriefingWork *work, s32 scroll, u32 layout, HeapID heapId) {
+    s32 end = work->text.height * 8 - 128;
 
     if (scroll > end) {
-        wk->text.endScroll = wk->text.scroll - end;
+        work->text.endScroll = work->text.scroll - end;
     }
     if (scroll == end + 234 && layout != CREDITS_BOTH) {
-        PokestarBriefingText_LoadCreditsScreen(&wk->text, heapId, layout);
+        PokestarBriefingText_LoadCreditsScreen(&work->text, heapId, layout);
         GFL_SoundBGMRequestChange(SEQ_BGM_SILENCE_FIELD, 0xffff, 100, 95);
     }
     if (scroll == end + 298 && layout != CREDITS_BOTH) {
-        PokestarBriefing_React(wk, wk->param->setup);
+        PokestarBriefing_React(work, work->param->setup);
     }
 }
 
 // How long a line of the briefing stays for the text speed: 12 seconds when it is slow, 8 for normal, 4 for fast
-static s32 PokestarBriefing_GetLineWait(PokestarBriefingWork *wk) {
+static s32 PokestarBriefing_GetLineWait(PokestarBriefingWork *work) {
     s32 wait = TextSpeed_GetCurrentWait();
 
     if (wait >= TextSpeed_GetWait(0)) {

@@ -138,7 +138,7 @@ u16 KeySystemFlow_GetDifficultyMessage(KeyInfoSave *keyInfo);
 u16 KeySystemFlow_GetCityMessage(KeyInfoSave *keyInfo);
 u16 KeySystemFlow_GetChamberMessage(KeyInfoSave *keyInfo);
 u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item);
-BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *wk, int key, BOOL receive);
+BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive);
 void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor, KeySystemMessageWindow *msgWin,
                            Font *font, HeapID heapId);
 void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim);

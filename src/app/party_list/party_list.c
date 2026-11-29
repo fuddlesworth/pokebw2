@@ -26,18 +26,18 @@ GameProcFunctions PARTY_LIST_PROC_FUNCTIONS = {
     PokemonListProc_Exit,
 };
 
-static BOOL PokemonListProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PokeListWork *wk = work;
+static BOOL PokemonListProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    PokeListWork *work = data;
 
     switch (*state) {
     case PARTY_LIST_PROC_INIT_ALLOCATE:
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_PARTY_LIST, 0x30000);
-        wk = GFL_ProcInitSubsystem(proc, sizeof(PokeListWork), HEAPID_PARTY_LIST);
-        wk->heapId = HEAPID_PARTY_LIST;
-        wk->param = param;
+        work = GFL_ProcInitSubsystem(proc, sizeof(PokeListWork), HEAPID_PARTY_LIST);
+        work->heapId = HEAPID_PARTY_LIST;
+        work->param = param;
         *state = PARTY_LIST_PROC_INIT_SCREEN;
     case PARTY_LIST_PROC_INIT_SCREEN:
-        if (PokemonList_Init(wk) == TRUE) {
+        if (PokemonList_Init(work) == TRUE) {
             return TRUE;
         }
         break;
@@ -51,30 +51,30 @@ static void *PokemonListProc_DeleteHeap(void *heapId, void *result) {
     return result;
 }
 
-static BOOL PokemonListProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PokeListWork *wk = work;
+static BOOL PokemonListProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    PokeListWork *work = data;
     u32 heapId;
     BOOL result;
     BOOL *ret;
     u8 i;
 
-    if (PokemonList_Exit(wk) == FALSE) {
+    if (PokemonList_Exit(work) == FALSE) {
         return FALSE;
     }
     if (param == NULL) {
         for (i = 0; i < 3; i++) {
-            if (wk->param->partners[i].party != NULL) {
-                GFL_HeapFree(wk->param->partners[i].party);
+            if (work->param->partners[i].party != NULL) {
+                GFL_HeapFree(work->param->partners[i].party);
             }
-            if (wk->param->partners[i].name != NULL) {
-                GFL_HeapFree(wk->param->partners[i].name);
+            if (work->param->partners[i].name != NULL) {
+                GFL_HeapFree(work->param->partners[i].name);
             }
         }
-        if (wk->param->regulation != NULL) {
-            GFL_HeapFree(wk->param->regulation);
+        if (work->param->regulation != NULL) {
+            GFL_HeapFree(work->param->regulation);
         }
-        GFL_HeapFree(wk->param->party);
-        GFL_HeapFree(wk->param);
+        GFL_HeapFree(work->param->party);
+        GFL_HeapFree(work->param);
     }
     GFL_ProcReleaseSubsystem(proc);
     heapId = HEAPID_PARTY_LIST;
@@ -83,17 +83,17 @@ static BOOL PokemonListProc_Exit(GameProc *proc, u32 *state, void *param, void *
     return *ret;
 }
 
-static BOOL PokemonListProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PokeListWork *wk = work;
+static BOOL PokemonListProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    PokeListWork *work = data;
 
-    if (param == NULL && wk->param->timerEnabled == TRUE && wk->param->timeLeft != 0) {
+    if (param == NULL && work->param->timerEnabled == TRUE && work->param->timeLeft != 0) {
         sTimerFrames++;
         if (sTimerFrames > 60) {
             sTimerFrames = 0;
-            wk->param->timeLeft--;
+            work->param->timeLeft--;
         }
     }
-    if (PokemonList_Main(wk) == TRUE) {
+    if (PokemonList_Main(work) == TRUE) {
         return TRUE;
     }
     return FALSE;

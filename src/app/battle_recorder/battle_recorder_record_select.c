@@ -353,36 +353,37 @@ static const BattleRecordSelectMode sModes[] = {
     { BattleRecorderSelect_Text_CompetitionRotationLauncher, FALSE },
 };
 
-static BOOL BattleRecordSelectProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecordSelectProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecordSelectParam *prm = param;
-    BattleRecordSelectWork *wk;
+    BattleRecordSelectWork *work;
     u8 i;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_RECORD_SELECT, 0x50000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecordSelectWork), HEAPID_BATTLE_RECORD_SELECT);
-    MI_CpuFill8(wk, 0, sizeof(BattleRecordSelectWork));
-    wk->heapId = HEAPID_BATTLE_RECORD_SELECT;
+    work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecordSelectWork), HEAPID_BATTLE_RECORD_SELECT);
+    MI_CpuFill8(work, 0, sizeof(BattleRecordSelectWork));
+    work->heapId = HEAPID_BATTLE_RECORD_SELECT;
     for (i = 0; i <= BGSYS_BG_COUNT - 1; i++) {
         GFL_BGSystemSetBGEnabled(i, FALSE);
     }
-    wk->graphic = BattleRecordSelectGraphic_Create(GX_DISP_SELECT_MAIN_SUB, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->messageQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->titleQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->timeLabelQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->timeQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->hasVsRecorder = BagSave_CheckAmount(GameData_GetBag(prm->gameData), ITEM_VS_RECORDER, 1, wk->heapId);
-    wk->skip = FALSE;
-    wk->vblankTask = GFL_VBlankTCBAdd(BattleRecordSelect_VBlank, wk, 1);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_RECORDER_SELECT, wk->heapId);
-    BattleRecordSelect_LoadBG(prm, wk);
-    BattleRecordSelect_ClearBG(prm, wk);
-    BattleRecordSelect_InitSubBG(prm, wk);
-    BattleRecordSelect_InitMessage(prm, wk);
-    BattleRecordSelect_ShowMessageWindow(prm, wk);
-    BattleRecordSelect_InitYesNumber(prm, wk);
-    BattleRecordSelect_InitTextWindows(prm, wk);
+    work->graphic = BattleRecordSelectGraphic_Create(GX_DISP_SELECT_MAIN_SUB, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->messageQueue = PrintQueue_CreateDefault(work->heapId);
+    work->titleQueue = PrintQueue_CreateDefault(work->heapId);
+    work->timeLabelQueue = PrintQueue_CreateDefault(work->heapId);
+    work->timeQueue = PrintQueue_CreateDefault(work->heapId);
+    work->hasVsRecorder = BagSave_CheckAmount(GameData_GetBag(prm->gameData), ITEM_VS_RECORDER, 1, work->heapId);
+    work->skip = FALSE;
+    work->vblankTask = GFL_VBlankTCBAdd(BattleRecordSelect_VBlank, work, 1);
+    work->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_RECORDER_SELECT, work->heapId);
+    BattleRecordSelect_LoadBG(prm, work);
+    BattleRecordSelect_ClearBG(prm, work);
+    BattleRecordSelect_InitSubBG(prm, work);
+    BattleRecordSelect_InitMessage(prm, work);
+    BattleRecordSelect_ShowMessageWindow(prm, work);
+    BattleRecordSelect_InitYesNumber(prm, work);
+    BattleRecordSelect_InitTextWindows(prm, work);
     GFL_BGSystemSetBGPriority(2, 2);
     GFL_BGSystemSetBGPriority(3, 1);
     GFL_BGSystemSetBGPriority(1, 0);
@@ -392,68 +393,68 @@ static BOOL BattleRecordSelectProc_Init(GameProc *proc, u32 *state, void *param,
     GFL_BGSystemResetStdPalette(0, GX_RGB(0, 0, 0));
     GFL_BGSystemResetStdPalette(4, GX_RGB(0, 0, 0));
     GFL_FadeSet(3, 16, 16, 0);
-    if (wk->hasVsRecorder) {
+    if (work->hasVsRecorder) {
         if (prm->recorded) {
             if (prm->compatible) {
-                BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_QUESTION, 3, 16, 0, 2, FALSE);
-                BattleRecordSelect_SetQuestion(prm, wk, SEQUENCE_SAVE_YESNO,
+                BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_QUESTION, 3, 16, 0, 2, FALSE);
+                BattleRecordSelect_SetQuestion(prm, work, SEQUENCE_SAVE_YESNO,
                                                BattleRecorderSelect_Text_WouldLikeSaveLast, TRUE);
-                BattleRecordSelect_StartTimer(prm, wk, TIME_LIMIT);
+                BattleRecordSelect_StartTimer(prm, work, TIME_LIMIT);
                 if (prm->comm) {
-                    BattleRecordSelect_ShowTimerBG(prm, wk);
+                    BattleRecordSelect_ShowTimerBG(prm, work);
                 }
-                wk->timerStopped = TRUE;
+                work->timerStopped = TRUE;
             } else {
-                BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
+                BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
             }
         } else {
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
         }
     } else {
         if (prm->comm) {
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_END_MESSAGE, 3, 16, 0, 2, FALSE);
         } else {
-            wk->skip = TRUE;
+            work->skip = TRUE;
         }
     }
-    BattleRecordSelect_CreateDummyIcon(prm, wk);
-    BattleRecordSelect_InitPaletteFade(prm, wk);
-    BattleRecordSelect_FreeDummyIcon(prm, wk);
-    GFL_NetSetIconScreen(TRUE, wk->heapId);
+    BattleRecordSelect_CreateDummyIcon(prm, work);
+    BattleRecordSelect_InitPaletteFade(prm, work);
+    BattleRecordSelect_FreeDummyIcon(prm, work);
+    GFL_NetSetIconScreen(TRUE, work->heapId);
     return TRUE;
 }
 
-static BOOL BattleRecordSelectProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecordSelectProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecordSelectParam *prm = param;
-    BattleRecordSelectWork *wk = work;
+    BattleRecordSelectWork *work = data;
 
-    BattleRecordSelect_FreePaletteFade(prm, wk);
-    BattleRecordSelect_FreeTextWindows(prm, wk);
-    BattleRecordSelect_FreeYesNumber(prm, wk);
-    BattleRecordSelect_FreeMessage(prm, wk);
-    BattleRecordSelect_FreeSubBG(prm, wk);
-    BattleRecordSelect_FreeBG(prm, wk);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_TCBRemove(wk->vblankTask);
-    PrintQueue_Clear(wk->timeQueue);
-    PrintQueue_Free(wk->timeQueue);
-    PrintQueue_Clear(wk->timeLabelQueue);
-    PrintQueue_Free(wk->timeLabelQueue);
-    PrintQueue_Clear(wk->titleQueue);
-    PrintQueue_Free(wk->titleQueue);
-    PrintQueue_Clear(wk->messageQueue);
-    PrintQueue_Free(wk->messageQueue);
-    GFL_FontFree(wk->font);
-    BattleRecordSelectGraphic_Free(wk->graphic);
+    BattleRecordSelect_FreePaletteFade(prm, work);
+    BattleRecordSelect_FreeTextWindows(prm, work);
+    BattleRecordSelect_FreeYesNumber(prm, work);
+    BattleRecordSelect_FreeMessage(prm, work);
+    BattleRecordSelect_FreeSubBG(prm, work);
+    BattleRecordSelect_FreeBG(prm, work);
+    GFL_MessageDataFree(work->msgData);
+    GFL_TCBRemove(work->vblankTask);
+    PrintQueue_Clear(work->timeQueue);
+    PrintQueue_Free(work->timeQueue);
+    PrintQueue_Clear(work->timeLabelQueue);
+    PrintQueue_Free(work->timeLabelQueue);
+    PrintQueue_Clear(work->titleQueue);
+    PrintQueue_Free(work->titleQueue);
+    PrintQueue_Clear(work->messageQueue);
+    PrintQueue_Free(work->messageQueue);
+    GFL_FontFree(work->font);
+    BattleRecordSelectGraphic_Free(work->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_BATTLE_RECORD_SELECT);
     GFL_OvlUnload(OVERLAY_APP_UI);
     return TRUE;
 }
 
-static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecordSelectParam *prm = param;
-    BattleRecordSelectWork *wk = work;
+    BattleRecordSelectWork *work = data;
     SaveControl *save = GameData_GetSaveControl(prm->gameData);
     u32 saved;
     u32 result;
@@ -463,121 +464,121 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
     GCTX_HIDGetPressedKeys();
     switch (*state) {
     case SEQUENCE_FADE:
-        if (wk->skip) {
+        if (work->skip) {
             *state = SEQUENCE_END;
             break;
         }
-        if (wk->paletteFade == TRUE) {
-            if (wk->fadeStart == 0) {
-                wk->fadeRequest = FADE_REQUEST_OUT;
+        if (work->paletteFade == TRUE) {
+            if (work->fadeStart == 0) {
+                work->fadeRequest = FADE_REQUEST_OUT;
             } else {
-                wk->fadeRequest = FADE_REQUEST_IN;
+                work->fadeRequest = FADE_REQUEST_IN;
             }
         } else {
-            GFL_FadeSet(wk->fadeMode, wk->fadeStart, wk->fadeEnd, wk->fadeWait);
+            GFL_FadeSet(work->fadeMode, work->fadeStart, work->fadeEnd, work->fadeWait);
         }
         *state = SEQUENCE_FADE_WAIT;
         break;
     case SEQUENCE_FADE_WAIT:
         done = FALSE;
-        if (wk->paletteFade == TRUE) {
-            if (wk->fadeState == FADE_STATE_OUT || wk->fadeState == FADE_STATE_IN) {
+        if (work->paletteFade == TRUE) {
+            if (work->fadeState == FADE_STATE_OUT || work->fadeState == FADE_STATE_IN) {
                 done = TRUE;
             }
         } else if (!GFL_FadeIsRunning()) {
             done = TRUE;
         }
         if (done) {
-            wk->timerStopped = FALSE;
-            *state = wk->fadeNextSequence;
+            work->timerStopped = FALSE;
+            *state = work->fadeNextSequence;
         }
         break;
     case SEQUENCE_QUESTION:
-        BattleRecordSelect_StartStream(prm, wk, wk->questionMessage, FALSE);
+        BattleRecordSelect_StartStream(prm, work, work->questionMessage, FALSE);
         *state = SEQUENCE_QUESTION_WAIT;
         break;
     case SEQUENCE_QUESTION_WAIT:
-        if (BattleRecordSelect_WaitStream(prm, wk)) {
-            BattleRecordSelect_CreateYesNumber(prm, wk);
-            *state = wk->yesNoSequence;
+        if (BattleRecordSelect_WaitStream(prm, work)) {
+            BattleRecordSelect_CreateYesNumber(prm, work);
+            *state = work->yesNoSequence;
         }
         break;
     case SEQUENCE_MESSAGE:
-        BattleRecordSelect_StartStream(prm, wk, wk->message, FALSE);
-        *state = wk->messageNextSequence;
+        BattleRecordSelect_StartStream(prm, work, work->message, FALSE);
+        *state = work->messageNextSequence;
         break;
     case SEQUENCE_SAVE_YESNO: {
-        u32 choice = ConfirmDialog_Update(wk->yesNumber);
+        u32 choice = ConfirmDialog_Update(work->yesNumber);
 
         if (choice != BMPMENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
                 // With a video saved already, show it and ask whether to overwrite it
-                if (BattleRecord_IsSlotValid(save, wk->heapId, &saved, 0)) {
-                    wk->timerStopped = TRUE;
-                    BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_SHOW_PREVIOUS, 1, 0, 16, -2, TRUE);
+                if (BattleRecord_IsSlotValid(save, work->heapId, &saved, 0)) {
+                    work->timerStopped = TRUE;
+                    BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_SHOW_PREVIOUS, 1, 0, 16, -2, TRUE);
                 } else {
-                    BattleRecordSelect_StopTimer(prm, wk);
+                    BattleRecordSelect_StopTimer(prm, work);
                     *state = SEQUENCE_SAVE_MESSAGE;
                 }
             } else {
-                BattleRecordSelect_AskQuestion(state, prm, wk, SEQUENCE_NO_SAVE_YESNO,
+                BattleRecordSelect_AskQuestion(state, prm, work, SEQUENCE_NO_SAVE_YESNO,
                                                BattleRecorderSelect_Text_LastBattleWillNot, TRUE);
             }
-        } else if (wk->timeUp) {
-            ConfirmDialog_Free(wk->yesNumber);
+        } else if (work->timeUp) {
+            ConfirmDialog_Free(work->yesNumber);
             *state = SEQUENCE_END_MESSAGE;
         }
         break;
     }
     case SEQUENCE_NO_SAVE_YESNO: {
-        u32 choice = ConfirmDialog_Update(wk->yesNumber);
+        u32 choice = ConfirmDialog_Update(work->yesNumber);
 
         if (choice != BMPMENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
-                BattleRecordSelect_StopTimer(prm, wk);
+                BattleRecordSelect_StopTimer(prm, work);
                 *state = SEQUENCE_END_MESSAGE;
             } else {
-                BattleRecordSelect_AskQuestion(state, prm, wk, SEQUENCE_SAVE_YESNO,
+                BattleRecordSelect_AskQuestion(state, prm, work, SEQUENCE_SAVE_YESNO,
                                                BattleRecorderSelect_Text_WouldLikeSaveLast, TRUE);
             }
-        } else if (wk->timeUp) {
-            ConfirmDialog_Free(wk->yesNumber);
+        } else if (work->timeUp) {
+            ConfirmDialog_Free(work->yesNumber);
             *state = SEQUENCE_END_MESSAGE;
         }
         break;
     }
     case SEQUENCE_OVERWRITE_YESNO: {
-        u32 choice = ConfirmDialog_Update(wk->yesNumber);
+        u32 choice = ConfirmDialog_Update(work->yesNumber);
 
         if (choice != BMPMENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
-                wk->hideNextSequence = SEQUENCE_SAVE_MESSAGE;
+                work->hideNextSequence = SEQUENCE_SAVE_MESSAGE;
             } else {
-                wk->hideNextSequence = SEQUENCE_END_MESSAGE;
+                work->hideNextSequence = SEQUENCE_END_MESSAGE;
             }
-            BattleRecordSelect_StopTimer(prm, wk);
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
-        } else if (wk->timeUp) {
-            ConfirmDialog_Free(wk->yesNumber);
-            wk->hideNextSequence = SEQUENCE_END_MESSAGE;
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
+            BattleRecordSelect_StopTimer(prm, work);
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
+        } else if (work->timeUp) {
+            ConfirmDialog_Free(work->yesNumber);
+            work->hideNextSequence = SEQUENCE_END_MESSAGE;
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_HIDE_PREVIOUS, 1, 0, 16, -2, TRUE);
         }
         break;
     }
     case SEQUENCE_SHOW_PREVIOUS: {
         s32 i = 0;
 
-        wk->video = BattleRecord_LoadVideo(save, wk->heapId, &result, 0);
-        BattleRecordSelect_ClearBG(prm, wk);
-        BattleRecordSelect_ClearMessageWindow(prm, wk);
+        work->video = BattleRecord_LoadVideo(save, work->heapId, &result, 0);
+        BattleRecordSelect_ClearBG(prm, work);
+        BattleRecordSelect_ClearMessageWindow(prm, work);
         if (result == BATTLE_RECORD_LOAD_RESULT_VALID) {
-            BattleRecHeader *header = BattleRecord_GetVideoHeader(wk->video);
+            BattleRecHeader *header = BattleRecord_GetVideoHeader(work->video);
 
-            wk->mode = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_MODE, 0);
-            BattleRecordSelect_SetMode(prm, wk);
+            work->mode = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_MODE, 0);
+            BattleRecordSelect_SetMode(prm, work);
             for (i = 0; i < SIDE_COUNT * PARTY_SIZE; i++) {
                 u32 species;
                 u32 form = 0;
@@ -588,15 +589,15 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
                     form = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_FORM, i);
                     sex = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_GENDER, i);
                 }
-                if (wk->oneTrainerPerSide) {
+                if (work->oneTrainerPerSide) {
                     if (i < PARTY_SIZE) {
-                        wk->icons[1][i % PARTY_SIZE].species = species;
-                        wk->icons[1][i % PARTY_SIZE].form = form;
-                        wk->icons[1][i % PARTY_SIZE].sex = sex;
+                        work->icons[1][i % PARTY_SIZE].species = species;
+                        work->icons[1][i % PARTY_SIZE].form = form;
+                        work->icons[1][i % PARTY_SIZE].sex = sex;
                     } else {
-                        wk->icons[0][i % PARTY_SIZE].species = species;
-                        wk->icons[0][i % PARTY_SIZE].form = form;
-                        wk->icons[0][i % PARTY_SIZE].sex = sex;
+                        work->icons[0][i % PARTY_SIZE].species = species;
+                        work->icons[0][i % PARTY_SIZE].form = form;
+                        work->icons[0][i % PARTY_SIZE].sex = sex;
                     }
                 } else {
                     // Three of each Trainer, the partners in the second half of a side
@@ -616,91 +617,91 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
                         side = 0;
                         index = i - 6;
                     }
-                    wk->icons[side][index].species = species;
-                    wk->icons[side][index].form = form;
-                    wk->icons[side][index].sex = sex;
+                    work->icons[side][index].species = species;
+                    work->icons[side][index].form = form;
+                    work->icons[side][index].sex = sex;
                 }
             }
-            BattleRecordSelect_PrintPrevious(prm, wk);
-            BattleRecordSelect_CreateIcons(prm, wk);
-            if (wk->oneTrainerPerSide) {
-                BattleRecordSelect_ShowPartiesBG(prm, wk);
+            BattleRecordSelect_PrintPrevious(prm, work);
+            BattleRecordSelect_CreateIcons(prm, work);
+            if (work->oneTrainerPerSide) {
+                BattleRecordSelect_ShowPartiesBG(prm, work);
             } else {
-                BattleRecordSelect_ShowMultiPartiesBG(prm, wk);
+                BattleRecordSelect_ShowMultiPartiesBG(prm, work);
             }
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_QUESTION, 1, 16, 0, -2, TRUE);
-            BattleRecordSelect_SetQuestion(prm, wk, SEQUENCE_OVERWRITE_YESNO,
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_QUESTION, 1, 16, 0, -2, TRUE);
+            BattleRecordSelect_SetQuestion(prm, work, SEQUENCE_OVERWRITE_YESNO,
                                            BattleRecorderSelect_Text_OkOverwriteExistingBattle, FALSE);
         } else {
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_SAVE_MESSAGE, 1, 16, 0, -2, TRUE);
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_SAVE_MESSAGE, 1, 16, 0, -2, TRUE);
         }
-        BattleRecord_FreeVideo(wk->video);
+        BattleRecord_FreeVideo(work->video);
         break;
     }
     case SEQUENCE_HIDE_PREVIOUS:
-        BattleRecordSelect_ClearPrevious(prm, wk);
-        BattleRecordSelect_FreeIcons(prm, wk);
-        BattleRecordSelect_ClearBG(prm, wk);
-        BattleRecordSelect_SetFade(state, prm, wk, wk->hideNextSequence, 1, 16, 0, -2, TRUE);
-        BattleRecordSelect_ClearMessageWindow(prm, wk);
-        if (wk->hideNextSequence == SEQUENCE_END_MESSAGE && wk->hasVsRecorder && prm->compatible && !prm->comm) {
-            BattleRecordSelect_EraseMessageWindow(prm, wk);
-            BattleRecordSelect_HideMessageFrame(prm, wk);
+        BattleRecordSelect_ClearPrevious(prm, work);
+        BattleRecordSelect_FreeIcons(prm, work);
+        BattleRecordSelect_ClearBG(prm, work);
+        BattleRecordSelect_SetFade(state, prm, work, work->hideNextSequence, 1, 16, 0, -2, TRUE);
+        BattleRecordSelect_ClearMessageWindow(prm, work);
+        if (work->hideNextSequence == SEQUENCE_END_MESSAGE && work->hasVsRecorder && prm->compatible && !prm->comm) {
+            BattleRecordSelect_EraseMessageWindow(prm, work);
+            BattleRecordSelect_HideMessageFrame(prm, work);
         }
-        BattleRecordSelect_StopTimer(prm, wk);
+        BattleRecordSelect_StopTimer(prm, work);
         break;
     case SEQUENCE_SAVE_MESSAGE:
-        BattleRecordSelect_PrintMessage(prm, wk, BattleRecorderSelect_Text_SavingBattleVideoDont);
+        BattleRecordSelect_PrintMessage(prm, work, BattleRecorderSelect_Text_SavingBattleVideoDont);
         *state = SEQUENCE_SAVE_MESSAGE_WAIT;
         break;
     case SEQUENCE_SAVE_MESSAGE_WAIT:
-        if (BattleRecordSelect_IsMessagePrinted(prm, wk)) {
-            wk->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), wk->messageWindow, 15, 16, wk->heapId);
-            wk->unk2B4 = 0;
-            wk->saveSequence = 0;
-            wk->saveSubSequence = 0;
-            wk->saveResult = 0;
+        if (BattleRecordSelect_IsMessagePrinted(prm, work)) {
+            work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), work->messageWindow, 15, 16, work->heapId);
+            work->unk2B4 = 0;
+            work->saveSequence = 0;
+            work->saveSubSequence = 0;
+            work->saveResult = 0;
             *state = SEQUENCE_SAVE;
         }
         break;
     case SEQUENCE_SAVE:
-        if (wk->saveResult != SAVE_RESULT_SUCCESS && wk->saveResult != SAVE_RESULT_FAILED) {
-            wk->saveResult = BattleRecord_FinishAndSaveSlot(prm->gameData, wk->heapId, prm->mode, prm->counter, 0,
-                                                            &wk->saveSequence, &wk->saveSubSequence);
+        if (work->saveResult != SAVE_RESULT_SUCCESS && work->saveResult != SAVE_RESULT_FAILED) {
+            work->saveResult = BattleRecord_FinishAndSaveSlot(prm->gameData, work->heapId, prm->mode, prm->counter, 0,
+                                                              &work->saveSequence, &work->saveSubSequence);
         }
-        if (wk->saveResult == SAVE_RESULT_SUCCESS || wk->saveResult == SAVE_RESULT_FAILED) {
+        if (work->saveResult == SAVE_RESULT_SUCCESS || work->saveResult == SAVE_RESULT_FAILED) {
             BattleRecord_DecryptBody();
-            WaitIcon_Free(wk->waitIcon);
-            if (wk->saveResult == SAVE_RESULT_SUCCESS) {
+            WaitIcon_Free(work->waitIcon);
+            if (work->saveResult == SAVE_RESULT_SUCCESS) {
                 GFL_SoundSEPlay(SEQ_SE_SAVE);
-                BattleRecordSelect_ShowMessage(state, prm, wk, SEQUENCE_SAVED_WAIT,
+                BattleRecordSelect_ShowMessage(state, prm, work, SEQUENCE_SAVED_WAIT,
                                                BattleRecorderSelect_Text_BattleVideoHasBeen);
-                wk->waitTimer = RESULT_WAIT;
-            } else if (wk->saveResult == SAVE_RESULT_FAILED) {
-                BattleRecordSelect_ShowMessage(state, prm, wk, SEQUENCE_SAVE_FAILED_WAIT,
+                work->waitTimer = RESULT_WAIT;
+            } else if (work->saveResult == SAVE_RESULT_FAILED) {
+                BattleRecordSelect_ShowMessage(state, prm, work, SEQUENCE_SAVE_FAILED_WAIT,
                                                BattleRecorderSelect_Text_ThereErrorBattleVideo);
-                wk->waitTimer = RESULT_WAIT;
+                work->waitTimer = RESULT_WAIT;
             }
         }
         break;
     case SEQUENCE_SAVED_WAIT:
-        if (BattleRecordSelect_WaitStream(prm, wk)) {
+        if (BattleRecordSelect_WaitStream(prm, work)) {
             *state = SEQUENCE_END_MESSAGE;
         }
         break;
     case SEQUENCE_SAVE_FAILED_WAIT:
-        if (BattleRecordSelect_WaitStream(prm, wk)) {
+        if (BattleRecordSelect_WaitStream(prm, work)) {
             *state = SEQUENCE_END_MESSAGE;
         }
         break;
     case SEQUENCE_END_MESSAGE:
-        if (wk->hasVsRecorder) {
+        if (work->hasVsRecorder) {
             if (prm->recorded) {
                 if (prm->compatible) {
                     if (prm->comm) {
                         message = BattleRecorderSelect_Text_AwaitingFriendsDecisionPlease;
                     } else {
-                        BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END, 3, 0, 16, 2, FALSE);
+                        BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_END, 3, 0, 16, 2, FALSE);
                         break;
                     }
                 } else {
@@ -722,25 +723,25 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
             }
         }
         if (prm->comm) {
-            BattleRecordSelect_PrintMessage(prm, wk, message);
+            BattleRecordSelect_PrintMessage(prm, work, message);
         } else {
-            BattleRecordSelect_StartStream(prm, wk, message, TRUE);
+            BattleRecordSelect_StartStream(prm, work, message, TRUE);
         }
         *state = SEQUENCE_END_MESSAGE_WAIT;
         break;
     case SEQUENCE_END_MESSAGE_WAIT:
         done = FALSE;
         if (prm->comm) {
-            if (BattleRecordSelect_IsMessagePrinted(prm, wk)) {
+            if (BattleRecordSelect_IsMessagePrinted(prm, work)) {
                 done = TRUE;
             }
-        } else if (BattleRecordSelect_WaitStream(prm, wk)) {
+        } else if (BattleRecordSelect_WaitStream(prm, work)) {
             done = TRUE;
         }
         if (done) {
             if (prm->comm) {
                 NetHandle_SendTimingPair(NetHandle_GetOwn(), 150, 43);
-                wk->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), wk->messageWindow, 15, 16, wk->heapId);
+                work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), work->messageWindow, 15, 16, work->heapId);
             }
             *state = SEQUENCE_END_SYNC;
         }
@@ -753,73 +754,73 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
                 done = NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 150, 43);
             }
             if (done) {
-                WaitIcon_Free(wk->waitIcon);
+                WaitIcon_Free(work->waitIcon);
             }
         }
         if (done) {
-            BattleRecordSelect_SetFade(state, prm, wk, SEQUENCE_END, 3, 0, 16, 2, FALSE);
+            BattleRecordSelect_SetFade(state, prm, work, SEQUENCE_END, 3, 0, 16, 2, FALSE);
         }
         break;
     case SEQUENCE_END:
         return TRUE;
     }
-    BattleRecordSelect_UpdateMessage(prm, wk);
-    BattleRecordSelect_UpdateTimer(prm, wk);
-    BattleRecordSelect_FlushTextWindows(prm, wk);
-    BattleRecordSelect_UpdatePaletteFade(prm, wk);
-    PrintQueue_Main(wk->messageQueue);
-    PrintQueue_Main(wk->titleQueue);
-    PrintQueue_Main(wk->timeLabelQueue);
-    PrintQueue_Main(wk->timeQueue);
-    BattleRecordSelectGraphic_Update(wk->graphic);
-    BattleRecordSelectGraphic_Begin3D(wk->graphic);
-    BattleRecordSelectGraphic_End3D(wk->graphic);
+    BattleRecordSelect_UpdateMessage(prm, work);
+    BattleRecordSelect_UpdateTimer(prm, work);
+    BattleRecordSelect_FlushTextWindows(prm, work);
+    BattleRecordSelect_UpdatePaletteFade(prm, work);
+    PrintQueue_Main(work->messageQueue);
+    PrintQueue_Main(work->titleQueue);
+    PrintQueue_Main(work->timeLabelQueue);
+    PrintQueue_Main(work->timeQueue);
+    BattleRecordSelectGraphic_Update(work->graphic);
+    BattleRecordSelectGraphic_Begin3D(work->graphic);
+    BattleRecordSelectGraphic_End3D(work->graphic);
     return FALSE;
 }
 
 // Sets the fade SEQUENCE_FADE starts, and the step after it
-static void BattleRecordSelect_SetFade(u32 *state, BattleRecordSelectParam *param, BattleRecordSelectWork *work,
+static void BattleRecordSelect_SetFade(u32 *state, BattleRecordSelectParam *param, BattleRecordSelectWork *data,
                                        u32 nextSequence, u32 mode, s32 start, s32 end, s32 wait, BOOL paletteFade) {
     *state = SEQUENCE_FADE;
-    work->fadeNextSequence = nextSequence;
-    work->fadeMode = mode;
-    work->fadeStart = start;
-    work->fadeEnd = end;
-    work->fadeWait = wait;
-    work->paletteFade = paletteFade;
+    data->fadeNextSequence = nextSequence;
+    data->fadeMode = mode;
+    data->fadeStart = start;
+    data->fadeEnd = end;
+    data->fadeWait = wait;
+    data->paletteFade = paletteFade;
 }
 
-static void BattleRecordSelect_AskQuestion(u32 *state, BattleRecordSelectParam *param, BattleRecordSelectWork *work,
+static void BattleRecordSelect_AskQuestion(u32 *state, BattleRecordSelectParam *param, BattleRecordSelectWork *data,
                                            u32 yesNoSequence, u32 message, BOOL clearBGOnStop) {
     *state = SEQUENCE_QUESTION;
-    BattleRecordSelect_SetQuestion(param, work, yesNoSequence, message, clearBGOnStop);
+    BattleRecordSelect_SetQuestion(param, data, yesNoSequence, message, clearBGOnStop);
 }
 
-static void BattleRecordSelect_SetQuestion(BattleRecordSelectParam *param, BattleRecordSelectWork *work,
+static void BattleRecordSelect_SetQuestion(BattleRecordSelectParam *param, BattleRecordSelectWork *data,
                                            u32 yesNoSequence, u32 message, BOOL clearBGOnStop) {
-    work->yesNoSequence = yesNoSequence;
-    work->questionMessage = message;
-    work->clearBGOnStop = clearBGOnStop;
+    data->yesNoSequence = yesNoSequence;
+    data->questionMessage = message;
+    data->clearBGOnStop = clearBGOnStop;
 }
 
-static void BattleRecordSelect_ShowMessage(u32 *state, BattleRecordSelectParam *param, BattleRecordSelectWork *work,
+static void BattleRecordSelect_ShowMessage(u32 *state, BattleRecordSelectParam *param, BattleRecordSelectWork *data,
                                            u32 nextSequence, u32 message) {
     *state = SEQUENCE_MESSAGE;
-    BattleRecordSelect_SetMessage(param, work, nextSequence, message);
+    BattleRecordSelect_SetMessage(param, data, nextSequence, message);
 }
 
-static void BattleRecordSelect_SetMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work,
+static void BattleRecordSelect_SetMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *data,
                                           u32 nextSequence, u32 message) {
-    work->messageNextSequence = nextSequence;
-    work->message = message;
+    data->messageNextSequence = nextSequence;
+    data->message = message;
 }
 
 static void BattleRecordSelect_VBlank(TCB *tcb, void *data) {
     BattleRecordSelect_TransferPaletteFade(data);
 }
 
-static void BattleRecordSelect_InitMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    u16 *palette = GFL_HeapAllocate(work->heapId, 3 * sizeof(u16), TRUE, "btl_rec_sel.c", 1513);
+static void BattleRecordSelect_InitMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    u16 *palette = GFL_HeapAllocate(data->heapId, 3 * sizeof(u16), TRUE, "btl_rec_sel.c", 1513);
 
     // The text colors of the windows' palette
     palette[0] = GX_RGB(11, 10, 10);
@@ -827,95 +828,95 @@ static void BattleRecordSelect_InitMessage(BattleRecordSelectParam *param, Battl
     palette[2] = GX_RGB(31, 31, 31);
     GFL_BGSystemUploadStdPalette(2, palette, 3 * sizeof(u16), (PALETTE_TEXT * 16 + 13) * sizeof(u16));
     GFL_HeapFree(palette);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, PALETTE_MESSAGE * 0x20, 0x20, work->heapId);
-    work->blankWindow = BmpWindow_CreateDynamic(1, 0, 0, 1, 1, PALETTE_TEXT, FALSE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->blankWindow), 0);
-    BmpWindow_FlushChar(work->blankWindow);
-    work->messageWindow = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, PALETTE_MESSAGE, FALSE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
-    BmpWindow_FlushChar(work->messageWindow);
-    work->frameChars = LoadCursorImageEndOfHeap(1, PALETTE_FRAME, 0, work->heapId);
-    work->tcbExManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, PALETTE_MESSAGE * 0x20, 0x20, data->heapId);
+    data->blankWindow = BmpWindow_CreateDynamic(1, 0, 0, 1, 1, PALETTE_TEXT, FALSE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->blankWindow), 0);
+    BmpWindow_FlushChar(data->blankWindow);
+    data->messageWindow = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, PALETTE_MESSAGE, FALSE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->messageWindow), 15);
+    BmpWindow_FlushChar(data->messageWindow);
+    data->frameChars = LoadCursorImageEndOfHeap(1, PALETTE_FRAME, 0, data->heapId);
+    data->tcbExManager = GFL_TCBExManagerCreate(data->heapId, data->heapId, 1, 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_BGSystemQueueScriptLoad(1);
-    work->stream = NULL;
-    work->waitKey = FALSE;
-    work->waitTimer = 0;
-    work->messageString = NULL;
+    data->stream = NULL;
+    data->waitKey = FALSE;
+    data->waitTimer = 0;
+    data->messageString = NULL;
 }
 
-static void BattleRecordSelect_FreeMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    if (work->stream != NULL) {
-        PrintStream_Delete(work->stream);
+static void BattleRecordSelect_FreeMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    if (data->stream != NULL) {
+        PrintStream_Delete(data->stream);
     }
-    if (work->messageString != NULL) {
-        GFL_StringBufFree(work->messageString);
+    if (data->messageString != NULL) {
+        GFL_StringBufFree(data->messageString);
     }
-    GFL_TCBExManagerFree(work->tcbExManager);
-    GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
-    BmpWindow_Free(work->messageWindow);
-    BmpWindow_Free(work->blankWindow);
+    GFL_TCBExManagerFree(data->tcbExManager);
+    GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(data->frameChars), CHAR_SIZE(data->frameChars));
+    BmpWindow_Free(data->messageWindow);
+    BmpWindow_Free(data->blankWindow);
 }
 
-static void BattleRecordSelect_UpdateMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    GFL_TCBExManagerUpdate(work->tcbExManager);
+static void BattleRecordSelect_UpdateMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    GFL_TCBExManagerUpdate(data->tcbExManager);
     if (GCTX_HIDGetUpdateRate() == 30) {
-        GFL_TCBExManagerUpdate(work->tcbExManager);
+        GFL_TCBExManagerUpdate(data->tcbExManager);
     }
 }
 
-static void BattleRecordSelect_ShowMessageWindow(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    BmpWindow_DrawFrame(work->messageWindow, TRUE, CHAR_POSITION(work->frameChars), PALETTE_FRAME);
-    BmpWindow_Transfer(work->messageWindow);
+static void BattleRecordSelect_ShowMessageWindow(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    BmpWindow_DrawFrame(data->messageWindow, TRUE, CHAR_POSITION(data->frameChars), PALETTE_FRAME);
+    BmpWindow_Transfer(data->messageWindow);
 }
 
-static void BattleRecordSelect_HideMessageFrame(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    BmpWindow_ClearFrame(work->messageWindow, TRUE);
+static void BattleRecordSelect_HideMessageFrame(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    BmpWindow_ClearFrame(data->messageWindow, TRUE);
 }
 
-static void BattleRecordSelect_ClearMessageWindow(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
-    BmpWindow_Transfer(work->messageWindow);
+static void BattleRecordSelect_ClearMessageWindow(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->messageWindow), 15);
+    BmpWindow_Transfer(data->messageWindow);
 }
 
-static void BattleRecordSelect_EraseMessageWindow(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
-    BmpWindow_Transfer(work->messageWindow);
+static void BattleRecordSelect_EraseMessageWindow(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->messageWindow), 0);
+    BmpWindow_Transfer(data->messageWindow);
 }
 
 // Prints a message a character at a time. With waitKey it stays until a button or the touch screen is pressed
-static void BattleRecordSelect_StartStream(BattleRecordSelectParam *param, BattleRecordSelectWork *work, u32 message,
+static void BattleRecordSelect_StartStream(BattleRecordSelectParam *param, BattleRecordSelectWork *data, u32 message,
                                            BOOL waitKey) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
-    if (work->stream != NULL) {
-        PrintStream_Delete(work->stream);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->messageWindow), 15);
+    if (data->stream != NULL) {
+        PrintStream_Delete(data->stream);
     }
-    if (work->messageString != NULL) {
-        GFL_StringBufFree(work->messageString);
+    if (data->messageString != NULL) {
+        GFL_StringBufFree(data->messageString);
     }
-    work->messageString = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
-    work->stream = PrintStream_Create(work->messageWindow, 0, 0, work->messageString, work->font,
-                                      TextSpeed_GetCurrentWait(), work->tcbExManager, 2, work->heapId, 15);
-    work->waitKey = waitKey;
+    data->messageString = GFL_MessageDataLoadStringBufferNew(data->msgData, message);
+    data->stream = PrintStream_Create(data->messageWindow, 0, 0, data->messageString, data->font,
+                                      TextSpeed_GetCurrentWait(), data->tcbExManager, 2, data->heapId, 15);
+    data->waitKey = waitKey;
 }
 
 // Twice a frame at 30 frames a second
-static BOOL BattleRecordSelect_WaitStream(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    BOOL done = BattleRecordSelect_UpdateStream(param, work);
+static BOOL BattleRecordSelect_WaitStream(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    BOOL done = BattleRecordSelect_UpdateStream(param, data);
 
     if (!done && GCTX_HIDGetUpdateRate() == 30) {
-        done = BattleRecordSelect_UpdateStream(param, work);
+        done = BattleRecordSelect_UpdateStream(param, data);
     }
     return done;
 }
 
-static BOOL BattleRecordSelect_UpdateStream(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static BOOL BattleRecordSelect_UpdateStream(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     BOOL done = FALSE;
 
-    switch (PrintStream_GetState(work->stream)) {
+    switch (PrintStream_GetState(data->stream)) {
     case PRINT_STREAM_RUNNING:
         if ((GCTX_HIDGetHeldKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchHeld()) {
-            PrintStream_SkipWait(work->stream, 0);
+            PrintStream_SkipWait(data->stream, 0);
             if (GCTX_HIDGetHeldKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
                 GCTX_HIDSetUsingTouch(FALSE);
             } else {
@@ -926,7 +927,7 @@ static BOOL BattleRecordSelect_UpdateStream(BattleRecordSelectParam *param, Batt
     case PRINT_STREAM_PAUSED:
         if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
             GFL_SoundSEPlay(SEQ_SE_MESSAGE);
-            PrintStream_Continue(work->stream);
+            PrintStream_Continue(data->stream);
             if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
                 GCTX_HIDSetUsingTouch(FALSE);
             } else {
@@ -935,17 +936,17 @@ static BOOL BattleRecordSelect_UpdateStream(BattleRecordSelectParam *param, Batt
         }
         break;
     case PRINT_STREAM_DONE:
-        if (work->waitTimer != 0) {
-            work->waitTimer--;
+        if (data->waitTimer != 0) {
+            data->waitTimer--;
         } else {
-            if (work->waitKey) {
+            if (data->waitKey) {
                 if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
                     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
                         GCTX_HIDSetUsingTouch(FALSE);
                     } else {
                         GCTX_HIDSetUsingTouch(TRUE);
                     }
-                    work->waitKey = FALSE;
+                    data->waitKey = FALSE;
                     done = TRUE;
                 }
             } else {
@@ -958,60 +959,60 @@ static BOOL BattleRecordSelect_UpdateStream(BattleRecordSelectParam *param, Batt
 }
 
 // Prints a message at once, through the queue
-static void BattleRecordSelect_PrintMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *work, u32 message) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
-    if (work->stream != NULL) {
-        PrintStream_Delete(work->stream);
+static void BattleRecordSelect_PrintMessage(BattleRecordSelectParam *param, BattleRecordSelectWork *data, u32 message) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->messageWindow), 15);
+    if (data->stream != NULL) {
+        PrintStream_Delete(data->stream);
     }
-    work->stream = NULL;
-    if (work->messageString != NULL) {
-        GFL_StringBufFree(work->messageString);
+    data->stream = NULL;
+    if (data->messageString != NULL) {
+        GFL_StringBufFree(data->messageString);
     }
-    work->messageString = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
-    work->messagePrinted = FALSE;
-    PrintQueue_Print(work->messageQueue, BmpWindow_GetBitmap(work->messageWindow), 0, 0, work->messageString,
-                     work->font);
-    BattleRecordSelect_IsMessagePrinted(param, work);
+    data->messageString = GFL_MessageDataLoadStringBufferNew(data->msgData, message);
+    data->messagePrinted = FALSE;
+    PrintQueue_Print(data->messageQueue, BmpWindow_GetBitmap(data->messageWindow), 0, 0, data->messageString,
+                     data->font);
+    BattleRecordSelect_IsMessagePrinted(param, data);
 }
 
-static BOOL BattleRecordSelect_IsMessagePrinted(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    if (!work->messagePrinted &&
-        !PrintQueue_IsBitmapPending(work->messageQueue, BmpWindow_GetBitmap(work->messageWindow))) {
-        BmpWindow_Transfer(work->messageWindow);
-        work->messagePrinted = TRUE;
+static BOOL BattleRecordSelect_IsMessagePrinted(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    if (!data->messagePrinted &&
+        !PrintQueue_IsBitmapPending(data->messageQueue, BmpWindow_GetBitmap(data->messageWindow))) {
+        BmpWindow_Transfer(data->messageWindow);
+        data->messagePrinted = TRUE;
     }
-    return work->messagePrinted;
+    return data->messagePrinted;
 }
 
-static void BattleRecordSelect_InitYesNumber(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_InitYesNumber(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     // Where the menu's window will be, at the end of BG1's characters
     u32 chars = GFL_BGSystemAllocChar(1, 0x500, TRUE);
     u16 *palette;
 
     GFL_BGSystemFreeCharMemory(1, chars, 0x500);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, PALETTE_YESNO * 0x20, 0x20, work->heapId);
-    palette = GFL_HeapAllocate(work->heapId, 3 * sizeof(u16), TRUE, "btl_rec_sel.c", 1785);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, PALETTE_YESNO * 0x20, 0x20, data->heapId);
+    palette = GFL_HeapAllocate(data->heapId, 3 * sizeof(u16), TRUE, "btl_rec_sel.c", 1785);
     palette[0] = GX_RGB(11, 10, 10);
     palette[1] = GX_RGB(20, 20, 21);
     palette[2] = GX_RGB(31, 31, 31);
     GFL_BGSystemUploadStdPalette(2, palette, 3 * sizeof(u16), (PALETTE_YESNO * 16 + 13) * sizeof(u16));
     GFL_HeapFree(palette);
-    work->yesNoSetup.bg = 1;
-    work->yesNoSetup.x = 24;
-    work->yesNoSetup.y = 13;
-    work->yesNoSetup.palette = PALETTE_YESNO;
-    work->yesNoSetup.frameChar = chars;
+    data->yesNoSetup.bg = 1;
+    data->yesNoSetup.x = 24;
+    data->yesNoSetup.y = 13;
+    data->yesNoSetup.palette = PALETTE_YESNO;
+    data->yesNoSetup.frameChar = chars;
 }
 
-static void BattleRecordSelect_FreeYesNumber(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_FreeYesNumber(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
 }
 
-static void BattleRecordSelect_CreateYesNumber(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    work->yesNumber =
-        ShopUI_CreateConfirmDialog(&work->yesNoSetup, CHAR_POSITION(work->frameChars), PALETTE_FRAME, 0, work->heapId);
+static void BattleRecordSelect_CreateYesNumber(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    data->yesNumber =
+        ShopUI_CreateConfirmDialog(&data->yesNoSetup, CHAR_POSITION(data->frameChars), PALETTE_FRAME, 0, data->heapId);
 }
 
-static void BattleRecordSelect_InitTextWindows(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_InitTextWindows(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     // The title and the battle mode, and the time limit's label and number
     BattleRecordSelectWindowSetup setups[TEXT_WINDOW_COUNT] = {
         { 1, 2, 1, 13, 2, FALSE },
@@ -1022,26 +1023,26 @@ static void BattleRecordSelect_InitTextWindows(BattleRecordSelectParam *param, B
     u8 i;
 
     for (i = 0; i < TEXT_WINDOW_COUNT; i++) {
-        work->textWindows[i] = BmpWindow_CreateDynamic(setups[i].bg, setups[i].x, setups[i].y, setups[i].width,
+        data->textWindows[i] = BmpWindow_CreateDynamic(setups[i].bg, setups[i].x, setups[i].y, setups[i].width,
                                                        setups[i].height, PALETTE_TEXT, setups[i].fromEnd);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[i]), 0);
-        work->textPrinted[i] = TRUE;
+        GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[i]), 0);
+        data->textPrinted[i] = TRUE;
     }
-    work->timeColor = 0;
-    work->timeSeconds = 0;
+    data->timeColor = 0;
+    data->timeSeconds = 0;
 }
 
-static void BattleRecordSelect_FreeTextWindows(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_FreeTextWindows(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u8 i;
 
     for (i = 0; i < TEXT_WINDOW_COUNT; i++) {
-        BmpWindow_Free(work->textWindows[i]);
+        BmpWindow_Free(data->textWindows[i]);
     }
 }
 
 // Counts the time limit down while the other player is choosing too. timeUp is set when it reaches 0; the number
 // stays for half a second more
-static void BattleRecordSelect_UpdateTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_UpdateTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u32 fps;
 
     if (GCTX_HIDGetUpdateRate() == 30) {
@@ -1049,75 +1050,75 @@ static void BattleRecordSelect_UpdateTimer(BattleRecordSelectParam *param, Battl
     } else {
         fps = 60;
     }
-    if (param->comm && !work->timerStopped) {
-        if (work->timer >= fps || work->timerEnd != 0) {
-            BattleRecordSelect_PrintTimer(param, work, work->timer / fps);
-            if (work->timer >= fps) {
-                work->timer--;
-                if (work->timer == fps - 1) {
-                    work->timeUp = TRUE;
+    if (param->comm && !data->timerStopped) {
+        if (data->timer >= fps || data->timerEnd != 0) {
+            BattleRecordSelect_PrintTimer(param, data, data->timer / fps);
+            if (data->timer >= fps) {
+                data->timer--;
+                if (data->timer == fps - 1) {
+                    data->timeUp = TRUE;
                 }
             } else {
-                work->timerEnd--;
-                if (work->timerEnd == 0) {
-                    BattleRecordSelect_StopTimer(param, work);
+                data->timerEnd--;
+                if (data->timerEnd == 0) {
+                    BattleRecordSelect_StopTimer(param, data);
                 }
             }
         }
     }
 }
 
-static void BattleRecordSelect_FlushTextWindows(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_FlushTextWindows(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u8 i;
 
     for (i = TEXT_WINDOW_TITLE; i <= TEXT_WINDOW_MODE; i++) {
-        if (!work->textPrinted[i] &&
-            !PrintQueue_IsBitmapPending(work->titleQueue, BmpWindow_GetBitmap(work->textWindows[i]))) {
-            BmpWindow_Transfer(work->textWindows[i]);
-            work->textPrinted[i] = TRUE;
+        if (!data->textPrinted[i] &&
+            !PrintQueue_IsBitmapPending(data->titleQueue, BmpWindow_GetBitmap(data->textWindows[i]))) {
+            BmpWindow_Transfer(data->textWindows[i]);
+            data->textPrinted[i] = TRUE;
         }
     }
-    if (!work->textPrinted[TEXT_WINDOW_TIME_LABEL] &&
-        !PrintQueue_IsBitmapPending(work->timeLabelQueue,
-                                    BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME_LABEL]))) {
-        BmpWindow_Transfer(work->textWindows[TEXT_WINDOW_TIME_LABEL]);
-        work->textPrinted[TEXT_WINDOW_TIME_LABEL] = TRUE;
+    if (!data->textPrinted[TEXT_WINDOW_TIME_LABEL] &&
+        !PrintQueue_IsBitmapPending(data->timeLabelQueue,
+                                    BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME_LABEL]))) {
+        BmpWindow_Transfer(data->textWindows[TEXT_WINDOW_TIME_LABEL]);
+        data->textPrinted[TEXT_WINDOW_TIME_LABEL] = TRUE;
     }
-    if (!work->textPrinted[TEXT_WINDOW_TIME] &&
-        !PrintQueue_IsBitmapPending(work->timeQueue, BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME]))) {
-        BmpWindow_Transfer(work->textWindows[TEXT_WINDOW_TIME]);
-        work->textPrinted[TEXT_WINDOW_TIME] = TRUE;
+    if (!data->textPrinted[TEXT_WINDOW_TIME] &&
+        !PrintQueue_IsBitmapPending(data->timeQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME]))) {
+        BmpWindow_Transfer(data->textWindows[TEXT_WINDOW_TIME]);
+        data->textPrinted[TEXT_WINDOW_TIME] = TRUE;
     }
 }
 
 // Prints "PREVIOUS RECORD" and the saved video's battle mode
-static void BattleRecordSelect_PrintPrevious(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleRecorderSelect_Text_PreviousRecord);
+static void BattleRecordSelect_PrintPrevious(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(data->msgData, BattleRecorderSelect_Text_PreviousRecord);
 
-    PrintQueue_PrintColor(work->titleQueue, BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TITLE]), 4, 1, str,
-                          work->font, COLOR_TEXT);
+    PrintQueue_PrintColor(data->titleQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TITLE]), 4, 1, str,
+                          data->font, COLOR_TEXT);
     GFL_StringBufFree(str);
-    work->textPrinted[TEXT_WINDOW_TITLE] = FALSE;
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, work->modeMessage);
-    PrintQueue_PrintColor(work->titleQueue, BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_MODE]), 4, 1, str,
-                          work->font, COLOR_TEXT);
+    data->textPrinted[TEXT_WINDOW_TITLE] = FALSE;
+    str = GFL_MessageDataLoadStringBufferNew(data->msgData, data->modeMessage);
+    PrintQueue_PrintColor(data->titleQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_MODE]), 4, 1, str,
+                          data->font, COLOR_TEXT);
     GFL_StringBufFree(str);
-    work->textPrinted[TEXT_WINDOW_MODE] = FALSE;
-    BattleRecordSelect_FlushTextWindows(param, work);
+    data->textPrinted[TEXT_WINDOW_MODE] = FALSE;
+    BattleRecordSelect_FlushTextWindows(param, data);
 }
 
-static void BattleRecordSelect_ClearPrevious(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_ClearPrevious(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u8 i;
 
     for (i = TEXT_WINDOW_TITLE; i <= TEXT_WINDOW_MODE; i++) {
-        PrintQueue_Clear(work->titleQueue);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[i]), 0);
-        BmpWindow_Transfer(work->textWindows[i]);
-        work->textPrinted[i] = TRUE;
+        PrintQueue_Clear(data->titleQueue);
+        GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[i]), 0);
+        BmpWindow_Transfer(data->textWindows[i]);
+        data->textPrinted[i] = TRUE;
     }
 }
 
-static void BattleRecordSelect_StartTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *work, u16 seconds) {
+static void BattleRecordSelect_StartTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *data, u16 seconds) {
     u32 fps;
 
     if (GCTX_HIDGetUpdateRate() == 30) {
@@ -1125,35 +1126,35 @@ static void BattleRecordSelect_StartTimer(BattleRecordSelectParam *param, Battle
     } else {
         fps = 60;
     }
-    work->timer = fps * (seconds + 1) - 1;
-    work->timerEnd = fps / 2;
-    work->timerStopped = FALSE;
-    work->timeUp = FALSE;
-    work->timeColor = 0;
-    work->timeSeconds = 0;
-    BattleRecordSelect_PrintTimer(param, work, seconds);
+    data->timer = fps * (seconds + 1) - 1;
+    data->timerEnd = fps / 2;
+    data->timerStopped = FALSE;
+    data->timeUp = FALSE;
+    data->timeColor = 0;
+    data->timeSeconds = 0;
+    BattleRecordSelect_PrintTimer(param, data, seconds);
 }
 
-static void BattleRecordSelect_StopTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    work->timer = 0;
-    work->timerEnd = 0;
-    PrintQueue_Clear(work->timeLabelQueue);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME_LABEL]), 0);
-    BmpWindow_Transfer(work->textWindows[TEXT_WINDOW_TIME_LABEL]);
-    work->textPrinted[TEXT_WINDOW_TIME_LABEL] = TRUE;
-    PrintQueue_Clear(work->timeQueue);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME]), 0);
-    BmpWindow_Transfer(work->textWindows[TEXT_WINDOW_TIME]);
-    work->textPrinted[TEXT_WINDOW_TIME] = TRUE;
-    if (work->clearBGOnStop) {
-        BattleRecordSelect_ClearBG(param, work);
+static void BattleRecordSelect_StopTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    data->timer = 0;
+    data->timerEnd = 0;
+    PrintQueue_Clear(data->timeLabelQueue);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME_LABEL]), 0);
+    BmpWindow_Transfer(data->textWindows[TEXT_WINDOW_TIME_LABEL]);
+    data->textPrinted[TEXT_WINDOW_TIME_LABEL] = TRUE;
+    PrintQueue_Clear(data->timeQueue);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME]), 0);
+    BmpWindow_Transfer(data->textWindows[TEXT_WINDOW_TIME]);
+    data->textPrinted[TEXT_WINDOW_TIME] = TRUE;
+    if (data->clearBGOnStop) {
+        BattleRecordSelect_ClearBG(param, data);
     }
-    work->timeColor = 0;
-    work->timeSeconds = 0;
+    data->timeColor = 0;
+    data->timeSeconds = 0;
 }
 
 // Prints the time limit, in another color for the last 10 seconds
-static void BattleRecordSelect_PrintTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *work, u16 seconds) {
+static void BattleRecordSelect_PrintTimer(BattleRecordSelectParam *param, BattleRecordSelectWork *data, u16 seconds) {
     u16 color;
     u32 colorType;
 
@@ -1167,86 +1168,86 @@ static void BattleRecordSelect_PrintTimer(BattleRecordSelectParam *param, Battle
         color = COLOR_TIME_LOW;
         colorType = 2;
     }
-    if (colorType != work->timeColor) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME_LABEL]), 0);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME]), 0);
-    } else if (seconds != work->timeSeconds) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME]), 0);
+    if (colorType != data->timeColor) {
+        GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME_LABEL]), 0);
+        GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME]), 0);
+    } else if (seconds != data->timeSeconds) {
+        GFL_BitmapFill(BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME]), 0);
     }
-    if (colorType != work->timeColor) {
+    if (colorType != data->timeColor) {
         StrBuf *str;
 
-        PrintQueue_Clear(work->timeLabelQueue);
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleRecorderSelect_Text_TimeLimit);
-        PrintQueue_PrintColor(work->timeLabelQueue, BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME_LABEL]), 4,
-                              1, str, work->font, color);
-        work->textPrinted[TEXT_WINDOW_TIME_LABEL] = FALSE;
+        PrintQueue_Clear(data->timeLabelQueue);
+        str = GFL_MessageDataLoadStringBufferNew(data->msgData, BattleRecorderSelect_Text_TimeLimit);
+        PrintQueue_PrintColor(data->timeLabelQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME_LABEL]), 4,
+                              1, str, data->font, color);
+        data->textPrinted[TEXT_WINDOW_TIME_LABEL] = FALSE;
         GFL_StringBufFree(str);
     }
-    if (colorType != work->timeColor || seconds != work->timeSeconds) {
-        WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, BattleRecorderSelect_Text_Empty_8);
-        StrBuf *str = GFL_StringBufCreate(8, work->heapId);
+    if (colorType != data->timeColor || seconds != data->timeSeconds) {
+        WordSet *wordSet = GFL_WordSetSystemCreateDefault(data->heapId);
+        StrBuf *format = GFL_MessageDataLoadStringBufferNew(data->msgData, BattleRecorderSelect_Text_Empty_8);
+        StrBuf *str = GFL_StringBufCreate(8, data->heapId);
 
-        PrintQueue_Clear(work->timeQueue);
+        PrintQueue_Clear(data->timeQueue);
         WordSetNumber(wordSet, 1, seconds, 2, 2, TRUE);
         GFL_WordSetFormatStringBuffer(wordSet, str, format);
-        PrintQueue_PrintColor(work->timeQueue, BmpWindow_GetBitmap(work->textWindows[TEXT_WINDOW_TIME]), 2, 2, str,
-                              work->font, color);
-        work->textPrinted[TEXT_WINDOW_TIME] = FALSE;
+        PrintQueue_PrintColor(data->timeQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME]), 2, 2, str,
+                              data->font, color);
+        data->textPrinted[TEXT_WINDOW_TIME] = FALSE;
         GFL_StringBufFree(str);
         GFL_StringBufFree(format);
         GFL_WordSetSystemFree(wordSet);
     }
-    work->timeColor = colorType;
-    work->timeSeconds = seconds;
-    BattleRecordSelect_FlushTextWindows(param, work);
+    data->timeColor = colorType;
+    data->timeSeconds = seconds;
+    BattleRecordSelect_FlushTextWindows(param, data);
 }
 
 // Creates the icons of the saved video's Pokémon: a row for each side, or two rows of three with two Trainers a side
-static void BattleRecordSelect_CreateIcons(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    CellActorUnit *unit = BattleRecordSelectGraphic_GetCellActorUnit(work->graphic);
+static void BattleRecordSelect_CreateIcons(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    CellActorUnit *unit = BattleRecordSelectGraphic_GetCellActorUnit(data->graphic);
     u8 side;
     u8 i;
 
     for (side = 0; side < SIDE_COUNT; side++) {
         for (i = 0; i < PARTY_SIZE; i++) {
-            work->icons[side][i].egg = FALSE;
-            work->icons[side][i].anim = 1;
+            data->icons[side][i].egg = FALSE;
+            data->icons[side][i].anim = 1;
         }
     }
     for (side = 0; side < SIDE_COUNT; side++) {
         for (i = 0; i < PARTY_SIZE; i++) {
-            if (work->oneTrainerPerSide) {
+            if (data->oneTrainerPerSide) {
                 if (side == 0) {
-                    work->icons[side][i].x = i * 24 + 100;
-                    work->icons[side][i].y = 64;
-                    work->icons[side][i].priority = PARTY_SIZE - i;
+                    data->icons[side][i].x = i * 24 + 100;
+                    data->icons[side][i].y = 64;
+                    data->icons[side][i].priority = PARTY_SIZE - i;
                 } else {
-                    work->icons[side][i].x = i * 24 + 36;
-                    work->icons[side][i].y = 112;
-                    work->icons[side][i].priority = PARTY_SIZE - i;
+                    data->icons[side][i].x = i * 24 + 36;
+                    data->icons[side][i].y = 112;
+                    data->icons[side][i].priority = PARTY_SIZE - i;
                 }
             } else {
                 if (side == 0) {
                     if (i < 3) {
-                        work->icons[side][i].x = i * 24 + 172;
-                        work->icons[side][i].y = 64;
-                        work->icons[side][i].priority = PARTY_SIZE - i;
+                        data->icons[side][i].x = i * 24 + 172;
+                        data->icons[side][i].y = 64;
+                        data->icons[side][i].priority = PARTY_SIZE - i;
                     } else {
-                        work->icons[side][i].x = (i - 3) * 24 + 172;
-                        work->icons[side][i].y = 88;
-                        work->icons[side][i].priority = PARTY_SIZE - i;
+                        data->icons[side][i].x = (i - 3) * 24 + 172;
+                        data->icons[side][i].y = 88;
+                        data->icons[side][i].priority = PARTY_SIZE - i;
                     }
                 } else {
                     if (i < 3) {
-                        work->icons[side][i].x = i * 24 + 36;
-                        work->icons[side][i].y = 88;
-                        work->icons[side][i].priority = PARTY_SIZE - i;
+                        data->icons[side][i].x = i * 24 + 36;
+                        data->icons[side][i].y = 88;
+                        data->icons[side][i].priority = PARTY_SIZE - i;
                     } else {
-                        work->icons[side][i].x = (i - 3) * 24 + 36;
-                        work->icons[side][i].y = 112;
-                        work->icons[side][i].priority = PARTY_SIZE - i;
+                        data->icons[side][i].x = (i - 3) * 24 + 36;
+                        data->icons[side][i].y = 112;
+                        data->icons[side][i].priority = PARTY_SIZE - i;
                     }
                 }
             }
@@ -1254,25 +1255,25 @@ static void BattleRecordSelect_CreateIcons(BattleRecordSelectParam *param, Battl
     }
     for (side = 0; side < SIDE_COUNT; side++) {
         for (i = 0; i < PARTY_SIZE; i++) {
-            if (work->icons[side][i].species != 0) {
-                work->icons[side][i].actor = BattleRecordSelect_CreateIcon(
-                    unit, work->heapId, CELL_ACTOR_VRAM_MAIN, 0, work->icons[side][i].species,
-                    work->icons[side][i].form, work->icons[side][i].sex, work->icons[side][i].egg,
-                    &work->icons[side][i].res, work->icons[side][i].x, work->icons[side][i].y,
-                    work->icons[side][i].anim, 1, work->icons[side][i].priority);
+            if (data->icons[side][i].species != 0) {
+                data->icons[side][i].actor = BattleRecordSelect_CreateIcon(
+                    unit, data->heapId, CELL_ACTOR_VRAM_MAIN, 0, data->icons[side][i].species,
+                    data->icons[side][i].form, data->icons[side][i].sex, data->icons[side][i].egg,
+                    &data->icons[side][i].res, data->icons[side][i].x, data->icons[side][i].y,
+                    data->icons[side][i].anim, 1, data->icons[side][i].priority);
             }
         }
     }
 }
 
-static void BattleRecordSelect_FreeIcons(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_FreeIcons(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u8 side;
     u8 i;
 
     for (side = 0; side < SIDE_COUNT; side++) {
         for (i = 0; i < PARTY_SIZE; i++) {
-            if (work->icons[side][i].species != 0) {
-                BattleRecordSelect_FreeIcon(&work->icons[side][i].res, work->icons[side][i].actor);
+            if (data->icons[side][i].species != 0) {
+                BattleRecordSelect_FreeIcon(&data->icons[side][i].res, data->icons[side][i].actor);
             }
         }
     }
@@ -1310,60 +1311,60 @@ static void BattleRecordSelect_FreeIcon(UIObjResource *res, CellActor *actor) {
 }
 
 // Sets the saved video's battle mode message and party layout from its mode
-static void BattleRecordSelect_SetMode(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    u8 mode = work->mode;
+static void BattleRecordSelect_SetMode(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    u8 mode = data->mode;
 
     if (mode >= NELEMS(sModes)) {
         mode = 0;
     }
-    work->modeMessage = sModes[mode].message;
+    data->modeMessage = sModes[mode].message;
     if (!sModes[mode].multi) {
-        work->oneTrainerPerSide = TRUE;
+        data->oneTrainerPerSide = TRUE;
     } else {
-        work->oneTrainerPerSide = FALSE;
+        data->oneTrainerPerSide = FALSE;
     }
 }
 
-static void BattleRecordSelect_LoadBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTL_REC_SEL, work->heapId);
+static void BattleRecordSelect_LoadBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_BTL_REC_SEL, data->heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 0x140, work->heapId);
-    work->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 1, 2, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 0x140, data->heapId);
+    data->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 1, 2, 0, FALSE, data->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void BattleRecordSelect_FreeBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    GFL_BGSystemFreeCharMemory(2, CHAR_POSITION(work->bgChars), CHAR_SIZE(work->bgChars));
+static void BattleRecordSelect_FreeBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    GFL_BGSystemFreeCharMemory(2, CHAR_POSITION(data->bgChars), CHAR_SIZE(data->bgChars));
 }
 
 // BG2's screens: the time limit's frame, and the frames of the saved video's parties
-static void BattleRecordSelect_ShowTimerBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 2, 2, CHAR_POSITION(work->bgChars), 0, FALSE,
-                                              work->heapId);
+static void BattleRecordSelect_ShowTimerBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 2, 2, CHAR_POSITION(data->bgChars), 0, FALSE,
+                                              data->heapId);
     GFL_BGSystemQueueScriptLoad(2);
     GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_Y, 0);
 }
 
-static void BattleRecordSelect_ShowPartiesBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 3, 2, CHAR_POSITION(work->bgChars), 0, FALSE,
-                                              work->heapId);
+static void BattleRecordSelect_ShowPartiesBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 3, 2, CHAR_POSITION(data->bgChars), 0, FALSE,
+                                              data->heapId);
     GFL_BGSystemQueueScriptLoad(2);
     GFL_BGSystemMoveBG(3, BG_MOVE_SET_Y, -8);
 }
 
-static void BattleRecordSelect_ShowMultiPartiesBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 4, 2, CHAR_POSITION(work->bgChars), 0, FALSE,
-                                              work->heapId);
+static void BattleRecordSelect_ShowMultiPartiesBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTL_REC_SEL, 4, 2, CHAR_POSITION(data->bgChars), 0, FALSE,
+                                              data->heapId);
     GFL_BGSystemQueueScriptLoad(2);
     GFL_BGSystemMoveBG(3, BG_MOVE_SET_Y, -8);
 }
 
-static void BattleRecordSelect_ClearBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_ClearBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     GFL_BGSystemFillScriptAsync(2, 0);
 }
 
 // The sub screen's background, in the player's color
-static void BattleRecordSelect_InitSubBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_InitSubBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u8 gender = getTrainerGender(GetGameDataPlayerInfo(param->gameData));
     int i;
     HeapID heapId;
@@ -1383,7 +1384,7 @@ static void BattleRecordSelect_InitSubBG(BattleRecordSelectParam *param, BattleR
         GFL_BGSystemSetBGEnabled(sBattleRecordSelectSubBGSetups[i].bg, sBattleRecordSelectSubBGSetups[i].enabled);
     }
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    heapId = work->heapId;
+    heapId = data->heapId;
     palette = 1;
     if (gender != 1) {
         palette = 0;
@@ -1396,7 +1397,7 @@ static void BattleRecordSelect_InitSubBG(BattleRecordSelectParam *param, BattleR
     GFL_BGSystemLoadScript(4);
 }
 
-static void BattleRecordSelect_FreeSubBG(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_FreeSubBG(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     int i;
 
     for (i = 0; i < NELEMS(sBattleRecordSelectSubBGSetups); i++) {
@@ -1407,91 +1408,91 @@ static void BattleRecordSelect_FreeSubBG(BattleRecordSelectParam *param, BattleR
 }
 
 // Loads an icon, which BattleRecordSelect_FreeDummyIcon frees once the palettes are copied for the fade
-static void BattleRecordSelect_CreateDummyIcon(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    CellActorUnit *unit = BattleRecordSelectGraphic_GetCellActorUnit(work->graphic);
+static void BattleRecordSelect_CreateDummyIcon(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    CellActorUnit *unit = BattleRecordSelectGraphic_GetCellActorUnit(data->graphic);
 
-    work->dummyActor = BattleRecordSelect_CreateIcon(unit, work->heapId, CELL_ACTOR_VRAM_MAIN, 0, 1, 0, 0, FALSE,
-                                                     &work->dummyResource, 0, 0, 0, 1, 1);
+    data->dummyActor = BattleRecordSelect_CreateIcon(unit, data->heapId, CELL_ACTOR_VRAM_MAIN, 0, 1, 0, 0, FALSE,
+                                                     &data->dummyResource, 0, 0, 0, 1, 1);
 }
 
-static void BattleRecordSelect_FreeDummyIcon(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    BattleRecordSelect_FreeIcon(&work->dummyResource, work->dummyActor);
+static void BattleRecordSelect_FreeDummyIcon(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    BattleRecordSelect_FreeIcon(&data->dummyResource, data->dummyActor);
 }
 
 // The fade of the main screen's BG and OBJ palettes, other than the last two of each
-static void BattleRecordSelect_InitPaletteFade(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    work->tcbManagerWork =
-        GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(2), TRUE, "btl_rec_sel.c", 2403);
-    work->tcbManager = GFL_TCBManagerCreate(2, work->tcbManagerWork);
-    work->fade = PaletteFade_Create(work->heapId);
-    PaletteFade_SetTransferAll(work->fade, TRUE);
-    PaletteFade_AllocBuffer(work->fade, 0, 14 * 0x20, work->heapId);
-    PaletteFade_AllocBuffer(work->fade, 2, 14 * 0x20, work->heapId);
-    PaletteFade_LoadFromVRAM(work->fade, 0, 0, 14 * 0x20);
-    PaletteFade_LoadFromVRAM(work->fade, 2, 0, 14 * 0x20);
-    work->fadeState = FADE_STATE_IN;
-    work->fadeRequest = FADE_REQUEST_NONE;
+static void BattleRecordSelect_InitPaletteFade(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    data->tcbManagerWork =
+        GFL_HeapAllocate(data->heapId, GFL_TCBManagerCalculationAllocSize(2), TRUE, "btl_rec_sel.c", 2403);
+    data->tcbManager = GFL_TCBManagerCreate(2, data->tcbManagerWork);
+    data->fade = PaletteFade_Create(data->heapId);
+    PaletteFade_SetTransferAll(data->fade, TRUE);
+    PaletteFade_AllocBuffer(data->fade, 0, 14 * 0x20, data->heapId);
+    PaletteFade_AllocBuffer(data->fade, 2, 14 * 0x20, data->heapId);
+    PaletteFade_LoadFromVRAM(data->fade, 0, 0, 14 * 0x20);
+    PaletteFade_LoadFromVRAM(data->fade, 2, 0, 14 * 0x20);
+    data->fadeState = FADE_STATE_IN;
+    data->fadeRequest = FADE_REQUEST_NONE;
 }
 
-static void BattleRecordSelect_FreePaletteFade(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
-    PaletteFade_FreeBuffer(work->fade, 0);
-    PaletteFade_FreeBuffer(work->fade, 2);
-    PaletteFade_Free(work->fade);
-    GFL_TCBManagerDelete(work->tcbManager);
-    GFL_HeapFree(work->tcbManagerWork);
+static void BattleRecordSelect_FreePaletteFade(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
+    PaletteFade_FreeBuffer(data->fade, 0);
+    PaletteFade_FreeBuffer(data->fade, 2);
+    PaletteFade_Free(data->fade);
+    GFL_TCBManagerDelete(data->tcbManager);
+    GFL_HeapFree(data->tcbManagerWork);
 }
 
-static void BattleRecordSelect_UpdatePaletteFade(BattleRecordSelectParam *param, BattleRecordSelectWork *work) {
+static void BattleRecordSelect_UpdatePaletteFade(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
     u16 mask;
     u8 i;
 
-    GFL_TCBManagerUpdate(work->tcbManager);
-    if (PaletteFade_GetActiveMask(work->fade) == 0) {
-        switch (work->fadeState) {
+    GFL_TCBManagerUpdate(data->tcbManager);
+    if (PaletteFade_GetActiveMask(data->fade) == 0) {
+        switch (data->fadeState) {
         case FADE_STATE_FADING_IN:
-            work->fadeState = FADE_STATE_IN;
+            data->fadeState = FADE_STATE_IN;
             break;
         case FADE_STATE_FADING_OUT:
-            work->fadeState = FADE_STATE_OUT;
+            data->fadeState = FADE_STATE_OUT;
             break;
         }
-        switch (work->fadeRequest) {
+        switch (data->fadeRequest) {
         case FADE_REQUEST_IN:
-            if (work->fadeState != FADE_STATE_FADING_IN) {
+            if (data->fadeState != FADE_STATE_FADING_IN) {
                 mask = 0;
                 for (i = 0; i < 14; i++) {
                     mask |= 1 << i;
                 }
-                PaletteFade_StartFade(work->fade, 1 << 0, mask, -2, 16, 0, GX_RGB(0, 0, 0), work->tcbManager);
+                PaletteFade_StartFade(data->fade, 1 << 0, mask, -2, 16, 0, GX_RGB(0, 0, 0), data->tcbManager);
                 mask = 0;
                 for (i = 0; i < 14; i++) {
                     mask |= 1 << i;
                 }
-                PaletteFade_StartFade(work->fade, 1 << 2, mask, -2, 16, 0, GX_RGB(0, 0, 0), work->tcbManager);
-                work->fadeState = FADE_STATE_FADING_IN;
-                work->fadeRequest = FADE_REQUEST_NONE;
+                PaletteFade_StartFade(data->fade, 1 << 2, mask, -2, 16, 0, GX_RGB(0, 0, 0), data->tcbManager);
+                data->fadeState = FADE_STATE_FADING_IN;
+                data->fadeRequest = FADE_REQUEST_NONE;
             }
             break;
         case FADE_REQUEST_OUT:
-            if (work->fadeState != FADE_STATE_FADING_OUT) {
+            if (data->fadeState != FADE_STATE_FADING_OUT) {
                 mask = 0;
                 for (i = 0; i < 14; i++) {
                     mask |= 1 << i;
                 }
-                PaletteFade_StartFade(work->fade, 1 << 0, mask, -2, 0, 16, GX_RGB(0, 0, 0), work->tcbManager);
+                PaletteFade_StartFade(data->fade, 1 << 0, mask, -2, 0, 16, GX_RGB(0, 0, 0), data->tcbManager);
                 mask = 0;
                 for (i = 0; i < 14; i++) {
                     mask |= 1 << i;
                 }
-                PaletteFade_StartFade(work->fade, 1 << 2, mask, -2, 0, 16, GX_RGB(0, 0, 0), work->tcbManager);
-                work->fadeState = FADE_STATE_FADING_OUT;
-                work->fadeRequest = FADE_REQUEST_NONE;
+                PaletteFade_StartFade(data->fade, 1 << 2, mask, -2, 0, 16, GX_RGB(0, 0, 0), data->tcbManager);
+                data->fadeState = FADE_STATE_FADING_OUT;
+                data->fadeRequest = FADE_REQUEST_NONE;
             }
             break;
         }
     }
 }
 
-static void BattleRecordSelect_TransferPaletteFade(BattleRecordSelectWork *work) {
-    PaletteFade_Transfer(work->fade);
+static void BattleRecordSelect_TransferPaletteFade(BattleRecordSelectWork *data) {
+    PaletteFade_Transfer(data->fade);
 }

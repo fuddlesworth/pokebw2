@@ -173,22 +173,22 @@ typedef struct {
 static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field *field, BOOL *scriptCalled,
                                                         BOOL *menuOpened);
 static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Field *field);
-static void FieldEventProvider_InitCheckData(FieldInteractWork *wk, GameSystem *gsys, Field *field);
+static void FieldEventProvider_InitCheckData(FieldInteractWork *work, GameSystem *gsys, Field *field);
 static void StopXtransceiverRinging(GameSystem *gsys, Field *field);
 static void GameData_UpdateGlobalStepCounter(GameData *gameData);
 static void GameData_UpdateUserStepCounter(GameData *gameData);
-static GameEvent *CheckReserveEventScriptCall(FieldInteractWork *wk);
-static GameEvent *CheckNoneDirectionTriggerScriptEvent(FieldInteractWork *wk);
-static GameEvent *CheckTriggerScriptEvent(FieldInteractWork *wk, u16 dir);
-static GameEvent *CheckMoveDirectionChangeTriggerScriptEvent(FieldInteractWork *wk);
-static GameEvent *CheckDirectionChangeTriggerScriptEvent(FieldInteractWork *wk);
-static GameEvent *CheckQuicksandEvent(FieldInteractWork *wk);
-static GameEvent *CheckPerStepEvents(FieldInteractWork *wk, Field *field, RailPosition *railPosition);
+static GameEvent *CheckReserveEventScriptCall(FieldInteractWork *work);
+static GameEvent *CheckNoneDirectionTriggerScriptEvent(FieldInteractWork *work);
+static GameEvent *CheckTriggerScriptEvent(FieldInteractWork *work, u16 dir);
+static GameEvent *CheckMoveDirectionChangeTriggerScriptEvent(FieldInteractWork *work);
+static GameEvent *CheckDirectionChangeTriggerScriptEvent(FieldInteractWork *work);
+static GameEvent *CheckQuicksandEvent(FieldInteractWork *work);
+static GameEvent *CheckPerStepEvents(FieldInteractWork *work, Field *field, RailPosition *railPosition);
 static u32 PokemonParty_UtilGetEggHatchSpeed(PokeParty *party);
 static void PokemonParty_UtilUpdateHatchSteps(PokeParty *party);
 static void GameData_UpdateEggCycles(GameData *gameData, PokeParty *party);
 static BOOL isEggReadyToHatch(PokeParty *party);
-static GameEvent *CheckEggHatchEvent(FieldInteractWork *wk, Field *field, GameSystem *gsys, GameData *gameData);
+static GameEvent *CheckEggHatchEvent(FieldInteractWork *work, Field *field, GameSystem *gsys, GameData *gameData);
 static void UpdatePerStepHappiness(GameData *gameData, Field *field);
 static GameEvent *UpdateAbyssalRuinsSteps(GameSystem *gsys, Field *field, u16 zoneId);
 static GameEvent *CheckRepelEvent(Field *field, GameSystem *gsys, GameData *gameData);
@@ -196,31 +196,31 @@ static void hollowSet(GameData *gameData);
 static GameEvent *CheckPhenomenonEvent(Field *field, GameSystem *gsys, GameData *gameData);
 static GameEvent *CheckPassPowerDepletedEvent(GameSystem *gsys);
 static GameEvent *CheckFunfestMissionEvent(GameSystem *gsys, Field *field);
-static GameEvent *CheckWarpMapChangeEvent(FieldInteractWork *wk, Field *field, VecFx32 *pos);
-static GameEvent *CheckExternalPushMoveEvents(FieldInteractWork *wk, Field *field);
-static GameEvent *CreateWarpMapChangeEvent(FieldInteractWork *wk, Field *field, u32 warpId, VecFx32 *pos);
-static void RememberOutboundWarp(FieldInteractWork *wk, u32 warpId, VecFx32 *pos);
-static u32 GetWarpForWalkIn(FieldInteractWork *wk, VecFx32 *pos);
-static void FieldInteractWork_CalculationPlayerFrontPosition(FieldInteractWork *wk, VecFx32 *out);
+static GameEvent *CheckWarpMapChangeEvent(FieldInteractWork *work, Field *field, VecFx32 *pos);
+static GameEvent *CheckExternalPushMoveEvents(FieldInteractWork *work, Field *field);
+static GameEvent *CreateWarpMapChangeEvent(FieldInteractWork *work, Field *field, u32 warpId, VecFx32 *pos);
+static void RememberOutboundWarp(FieldInteractWork *work, u32 warpId, VecFx32 *pos);
+static u32 GetWarpForWalkIn(FieldInteractWork *work, VecFx32 *pos);
+static void FieldInteractWork_CalculationPlayerFrontPosition(FieldInteractWork *work, VecFx32 *out);
 static BOOL IsStepOnWarp(ZoneWarp *warp);
 static BOOL CheckWarpDirectionMatch2(const ZoneWarp *warp, u16 dir);
-static GameEvent *CheckWallWarpEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field);
-static GameEvent *CheckAutoTileEvents(FieldInteractWork *wk, GameSystem *gsys, Field *field);
-static GameEvent *CheckRailWarpMapChangeEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field);
-static GameEvent *CheckRailWallWarpEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field, RailPosition *front);
-static GameEvent *CheckCallRandomEncounter(FieldInteractWork *wk, GameSystem *gsys, Field *field);
-static GameEvent *CheckRailDiveEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field);
-static void RememberOutboundWarpRail(FieldInteractWork *wk, u32 warpId, RailPosition *pos);
-static GameEvent *CreateWarpMapChangeEventRail(FieldInteractWork *wk, Field *field, u32 warpId, RailPosition *pos);
-static BOOL CanMoveOnRail(FieldPlayer *player, FieldInteractWork *wk);
+static GameEvent *CheckWallWarpEvent(FieldInteractWork *work, GameSystem *gsys, Field *field);
+static GameEvent *CheckAutoTileEvents(FieldInteractWork *work, GameSystem *gsys, Field *field);
+static GameEvent *CheckRailWarpMapChangeEvent(FieldInteractWork *work, GameSystem *gsys, Field *field);
+static GameEvent *CheckRailWallWarpEvent(FieldInteractWork *work, GameSystem *gsys, Field *field, RailPosition *front);
+static GameEvent *CheckCallRandomEncounter(FieldInteractWork *work, GameSystem *gsys, Field *field);
+static GameEvent *CheckRailDiveEvent(FieldInteractWork *work, GameSystem *gsys, Field *field);
+static void RememberOutboundWarpRail(FieldInteractWork *work, u32 warpId, RailPosition *pos);
+static GameEvent *CreateWarpMapChangeEventRail(FieldInteractWork *work, Field *field, u32 warpId, RailPosition *pos);
+static BOOL CanMoveOnRail(FieldPlayer *player, FieldInteractWork *work);
 static GameEventReturnCode EventSurfExit_Callback(GameEvent *event, u32 *state, void *data);
-static GameEvent *EventSurfExit_Create(FieldInteractWork *wk, GameSystem *gsys, Field *field, u16 dir, BOOL overEdge);
-static GameEvent *CheckSurfExitEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field);
-static FieldActor *FindActorForInteraction(FieldInteractWork *wk, Field *field);
-static FieldActor *FindActorForInteractionRail(FieldInteractWork *wk, Field *field);
-static u16 CheckFieldEnvInteraction(FieldInteractWork *wk, Field *field);
+static GameEvent *EventSurfExit_Create(FieldInteractWork *work, GameSystem *gsys, Field *field, u16 dir, BOOL overEdge);
+static GameEvent *CheckSurfExitEvent(FieldInteractWork *work, GameSystem *gsys, Field *field);
+static FieldActor *FindActorForInteraction(FieldInteractWork *work, Field *field);
+static FieldActor *FindActorForInteractionRail(FieldInteractWork *work, Field *field);
+static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field);
 static u32 GameData_FindPartyPkmByMove(GameData *gameData, u16 move);
-static BOOL IsSurfExitPathClear(FieldInteractWork *wk, Field *field, int steps);
+static BOOL IsSurfExitPathClear(FieldInteractWork *work, Field *field, int steps);
 
 static const SpecialTileScript SPECIAL_TILE_SCRIPTS[] = {
     { MapTile_IsPC, DIR_UP, SCRID_PC },
@@ -240,18 +240,18 @@ static const SpecialTileScript SPECIAL_TILE_SCRIPTS[] = {
 
 static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field *field, BOOL *scriptCalled,
                                                         BOOL *menuOpened) {
-    FieldInteractWork wk;
+    FieldInteractWork work;
     GameEvent *event;
 
     *scriptCalled = FALSE;
     *menuOpened = FALSE;
-    FieldEventProvider_InitCheckData(&wk, gsys, field);
-    event = CheckReserveEventScriptCall(&wk);
+    FieldEventProvider_InitCheckData(&work, gsys, field);
+    event = CheckReserveEventScriptCall(&work);
     if (event != NULL) {
         *scriptCalled = TRUE;
         return event;
     }
-    event = PleasureBoat_Update(gsys, *GameData_GetPleasureBoatPtr(wk.gameData));
+    event = PleasureBoat_Update(gsys, *GameData_GetPleasureBoatPtr(work.gameData));
     if (event != NULL) {
         return event;
     }
@@ -266,141 +266,141 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
         *scriptCalled = TRUE;
         return event;
     }
-    if (wk.walking) {
-        EncounterSystem_Update(Field_GetEncounterSystem(field), wk.stepped, wk.verticalOnly);
+    if (work.walking) {
+        EncounterSystem_Update(Field_GetEncounterSystem(field), work.stepped, work.verticalOnly);
     }
-    if (wk.stepped) {
-        GameData_UpdateGlobalStepCounter(wk.gameData);
+    if (work.stepped) {
+        GameData_UpdateGlobalStepCounter(work.gameData);
     }
-    if (wk.stepped) {
-        GameData_UpdateUserStepCounter(wk.gameData);
+    if (work.stepped) {
+        GameData_UpdateUserStepCounter(work.gameData);
     }
-    if (wk.stepped) {
-        event = CheckNoneDirectionTriggerScriptEvent(&wk);
+    if (work.stepped) {
+        event = CheckNoneDirectionTriggerScriptEvent(&work);
         if (event != NULL) {
             *scriptCalled = TRUE;
             return event;
         }
-        event = CheckWarpMapChangeEvent(&wk, field, wk.pos);
+        event = CheckWarpMapChangeEvent(&work, field, work.pos);
         if (event != NULL) {
             return event;
         }
-        event = CheckExternalPushMoveEvents(&wk, field);
+        event = CheckExternalPushMoveEvents(&work, field);
         if (event != NULL) {
             return event;
         }
     }
-    event = CheckPerStepEvents(&wk, field, NULL);
+    event = CheckPerStepEvents(&work, field, NULL);
     if (event != NULL) {
         return event;
     }
-    if (wk.walking) {
-        event = CheckMoveDirectionChangeTriggerScriptEvent(&wk);
+    if (work.walking) {
+        event = CheckMoveDirectionChangeTriggerScriptEvent(&work);
         if (event != NULL) {
             return event;
         }
     }
-    event = CheckDirectionChangeTriggerScriptEvent(&wk);
+    event = CheckDirectionChangeTriggerScriptEvent(&work);
     if (event != NULL) {
         return event;
     }
-    event = CheckCallRandomEncounter(&wk, gsys, field);
+    event = CheckCallRandomEncounter(&work, gsys, field);
     if (event != NULL) {
         return event;
     }
     {
         u32 contactFlags = 0;
 
-        if (EventWork_FlagGet(GameData_GetEventWork(wk.gameData), EVENT_FLAG_0x0964) == TRUE) {
+        if (EventWork_FlagGet(GameData_GetEventWork(work.gameData), EVENT_FLAG_0x0964) == TRUE) {
             contactFlags |= OBJ_CONTACT_STRENGTH;
         }
-        event = FieldPlayer_CheckObjContactEvent(wk.player, wk.pressed, wk.held, contactFlags);
+        event = FieldPlayer_CheckObjContactEvent(work.player, work.pressed, work.held, contactFlags);
         if (event != NULL) {
             return event;
         }
     }
-    if (wk.aPressed) {
-        u16 faceDirection = FieldPlayer_GetFaceDirection(wk.player);
+    if (work.aPressed) {
+        u16 faceDirection = FieldPlayer_GetFaceDirection(work.player);
         VecFx32 pos;
         FieldActor *actor;
         u16 diveZoneId;
         u16 scrId;
 
-        FieldPlayer_GetWPosition(wk.player, &pos);
+        FieldPlayer_GetWPosition(work.player, &pos);
         ExpandVecInGridDirection(faceDirection, &pos, GRID_SIZE);
-        actor = FindActorForInteraction(&wk, field);
+        actor = FindActorForInteraction(&work, field);
         if (actor != NULL) {
             u32 actorScriptId = FieldActor_GetSCRID(actor);
 
             if (FieldScript_CheckSCRID(actorScriptId) == TRUE) {
-                FieldActor *playerActor = FieldPlayer_GetActor(wk.player);
+                FieldActor *playerActor = FieldPlayer_GetActor(work.player);
 
-                FieldPlayer_ForceBrake(wk.player);
+                FieldPlayer_ForceBrake(work.player);
                 *scriptCalled = TRUE;
-                return CreatePlayerXActorScriptCall(gsys, field, actorScriptId, playerActor, actor, wk.heapId);
+                return CreatePlayerXActorScriptCall(gsys, field, actorScriptId, playerActor, actor, work.heapId);
             }
         }
-        scrId = CheckProxyEntityEventGrid(wk.eventData, GameData_GetEventWork(wk.gameData), &pos, faceDirection);
+        scrId = CheckProxyEntityEventGrid(work.eventData, GameData_GetEventWork(work.gameData), &pos, faceDirection);
         if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, wk.heapId);
+            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
         }
-        scrId = CheckFieldEnvInteraction(&wk, field);
+        scrId = CheckFieldEnvInteraction(&work, field);
         if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, wk.heapId);
+            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
         }
         if (GetAbyssalRuinsDiveZoneID(field, &diveZoneId) == TRUE) {
-            return EventScriptCall_Create(gsys, SCRID_DIVE, NULL, wk.heapId);
+            return EventScriptCall_Create(gsys, SCRID_DIVE, NULL, work.heapId);
         }
-        if (IsZoneAbyssalRuinsInside(wk.zoneId)) {
-            scrId = GetSCRIDOfCollidingTriggerAtLocation(wk.eventData, GameData_GetEventWork(wk.gameData), &pos);
+        if (IsZoneAbyssalRuinsInside(work.zoneId)) {
+            scrId = GetSCRIDOfCollidingTriggerAtLocation(work.eventData, GameData_GetEventWork(work.gameData), &pos);
             if (scrId != SCRID_NONE) {
-                return EventScriptCall_Create(gsys, scrId, NULL, wk.heapId);
+                return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
             }
         }
     }
-    if (wk.observeStatus == PLAYER_OBSERVE_END || wk.observeStatus == PLAYER_OBSERVE_NONE) {
-        event = CheckSurfExitEvent(&wk, gsys, field);
+    if (work.observeStatus == PLAYER_OBSERVE_END || work.observeStatus == PLAYER_OBSERVE_NONE) {
+        event = CheckSurfExitEvent(&work, gsys, field);
         if (event != NULL) {
             return event;
         }
     }
-    if (wk.directionHeld) {
-        event = CheckWallWarpEvent(&wk, gsys, field);
+    if (work.directionHeld) {
+        event = CheckWallWarpEvent(&work, gsys, field);
         if (event != NULL) {
             return event;
         }
-        event = CheckAutoTileEvents(&wk, gsys, field);
+        event = CheckAutoTileEvents(&work, gsys, field);
         if (event != NULL) {
             return event;
         }
     }
-    if (wk.yPressed && !IsZoneBlackTowerOrWhiteTreehollow(wk.zoneId) && GFL_WipeIsFinished()) {
+    if (work.yPressed && !IsZoneBlackTowerOrWhiteTreehollow(work.zoneId) && GFL_WipeIsFinished()) {
         FieldSubscreen *subscreen = Field_GetSubscreen(field);
 
         if (IsExistAnyYShortcut(gsys) && FieldSubscreen_IsReady(subscreen)) {
-            event = CallYButtonShortcutMenu(gsys, field, wk.heapId);
+            event = CallYButtonShortcutMenu(gsys, field, work.heapId);
             if (event != NULL) {
                 return event;
             }
         }
     }
-    if (GSYS_IsNetErrorPending(gsys) == TRUE && GFL_WipeIsFinished() && wk.canActor) {
+    if (GSYS_IsNetErrorPending(gsys) == TRUE && GFL_WipeIsFinished() && work.canActor) {
         return EventCommError_Create(gsys, field);
     }
-    if (wk.xPressed && GFL_WipeIsFinished()) {
+    if (work.xPressed && GFL_WipeIsFinished()) {
         if (FieldSubscreen_GetScreenID(Field_GetSubscreen(field)) == FIELD_SUBSCREEN_ID_DOWSING) {
             return NULL;
         }
         *menuOpened = TRUE;
-        return EventFieldMenu_Create(gsys, field, wk.heapId);
+        return EventFieldMenu_Create(gsys, field, work.heapId);
     }
     if (GFL_WipeIsFinished()) {
-        event = FieldSubscreen_CheckGameEvents(Field_GetSubscreen(field), wk.idle);
+        event = FieldSubscreen_CheckGameEvents(Field_GetSubscreen(field), work.idle);
         if (event != NULL) {
             return event;
         }
     }
-    if (wk.idle && GFL_WipeIsFinished()) {
+    if (work.idle && GFL_WipeIsFinished()) {
         event = CheckFunfestMissionEvent(gsys, field);
         if (event != NULL) {
             return event;
@@ -410,7 +410,7 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
             return event;
         }
     }
-    event = CheckEntralinkForestFirstWarpEvent(field, gsys, wk.player);
+    event = CheckEntralinkForestFirstWarpEvent(field, gsys, work.player);
     if (event != NULL) {
         return event;
     }
@@ -446,12 +446,12 @@ GameEvent *FieldEventProvider_Grid(GameSystem *gsys, void *data) {
 
 GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
     Field *field = data;
-    FieldInteractWork wk;
+    FieldInteractWork work;
     GameCommSys *commSystem = GSYS_GetGameCommSystem(gsys);
     UnionSystem *unisys = GameCommSystem_GetWork(commSystem);
     GameEvent *event;
 
-    FieldEventProvider_InitCheckData(&wk, gsys, field);
+    FieldEventProvider_InitCheckData(&work, gsys, field);
     if (unisys == NULL) {
         if (GFL_NetErrCheck()) {
             if (GFL_WipeIsFinished()) {
@@ -467,8 +467,8 @@ GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
         }
         return NULL;
     }
-    if (wk.stepped) {
-        event = CheckTriggerScriptEvent(&wk, PLAYER_DIRECTION_NONE);
+    if (work.stepped) {
+        event = CheckTriggerScriptEvent(&work, PLAYER_DIRECTION_NONE);
         if (event != NULL) {
             return event;
         }
@@ -477,24 +477,24 @@ GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
     if (event != NULL) {
         return event;
     }
-    if (wk.aPressed) {
+    if (work.aPressed) {
         event = UnionOneself_ReturnFalse(gsys, field);
         if (event != NULL) {
             return event;
         }
     }
-    if (wk.aPressed && UnionMain_IsIdle(gsys) == TRUE) {
-        FieldActor *actor = FindActorForInteraction(&wk, field);
+    if (work.aPressed && UnionMain_IsIdle(gsys) == TRUE) {
+        FieldActor *actor = FindActorForInteraction(&work, field);
 
         if (actor != NULL) {
             u32 scrId = FieldActor_GetSCRID(actor);
 
             if (FieldScript_CheckSCRID(scrId) == TRUE) {
-                FieldActor *playerActor = FieldPlayer_GetActor(wk.player);
+                FieldActor *playerActor = FieldPlayer_GetActor(work.player);
 
                 if (!UnionActor_IsId(GetActorUID(actor))) {
-                    FieldPlayer_ForceBrake(wk.player);
-                    return CreatePlayerXActorScriptCall(gsys, field, scrId, playerActor, actor, wk.heapId);
+                    FieldPlayer_ForceBrake(work.player);
+                    return CreatePlayerXActorScriptCall(gsys, field, scrId, playerActor, actor, work.heapId);
                 }
             }
         }
@@ -505,8 +505,8 @@ GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
     if (UnionMain_IsIdle(gsys) == FALSE) {
         return NULL;
     }
-    if (wk.xPressed && GFL_WipeIsFinished()) {
-        return EventFieldMenu_CreateUnionRoom(gsys, field, wk.heapId);
+    if (work.xPressed && GFL_WipeIsFinished()) {
+        return EventFieldMenu_CreateUnionRoom(gsys, field, work.heapId);
     }
     return NULL;
 }
@@ -529,48 +529,48 @@ GameEvent *FieldEventProvider_NoGrid(GameSystem *gsys, void *data) {
 }
 
 static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Field *field) {
-    FieldInteractWork wk;
+    FieldInteractWork work;
     RailPosition frontPosition;
     RailPosition stepPosition;
     RailPosition proxyPosition;
     GameEvent *event;
     FieldActor *actor;
 
-    FieldEventProvider_InitCheckData(&wk, gsys, field);
-    actor = FieldPlayer_GetActor(wk.player);
+    FieldEventProvider_InitCheckData(&work, gsys, field);
+    actor = FieldPlayer_GetActor(work.player);
     RailActor_GetFrontLocation(actor, &frontPosition);
-    event = CheckReserveEventScriptCall(&wk);
+    event = CheckReserveEventScriptCall(&work);
     if (event != NULL) {
         return event;
     }
-    if (wk.stepped) {
-        GameData_UpdateGlobalStepCounter(wk.gameData);
+    if (work.stepped) {
+        GameData_UpdateGlobalStepCounter(work.gameData);
     }
-    if (wk.stepped) {
-        FieldActor *stepActor = FieldPlayer_GetActor(wk.player);
-        EventWork *eventWork = GameData_GetEventWork(wk.gameData);
+    if (work.stepped) {
+        FieldActor *stepActor = FieldPlayer_GetActor(work.player);
+        EventWork *eventWork = GameData_GetEventWork(work.gameData);
         u16 scrId;
 
         GetActorRailPosition(stepActor, &stepPosition);
-        scrId = GetTriggerSCRIDAtPositionRail(wk.eventData, eventWork, &stepPosition);
+        scrId = GetTriggerSCRIDAtPositionRail(work.eventData, eventWork, &stepPosition);
         if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, wk.heapId);
+            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
         }
-        event = CheckRailWarpMapChangeEvent(&wk, gsys, field);
+        event = CheckRailWarpMapChangeEvent(&work, gsys, field);
         if (event != NULL) {
             return event;
         }
-        event = CheckPerStepEvents(&wk, field, &stepPosition);
+        event = CheckPerStepEvents(&work, field, &stepPosition);
         if (event != NULL) {
             return event;
         }
     }
-    event = CheckCallRandomEncounter(&wk, gsys, field);
+    event = CheckCallRandomEncounter(&work, gsys, field);
     if (event != NULL) {
         return event;
     }
-    if (wk.aPressed) {
-        FieldActor *found = FindActorForInteractionRail(&wk, field);
+    if (work.aPressed) {
+        FieldActor *found = FindActorForInteractionRail(&work, field);
         EventWork *eventWork;
         u16 faceDirection;
         u16 scrId;
@@ -579,56 +579,56 @@ static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Fiel
             u32 foundScriptId = FieldActor_GetSCRID(found);
 
             if (FieldScript_CheckSCRID(foundScriptId) == TRUE) {
-                FieldActor *playerActor = FieldPlayer_GetActor(wk.player);
+                FieldActor *playerActor = FieldPlayer_GetActor(work.player);
 
-                FieldPlayer_ForceBrake(wk.player);
-                return CreatePlayerXActorScriptCall(gsys, field, foundScriptId, playerActor, found, wk.heapId);
+                FieldPlayer_ForceBrake(work.player);
+                return CreatePlayerXActorScriptCall(gsys, field, foundScriptId, playerActor, found, work.heapId);
             }
         }
-        eventWork = GameData_GetEventWork(wk.gameData);
+        eventWork = GameData_GetEventWork(work.gameData);
         faceDirection = GetActorFaceDirection(actor);
         proxyPosition = frontPosition;
-        scrId = CheckProxyEntityEventRail(wk.eventData, eventWork, &proxyPosition, faceDirection);
+        scrId = CheckProxyEntityEventRail(work.eventData, eventWork, &proxyPosition, faceDirection);
         if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, wk.heapId);
+            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
         }
     }
-    if (wk.directionHeld) {
-        if (!CanMoveOnRail(Field_GetPlayer(field), &wk)) {
-            event = CheckRailWallWarpEvent(&wk, gsys, field, &frontPosition);
+    if (work.directionHeld) {
+        if (!CanMoveOnRail(Field_GetPlayer(field), &work)) {
+            event = CheckRailWallWarpEvent(&work, gsys, field, &frontPosition);
             if (event != NULL) {
                 return event;
             }
         }
     }
-    event = CheckRailDiveEvent(&wk, gsys, field);
+    event = CheckRailDiveEvent(&work, gsys, field);
     if (event != NULL) {
         return event;
     }
-    if (wk.yPressed && GFL_WipeIsFinished()) {
+    if (work.yPressed && GFL_WipeIsFinished()) {
         FieldSubscreen *subscreen = Field_GetSubscreen(field);
 
         if (IsExistAnyYShortcut(gsys) && FieldSubscreen_IsReady(subscreen)) {
-            event = CallYButtonShortcutMenu(gsys, field, wk.heapId);
+            event = CallYButtonShortcutMenu(gsys, field, work.heapId);
             if (event != NULL) {
                 return event;
             }
         }
     }
-    if (GSYS_IsNetErrorPending(gsys) == TRUE && GFL_WipeIsFinished() && wk.canActor) {
+    if (GSYS_IsNetErrorPending(gsys) == TRUE && GFL_WipeIsFinished() && work.canActor) {
         return EventCommError_Create(gsys, field);
     }
-    if (wk.xPressed && GFL_WipeIsFinished()) {
+    if (work.xPressed && GFL_WipeIsFinished()) {
         if (FieldSubscreen_GetScreenID(Field_GetSubscreen(field)) == FIELD_SUBSCREEN_ID_DOWSING) {
             return NULL;
         }
-        return EventFieldMenu_Create(gsys, field, wk.heapId);
+        return EventFieldMenu_Create(gsys, field, work.heapId);
     }
-    event = FieldSubscreen_CheckGameEvents(Field_GetSubscreen(field), wk.idle && GFL_WipeIsFinished());
+    event = FieldSubscreen_CheckGameEvents(Field_GetSubscreen(field), work.idle && GFL_WipeIsFinished());
     if (event != NULL) {
         return event;
     }
-    if (wk.idle && GFL_WipeIsFinished()) {
+    if (work.idle && GFL_WipeIsFinished()) {
         event = CheckFunfestMissionEvent(gsys, field);
         if (event != NULL) {
             return event;
@@ -648,66 +648,66 @@ GameEvent *FieldEventProvider_Hybrid(GameSystem *gsys, void *data) {
     return FieldEventProvider_NoGrid(gsys, data);
 }
 
-static void FieldEventProvider_InitCheckData(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static void FieldEventProvider_InitCheckData(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     FieldActor *actor;
 
-    MI_CpuFill8(wk, 0, sizeof(FieldInteractWork));
-    wk->heapId = Field_GetHeapID(field);
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->eventData = GameData_GetEventData(wk->gameData);
-    wk->zoneId = Field_GetPlayerStateZoneID(field);
-    wk->pressed = GCTX_HIDGetPressedKeys();
-    wk->held = GCTX_HIDGetHeldKeys();
-    wk->moveDirection = FieldPlayer_GetMoveDirectionByKey(Field_GetPlayer(field), wk->held);
-    wk->field = field;
-    wk->player = Field_GetPlayer(field);
-    FieldPlayer_UpdateActionStatusObserver(wk->player);
-    wk->moveStatus = FieldPlayer_GetMoveStatus(wk->player);
-    wk->observeStatus = FieldPlayer_GetMoveObserveStatus(wk->player);
-    actor = FieldPlayer_GetActor(wk->player);
-    wk->faceDirection = GetActorFaceDirection(actor);
-    wk->pos = GetMModelWPositionPtr(actor);
-    wk->reserveScript = FieldStatus_GetReserveScript(GameData_GetFieldStatus(wk->gameData));
-    wk->tileType = FieldPlayer_GetTileTypeUnder(wk->player);
-    if (wk->observeStatus == PLAYER_OBSERVE_END || wk->observeStatus == PLAYER_OBSERVE_NONE) {
-        wk->canActor = TRUE;
-        wk->aPressed = (wk->pressed & PAD_BUTTON_A) != 0;
-        wk->xPressed = (wk->pressed & PAD_BUTTON_X) != 0;
-        wk->yPressed = (wk->pressed & PAD_BUTTON_Y) != 0;
+    MI_CpuFill8(work, 0, sizeof(FieldInteractWork));
+    work->heapId = Field_GetHeapID(field);
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->eventData = GameData_GetEventData(work->gameData);
+    work->zoneId = Field_GetPlayerStateZoneID(field);
+    work->pressed = GCTX_HIDGetPressedKeys();
+    work->held = GCTX_HIDGetHeldKeys();
+    work->moveDirection = FieldPlayer_GetMoveDirectionByKey(Field_GetPlayer(field), work->held);
+    work->field = field;
+    work->player = Field_GetPlayer(field);
+    FieldPlayer_UpdateActionStatusObserver(work->player);
+    work->moveStatus = FieldPlayer_GetMoveStatus(work->player);
+    work->observeStatus = FieldPlayer_GetMoveObserveStatus(work->player);
+    actor = FieldPlayer_GetActor(work->player);
+    work->faceDirection = GetActorFaceDirection(actor);
+    work->pos = GetMModelWPositionPtr(actor);
+    work->reserveScript = FieldStatus_GetReserveScript(GameData_GetFieldStatus(work->gameData));
+    work->tileType = FieldPlayer_GetTileTypeUnder(work->player);
+    if (work->observeStatus == PLAYER_OBSERVE_END || work->observeStatus == PLAYER_OBSERVE_NONE) {
+        work->canActor = TRUE;
+        work->aPressed = (work->pressed & PAD_BUTTON_A) != 0;
+        work->xPressed = (work->pressed & PAD_BUTTON_X) != 0;
+        work->yPressed = (work->pressed & PAD_BUTTON_Y) != 0;
         {
             u8 count = 0;
 
-            count += wk->aPressed;
-            count += wk->xPressed;
-            count += wk->yPressed;
+            count += work->aPressed;
+            count += work->xPressed;
+            count += work->yPressed;
             if (count == 0) {
-                wk->idle = TRUE;
+                work->idle = TRUE;
             }
         }
     }
-    wk->stepped = FALSE;
-    wk->verticalOnly = FALSE;
-    wk->stepStarted = FALSE;
-    if (wk->moveStatus == PLAYER_MOVE_STATUS_MOVE) {
-        wk->stepped = wk->observeStatus == PLAYER_OBSERVE_END;
-        wk->stepStarted = wk->observeStatus == PLAYER_OBSERVE_START;
+    work->stepped = FALSE;
+    work->verticalOnly = FALSE;
+    work->stepStarted = FALSE;
+    if (work->moveStatus == PLAYER_MOVE_STATUS_MOVE) {
+        work->stepped = work->observeStatus == PLAYER_OBSERVE_END;
+        work->stepStarted = work->observeStatus == PLAYER_OBSERVE_START;
     }
-    if (FieldPlayer_GetVerticalMoveOnlyFlag(wk->player)) {
-        wk->verticalOnly = TRUE;
+    if (FieldPlayer_GetVerticalMoveOnlyFlag(work->player)) {
+        work->verticalOnly = TRUE;
     }
-    wk->walking = wk->observeStatus == PLAYER_OBSERVE_END;
-    wk->turning = FALSE;
-    if (wk->observeStatus != PLAYER_OBSERVE_END && wk->moveStatus == PLAYER_MOVE_STATUS_TURN) {
-        wk->turning = TRUE;
+    work->walking = work->observeStatus == PLAYER_OBSERVE_END;
+    work->turning = FALSE;
+    if (work->observeStatus != PLAYER_OBSERVE_END && work->moveStatus == PLAYER_MOVE_STATUS_TURN) {
+        work->turning = TRUE;
     }
-    if ((wk->faceDirection == DIR_UP && (wk->held & PAD_KEY_UP)) ||
-        (wk->faceDirection == DIR_DOWN && (wk->held & PAD_KEY_DOWN)) ||
-        (wk->faceDirection == DIR_LEFT && (wk->held & PAD_KEY_LEFT)) ||
-        (wk->faceDirection == DIR_RIGHT && (wk->held & PAD_KEY_RIGHT))) {
-        wk->directionHeld = TRUE;
+    if ((work->faceDirection == DIR_UP && (work->held & PAD_KEY_UP)) ||
+        (work->faceDirection == DIR_DOWN && (work->held & PAD_KEY_DOWN)) ||
+        (work->faceDirection == DIR_LEFT && (work->held & PAD_KEY_LEFT)) ||
+        (work->faceDirection == DIR_RIGHT && (work->held & PAD_KEY_RIGHT))) {
+        work->directionHeld = TRUE;
     } else {
-        wk->directionHeld = FALSE;
+        work->directionHeld = FALSE;
     }
 }
 
@@ -742,78 +742,78 @@ static void GameData_UpdateUserStepCounter(GameData *gameData) {
     }
 }
 
-static GameEvent *CheckReserveEventScriptCall(FieldInteractWork *wk) {
+static GameEvent *CheckReserveEventScriptCall(FieldInteractWork *work) {
     GameEvent *event;
 
-    if (wk->reserveScript != 0) {
-        FieldStatus_ReserveScript(GameData_GetFieldStatus(wk->gameData), 0);
-        return EventScriptCall_Create(wk->gsys, wk->reserveScript, NULL, wk->heapId);
+    if (work->reserveScript != 0) {
+        FieldStatus_ReserveScript(GameData_GetFieldStatus(work->gameData), 0);
+        return EventScriptCall_Create(work->gsys, work->reserveScript, NULL, work->heapId);
     }
-    event = FieldScript_CheckSceneChangeEvent(wk->gsys, wk->heapId);
+    event = FieldScript_CheckSceneChangeEvent(work->gsys, work->heapId);
     if (event != NULL) {
         return event;
     }
     return NULL;
 }
 
-static GameEvent *CheckNoneDirectionTriggerScriptEvent(FieldInteractWork *wk) {
-    GameEvent *event = CheckQuicksandEvent(wk);
+static GameEvent *CheckNoneDirectionTriggerScriptEvent(FieldInteractWork *work) {
+    GameEvent *event = CheckQuicksandEvent(work);
 
     if (event == NULL) {
-        event = CheckTriggerScriptEvent(wk, PLAYER_DIRECTION_NONE);
+        event = CheckTriggerScriptEvent(work, PLAYER_DIRECTION_NONE);
     }
     return event;
 }
 
-static GameEvent *CheckTriggerScriptEvent(FieldInteractWork *wk, u16 dir) {
+static GameEvent *CheckTriggerScriptEvent(FieldInteractWork *work, u16 dir) {
     VecFx32 pos;
-    Field *field = GSYS_GetField(wk->gsys);
-    EventWork *eventWork = GameData_GetEventWork(wk->gameData);
+    Field *field = GSYS_GetField(work->gsys);
+    EventWork *eventWork = GameData_GetEventWork(work->gameData);
     u16 scrId;
 
-    FieldPlayer_GetWPosition(wk->player, &pos);
+    FieldPlayer_GetWPosition(work->player, &pos);
     if (MapTile_IsQuicksand(GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(field), &pos))) == TRUE) {
         return NULL;
     }
-    scrId = GetTriggerSCRIDAtPositionGrid(wk->eventData, eventWork, &pos, dir);
+    scrId = GetTriggerSCRIDAtPositionGrid(work->eventData, eventWork, &pos, dir);
     if (scrId != SCRID_NONE) {
-        return EventScriptCall_Create(wk->gsys, scrId, NULL, wk->heapId);
+        return EventScriptCall_Create(work->gsys, scrId, NULL, work->heapId);
     }
     return NULL;
 }
 
-static GameEvent *CheckMoveDirectionChangeTriggerScriptEvent(FieldInteractWork *wk) {
-    GameEvent *event = CheckTriggerScriptEvent(wk, wk->faceDirection);
+static GameEvent *CheckMoveDirectionChangeTriggerScriptEvent(FieldInteractWork *work) {
+    GameEvent *event = CheckTriggerScriptEvent(work, work->faceDirection);
     u16 dir;
 
     if (event != NULL) {
         return event;
     }
-    dir = FieldPlayer_GetMoveDirectionByKey(wk->player, wk->held);
-    if (dir == PLAYER_DIRECTION_NONE || dir == wk->faceDirection) {
+    dir = FieldPlayer_GetMoveDirectionByKey(work->player, work->held);
+    if (dir == PLAYER_DIRECTION_NONE || dir == work->faceDirection) {
         return NULL;
     }
-    event = CheckTriggerScriptEvent(wk, dir);
+    event = CheckTriggerScriptEvent(work, dir);
     if (event != NULL) {
         return event;
     }
     return NULL;
 }
 
-static GameEvent *CheckDirectionChangeTriggerScriptEvent(FieldInteractWork *wk) {
-    u32 observeStatus = wk->observeStatus;
+static GameEvent *CheckDirectionChangeTriggerScriptEvent(FieldInteractWork *work) {
+    u32 observeStatus = work->observeStatus;
     u16 dir = PLAYER_DIRECTION_NONE;
 
-    if (wk->held & PAD_KEY_UP) {
+    if (work->held & PAD_KEY_UP) {
         dir = DIR_UP;
-    } else if (wk->held & PAD_KEY_DOWN) {
+    } else if (work->held & PAD_KEY_DOWN) {
         dir = DIR_DOWN;
-    } else if (wk->held & PAD_KEY_LEFT) {
+    } else if (work->held & PAD_KEY_LEFT) {
         dir = DIR_LEFT;
-    } else if (wk->held & PAD_KEY_RIGHT) {
+    } else if (work->held & PAD_KEY_RIGHT) {
         dir = DIR_RIGHT;
     }
-    if (dir == wk->faceDirection) {
+    if (dir == work->faceDirection) {
         return NULL;
     }
     if (dir == PLAYER_DIRECTION_NONE) {
@@ -821,12 +821,12 @@ static GameEvent *CheckDirectionChangeTriggerScriptEvent(FieldInteractWork *wk) 
     }
     return (observeStatus == PLAYER_OBSERVE_START || observeStatus == PLAYER_OBSERVE_MOVING)
                ? NULL
-               : CheckTriggerScriptEvent(wk, dir);
+               : CheckTriggerScriptEvent(work, dir);
 }
 
-static GameEvent *CheckQuicksandEvent(FieldInteractWork *wk) {
+static GameEvent *CheckQuicksandEvent(FieldInteractWork *work) {
     VecFx32 pos;
-    Field *field = GSYS_GetField(wk->gsys);
+    Field *field = GSYS_GetField(work->gsys);
     FieldPlayer *player = Field_GetPlayer(field);
     ZoneTrigger *trigger;
     u32 exState;
@@ -839,7 +839,7 @@ static GameEvent *CheckQuicksandEvent(FieldInteractWork *wk) {
     if (MapTile_IsQuicksand(GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(field), &pos))) != TRUE) {
         return NULL;
     }
-    trigger = FindQuicksandTrigger(wk->eventData, GameData_GetEventWork(wk->gameData), &pos, PLAYER_DIRECTION_NONE);
+    trigger = FindQuicksandTrigger(work->eventData, GameData_GetEventWork(work->gameData), &pos, PLAYER_DIRECTION_NONE);
     if (trigger == NULL) {
         return NULL;
     }
@@ -850,7 +850,7 @@ static GameEvent *CheckQuicksandEvent(FieldInteractWork *wk) {
     centerZ = grid->z + grid->height / 2;
     centerX = grid->x + grid->width / 2;
     if (centerX == (pos.x >> FX32_SHIFT) / GRID_UNITS && centerZ == (pos.z >> FX32_SHIFT) / GRID_UNITS) {
-        return EventScriptCall_Create(wk->gsys, trigger->scrId, NULL, wk->heapId);
+        return EventScriptCall_Create(work->gsys, trigger->scrId, NULL, work->heapId);
     }
     exState = FieldPlayer_GetExState(player);
     actionCommand = FieldActor_GetActionCommand(FieldPlayer_GetActor(player));
@@ -860,12 +860,12 @@ static GameEvent *CheckQuicksandEvent(FieldInteractWork *wk) {
         actionCommand == ACTION_COMMAND_DASH_UPHILL + DIR_DOWN ||
         actionCommand == ACTION_COMMAND_DASH_UPHILL + DIR_LEFT ||
         actionCommand == ACTION_COMMAND_DASH_UPHILL + DIR_RIGHT) {
-        return EventScriptCall_Create(wk->gsys, trigger->scrId, NULL, wk->heapId);
+        return EventScriptCall_Create(work->gsys, trigger->scrId, NULL, work->heapId);
     }
     return NULL;
 }
 
-static GameEvent *CheckPerStepEvents(FieldInteractWork *wk, Field *field, RailPosition *railPosition) {
+static GameEvent *CheckPerStepEvents(FieldInteractWork *work, Field *field, RailPosition *railPosition) {
     GameEvent *event;
     GameSystem *gsys;
     GameData *gameData;
@@ -874,10 +874,10 @@ static GameEvent *CheckPerStepEvents(FieldInteractWork *wk, Field *field, RailPo
     Field_GetHeapID(field);
     gsys = Field_GetGameSystem(field);
     gameData = GSYS_GetGameData(gsys);
-    if (wk->stepStarted && GameData_CheckPairFlag(gameData)) {
+    if (work->stepStarted && GameData_CheckPairFlag(gameData)) {
         updateFollowerModel(gameData);
     }
-    if (wk->stepped || wk->verticalOnly) {
+    if (work->stepped || work->verticalOnly) {
         FesGimmick *gimmick;
 
         event = CheckPhenomenonEvent(field, gsys, gameData);
@@ -888,21 +888,21 @@ static GameEvent *CheckPerStepEvents(FieldInteractWork *wk, Field *field, RailPo
         if (railPosition != NULL) {
             event = FunfestGimmick_CheckEventRail(gimmick, railPosition);
         } else {
-            event = FunfestGimmick_CheckEventGrid(gimmick, wk->pos);
+            event = FunfestGimmick_CheckEventGrid(gimmick, work->pos);
         }
         if (event != NULL) {
             return event;
         }
     }
-    if (!wk->stepped) {
+    if (!work->stepped) {
         return NULL;
     }
-    UpdatePerStepHappiness(wk->gameData, field);
-    event = UpdateAbyssalRuinsSteps(gsys, field, wk->zoneId);
+    UpdatePerStepHappiness(work->gameData, field);
+    event = UpdateAbyssalRuinsSteps(gsys, field, work->zoneId);
     if (event != NULL) {
         return event;
     }
-    event = CheckEggHatchEvent(wk, field, gsys, gameData);
+    event = CheckEggHatchEvent(work, field, gsys, gameData);
     if (event != NULL) {
         return event;
     }
@@ -982,7 +982,7 @@ static BOOL isEggReadyToHatch(PokeParty *party) {
     return FALSE;
 }
 
-static GameEvent *CheckEggHatchEvent(FieldInteractWork *wk, Field *field, GameSystem *gsys, GameData *gameData) {
+static GameEvent *CheckEggHatchEvent(FieldInteractWork *work, Field *field, GameSystem *gsys, GameData *gameData) {
     HeapID heapId = Field_GetHeapID(field);
     PokeParty *party = GameData_GetParty(gameData);
 
@@ -1104,38 +1104,38 @@ static GameEvent *CheckFunfestMissionEvent(GameSystem *gsys, Field *field) {
     return NULL;
 }
 
-static GameEvent *CheckWarpMapChangeEvent(FieldInteractWork *wk, Field *field, VecFx32 *pos) {
+static GameEvent *CheckWarpMapChangeEvent(FieldInteractWork *work, Field *field, VecFx32 *pos) {
     ZoneWarp *warp;
-    u32 warpId = GetWarpForWalkIn(wk, pos);
+    u32 warpId = GetWarpForWalkIn(work, pos);
 
     if (warpId == WARP_ID_NONE) {
         return NULL;
     }
-    warp = GetZoneWarpByID(wk->eventData, warpId);
+    warp = GetZoneWarpByID(work->eventData, warpId);
     if (IsWarpZoneOrWarpID0xFFFF(warp) == TRUE || !IsStepOnWarp(warp)) {
         return NULL;
     }
-    RememberOutboundWarp(wk, warpId, pos);
-    return CreateWarpMapChangeEvent(wk, field, warpId, pos);
+    RememberOutboundWarp(work, warpId, pos);
+    return CreateWarpMapChangeEvent(work, field, warpId, pos);
 }
 
-static GameEvent *CheckExternalPushMoveEvents(FieldInteractWork *wk, Field *field) {
+static GameEvent *CheckExternalPushMoveEvents(FieldInteractWork *work, Field *field) {
     VecFx32 pos;
     u16 tileClass;
 
-    FieldPlayer_GetWPosition(wk->player, &pos);
+    FieldPlayer_GetWPosition(work->player, &pos);
     tileClass = GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(field), &pos));
     if (IsTileSlopeSlip(tileClass)) {
-        return EventSlopeSlip_Create(NULL, wk->gsys, field);
+        return EventSlopeSlip_Create(NULL, work->gsys, field);
     }
     if (IsTileWaterCurrent(tileClass)) {
-        return EventWaterCurrentMove_Create(NULL, wk->gsys, field);
+        return EventWaterCurrentMove_Create(NULL, work->gsys, field);
     }
     return NULL;
 }
 
-static GameEvent *CreateWarpMapChangeEvent(FieldInteractWork *wk, Field *field, u32 warpId, VecFx32 *pos) {
-    ZoneWarp *warp = GetZoneWarpByID(wk->eventData, warpId);
+static GameEvent *CreateWarpMapChangeEvent(FieldInteractWork *work, Field *field, u32 warpId, VecFx32 *pos) {
+    ZoneWarp *warp = GetZoneWarpByID(work->eventData, warpId);
     u16 positionWeightBits;
 
     if (pos != NULL) {
@@ -1143,34 +1143,34 @@ static GameEvent *CreateWarpMapChangeEvent(FieldInteractWork *wk, Field *field, 
     } else {
         positionWeightBits = 0;
     }
-    return EventMapChangeWarp_CreateFromEntity(wk->gsys, field, warp, positionWeightBits);
+    return EventMapChangeWarp_CreateFromEntity(work->gsys, field, warp, positionWeightBits);
 }
 
 // Remembers the warp that the player leaves by
-static void RememberOutboundWarp(FieldInteractWork *wk, u32 warpId, VecFx32 *pos) {
+static void RememberOutboundWarp(FieldInteractWork *work, u32 warpId, VecFx32 *pos) {
     ZoneSpawnInfo spawn;
 
-    SetupZoneWarpArrivalGrid(&spawn, Field_GetPlayerStateZoneID(wk->field), warpId, 0, 0, pos->x, pos->y, pos->z);
-    SetGameDataOutboundWarpRememberInfo(wk->gameData, &spawn);
+    SetupZoneWarpArrivalGrid(&spawn, Field_GetPlayerStateZoneID(work->field), warpId, 0, 0, pos->x, pos->y, pos->z);
+    SetGameDataOutboundWarpRememberInfo(work->gameData, &spawn);
 }
 
-static u32 GetWarpForWalkIn(FieldInteractWork *wk, VecFx32 *pos) {
-    u32 warpId = GetWarpAtPosition(wk->eventData, pos);
+static u32 GetWarpForWalkIn(FieldInteractWork *work, VecFx32 *pos) {
+    u32 warpId = GetWarpAtPosition(work->eventData, pos);
     ZoneWarp *warp;
 
     if (warpId == WARP_ID_NONE) {
         return WARP_ID_NONE;
     }
-    warp = GetZoneWarpByID(wk->eventData, warpId);
-    if (!IsStepOnWarp(warp) && !CheckWarpDirectionMatch2(warp, wk->faceDirection)) {
+    warp = GetZoneWarpByID(work->eventData, warpId);
+    if (!IsStepOnWarp(warp) && !CheckWarpDirectionMatch2(warp, work->faceDirection)) {
         return WARP_ID_NONE;
     }
     return warpId;
 }
 
-static void FieldInteractWork_CalculationPlayerFrontPosition(FieldInteractWork *wk, VecFx32 *out) {
-    *out = *wk->pos;
-    switch (wk->faceDirection) {
+static void FieldInteractWork_CalculationPlayerFrontPosition(FieldInteractWork *work, VecFx32 *out) {
+    *out = *work->pos;
+    switch (work->faceDirection) {
     case DIR_UP:
         out->z -= GRID_SIZE;
         break;
@@ -1198,65 +1198,65 @@ static BOOL CheckWarpDirectionMatch2(const ZoneWarp *warp, u16 dir) {
 }
 
 // The warp of a wall that the player walks into: the mat under the player, or the warp in front
-static GameEvent *CheckWallWarpEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static GameEvent *CheckWallWarpEvent(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     VecFx32 front;
     u32 warpId;
     ZoneWarp *warp;
 
-    FieldInteractWork_CalculationPlayerFrontPosition(wk, &front);
+    FieldInteractWork_CalculationPlayerFrontPosition(work, &front);
     if (!(GetTileFlags(GetTileTypeAtPosition(Field_GetG3DMapper(field), &front)) & TILE_FLAG_COLLISION)) {
         return NULL;
     }
-    warpId = GetWarpForWalkIn(wk, wk->pos);
+    warpId = GetWarpForWalkIn(work, work->pos);
     if (warpId != WARP_ID_NONE) {
-        warp = GetZoneWarpByID(wk->eventData, warpId);
+        warp = GetZoneWarpByID(work->eventData, warpId);
         if (!IsWarpZoneOrWarpID0xFFFF(warp) && GetWarpTransitionType(warp) == WARP_TRANSITION_MAT) {
-            RememberOutboundWarp(wk, warpId, wk->pos);
-            return CreateWarpMapChangeEvent(wk, field, warpId, wk->pos);
+            RememberOutboundWarp(work, warpId, work->pos);
+            return CreateWarpMapChangeEvent(work, field, warpId, work->pos);
         }
     }
-    warpId = GetWarpForWalkIn(wk, &front);
+    warpId = GetWarpForWalkIn(work, &front);
     if (warpId != WARP_ID_NONE) {
-        if (!IsWarpZoneOrWarpID0xFFFF(GetZoneWarpByID(wk->eventData, warpId))) {
-            RememberOutboundWarp(wk, warpId, wk->pos);
-            return CreateWarpMapChangeEvent(wk, field, warpId, &front);
+        if (!IsWarpZoneOrWarpID0xFFFF(GetZoneWarpByID(work->eventData, warpId))) {
+            RememberOutboundWarp(work, warpId, work->pos);
+            return CreateWarpMapChangeEvent(work, field, warpId, &front);
         }
     }
     return NULL;
 }
 
-static GameEvent *CheckAutoTileEvents(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static GameEvent *CheckAutoTileEvents(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     u32 tileType;
     fx32 height;
     VecFx32 front;
     VecFx32 above;
 
-    FieldInteractWork_CalculationPlayerFrontPosition(wk, &front);
+    FieldInteractWork_CalculationPlayerFrontPosition(work, &front);
     if (Field_CheckGimmickID(field, GIMMICK_DRIFTVEIL_GYM)) {
         return DriftveilGym_CheckPadEvent(gsys);
     }
     if (Field_CheckGimmickID(field, GIMMICK_CHARGESTONE_CAVE)) {
-        return GimmickD06_CheckPush(field, wk->faceDirection);
+        return GimmickD06_CheckPush(field, work->faceDirection);
     }
     tileType = GetTileTypeAtPosition(Field_GetG3DMapper(field), &front);
     if (!(GetTileFlags(tileType) & TILE_FLAG_COLLISION)) {
         return NULL;
     }
-    if (FieldPlayer_GetExState(wk->player) == FIELD_PLAYER_EXSTATE_SURF &&
-        GameData_FindPartyPkmByMove(wk->gameData, MOVE_WATERFALL) != PARTY_SIZE &&
+    if (FieldPlayer_GetExState(work->player) == FIELD_PLAYER_EXSTATE_SURF &&
+        GameData_FindPartyPkmByMove(work->gameData, MOVE_WATERFALL) != PARTY_SIZE &&
         IsTileWaterfall(GetTileClass(tileType)) == TRUE) {
         FieldActor *actor;
 
         above = front;
-        actor = FieldPlayer_GetActor(wk->player);
-        ExpandVecInGridDirection(wk->faceDirection, &above, GRID_SIZE);
+        actor = FieldPlayer_GetActor(work->player);
+        ExpandVecInGridDirection(work->faceDirection, &above, GRID_SIZE);
         if (GetHeightFromMap(actor, &above, &height) == TRUE && front.y > height) {
-            return EventScriptCall_Create(wk->gsys, SCRID_WATERFALL_CLIMB, NULL, wk->heapId);
+            return EventScriptCall_Create(work->gsys, SCRID_WATERFALL_CLIMB, NULL, work->heapId);
         }
     }
-    if (GetWarpForWalkIn(wk, &front) == WARP_ID_NONE) {
+    if (GetWarpForWalkIn(work, &front) == WARP_ID_NONE) {
         if (Field_CheckGimmickID(field, GIMMICK_CASTELIA_GYM)) {
-            return GymInsect_CheckRide(gsys, wk->faceDirection);
+            return GymInsect_CheckRide(gsys, work->faceDirection);
         }
         if (Field_CheckGimmickID(field, GIMMICK_HUMILAU_GYM)) {
             return GymHumilau_CheckRide(gsys);
@@ -1269,71 +1269,71 @@ static GameEvent *CheckAutoTileEvents(FieldInteractWork *wk, GameSystem *gsys, F
 }
 
 // The warp under the player on a rail
-static GameEvent *CheckRailWarpMapChangeEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static GameEvent *CheckRailWarpMapChangeEvent(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     RailPosition pos;
     u32 warpId;
     ZoneWarp *warp;
 
     GetActorRailPosition(FieldPlayer_GetActor(Field_GetPlayer(field)), &pos);
-    warpId = GetWarpIDByPlayerPositionRail(wk->eventData, &pos);
+    warpId = GetWarpIDByPlayerPositionRail(work->eventData, &pos);
     if (warpId == WARP_ID_NONE) {
         return NULL;
     }
-    warp = GetZoneWarpByID(wk->eventData, warpId);
+    warp = GetZoneWarpByID(work->eventData, warpId);
     if (IsWarpZoneOrWarpID0xFFFF(warp) == TRUE || !IsStepOnWarp(warp)) {
         return NULL;
     }
-    RememberOutboundWarpRail(wk, warpId, &pos);
-    return CreateWarpMapChangeEventRail(wk, field, warpId, &pos);
+    RememberOutboundWarpRail(work, warpId, &pos);
+    return CreateWarpMapChangeEventRail(work, field, warpId, &pos);
 }
 
 // The warp that the player walks into on a rail: the mat under the player, or the warp in front
-static GameEvent *CheckRailWallWarpEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field, RailPosition *front) {
+static GameEvent *CheckRailWallWarpEvent(FieldInteractWork *work, GameSystem *gsys, Field *field, RailPosition *front) {
     RailPosition pos;
     u32 warpId;
     ZoneWarp *warp;
 
     GetActorRailPosition(FieldPlayer_GetActor(Field_GetPlayer(field)), &pos);
-    warpId = GetWarpIDByPlayerPositionRail(wk->eventData, &pos);
+    warpId = GetWarpIDByPlayerPositionRail(work->eventData, &pos);
     if (warpId != WARP_ID_NONE) {
-        warp = GetZoneWarpByID(wk->eventData, warpId);
-        if (!IsWarpZoneOrWarpID0xFFFF(warp) && CheckWarpDirectionMatch2(warp, wk->faceDirection) &&
+        warp = GetZoneWarpByID(work->eventData, warpId);
+        if (!IsWarpZoneOrWarpID0xFFFF(warp) && CheckWarpDirectionMatch2(warp, work->faceDirection) &&
             GetWarpTransitionType(warp) == WARP_TRANSITION_MAT) {
-            RememberOutboundWarpRail(wk, warpId, &pos);
-            return CreateWarpMapChangeEventRail(wk, field, warpId, &pos);
+            RememberOutboundWarpRail(work, warpId, &pos);
+            return CreateWarpMapChangeEventRail(work, field, warpId, &pos);
         }
     }
-    warpId = GetWarpIDByPlayerPositionRail(wk->eventData, front);
+    warpId = GetWarpIDByPlayerPositionRail(work->eventData, front);
     if (warpId == WARP_ID_NONE) {
         return NULL;
     }
-    warp = GetZoneWarpByID(wk->eventData, warpId);
-    if (!IsWarpZoneOrWarpID0xFFFF(warp) && CheckWarpDirectionMatch2(warp, wk->faceDirection)) {
+    warp = GetZoneWarpByID(work->eventData, warpId);
+    if (!IsWarpZoneOrWarpID0xFFFF(warp) && CheckWarpDirectionMatch2(warp, work->faceDirection)) {
         // Unlike the grid's twin, which enters the warp in front at the front position, this enters it at the
         // player's own
-        RememberOutboundWarpRail(wk, warpId, &pos);
-        return CreateWarpMapChangeEventRail(wk, field, warpId, &pos);
+        RememberOutboundWarpRail(work, warpId, &pos);
+        return CreateWarpMapChangeEventRail(work, field, warpId, &pos);
     }
     return NULL;
 }
 
-static GameEvent *CheckCallRandomEncounter(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static GameEvent *CheckCallRandomEncounter(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     EncountSystem *encounter = Field_GetEncounterSystem(field);
 
-    if (wk->walking) {
+    if (work->walking) {
         return EventWildBattleCall_CreateRandom(encounter, ENCOUNTER_MODE_NORMAL);
     }
     return NULL;
 }
 
 // The dive that the player starts by walking down off a rail's edge into deep water
-static GameEvent *CheckRailDiveEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static GameEvent *CheckRailDiveEvent(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     FieldPlayer *player = Field_GetPlayer(field);
     FieldActor *actor = FieldPlayer_GetActor(player);
-    u16 dir = FieldPlayer_GetMoveDirectionByKey(player, wk->held);
+    u16 dir = FieldPlayer_GetMoveDirectionByKey(player, work->held);
 
-    if (dir == DIR_DOWN && (wk->observeStatus == PLAYER_OBSERVE_NONE || wk->observeStatus == PLAYER_OBSERVE_END)) {
-        if (FieldRailTilemap_IsSignBoard(GetTileClass(wk->tileType)) &&
+    if (dir == DIR_DOWN && (work->observeStatus == PLAYER_OBSERVE_NONE || work->observeStatus == PLAYER_OBSERVE_END)) {
+        if (FieldRailTilemap_IsSignBoard(GetTileClass(work->tileType)) &&
             (RailActor_GetHitBitsDirectionNoAttribute(actor, dir) & 3) != 0) {
             return EventRailSlipdown_CreatePlayer(gsys, field, dir);
         }
@@ -1341,24 +1341,24 @@ static GameEvent *CheckRailDiveEvent(FieldInteractWork *wk, GameSystem *gsys, Fi
     return NULL;
 }
 
-static void RememberOutboundWarpRail(FieldInteractWork *wk, u32 warpId, RailPosition *pos) {
+static void RememberOutboundWarpRail(FieldInteractWork *work, u32 warpId, RailPosition *pos) {
     ZoneSpawnInfo spawn;
 
-    SetupZoneWarpArrivalRail(&spawn, Field_GetPlayerStateZoneID(wk->field), warpId, 0, 0, pos->componentId,
+    SetupZoneWarpArrivalRail(&spawn, Field_GetPlayerStateZoneID(work->field), warpId, 0, 0, pos->componentId,
                              pos->positionFront, pos->positionSide);
-    SetGameDataOutboundWarpRememberInfo(wk->gameData, &spawn);
+    SetGameDataOutboundWarpRememberInfo(work->gameData, &spawn);
 }
 
-static GameEvent *CreateWarpMapChangeEventRail(FieldInteractWork *wk, Field *field, u32 warpId, RailPosition *pos) {
-    ZoneWarp *warp = GetZoneWarpByID(wk->eventData, warpId);
+static GameEvent *CreateWarpMapChangeEventRail(FieldInteractWork *work, Field *field, u32 warpId, RailPosition *pos) {
+    ZoneWarp *warp = GetZoneWarpByID(work->eventData, warpId);
 
-    return EventMapChangeWarp_CreateFromEntity(wk->gsys, field, warp,
+    return EventMapChangeWarp_CreateFromEntity(work->gsys, field, warp,
                                                ZoneWarp_CalculationPositionWeightBitsRail(warp, pos));
 }
 
 // Whether the rail lets the player move on in the direction faced
-static BOOL CanMoveOnRail(FieldPlayer *player, FieldInteractWork *wk) {
-    if ((RailActor_GetHitBitsDirectionNoAttribute(FieldPlayer_GetActor(player), wk->faceDirection) & 3) == 0) {
+static BOOL CanMoveOnRail(FieldPlayer *player, FieldInteractWork *work) {
+    if ((RailActor_GetHitBitsDirectionNoAttribute(FieldPlayer_GetActor(player), work->faceDirection) & 3) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -1373,8 +1373,8 @@ enum {
 };
 
 static GameEventReturnCode EventSurfExit_Callback(GameEvent *event, u32 *state, void *data) {
-    SurfExitWork *work = data;
-    FieldPlayer *player = Field_GetPlayer(work->field);
+    SurfExitWork *arg = data;
+    FieldPlayer *player = Field_GetPlayer(arg->field);
     FieldActor *actor;
 
     // The original reads the player's state and drops it
@@ -1383,7 +1383,7 @@ static GameEventReturnCode EventSurfExit_Callback(GameEvent *event, u32 *state, 
     switch (*state) {
     case SURF_EXIT_FACE:
         DisableAllActorsMovement(GetActorMModelSystem(actor));
-        CheckSetActorFaceDirection(actor, work->dir);
+        CheckSetActorFaceDirection(actor, arg->dir);
         (*state)++;
         break;
     case SURF_EXIT_JUMP: {
@@ -1392,9 +1392,9 @@ static GameEventReturnCode EventSurfExit_Callback(GameEvent *event, u32 *state, 
         FieldEffectSurfPokemon_SetFollowMode(FieldPlayer_GetRideEffect(player), SURF_POKEMON_FOLLOW_NONE);
         FieldPlayer_SetSpecialSequence(player, 1);
         FieldPlayer_FinishFormChange(player);
-        actionCommand = GetActionCommandForDirection(work->dir, ACTION_COMMAND_JUMP_1);
-        if (work->overEdge == TRUE) {
-            actionCommand = GetActionCommandForDirection(work->dir, ACTION_COMMAND_JUMP_2);
+        actionCommand = GetActionCommandForDirection(arg->dir, ACTION_COMMAND_JUMP_1);
+        if (arg->overEdge == TRUE) {
+            actionCommand = GetActionCommandForDirection(arg->dir, ACTION_COMMAND_JUMP_2);
         }
         FieldActor_SetActionCommand(actor, actionCommand);
         (*state)++;
@@ -1414,24 +1414,25 @@ static GameEventReturnCode EventSurfExit_Callback(GameEvent *event, u32 *state, 
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *EventSurfExit_Create(FieldInteractWork *wk, GameSystem *gsys, Field *field, u16 dir, BOOL overEdge) {
+static GameEvent *EventSurfExit_Create(FieldInteractWork *work, GameSystem *gsys, Field *field, u16 dir,
+                                       BOOL overEdge) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventSurfExit_Callback, sizeof(SurfExitWork));
-    SurfExitWork *work = GameEvent_GetData(event);
+    SurfExitWork *data = GameEvent_GetData(event);
 
-    work->gsys = gsys;
-    work->field = field;
-    work->dir = dir;
-    work->overEdge = overEdge;
+    data->gsys = gsys;
+    data->field = field;
+    data->dir = dir;
+    data->overEdge = overEdge;
     return event;
 }
 
-static GameEvent *CheckSurfExitEvent(FieldInteractWork *wk, GameSystem *gsys, Field *field) {
+static GameEvent *CheckSurfExitEvent(FieldInteractWork *work, GameSystem *gsys, Field *field) {
     FieldPlayer *player = Field_GetPlayer(field);
 
     if (FieldPlayer_GetExState(player) == FIELD_PLAYER_EXSTATE_SURF) {
         BOOL overEdge;
         FieldG3DMapper *mapper = Field_GetG3DMapper(field);
-        u16 dir = FieldPlayer_GetMoveDirectionByKey(wk->player, wk->held);
+        u16 dir = FieldPlayer_GetMoveDirectionByKey(work->player, work->held);
         u32 steps = 1;
 
         if (dir != PLAYER_DIRECTION_NONE) {
@@ -1451,24 +1452,24 @@ static GameEvent *CheckSurfExitEvent(FieldInteractWork *wk, GameSystem *gsys, Fi
                 overEdge = TRUE;
                 steps++;
             }
-            if (IsSurfExitPathClear(wk, field, steps) == TRUE && !(tileFlags & TILE_FLAG_COLLISION) &&
+            if (IsSurfExitPathClear(work, field, steps) == TRUE && !(tileFlags & TILE_FLAG_COLLISION) &&
                 !(tileFlags & TILE_FLAG_WATER)) {
-                return EventSurfExit_Create(wk, gsys, field, dir, overEdge);
+                return EventSurfExit_Create(work, gsys, field, dir, overEdge);
             }
         }
     }
     return NULL;
 }
 
-static FieldActor *FindActorForInteraction(FieldInteractWork *wk, Field *field) {
-    FieldActor *actor = FieldPlayer_GetActor(wk->player);
+static FieldActor *FindActorForInteraction(FieldInteractWork *work, Field *field) {
+    FieldActor *actor = FieldPlayer_GetActor(work->player);
     VecFx32 pos;
     s16 x;
     s16 y;
     s16 z;
     FieldActor *found;
 
-    FieldPlayer_GetGPositionInFront(wk->player, &x, &y, &z);
+    FieldPlayer_GetGPositionInFront(work->player, &x, &y, &z);
     VecGPositionToWPosition(x, y, z, &pos);
     if (MapTile_IsReceptionCounter(GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(field), &pos))) == TRUE) {
         AdjusGridXZByDirection(GetActorFaceDirection(actor), &x, &z, 1);
@@ -1481,43 +1482,44 @@ static FieldActor *FindActorForInteraction(FieldInteractWork *wk, Field *field) 
 }
 
 // The actor in front of the player on a rail
-static FieldActor *FindActorForInteractionRail(FieldInteractWork *wk, Field *field) {
+static FieldActor *FindActorForInteractionRail(FieldInteractWork *work, Field *field) {
     RailPosition pos;
 
-    if (RailActor_GetFrontLocation(FieldPlayer_GetActor(wk->player), &pos)) {
+    if (RailActor_GetFrontLocation(FieldPlayer_GetActor(work->player), &pos)) {
         return FindActorByRailPosition(Field_GetActorSystem(field), &pos, FALSE);
     }
     return NULL;
 }
 
 // The script of the tile in front of the player, or of the water to surf on or the waterfall
-static u16 CheckFieldEnvInteraction(FieldInteractWork *wk, Field *field) {
+static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field) {
     u32 under;
     u32 front;
     u16 tileClass;
     u32 i;
 
-    if (GameData_IsForceSeasonSync(wk->gameData) == TRUE) {
+    if (GameData_IsForceSeasonSync(work->gameData) == TRUE) {
         return SCRID_NONE;
     }
-    under = FieldPlayer_GetTileTypeUnder(wk->player);
-    front = FieldPlayer_GetTileTypeInDirection(wk->player, wk->faceDirection);
+    under = FieldPlayer_GetTileTypeUnder(work->player);
+    front = FieldPlayer_GetTileTypeInDirection(work->player, work->faceDirection);
     tileClass = GetTileClass(front);
     for (i = 0; i < NELEMS(SPECIAL_TILE_SCRIPTS); i++) {
-        if (wk->faceDirection == SPECIAL_TILE_SCRIPTS[i].dir || SPECIAL_TILE_SCRIPTS[i].dir == PLAYER_DIRECTION_NONE) {
+        if (work->faceDirection == SPECIAL_TILE_SCRIPTS[i].dir ||
+            SPECIAL_TILE_SCRIPTS[i].dir == PLAYER_DIRECTION_NONE) {
             if (SPECIAL_TILE_SCRIPTS[i].check(tileClass)) {
                 return SPECIAL_TILE_SCRIPTS[i].scrId;
             }
         }
     }
-    if (!IsZoneNormal(wk->zoneId) || GameData_IsForceSeasonSync(wk->gameData) == TRUE) {
+    if (!IsZoneNormal(work->zoneId) || GameData_IsForceSeasonSync(work->gameData) == TRUE) {
         return SCRID_NONE;
     }
-    if (CheckSurfHeightAllow(wk->player, wk->faceDirection) &&
-        GameData_FindPartyPkmByMove(wk->gameData, MOVE_SURF) != PARTY_SIZE) {
+    if (CheckSurfHeightAllow(work->player, work->faceDirection) &&
+        GameData_FindPartyPkmByMove(work->gameData, MOVE_SURF) != PARTY_SIZE) {
         return SCRID_SURF;
     }
-    if (CheckCanInteractWaterfall(wk->player, under, front)) {
+    if (CheckCanInteractWaterfall(work->player, under, front)) {
         return SCRID_WATERFALL;
     }
     return SCRID_NONE;
@@ -1564,9 +1566,9 @@ u32 FieldEventProvider_CountAlivePartyMembers(GameSystem *gsys) {
 }
 
 // Whether no actor stands on the tiles the player would jump over to leave the water
-static BOOL IsSurfExitPathClear(FieldInteractWork *wk, Field *field, int steps) {
-    FieldActor *actor = FieldPlayer_GetActor(wk->player);
-    u16 dir = wk->moveDirection;
+static BOOL IsSurfExitPathClear(FieldInteractWork *work, Field *field, int steps) {
+    FieldActor *actor = FieldPlayer_GetActor(work->player);
+    u16 dir = work->moveDirection;
 
     s16 x = GetGPositionX(actor);
     s16 z = GetGPositionZ(actor);

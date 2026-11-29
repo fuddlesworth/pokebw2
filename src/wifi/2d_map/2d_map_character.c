@@ -106,32 +106,32 @@ static void Wifi_2DC_UnionPlttDel(WIFI_2DCSYS *sys);
 static void Wifi_2DC_UnionAnimResourceLoad(WIFI_2DCSYS *sys, u32 heapId);
 static void Wifi_2DC_UnionAnimResourceDel(WIFI_2DCSYS *sys);
 static WIFI_2DCWK *Wifi_2DC_WorkCleanGet(WIFI_2DCSYS *sys);
-static void Wifi_2DC_WorkPatAnimUpdate(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimWayInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimRotaInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimWalkInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimTurnInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimRunInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimWallWalkInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimSlowWalkInit(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimHighWalk2Init(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimHighWalk4Init(WIFI_2DCWK *wk, u32 way);
-static void Wifi_2DC_WorkPatAnimRotaMain(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimWalkMain(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimTurnMain(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimRunMain(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimWallWalkMain(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimSlowWalkMain(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimHighWalk2Main(WIFI_2DCWK *wk);
-static void Wifi_2DC_WorkPatAnimHighWalk4Main(WIFI_2DCWK *wk);
-static BOOL Wifi_2DC_WorkCleanCheck(const WIFI_2DCWK *wk);
+static void Wifi_2DC_WorkPatAnimUpdate(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimWayInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimRotaInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimWalkInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimTurnInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimRunInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimWallWalkInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimSlowWalkInit(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimHighWalk2Init(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimHighWalk4Init(WIFI_2DCWK *work, u32 way);
+static void Wifi_2DC_WorkPatAnimRotaMain(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimWalkMain(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimTurnMain(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimRunMain(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimWallWalkMain(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimSlowWalkMain(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimHighWalk2Main(WIFI_2DCWK *work);
+static void Wifi_2DC_WorkPatAnimHighWalk4Main(WIFI_2DCWK *work);
+static BOOL Wifi_2DC_WorkCleanCheck(const WIFI_2DCWK *work);
 
 // How many frames each animation lasts
 static const u8 sWifi_2DC_AnimFrames[WIFI_2DC_ANMNUM] = {
     1, WIFI_2DC_ANMFRAME_LOOP, 8, 2, 4, 16, 16, 2, 4, 0,
 };
 
-static void (*const sWifi_2DC_AnimInitFuncs[WIFI_2DC_ANMNUM])(WIFI_2DCWK *wk, u32 way) = {
+static void (*const sWifi_2DC_AnimInitFuncs[WIFI_2DC_ANMNUM])(WIFI_2DCWK *work, u32 way) = {
     Wifi_2DC_WorkPatAnimWayInit,       Wifi_2DC_WorkPatAnimRotaInit,
     Wifi_2DC_WorkPatAnimWalkInit,      Wifi_2DC_WorkPatAnimTurnInit,
     Wifi_2DC_WorkPatAnimRunInit,       Wifi_2DC_WorkPatAnimWallWalkInit,
@@ -139,7 +139,7 @@ static void (*const sWifi_2DC_AnimInitFuncs[WIFI_2DC_ANMNUM])(WIFI_2DCWK *wk, u3
     Wifi_2DC_WorkPatAnimHighWalk4Init, NULL,
 };
 
-static void (*const sWifi_2DC_AnimMainFuncs[WIFI_2DC_ANMNUM])(WIFI_2DCWK *wk) = {
+static void (*const sWifi_2DC_AnimMainFuncs[WIFI_2DC_ANMNUM])(WIFI_2DCWK *work) = {
     NULL,
     Wifi_2DC_WorkPatAnimRotaMain,
     Wifi_2DC_WorkPatAnimWalkMain,
@@ -242,11 +242,11 @@ void Wifi_2DC_ShadowResourceDel(WIFI_2DCSYS *sys) {
 }
 
 WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 characterId, u32 heapId) {
-    WIFI_2DCWK *wk;
+    WIFI_2DCWK *work;
     u32 charNo;
     CellActorSetup setup;
 
-    wk = Wifi_2DC_WorkCleanGet(sys);
+    work = Wifi_2DC_WorkCleanGet(sys);
     charNo = Wifi_2DC_CharNoGet(characterId);
 
     setup.x = data->x;
@@ -254,20 +254,20 @@ WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 
     setup.sequence = 0;
     setup.priority = data->priority;
     setup.bgPriority = data->bgPriority;
-    wk->actor = CellActor_Create(sys->unit, sys->res[charNo].chars, sys->res[charNo].palette,
-                                 sys->animResource[charNo].cellAnims, &setup, 0, heapId);
-    CellActor_SetBgPriority(wk->actor, (u8)data->bgPriority);
+    work->actor = CellActor_Create(sys->unit, sys->res[charNo].chars, sys->res[charNo].palette,
+                                   sys->animResource[charNo].cellAnims, &setup, 0, heapId);
+    CellActor_SetBgPriority(work->actor, (u8)data->bgPriority);
 
     if (sys->res[charNo].moveType == WIFI_2DC_MOVENORMAL) {
-        CellActor_SetAnimFrame(wk->actor, 6);
+        CellActor_SetAnimFrame(work->actor, 6);
     } else {
-        CellActor_SetAnimFrame(wk->actor, 1);
+        CellActor_SetAnimFrame(work->actor, 1);
     }
 
-    wk->anmType = WIFI_2DC_ANMNONE;
-    wk->frame = 0;
-    wk->way = 1;
-    wk->res = &sys->res[charNo];
+    work->anmType = WIFI_2DC_ANMNONE;
+    work->frame = 0;
+    work->way = 1;
+    work->res = &sys->res[charNo];
 
     if (Wifi_2DC_ShResourceCheck(&sys->shadowResource)) {
         setup.x = data->x;
@@ -275,107 +275,107 @@ WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 
         setup.sequence = 0;
         setup.priority = sys->shadowPriority;
         setup.bgPriority = 0;
-        wk->shadow = CellActor_Create(sys->unit, sys->shadowResource.chars, sys->shadowResource.palette,
-                                      sys->shadowResource.cellAnims, &setup, 0, heapId);
-        CellActor_SetBgPriority(wk->shadow, (u8)data->bgPriority);
+        work->shadow = CellActor_Create(sys->unit, sys->shadowResource.chars, sys->shadowResource.palette,
+                                        sys->shadowResource.cellAnims, &setup, 0, heapId);
+        CellActor_SetBgPriority(work->shadow, (u8)data->bgPriority);
     } else {
-        wk->shadow = NULL;
+        work->shadow = NULL;
     }
-    return wk;
+    return work;
 }
 
-void Wifi_2DC_WorkDel(WIFI_2DCWK *wk) {
-    if (wk->shadow != NULL) {
-        CellActor_Delete(wk->shadow);
+void Wifi_2DC_WorkDel(WIFI_2DCWK *work) {
+    if (work->shadow != NULL) {
+        CellActor_Delete(work->shadow);
     }
-    CellActor_Delete(wk->actor);
-    MI_CpuFill8(wk, 0, sizeof(WIFI_2DCWK));
+    CellActor_Delete(work->actor);
+    MI_CpuFill8(work, 0, sizeof(WIFI_2DCWK));
 }
 
-void Wifi_2DC_WorkMatrixSet(WIFI_2DCWK *wk, s16 x, s16 y) {
+void Wifi_2DC_WorkMatrixSet(WIFI_2DCWK *work, s16 x, s16 y) {
     CellActorPosition pos;
 
     pos.x = x;
     pos.y = y;
-    CellActor_SetPosition(wk->actor, &pos);
-    if (wk->shadow != NULL) {
+    CellActor_SetPosition(work->actor, &pos);
+    if (work->shadow != NULL) {
         pos.x += WIFI_2DC_SHADOW_OFFSET_X;
         pos.y += WIFI_2DC_SHADOW_OFFSET_Y;
-        CellActor_SetPosition(wk->shadow, &pos);
+        CellActor_SetPosition(work->shadow, &pos);
     }
 }
 
-void Wifi_2DC_WorkDrawPriSet(WIFI_2DCWK *wk, u16 priority) {
-    CellActor_SetPriority(wk->actor, priority);
+void Wifi_2DC_WorkDrawPriSet(WIFI_2DCWK *work, u16 priority) {
+    CellActor_SetPriority(work->actor, priority);
 }
 
-u32 Wifi_2DC_WorkDrawPriGet(const WIFI_2DCWK *wk) {
-    return CellActor_GetPriority(wk->actor);
+u32 Wifi_2DC_WorkDrawPriGet(const WIFI_2DCWK *work) {
+    return CellActor_GetPriority(work->actor);
 }
 
-void Wifi_2DC_WorkDrawFlagSet(WIFI_2DCWK *wk, BOOL flag) {
-    CellActor_SetVisible(wk->actor, flag);
-    if (wk->shadow != NULL) {
-        CellActor_SetVisible(wk->shadow, flag);
+void Wifi_2DC_WorkDrawFlagSet(WIFI_2DCWK *work, BOOL flag) {
+    CellActor_SetVisible(work->actor, flag);
+    if (work->shadow != NULL) {
+        CellActor_SetVisible(work->shadow, flag);
     }
 }
 
-void Wifi_2DC_WorkShadowDrawFlagSet(WIFI_2DCWK *wk, BOOL flag) {
-    if (wk->shadow != NULL) {
-        CellActor_SetVisible(wk->shadow, flag);
+void Wifi_2DC_WorkShadowDrawFlagSet(WIFI_2DCWK *work, BOOL flag) {
+    if (work->shadow != NULL) {
+        CellActor_SetVisible(work->shadow, flag);
     }
 }
 
-BOOL Wifi_2DC_WorkDrawFlagGet(const WIFI_2DCWK *wk) {
-    return CellActor_IsVisible(wk->actor);
+BOOL Wifi_2DC_WorkDrawFlagGet(const WIFI_2DCWK *work) {
+    return CellActor_IsVisible(work->actor);
 }
 
-u32 Wifi_2DC_WorkMoveTypeGet(const WIFI_2DCWK *wk) {
-    return wk->res->moveType;
+u32 Wifi_2DC_WorkMoveTypeGet(const WIFI_2DCWK *work) {
+    return work->res->moveType;
 }
 
-u32 Wifi_2DC_WorkAnimTypeGet(const WIFI_2DCWK *wk) {
-    return wk->anmType;
+u32 Wifi_2DC_WorkAnimTypeGet(const WIFI_2DCWK *work) {
+    return work->anmType;
 }
 
-void Wifi_2DC_WorkAnimFrameSet(WIFI_2DCWK *wk, u16 frame) {
-    CellActor_SetAnimFrame(wk->actor, frame);
+void Wifi_2DC_WorkAnimFrameSet(WIFI_2DCWK *work, u16 frame) {
+    CellActor_SetAnimFrame(work->actor, frame);
 }
 
-u16 Wifi_2DC_WorkAnimFrameGet(const WIFI_2DCWK *wk) {
-    return CellActor_GetAnimFrame(wk->actor);
+u16 Wifi_2DC_WorkAnimFrameGet(const WIFI_2DCWK *work) {
+    return CellActor_GetAnimFrame(work->actor);
 }
 
-void Wifi_2DC_WorkShadowMatrixSet(WIFI_2DCWK *wk, s16 x, s16 y) {
+void Wifi_2DC_WorkShadowMatrixSet(WIFI_2DCWK *work, s16 x, s16 y) {
     CellActorPosition pos;
 
-    if (wk->shadow != NULL) {
+    if (work->shadow != NULL) {
         pos.x = x + WIFI_2DC_SHADOW_OFFSET_X;
         pos.y = y + WIFI_2DC_SHADOW_OFFSET_Y;
-        CellActor_SetPosition(wk->shadow, &pos);
+        CellActor_SetPosition(work->shadow, &pos);
     }
 }
 
-void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *wk, u32 anmType, u32 way) {
-    wk->frame = 0;
-    wk->anmType = anmType;
+void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *work, u32 anmType, u32 way) {
+    work->frame = 0;
+    work->anmType = anmType;
     if (sWifi_2DC_AnimInitFuncs[anmType] != NULL) {
-        sWifi_2DC_AnimInitFuncs[anmType](wk, way);
+        sWifi_2DC_AnimInitFuncs[anmType](work, way);
     }
 }
 
-void Wifi_2DC_WorkPatAnimMain(WIFI_2DCWK *wk) {
+void Wifi_2DC_WorkPatAnimMain(WIFI_2DCWK *work) {
     BOOL update = FALSE;
 
-    if (sWifi_2DC_AnimFrames[wk->anmType] == WIFI_2DC_ANMFRAME_LOOP) {
+    if (sWifi_2DC_AnimFrames[work->anmType] == WIFI_2DC_ANMFRAME_LOOP) {
         update = TRUE;
-    } else if (sWifi_2DC_AnimFrames[wk->anmType] >= wk->frame + 1) {
+    } else if (sWifi_2DC_AnimFrames[work->anmType] >= work->frame + 1) {
         update = TRUE;
     }
 
     if (update == TRUE) {
-        Wifi_2DC_WorkPatAnimUpdate(wk);
-        wk->frame++;
+        Wifi_2DC_WorkPatAnimUpdate(work);
+        work->frame++;
     }
 }
 
@@ -532,97 +532,97 @@ static WIFI_2DCWK *Wifi_2DC_WorkCleanGet(WIFI_2DCSYS *sys) {
     return NULL;
 }
 
-static void Wifi_2DC_WorkPatAnimUpdate(WIFI_2DCWK *wk) {
-    if (sWifi_2DC_AnimMainFuncs[wk->anmType] != NULL) {
-        sWifi_2DC_AnimMainFuncs[wk->anmType](wk);
+static void Wifi_2DC_WorkPatAnimUpdate(WIFI_2DCWK *work) {
+    if (sWifi_2DC_AnimMainFuncs[work->anmType] != NULL) {
+        sWifi_2DC_AnimMainFuncs[work->anmType](work);
     }
 }
 
-static void Wifi_2DC_WorkPatAnimWayInit(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way);
+static void Wifi_2DC_WorkPatAnimWayInit(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way);
 }
 
-static void Wifi_2DC_WorkPatAnimRotaInit(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, 4);
+static void Wifi_2DC_WorkPatAnimRotaInit(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, 4);
 }
 
-static void Wifi_2DC_WorkPatAnimWalkInit(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way + 5);
+static void Wifi_2DC_WorkPatAnimWalkInit(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way + 5);
 }
 
 // Finishes in the way the character faced
-static void Wifi_2DC_WorkPatAnimTurnInit(WIFI_2DCWK *wk, u32 way) {
-    CellActor_ChangeSequence(wk->actor, wk->way + 5);
-    wk->way = way;
+static void Wifi_2DC_WorkPatAnimTurnInit(WIFI_2DCWK *work, u32 way) {
+    CellActor_ChangeSequence(work->actor, work->way + 5);
+    work->way = way;
 }
 
-static void Wifi_2DC_WorkPatAnimRunInit(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way + 9);
+static void Wifi_2DC_WorkPatAnimRunInit(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way + 9);
 }
 
-static void Wifi_2DC_WorkPatAnimWallWalkInit(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way + 5);
+static void Wifi_2DC_WorkPatAnimWallWalkInit(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way + 5);
 }
 
-static void Wifi_2DC_WorkPatAnimSlowWalkInit(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way + 5);
+static void Wifi_2DC_WorkPatAnimSlowWalkInit(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way + 5);
 }
 
-static void Wifi_2DC_WorkPatAnimHighWalk2Init(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way + 5);
+static void Wifi_2DC_WorkPatAnimHighWalk2Init(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way + 5);
 }
 
-static void Wifi_2DC_WorkPatAnimHighWalk4Init(WIFI_2DCWK *wk, u32 way) {
-    wk->way = way;
-    CellActor_ChangeSequence(wk->actor, way + 5);
+static void Wifi_2DC_WorkPatAnimHighWalk4Init(WIFI_2DCWK *work, u32 way) {
+    work->way = way;
+    CellActor_ChangeSequence(work->actor, way + 5);
 }
 
-static void Wifi_2DC_WorkPatAnimRotaMain(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, 2 * FX32_ONE);
+static void Wifi_2DC_WorkPatAnimRotaMain(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, 2 * FX32_ONE);
 }
 
-static void Wifi_2DC_WorkPatAnimWalkMain(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, 2 * FX32_ONE);
+static void Wifi_2DC_WorkPatAnimWalkMain(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, 2 * FX32_ONE);
 }
 
 // Turns to the new way after the first frame
-static void Wifi_2DC_WorkPatAnimTurnMain(WIFI_2DCWK *wk) {
-    if (wk->frame == 0) {
-        CellActor_SetAnimSpeed(wk->actor, 1);
+static void Wifi_2DC_WorkPatAnimTurnMain(WIFI_2DCWK *work) {
+    if (work->frame == 0) {
+        CellActor_SetAnimSpeed(work->actor, 1);
     } else {
-        CellActor_SetSequence(wk->actor, wk->way + 5);
+        CellActor_SetSequence(work->actor, work->way + 5);
     }
 }
 
-static void Wifi_2DC_WorkPatAnimRunMain(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, 2 * FX32_ONE);
+static void Wifi_2DC_WorkPatAnimRunMain(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, 2 * FX32_ONE);
 }
 
-static void Wifi_2DC_WorkPatAnimWallWalkMain(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, FX32_ONE);
+static void Wifi_2DC_WorkPatAnimWallWalkMain(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, FX32_ONE);
 }
 
-static void Wifi_2DC_WorkPatAnimSlowWalkMain(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, FX32_ONE);
+static void Wifi_2DC_WorkPatAnimSlowWalkMain(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, FX32_ONE);
 }
 
-static void Wifi_2DC_WorkPatAnimHighWalk2Main(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, 8 * FX32_ONE);
+static void Wifi_2DC_WorkPatAnimHighWalk2Main(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, 8 * FX32_ONE);
 }
 
-static void Wifi_2DC_WorkPatAnimHighWalk4Main(WIFI_2DCWK *wk) {
-    CellActor_SetAnimSpeed(wk->actor, 6 * FX32_ONE);
+static void Wifi_2DC_WorkPatAnimHighWalk4Main(WIFI_2DCWK *work) {
+    CellActor_SetAnimSpeed(work->actor, 6 * FX32_ONE);
 }
 
-static BOOL Wifi_2DC_WorkCleanCheck(const WIFI_2DCWK *wk) {
-    if (wk->actor == NULL) {
+static BOOL Wifi_2DC_WorkCleanCheck(const WIFI_2DCWK *work) {
+    if (work->actor == NULL) {
         return TRUE;
     }
     return FALSE;

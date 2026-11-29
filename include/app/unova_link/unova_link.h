@@ -421,18 +421,18 @@ void KeySystemTags_Set(KeySystemTag *tags, const char *tag, u32 value);
 void KeySystemTags_Remove(KeySystemTag *tags, const char *tag);
 BOOL KeySystemTags_Has(KeySystemTag *tags, const char *tag);
 u32 KeySystemTags_Get(KeySystemTag *tags, const char *tag);
-void KeySystem_Setup(KeySystemWork *wk, HeapID heapId);
-void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds);
-void KeySystem_CreateMessageWindow(KeySystemWork *wk, HeapID heapId);
-void KeySystem_FreeMessageWindow(KeySystemWork *wk);
-void KeySystem_CreateMessageWindowOn(KeySystemWork *wk, u8 bg, HeapID heapId);
-void KeySystem_FreeMessageWindowOn(KeySystemWork *wk, u32 bg);
-void KeySystem_FreeTitleWindow(KeySystemWork *wk);
-void KeySystem_CreateTitleWindow(KeySystemWork *wk, u8 width, HeapID heapId);
-void KeySystem_CreateInfoWindow(KeySystemWork *wk, HeapID heapId);
-void KeySystem_FreeInfoWindow(KeySystemWork *wk);
-void KeySystem_CreateYesNoMenu(KeySystemWork *wk, HeapID heapId);
-void KeySystem_FreeMenu(KeySystemWork *wk);
+void KeySystem_Setup(KeySystemWork *work, HeapID heapId);
+void KeySystem_Teardown(KeySystemWork *work, BOOL keepSounds);
+void KeySystem_CreateMessageWindow(KeySystemWork *work, HeapID heapId);
+void KeySystem_FreeMessageWindow(KeySystemWork *work);
+void KeySystem_CreateMessageWindowOn(KeySystemWork *work, u8 bg, HeapID heapId);
+void KeySystem_FreeMessageWindowOn(KeySystemWork *work, u32 bg);
+void KeySystem_FreeTitleWindow(KeySystemWork *work);
+void KeySystem_CreateTitleWindow(KeySystemWork *work, u8 width, HeapID heapId);
+void KeySystem_CreateInfoWindow(KeySystemWork *work, HeapID heapId);
+void KeySystem_FreeInfoWindow(KeySystemWork *work);
+void KeySystem_CreateYesNoMenu(KeySystemWork *work, HeapID heapId);
+void KeySystem_FreeMenu(KeySystemWork *work);
 void KeySystem_SequenceTop(KeySystemSequence *seq, int *state, void *work);
 
 // key_system_graphic.c
@@ -699,13 +699,13 @@ void KeySystemNet_SetErrorCallback(KeySystemNet *net, void (*callback)(void *wor
 KeySystemNetRequest *KeySystemNet_GetRequest(KeySystemNet *net);
 
 // key_system_flow.c (a guessed name)
-void KeySystemFlow_Init(KeySystemWork *wk, HeapID heapId);
-void KeySystemFlow_Exit(KeySystemWork *wk);
+void KeySystemFlow_Init(KeySystemWork *work, HeapID heapId);
+void KeySystemFlow_Exit(KeySystemWork *work);
 void KeySystemFlow_SequenceGameClear(KeySystemSequence *seq, int *state, void *work);
 void KeySystemFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work);
 
 // data_convert_flow.c
-void DataConvert_Init(KeySystemWork *wk, HeapID heapId);
+void DataConvert_Init(KeySystemWork *work, HeapID heapId);
 void DataConvert_SequenceMenu(KeySystemSequence *seq, int *state, void *work);
 
 // wb_save_block.c (a guessed name)
@@ -715,8 +715,8 @@ void *WBSaveBlock_Get(void *save, int block);
 WBSaveData *WBSaveConvert_Create(void *save, HeapID heapId);
 
 // cygnus_flow.c
-void CygnusFlow_Init(KeySystemWork *wk, HeapID heapId);
-void CygnusFlow_Exit(KeySystemWork *wk);
+void CygnusFlow_Init(KeySystemWork *work, HeapID heapId);
+void CygnusFlow_Exit(KeySystemWork *work);
 void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *work);
 
 #endif // POKEBW2_APP_UNOVA_LINK_H

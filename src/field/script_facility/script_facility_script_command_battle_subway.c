@@ -320,9 +320,9 @@ static u32 BSubway_GetZonePlayMode(Field *field);
 static u16 BSubway_GetPlayerObjCode(PlayerInfo *info);
 
 BOOL ScriptCommand_BattleSubway_CreateWork(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
-    GameSystem *gsys = ScriptWork_GetGameSystem(work);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(data);
+    GameSystem *gsys = ScriptWork_GetGameSystem(data);
     u16 resume = VM_Read16(vm);
 
     BattleSubwayScript_CreateWork(gsys, resume, ScriptReadAny(vm, env));
@@ -330,17 +330,17 @@ BOOL ScriptCommand_BattleSubway_CreateWork(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_BattleSubway_ClearWork(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(data);
 
-    BattleSubwayScript_ClearWorkPtr(ScriptWork_GetGameSystem(work));
+    BattleSubwayScript_ClearWorkPtr(ScriptWork_GetGameSystem(data));
     return FALSE;
 }
 
 BOOL ScriptCommand_BattleSubway_FreeWork(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
-    GameSystem *gsys = ScriptWork_GetGameSystem(work);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(data);
+    GameSystem *gsys = ScriptWork_GetGameSystem(data);
 
     BattleSubwayScript_DeleteWork(gsys, GameData_GetBSubwayScriptWork(GSYS_GetGameData(gsys)));
     return FALSE;
@@ -349,9 +349,9 @@ BOOL ScriptCommand_BattleSubway_FreeWork(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     PartyPkm *pkm;
     BOOL result = FALSE;
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
-    GameSystem *gsys = ScriptWork_GetGameSystem(work);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(data);
+    GameSystem *gsys = ScriptWork_GetGameSystem(data);
     GameData *gameData = GSYS_GetGameData(gsys);
     SaveControl *save = GameData_GetSaveControl(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
@@ -365,7 +365,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     u16 operand0 = ScriptReadAny(vm, env);
     u16 operand1 = ScriptReadAny(vm, env);
     u16 retWorkId = VM_Read16(vm);
-    u16 *retWork = ScriptWork_GetWorkAddr(work, gameData, retWorkId);
+    u16 *retWork = ScriptWork_GetWorkAddr(data, gameData, retWorkId);
     FieldActor *actor;
     EventWifiBSubwayArgs args;
 
@@ -565,7 +565,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     case BATTLE_SUBWAY_TOOL_SHOW_WIFI_LEADER_MESSAGE:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
-        ScriptWork_CallEvent(work, EventBSubwayLeaderMessage_Create(gsys, GetActorUserParam(actor, 0), operand0));
+        ScriptWork_CallEvent(data, EventBSubwayLeaderMessage_Create(gsys, GetActorUserParam(actor, 0), operand0));
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_HAS_MODE_STAGE:
@@ -619,7 +619,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         if (operand0 == TRUE) {
             cursorRow = TRUE;
         }
-        ScriptWork_CallEvent(work, EventBSubwayMessageWindow_Create(gsys, env, retWork, cursorRow));
+        ScriptWork_CallEvent(data, EventBSubwayMessageWindow_Create(gsys, env, retWork, cursorRow));
         result = TRUE;
         break;
     }
@@ -647,7 +647,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     case BATTLE_SUBWAY_TOOL_UPLOAD_WIFI_RESULTS:
         args.mode = WIFI_BATTLE_SUBWAY_MODE_UPLOAD;
         args.result = retWork;
-        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
+        ScriptWork_CallEvent(data, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
                                                                    EventWifiBSubway_CreateFromArgs, &args));
         result = TRUE;
         break;
@@ -655,13 +655,13 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         result = TRUE;
         args.mode = WIFI_BATTLE_SUBWAY_MODE_DOWNLOAD_TRAIN;
         args.result = retWork;
-        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
+        ScriptWork_CallEvent(data, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
                                                                    EventWifiBSubway_CreateFromArgs, &args));
         break;
     case BATTLE_SUBWAY_TOOL_DOWNLOAD_WIFI_LEADERS:
         args.mode = WIFI_BATTLE_SUBWAY_MODE_DOWNLOAD_LEADERS;
         args.result = retWork;
-        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
+        ScriptWork_CallEvent(data, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
                                                                    EventWifiBSubway_CreateFromArgs, &args));
         result = TRUE;
         break;
@@ -684,7 +684,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         *retWork = BSubwayWifiData_HasLeaders(data3A);
         break;
     case BATTLE_SUBWAY_TOOL_SHOW_RECORDS:
-        ScriptWork_CallEvent(work, EventBSubwayRecords_Create(gsys));
+        ScriptWork_CallEvent(data, EventBSubwayRecords_Create(gsys));
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_RANK:
@@ -712,7 +712,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     case BATTLE_SUBWAY_TOOL_SELECT_MEMBERS: {
         u8 value = BSubwayPlayData_GetData(playData, BATTLE_SUBWAY_PLAY_USE_BATTLE_BOX, NULL);
 
-        ScriptWork_CallEvent(work, EventBSubwayPokemonSelect_Create(bsw, gsys, value));
+        ScriptWork_CallEvent(data, EventBSubwayPokemonSelect_Create(bsw, gsys, value));
         result = TRUE;
         break;
     }
@@ -745,7 +745,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         *retWork = BattleSubwayScript_GetTrainerObjCode(bsw, operand0);
         break;
     case BATTLE_SUBWAY_TOOL_START_BATTLE:
-        ScriptWork_CallEvent(work, EventBSubwayBattle_Create(bsw, gsys, field));
+        ScriptWork_CallEvent(data, EventBSubwayBattle_Create(bsw, gsys, field));
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_GET_CURRENT_MODE:
@@ -778,7 +778,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     case BATTLE_SUBWAY_TOOL_SHOW_TRAINER_MESSAGE_TOP_RIGHT:
         ScriptWork_CallEvent(
-            work, EventBSubwayTrainerMessage_Create(bsw, gsys, operand0, operand1, MESSAGE_WINDOW_POSITION_TOP_RIGHT));
+            data, EventBSubwayTrainerMessage_Create(bsw, gsys, operand0, operand1, MESSAGE_WINDOW_POSITION_TOP_RIGHT));
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_SAVE_MEMBERS:
@@ -939,7 +939,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         if (bsw->ov306Param.counter > BATTLE_SUBWAY_COUNT_MAX) {
             bsw->ov306Param.counter = BATTLE_SUBWAY_COUNT_MAX;
         }
-        ScriptWork_CallEvent(work, EventFieldSubprocessTransition_CreateWithCallback(gsys, field, OVERLAY_ID(306),
+        ScriptWork_CallEvent(data, EventFieldSubprocessTransition_CreateWithCallback(gsys, field, OVERLAY_ID(306),
                                                                                      &BattleRecordSelectProcFunctions,
                                                                                      &bsw->ov306Param, NULL, NULL));
         result = TRUE;
@@ -968,7 +968,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         break;
     }
     case BATTLE_SUBWAY_TOOL_SHOW_TRAINER_MESSAGE_BOTTOM_RIGHT:
-        ScriptWork_CallEvent(work, EventBSubwayTrainerMessage_Create(bsw, gsys, operand0, operand1,
+        ScriptWork_CallEvent(data, EventBSubwayTrainerMessage_Create(bsw, gsys, operand0, operand1,
                                                                      MESSAGE_WINDOW_POSITION_BOTTOM_RIGHT));
         result = TRUE;
         break;
@@ -1033,7 +1033,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case BATTLE_SUBWAY_TOOL_END_COMM:
-        ScriptWork_CallEvent(work, EventBSubwayCommEnd_Create(gsys, bsw));
+        ScriptWork_CallEvent(data, EventBSubwayCommEnd_Create(gsys, bsw));
         result = TRUE;
         break;
     case BATTLE_SUBWAY_TOOL_WAIT_COMM_TIMING:
@@ -1075,7 +1075,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         MI_CpuFill8(&bsw->ircMatchParam, 0, sizeof(bsw->ircMatchParam));
         bsw->ircMatchParam.gameData = gameData;
         bsw->ircMatchParam.result = IRCBATTLEMATCH_MODE_BATTLE_SUBWAY;
-        ScriptWork_CallEvent(work, EventFieldSubprocessTransition_CreateWithCallback(
+        ScriptWork_CallEvent(data, EventFieldSubprocessTransition_CreateWithCallback(
                                        gsys, field, OVERLAY_IRCBATTLEMATCH, &IRCBATTLEMATCH_PROC_FUNCTIONS,
                                        &bsw->ircMatchParam, NULL, NULL));
         result = TRUE;
@@ -1147,10 +1147,10 @@ static BOOL ScriptNative_BSubwaySendWait(VM *vm, void *env) {
 }
 
 static BOOL ScriptNative_BSubwayTimingWait(VM *vm, void *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(work));
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
     BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
-    u16 *var = ScriptWork_GetWorkAddr(work, gameData, bsw->resultVarId);
+    u16 *var = ScriptWork_GetWorkAddr(data, gameData, bsw->resultVarId);
 
     if (GFL_NetErrCheck()) {
         *var = 0;
@@ -1164,9 +1164,9 @@ static BOOL ScriptNative_BSubwayTimingWait(VM *vm, void *env) {
 }
 
 static BOOL ScriptNative_BSubwayParentEntryMenuWait(VM *vm, void *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
-    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(work));
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(data);
+    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
     SaveControl *save = GameData_GetSaveControl(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
     BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
@@ -1195,9 +1195,9 @@ static BOOL ScriptNative_BSubwayParentEntryMenuWait(VM *vm, void *env) {
 }
 
 static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
-    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(work));
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(data);
+    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
     SaveControl *save = GameData_GetSaveControl(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
     BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
@@ -1223,11 +1223,11 @@ static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env) {
 }
 
 static BOOL ScriptNative_BSubwayRecvWait(VM *vm, void *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(work));
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
+    GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(data));
     BSubwayScrWork *bsw = GameData_GetBSubwayScriptWork(gameData);
 
-    if (BSubwayComm_CheckRecv(bsw, ScriptWork_GetWorkAddr(work, gameData, bsw->resultVarId)) == TRUE) {
+    if (BSubwayComm_CheckRecv(bsw, ScriptWork_GetWorkAddr(data, gameData, bsw->resultVarId)) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -1288,36 +1288,36 @@ enum {
 };
 
 static GameEventReturnCode EventBSubwayMessageWindow_Callback(GameEvent *event, u32 *state, void *data) {
-    BSubwayMessageEvent *wk = data;
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(wk->env);
+    BSubwayMessageEvent *work = data;
+    ScriptWork *arg = FieldScriptEnv_GetScriptWork(work->env);
 
     switch (*state) {
     case STEP_SET_WAIT:
-        FieldScriptEnv_SetWaitCounter(wk->env, 1);
+        FieldScriptEnv_SetWaitCounter(work->env, 1);
         (*state)++;
     case STEP_OPEN_YES_NUMBER:
-        if (FieldScriptEnv_UpdateWaitCounter(wk->env) == TRUE) {
-            wk->window = MessageBGPrinter_CreateYesNoMenu(
-                Field_GetMessageBGSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(wk->env))), wk->cursorRow);
+        if (FieldScriptEnv_UpdateWaitCounter(work->env) == TRUE) {
+            work->window = MessageBGPrinter_CreateYesNoMenu(
+                Field_GetMessageBGSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(work->env))), work->cursorRow);
             (*state)++;
         }
         break;
     case STEP_WAIT_YES_NUMBER:
-        switch (MessageBGPrinter_YesNoMenuMain(wk->window)) {
+        switch (MessageBGPrinter_YesNoMenuMain(work->window)) {
         case MESSAGE_BG_YES_NO_YES:
-            *wk->var = MESSAGE_BG_YES_NO_YES;
+            *work->var = MESSAGE_BG_YES_NO_YES;
             (*state)++;
             break;
         case MESSAGE_BG_YES_NO_WAITING:
             break;
         default:
-            *wk->var = MESSAGE_BG_YES_NO_NUMBER;
+            *work->var = MESSAGE_BG_YES_NO_NUMBER;
             (*state)++;
             break;
         }
         break;
     case STEP_CLOSE_MENU:
-        MessageBGPrinter_DeleteMenuFunction(wk->window);
+        MessageBGPrinter_DeleteMenuFunction(work->window);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1325,11 +1325,11 @@ static GameEventReturnCode EventBSubwayMessageWindow_Callback(GameEvent *event, 
 
 static GameEvent *EventBSubwayMessageWindow_Create(GameSystem *gsys, FieldScriptEnv *env, u16 *var, u32 cursorRow) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayMessageWindow_Callback, sizeof(BSubwayMessageEvent));
-    BSubwayMessageEvent *wk = GameEvent_GetData(event);
+    BSubwayMessageEvent *work = GameEvent_GetData(event);
 
-    wk->env = env;
-    wk->var = var;
-    wk->cursorRow = cursorRow;
+    work->env = env;
+    work->var = var;
+    work->cursorRow = cursorRow;
     return event;
 }
 

@@ -522,9 +522,9 @@ static inline u32 PokemonTrade_GetPressedKeys(void) {
 }
 
 // The trade demo, overlays 192 and 193
-void PokemonTradeIrcDemo_Start(PokemonTradeWork *wk);
-void PokemonTradeDemoCommon_Start(PokemonTradeWork *wk);
-void PokemonTradeDemoDown_Start(PokemonTradeWork *wk);
-void PokemonTradeDemoMiddle_Start(PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_Start(PokemonTradeWork *work);
+void PokemonTradeDemoCommon_Start(PokemonTradeWork *work);
+void PokemonTradeDemoDown_Start(PokemonTradeWork *work);
+void PokemonTradeDemoMiddle_Start(PokemonTradeWork *work);
 
 #endif // POKEBW2_COMMUNICATION_POKEMON_TRADE_POKEMON_TRADE_LOCAL_H

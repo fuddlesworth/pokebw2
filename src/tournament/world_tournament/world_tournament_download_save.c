@@ -32,61 +32,61 @@ static const WorldTournamentDownloadSaveBlock
         { SAVE_EXTRA_ID_TOURNAMENT_2, 0 },
     };
 
-static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *wk, int slot);
-static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *wk);
-static BOOL WorldTournamentDownloadSave_IsCaught(TDownloadWork *wk, int species);
-static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *wk);
+static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *work, int slot);
+static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *work);
+static BOOL WorldTournamentDownloadSave_IsCaught(TDownloadWork *work, int species);
+static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *work);
 
-int WorldTournamentDownloadSave_LoadSaved(TDownloadWork *wk) {
+int WorldTournamentDownloadSave_LoadSaved(TDownloadWork *work) {
     int i;
     int count = 0;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
-        if (WorldTournamentDownloadSave_LoadSlot(wk, i) == TRUE) {
-            wk->saveFlags |= WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i);
-            wk->lastSlot = i;
+        if (WorldTournamentDownloadSave_LoadSlot(work, i) == TRUE) {
+            work->saveFlags |= WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i);
+            work->lastSlot = i;
             count++;
         }
     }
     return count;
 }
 
-static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *wk, int slot) {
+static BOOL WorldTournamentDownloadSave_LoadSlot(TDownloadWork *work, int slot) {
     SaveControl *save;
     BOOL loaded = FALSE;
     u32 block;
     void *src;
 
-    wk->savedData[slot] = GFL_HeapAllocate(HEAPID_TAIL(wk->heapId), sizeof(WorldTournamentDownloadNetData), FALSE,
-                                           "t_download_save.c", 138);
-    MIi_CpuClear32(0, wk->savedData[slot], sizeof(WorldTournamentDownloadNetData));
-    save = GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys));
+    work->savedData[slot] = GFL_HeapAllocate(HEAPID_TAIL(work->heapId), sizeof(WorldTournamentDownloadNetData), FALSE,
+                                             "t_download_save.c", 138);
+    MIi_CpuClear32(0, work->savedData[slot], sizeof(WorldTournamentDownloadNetData));
+    save = GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys));
     block = sWorldTournamentDownloadSaveBlocks[slot].block;
-    if (SaveControl_OpenExtraBlock(save, block, wk->heapId) == TRUE) {
+    if (SaveControl_OpenExtraBlock(save, block, work->heapId) == TRUE) {
         src = getAddressOfExtraSaveBlk(save, block, sWorldTournamentDownloadSaveBlocks[slot].offset);
-        MIi_CpuCopy32(src, wk->savedData[slot], sizeof(WorldTournamentDownloadNetData));
+        MIi_CpuCopy32(src, work->savedData[slot], sizeof(WorldTournamentDownloadNetData));
         loaded = TRUE;
     }
     freeIntermediateSaveExtraBlksAfterLoad(save, block);
     return loaded;
 }
 
-void WorldTournamentDownloadSave_FreeSaved(TDownloadWork *wk) {
+void WorldTournamentDownloadSave_FreeSaved(TDownloadWork *work) {
     int i;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
-        if (wk->savedData[i] != NULL) {
-            GFL_HeapFree(wk->savedData[i]);
-            wk->savedData[i] = NULL;
+        if (work->savedData[i] != NULL) {
+            GFL_HeapFree(work->savedData[i]);
+            work->savedData[i] = NULL;
         }
     }
 }
 
-int WorldTournamentDownloadSave_LoadDownloaded(TDownloadWork *wk) {
-    return WorldTournamentDownloadSave_LoadReceived(wk);
+int WorldTournamentDownloadSave_LoadDownloaded(TDownloadWork *work) {
+    return WorldTournamentDownloadSave_LoadReceived(work);
 }
 
-void WorldTournamentDownloadSave_LoadString(TDownloadWork *wk, const WorldTournamentDownloadNetData *data, int kind,
+void WorldTournamentDownloadSave_LoadString(TDownloadWork *work, const WorldTournamentDownloadNetData *data, int kind,
                                             StrBuf *stringBuffer) {
     if (kind == WORLD_TOURNAMENT_DOWNLOAD_STRING_NAME) {
         GFL_StringBufLoadFixedString(stringBuffer, data->name, WORLD_TOURNAMENT_DOWNLOAD_NET_NAME_LENGTH);
@@ -97,7 +97,8 @@ void WorldTournamentDownloadSave_LoadString(TDownloadWork *wk, const WorldTourna
     }
 }
 
-int WorldTournamentDownloadSave_CountEntries(TDownloadWork *wk, const WorldTournamentDownloadNetData *data, int kind) {
+int WorldTournamentDownloadSave_CountEntries(TDownloadWork *work, const WorldTournamentDownloadNetData *data,
+                                             int kind) {
     int i, j;
     int count = 0;
     const u8 *bits;
@@ -107,7 +108,7 @@ int WorldTournamentDownloadSave_CountEntries(TDownloadWork *wk, const WorldTourn
         for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_NET_SPECIES_BYTES; i++) {
             for (j = 0; j < 8; j++) {
                 if (bits[i] & (1 << j)) {
-                    if (WorldTournamentDownloadSave_IsCaught(wk, i * 8 + j) == TRUE) {
+                    if (WorldTournamentDownloadSave_IsCaught(work, i * 8 + j) == TRUE) {
                         count++;
                     }
                 }
@@ -135,7 +136,7 @@ int WorldTournamentDownloadSave_CountEntries(TDownloadWork *wk, const WorldTourn
     return count;
 }
 
-u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *wk, const WorldTournamentDownloadNetData *data, int kind,
+u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *work, const WorldTournamentDownloadNetData *data, int kind,
                                          int number) {
     int i, j;
     int count;
@@ -148,7 +149,7 @@ u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *wk, const WorldTournamen
         for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_NET_SPECIES_BYTES; i++) {
             for (j = 0; j < 8; j++) {
                 if (bits[i] & (1 << j)) {
-                    if (WorldTournamentDownloadSave_IsCaught(wk, i * 8 + j) == TRUE) {
+                    if (WorldTournamentDownloadSave_IsCaught(work, i * 8 + j) == TRUE) {
                         count++;
                         if (number == count) {
                             return i * 8 + j;
@@ -181,28 +182,28 @@ u32 WorldTournamentDownloadSave_GetEntry(TDownloadWork *wk, const WorldTournamen
     return 0;
 }
 
-void WorldTournamentDownloadSave_StartSave(TDownloadWork *wk, int src, int dest) {
+void WorldTournamentDownloadSave_StartSave(TDownloadWork *work, int src, int dest) {
     GameData *gameData;
     SaveControl *save;
     u32 block;
     WorldTournamentDownloadNetData *data;
 
-    if (!(wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING)) {
-        data = wk->receivedData[src];
-        wk->copySrc = src;
-        wk->copyDest = dest;
-        gameData = GSYS_GetGameData(wk->param->gsys);
+    if (!(work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING)) {
+        data = work->receivedData[src];
+        work->copySrc = src;
+        work->copyDest = dest;
+        gameData = GSYS_GetGameData(work->param->gsys);
         save = GameData_GetSaveControl(gameData);
         block = sWorldTournamentDownloadSaveBlocks[dest].block;
-        SaveControl_OpenExtraBlock(save, block, wk->heapId);
+        SaveControl_OpenExtraBlock(save, block, work->heapId);
         MIi_CpuCopy32(data, getAddressOfExtraSaveBlk(save, block, sWorldTournamentDownloadSaveBlocks[dest].offset),
                       sizeof(WorldTournamentDownloadNetData));
         GameData_StartSaveBlock(gameData, block);
-        wk->saveFlags |= WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING;
+        work->saveFlags |= WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING;
     }
 }
 
-BOOL WorldTournamentDownloadSave_UpdateSave(TDownloadWork *wk) {
+BOOL WorldTournamentDownloadSave_UpdateSave(TDownloadWork *work) {
     BOOL saving = TRUE;
     GameData *gameData;
     SaveControl *save;
@@ -210,53 +211,53 @@ BOOL WorldTournamentDownloadSave_UpdateSave(TDownloadWork *wk) {
     u32 block;
     u32 state;
 
-    if (!(wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING)) {
+    if (!(work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING)) {
         return FALSE;
     }
-    dest = wk->copyDest;
-    gameData = GSYS_GetGameData(wk->param->gsys);
+    dest = work->copyDest;
+    gameData = GSYS_GetGameData(work->param->gsys);
     save = GameData_GetSaveControl(gameData);
     block = sWorldTournamentDownloadSaveBlocks[dest].block;
     state = GameData_UpdateSaveBlock(gameData, block);
     if (state == SAVE_RESULT_OK || state == SAVE_RESULT_NG) {
         freeIntermediateSaveExtraBlksAfterLoad(save, block);
-        wk->saveFlags &= ~WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING;
-        WorldTournamentDownloadSave_CopyToSlot(wk);
+        work->saveFlags &= ~WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SAVING;
+        WorldTournamentDownloadSave_CopyToSlot(work);
         saving = FALSE;
     }
     return saving;
 }
 
-void WorldTournamentDownloadSave_CreateWaitIcon(TDownloadWork *wk) {
-    wk->waitIcon = WaitIcon_CreateTCBEx(wk->tcbEx, wk->windows[WORLD_TOURNAMENT_DOWNLOAD_WINDOW_MESSAGE].window, 15, 16,
-                                        wk->heapId);
+void WorldTournamentDownloadSave_CreateWaitIcon(TDownloadWork *work) {
+    work->waitIcon = WaitIcon_CreateTCBEx(work->tcbEx, work->windows[WORLD_TOURNAMENT_DOWNLOAD_WINDOW_MESSAGE].window,
+                                          15, 16, work->heapId);
 }
 
-void WorldTournamentDownloadSave_UpdateWaitIcon(TDownloadWork *wk) {
-    if (wk->waitIcon != NULL) {
-        WaitIcon_Main(wk->waitIcon);
+void WorldTournamentDownloadSave_UpdateWaitIcon(TDownloadWork *work) {
+    if (work->waitIcon != NULL) {
+        WaitIcon_Main(work->waitIcon);
     }
 }
 
-void WorldTournamentDownloadSave_FreeWaitIcon(TDownloadWork *wk) {
-    if (wk->waitIcon != NULL) {
-        WaitIcon_Free(wk->waitIcon);
-        wk->waitIcon = NULL;
+void WorldTournamentDownloadSave_FreeWaitIcon(TDownloadWork *work) {
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
     }
 }
 
-int WorldTournamentDownloadSave_FindFreeSlot(TDownloadWork *wk) {
-    return WorldTournamentDownloadSave_FindSlot(wk, 1);
+int WorldTournamentDownloadSave_FindFreeSlot(TDownloadWork *work) {
+    return WorldTournamentDownloadSave_FindSlot(work, 1);
 }
 
-BOOL WorldTournamentDownloadSave_IsSaved(TDownloadWork *wk, int index) {
+BOOL WorldTournamentDownloadSave_IsSaved(TDownloadWork *work, int index) {
     BOOL found = FALSE;
-    u16 id = wk->receivedData[index]->id;
+    u16 id = work->receivedData[index]->id;
     s16 i;
 
-    for (i = 0; i < wk->lastSlot + 1; i++) {
-        if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i)) {
-            if (id == wk->savedData[i]->id) {
+    for (i = 0; i < work->lastSlot + 1; i++) {
+        if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i)) {
+            if (id == work->savedData[i]->id) {
                 found = TRUE;
                 break;
             }
@@ -265,27 +266,28 @@ BOOL WorldTournamentDownloadSave_IsSaved(TDownloadWork *wk, int index) {
     return found;
 }
 
-static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *wk) {
+static void WorldTournamentDownloadSave_CopyToSlot(TDownloadWork *work) {
     int i;
     int count;
 
-    MIi_CpuCopy32(wk->receivedData[wk->copySrc], wk->savedData[wk->copyDest], sizeof(WorldTournamentDownloadNetData));
-    wk->saveFlags |= WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(wk->copyDest);
+    MIi_CpuCopy32(work->receivedData[work->copySrc], work->savedData[work->copyDest],
+                  sizeof(WorldTournamentDownloadNetData));
+    work->saveFlags |= WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(work->copyDest);
     count = 0;
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
-        if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i)) {
-            wk->lastSlot = i;
+        if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i)) {
+            work->lastSlot = i;
             count++;
         }
     }
     if (count > WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS) {
         count = WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS;
     }
-    wk->slotCount = count;
+    work->slotCount = count;
 }
 
-static BOOL WorldTournamentDownloadSave_IsCaught(TDownloadWork *wk, int species) {
-    return PokemonDex_IsCaught(GameData_GetPokedex(GSYS_GetGameData(wk->param->gsys)), species);
+static BOOL WorldTournamentDownloadSave_IsCaught(TDownloadWork *work, int species) {
+    return PokemonDex_IsCaught(GameData_GetPokedex(GSYS_GetGameData(work->param->gsys)), species);
 }
 
 static inline BOOL WorldTournamentDownloadSave_IsKindUsable(u32 kind) {
@@ -323,35 +325,35 @@ static inline BOOL WorldTournamentDownloadSave_IsValid(WorldTournamentDownloadNe
     return FALSE;
 }
 
-static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *wk) {
+static int WorldTournamentDownloadSave_LoadReceived(TDownloadWork *work) {
     int i;
     int count = 0;
     WorldTournamentDownloadNetData *data;
 
     for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_RECEIVED_MAX; i++) {
-        data = (WorldTournamentDownloadNetData *)wk->param->downloadBuffer + i;
+        data = (WorldTournamentDownloadNetData *)work->param->downloadBuffer + i;
         if (WorldTournamentDownloadSave_IsValid(data) == TRUE) {
-            wk->receivedData[count] = GFL_HeapAllocate(HEAPID_TAIL(wk->heapId), sizeof(WorldTournamentDownloadNetData),
-                                                       TRUE, "t_download_save.c", 695);
-            MIi_CpuCopy32(data, wk->receivedData[count], sizeof(WorldTournamentDownloadNetData));
+            work->receivedData[count] = GFL_HeapAllocate(
+                HEAPID_TAIL(work->heapId), sizeof(WorldTournamentDownloadNetData), TRUE, "t_download_save.c", 695);
+            MIi_CpuCopy32(data, work->receivedData[count], sizeof(WorldTournamentDownloadNetData));
             count++;
         }
     }
     return count;
 }
 
-int WorldTournamentDownloadSave_FindSlot(TDownloadWork *wk, int findFree) {
+int WorldTournamentDownloadSave_FindSlot(TDownloadWork *work, int findFree) {
     int i;
 
     if (findFree == 0) {
         for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
-            if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i)) {
+            if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i)) {
                 return i;
             }
         }
     } else {
         for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_SAVE_SLOTS; i++) {
-            if (!(wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i))) {
+            if (!(work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(i))) {
                 return i;
             }
         }
@@ -359,28 +361,28 @@ int WorldTournamentDownloadSave_FindSlot(TDownloadWork *wk, int findFree) {
     return -1;
 }
 
-int WorldTournamentDownloadSave_NextSlot(TDownloadWork *wk, BOOL down, int pos) {
+int WorldTournamentDownloadSave_NextSlot(TDownloadWork *work, BOOL down, int pos) {
     if (down == FALSE) {
         if (pos == 1) {
-            if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(0)) {
+            if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(0)) {
                 pos = 0;
             }
         } else if (pos == 2) {
-            if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(1)) {
+            if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(1)) {
                 pos = 1;
-            } else if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(0)) {
+            } else if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(0)) {
                 pos = 0;
             }
         }
     } else {
         if (pos == 1) {
-            if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(2)) {
+            if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(2)) {
                 pos = 2;
             }
         } else if (pos == 0) {
-            if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(1)) {
+            if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(1)) {
                 pos = 1;
-            } else if (wk->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(2)) {
+            } else if (work->saveFlags & WORLD_TOURNAMENT_DOWNLOAD_SAVE_FLAG_SLOT(2)) {
                 pos = 2;
             }
         }

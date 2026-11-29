@@ -282,115 +282,116 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
 static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, void *work);
 static void LiveBattleMatchFlow_StepRecord(WifiBattleMatchTask *task, u32 *seq, void *work);
 static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, void *work);
-static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind);
-static void LiveBattleMatchFlow_MenuFree(LiveBattleMatchFlow *wk);
-static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *wk, u32 msgId, u32 type);
-static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_Exit(LiveBattleMatchFlow *wk, u32 result);
-static void LiveBattleMatchFlow_PlayerCardCreate(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_PlayerCardCreateWait(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_PlayerCardDelete(LiveBattleMatchFlow *wk);
-static BOOL LiveBattleMatchFlow_PlayerCardIsReady(LiveBattleMatchFlow *wk);
-static BOOL LiveBattleMatchFlow_PlayerCardIsDone(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_PlayerCardShow(LiveBattleMatchFlow *wk, u32 page);
-static void LiveBattleMatchFlow_PartnerCardCreate(LiveBattleMatchFlow *wk, WifiBattleMatchPlayer *data);
-static void LiveBattleMatchFlow_PartnerCardDelete(LiveBattleMatchFlow *wk);
-static BOOL LiveBattleMatchFlow_PartnerCardIsDone(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_TeamListCreate(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_TeamListDelete(LiveBattleMatchFlow *wk);
-static BOOL LiveBattleMatchFlow_TeamListIsReady(LiveBattleMatchFlow *wk);
-static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *wk, PokeParty *dest);
-static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_SetEntryField2(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *wk);
-static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *wk);
-static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *wk);
+static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *work, u32 kind);
+static void LiveBattleMatchFlow_MenuFree(LiveBattleMatchFlow *work);
+static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *work, u32 msgId, u32 type);
+static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_Exit(LiveBattleMatchFlow *work, u32 result);
+static void LiveBattleMatchFlow_PlayerCardCreate(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_PlayerCardCreateWait(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_PlayerCardDelete(LiveBattleMatchFlow *work);
+static BOOL LiveBattleMatchFlow_PlayerCardIsReady(LiveBattleMatchFlow *work);
+static BOOL LiveBattleMatchFlow_PlayerCardIsDone(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_PlayerCardShow(LiveBattleMatchFlow *work, u32 page);
+static void LiveBattleMatchFlow_PartnerCardCreate(LiveBattleMatchFlow *work, WifiBattleMatchPlayer *data);
+static void LiveBattleMatchFlow_PartnerCardDelete(LiveBattleMatchFlow *work);
+static BOOL LiveBattleMatchFlow_PartnerCardIsDone(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_TeamListCreate(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_TeamListDelete(LiveBattleMatchFlow *work);
+static BOOL LiveBattleMatchFlow_TeamListIsReady(LiveBattleMatchFlow *work);
+static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokeParty *dest);
+static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_SetEntryField2(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work);
+static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *work);
+static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *work);
 
 // Prints a message, and goes to the step that waits for it, after which the task goes to the step next
-static inline void LiveBattleMatchFlow_PrintAndWait(LiveBattleMatchFlow *wk, WifiBattleMatchTask *task, u32 *seq,
+static inline void LiveBattleMatchFlow_PrintAndWait(LiveBattleMatchFlow *work, WifiBattleMatchTask *task, u32 *seq,
                                                     u32 msgId, u32 type, u32 waitSequence, u32 next) {
-    LiveBattleMatchFlow_PrintMessage(wk, msgId, type);
+    LiveBattleMatchFlow_PrintMessage(work, msgId, type);
     *seq = waitSequence;
     WifiBattleMatchTask_SetReturnSequence(task, next);
 }
 
 LiveBattleMatchFlow *LiveBattleMatchFlow_Create(const LiveBattleMatchFlowParam *param, HeapID heapId) {
-    LiveBattleMatchFlow *wk =
+    LiveBattleMatchFlow *work =
         GFL_HeapAllocate(heapId, sizeof(LiveBattleMatchFlow), FALSE, "livebattlematch_flow.c", 270);
 
-    MI_CpuFill8(wk, 0, sizeof(LiveBattleMatchFlow));
-    wk->param = *param;
-    wk->heapId = heapId;
-    wk->hasVideo = BattleRecord_HasVideo();
-    WifiBattleMatchResource_LoadBG(wk->param.seq, WIFIBATTLEMATCH_BG_CHAMPIONSHIP, heapId);
-    wk->wordSet = GFL_WordSetSystemCreate(8, 0x40, heapId);
-    wk->messageMain = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_LIVE_BATTLE_MATCH_FLOW, heapId);
-    wk->messageCard = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
-    wk->font = GFL_FontCreate(0x17, 3, 0, 0, heapId);
-    wk->task = WifiBattleMatchTask_Create(wk, LiveBattleMatchFlow_StepInit, heapId);
-    wk->irc = LiveBattleMatchIrc_Create(wk->param.gameData, heapId);
-    wk->linkIcon =
-        WifiBattleMatchLinkIcon_Create(WifiBattleMatchGraphic_GetCellActorUnit(wk->param.net), wk->param.seq, heapId);
-    WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
-    wk->entry = TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(wk->param.gameData)), 1);
-    wk->record = RecordSave_GetLiveMatch(getRecordBlkAddress(GameData_GetSaveControl(wk->param.gameData)));
-    wk->party = PokemonParty_Create(heapId);
-    if (wk->param.mode == LIVE_FLOW_MODE_JOIN) {
+    MI_CpuFill8(work, 0, sizeof(LiveBattleMatchFlow));
+    work->param = *param;
+    work->heapId = heapId;
+    work->hasVideo = BattleRecord_HasVideo();
+    WifiBattleMatchResource_LoadBG(work->param.seq, WIFIBATTLEMATCH_BG_CHAMPIONSHIP, heapId);
+    work->wordSet = GFL_WordSetSystemCreate(8, 0x40, heapId);
+    work->messageMain =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_LIVE_BATTLE_MATCH_FLOW, heapId);
+    work->messageCard = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
+    work->font = GFL_FontCreate(0x17, 3, 0, 0, heapId);
+    work->task = WifiBattleMatchTask_Create(work, LiveBattleMatchFlow_StepInit, heapId);
+    work->irc = LiveBattleMatchIrc_Create(work->param.gameData, heapId);
+    work->linkIcon = WifiBattleMatchLinkIcon_Create(WifiBattleMatchGraphic_GetCellActorUnit(work->param.net),
+                                                    work->param.seq, heapId);
+    WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
+    work->entry = TournamentBlock_GetEntry(getTournamentBlockAddress(GameData_GetSaveControl(work->param.gameData)), 1);
+    work->record = RecordSave_GetLiveMatch(getRecordBlkAddress(GameData_GetSaveControl(work->param.gameData)));
+    work->party = PokemonParty_Create(heapId);
+    if (work->param.mode == LIVE_FLOW_MODE_JOIN) {
         GCTX_HIDBlockSoftReset(8);
     }
-    return wk;
+    return work;
 }
 
-void LiveBattleMatchFlow_Delete(LiveBattleMatchFlow *wk) {
-    GFL_HeapFree(wk->party);
-    if (wk->result == LIVE_FLOW_RESULT_MENU) {
+void LiveBattleMatchFlow_Delete(LiveBattleMatchFlow *work) {
+    GFL_HeapFree(work->party);
+    if (work->result == LIVE_FLOW_RESULT_MENU) {
         GCTX_HIDUnblockSoftReset(8);
     }
-    LiveBattleMatchFlow_PlayerCardDelete(wk);
-    LiveBattleMatchFlow_PartnerCardDelete(wk);
-    WifiBattleMatchLinkIcon_Free(wk->linkIcon);
-    LiveBattleMatchIrc_Delete(wk->irc);
-    WifiBattleMatchTask_Free(wk->task);
-    GFL_FontFree(wk->font);
-    GFL_MessageDataFree(wk->messageCard);
-    GFL_MessageDataFree(wk->messageMain);
-    GFL_WordSetSystemFree(wk->wordSet);
-    GFL_HeapFree(wk);
+    LiveBattleMatchFlow_PlayerCardDelete(work);
+    LiveBattleMatchFlow_PartnerCardDelete(work);
+    WifiBattleMatchLinkIcon_Free(work->linkIcon);
+    LiveBattleMatchIrc_Delete(work->irc);
+    WifiBattleMatchTask_Free(work->task);
+    GFL_FontFree(work->font);
+    GFL_MessageDataFree(work->messageCard);
+    GFL_MessageDataFree(work->messageMain);
+    GFL_WordSetSystemFree(work->wordSet);
+    GFL_HeapFree(work);
 }
 
-void LiveBattleMatchFlow_Main(LiveBattleMatchFlow *wk) {
-    WifiBattleMatchTask_Run(wk->task);
-    LiveBattleMatchIrc_Main(wk->irc);
-    WifiBattleMatchLinkIcon_Update(wk->linkIcon);
-    if (wk->playerCard != NULL) {
-        WifiBattleMatchCard_Flush(wk->playerCard, wk->param.printQueue);
+void LiveBattleMatchFlow_Main(LiveBattleMatchFlow *work) {
+    WifiBattleMatchTask_Run(work->task);
+    LiveBattleMatchIrc_Main(work->irc);
+    WifiBattleMatchLinkIcon_Update(work->linkIcon);
+    if (work->playerCard != NULL) {
+        WifiBattleMatchCard_Flush(work->playerCard, work->param.printQueue);
     }
-    if (wk->partnerCard != NULL) {
-        WifiBattleMatchPartnerCard_Flush(wk->partnerCard, wk->param.printQueue);
+    if (work->partnerCard != NULL) {
+        WifiBattleMatchPartnerCard_Flush(work->partnerCard, work->param.printQueue);
     }
-    if (wk->teamList != NULL) {
-        WifiBattleMatchTeamList_Flush(wk->teamList, wk->param.printQueue);
+    if (work->teamList != NULL) {
+        WifiBattleMatchTeamList_Flush(work->teamList, work->param.printQueue);
     }
 }
 
-u32 LiveBattleMatchFlow_GetResult(LiveBattleMatchFlow *wk) {
-    if (WifiBattleMatchTask_IsEnded(wk->task)) {
-        return wk->result;
+u32 LiveBattleMatchFlow_GetResult(LiveBattleMatchFlow *work) {
+    if (WifiBattleMatchTask_IsEnded(work->task)) {
+        return work->result;
     }
     return LIVE_FLOW_RESULT_RUNNING;
 }
 
 // Picks the step to start with
-static void LiveBattleMatchFlow_StepInit(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepInit(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
 
-    switch (wk->param.mode) {
+    switch (work->param.mode) {
     case LIVE_FLOW_MODE_JOIN:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepEntry);
         break;
     case LIVE_FLOW_MODE_MENU:
-        if (TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE) == 3) {
+        if (TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE) == 3) {
             WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepQuit);
         } else {
             WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
@@ -408,25 +409,25 @@ static void LiveBattleMatchFlow_StepInit(WifiBattleMatchTask *task, u32 *seq, vo
     }
 }
 
-static void LiveBattleMatchFlow_StepEnd(WifiBattleMatchTask *task, u32 *seq, void *work) {
+static void LiveBattleMatchFlow_StepEnd(WifiBattleMatchTask *task, u32 *seq, void *data) {
     WifiBattleMatchTask_End(task);
 }
 
 // Starts the flow of a player who has no entry yet, or one who has one that is half done
-static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
     s32 selection;
     u32 status;
     u32 pressed;
 
     switch (*seq) {
     case LIVE_ENTRY_CHECK_ENTRY:
-        switch (TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE)) {
+        switch (TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE)) {
         case 0:
         case 3:
         case 4:
         case 5:
-            if (TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_CUP_ID) == 0) {
+            if (TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_CUP_ID) == 0) {
                 *seq = LIVE_ENTRY_SHOW_DELIVERY_INTRO;
             } else {
                 *seq = LIVE_ENTRY_SHOW_CARD;
@@ -441,38 +442,40 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         }
         break;
     case LIVE_ENTRY_SHOW_CARD:
-        LiveBattleMatchFlow_PlayerCardCreate(wk);
-        LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
+        LiveBattleMatchFlow_PlayerCardCreate(work);
+        LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
         *seq = LIVE_ENTRY_WAIT_CARD;
         break;
     case LIVE_ENTRY_WAIT_CARD:
-        if (LiveBattleMatchFlow_PlayerCardIsReady(wk)) {
+        if (LiveBattleMatchFlow_PlayerCardIsReady(work)) {
             *seq = LIVE_ENTRY_CHECK_BOX;
         }
         break;
     case LIVE_ENTRY_CHECK_BOX:
-        if (BattleBoxSave_CheckFlags(getBattleBox(GameData_GetSaveControl(wk->param.gameData)), 2)) {
+        if (BattleBoxSave_CheckFlags(getBattleBox(GameData_GetSaveControl(work->param.gameData)), 2)) {
             *seq = LIVE_ENTRY_SHOW_TEAM_LOCKED;
         } else {
             *seq = LIVE_ENTRY_SHOW_TEAM_UNLOCKED;
         }
         break;
     case LIVE_ENTRY_SHOW_TEAM_UNLOCKED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 0, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_OPEN_REPLACE_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 0, TRUE, LIVE_ENTRY_WAIT_MESSAGE,
+                                         LIVE_ENTRY_OPEN_REPLACE_MENU);
         break;
     case LIVE_ENTRY_SHOW_TEAM_LOCKED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 1, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_OPEN_REPLACE_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 1, TRUE, LIVE_ENTRY_WAIT_MESSAGE,
+                                         LIVE_ENTRY_OPEN_REPLACE_MENU);
         break;
     case LIVE_ENTRY_OPEN_REPLACE_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NUMBER);
         *seq = LIVE_ENTRY_WAIT_REPLACE_MENU;
         break;
     case LIVE_ENTRY_WAIT_REPLACE_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
             *seq = LIVE_ENTRY_WAIT_CARD_REPLACE;
@@ -483,47 +486,48 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         }
         break;
     case LIVE_ENTRY_WAIT_CARD_REPLACE:
-        if (LiveBattleMatchFlow_PlayerCardIsDone(wk)) {
+        if (LiveBattleMatchFlow_PlayerCardIsDone(work)) {
             *seq = LIVE_ENTRY_DELETE_CARD_REPLACE;
         }
         break;
     case LIVE_ENTRY_DELETE_CARD_REPLACE:
-        LiveBattleMatchFlow_PlayerCardDelete(wk);
+        LiveBattleMatchFlow_PlayerCardDelete(work);
         *seq = LIVE_ENTRY_SHOW_DELIVERY_INTRO;
         break;
     case LIVE_ENTRY_WAIT_CARD_EXIT:
-        if (LiveBattleMatchFlow_PlayerCardIsDone(wk)) {
+        if (LiveBattleMatchFlow_PlayerCardIsDone(work)) {
             *seq = LIVE_ENTRY_DELETE_CARD_EXIT;
         }
         break;
     case LIVE_ENTRY_DELETE_CARD_EXIT:
-        LiveBattleMatchFlow_PlayerCardDelete(wk);
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_MENU);
+        LiveBattleMatchFlow_PlayerCardDelete(work);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_MENU);
         break;
     case LIVE_ENTRY_SHOW_DELIVERY_INTRO:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 2, TRUE, LIVE_ENTRY_WAIT_MESSAGE,
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 2, TRUE, LIVE_ENTRY_WAIT_MESSAGE,
                                          LIVE_ENTRY_SHOW_DELIVERY_PROMPT);
         break;
     case LIVE_ENTRY_SHOW_DELIVERY_PROMPT:
-        WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, TRUE);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 32, FALSE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_START_DELIVERY);
+        WifiBattleMatchLinkIcon_SetShown(work->linkIcon, TRUE);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 32, FALSE, LIVE_ENTRY_WAIT_MESSAGE,
+                                         LIVE_ENTRY_START_DELIVERY);
         break;
     case LIVE_ENTRY_START_DELIVERY:
-        LiveBattleMatchIrc_StartDelivery(wk->irc, &wk->delivered);
+        LiveBattleMatchIrc_StartDelivery(work->irc, &work->delivered);
         *seq = LIVE_ENTRY_WAIT_DELIVERY;
         break;
     case LIVE_ENTRY_WAIT_DELIVERY:
-        status = LiveBattleMatchIrc_StepDelivery(wk->irc);
+        status = LiveBattleMatchIrc_StepDelivery(work->irc);
         if (status != LIVE_IR_DELIVERY_RESULT_WAIT) {
-            WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
+            WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
             if (status == LIVE_IR_DELIVERY_RESULT_RECEIVED) {
                 *seq = LIVE_ENTRY_CHECK_DELIVERY;
             } else {
                 *seq = LIVE_ENTRY_SHOW_INCOMPATIBLE;
             }
         }
-        if (LiveBattleMatchIrc_CheckError(wk->irc) == TRUE) {
-            WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
+        if (LiveBattleMatchIrc_CheckError(work->irc) == TRUE) {
+            WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
             *seq = LIVE_ENTRY_SHOW_DELIVERY_INTRO;
             break;
         }
@@ -534,28 +538,29 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         }
         break;
     case LIVE_ENTRY_CANCEL_DELIVERY:
-        LiveBattleMatchIrc_ResetDeliveryEnd(wk->irc);
+        LiveBattleMatchIrc_ResetDeliveryEnd(work->irc);
         *seq = LIVE_ENTRY_WAIT_CANCEL;
         break;
     case LIVE_ENTRY_WAIT_CANCEL:
-        if (LiveBattleMatchIrc_StepDeliveryEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_StepDeliveryEnd(work->irc)) {
             *seq = LIVE_ENTRY_SHOW_CANCELLED;
         }
         break;
     case LIVE_ENTRY_SHOW_CANCELLED:
-        WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 21, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_OPEN_CANCEL_MENU);
+        WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 21, TRUE, LIVE_ENTRY_WAIT_MESSAGE,
+                                         LIVE_ENTRY_OPEN_CANCEL_MENU);
         break;
     case LIVE_ENTRY_OPEN_CANCEL_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NUMBER);
         *seq = LIVE_ENTRY_WAIT_CANCEL_MENU;
         break;
     case LIVE_ENTRY_WAIT_CANCEL_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
             *seq = LIVE_ENTRY_EXIT;
@@ -566,12 +571,12 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         }
         break;
     case LIVE_ENTRY_CHECK_DELIVERY:
-        if (TournamentEntry_CheckCRC(&wk->delivered)) {
-            if (TournamentEntry_GetField(&wk->delivered, TOURNAMENT_FIELD_VERSION_MASK) &
+        if (TournamentEntry_CheckCRC(&work->delivered)) {
+            if (TournamentEntry_GetField(&work->delivered, TOURNAMENT_FIELD_VERSION_MASK) &
                 LIVEBATTLEMATCH_VERSION_MASK) {
-                if (TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_CUP_ID) ==
-                    TournamentEntry_GetField(&wk->delivered, TOURNAMENT_FIELD_CUP_ID)) {
-                    switch (TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE)) {
+                if (TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_CUP_ID) ==
+                    TournamentEntry_GetField(&work->delivered, TOURNAMENT_FIELD_CUP_ID)) {
+                    switch (TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE)) {
                     case 4:
                         *seq = LIVE_ENTRY_SHOW_UNREGISTERED;
                         break;
@@ -594,45 +599,45 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         break;
     case LIVE_ENTRY_SHOW_SAVING:
         clearVSPlayer();
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 10, 2, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_STORE_ENTRY);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 10, 2, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_STORE_ENTRY);
         break;
     case LIVE_ENTRY_STORE_ENTRY: {
-        TournamentBlock *block = getTournamentBlockAddress(GameData_GetSaveControl(wk->param.gameData));
+        TournamentBlock *block = getTournamentBlockAddress(GameData_GetSaveControl(work->param.gameData));
         TournamentTeam *records = TournamentBlock_GetTeam(block, 1);
 
-        TournamentEntry_SetField(&wk->delivered, TOURNAMENT_FIELD_REGISTRATION_STATE, 1);
-        LiveMatchData_Init(wk->record);
+        TournamentEntry_SetField(&work->delivered, TOURNAMENT_FIELD_REGISTRATION_STATE, 1);
+        LiveMatchData_Init(work->record);
         TournamentTeam_Clear(records);
-        TournamentBlock_SetEntry(block, 1, &wk->delivered);
-        GameData_StartSave(wk->param.gameData);
+        TournamentBlock_SetEntry(block, 1, &work->delivered);
+        GameData_StartSave(work->param.gameData);
         *seq = LIVE_ENTRY_WAIT_SAVE;
         break;
     }
     case LIVE_ENTRY_WAIT_SAVE:
-        if (GameData_UpdateSave(wk->param.gameData) == SAVE_RESULT_OK) {
+        if (GameData_UpdateSave(work->param.gameData) == SAVE_RESULT_OK) {
             *seq = LIVE_ENTRY_START_TEAM;
         }
         break;
     case LIVE_ENTRY_SHOW_INVALID_DATA:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 26, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 26, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
         break;
     case LIVE_ENTRY_SHOW_INCOMPATIBLE:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 27, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 27, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
         break;
     case LIVE_ENTRY_SHOW_UNREGISTERED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 3, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 3, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
         break;
     case LIVE_ENTRY_SHOW_FINISHED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 4, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 4, TRUE, LIVE_ENTRY_WAIT_MESSAGE, LIVE_ENTRY_EXIT);
         break;
     case LIVE_ENTRY_START_TEAM:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepTeam);
         break;
     case LIVE_ENTRY_EXIT:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_MENU);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_MENU);
         break;
     case LIVE_ENTRY_WAIT_MESSAGE:
-        if (LiveBattleMatchFlow_IsMessageDone(wk)) {
+        if (LiveBattleMatchFlow_IsMessageDone(work)) {
             WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
@@ -640,39 +645,40 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
 }
 
 // Checks the team against the regulation
-static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
     s32 selection;
 
     switch (*seq) {
     case LIVE_TEAM_SHOW_CARD_AND_TEAM:
-        LiveBattleMatchFlow_PlayerCardCreate(wk);
-        LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_EMPTY);
-        LiveBattleMatchFlow_TeamListCreate(wk);
+        LiveBattleMatchFlow_PlayerCardCreate(work);
+        LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_EMPTY);
+        LiveBattleMatchFlow_TeamListCreate(work);
         *seq = LIVE_TEAM_WAIT_CARD_AND_TEAM;
         break;
     case LIVE_TEAM_WAIT_CARD_AND_TEAM: {
         BOOL ready = TRUE;
 
-        ready &= LiveBattleMatchFlow_PlayerCardIsReady(wk);
-        if (LiveBattleMatchFlow_TeamListIsReady(wk) & ready) {
+        ready &= LiveBattleMatchFlow_PlayerCardIsReady(work);
+        if (LiveBattleMatchFlow_TeamListIsReady(work) & ready) {
             *seq = LIVE_TEAM_SHOW_REGISTER_PROMPT;
         }
         break;
     }
     case LIVE_TEAM_SHOW_REGISTER_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 5, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_OPEN_REGISTER_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 5, TRUE, LIVE_TEAM_WAIT_MESSAGE,
+                                         LIVE_TEAM_OPEN_REGISTER_MENU);
         break;
     case LIVE_TEAM_OPEN_REGISTER_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NUMBER);
         *seq = LIVE_TEAM_WAIT_REGISTER_MENU;
         break;
     case LIVE_TEAM_WAIT_REGISTER_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
             *seq = LIVE_TEAM_HIDE_TEAM;
@@ -683,18 +689,18 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_TEAM_SHOW_CANCEL_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 8, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_OPEN_CANCEL_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 8, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_OPEN_CANCEL_MENU);
         break;
     case LIVE_TEAM_OPEN_CANCEL_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NUMBER);
         *seq = LIVE_TEAM_WAIT_CANCEL_MENU;
         break;
     case LIVE_TEAM_WAIT_CANCEL_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
             *seq = LIVE_TEAM_HIDE_CARD_AND_TEAM;
@@ -705,49 +711,49 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_TEAM_HIDE_TEAM:
-        if (LiveBattleMatchFlow_TeamListIsDone(wk)) {
-            LiveBattleMatchFlow_TeamListDelete(wk);
+        if (LiveBattleMatchFlow_TeamListIsDone(work)) {
+            LiveBattleMatchFlow_TeamListDelete(work);
             *seq = LIVE_TEAM_CHECK_TEAM;
         }
         break;
     case LIVE_TEAM_CHECK_TEAM: {
-        Regulation *regulation = TournamentEntry_GetRegulation(wk->entry);
+        Regulation *regulation = TournamentEntry_GetRegulation(work->entry);
         u32 problem;
 
-        LiveBattleMatchFlow_LoadTeam(wk, wk->party);
-        if (howManyPokesAreAbleToFight(wk->party) == 0) {
+        LiveBattleMatchFlow_LoadTeam(work, work->party);
+        if (howManyPokesAreAbleToFight(work->party) == 0) {
             *seq = LIVE_TEAM_SHOW_NO_POKEMON;
             break;
         }
-        problem = PokemonRegulation_CheckParty(regulation, wk->party, &wk->pickFlags);
-        if (PokemonRegulation_PartyHasEgg(regulation, wk->party)) {
-            wk->pickFlags |= 0x20;
+        problem = PokemonRegulation_CheckParty(regulation, work->party, &work->pickFlags);
+        if (PokemonRegulation_PartyHasEgg(regulation, work->party)) {
+            work->pickFlags |= 0x20;
             problem = 5;
         }
         if (problem == 1) {
-            wk->pickFlags |= 0x100;
+            work->pickFlags |= 0x100;
         }
-        wk->pickIndex = 0;
+        work->pickIndex = 0;
         if (problem == 0) {
             *seq = LIVE_TEAM_STORE_TEAM;
             break;
         }
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 41, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_SHOW_PROBLEM);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 41, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_SHOW_PROBLEM);
         break;
     }
     case LIVE_TEAM_SHOW_PROBLEM: {
-        int index = wk->pickIndex;
+        int index = work->pickIndex;
         int mask = 1 << index;
 
         while (mask <= 0x100) {
-            if (wk->pickFlags & mask) {
+            if (work->pickFlags & mask) {
                 break;
             }
-            index = ++wk->pickIndex;
+            index = ++work->pickIndex;
             mask = 1 << index;
         }
         if (mask <= 0x100) {
-            LiveBattleMatchFlow_PrintAndWait(wk, task, seq, index + 42, TRUE, LIVE_TEAM_WAIT_MESSAGE,
+            LiveBattleMatchFlow_PrintAndWait(work, task, seq, index + 42, TRUE, LIVE_TEAM_WAIT_MESSAGE,
                                              LIVE_TEAM_NEXT_PROBLEM);
         } else {
             *seq = LIVE_TEAM_NEXT_PROBLEM;
@@ -755,14 +761,14 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     }
     case LIVE_TEAM_NEXT_PROBLEM: {
-        int index = ++wk->pickIndex;
+        int index = ++work->pickIndex;
         int mask = 1 << index;
 
         while (mask <= 0x100) {
-            if (wk->pickFlags & mask) {
+            if (work->pickFlags & mask) {
                 break;
             }
-            index = ++wk->pickIndex;
+            index = ++work->pickIndex;
             mask = 1 << index;
         }
         if (mask <= 0x100) {
@@ -773,45 +779,45 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     }
     case LIVE_TEAM_SHOW_PROBLEMS_END:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 51, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_HIDE_CARD);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 51, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_HIDE_CARD);
         break;
     case LIVE_TEAM_SHOW_NO_POKEMON:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 37, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_HIDE_CARD);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 37, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_HIDE_CARD);
         break;
     case LIVE_TEAM_HIDE_CARD:
-        if (LiveBattleMatchFlow_PlayerCardIsDone(wk)) {
-            LiveBattleMatchFlow_PlayerCardDelete(wk);
+        if (LiveBattleMatchFlow_PlayerCardIsDone(work)) {
+            LiveBattleMatchFlow_PlayerCardDelete(work);
             *seq = LIVE_TEAM_EXIT;
         }
         break;
     case LIVE_TEAM_STORE_TEAM: {
-        SaveControl *save = GameData_GetSaveControl(wk->param.gameData);
+        SaveControl *save = GameData_GetSaveControl(work->param.gameData);
         BattleBoxSave *battleBox = getBattleBox(save);
         TournamentTeam *records = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 1);
         PokeParty *party = convertBoxedPokemonSetToParty(battleBox, HEAPID_LIVEBATTLEMATCH_TEAM);
 
         BattleBoxSave_SetFlags(battleBox, 2);
-        TournamentEntry_SetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 2);
+        TournamentEntry_SetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 2);
         TournamentTeam_SetFromParty(records, party);
         GFL_HeapFree(party);
         *seq = LIVE_TEAM_SHOW_SAVING;
         break;
     }
     case LIVE_TEAM_SHOW_SAVING:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 10, 2, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_START_SAVE);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 10, 2, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_START_SAVE);
         break;
     case LIVE_TEAM_START_SAVE:
-        GameData_StartSave(wk->param.gameData);
+        GameData_StartSave(work->param.gameData);
         *seq = LIVE_TEAM_WAIT_SAVE;
         break;
     case LIVE_TEAM_WAIT_SAVE:
-        if (GameData_UpdateSave(wk->param.gameData) == SAVE_RESULT_OK) {
+        if (GameData_UpdateSave(work->param.gameData) == SAVE_RESULT_OK) {
             *seq = LIVE_TEAM_SHOW_REGISTERED;
         }
         break;
     case LIVE_TEAM_SHOW_REGISTERED:
-        LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_REGISTERED);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 11, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_START_MENU);
+        LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_REGISTERED);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 11, TRUE, LIVE_TEAM_WAIT_MESSAGE, LIVE_TEAM_START_MENU);
         break;
     case LIVE_TEAM_START_MENU:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
@@ -819,19 +825,19 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
     case LIVE_TEAM_HIDE_CARD_AND_TEAM: {
         BOOL done = TRUE;
 
-        done &= LiveBattleMatchFlow_PlayerCardIsDone(wk);
-        if (LiveBattleMatchFlow_TeamListIsDone(wk) & done) {
-            LiveBattleMatchFlow_PlayerCardDelete(wk);
-            LiveBattleMatchFlow_TeamListDelete(wk);
+        done &= LiveBattleMatchFlow_PlayerCardIsDone(work);
+        if (LiveBattleMatchFlow_TeamListIsDone(work) & done) {
+            LiveBattleMatchFlow_PlayerCardDelete(work);
+            LiveBattleMatchFlow_TeamListDelete(work);
             *seq = LIVE_TEAM_EXIT;
         }
         break;
     }
     case LIVE_TEAM_EXIT:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_MENU);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_MENU);
         break;
     case LIVE_TEAM_WAIT_MESSAGE:
-        if (LiveBattleMatchFlow_IsMessageDone(wk)) {
+        if (LiveBattleMatchFlow_IsMessageDone(work)) {
             WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
@@ -839,39 +845,40 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
 }
 
 // The menu of a player who has an entry: to take part in a match, to see the card, to quit
-static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
     s32 selection;
 
     switch (*seq) {
     case LIVE_MENU_SHOW_CARD:
-        LiveBattleMatchFlow_FillPlayerData(wk->param.playerData, wk);
-        if (wk->playerCard != NULL) {
+        LiveBattleMatchFlow_FillPlayerData(work->param.playerData, work);
+        if (work->playerCard != NULL) {
             *seq = LIVE_MENU_CHECK_MATCH_LIMIT;
             break;
         }
-        LiveBattleMatchFlow_PlayerCardCreate(wk);
-        LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_REGISTERED);
+        LiveBattleMatchFlow_PlayerCardCreate(work);
+        LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_REGISTERED);
         *seq = LIVE_MENU_WAIT_CARD;
         break;
     case LIVE_MENU_WAIT_CARD:
-        if (LiveBattleMatchFlow_PlayerCardIsReady(wk)) {
+        if (LiveBattleMatchFlow_PlayerCardIsReady(work)) {
             *seq = LIVE_MENU_CHECK_DISCONNECT;
         }
         break;
     case LIVE_MENU_CHECK_DISCONNECT:
-        if (wk->param.matchResult->disconnected) {
+        if (work->param.matchResult->disconnected) {
             *seq = LIVE_MENU_SHOW_DISCONNECT;
         } else {
             *seq = LIVE_MENU_CHECK_MATCH_LIMIT;
         }
         break;
     case LIVE_MENU_SHOW_DISCONNECT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 39, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_CHECK_MATCH_LIMIT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 39, TRUE, LIVE_MENU_WAIT_MESSAGE,
+                                         LIVE_MENU_CHECK_MATCH_LIMIT);
         break;
     case LIVE_MENU_CHECK_MATCH_LIMIT: {
-        Regulation *regulation = TournamentEntry_GetRegulation(wk->entry);
-        u32 played = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_PLAYED);
+        Regulation *regulation = TournamentEntry_GetRegulation(work->entry);
+        u32 played = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_PLAYED);
 
         if (played >= Regulation_GetParam(regulation, REGULATION_PARAM_MAX_BATTLES)) {
             WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepQuit);
@@ -881,19 +888,19 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     }
     case LIVE_MENU_SHOW_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 12, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_OPEN_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 12, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_OPEN_MENU);
         break;
     case LIVE_MENU_OPEN_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_ACTIVE);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_ACTIVE);
         *seq = LIVE_MENU_WAIT_MENU;
         break;
     case LIVE_MENU_WAIT_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
-        if (wk->hasVideo && !wk->param.matchResult->disconnected) {
+        LiveBattleMatchFlow_MenuFree(work);
+        if (work->hasVideo && !work->param.matchResult->disconnected) {
             switch (selection) {
             case LIVE_ACTIVE_CHOICE_BATTLE:
                 *seq = LIVE_MENU_START_LINK;
@@ -920,18 +927,18 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_MENU_SHOW_QUIT_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 17, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_OPEN_QUIT_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 17, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_OPEN_QUIT_MENU);
         break;
     case LIVE_MENU_OPEN_QUIT_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER);
         *seq = LIVE_MENU_WAIT_QUIT_MENU;
         break;
     case LIVE_MENU_WAIT_QUIT_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
             *seq = LIVE_MENU_SHOW_QUIT_CONFIRM;
@@ -942,18 +949,19 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_MENU_SHOW_QUIT_CONFIRM:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 18, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_OPEN_QUIT_CONFIRM);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 18, TRUE, LIVE_MENU_WAIT_MESSAGE,
+                                         LIVE_MENU_OPEN_QUIT_CONFIRM);
         break;
     case LIVE_MENU_OPEN_QUIT_CONFIRM:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER);
         *seq = LIVE_MENU_WAIT_QUIT_CONFIRM;
         break;
     case LIVE_MENU_WAIT_QUIT_CONFIRM:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
             *seq = LIVE_MENU_SHOW_SAVING;
@@ -964,16 +972,16 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_MENU_SHOW_SAVING:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 10, 2, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_UNREGISTER);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 10, 2, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_UNREGISTER);
         break;
     case LIVE_MENU_UNREGISTER:
-        TournamentEntry_SetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 4);
-        BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(wk->param.gameData)), 2);
-        GameData_StartSave(wk->param.gameData);
+        TournamentEntry_SetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 4);
+        BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(work->param.gameData)), 2);
+        GameData_StartSave(work->param.gameData);
         *seq = LIVE_MENU_WAIT_SAVE;
         break;
     case LIVE_MENU_WAIT_SAVE:
-        switch (GameData_UpdateSave(wk->param.gameData)) {
+        switch (GameData_UpdateSave(work->param.gameData)) {
         case SAVE_RESULT_CONTINUE:
         case SAVE_RESULT_LAST:
             break;
@@ -984,44 +992,44 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_MENU_SHOW_UNREGISTERED:
-        LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 19, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_HIDE_CARD);
+        LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 19, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_HIDE_CARD);
         break;
     case LIVE_MENU_HIDE_CARD:
-        if (LiveBattleMatchFlow_PlayerCardIsDone(wk)) {
-            LiveBattleMatchFlow_PlayerCardDelete(wk);
+        if (LiveBattleMatchFlow_PlayerCardIsDone(work)) {
+            LiveBattleMatchFlow_PlayerCardDelete(work);
             *seq = LIVE_MENU_EXIT;
         }
         break;
     case LIVE_MENU_CHECK_VIDEO:
-        if (BattleRecord_IsVersionSupported((u8)wk->param.partnerData->battleRecordVersion)) {
+        if (BattleRecord_IsVersionSupported((u8)work->param.partnerData->battleRecordVersion)) {
             *seq = LIVE_MENU_SHOW_VIDEO_PROMPT;
         } else {
             *seq = LIVE_MENU_SHOW_VIDEO_UNSUPPORTED;
         }
         break;
     case LIVE_MENU_SHOW_VIDEO_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 16, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_REPLAY);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 16, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_REPLAY);
         break;
     case LIVE_MENU_SHOW_VIDEO_UNSUPPORTED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 34, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_SHOW_PROMPT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 34, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_SHOW_PROMPT);
         break;
     case LIVE_MENU_REPLAY:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_REPLAY);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_REPLAY);
         break;
     case LIVE_MENU_START_LINK:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepLink);
         break;
     case LIVE_MENU_EXIT:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_MENU);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_MENU);
         break;
     case LIVE_MENU_WAIT_MESSAGE:
-        if (LiveBattleMatchFlow_IsMessageDone(wk)) {
+        if (LiveBattleMatchFlow_IsMessageDone(work)) {
             WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     case LIVE_MENU_SHOW_RESULT:
-        LiveBattleMatchFlow_PrintResult(wk);
+        LiveBattleMatchFlow_PrintResult(work);
         *seq = LIVE_MENU_WAIT_MESSAGE;
         WifiBattleMatchTask_SetReturnSequence(task, LIVE_MENU_SHOW_PROMPT);
         break;
@@ -1029,36 +1037,36 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
 }
 
 // Links with the other player over infrared, trades the players' data and teams and shows the players to each other
-static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
     s32 selection;
     int linked;
     void *received;
 
-    if (LiveBattleMatchIrc_CheckError(wk->irc) == TRUE) {
-        wk->param.matchResult->disconnected = TRUE;
+    if (LiveBattleMatchIrc_CheckError(work->irc) == TRUE) {
+        work->param.matchResult->disconnected = TRUE;
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
     }
     switch (*seq) {
     case LIVE_LINK_SHOW_INTRO:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 20, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SHOW_LINK_PROMPT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 20, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SHOW_LINK_PROMPT);
         break;
     case LIVE_LINK_SHOW_LINK_PROMPT:
-        LiveBattleMatchFlow_PrintMessage(wk, 33, FALSE);
-        WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, TRUE);
+        LiveBattleMatchFlow_PrintMessage(work, 33, FALSE);
+        WifiBattleMatchLinkIcon_SetShown(work->linkIcon, TRUE);
         GFL_SoundSEPlay(SEQ_SE_SYS_102);
-        wk->readySent = FALSE;
-        wk->readyReceived = FALSE;
+        work->readySent = FALSE;
+        work->readyReceived = FALSE;
         *seq = LIVE_LINK_WAIT_MESSAGE;
         WifiBattleMatchTask_SetReturnSequence(task, LIVE_LINK_RESET_LINK);
         break;
     case LIVE_LINK_RESET_LINK:
-        if (LiveBattleMatchIrc_ResetLink(wk->irc)) {
+        if (LiveBattleMatchIrc_ResetLink(work->irc)) {
             *seq = LIVE_LINK_WAIT_LINK;
         }
         break;
     case LIVE_LINK_WAIT_LINK:
-        linked = LiveBattleMatchIrc_StepLink(wk->irc);
+        linked = LiveBattleMatchIrc_StepLink(work->irc);
         switch (linked) {
         case LIVE_IR_RESULT_CONNECTED:
             *seq = LIVE_LINK_SEND_PLAYER_DATA;
@@ -1073,31 +1081,31 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_LINK_CANCEL_LINK:
-        LiveBattleMatchIrc_CancelLink(wk->irc);
+        LiveBattleMatchIrc_CancelLink(work->irc);
         *seq = LIVE_LINK_WAIT_CANCEL;
         break;
     case LIVE_LINK_WAIT_CANCEL:
-        if (LiveBattleMatchIrc_StepCancel(wk->irc)) {
+        if (LiveBattleMatchIrc_StepCancel(work->irc)) {
             *seq = LIVE_LINK_SHOW_CANCELLED;
         }
         break;
     case LIVE_LINK_SHOW_CANCELLED:
-        WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 21, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_OPEN_CANCEL_MENU);
+        WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 21, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_OPEN_CANCEL_MENU);
         break;
     case LIVE_LINK_OPEN_CANCEL_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_YES_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NUMBER);
         *seq = LIVE_LINK_WAIT_CANCEL_MENU;
         break;
     case LIVE_LINK_WAIT_CANCEL_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
+        LiveBattleMatchFlow_MenuFree(work);
         switch (selection) {
         case LIVE_CHOICE_YES:
-            WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
+            WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
             break;
         case LIVE_CHOICE_NUMBER:
@@ -1106,44 +1114,44 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_LINK_CANCEL_LOST_LINK:
-        WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
-        LiveBattleMatchIrc_CancelLink(wk->irc);
+        WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
+        LiveBattleMatchIrc_CancelLink(work->irc);
         *seq = LIVE_LINK_WAIT_LOST_LINK;
         break;
     case LIVE_LINK_WAIT_LOST_LINK:
-        if (LiveBattleMatchIrc_StepCancel(wk->irc)) {
+        if (LiveBattleMatchIrc_StepCancel(work->irc)) {
             *seq = LIVE_LINK_SHOW_LOST_LINK;
         }
         break;
     case LIVE_LINK_SHOW_LOST_LINK:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 28, TRUE, LIVE_LINK_WAIT_MESSAGE,
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 28, TRUE, LIVE_LINK_WAIT_MESSAGE,
                                          LIVE_LINK_RETURN_AFTER_LOST_LINK);
         break;
     case LIVE_LINK_RETURN_AFTER_LOST_LINK:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
         break;
     case LIVE_LINK_SEND_PLAYER_DATA:
-        LiveBattleMatchFlow_SetEntryField2(wk->param.playerData, wk);
-        if (LiveBattleMatchIrc_SendPlayerData(wk->irc, wk->param.playerData)) {
+        LiveBattleMatchFlow_SetEntryField2(work->param.playerData, work);
+        if (LiveBattleMatchIrc_SendPlayerData(work->irc, work->param.playerData)) {
             *seq = LIVE_LINK_RECEIVE_PLAYER_DATA;
         }
         break;
     case LIVE_LINK_RECEIVE_PLAYER_DATA:
-        if (LiveBattleMatchIrc_TakePlayerData(wk->irc, &received)) {
-            MI_CpuCopy8(received, wk->param.partnerData,
+        if (LiveBattleMatchIrc_TakePlayerData(work->irc, &received)) {
+            MI_CpuCopy8(received, work->param.partnerData,
                         PokemonParty_GetSaveDataSize() + sizeof(WifiBattleMatchPlayer));
             *seq = LIVE_LINK_CHECK_COMPETITION;
         }
         break;
     case LIVE_LINK_CHECK_COMPETITION:
-        if (wk->param.playerData->entryField2 == wk->param.partnerData->entryField2) {
-            u32 field12 = TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_ALLOW_REMATCH);
-            BOOL known = LiveMatchData_HasOpponent(wk->record, wk->param.partnerData->mac);
+        if (work->param.playerData->entryField2 == work->param.partnerData->entryField2) {
+            u32 field12 = TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_ALLOW_REMATCH);
+            BOOL known = LiveMatchData_HasOpponent(work->record, work->param.partnerData->mac);
 
-            wk->readySent = (field12 != 0 || (field12 == 0 && !known));
+            work->readySent = (field12 != 0 || (field12 == 0 && !known));
             *seq = LIVE_LINK_SYNC_READY;
         } else {
-            WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
+            WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
             GFL_SoundStop();
             *seq = LIVE_LINK_RESET_WRONG_COMPETITION;
         }
@@ -1158,19 +1166,19 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_LINK_SEND_READY:
-        if (LiveBattleMatchIrc_SendReady(wk->irc, &wk->readySent)) {
+        if (LiveBattleMatchIrc_SendReady(work->irc, &work->readySent)) {
             *seq = LIVE_LINK_RECEIVE_READY;
         }
         break;
     case LIVE_LINK_RECEIVE_READY:
-        if (LiveBattleMatchIrc_TakeReady(wk->irc, &wk->readyReceived)) {
+        if (LiveBattleMatchIrc_TakeReady(work->irc, &work->readyReceived)) {
             *seq = LIVE_LINK_CHECK_READY;
         }
         break;
     case LIVE_LINK_CHECK_READY:
-        WifiBattleMatchLinkIcon_SetShown(wk->linkIcon, FALSE);
+        WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
         GFL_SoundStop();
-        if (wk->readyReceived != 0 && wk->readySent != 0) {
+        if (work->readyReceived != 0 && work->readySent != 0) {
             GFL_SoundSEPlay(SEQ_SE_SYS_74);
             *seq = LIVE_LINK_SHOW_PARTNER_FOUND;
         } else {
@@ -1178,62 +1186,63 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_LINK_RESET_WRONG_COMPETITION:
-        if (LiveBattleMatchIrc_ResetEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_ResetEnd(work->irc)) {
             *seq = LIVE_LINK_WAIT_WRONG_COMPETITION;
         }
         break;
     case LIVE_LINK_WAIT_WRONG_COMPETITION:
-        if (LiveBattleMatchIrc_StepEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_StepEnd(work->irc)) {
             *seq = LIVE_LINK_SHOW_WRONG_COMPETITION;
         }
         break;
     case LIVE_LINK_SHOW_WRONG_COMPETITION:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 22, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_RETURN_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 22, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_RETURN_MENU);
         break;
     case LIVE_LINK_RESET_REMATCH:
-        if (LiveBattleMatchIrc_ResetEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_ResetEnd(work->irc)) {
             *seq = LIVE_LINK_WAIT_REMATCH;
         }
         break;
     case LIVE_LINK_WAIT_REMATCH:
-        if (LiveBattleMatchIrc_StepEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_StepEnd(work->irc)) {
             *seq = LIVE_LINK_SHOW_REMATCH_DISALLOWED;
         }
         break;
     case LIVE_LINK_SHOW_REMATCH_DISALLOWED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 36, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_RETURN_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 36, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_RETURN_MENU);
         break;
     case LIVE_LINK_SHOW_PARTNER_FOUND:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 23, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_WAIT_PARTNER_DELAY);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 23, TRUE, LIVE_LINK_WAIT_MESSAGE,
+                                         LIVE_LINK_WAIT_PARTNER_DELAY);
         break;
     case LIVE_LINK_WAIT_PARTNER_DELAY:
-        if (wk->frames++ > 120) {
-            wk->frames = 0;
+        if (work->frames++ > 120) {
+            work->frames = 0;
             GFL_BGSystemSetBGEnabled(0, FALSE);
             *seq = LIVE_LINK_SHOW_PARTNER_CARD;
         }
         break;
     case LIVE_LINK_SHOW_PARTNER_CARD:
-        LiveBattleMatchFlow_PartnerCardCreate(wk, wk->param.partnerData);
+        LiveBattleMatchFlow_PartnerCardCreate(work, work->param.partnerData);
         *seq = LIVE_LINK_WAIT_PARTNER_CARD;
         break;
     case LIVE_LINK_WAIT_PARTNER_CARD:
-        if (LiveBattleMatchFlow_PartnerCardIsDone(wk)) {
+        if (LiveBattleMatchFlow_PartnerCardIsDone(work)) {
             *seq = LIVE_LINK_WAIT_PARTNER_DISPLAY;
         }
         break;
     case LIVE_LINK_WAIT_PARTNER_DISPLAY:
-        if (wk->frames++ > 300) {
-            wk->frames = 0;
+        if (work->frames++ > 300) {
+            work->frames = 0;
             *seq = LIVE_LINK_SHOW_BATTLE_PROMPT;
         }
         break;
     case LIVE_LINK_SHOW_BATTLE_PROMPT:
         GFL_BGSystemSetBGEnabled(0, TRUE);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 24, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SHOW_STARTING);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 24, TRUE, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SHOW_STARTING);
         break;
     case LIVE_LINK_SHOW_STARTING:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 35, 2, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SYNC_START);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 35, 2, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_SYNC_START);
         break;
     case LIVE_LINK_SYNC_START:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x47, 0x1f);
@@ -1246,25 +1255,25 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     case LIVE_LINK_SHOW_BATTLE_WAIT:
         GFL_BGSystemSetBGEnabled(0, TRUE);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 38, 2, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_WAIT_BATTLE_DELAY);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 38, 2, LIVE_LINK_WAIT_MESSAGE, LIVE_LINK_WAIT_BATTLE_DELAY);
         break;
     case LIVE_LINK_WAIT_BATTLE_DELAY:
-        if (wk->frames++ > 60) {
-            Regulation *regulation = TournamentEntry_GetRegulation(wk->entry);
+        if (work->frames++ > 60) {
+            Regulation *regulation = TournamentEntry_GetRegulation(work->entry);
 
-            wk->frames = 0;
+            work->frames = 0;
             Regulation_GetParam(regulation, REGULATION_PARAM_SHOW_PARTNERS);
             *seq = LIVE_LINK_START_BATTLE;
         }
         break;
     case LIVE_LINK_START_BATTLE:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_BATTLE);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_BATTLE);
         break;
     case LIVE_LINK_RETURN_MENU:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
         break;
     case LIVE_LINK_WAIT_MESSAGE:
-        if (LiveBattleMatchFlow_IsMessageDone(wk)) {
+        if (LiveBattleMatchFlow_IsMessageDone(work)) {
             WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
@@ -1272,44 +1281,44 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
 }
 
 // Records how the match went, and shows the player the result
-static void LiveBattleMatchFlow_StepRecord(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepRecord(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
 
-    if (LiveBattleMatchIrc_CheckError(wk->irc) == TRUE) {
-        wk->param.matchResult->disconnected = TRUE;
+    if (LiveBattleMatchIrc_CheckError(work->irc) == TRUE) {
+        work->param.matchResult->disconnected = TRUE;
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
     }
     switch (*seq) {
     case LIVE_RECORD_RECORD_TRAINER: {
-        RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(wk->param.gameData));
+        RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(work->param.gameData));
 
-        Misc_AddMetTrainer(rival, getIDAsUInt(&wk->param.partnerData->info));
+        Misc_AddMetTrainer(rival, getIDAsUInt(&work->param.partnerData->info));
         *seq = LIVE_RECORD_RESET_LINK_END;
         break;
     }
     case LIVE_RECORD_RESET_LINK_END:
-        if (LiveBattleMatchIrc_ResetEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_ResetEnd(work->irc)) {
             *seq = LIVE_RECORD_WAIT_LINK_END;
         }
         break;
     case LIVE_RECORD_WAIT_LINK_END:
-        if (LiveBattleMatchIrc_StepEnd(wk->irc)) {
+        if (LiveBattleMatchIrc_StepEnd(work->irc)) {
             *seq = LIVE_RECORD_RECORD_RESULT;
         }
         break;
     case LIVE_RECORD_RECORD_RESULT: {
         u8 won;
         u8 lost;
-        u8 played = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_PLAYED);
+        u8 played = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_PLAYED);
 
-        LiveMatchData_SetOpponentMacAddress(wk->record, played, wk->param.partnerData->mac);
-        LiveMatchData_SetOpponentParam(wk->record, played, LIVEMATCH_OPPONENT_PARAM_ALIVE,
-                                       wk->param.matchResult->aliveOther);
-        LiveMatchData_SetOpponentParam(wk->record, played, LIVEMATCH_OPPONENT_PARAM_HP_PERCENT,
-                                       wk->param.matchResult->otherHpPercent);
+        LiveMatchData_SetOpponentMacAddress(work->record, played, work->param.partnerData->mac);
+        LiveMatchData_SetOpponentParam(work->record, played, LIVEMATCH_OPPONENT_PARAM_ALIVE,
+                                       work->param.matchResult->aliveOther);
+        LiveMatchData_SetOpponentParam(work->record, played, LIVEMATCH_OPPONENT_PARAM_HP_PERCENT,
+                                       work->param.matchResult->otherHpPercent);
         won = 0;
         lost = 0;
-        switch (wk->param.matchResult->result) {
+        switch (work->param.matchResult->result) {
         case BATTLE_RESULT_VICTORY:
         case BATTLE_RESULT_FLEE_FOE:
             won = 1;
@@ -1322,33 +1331,33 @@ static void LiveBattleMatchFlow_StepRecord(WifiBattleMatchTask *task, u32 *seq, 
             break;
         default:
             GFL_ASSERT_MESSAGE(FALSE, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
-                               wk->param.matchResult->result);
+                               work->param.matchResult->result);
             break;
         }
-        LiveMatchData_AddCount(wk->record, LIVEMATCH_COUNT_WON, won);
-        LiveMatchData_AddCount(wk->record, LIVEMATCH_COUNT_LOST, lost);
-        LiveMatchData_AddCount(wk->record, LIVEMATCH_COUNT_PLAYED, 1);
-        LiveBattleMatchFlow_PlayerCardCreateWait(wk);
+        LiveMatchData_AddCount(work->record, LIVEMATCH_COUNT_WON, won);
+        LiveMatchData_AddCount(work->record, LIVEMATCH_COUNT_LOST, lost);
+        LiveMatchData_AddCount(work->record, LIVEMATCH_COUNT_PLAYED, 1);
+        LiveBattleMatchFlow_PlayerCardCreateWait(work);
         *seq = LIVE_RECORD_SHOW_SAVING;
         break;
     }
     case LIVE_RECORD_SHOW_SAVING:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 10, 2, LIVE_RECORD_WAIT_MESSAGE, LIVE_RECORD_START_SAVE);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 10, 2, LIVE_RECORD_WAIT_MESSAGE, LIVE_RECORD_START_SAVE);
         break;
     case LIVE_RECORD_START_SAVE:
-        GameData_StartSave(wk->param.gameData);
+        GameData_StartSave(work->param.gameData);
         *seq = LIVE_RECORD_WAIT_SAVE;
         break;
     case LIVE_RECORD_WAIT_SAVE:
-        if (GameData_UpdateSave(wk->param.gameData) == SAVE_RESULT_OK) {
+        if (GameData_UpdateSave(work->param.gameData) == SAVE_RESULT_OK) {
             *seq = LIVE_RECORD_EXIT;
         }
         break;
     case LIVE_RECORD_EXIT:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_RECORDED);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_RECORDED);
         break;
     case LIVE_RECORD_WAIT_MESSAGE:
-        if (LiveBattleMatchFlow_IsMessageDone(wk)) {
+        if (LiveBattleMatchFlow_IsMessageDone(work)) {
             WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
@@ -1356,26 +1365,26 @@ static void LiveBattleMatchFlow_StepRecord(WifiBattleMatchTask *task, u32 *seq, 
 }
 
 // The flow of a player whose entry has ended
-static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, void *work) {
-    LiveBattleMatchFlow *wk = work;
+static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, void *data) {
+    LiveBattleMatchFlow *work = data;
     s32 selection;
 
     switch (*seq) {
     case LIVE_QUIT_SHOW_CARD:
-        if (TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE) == 3) {
-            LiveBattleMatchFlow_PlayerCardCreate(wk);
-            LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
-            while (!LiveBattleMatchFlow_PlayerCardIsReady(wk)) {
+        if (TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE) == 3) {
+            LiveBattleMatchFlow_PlayerCardCreate(work);
+            LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
+            while (!LiveBattleMatchFlow_PlayerCardIsReady(work)) {
             }
             *seq = LIVE_QUIT_SHOW_PROMPT;
         } else {
-            LiveBattleMatchFlow_PlayerCardCreateWait(wk);
+            LiveBattleMatchFlow_PlayerCardCreateWait(work);
             *seq = LIVE_QUIT_CHECK_MATCH_LIMIT;
         }
         break;
     case LIVE_QUIT_CHECK_MATCH_LIMIT: {
-        Regulation *regulation = TournamentEntry_GetRegulation(wk->entry);
-        u32 played = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_PLAYED);
+        Regulation *regulation = TournamentEntry_GetRegulation(work->entry);
+        u32 played = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_PLAYED);
 
         if (played >= Regulation_GetParam(regulation, REGULATION_PARAM_MAX_BATTLES)) {
             *seq = LIVE_QUIT_SHOW_SAVING;
@@ -1385,16 +1394,16 @@ static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, vo
         break;
     }
     case LIVE_QUIT_SHOW_SAVING:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 10, 2, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_FINISH_ENTRY);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 10, 2, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_FINISH_ENTRY);
         break;
     case LIVE_QUIT_FINISH_ENTRY:
-        TournamentEntry_SetField(wk->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 3);
-        BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(wk->param.gameData)), 2);
-        GameData_StartSave(wk->param.gameData);
+        TournamentEntry_SetField(work->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, 3);
+        BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(work->param.gameData)), 2);
+        GameData_StartSave(work->param.gameData);
         *seq = LIVE_QUIT_WAIT_SAVE;
         break;
     case LIVE_QUIT_WAIT_SAVE:
-        switch (GameData_UpdateSave(wk->param.gameData)) {
+        switch (GameData_UpdateSave(work->param.gameData)) {
         case SAVE_RESULT_CONTINUE:
         case SAVE_RESULT_LAST:
             break;
@@ -1405,23 +1414,23 @@ static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_QUIT_SHOW_FINISHED:
-        LiveBattleMatchFlow_PlayerCardShow(wk, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 25, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_SHOW_PROMPT);
+        LiveBattleMatchFlow_PlayerCardShow(work, WIFIBATTLEMATCH_CARD_PAGE_UNREGISTERED);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 25, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_SHOW_PROMPT);
         break;
     case LIVE_QUIT_SHOW_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 29, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_OPEN_MENU);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 29, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_OPEN_MENU);
         break;
     case LIVE_QUIT_OPEN_MENU:
-        LiveBattleMatchFlow_MenuStart(wk, LIVE_FLOW_MENU_FINISHED);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_FINISHED);
         *seq = LIVE_QUIT_WAIT_MENU;
         break;
     case LIVE_QUIT_WAIT_MENU:
-        selection = LiveBattleMatchFlow_MenuGetSelection(wk);
+        selection = LiveBattleMatchFlow_MenuGetSelection(work);
         if (selection == -1) {
             break;
         }
-        LiveBattleMatchFlow_MenuFree(wk);
-        if (wk->hasVideo && !wk->param.matchResult->disconnected) {
+        LiveBattleMatchFlow_MenuFree(work);
+        if (work->hasVideo && !work->param.matchResult->disconnected) {
             switch (selection) {
             case LIVE_FINISHED_CHOICE_REPLAY:
                 *seq = LIVE_QUIT_CHECK_VIDEO;
@@ -1438,43 +1447,43 @@ static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, vo
         }
         break;
     case LIVE_QUIT_SHOW_EXIT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 31, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_HIDE_CARD);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 31, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_HIDE_CARD);
         break;
     case LIVE_QUIT_HIDE_CARD:
-        if (LiveBattleMatchFlow_PlayerCardIsDone(wk)) {
-            LiveBattleMatchFlow_PlayerCardDelete(wk);
+        if (LiveBattleMatchFlow_PlayerCardIsDone(work)) {
+            LiveBattleMatchFlow_PlayerCardDelete(work);
             *seq = LIVE_QUIT_EXIT;
         }
         break;
     case LIVE_QUIT_CHECK_VIDEO:
-        if (BattleRecord_IsVersionSupported((u8)wk->param.partnerData->battleRecordVersion)) {
+        if (BattleRecord_IsVersionSupported((u8)work->param.partnerData->battleRecordVersion)) {
             *seq = LIVE_QUIT_SHOW_VIDEO_PROMPT;
         } else {
             *seq = LIVE_QUIT_SHOW_VIDEO_UNSUPPORTED;
         }
         break;
     case LIVE_QUIT_SHOW_VIDEO_PROMPT:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 16, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_REPLAY);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 16, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_REPLAY);
         break;
     case LIVE_QUIT_SHOW_VIDEO_UNSUPPORTED:
-        LiveBattleMatchFlow_PrintAndWait(wk, task, seq, 34, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_SHOW_PROMPT);
+        LiveBattleMatchFlow_PrintAndWait(work, task, seq, 34, TRUE, LIVE_QUIT_WAIT_MESSAGE, LIVE_QUIT_SHOW_PROMPT);
         break;
     case LIVE_QUIT_REPLAY:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_REPLAY);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_REPLAY);
         break;
     case LIVE_QUIT_EXIT:
-        LiveBattleMatchFlow_Exit(wk, LIVE_FLOW_RESULT_MENU);
+        LiveBattleMatchFlow_Exit(work, LIVE_FLOW_RESULT_MENU);
         break;
     case LIVE_QUIT_RETURN_MENU:
         WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
         break;
     case LIVE_QUIT_WAIT_MESSAGE:
-        if (LiveBattleMatchFlow_IsMessageDone(wk)) {
+        if (LiveBattleMatchFlow_IsMessageDone(work)) {
             WifiBattleMatchTask_ReturnToSequence(task);
         }
         break;
     case LIVE_QUIT_SHOW_RESULT:
-        LiveBattleMatchFlow_PrintResult(wk);
+        LiveBattleMatchFlow_PrintResult(work);
         *seq = LIVE_QUIT_WAIT_MESSAGE;
         WifiBattleMatchTask_SetReturnSequence(task, LIVE_QUIT_SHOW_PROMPT);
         break;
@@ -1483,7 +1492,7 @@ static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, vo
 
 // Shows a menu of kind 0 (yes or no at the right), 1 (the menu of a player with an entry), 2 (the menu of a player
 // whose entry ended) or 3 (yes or no, which can be left)
-static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
+static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *work, u32 kind) {
     WifiBattleMatchMenuParam param;
     u32 corner;
     u8 height;
@@ -1492,9 +1501,9 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
     u8 width;
 
     MI_CpuFill8(&param, 0, sizeof(WifiBattleMatchMenuParam));
-    param.msgData = wk->messageMain;
-    param.font = wk->param.font;
-    param.printQueue = wk->param.printQueue;
+    param.msgData = work->messageMain;
+    param.font = work->param.font;
+    param.printQueue = work->param.printQueue;
     switch (kind) {
     case LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER:
         param.cursorRow = 1;
@@ -1508,7 +1517,7 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
         break;
     case LIVE_FLOW_MENU_ACTIVE:
         param.canCancel = 0;
-        if (wk->hasVideo && !wk->param.matchResult->disconnected) {
+        if (work->hasVideo && !work->param.matchResult->disconnected) {
             param.messageIds[0] = 13;
             param.messageIds[1] = 14;
             param.messageIds[2] = 40;
@@ -1523,7 +1532,7 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
         break;
     case LIVE_FLOW_MENU_FINISHED:
         param.canCancel = 0;
-        if (wk->hasVideo && !wk->param.matchResult->disconnected) {
+        if (work->hasVideo && !work->param.matchResult->disconnected) {
             param.messageIds[0] = 14;
             param.messageIds[1] = 40;
             param.messageIds[2] = 30;
@@ -1553,30 +1562,30 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *wk, u32 kind) {
         y = 17 - height;
         break;
     }
-    wk->menu = WifiBattleMatchMenu_Create(&param, x, y, width, height, wk->heapId);
-    wk->menuKind = kind;
+    work->menu = WifiBattleMatchMenu_Create(&param, x, y, width, height, work->heapId);
+    work->menuKind = kind;
 }
 
-static void LiveBattleMatchFlow_MenuFree(LiveBattleMatchFlow *wk) {
-    WifiBattleMatchMenu_Free(wk->menu);
+static void LiveBattleMatchFlow_MenuFree(LiveBattleMatchFlow *work) {
+    WifiBattleMatchMenu_Free(work->menu);
 }
 
-static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchMenu_Update(wk->menu);
+static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchMenu_Update(work->menu);
 }
 
-static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *wk, u32 msgId, u32 type) {
-    WifiBattleMatchMessageBox_Print(wk->param.messageBox, wk->messageMain, msgId, type);
+static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *work, u32 msgId, u32 type) {
+    WifiBattleMatchMessageBox_Print(work->param.messageBox, work->messageMain, msgId, type);
 }
 
-static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchMessageBox_IsDone(wk->param.messageBox);
+static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchMessageBox_IsDone(work->param.messageBox);
 }
 
 // Ends the flow with a result: 1 to 4
-static void LiveBattleMatchFlow_Exit(LiveBattleMatchFlow *wk, u32 result) {
-    wk->result = result;
-    WifiBattleMatchTask_SetFunction(wk->task, LiveBattleMatchFlow_StepEnd);
+static void LiveBattleMatchFlow_Exit(LiveBattleMatchFlow *work, u32 result) {
+    work->result = result;
+    WifiBattleMatchTask_SetFunction(work->task, LiveBattleMatchFlow_StepEnd);
 }
 
 // Three bytes as characters, the first at the top
@@ -1584,121 +1593,122 @@ static inline u32 LiveBattleMatchFlow_PackCode(u32 a, u32 b, u32 c) {
     return a << 24 | (b & 0xff) << 16 | (c & 0xff) << 8;
 }
 
-static void LiveBattleMatchFlow_PlayerCardCreate(LiveBattleMatchFlow *wk) {
-    if (wk->playerCard == NULL) {
-        SaveControl *save = GameData_GetSaveControl(wk->param.gameData);
+static void LiveBattleMatchFlow_PlayerCardCreate(LiveBattleMatchFlow *work) {
+    if (work->playerCard == NULL) {
+        SaveControl *save = GameData_GetSaveControl(work->param.gameData);
         BattleBoxSave *battleBox = getBattleBox(save);
-        Regulation *regulation = TournamentEntry_GetRegulation(wk->entry);
+        Regulation *regulation = TournamentEntry_GetRegulation(work->entry);
         TournamentTeam *records = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 1);
-        PlayerInfo *info = GetGameDataPlayerInfo(wk->param.gameData);
-        CellActorUnit *link = WifiBattleMatchGraphic_GetCellActorUnit(wk->param.net);
+        PlayerInfo *info = GetGameDataPlayerInfo(work->param.gameData);
+        CellActorUnit *link = WifiBattleMatchGraphic_GetCellActorUnit(work->param.net);
         WifiBattleMatchLiveCardInfo card;
 
         MI_CpuFill8(&card, 0, sizeof(WifiBattleMatchLiveCardInfo));
-        card.wins = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_WON);
-        card.losses = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_LOST);
-        card.matchCount = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_PLAYED);
+        card.wins = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_WON);
+        card.losses = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_LOST);
+        card.matchCount = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_PLAYED);
         card.maxBattles = Regulation_GetParam(regulation, REGULATION_PARAM_MAX_BATTLES);
         card.look = PlayerInfo_GetUnionView(info);
-        MI_CpuCopy8(TournamentEntry_GetCardData(wk->entry), card.data, sizeof(card.data));
-        card.startDate = LiveBattleMatchFlow_PackCode(TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_START_YEAR),
-                                                      TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_START_MONTH),
-                                                      TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_START_DAY));
-        card.endDate = LiveBattleMatchFlow_PackCode(TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_END_YEAR),
-                                                    TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_END_MONTH),
-                                                    TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_END_DAY));
-        card.variant = TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_VARIANT);
-        wk->playerCard =
-            WifiBattleMatchLiveCard_Create(&card, info, link, wk->param.seq, wk->param.font, wk->param.printQueue,
-                                           wk->messageCard, wk->wordSet, records, 0, wk->heapId);
+        MI_CpuCopy8(TournamentEntry_GetCardData(work->entry), card.data, sizeof(card.data));
+        card.startDate =
+            LiveBattleMatchFlow_PackCode(TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_START_YEAR),
+                                         TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_START_MONTH),
+                                         TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_START_DAY));
+        card.endDate = LiveBattleMatchFlow_PackCode(TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_END_YEAR),
+                                                    TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_END_MONTH),
+                                                    TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_END_DAY));
+        card.variant = TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_VARIANT);
+        work->playerCard =
+            WifiBattleMatchLiveCard_Create(&card, info, link, work->param.seq, work->param.font, work->param.printQueue,
+                                           work->messageCard, work->wordSet, records, 0, work->heapId);
     }
 }
 
-static void LiveBattleMatchFlow_PlayerCardCreateWait(LiveBattleMatchFlow *wk) {
-    LiveBattleMatchFlow_PlayerCardCreate(wk);
-    while (!LiveBattleMatchFlow_PlayerCardIsReady(wk)) {
+static void LiveBattleMatchFlow_PlayerCardCreateWait(LiveBattleMatchFlow *work) {
+    LiveBattleMatchFlow_PlayerCardCreate(work);
+    while (!LiveBattleMatchFlow_PlayerCardIsReady(work)) {
     }
 }
 
-static void LiveBattleMatchFlow_PlayerCardDelete(LiveBattleMatchFlow *wk) {
-    if (wk->playerCard != NULL) {
-        WifiBattleMatchLiveCard_Free(wk->playerCard);
-        wk->playerCard = NULL;
+static void LiveBattleMatchFlow_PlayerCardDelete(LiveBattleMatchFlow *work) {
+    if (work->playerCard != NULL) {
+        WifiBattleMatchLiveCard_Free(work->playerCard);
+        work->playerCard = NULL;
     }
 }
 
-static BOOL LiveBattleMatchFlow_PlayerCardIsReady(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchCard_SlideIn(wk->playerCard);
+static BOOL LiveBattleMatchFlow_PlayerCardIsReady(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchCard_SlideIn(work->playerCard);
 }
 
-static BOOL LiveBattleMatchFlow_PlayerCardIsDone(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchCard_SlideOut(wk->playerCard);
+static BOOL LiveBattleMatchFlow_PlayerCardIsDone(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchCard_SlideOut(work->playerCard);
 }
 
-static void LiveBattleMatchFlow_PlayerCardShow(LiveBattleMatchFlow *wk, u32 page) {
-    WifiBattleMatchLiveCard_ShowPage(wk->playerCard, page, wk->messageCard, wk->param.printQueue, wk->param.font,
-                                     wk->heapId);
+static void LiveBattleMatchFlow_PlayerCardShow(LiveBattleMatchFlow *work, u32 page) {
+    WifiBattleMatchLiveCard_ShowPage(work->playerCard, page, work->messageCard, work->param.printQueue,
+                                     work->param.font, work->heapId);
 }
 
-static void LiveBattleMatchFlow_PartnerCardCreate(LiveBattleMatchFlow *wk, WifiBattleMatchPlayer *data) {
-    if (wk->partnerCard == NULL) {
-        CellActorUnit *link = WifiBattleMatchGraphic_GetCellActorUnit(wk->param.net);
-        u32 field11 = TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_VARIANT);
+static void LiveBattleMatchFlow_PartnerCardCreate(LiveBattleMatchFlow *work, WifiBattleMatchPlayer *data) {
+    if (work->partnerCard == NULL) {
+        CellActorUnit *link = WifiBattleMatchGraphic_GetCellActorUnit(work->param.net);
+        u32 field11 = TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_VARIANT);
 
-        wk->partnerCard = WifiBattleMatchPartnerCard_Create(data, link, wk->param.seq, wk->param.font,
-                                                            wk->param.printQueue, wk->messageCard, wk->wordSet,
-                                                            WIFIBATTLEMATCH_PARTNER_CARD_LIVE, 0, field11, wk->heapId);
+        work->partnerCard = WifiBattleMatchPartnerCard_Create(
+            data, link, work->param.seq, work->param.font, work->param.printQueue, work->messageCard, work->wordSet,
+            WIFIBATTLEMATCH_PARTNER_CARD_LIVE, 0, field11, work->heapId);
     }
 }
 
-static void LiveBattleMatchFlow_PartnerCardDelete(LiveBattleMatchFlow *wk) {
-    if (wk->partnerCard != NULL) {
-        WifiBattleMatchPartnerCard_Free(wk->partnerCard);
-        wk->partnerCard = NULL;
+static void LiveBattleMatchFlow_PartnerCardDelete(LiveBattleMatchFlow *work) {
+    if (work->partnerCard != NULL) {
+        WifiBattleMatchPartnerCard_Free(work->partnerCard);
+        work->partnerCard = NULL;
     }
 }
 
-static BOOL LiveBattleMatchFlow_PartnerCardIsDone(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchPartnerCard_SlideIn(wk->partnerCard);
+static BOOL LiveBattleMatchFlow_PartnerCardIsDone(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchPartnerCard_SlideIn(work->partnerCard);
 }
 
-static void LiveBattleMatchFlow_TeamListCreate(LiveBattleMatchFlow *wk) {
-    if (wk->teamList == NULL) {
-        CellActorUnit *link = WifiBattleMatchGraphic_GetCellActorUnit(wk->param.net);
-        BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(wk->param.gameData));
+static void LiveBattleMatchFlow_TeamListCreate(LiveBattleMatchFlow *work) {
+    if (work->teamList == NULL) {
+        CellActorUnit *link = WifiBattleMatchGraphic_GetCellActorUnit(work->param.net);
+        BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(work->param.gameData));
 
-        wk->teamList = WifiBattleMatchTeamList_Create(battleBox, link, wk->param.seq, wk->font, wk->param.printQueue,
-                                                      wk->messageCard, wk->heapId);
+        work->teamList = WifiBattleMatchTeamList_Create(battleBox, link, work->param.seq, work->font,
+                                                        work->param.printQueue, work->messageCard, work->heapId);
     }
 }
 
-static void LiveBattleMatchFlow_TeamListDelete(LiveBattleMatchFlow *wk) {
-    if (wk->teamList != NULL) {
-        WifiBattleMatchTeamList_Free(wk->teamList);
-        wk->teamList = NULL;
+static void LiveBattleMatchFlow_TeamListDelete(LiveBattleMatchFlow *work) {
+    if (work->teamList != NULL) {
+        WifiBattleMatchTeamList_Free(work->teamList);
+        work->teamList = NULL;
     }
 }
 
-static BOOL LiveBattleMatchFlow_TeamListIsReady(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchTeamList_SlideIn(wk->teamList);
+static BOOL LiveBattleMatchFlow_TeamListIsReady(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchTeamList_SlideIn(work->teamList);
 }
 
-static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *wk) {
-    return WifiBattleMatchTeamList_SlideOut(wk->teamList);
+static BOOL LiveBattleMatchFlow_TeamListIsDone(LiveBattleMatchFlow *work) {
+    return WifiBattleMatchTeamList_SlideOut(work->teamList);
 }
 
 // Copies the team of the battle box into dest
-static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *wk, PokeParty *dest) {
+static void LiveBattleMatchFlow_LoadTeam(LiveBattleMatchFlow *work, PokeParty *dest) {
     PokeParty *party =
-        convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(wk->param.gameData)), wk->heapId);
+        convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(work->param.gameData)), work->heapId);
 
     MI_CpuCopy8(party, dest, PokemonParty_GetSaveDataSize());
     GFL_HeapFree(party);
 }
 
 // Fills what is sent to the other player
-static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *wk) {
-    GameData *gameData = wk->param.gameData;
+static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work) {
+    GameData *gameData = work->param.gameData;
     PokeParty *party;
 
     data->battleRecordVersion = 100;
@@ -1708,19 +1718,19 @@ static void LiveBattleMatchFlow_FillPlayerData(WifiBattleMatchPlayer *data, Live
     party = convertBoxedPokemonSetToParty(getBattleBox(GameData_GetSaveControl(gameData)), HEAPID_LIVEBATTLEMATCH_TEAM);
     MI_CpuCopy8(party, data->partyData, PokemonParty_GetSaveDataSize());
     GFL_HeapFree(party);
-    data->record1 = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_WON);
-    data->record2 = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_LOST);
-    data->record0 = LiveMatchData_GetCount(wk->record, LIVEMATCH_COUNT_PLAYED);
-    data->entryField2 = TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_CUP_ID);
+    data->record1 = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_WON);
+    data->record2 = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_LOST);
+    data->record0 = LiveMatchData_GetCount(work->record, LIVEMATCH_COUNT_PLAYED);
+    data->entryField2 = TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_CUP_ID);
 }
 
-static void LiveBattleMatchFlow_SetEntryField2(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *wk) {
-    data->entryField2 = TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_CUP_ID);
+static void LiveBattleMatchFlow_SetEntryField2(WifiBattleMatchPlayer *data, LiveBattleMatchFlow *work) {
+    data->entryField2 = TournamentEntry_GetField(work->entry, TOURNAMENT_FIELD_CUP_ID);
 }
 
 // The message for how the last match ended
-static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *wk) {
-    switch (wk->param.matchResult->result) {
+static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *work) {
+    switch (work->param.matchResult->result) {
     case BATTLE_RESULT_FLEE_FOE:
         return 56;
     case BATTLE_RESULT_VICTORY:
@@ -1731,25 +1741,26 @@ static u32 LiveBattleMatchFlow_GetResultMessageId(LiveBattleMatchFlow *wk) {
         return 53;
     default:
         GFL_ASSERT_MESSAGE(FALSE, "\x83\x6f\x83\x67\x83\x8b\x8c\x8b\x89\xca\x95\x73\x90\xb3\x92\x6c %d\n",
-                           wk->param.matchResult->result);
+                           work->param.matchResult->result);
     case BATTLE_RESULT_DRAW:
         return 54;
     }
 }
 
-static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *wk) {
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->messageMain, LiveBattleMatchFlow_GetResultMessageId(wk));
-    StrBuf *text = GFL_StringBufCreate(GFL_StringBufGetCharCount(format) + 0x40, wk->heapId);
-    WifiBattleMatchBattleResult *matchResult = wk->param.matchResult;
-    PlayerInfo *info = GetGameDataPlayerInfo(wk->param.gameData);
-    WifiBattleMatchPlayer *partnerData = wk->param.partnerData;
+static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *work) {
+    StrBuf *format =
+        GFL_MessageDataLoadStringBufferNew(work->messageMain, LiveBattleMatchFlow_GetResultMessageId(work));
+    StrBuf *text = GFL_StringBufCreate(GFL_StringBufGetCharCount(format) + 0x40, work->heapId);
+    WifiBattleMatchBattleResult *matchResult = work->param.matchResult;
+    PlayerInfo *info = GetGameDataPlayerInfo(work->param.gameData);
+    WifiBattleMatchPlayer *partnerData = work->param.partnerData;
 
-    copyVarForText(wk->wordSet, 0, info);
-    copyVarForText(wk->wordSet, 1, &partnerData->info);
-    WordSetNumber(wk->wordSet, 2, matchResult->aliveOwn, 1, 0, TRUE);
-    WordSetNumber(wk->wordSet, 3, matchResult->aliveOther, 1, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, text, format);
-    WifiBattleMatchMessageBox_PrintString(wk->param.messageBox, text, TRUE);
+    copyVarForText(work->wordSet, 0, info);
+    copyVarForText(work->wordSet, 1, &partnerData->info);
+    WordSetNumber(work->wordSet, 2, matchResult->aliveOwn, 1, 0, TRUE);
+    WordSetNumber(work->wordSet, 3, matchResult->aliveOther, 1, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, text, format);
+    WifiBattleMatchMessageBox_PrintString(work->param.messageBox, text, TRUE);
     GFL_StringBufFree(text);
     GFL_StringBufFree(format);
 }

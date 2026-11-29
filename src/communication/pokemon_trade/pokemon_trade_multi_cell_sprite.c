@@ -17,9 +17,9 @@ typedef struct {
     int frame;
 } TradeSoundCue;
 
-static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *wk);
+static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *work);
 static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMcssMove *move, BOOL bounce);
-static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTradeWork *wk);
+static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTradeWork *work);
 
 void PokemonTradeNegotiation_PlaySeByKeyA(int frame) {
     TradeSoundCue cues[] = {
@@ -56,7 +56,7 @@ void PokemonTradeNegotiation_PlaySeByKeyB(int frame) {
     }
 }
 
-static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *wk) {
+static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *work) {
     TradeSoundCue cues[] = {
         { SEQ_SE_DANSA, 1 },
         { SEQ_SE_SYS_83, 13 },
@@ -66,8 +66,8 @@ static void PokemonTradeNegotiation_PlaySeByEvent(int frame, PokemonTradeWork *w
         { SEQ_SE_SYS_83, 25 }, { SEQ_SE_DANSA, 27 },  { SEQ_SE_SYS_83, 39 },
     };
     u32 i;
-    if (wk->sentPkmNoBounce == 0) {
-        if (wk->sentPkmReturns == 0) {
+    if (work->sentPkmNoBounce == 0) {
+        if (work->sentPkmReturns == 0) {
             for (i = 0; i < NELEMS(cues); i++) {
                 if (frame == cues[i].frame) {
                     GFL_SoundSEPlay(cues[i].se);
@@ -120,17 +120,17 @@ static fx32 TradeMultiCellSpriteMove_Interpolate(fx32 start, fx32 end, TradeMcss
     return pos;
 }
 
-static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTradeWork *wk) {
+static void TradeMultiCellSpriteMove_FollowPath(TradeMcssMove *move, PokemonTradeWork *work) {
     VecFx32 pos;
     const VecFx32 *offset = &move->path[move->frame];
     pos.x = offset->x + move->start.x;
     pos.y = offset->y + move->start.y;
     pos.z = offset->z + move->start.z;
     MultiCellSprite_SetPosition(move->multiCellSprite, &pos);
-    PokemonTradeNegotiation_PlaySeByEvent(move->frame, wk);
+    PokemonTradeNegotiation_PlaySeByEvent(move->frame, work);
 }
 
-void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *wk) {
+void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *work) {
     VecFx32 pos;
     VecFx32 current;
     if (move != NULL) {
@@ -138,7 +138,7 @@ void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *wk) 
         if (move->duration >= move->frame) {
             if (move->duration != move->frame) {
                 if (move->path != NULL) {
-                    TradeMultiCellSpriteMove_FollowPath(move, wk);
+                    TradeMultiCellSpriteMove_FollowPath(move, work);
                     return;
                 }
                 MultiCellSprite_GetPosition(move->multiCellSprite, &current);
@@ -156,9 +156,9 @@ void TradeMultiCellSpriteMove_Update(TradeMcssMove *move, PokemonTradeWork *wk) 
     }
 }
 
-void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *wk) {
-    MultiCellSprite_PauseAnimation(wk->multiCellSprite[0]);
-    wk->demoAnimDone = 1;
+void TradeMultiCellSpriteMove_StopAnimation(PokemonTradeWork *work) {
+    MultiCellSprite_PauseAnimation(work->multiCellSprite[0]);
+    work->demoAnimDone = 1;
 }
 
 void TradeMultiCellSpriteMove_Free(TradeMcssMove *move) {

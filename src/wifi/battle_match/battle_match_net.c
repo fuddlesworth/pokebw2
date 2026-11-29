@@ -1002,16 +1002,16 @@ static void WifiBattleMatchNet_SetMatchKey(WifiBattleMatchNet *p_work, u32 index
     key->keyId = DWC_AddMatchKeyInt(key->keyId, key->name, &key->value);
 }
 
-static int WifiBattleMatchNet_EvalAlias(int index, void *work) {
-    return WifiBattleMatchNet_Eval(index, work);
+static int WifiBattleMatchNet_EvalAlias(int index, void *data) {
+    return WifiBattleMatchNet_Eval(index, data);
 }
 
-static int WifiBattleMatchNet_EvalAny(int index, void *work) {
+static int WifiBattleMatchNet_EvalAny(int index, void *data) {
     return 1000;
 }
 
-static int WifiBattleMatchNet_Eval(int index, void *work) {
-    WifiBattleMatchNet *p_work = work;
+static int WifiBattleMatchNet_Eval(int index, void *data) {
+    WifiBattleMatchNet *p_work = data;
     int disconnects;
     int rating;
     int matches;
@@ -1403,8 +1403,8 @@ u32 WifiBattleMatchNet_GetPeerCommandCheckError(WifiBattleMatchNet *p_work) {
     return p_work->receivedCommandCheckError;
 }
 
-static void WifiBattleMatchNet_OnRequestDone(int error, void *work) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnRequestDone(int error, void *data) {
+    WifiBattleMatchNet *p_work = data;
 
     if (error != 0) {
         p_work->errorCode = error;
@@ -1412,8 +1412,8 @@ static void WifiBattleMatchNet_OnRequestDone(int error, void *work) {
     p_work->counter--;
 }
 
-static void WifiBattleMatchNet_OnRequestDoneWithData(int error, void *work) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnRequestDoneWithData(int error, void *data) {
+    WifiBattleMatchNet *p_work = data;
     WifiBattleMatchNetInfo *mine = &p_work->p_data->mine;
 
     if (error == 0) {
@@ -1424,8 +1424,8 @@ static void WifiBattleMatchNet_OnRequestDoneWithData(int error, void *work) {
     p_work->counter--;
 }
 
-static void WifiBattleMatchNet_OnRequestDone2(int error, void *work) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnRequestDone2(int error, void *data) {
+    WifiBattleMatchNet *p_work = data;
 
     if (error != 0) {
         p_work->errorCode = error;
@@ -1770,8 +1770,8 @@ static int WifiBattleMatchNet_SetNoRating1C(WifiBattleMatchNetInfo *info, WifiBa
     return Sc_AddInt(info->connection, 0x1c, -1);
 }
 
-static void WifiBattleMatchNet_OnInfoReceived(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnInfoReceived(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    WifiBattleMatchNet *p_work = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         MI_CpuCopy8(data, &p_work->p_data->theirs, 0x68);
@@ -1779,9 +1779,9 @@ static void WifiBattleMatchNet_OnInfoReceived(int netId, int size, const void *d
     }
 }
 
-static void WifiBattleMatchNet_OnPlayerInfoReceived(int netId, int size, const void *data, void *work,
+static void WifiBattleMatchNet_OnPlayerInfoReceived(int netId, int size, const void *data, void *arg,
                                                     NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+    WifiBattleMatchNet *p_work = arg;
     PlayerInfo *info = GameData_GetPlayerInfoByNetID(p_work->gameData, netId);
 
     MI_CpuCopy8(data, info, PlayerInfo_GetSize());
@@ -1790,8 +1790,8 @@ static void WifiBattleMatchNet_OnPlayerInfoReceived(int netId, int size, const v
     }
 }
 
-static void *WifiBattleMatchNet_GetRecvBuffer(int netId, void *work, int size) {
-    WifiBattleMatchNet *p_work = work;
+static void *WifiBattleMatchNet_GetRecvBuffer(int netId, void *data, int size) {
+    WifiBattleMatchNet *p_work = data;
 
     if (netId == GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         GFL_ASSERT(0);
@@ -1800,35 +1800,35 @@ static void *WifiBattleMatchNet_GetRecvBuffer(int netId, void *work, int size) {
     return p_work->recvBuffer;
 }
 
-static void WifiBattleMatchNet_OnCancelSearchReceived(int netId, int size, const void *data, void *work,
+static void WifiBattleMatchNet_OnCancelSearchReceived(int netId, int size, const void *data, void *arg,
                                                       NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+    WifiBattleMatchNet *p_work = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         p_work->cancelSearchReceived = 1;
     }
 }
 
-static void WifiBattleMatchNet_OnPartyReceived(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnPartyReceived(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    WifiBattleMatchNet *p_work = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         p_work->flagPartyReceived = 1;
     }
 }
 
-static void WifiBattleMatchNet_OnValidationErrorsReceived(int netId, int size, const void *data, void *work,
+static void WifiBattleMatchNet_OnValidationErrorsReceived(int netId, int size, const void *data, void *arg,
                                                           NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+    WifiBattleMatchNet *p_work = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         p_work->validationErrorsReceived = 1;
     }
 }
 
-static void WifiBattleMatchNet_OnCommandCheckErrorReceived(int netId, int size, const void *data, void *work,
+static void WifiBattleMatchNet_OnCommandCheckErrorReceived(int netId, int size, const void *data, void *arg,
                                                            NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+    WifiBattleMatchNet *p_work = arg;
     u32 value = *(const u32 *)data;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
@@ -1837,8 +1837,8 @@ static void WifiBattleMatchNet_OnCommandCheckErrorReceived(int netId, int size, 
     }
 }
 
-static void WifiBattleMatchNet_OnPersonReceived(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnPersonReceived(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    WifiBattleMatchNet *p_work = arg;
     JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(p_work->gameData));
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
@@ -2018,8 +2018,8 @@ static void WifiBattleMatchNet_BuildProfileRecord(WifiBattleMatchNet *p_work) {
     p_work->table_name_number = 4;
 }
 
-static void WifiBattleMatchNet_OnRecords(int recordNum, GdbField **records, void *work, int fieldNum) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnRecords(int recordNum, GdbField **records, void *data, int fieldNum) {
+    WifiBattleMatchNet *p_work = data;
     int i;
     int j;
 
@@ -2037,8 +2037,8 @@ static void WifiBattleMatchNet_OnRecords(int recordNum, GdbField **records, void
     }
 }
 
-static void WifiBattleMatchNet_ReadArena(int recordNum, GdbField **records, void *work, int fieldNum) {
-    WifiBattleMatchNetStats *stats = work;
+static void WifiBattleMatchNet_ReadArena(int recordNum, GdbField **records, void *data, int fieldNum) {
+    WifiBattleMatchNetStats *stats = data;
     int i;
     int j;
 
@@ -2108,8 +2108,8 @@ static void WifiBattleMatchNet_ReadArena(int recordNum, GdbField **records, void
     }
 }
 
-static void WifiBattleMatchNet_ReadWifiCup(int recordNum, GdbField **records, void *work, int fieldNum) {
-    WifiBattleMatchNetCupStats *stats = work;
+static void WifiBattleMatchNet_ReadWifiCup(int recordNum, GdbField **records, void *data, int fieldNum) {
+    WifiBattleMatchNetCupStats *stats = data;
     int i;
     int j;
 
@@ -2142,7 +2142,7 @@ static void WifiBattleMatchNet_ReadWifiCup(int recordNum, GdbField **records, vo
     }
 }
 
-static void WifiBattleMatchNet_ReadRecordId(int recordNum, GdbField **records, void *work, int fieldNum) {
+static void WifiBattleMatchNet_ReadRecordId(int recordNum, GdbField **records, void *data, int fieldNum) {
     int i;
     int j;
 
@@ -2151,13 +2151,13 @@ static void WifiBattleMatchNet_ReadRecordId(int recordNum, GdbField **records, v
             GdbField *field = &records[i][j];
 
             if (_STD_CompareNString(field->name, "recordid") == 0) {
-                *(s32 *)work = field->value.intValue;
+                *(s32 *)data = field->value.intValue;
             }
         }
     }
 }
 
-static void WifiBattleMatchNet_ReadWifiCupParty(int recordNum, GdbField **records, void *work, int fieldNum) {
+static void WifiBattleMatchNet_ReadWifiCupParty(int recordNum, GdbField **records, void *data, int fieldNum) {
     int i;
     int j;
 
@@ -2166,13 +2166,13 @@ static void WifiBattleMatchNet_ReadWifiCupParty(int recordNum, GdbField **record
             GdbField *field = &records[i][j];
 
             if (_STD_CompareNString(field->name, "WIFICUP_POKEMON_PARTY") == 0) {
-                MI_CpuCopy8(field->value.binaryData.data, work, field->value.binaryData.size);
+                MI_CpuCopy8(field->value.binaryData.data, data, field->value.binaryData.size);
             }
         }
     }
 }
 
-static void WifiBattleMatchNet_ReadLastLogin(int recordNum, GdbField **records, void *work, int fieldNum) {
+static void WifiBattleMatchNet_ReadLastLogin(int recordNum, GdbField **records, void *data, int fieldNum) {
     int i;
     int j;
 
@@ -2181,7 +2181,7 @@ static void WifiBattleMatchNet_ReadLastLogin(int recordNum, GdbField **records, 
             GdbField *field = &records[i][j];
 
             if (_STD_CompareNString(field->name, "LAST_LOGIN_DATETIME") == 0) {
-                MI_CpuCopy8(field->value.binaryData.data, work, field->value.binaryData.size);
+                MI_CpuCopy8(field->value.binaryData.data, data, field->value.binaryData.size);
             }
         }
     }
@@ -2641,8 +2641,8 @@ static BOOL WifiBattleMatchNet_IsAllZero(const u32 *data, u32 size) {
     return TRUE;
 }
 
-static void WifiBattleMatchNet_OnDwcError(void *work, int code, int type, int error) {
-    WifiBattleMatchNet *p_work = work;
+static void WifiBattleMatchNet_OnDwcError(void *data, int code, int type, int error) {
+    WifiBattleMatchNet *p_work = data;
 
     if (type == DWC_ETYPE_SHUTDOWN_FM || type == DWC_ETYPE_DISCONNECT) {
         if (p_work->p_nhttp != NULL) {
@@ -2654,8 +2654,8 @@ static void WifiBattleMatchNet_OnDwcError(void *work, int code, int type, int er
     }
 }
 
-static u32 WifiBattleMatchNet_OnDwcEvent(void *work, int code, int type, int error) {
-    WifiBattleMatchNet *p_work = work;
+static u32 WifiBattleMatchNet_OnDwcEvent(void *data, int code, int type, int error) {
+    WifiBattleMatchNet *p_work = data;
 
     if (type == DWC_ETYPE_SHUTDOWN_FM || type == DWC_ETYPE_DISCONNECT) {
         return p_work->downloading;

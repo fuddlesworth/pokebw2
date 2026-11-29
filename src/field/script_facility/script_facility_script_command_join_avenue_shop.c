@@ -156,9 +156,9 @@ typedef struct {
     u32 cellAnims;
 } JoinAvenueShopCellActorResource;
 
-typedef BOOL (*JoinAvenueShopUpdateFunction)(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-typedef void (*JoinAvenueShopFunction)(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-typedef void (*JoinAvenueShopListFunction)(ResortShopWork *wk, u8 mode, u8 subMode);
+typedef BOOL (*JoinAvenueShopUpdateFunction)(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+typedef void (*JoinAvenueShopFunction)(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+typedef void (*JoinAvenueShopListFunction)(ResortShopWork *work, u8 mode, u8 subMode);
 typedef BOOL (*JoinAvenueShopFadeFunction)(ResortShop *shop, Field *field, int *seq);
 
 struct ResortShopWork {
@@ -240,8 +240,8 @@ struct ResortShop {
     GameSystem *gsys;
 };
 
-static inline JoinAvenueShopEntry *JoinAvenueShop_GetEntry(ResortShopWork *wk, u32 index) {
-    return &wk->entries[index];
+static inline JoinAvenueShopEntry *JoinAvenueShop_GetEntry(ResortShopWork *work, u32 index) {
+    return &work->entries[index];
 }
 
 typedef struct {
@@ -378,70 +378,70 @@ static const JoinAvenueShopWindowSetup *sWindowSetups[] = {
 };
 
 static BOOL JoinAvenueShop_Run(VM *vm, void *env);
-static void JoinAvenueShop_LoadPriceStrings(ResortShopWork *wk);
+static void JoinAvenueShop_LoadPriceStrings(ResortShopWork *work);
 static void JoinAvenueShop_Create(ResortShop *shop);
 static BOOL JoinAvenueShop_ShowList(ResortShop *shop);
 static void JoinAvenueShop_Destroy(ResortShop *shop);
-static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static BOOL JoinAvenueShop_UpdateOrder(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_MakeItemEntries(ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_MakePersonEntries(ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_SwapPersonEntries(ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_FreeEntries(ResortShopWork *wk);
-static u8 JoinAvenueShop_InitMessages(ResortShopWork *wk, u8 mode);
-static void JoinAvenueShop_FreeMessages(ResortShopWork *wk);
-static void JoinAvenueShop_LoadBG(ResortShopWork *wk, u32 mode);
-static void JoinAvenueShop_ClearBG(ResortShopWork *wk);
-static void JoinAvenueShop_LoadCursorResources(ResortShopWork *wk);
-static void JoinAvenueShop_LoadItemIconResources(ResortShopWork *wk);
-static void JoinAvenueShop_ShowItemIcon(ResortShopWork *wk, u16 item);
-static void JoinAvenueShop_ShowPersonModel(ResortShopWork *wk, u16 objCode);
-static void JoinAvenueShop_CreateActors(ResortShopWork *wk, const CellActorSetup *iconSetup);
-static void JoinAvenueShop_CreateCellActorUnit(ResortShopWork *wk);
-static void JoinAvenueShop_CreateItemActors(ResortShopWork *wk);
-static void JoinAvenueShop_CreatePersonActors(ResortShopWork *wk);
-static void JoinAvenueShop_FreeActors(ResortShopWork *wk);
-static void JoinAvenueShop_CreateWindows(ResortShopWork *wk);
-static void JoinAvenueShop_PrintMoneyLabel(ResortShopWork *wk);
-static void JoinAvenueShop_FreeWindows(ResortShopWork *wk);
-static void JoinAvenueShop_PrintMoney(ResortShopWork *wk);
-static void JoinAvenueShop_PrintBagCount(ResortShopWork *wk, u16 item);
-static void JoinAvenueShop_PrintDescription(ResortShopWork *wk, StrBuf *stringBuffer);
-static void JoinAvenueShop_CreateList(ResortShopWork *wk, BmpMenuListCursorCallback cursorCallback,
+static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static BOOL JoinAvenueShop_UpdateOrder(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_MakeItemEntries(ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_MakePersonEntries(ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_SwapPersonEntries(ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_FreeEntries(ResortShopWork *work);
+static u8 JoinAvenueShop_InitMessages(ResortShopWork *work, u8 mode);
+static void JoinAvenueShop_FreeMessages(ResortShopWork *work);
+static void JoinAvenueShop_LoadBG(ResortShopWork *work, u32 mode);
+static void JoinAvenueShop_ClearBG(ResortShopWork *work);
+static void JoinAvenueShop_LoadCursorResources(ResortShopWork *work);
+static void JoinAvenueShop_LoadItemIconResources(ResortShopWork *work);
+static void JoinAvenueShop_ShowItemIcon(ResortShopWork *work, u16 item);
+static void JoinAvenueShop_ShowPersonModel(ResortShopWork *work, u16 objCode);
+static void JoinAvenueShop_CreateActors(ResortShopWork *work, const CellActorSetup *iconSetup);
+static void JoinAvenueShop_CreateCellActorUnit(ResortShopWork *work);
+static void JoinAvenueShop_CreateItemActors(ResortShopWork *work);
+static void JoinAvenueShop_CreatePersonActors(ResortShopWork *work);
+static void JoinAvenueShop_FreeActors(ResortShopWork *work);
+static void JoinAvenueShop_CreateWindows(ResortShopWork *work);
+static void JoinAvenueShop_PrintMoneyLabel(ResortShopWork *work);
+static void JoinAvenueShop_FreeWindows(ResortShopWork *work);
+static void JoinAvenueShop_PrintMoney(ResortShopWork *work);
+static void JoinAvenueShop_PrintBagCount(ResortShopWork *work, u16 item);
+static void JoinAvenueShop_PrintDescription(ResortShopWork *work, StrBuf *stringBuffer);
+static void JoinAvenueShop_CreateList(ResortShopWork *work, BmpMenuListCursorCallback cursorCallback,
                                       BmpMenuListPrintCallback printCallback);
 static void JoinAvenueShop_PrintPrice(BmpMenuList *list, s32 value, u8 y);
-static void JoinAvenueShop_FreeList(ResortShopWork *wk);
+static void JoinAvenueShop_FreeList(ResortShopWork *work);
 static BOOL JoinAvenueShop_PrintStreamCallback(u32 event);
-static void JoinAvenueShop_PrintItemMessage(ResortShopWork *wk, u32 msgId, u16 item, u16 count);
-static void JoinAvenueShop_PrintMessage(ResortShopWork *wk, u32 msgId);
-static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *wk, u32 msgId);
+static void JoinAvenueShop_PrintItemMessage(ResortShopWork *work, u32 msgId, u16 item, u16 count);
+static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 msgId);
+static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *work, u32 msgId);
 static void JoinAvenueShop_DrawMessageFrame(BmpWin *window);
-static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *wk, u32 msgId);
-static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *wk, u32 msgId, JoinAvenueShopEntry *entry);
+static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 msgId);
+static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 msgId, JoinAvenueShopEntry *entry);
 static void JoinAvenueShop_ClearListScreen(u32 which);
 static JoinAvenuePeople *JoinAvenueShop_GetPeople(Field *field);
 static JoinAvenueNPC *JoinAvenueShop_GetNPC(Field *field);
-static void JoinAvenueShop_CreateItemList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_DestroyItemList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
+static void JoinAvenueShop_CreateItemList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_DestroyItemList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
 static void JoinAvenueShop_ItemCursorCallback(BmpMenuList *list, s32 value, u8 init);
-static void JoinAvenueShop_CreateRecordList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_DestroyRecordList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_CreatePersonList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_DestroyPersonList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode);
-static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *wk, JoinAvenuePerson *person);
-static void JoinAvenueShop_MakePersonEntry(ResortShopWork *wk, JoinAvenuePersonData *data, u32 index,
+static void JoinAvenueShop_CreateRecordList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_DestroyRecordList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_CreatePersonList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_DestroyPersonList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode);
+static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *work, JoinAvenuePerson *person);
+static void JoinAvenueShop_MakePersonEntry(ResortShopWork *work, JoinAvenuePersonData *data, u32 index,
                                            JoinAvenueShopEntry *entry);
 static void JoinAvenueShop_ModelCursorCallback(BmpMenuList *list, s32 value, u8 init);
 static void JoinAvenueShop_OrderCursorCallback(BmpMenuList *list, s32 value, u8 init);
-static void JoinAvenueShop_UpdateMoveArrow(ResortShopWork *wk);
-static void JoinAvenueShop_ApplyRecordOrder(ResortShopWork *wk, u8 mode, u8 subMode);
-static void JoinAvenueShop_ApplyPersonOrder(ResortShopWork *wk, u8 mode, u8 subMode);
+static void JoinAvenueShop_UpdateMoveArrow(ResortShopWork *work);
+static void JoinAvenueShop_ApplyRecordOrder(ResortShopWork *work, u8 mode, u8 subMode);
+static void JoinAvenueShop_ApplyPersonOrder(ResortShopWork *work, u8 mode, u8 subMode);
 static u8 JoinAvenueShop_GetTextureIndex(u32 index);
 static void JoinAvenueShop_GetModelTexture(ArcTool *handle, u16 objCode, u8 *texture, u16 *fileId);
-static u32 JoinAvenueShop_GetDiscountedPrice(ResortShopWork *wk, u32 price);
+static u32 JoinAvenueShop_GetDiscountedPrice(ResortShopWork *work, u32 price);
 static void JoinAvenueShop_SetCamera(ResortShop *shop, Field *field, u16 cameraMode);
 static BOOL JoinAvenueShop_FadeIn(ResortShop *shop, Field *field, int *seq);
 static BOOL JoinAvenueShop_FadeOut(ResortShop *shop, Field *field, int *seq);
@@ -617,143 +617,143 @@ static BOOL JoinAvenueShop_Run(VM *vm, void *env) {
     return FALSE;
 }
 
-static void ResortShop_Init(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static void ResortShop_Init(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
     GetGameDataPlayerInfo(GSYS_GetGameData(gsys));
-    JoinAvenueShop_InitMessages(wk, mode);
-    JoinAvenueShop_LoadPriceStrings(wk);
-    JoinAvenueShop_CreateWindows(wk);
-    JoinAvenueShop_CreateCellActorUnit(wk);
+    JoinAvenueShop_InitMessages(work, mode);
+    JoinAvenueShop_LoadPriceStrings(work);
+    JoinAvenueShop_CreateWindows(work);
+    JoinAvenueShop_CreateCellActorUnit(work);
 }
 
-static void JoinAvenueShop_LoadPriceStrings(ResortShopWork *wk) {
-    wk->priceFormat = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Empty);
-    wk->boughtLabel = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Empty_2);
+static void JoinAvenueShop_LoadPriceStrings(ResortShopWork *work) {
+    work->priceFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty);
+    work->boughtLabel = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_2);
 }
 
-static u32 JoinAvenueShop_GetCash(ResortShopWork *wk) {
-    return getCash(wk->trainerCard);
+static u32 JoinAvenueShop_GetCash(ResortShopWork *work) {
+    return getCash(work->trainerCard);
 }
 
 // Buying the chosen item: the answers when it was bought already, does not fit in the bag or costs too much, and else
 // the question
-static void JoinAvenueShop_TryBuy(ResortShopWork *wk) {
-    u32 cash = JoinAvenueShop_GetCash(wk);
+static void JoinAvenueShop_TryBuy(ResortShopWork *work) {
+    u32 cash = JoinAvenueShop_GetCash(work);
 
-    if (JoinAvenueShop_GetFlag(wk->flags, wk->selected->id) == TRUE) {
-        if (wk->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
-            JoinAvenueShop_PrintMessage(wk, wk->messageBase + 17);
+    if (JoinAvenueShop_GetFlag(work->flags, work->selected->id) == TRUE) {
+        if (work->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
+            JoinAvenueShop_PrintMessage(work, work->messageBase + 17);
         } else {
-            JoinAvenueShop_PrintMessage(wk, wk->messageBase + 21);
+            JoinAvenueShop_PrintMessage(work, work->messageBase + 21);
         }
-        wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
+        work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
         return;
     }
-    if (wk->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM &&
-        !BagSave_CheckAvailItemSpace(wk->bag, wk->selected->item, wk->selected->count, wk->heapId)) {
-        JoinAvenueShop_PrintMessage(wk, wk->messageBase + 10);
-        wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
+    if (work->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM &&
+        !BagSave_CheckAvailItemSpace(work->bag, work->selected->item, work->selected->count, work->heapId)) {
+        JoinAvenueShop_PrintMessage(work, work->messageBase + 10);
+        work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
         return;
     }
-    if (cash < wk->selected->price) {
-        JoinAvenueShop_PrintMessage(wk, wk->messageBase);
-        wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
+    if (cash < work->selected->price) {
+        JoinAvenueShop_PrintMessage(work, work->messageBase);
+        work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
         return;
     }
-    if (wk->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
-        JoinAvenueShop_PrintEntryMessage(wk, wk->messageBase + 4, wk->selected);
+    if (work->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
+        JoinAvenueShop_PrintEntryMessage(work, work->messageBase + 4, work->selected);
     } else {
-        JoinAvenueShop_PrintEntryMessage(wk, wk->messageBase + 6, wk->selected);
+        JoinAvenueShop_PrintEntryMessage(work, work->messageBase + 6, work->selected);
     }
-    wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-    wk->nextState = JOIN_AVENUE_BUY_STATE_CONFIRM;
+    work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+    work->nextState = JOIN_AVENUE_BUY_STATE_CONFIRM;
 }
 
-static void JoinAvenueShop_UpdateItemList(ResortShopWork *wk) {
-    s32 result = BmpMenuList_Update(wk->list);
+static void JoinAvenueShop_UpdateItemList(ResortShopWork *work) {
+    s32 result = BmpMenuList_Update(work->list);
 
     if (result == BMPMENULIST_NULL) {
         return;
     }
     if (result == BMPMENULIST_CANCEL) {
-        wk->selected = NULL;
-        wk->state = JOIN_AVENUE_BUY_STATE_FINISH;
+        work->selected = NULL;
+        work->state = JOIN_AVENUE_BUY_STATE_FINISH;
         return;
     }
-    wk->selected = &wk->entries[result];
-    JoinAvenueShop_TryBuy(wk);
+    work->selected = &work->entries[result];
+    JoinAvenueShop_TryBuy(work);
 }
 
-static void JoinAvenueShop_UpdateRecordList(ResortShopWork *wk) {
-    s32 result = BmpMenuList_Update(wk->list);
+static void JoinAvenueShop_UpdateRecordList(ResortShopWork *work) {
+    s32 result = BmpMenuList_Update(work->list);
 
     if (result == BMPMENULIST_NULL) {
         return;
     }
     if (result == BMPMENULIST_CANCEL) {
-        wk->selected = NULL;
-        wk->state = JOIN_AVENUE_SELECT_STATE_FINISH;
+        work->selected = NULL;
+        work->state = JOIN_AVENUE_SELECT_STATE_FINISH;
         return;
     }
-    wk->selected = &wk->entries[result];
-    JoinAvenueShop_PrintEntryMessage(wk, wk->msgs[1], wk->selected);
-    wk->state = JOIN_AVENUE_SELECT_STATE_MESSAGE;
-    wk->nextState = JOIN_AVENUE_SELECT_STATE_CONFIRM;
+    work->selected = &work->entries[result];
+    JoinAvenueShop_PrintEntryMessage(work, work->msgs[1], work->selected);
+    work->state = JOIN_AVENUE_SELECT_STATE_MESSAGE;
+    work->nextState = JOIN_AVENUE_SELECT_STATE_CONFIRM;
 }
 
 // The list of mode 2, where the first choice picks an entry up and the second puts it down
-static void JoinAvenueShop_UpdateOrderList(ResortShopWork *wk) {
-    s32 result = BmpMenuList_Update(wk->list);
+static void JoinAvenueShop_UpdateOrderList(ResortShopWork *work) {
+    s32 result = BmpMenuList_Update(work->list);
 
     if (result == BMPMENULIST_NULL) {
         return;
     }
     if (result == BMPMENULIST_CANCEL) {
-        if (!wk->moving) {
-            wk->selected = NULL;
-            wk->state = JOIN_AVENUE_REORDER_STATE_FINISH;
+        if (!work->moving) {
+            work->selected = NULL;
+            work->state = JOIN_AVENUE_REORDER_STATE_FINISH;
             return;
         }
-        wk->moving = FALSE;
-        CellActor_SetVisible(wk->actors[5], FALSE);
+        work->moving = FALSE;
+        CellActor_SetVisible(work->actors[5], FALSE);
         return;
     }
-    if (wk->moving) {
-        wk->moveTo = result;
-        if (wk->moveTo != wk->moveFrom) {
-            wk->moved = TRUE;
-            wk->state = JOIN_AVENUE_REORDER_STATE_SWAP;
+    if (work->moving) {
+        work->moveTo = result;
+        if (work->moveTo != work->moveFrom) {
+            work->moved = TRUE;
+            work->state = JOIN_AVENUE_REORDER_STATE_SWAP;
         }
         return;
     }
-    wk->moveFrom = result;
-    wk->moving = TRUE;
-    wk->selected = &wk->entries[result];
-    BmpMenuList_GetPosition(wk->list, &wk->moveTop, &wk->moveCursor);
-    JoinAvenueShop_UpdateMoveArrow(wk);
+    work->moveFrom = result;
+    work->moving = TRUE;
+    work->selected = &work->entries[result];
+    BmpMenuList_GetPosition(work->list, &work->moveTop, &work->moveCursor);
+    JoinAvenueShop_UpdateMoveArrow(work);
 }
 
 // Prints the message, returning the next state once it is done
-static u8 JoinAvenueShop_UpdateMessage(ResortShopWork *wk) {
-    u32 state = PrintStream_GetState(wk->printStream);
+static u8 JoinAvenueShop_UpdateMessage(ResortShopWork *work) {
+    u32 state = PrintStream_GetState(work->printStream);
 
-    if (wk->keyCursor != NULL) {
-        KeyCursor_Update(wk->keyCursor, wk->printStream, wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
+    if (work->keyCursor != NULL) {
+        KeyCursor_Update(work->keyCursor, work->printStream, work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
     }
     if (state == PRINT_STREAM_DONE) {
-        PrintStream_Delete(wk->printStream);
-        return wk->nextState;
+        PrintStream_Delete(work->printStream);
+        return work->nextState;
     }
     if (state == PRINT_STREAM_RUNNING) {
         if ((GCTX_HIDGetHeldKeys() & PAD_BUTTON_A) || (GCTX_HIDGetHeldKeys() & PAD_BUTTON_B)) {
-            PrintStream_SkipWait(wk->printStream, 0);
+            PrintStream_SkipWait(work->printStream, 0);
         }
     } else if (state == PRINT_STREAM_PAUSED) {
         BOOL next = FALSE;
 
-        if (wk->keyCursor != NULL) {
+        if (work->keyCursor != NULL) {
             if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) || (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B)) {
                 next = TRUE;
             }
@@ -762,346 +762,346 @@ static u8 JoinAvenueShop_UpdateMessage(ResortShopWork *wk) {
             next = TRUE;
         }
         if (next) {
-            PrintStream_Continue(wk->printStream);
+            PrintStream_Continue(work->printStream);
             GFL_SoundSEPlay(1351);
         }
     }
-    return wk->state;
+    return work->state;
 }
 
-static void JoinAvenueShop_Pay(ResortShopWork *wk, u32 price) {
-    subCashFromTotal(wk->trainerCard, price);
-    RecordAdd(wk->records, 22, price);
-    RecordAddOne(wk->records, 21);
+static void JoinAvenueShop_Pay(ResortShopWork *work, u32 price) {
+    subCashFromTotal(work->trainerCard, price);
+    RecordAdd(work->records, 22, price);
+    RecordAddOne(work->records, 21);
 }
 
 static void JoinAvenueShop_Create(ResortShop *shop) {
-    ResortShopWork *wk = &shop->work;
+    ResortShopWork *work = &shop->work;
 
-    ResortShop_Init(shop->gsys, wk, shop->mode, shop->subMode);
-    JoinAvenueShop_LoadBG(wk, shop->mode);
+    ResortShop_Init(shop->gsys, work, shop->mode, shop->subMode);
+    JoinAvenueShop_LoadBG(work, shop->mode);
     if (shop->mode == JOIN_AVENUE_SHOP_MODE_BUY) {
-        JoinAvenueShop_PrintMoneyLabel(wk);
-        JoinAvenueShop_PrintMoney(wk);
+        JoinAvenueShop_PrintMoneyLabel(work);
+        JoinAvenueShop_PrintMoney(work);
     }
-    wk->create(shop->gsys, wk, shop->mode, shop->subMode);
+    work->create(shop->gsys, work, shop->mode, shop->subMode);
 }
 
 // Shows the list's window once everything is printed
 static BOOL JoinAvenueShop_ShowList(ResortShop *shop) {
-    ResortShopWork *wk = &shop->work;
+    ResortShopWork *work = &shop->work;
 
-    if (!PrintQueue_IsEmpty(wk->printQueue)) {
+    if (!PrintQueue_IsEmpty(work->printQueue)) {
         return FALSE;
     }
-    if (wk->listShown == 0) {
-        BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        wk->listShown++;
+    if (work->listShown == 0) {
+        BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        work->listShown++;
         return TRUE;
     }
     return FALSE;
 }
 
 static void JoinAvenueShop_Destroy(ResortShop *shop) {
-    ResortShopWork *wk = &shop->work;
+    ResortShopWork *work = &shop->work;
 
-    wk->destroy(shop->gsys, wk, shop->mode, shop->subMode);
-    JoinAvenueShop_FreeList(wk);
-    JoinAvenueShop_FreeActors(wk);
-    JoinAvenueShop_FreeWindows(wk);
-    JoinAvenueShop_ClearBG(wk);
-    JoinAvenueShop_FreeEntries(wk);
-    JoinAvenueShop_FreeMessages(wk);
+    work->destroy(shop->gsys, work, shop->mode, shop->subMode);
+    JoinAvenueShop_FreeList(work);
+    JoinAvenueShop_FreeActors(work);
+    JoinAvenueShop_FreeWindows(work);
+    JoinAvenueShop_ClearBG(work);
+    JoinAvenueShop_FreeEntries(work);
+    JoinAvenueShop_FreeMessages(work);
 }
 
 // Mode 0, a shop
-static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
     u32 result;
 
-    switch (wk->state) {
+    switch (work->state) {
     case JOIN_AVENUE_BUY_STATE_LIST:
-        JoinAvenueShop_UpdateItemList(wk);
+        JoinAvenueShop_UpdateItemList(work);
         break;
     case JOIN_AVENUE_BUY_STATE_UNUSED:
         break;
     case JOIN_AVENUE_BUY_STATE_RESTORE_LIST:
         JoinAvenueShop_ClearListScreen(0);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
         GFL_BGSystemQueueScriptLoad(1);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        BmpMenuList_Redraw(wk->list);
-        wk->state = JOIN_AVENUE_BUY_STATE_LIST;
+        CellActor_SetVisible(work->actors[3], FALSE);
+        BmpMenuList_Redraw(work->list);
+        work->state = JOIN_AVENUE_BUY_STATE_LIST;
         break;
     case JOIN_AVENUE_BUY_STATE_CONFIRM:
         JoinAvenueShop_ClearListScreen(1);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        if (wk->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
-            JoinAvenueShop_PrintBagCount(wk, wk->selected->item);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        CellActor_SetVisible(work->actors[3], FALSE);
+        work->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, work->heapId);
+        if (work->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
+            JoinAvenueShop_PrintBagCount(work, work->selected->item);
         }
-        wk->state = JOIN_AVENUE_BUY_STATE_WAIT_CONFIRM;
+        work->state = JOIN_AVENUE_BUY_STATE_WAIT_CONFIRM;
         break;
     case JOIN_AVENUE_BUY_STATE_CONFIRM_WITHOUT_COUNT:
         JoinAvenueShop_ClearListScreen(1);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        wk->state = JOIN_AVENUE_BUY_STATE_WAIT_CONFIRM;
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        CellActor_SetVisible(work->actors[3], FALSE);
+        work->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, work->heapId);
+        work->state = JOIN_AVENUE_BUY_STATE_WAIT_CONFIRM;
         break;
     case JOIN_AVENUE_BUY_STATE_WAIT_CONFIRM:
-        result = ConfirmDialog_Update(wk->confirmDialog);
+        result = ConfirmDialog_Update(work->confirmDialog);
         if (result != BMPMENU_NULL) {
             if (result == CONFIRM_DIALOG_RESULT_YES) {
-                wk->state = JOIN_AVENUE_BUY_STATE_BUY;
+                work->state = JOIN_AVENUE_BUY_STATE_BUY;
                 JoinAvenueShop_ClearListScreen(1);
-                BmpMenuList_Redraw(wk->list);
-                BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+                BmpMenuList_Redraw(work->list);
+                BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
                 GFL_BGSystemQueueScriptLoad(1);
             } else if (result == BMPMENU_CANCEL) {
-                wk->state = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
+                work->state = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
             }
         }
         break;
     case JOIN_AVENUE_BUY_STATE_BUY:
-        if (wk->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
+        if (work->selected->kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
             GFL_SoundSEPlay(1621);
-            JoinAvenueShop_PrintItemMessage(wk, wk->messageBase + 8, wk->selected->item, wk->selected->count);
-            JoinAvenueShop_Pay(wk, wk->selected->price);
-            JoinAvenueShop_PrintMoney(wk);
-            BagSave_AddItem(wk->bag, wk->selected->item, wk->selected->count, wk->heapId);
-            JoinAvenueShop_SetFlag(wk->flags, wk->selected->id, TRUE);
-            wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-            wk->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
-        } else if (wk->selected->kind == JOIN_AVENUE_SHOP_GOODS_RANDOM_ITEM) {
+            JoinAvenueShop_PrintItemMessage(work, work->messageBase + 8, work->selected->item, work->selected->count);
+            JoinAvenueShop_Pay(work, work->selected->price);
+            JoinAvenueShop_PrintMoney(work);
+            BagSave_AddItem(work->bag, work->selected->item, work->selected->count, work->heapId);
+            JoinAvenueShop_SetFlag(work->flags, work->selected->id, TRUE);
+            work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+            work->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
+        } else if (work->selected->kind == JOIN_AVENUE_SHOP_GOODS_RANDOM_ITEM) {
             GFL_SoundSEPlay(1621);
-            JoinAvenueShop_PrintEntryMessage(wk, wk->messageBase + 61, wk->selected);
-            JoinAvenueShop_Pay(wk, wk->selected->price);
-            JoinAvenueShop_PrintMoney(wk);
-            JoinAvenueShop_SetFlag(wk->flags, wk->selected->id, TRUE);
-            wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-            wk->nextState = JOIN_AVENUE_BUY_STATE_GIVE_RANDOM_ITEM;
+            JoinAvenueShop_PrintEntryMessage(work, work->messageBase + 61, work->selected);
+            JoinAvenueShop_Pay(work, work->selected->price);
+            JoinAvenueShop_PrintMoney(work);
+            JoinAvenueShop_SetFlag(work->flags, work->selected->id, TRUE);
+            work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+            work->nextState = JOIN_AVENUE_BUY_STATE_GIVE_RANDOM_ITEM;
         } else {
-            JoinAvenueShop_PrintMessage(wk, wk->messageBase + 15);
-            wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-            wk->nextState = JOIN_AVENUE_BUY_STATE_FINISH;
+            JoinAvenueShop_PrintMessage(work, work->messageBase + 15);
+            work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+            work->nextState = JOIN_AVENUE_BUY_STATE_FINISH;
         }
         break;
     case JOIN_AVENUE_BUY_STATE_GIVE_RANDOM_ITEM: {
-        u16 row = wk->selected->item;
-        JoinAvenuePersonData *data = JoinAvenuePerson_GetData(wk->person);
+        u16 row = work->selected->item;
+        JoinAvenuePersonData *data = JoinAvenuePerson_GetData(work->person);
         u32 prize =
-            JoinAvenueBinary_Get(wk->table, row,
-                                 join_ave_raffle_shop(wk->table, row,
-                                                      JoinAvenueData_Roll(data, wk->selected->id + 5,
-                                                                          JoinAvenueBinary_Get(wk->table, row, 0))) *
+            JoinAvenueBinary_Get(work->table, row,
+                                 join_ave_raffle_shop(work->table, row,
+                                                      JoinAvenueData_Roll(data, work->selected->id + 5,
+                                                                          JoinAvenueBinary_Get(work->table, row, 0))) *
                                          2 +
                                      3);
 
-        GFL_WordSetSetStringBuffer(wk->wordSet, 2, wk->selected->name, 2, 1, 2);
-        if (BagSave_CheckAvailItemSpace(wk->bag, prize, 1, wk->heapId)) {
-            JoinAvenueShop_PrintItemMessage(wk, wk->messageBase + 63, prize, 1);
-            BagSave_AddItem(wk->bag, prize, 1, wk->heapId);
+        GFL_WordSetSetStringBuffer(work->wordSet, 2, work->selected->name, 2, 1, 2);
+        if (BagSave_CheckAvailItemSpace(work->bag, prize, 1, work->heapId)) {
+            JoinAvenueShop_PrintItemMessage(work, work->messageBase + 63, prize, 1);
+            BagSave_AddItem(work->bag, prize, 1, work->heapId);
         } else {
-            JoinAvenueShop_PrintItemMessage(wk, wk->messageBase + 65, prize, 1);
+            JoinAvenueShop_PrintItemMessage(work, work->messageBase + 65, prize, 1);
         }
-        wk->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
+        work->state = JOIN_AVENUE_BUY_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
         break;
     }
     case JOIN_AVENUE_BUY_STATE_MESSAGE:
-        wk->state = JoinAvenueShop_UpdateMessage(wk);
+        work->state = JoinAvenueShop_UpdateMessage(work);
         break;
     case JOIN_AVENUE_BUY_STATE_FINISH:
-        if (wk->selected != NULL) {
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = wk->selected->kind;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = wk->selected->item;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = wk->selected->count;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = wk->selected->id;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = wk->selected->price / 10;
+        if (work->selected != NULL) {
+            *work->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = work->selected->kind;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = work->selected->item;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = work->selected->count;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = work->selected->id;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = work->selected->price / 10;
         } else {
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = JOIN_AVENUE_SHOP_SELECTION_CANCEL;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = JOIN_AVENUE_SHOP_SELECTION_CANCEL;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = 0;
         }
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    PrintWindow_Flush(&wk->printWindow, wk->printQueue);
-    GFL_TCBExManagerUpdate(wk->tcbManager);
-    GFL_TCBExManagerUpdate(wk->tcbManager);
+    PrintQueue_Main(work->printQueue);
+    PrintWindow_Flush(&work->printWindow, work->printQueue);
+    GFL_TCBExManagerUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     return FALSE;
 }
 
 // Mode 1, the records
-static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
     u32 result;
 
-    switch (wk->state) {
+    switch (work->state) {
     case JOIN_AVENUE_SELECT_STATE_LIST:
-        JoinAvenueShop_UpdateRecordList(wk);
+        JoinAvenueShop_UpdateRecordList(work);
         break;
     case JOIN_AVENUE_SELECT_STATE_UNUSED:
         break;
     case JOIN_AVENUE_SELECT_STATE_RESTORE_LIST:
         JoinAvenueShop_ClearListScreen(0);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
         GFL_BGSystemQueueScriptLoad(1);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        BmpMenuList_Redraw(wk->list);
-        wk->state = JOIN_AVENUE_SELECT_STATE_LIST;
+        CellActor_SetVisible(work->actors[3], FALSE);
+        BmpMenuList_Redraw(work->list);
+        work->state = JOIN_AVENUE_SELECT_STATE_LIST;
         break;
     case JOIN_AVENUE_SELECT_STATE_CONFIRM:
         JoinAvenueShop_ClearListScreen(1);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        wk->state = JOIN_AVENUE_SELECT_STATE_WAIT_CONFIRM;
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        CellActor_SetVisible(work->actors[3], FALSE);
+        work->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, work->heapId);
+        work->state = JOIN_AVENUE_SELECT_STATE_WAIT_CONFIRM;
         break;
     case JOIN_AVENUE_SELECT_STATE_CONFIRM_DUPLICATE:
         JoinAvenueShop_ClearListScreen(1);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        wk->state = JOIN_AVENUE_SELECT_STATE_WAIT_CONFIRM;
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        CellActor_SetVisible(work->actors[3], FALSE);
+        work->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, work->heapId);
+        work->state = JOIN_AVENUE_SELECT_STATE_WAIT_CONFIRM;
         break;
     case JOIN_AVENUE_SELECT_STATE_WAIT_CONFIRM:
-        result = ConfirmDialog_Update(wk->confirmDialog);
+        result = ConfirmDialog_Update(work->confirmDialog);
         if (result != BMPMENU_NULL) {
             if (result == CONFIRM_DIALOG_RESULT_YES) {
-                wk->state = JOIN_AVENUE_SELECT_STATE_ACCEPT;
+                work->state = JOIN_AVENUE_SELECT_STATE_ACCEPT;
                 JoinAvenueShop_ClearListScreen(1);
-                BmpMenuList_Redraw(wk->list);
-                BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+                BmpMenuList_Redraw(work->list);
+                BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
                 GFL_BGSystemQueueScriptLoad(1);
             } else if (result == BMPMENU_CANCEL) {
-                wk->state = JOIN_AVENUE_SELECT_STATE_RESTORE_LIST;
+                work->state = JOIN_AVENUE_SELECT_STATE_RESTORE_LIST;
             }
         }
         break;
     case JOIN_AVENUE_SELECT_STATE_ACCEPT: {
-        StrBuf *stringBuffer = GFL_StringBufCreate(64, wk->heapId);
+        StrBuf *stringBuffer = GFL_StringBufCreate(64, work->heapId);
         u16 name[8];
         u8 gender;
 
-        joinAveTextHandler(wk->selected->person, JOIN_AVE_PARAM_NAME, name);
+        joinAveTextHandler(work->selected->person, JOIN_AVE_PARAM_NAME, name);
         GFL_StringBufLoadString(stringBuffer, name);
-        gender = joinAveTextHandler(wk->selected->person, JOIN_AVE_PARAM_GENDER, NULL);
-        GFL_WordSetSetStringBuffer(wk->wordSet, 2, stringBuffer, gender, 1, 2);
+        gender = joinAveTextHandler(work->selected->person, JOIN_AVE_PARAM_GENDER, NULL);
+        GFL_WordSetSetStringBuffer(work->wordSet, 2, stringBuffer, gender, 1, 2);
         GFL_StringBufFree(stringBuffer);
-        JoinAvenueShop_PrintMessage(wk, wk->msgs[2]);
-        wk->state = JOIN_AVENUE_SELECT_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_SELECT_STATE_FINISH;
+        JoinAvenueShop_PrintMessage(work, work->msgs[2]);
+        work->state = JOIN_AVENUE_SELECT_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_SELECT_STATE_FINISH;
         break;
     }
     case JOIN_AVENUE_SELECT_STATE_MESSAGE:
-        wk->state = JoinAvenueShop_UpdateMessage(wk);
+        work->state = JoinAvenueShop_UpdateMessage(work);
         break;
     case JOIN_AVENUE_SELECT_STATE_FINISH:
-        if (wk->selected != NULL) {
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = wk->selected->kind;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = wk->selected->id;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = wk->selected->price;
+        if (work->selected != NULL) {
+            *work->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = work->selected->kind;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = work->selected->id;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = work->selected->price;
         } else {
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = JOIN_AVENUE_SHOP_SELECTION_CANCEL;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = 0;
-            *wk->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_RESULT] = JOIN_AVENUE_SHOP_SELECTION_CANCEL;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ITEM] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_COUNT] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_ENTRY_ID] = 0;
+            *work->vars[JOIN_AVENUE_SHOP_OUT_PRICE] = 0;
         }
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    PrintWindow_Flush(&wk->printWindow, wk->printQueue);
-    GFL_TCBExManagerUpdate(wk->tcbManager);
-    GFL_TCBExManagerUpdate(wk->tcbManager);
+    PrintQueue_Main(work->printQueue);
+    PrintWindow_Flush(&work->printWindow, work->printQueue);
+    GFL_TCBExManagerUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     return FALSE;
 }
 
 // Mode 2, the order of the records or the people
-static BOOL JoinAvenueShop_UpdateOrder(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static BOOL JoinAvenueShop_UpdateOrder(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
     u32 result;
 
-    switch (wk->state) {
+    switch (work->state) {
     case JOIN_AVENUE_REORDER_STATE_PROMPT:
-        JoinAvenueShop_PrintMessageNoWait(wk, wk->msgs[0]);
-        wk->state = JOIN_AVENUE_REORDER_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
+        JoinAvenueShop_PrintMessageNoWait(work, work->msgs[0]);
+        work->state = JOIN_AVENUE_REORDER_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
         break;
     case JOIN_AVENUE_REORDER_STATE_LIST:
-        JoinAvenueShop_UpdateOrderList(wk);
+        JoinAvenueShop_UpdateOrderList(work);
         break;
     case JOIN_AVENUE_REORDER_STATE_UNUSED:
         break;
     case JOIN_AVENUE_REORDER_STATE_RESTORE_LIST:
         JoinAvenueShop_ClearListScreen(0);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
         GFL_BGSystemQueueScriptLoad(1);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        BmpMenuList_Redraw(wk->list);
-        wk->state = JOIN_AVENUE_REORDER_STATE_LIST;
+        CellActor_SetVisible(work->actors[3], FALSE);
+        BmpMenuList_Redraw(work->list);
+        work->state = JOIN_AVENUE_REORDER_STATE_LIST;
         break;
     case JOIN_AVENUE_REORDER_STATE_SWAP:
-        wk->swapEntries(wk, mode, subMode);
-        wk->moving = FALSE;
-        CellActor_SetVisible(wk->actors[5], FALSE);
-        JoinAvenueShop_FreeList(wk);
-        JoinAvenueShop_CreateList(wk, wk->cursorCallback, wk->printCallback);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        work->swapEntries(work, mode, subMode);
+        work->moving = FALSE;
+        CellActor_SetVisible(work->actors[5], FALSE);
+        JoinAvenueShop_FreeList(work);
+        JoinAvenueShop_CreateList(work, work->cursorCallback, work->printCallback);
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
         GFL_BGSystemQueueScriptLoad(1);
-        JoinAvenueShop_PrintMessage(wk, wk->msgs[2]);
-        wk->state = JOIN_AVENUE_REORDER_STATE_MESSAGE;
-        wk->nextState = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
+        JoinAvenueShop_PrintMessage(work, work->msgs[2]);
+        work->state = JOIN_AVENUE_REORDER_STATE_MESSAGE;
+        work->nextState = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
         break;
     case JOIN_AVENUE_REORDER_STATE_CONFIRM:
         JoinAvenueShop_ClearListScreen(1);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        wk->state = JOIN_AVENUE_REORDER_STATE_WAIT_CONFIRM;
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        CellActor_SetVisible(work->actors[3], FALSE);
+        work->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, work->heapId);
+        work->state = JOIN_AVENUE_REORDER_STATE_WAIT_CONFIRM;
         break;
     case JOIN_AVENUE_REORDER_STATE_CONFIRM_DUPLICATE:
         JoinAvenueShop_ClearListScreen(1);
-        BmpWindow_FlushMap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
-        CellActor_SetVisible(wk->actors[3], FALSE);
-        wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        wk->state = JOIN_AVENUE_REORDER_STATE_WAIT_CONFIRM;
+        BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
+        CellActor_SetVisible(work->actors[3], FALSE);
+        work->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, work->heapId);
+        work->state = JOIN_AVENUE_REORDER_STATE_WAIT_CONFIRM;
         break;
     case JOIN_AVENUE_REORDER_STATE_WAIT_CONFIRM:
-        result = ConfirmDialog_Update(wk->confirmDialog);
+        result = ConfirmDialog_Update(work->confirmDialog);
         if (result != BMPMENU_NULL) {
             if (result == CONFIRM_DIALOG_RESULT_YES) {
-                wk->state = JOIN_AVENUE_REORDER_STATE_SWAP;
+                work->state = JOIN_AVENUE_REORDER_STATE_SWAP;
             } else if (result == BMPMENU_CANCEL) {
-                wk->state = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
+                work->state = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
             }
         }
         break;
     case JOIN_AVENUE_REORDER_STATE_MESSAGE:
-        wk->state = JoinAvenueShop_UpdateMessage(wk);
+        work->state = JoinAvenueShop_UpdateMessage(work);
         break;
     case JOIN_AVENUE_REORDER_STATE_FINISH:
-        wk->applyOrder(wk, mode, subMode);
-        *wk->vars[JOIN_AVENUE_SHOP_OUT_RESULT] =
-            GFL_STD_MemCmp(wk->order, wk->initialOrder, sizeof(wk->order)) != 0 ? TRUE : FALSE;
+        work->applyOrder(work, mode, subMode);
+        *work->vars[JOIN_AVENUE_SHOP_OUT_RESULT] =
+            GFL_STD_MemCmp(work->order, work->initialOrder, sizeof(work->order)) != 0 ? TRUE : FALSE;
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    PrintWindow_Flush(&wk->printWindow, wk->printQueue);
-    GFL_TCBExManagerUpdate(wk->tcbManager);
-    GFL_TCBExManagerUpdate(wk->tcbManager);
+    PrintQueue_Main(work->printQueue);
+    PrintWindow_Flush(&work->printWindow, work->printQueue);
+    GFL_TCBExManagerUpdate(work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     return FALSE;
 }
 
 // The shop's items
-static void JoinAvenueShop_MakeItemEntries(ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_MakeItemEntries(ResortShopWork *work, u8 mode, u8 subMode) {
     int i;
     int count;
     MsgData *itemNames;
@@ -1109,57 +1109,58 @@ static void JoinAvenueShop_MakeItemEntries(ResortShopWork *wk, u8 mode, u8 subMo
     MsgData *itemDescriptions;
     int n = 0;
 
-    itemNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, wk->heapId);
-    scriptMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, wk->heapId);
-    itemDescriptions = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_DESCRIPTIONS, wk->heapId);
-    count = JoinAvenueShopData_GetGoodsCount(wk->shops, wk->row);
-    wk->options = ListMenuCore_CreateOptionList(count + 1, wk->heapId);
+    itemNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, work->heapId);
+    scriptMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, work->heapId);
+    itemDescriptions =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_DESCRIPTIONS, work->heapId);
+    count = JoinAvenueShopData_GetGoodsCount(work->shops, work->row);
+    work->options = ListMenuCore_CreateOptionList(count + 1, work->heapId);
     for (i = 0; i < count; i++) {
-        const u16 *item = JoinAvenueShopData_GetGoods(wk->shops, wk->row, i);
+        const u16 *item = JoinAvenueShopData_GetGoods(work->shops, work->row, i);
         u16 price = JoinAvenueShopData_GetGoodsParam(item, 4);
 
-        if (JoinAvenueShopData_GetGoodsParam(item, 0) != 0 && !wk->restrictedGoodsUnlocked) {
+        if (JoinAvenueShopData_GetGoodsParam(item, 0) != 0 && !work->restrictedGoodsUnlocked) {
             continue;
         }
-        wk->entries[n].id = i;
-        wk->entries[n].kind = JoinAvenueShopData_GetGoodsParam(item, 5);
-        wk->entries[n].price = JoinAvenueShop_GetDiscountedPrice(wk, price * 10);
-        wk->entries[n].item = JoinAvenueShopData_GetGoodsParam(item, 6);
-        wk->entries[n].count = JoinAvenueShopData_GetGoodsParam(item, 7);
+        work->entries[n].id = i;
+        work->entries[n].kind = JoinAvenueShopData_GetGoodsParam(item, 5);
+        work->entries[n].price = JoinAvenueShop_GetDiscountedPrice(work, price * 10);
+        work->entries[n].item = JoinAvenueShopData_GetGoodsParam(item, 6);
+        work->entries[n].count = JoinAvenueShopData_GetGoodsParam(item, 7);
         if (JoinAvenueShopData_GetGoodsParam(item, 1) != 0) {
             u16 nameId = JoinAvenueShopData_GetGoodsParam(item, 2);
             u16 descriptionId = JoinAvenueShopData_GetGoodsParam(item, 3);
 
-            wk->entries[n].label = GFL_MessageDataLoadStringBufferNew(scriptMessageData, nameId);
-            wk->entries[n].name = GFL_MessageDataLoadStringBufferNew(scriptMessageData, nameId);
-            wk->entries[n].description = GFL_MessageDataLoadStringBufferNew(scriptMessageData, descriptionId);
+            work->entries[n].label = GFL_MessageDataLoadStringBufferNew(scriptMessageData, nameId);
+            work->entries[n].name = GFL_MessageDataLoadStringBufferNew(scriptMessageData, nameId);
+            work->entries[n].description = GFL_MessageDataLoadStringBufferNew(scriptMessageData, descriptionId);
         } else {
-            wk->entries[n].label = GFL_MessageDataLoadStringBufferNew(itemNames, wk->entries[n].item);
-            wk->entries[n].name = GFL_MessageDataLoadStringBufferNew(itemNames, wk->entries[n].item);
-            wk->entries[n].description = GFL_MessageDataLoadStringBufferNew(itemDescriptions, wk->entries[n].item);
+            work->entries[n].label = GFL_MessageDataLoadStringBufferNew(itemNames, work->entries[n].item);
+            work->entries[n].name = GFL_MessageDataLoadStringBufferNew(itemNames, work->entries[n].item);
+            work->entries[n].description = GFL_MessageDataLoadStringBufferNew(itemDescriptions, work->entries[n].item);
         }
-        ListMenuCore_AppendStringBufOption(&wk->options[n], wk->entries[n].label, n, wk->heapId);
+        ListMenuCore_AppendStringBufOption(&work->options[n], work->entries[n].label, n, work->heapId);
         n++;
     }
-    wk->entryCount = n;
-    ListMenuCore_AppendMessageOption(&wk->options[n], wk->msgData, 12, BMPMENULIST_CANCEL, wk->heapId);
+    work->entryCount = n;
+    ListMenuCore_AppendMessageOption(&work->options[n], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
     GFL_MessageDataFree(itemDescriptions);
     GFL_MessageDataFree(scriptMessageData);
     GFL_MessageDataFree(itemNames);
 }
 
 // The four records
-static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *work, u8 mode, u8 subMode) {
     int i;
     int count;
     int n;
     u16 name[8];
 
-    count = JoinAvenueOccupants_CountRecords(wk->occupants);
-    wk->options = ListMenuCore_CreateOptionList(count + 1, wk->heapId);
+    count = JoinAvenueOccupants_CountRecords(work->occupants);
+    work->options = ListMenuCore_CreateOptionList(count + 1, work->heapId);
     n = 0;
     for (i = 0; i < 4; i++) {
-        void *record = JoinAvenueOccupants_GetRecord(wk->occupants, i);
+        void *record = JoinAvenueOccupants_GetRecord(work->occupants, i);
         u16 year;
         u16 month;
         u16 day;
@@ -1170,96 +1171,96 @@ static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *wk, u8 mode, u8 sub
         StrBuf *label;
         StrBuf *description;
 
-        wk->initialOrder[i] = i;
-        wk->order[i] = i;
+        work->initialOrder[i] = i;
+        work->order[i] = i;
         if (JoinAvenueRecord_IsEmpty(record)) {
             continue;
         }
-        wk->entries[n].id = i;
-        wk->entries[n].kind = 0;
-        wk->entries[n].price = 0;
-        wk->entries[n].item = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
-        wk->entries[n].count = 0;
-        wk->entries[n].person = record;
+        work->entries[n].id = i;
+        work->entries[n].kind = 0;
+        work->entries[n].price = 0;
+        work->entries[n].item = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+        work->entries[n].count = 0;
+        work->entries[n].person = record;
         year = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_YEAR, NULL);
         month = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_MONTH, NULL);
         day = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_DAY, NULL);
-        labelFormat = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Empty_10);
-        descriptionFormat = GFL_MessageDataLoadStringBufferNew(wk->msgData, n + 37);
+        labelFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_10);
+        descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, n + 37);
         gender = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
         JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_NAME, name);
-        nameBuf = GFL_StringBufCreate(8, wk->heapId);
+        nameBuf = GFL_StringBufCreate(8, work->heapId);
         GFL_StringBufLoadString(nameBuf, name);
-        label = GFL_StringBufCreate(64, wk->heapId);
-        description = GFL_StringBufCreate(128, wk->heapId);
-        WordSetNumber(wk->wordSet, 1, n + 1, 1, NUMBER_PAD_NONE, 1);
-        GFL_WordSetSetStringBuffer(wk->wordSet, 0, nameBuf, gender, 1, 2);
-        GFL_WordSetFormatStringBuffer(wk->wordSet, label, labelFormat);
-        WordSetNumber(wk->wordSet, 4, year, 2, NUMBER_PAD_ZERO, 1);
-        WordSetNumber(wk->wordSet, 5, month, 2, NUMBER_PAD_NONE, 1);
-        WordSetNumber(wk->wordSet, 6, day, 2, NUMBER_PAD_NONE, 1);
-        GFL_WordSetFormatStringBuffer(wk->wordSet, description, descriptionFormat);
-        wk->entries[n].label = label;
-        wk->entries[n].name = GFL_StringBufClone(nameBuf, wk->heapId);
-        wk->entries[n].description = description;
+        label = GFL_StringBufCreate(64, work->heapId);
+        description = GFL_StringBufCreate(128, work->heapId);
+        WordSetNumber(work->wordSet, 1, n + 1, 1, NUMBER_PAD_NONE, 1);
+        GFL_WordSetSetStringBuffer(work->wordSet, 0, nameBuf, gender, 1, 2);
+        GFL_WordSetFormatStringBuffer(work->wordSet, label, labelFormat);
+        WordSetNumber(work->wordSet, 4, year, 2, NUMBER_PAD_ZERO, 1);
+        WordSetNumber(work->wordSet, 5, month, 2, NUMBER_PAD_NONE, 1);
+        WordSetNumber(work->wordSet, 6, day, 2, NUMBER_PAD_NONE, 1);
+        GFL_WordSetFormatStringBuffer(work->wordSet, description, descriptionFormat);
+        work->entries[n].label = label;
+        work->entries[n].name = GFL_StringBufClone(nameBuf, work->heapId);
+        work->entries[n].description = description;
         GFL_StringBufFree(nameBuf);
         GFL_StringBufFree(descriptionFormat);
         GFL_StringBufFree(labelFormat);
-        ListMenuCore_AppendStringBufOption(&wk->options[n], wk->entries[n].label, n, wk->heapId);
+        ListMenuCore_AppendStringBufOption(&work->options[n], work->entries[n].label, n, work->heapId);
         n++;
     }
-    wk->entryCount = count;
-    ListMenuCore_AppendMessageOption(&wk->options[n], wk->msgData, 12, BMPMENULIST_CANCEL, wk->heapId);
+    work->entryCount = count;
+    ListMenuCore_AppendMessageOption(&work->options[n], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 // The avenue's people, from the last
-static void JoinAvenueShop_MakePersonEntries(ResortShopWork *wk, u8 mode, u8 subMode) {
-    int count = JoinAvenueOccupants_CountPeople(wk->occupants);
+static void JoinAvenueShop_MakePersonEntries(ResortShopWork *work, u8 mode, u8 subMode) {
+    int count = JoinAvenueOccupants_CountPeople(work->occupants);
     int n;
     int i;
 
-    wk->options = ListMenuCore_CreateOptionList(count + 1, wk->heapId);
+    work->options = ListMenuCore_CreateOptionList(count + 1, work->heapId);
     n = 0;
     for (i = 7; i >= 0; i--) {
-        JoinAvenuePerson *person = JoinAvenueOccupants_GetPerson(wk->occupants, i);
+        JoinAvenuePerson *person = JoinAvenueOccupants_GetPerson(work->occupants, i);
         JoinAvenuePersonData *data;
 
         if (JoinAvenuePerson_IsEmpty(person)) {
             continue;
         }
-        data = JoinAvenueDatas_FindByPerson(wk->datas, person);
-        wk->initialOrder[n] = i;
-        wk->order[n] = i;
-        wk->entries[n].id = i;
-        wk->entries[n].kind = 0;
-        wk->entries[n].price = 0;
-        wk->entries[n].item = joinAveTextHandler(person, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
-        wk->entries[n].count = 0;
-        wk->entries[n].person = person;
-        JoinAvenueShop_MakePersonEntry(wk, data, n, &wk->entries[n]);
-        ListMenuCore_AppendStringBufOption(&wk->options[n], wk->entries[n].label, n, wk->heapId);
+        data = JoinAvenueDatas_FindByPerson(work->datas, person);
+        work->initialOrder[n] = i;
+        work->order[n] = i;
+        work->entries[n].id = i;
+        work->entries[n].kind = 0;
+        work->entries[n].price = 0;
+        work->entries[n].item = joinAveTextHandler(person, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+        work->entries[n].count = 0;
+        work->entries[n].person = person;
+        JoinAvenueShop_MakePersonEntry(work, data, n, &work->entries[n]);
+        ListMenuCore_AppendStringBufOption(&work->options[n], work->entries[n].label, n, work->heapId);
         n++;
     }
-    wk->entryCount = count;
-    ListMenuCore_AppendMessageOption(&wk->options[n], wk->msgData, 12, BMPMENULIST_CANCEL, wk->heapId);
+    work->entryCount = count;
+    ListMenuCore_AppendMessageOption(&work->options[n], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 // Swaps the moved record with the one it was put on, and remakes the list
-static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *work, u8 mode, u8 subMode) {
     JoinAvenueShopEntry entry;
     int i;
     u16 name[8];
 
-    entry = wk->entries[wk->moveFrom];
-    wk->entries[wk->moveFrom] = wk->entries[wk->moveTo];
-    wk->entries[wk->moveTo] = entry;
-    wk->selected = NULL;
-    ListMenuCore_FreeOptionList(wk->options);
-    wk->options = ListMenuCore_CreateOptionList(wk->entryCount + 1, wk->heapId);
-    for (i = 0; i < wk->entryCount; i++) {
-        void *record = wk->entries[i].person;
-        StrBuf *labelFormat = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Empty_10);
-        StrBuf *descriptionFormat = GFL_MessageDataLoadStringBufferNew(wk->msgData, i + 37);
+    entry = work->entries[work->moveFrom];
+    work->entries[work->moveFrom] = work->entries[work->moveTo];
+    work->entries[work->moveTo] = entry;
+    work->selected = NULL;
+    ListMenuCore_FreeOptionList(work->options);
+    work->options = ListMenuCore_CreateOptionList(work->entryCount + 1, work->heapId);
+    for (i = 0; i < work->entryCount; i++) {
+        void *record = work->entries[i].person;
+        StrBuf *labelFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_10);
+        StrBuf *descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 37);
         u8 gender = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
         u16 year = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_YEAR, NULL);
         u16 month = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_MONTH, NULL);
@@ -1267,95 +1268,96 @@ static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *wk, u8 mode, u8 sub
         StrBuf *nameBuf;
 
         JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_NAME, name);
-        nameBuf = GFL_StringBufCreate(8, wk->heapId);
+        nameBuf = GFL_StringBufCreate(8, work->heapId);
         GFL_StringBufLoadString(nameBuf, name);
-        WordSetNumber(wk->wordSet, 1, i + 1, 1, NUMBER_PAD_NONE, 1);
-        GFL_WordSetSetStringBuffer(wk->wordSet, 0, nameBuf, gender, 1, 2);
-        WordSetNumber(wk->wordSet, 4, year, 2, NUMBER_PAD_ZERO, 1);
-        WordSetNumber(wk->wordSet, 5, month, 2, NUMBER_PAD_NONE, 1);
-        WordSetNumber(wk->wordSet, 6, day, 2, NUMBER_PAD_NONE, 1);
-        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->entries[i].label, labelFormat);
+        WordSetNumber(work->wordSet, 1, i + 1, 1, NUMBER_PAD_NONE, 1);
+        GFL_WordSetSetStringBuffer(work->wordSet, 0, nameBuf, gender, 1, 2);
+        WordSetNumber(work->wordSet, 4, year, 2, NUMBER_PAD_ZERO, 1);
+        WordSetNumber(work->wordSet, 5, month, 2, NUMBER_PAD_NONE, 1);
+        WordSetNumber(work->wordSet, 6, day, 2, NUMBER_PAD_NONE, 1);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->entries[i].label, labelFormat);
         // The copy goes into the new name, rather than from it
-        GFL_StringBufCopy(nameBuf, wk->entries[i].name);
-        GFL_WordSetFormatStringBuffer(wk->wordSet, wk->entries[i].description, descriptionFormat);
+        GFL_StringBufCopy(nameBuf, work->entries[i].name);
+        GFL_WordSetFormatStringBuffer(work->wordSet, work->entries[i].description, descriptionFormat);
         GFL_StringBufFree(nameBuf);
         GFL_StringBufFree(descriptionFormat);
         GFL_StringBufFree(labelFormat);
-        ListMenuCore_AppendStringBufOption(&wk->options[i], wk->entries[i].label, i, wk->heapId);
+        ListMenuCore_AppendStringBufOption(&work->options[i], work->entries[i].label, i, work->heapId);
     }
-    ListMenuCore_AppendMessageOption(&wk->options[i], wk->msgData, 12, BMPMENULIST_CANCEL, wk->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[i], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 // The same for the people
-static void JoinAvenueShop_SwapPersonEntries(ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_SwapPersonEntries(ResortShopWork *work, u8 mode, u8 subMode) {
     JoinAvenueShopEntry entry;
     int i;
 
-    entry = wk->entries[wk->moveFrom];
-    wk->entries[wk->moveFrom] = wk->entries[wk->moveTo];
-    wk->entries[wk->moveTo] = entry;
-    wk->selected = NULL;
-    ListMenuCore_FreeOptionList(wk->options);
-    wk->options = ListMenuCore_CreateOptionList(wk->entryCount + 1, wk->heapId);
-    for (i = 0; i < wk->entryCount; i++) {
-        JoinAvenueShop_MakePersonEntry(wk, JoinAvenueDatas_FindByPerson(wk->datas, wk->entries[i].person), i,
-                                       &wk->entries[i]);
-        ListMenuCore_AppendStringBufOption(&wk->options[i], wk->entries[i].label, i, wk->heapId);
+    entry = work->entries[work->moveFrom];
+    work->entries[work->moveFrom] = work->entries[work->moveTo];
+    work->entries[work->moveTo] = entry;
+    work->selected = NULL;
+    ListMenuCore_FreeOptionList(work->options);
+    work->options = ListMenuCore_CreateOptionList(work->entryCount + 1, work->heapId);
+    for (i = 0; i < work->entryCount; i++) {
+        JoinAvenueShop_MakePersonEntry(work, JoinAvenueDatas_FindByPerson(work->datas, work->entries[i].person), i,
+                                       &work->entries[i]);
+        ListMenuCore_AppendStringBufOption(&work->options[i], work->entries[i].label, i, work->heapId);
     }
-    ListMenuCore_AppendMessageOption(&wk->options[i], wk->msgData, 12, BMPMENULIST_CANCEL, wk->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[i], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
-static void JoinAvenueShop_FreeEntries(ResortShopWork *wk) {
+static void JoinAvenueShop_FreeEntries(ResortShopWork *work) {
     int i;
 
-    ListMenuCore_FreeOptionList(wk->options);
+    ListMenuCore_FreeOptionList(work->options);
     for (i = 0; i < 17; i++) {
-        if (wk->entries[i].description != NULL) {
-            GFL_StringBufFree(wk->entries[i].description);
-            wk->entries[i].description = NULL;
+        if (work->entries[i].description != NULL) {
+            GFL_StringBufFree(work->entries[i].description);
+            work->entries[i].description = NULL;
         }
-        if (wk->entries[i].name != NULL) {
-            GFL_StringBufFree(wk->entries[i].name);
-            wk->entries[i].name = NULL;
+        if (work->entries[i].name != NULL) {
+            GFL_StringBufFree(work->entries[i].name);
+            work->entries[i].name = NULL;
         }
-        if (wk->entries[i].label != NULL) {
-            GFL_StringBufFree(wk->entries[i].label);
-            wk->entries[i].label = NULL;
+        if (work->entries[i].label != NULL) {
+            GFL_StringBufFree(work->entries[i].label);
+            work->entries[i].label = NULL;
         }
     }
 }
 
-static u8 JoinAvenueShop_InitMessages(ResortShopWork *wk, u8 mode) {
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_RESORT_SHOP, wk->heapId);
-    wk->wordSet = GFL_WordSetSystemCreate(8, 64, wk->heapId);
-    wk->message = GFL_StringBufCreate(200, wk->heapId);
-    wk->tcbManager = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 32, 32);
+static u8 JoinAvenueShop_InitMessages(ResortShopWork *work, u8 mode) {
+    work->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_RESORT_SHOP, work->heapId);
+    work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
+    work->message = GFL_StringBufCreate(200, work->heapId);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 32, 32);
     return mode;
 }
 
-static void JoinAvenueShop_FreeMessages(ResortShopWork *wk) {
-    GFL_TCBExManagerFree(wk->tcbManager);
-    GFL_WordSetSystemFree(wk->wordSet);
-    if (wk->keyCursor != NULL) {
-        KeyCursor_Free(wk->keyCursor);
-        wk->keyCursor = NULL;
+static void JoinAvenueShop_FreeMessages(ResortShopWork *work) {
+    GFL_TCBExManagerFree(work->tcbManager);
+    GFL_WordSetSystemFree(work->wordSet);
+    if (work->keyCursor != NULL) {
+        KeyCursor_Free(work->keyCursor);
+        work->keyCursor = NULL;
     }
-    GFL_StringBufFree(wk->message);
-    GFL_StringBufFree(wk->boughtLabel);
-    GFL_StringBufFree(wk->priceFormat);
-    GFL_MessageDataFree(wk->msgData);
+    GFL_StringBufFree(work->message);
+    GFL_StringBufFree(work->boughtLabel);
+    GFL_StringBufFree(work->priceFormat);
+    GFL_MessageDataFree(work->msgData);
 }
 
-static void JoinAvenueShop_LoadBG(ResortShopWork *wk, u32 mode) {
+static void JoinAvenueShop_LoadBG(ResortShopWork *work, u32 mode) {
     ArcTool *arc;
 
     G2_BlendNone();
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_SCRCMD_SHOP, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 0, 0x60, wk->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 2, 100, 0, FALSE, wk->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 2, 2, 0, 100, 0, FALSE, wk->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_SCRCMD_SHOP, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 0, 0x60, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 0, 2, 100, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 2, 2, 0, 100, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
-    LoadSystemMessageBox(1, 228, 9, 0, wk->heapId);
+    LoadSystemMessageBox(1, 228, 9, 0, work->heapId);
     GFL_BGSystemClearScript(1);
     GFL_BGSystemSetBGPriority(2, 1);
     if (mode == JOIN_AVENUE_SHOP_MODE_SELECT || mode == JOIN_AVENUE_SHOP_MODE_REORDER) {
@@ -1364,211 +1366,211 @@ static void JoinAvenueShop_LoadBG(ResortShopWork *wk, u32 mode) {
     }
 }
 
-static void JoinAvenueShop_ClearBG(ResortShopWork *wk) {
+static void JoinAvenueShop_ClearBG(ResortShopWork *work) {
     GFL_BGSystemClearScript(1);
     GFL_BGSystemClearScript(2);
     GFL_BGSystemSetBGPriority(2, 0);
     setAlphaBlend_wrapper(TRUE);
 }
 
-static void JoinAvenueShop_LoadCursorResources(ResortShopWork *wk) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_SCRCMD_SHOP, wk->heapId);
+static void JoinAvenueShop_LoadCursorResources(ResortShopWork *work) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_SCRCMD_SHOP, work->heapId);
 
-    wk->res[0].palette = CellActorSystem_LoadPlttRange(arc, 11, 0, 0, 0, 2, wk->heapId);
-    wk->res[0].chars = CellActorSystem_LoadChars(arc, 8, 0, 0, wk->heapId);
-    wk->res[1].chars = CellActorSystem_LoadChars(arc, 5, 0, 0, wk->heapId);
-    wk->res[0].cellAnims = CellActorSystem_LoadCellAnims(arc, 9, 10, wk->heapId);
-    wk->res[1].cellAnims = CellActorSystem_LoadCellAnims(arc, 6, 7, wk->heapId);
+    work->res[0].palette = CellActorSystem_LoadPlttRange(arc, 11, 0, 0, 0, 2, work->heapId);
+    work->res[0].chars = CellActorSystem_LoadChars(arc, 8, 0, 0, work->heapId);
+    work->res[1].chars = CellActorSystem_LoadChars(arc, 5, 0, 0, work->heapId);
+    work->res[0].cellAnims = CellActorSystem_LoadCellAnims(arc, 9, 10, work->heapId);
+    work->res[1].cellAnims = CellActorSystem_LoadCellAnims(arc, 6, 7, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void JoinAvenueShop_LoadItemIconResources(ResortShopWork *wk) {
-    wk->res[2].palette = CellActorSystem_LoadPlttRange(
-        wk->iconArc, GetItemGraphicsDataID(ITEM_MASTER_BALL, ITEM_FILE_ICON_PLTT), 0, 64, 0, 1, wk->heapId);
-    wk->res[2].chars = CellActorSystem_LoadChars(
-        wk->iconArc, GetItemGraphicsDataID(ITEM_MASTER_BALL, ITEM_FILE_ICON_CHAR), 0, 0, wk->heapId);
-    wk->res[2].cellAnims = CellActorSystem_LoadCellAnims(wk->iconArc, 1, 0, wk->heapId);
+static void JoinAvenueShop_LoadItemIconResources(ResortShopWork *work) {
+    work->res[2].palette = CellActorSystem_LoadPlttRange(
+        work->iconArc, GetItemGraphicsDataID(ITEM_MASTER_BALL, ITEM_FILE_ICON_PLTT), 0, 64, 0, 1, work->heapId);
+    work->res[2].chars = CellActorSystem_LoadChars(
+        work->iconArc, GetItemGraphicsDataID(ITEM_MASTER_BALL, ITEM_FILE_ICON_CHAR), 0, 0, work->heapId);
+    work->res[2].cellAnims = CellActorSystem_LoadCellAnims(work->iconArc, 1, 0, work->heapId);
 }
 
 // Shows an item's icon, or hides the icon for anything past the last item
-static void JoinAvenueShop_ShowItemIcon(ResortShopWork *wk, u16 item) {
+static void JoinAvenueShop_ShowItemIcon(ResortShopWork *work, u16 item) {
     NNSG2dCharacterData *character;
     NNSG2dPaletteData *palette;
     void *nclr;
     void *ncgr;
 
     if (item <= ITEM_REVEAL_GLASS) {
-        nclr =
-            GFL_G2DIOReadNCLRArc(wk->iconArc, GetItemGraphicsDataID(item, ITEM_FILE_ICON_PLTT), &palette, wk->heapId);
-        ncgr = GFL_G2DIOReadOBJNCGRArc(wk->iconArc, GetItemGraphicsDataID(item, ITEM_FILE_ICON_CHAR), FALSE, &character,
-                                       wk->heapId);
-        CellActorSystem_ReplacePlttData(wk->res[2].palette, palette, 1);
-        CellActorSystem_ReplaceCharData(wk->res[2].chars, character);
+        nclr = GFL_G2DIOReadNCLRArc(work->iconArc, GetItemGraphicsDataID(item, ITEM_FILE_ICON_PLTT), &palette,
+                                    work->heapId);
+        ncgr = GFL_G2DIOReadOBJNCGRArc(work->iconArc, GetItemGraphicsDataID(item, ITEM_FILE_ICON_CHAR), FALSE,
+                                       &character, work->heapId);
+        CellActorSystem_ReplacePlttData(work->res[2].palette, palette, 1);
+        CellActorSystem_ReplaceCharData(work->res[2].chars, character);
         GFL_HeapFree(nclr);
         GFL_HeapFree(ncgr);
-        CellActor_SetVisible(wk->actors[4], TRUE);
+        CellActor_SetVisible(work->actors[4], TRUE);
     } else {
-        CellActor_SetVisible(wk->actors[4], FALSE);
+        CellActor_SetVisible(work->actors[4], FALSE);
     }
 }
 
 // Shows a person's model as the icon, or hides it for 0xffff
-static void JoinAvenueShop_ShowPersonModel(ResortShopWork *wk, u16 objCode) {
+static void JoinAvenueShop_ShowPersonModel(ResortShopWork *work, u16 objCode) {
     ArcTool *arc;
     u8 texture;
     u16 fileId;
 
     if (objCode != JOIN_AVENUE_SHOP_ICON_NONE) {
-        arc = GFL_ArcSystemCreateFileHandle(ARCID_MMODEL_TBL, wk->heapId);
+        arc = GFL_ArcSystemCreateFileHandle(ARCID_MMODEL_TBL, work->heapId);
         JoinAvenueShop_GetModelTexture(arc, objCode, &texture, &fileId);
         GFL_ArcToolFree(arc);
-        NsbtxToCellActorWork_LoadTexture(wk->actors[4], ARCID_MMODEL_GRA, fileId, texture, 4, 4, 0, 0, wk->heapId);
-        CellActor_SetVisible(wk->actors[4], TRUE);
+        NsbtxToCellActorWork_LoadTexture(work->actors[4], ARCID_MMODEL_GRA, fileId, texture, 4, 4, 0, 0, work->heapId);
+        CellActor_SetVisible(work->actors[4], TRUE);
     } else {
-        CellActor_SetVisible(wk->actors[4], FALSE);
+        CellActor_SetVisible(work->actors[4], FALSE);
     }
 }
 
-static void JoinAvenueShop_CreateActors(ResortShopWork *wk, const CellActorSetup *iconSetup) {
-    wk->actors[0] = CellActor_Create(wk->cellActorUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
-                                     &sActorSetups[0], 0, wk->heapId);
-    wk->actors[1] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
-                                     &sActorSetups[1], 0, wk->heapId);
-    wk->actors[2] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
-                                     &sActorSetups[2], 0, wk->heapId);
-    wk->actors[3] = CellActor_Create(wk->cellActorUnit, wk->res[1].chars, wk->res[0].palette, wk->res[1].cellAnims,
-                                     &sActorSetups[3], 0, wk->heapId);
-    CellActor_SetAutoAnim(wk->actors[3], TRUE);
-    wk->actors[4] = CellActor_Create(wk->cellActorUnit, wk->res[2].chars, wk->res[2].palette, wk->res[2].cellAnims,
-                                     iconSetup, 0, wk->heapId);
-    CellActor_SetPalette(wk->actors[4], 0, 1);
-    wk->actors[5] = CellActor_Create(wk->cellActorUnit, wk->res[0].chars, wk->res[0].palette, wk->res[0].cellAnims,
-                                     &sActorSetups[6], 0, wk->heapId);
-    CellActor_SetVisible(wk->actors[5], FALSE);
-    CellActor_SetVisible(wk->actors[1], FALSE);
-    CellActor_SetVisible(wk->actors[2], FALSE);
-    CellActor_SetVisible(wk->actors[3], FALSE);
+static void JoinAvenueShop_CreateActors(ResortShopWork *work, const CellActorSetup *iconSetup) {
+    work->actors[0] = CellActor_Create(work->cellActorUnit, work->res[0].chars, work->res[0].palette,
+                                       work->res[0].cellAnims, &sActorSetups[0], 0, work->heapId);
+    work->actors[1] = CellActor_Create(work->cellActorUnit, work->res[1].chars, work->res[0].palette,
+                                       work->res[1].cellAnims, &sActorSetups[1], 0, work->heapId);
+    work->actors[2] = CellActor_Create(work->cellActorUnit, work->res[1].chars, work->res[0].palette,
+                                       work->res[1].cellAnims, &sActorSetups[2], 0, work->heapId);
+    work->actors[3] = CellActor_Create(work->cellActorUnit, work->res[1].chars, work->res[0].palette,
+                                       work->res[1].cellAnims, &sActorSetups[3], 0, work->heapId);
+    CellActor_SetAutoAnim(work->actors[3], TRUE);
+    work->actors[4] = CellActor_Create(work->cellActorUnit, work->res[2].chars, work->res[2].palette,
+                                       work->res[2].cellAnims, iconSetup, 0, work->heapId);
+    CellActor_SetPalette(work->actors[4], 0, 1);
+    work->actors[5] = CellActor_Create(work->cellActorUnit, work->res[0].chars, work->res[0].palette,
+                                       work->res[0].cellAnims, &sActorSetups[6], 0, work->heapId);
+    CellActor_SetVisible(work->actors[5], FALSE);
+    CellActor_SetVisible(work->actors[1], FALSE);
+    CellActor_SetVisible(work->actors[2], FALSE);
+    CellActor_SetVisible(work->actors[3], FALSE);
 }
 
-static void JoinAvenueShop_CreateCellActorUnit(ResortShopWork *wk) {
-    wk->cellActorUnit = CellActorUnit_Create(6, 1, wk->heapId);
-    CellActorUnit_SetActive(wk->cellActorUnit, TRUE);
-    JoinAvenueShop_LoadCursorResources(wk);
+static void JoinAvenueShop_CreateCellActorUnit(ResortShopWork *work) {
+    work->cellActorUnit = CellActorUnit_Create(6, 1, work->heapId);
+    CellActorUnit_SetActive(work->cellActorUnit, TRUE);
+    JoinAvenueShop_LoadCursorResources(work);
 }
 
-static void JoinAvenueShop_CreateItemActors(ResortShopWork *wk) {
-    wk->iconArc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, wk->heapId);
-    JoinAvenueShop_LoadItemIconResources(wk);
-    JoinAvenueShop_CreateActors(wk, &sActorSetups[4]);
+static void JoinAvenueShop_CreateItemActors(ResortShopWork *work) {
+    work->iconArc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, work->heapId);
+    JoinAvenueShop_LoadItemIconResources(work);
+    JoinAvenueShop_CreateActors(work, &sActorSetups[4]);
 }
 
-static void JoinAvenueShop_CreatePersonActors(ResortShopWork *wk) {
-    wk->iconArc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, wk->heapId);
-    wk->res[2].palette = CellActorSystem_LoadPlttRange(wk->iconArc, 0, 0, 64, 2, 1, wk->heapId);
-    wk->res[2].chars = CellActorSystem_LoadChars(wk->iconArc, 49, 0, 0, wk->heapId);
-    wk->res[2].cellAnims = CellActorSystem_LoadCellAnims(wk->iconArc, 65, 66, wk->heapId);
-    JoinAvenueShop_CreateActors(wk, &sActorSetups[5]);
+static void JoinAvenueShop_CreatePersonActors(ResortShopWork *work) {
+    work->iconArc = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_UNIONCHAR, work->heapId);
+    work->res[2].palette = CellActorSystem_LoadPlttRange(work->iconArc, 0, 0, 64, 2, 1, work->heapId);
+    work->res[2].chars = CellActorSystem_LoadChars(work->iconArc, 49, 0, 0, work->heapId);
+    work->res[2].cellAnims = CellActorSystem_LoadCellAnims(work->iconArc, 65, 66, work->heapId);
+    JoinAvenueShop_CreateActors(work, &sActorSetups[5]);
 }
 
-static void JoinAvenueShop_FreeActors(ResortShopWork *wk) {
-    CellActorSystem_FreeCellAnims(wk->res[2].cellAnims);
-    CellActorSystem_FreeCellAnims(wk->res[1].cellAnims);
-    CellActorSystem_FreeCellAnims(wk->res[0].cellAnims);
-    CellActorSystem_FreeChars(wk->res[2].chars);
-    CellActorSystem_FreeChars(wk->res[1].chars);
-    CellActorSystem_FreeChars(wk->res[0].chars);
-    CellActorSystem_FreePltt(wk->res[2].palette);
-    CellActorSystem_FreePltt(wk->res[0].palette);
-    GFL_ArcToolFree(wk->iconArc);
-    CellActorUnit_Delete(wk->cellActorUnit);
+static void JoinAvenueShop_FreeActors(ResortShopWork *work) {
+    CellActorSystem_FreeCellAnims(work->res[2].cellAnims);
+    CellActorSystem_FreeCellAnims(work->res[1].cellAnims);
+    CellActorSystem_FreeCellAnims(work->res[0].cellAnims);
+    CellActorSystem_FreeChars(work->res[2].chars);
+    CellActorSystem_FreeChars(work->res[1].chars);
+    CellActorSystem_FreeChars(work->res[0].chars);
+    CellActorSystem_FreePltt(work->res[2].palette);
+    CellActorSystem_FreePltt(work->res[0].palette);
+    GFL_ArcToolFree(work->iconArc);
+    CellActorUnit_Delete(work->cellActorUnit);
 }
 
-static void JoinAvenueShop_CreateWindows(ResortShopWork *wk) {
+static void JoinAvenueShop_CreateWindows(ResortShopWork *work) {
     int i;
 
     for (i = 0; i < 7; i++) {
         const JoinAvenueShopWindowSetup *setup = sWindowSetups[i];
 
-        wk->windows[i] =
+        work->windows[i] =
             BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, 1);
     }
-    wk->printWindow.window = wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST];
-    wk->printWindow.flushPending = FALSE;
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY]);
+    work->printWindow.window = work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST];
+    work->printWindow.flushPending = FALSE;
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY]);
 }
 
-static void JoinAvenueShop_PrintMoneyLabel(ResortShopWork *wk) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Money);
+static void JoinAvenueShop_PrintMoneyLabel(ResortShopWork *work) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Money);
 
-    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY_LABEL]), 0, 0,
-                                   stringBuffer, wk->font, PRINT_COLOR(15, 2, 15));
+    GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY_LABEL]), 0, 0,
+                                   stringBuffer, work->font, PRINT_COLOR(15, 2, 15));
     GFL_StringBufFree(stringBuffer);
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY_LABEL]);
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY_LABEL]);
 }
 
-static void JoinAvenueShop_FreeWindows(ResortShopWork *wk) {
+static void JoinAvenueShop_FreeWindows(ResortShopWork *work) {
     int i;
 
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
     for (i = 0; i < 7; i++) {
-        BmpWindow_Free(wk->windows[i]);
+        BmpWindow_Free(work->windows[i]);
     }
 }
 
 // The player's money
-static void JoinAvenueShop_PrintMoney(ResortShopWork *wk) {
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Empty_6);
-    StrBuf *stringBuffer = GFL_StringBufCreate(10, wk->heapId);
+static void JoinAvenueShop_PrintMoney(ResortShopWork *work) {
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_6);
+    StrBuf *stringBuffer = GFL_StringBufCreate(10, work->heapId);
     GFLBitmap *bitmap;
 
-    WordSetNumber(wk->wordSet, 0, getCash(wk->trainerCard), 7, 1, 1);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
-    bitmap = BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY]);
+    WordSetNumber(work->wordSet, 0, getCash(work->trainerCard), 7, 1, 1);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
+    bitmap = BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY]);
     GFL_BitmapFill(bitmap, 0);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(15, 2, 15));
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY]);
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, work->font, PRINT_COLOR(15, 2, 15));
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY]);
     GFL_StringBufFree(stringBuffer);
     GFL_StringBufFree(format);
 }
 
 // How many of the item the bag holds
-static void JoinAvenueShop_PrintBagCount(ResortShopWork *wk, u16 item) {
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Bag);
-    StrBuf *stringBuffer = GFL_StringBufCreate(20, wk->heapId);
+static void JoinAvenueShop_PrintBagCount(ResortShopWork *work, u16 item) {
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Bag);
+    StrBuf *stringBuffer = GFL_StringBufCreate(20, work->heapId);
     GFLBitmap *bitmap;
 
-    BmpWindow_DrawFrame(wk->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT], WINFRAME_TRANSFER_NONE, 228, 9);
-    WordSetNumber(wk->wordSet, 0, BagSave_GetItemCountByID(wk->bag, item, wk->heapId), 3, NUMBER_PAD_NONE, 1);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
-    bitmap = BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT]);
+    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT], WINFRAME_TRANSFER_NONE, 228, 9);
+    WordSetNumber(work->wordSet, 0, BagSave_GetItemCountByID(work->bag, item, work->heapId), 3, NUMBER_PAD_NONE, 1);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
+    bitmap = BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT]);
     GFL_BitmapFill(bitmap, 15);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(1, 2, 15));
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT]);
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, work->font, PRINT_COLOR(1, 2, 15));
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_BAG_COUNT]);
     GFL_StringBufFree(stringBuffer);
     GFL_StringBufFree(format);
 }
 
 // The description of the entry at the cursor
-static void JoinAvenueShop_PrintDescription(ResortShopWork *wk, StrBuf *stringBuffer) {
-    GFLBitmap *bitmap = BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
+static void JoinAvenueShop_PrintDescription(ResortShopWork *work, StrBuf *stringBuffer) {
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
 
     GFL_BitmapFill(bitmap, 0);
     if (stringBuffer != NULL) {
-        GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(15, 2, 0));
+        GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, work->font, PRINT_COLOR(15, 2, 0));
     }
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_DESCRIPTION]);
 }
 
-static void JoinAvenueShop_CreateList(ResortShopWork *wk, BmpMenuListCursorCallback cursorCallback,
+static void JoinAvenueShop_CreateList(ResortShopWork *work, BmpMenuListCursorCallback cursorCallback,
                                       BmpMenuListPrintCallback printCallback) {
     BmpMenuListHeader header;
 
-    header.options = wk->options;
+    header.options = work->options;
     header.cursorCallback = cursorCallback;
     header.printCallback = printCallback;
-    header.count = ListMenuCore_GetFirstFreeIndex(wk->options);
+    header.count = ListMenuCore_GetFirstFreeIndex(work->options);
     header.maxShown = 7;
     header.labelX = 0;
     header.itemX = 0;
@@ -1582,15 +1584,15 @@ static void JoinAvenueShop_CreateList(ResortShopWork *wk, BmpMenuListCursorCallb
     header.pageSkip = BMPMENULIST_SKIP_LR_KEY;
     header.fontId = 0;
     header.cursorDisplay = BMPMENULIST_CURSOR_HIDE;
-    header.work = wk;
+    header.work = work;
     header.fontSizeX = 12;
     header.fontSizeY = 16;
     header.msgData = NULL;
-    header.printWindow = &wk->printWindow;
-    header.queue = wk->printQueue;
-    header.font = wk->font;
+    header.printWindow = &work->printWindow;
+    header.queue = work->printQueue;
+    header.font = work->font;
     header.wait = 0;
-    wk->list = BmpMenuList_Create(&header, 0, 0, wk->heapId);
+    work->list = BmpMenuList_Create(&header, 0, 0, work->heapId);
 }
 
 // Prints straight to the bitmap in the first row, and through the print queue below it
@@ -1605,33 +1607,33 @@ static void JoinAvenueShop_PrintToRow(PrintQueue *queue, GFLBitmap *bitmap, int 
 
 // Prints an item's price, or that it was bought, at the right of its row
 static void JoinAvenueShop_PrintPrice(BmpMenuList *list, s32 value, u8 y) {
-    ResortShopWork *wk = BmpMenuList_GetWork(list);
+    ResortShopWork *work = BmpMenuList_GetWork(list);
     s32 width;
     u32 windowWidth;
 
     if (value == BMPMENULIST_CANCEL) {
         return;
     }
-    if (JoinAvenueShop_GetFlag(wk->flags, wk->entries[value].id)) {
-        width = GFL_FontGetBlockWidth(wk->boughtLabel, wk->font, 0);
-        windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]));
-        JoinAvenueShop_PrintToRow(wk->printQueue, BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]),
-                                  windowWidth - width, y, wk->boughtLabel, wk->font, PRINT_COLOR(12, 13, 0));
+    if (JoinAvenueShop_GetFlag(work->flags, work->entries[value].id)) {
+        width = GFL_FontGetBlockWidth(work->boughtLabel, work->font, 0);
+        windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]));
+        JoinAvenueShop_PrintToRow(work->printQueue, BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]),
+                                  windowWidth - width, y, work->boughtLabel, work->font, PRINT_COLOR(12, 13, 0));
         return;
     }
-    WordSetNumber(wk->wordSet, 1, wk->entries[value].price, 5, 1, 1);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->message, wk->priceFormat);
-    width = GFL_FontGetBlockWidth(wk->message, wk->font, 0);
-    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]));
-    JoinAvenueShop_PrintToRow(wk->printQueue, BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]),
-                              windowWidth - width, y, wk->message, wk->font, PRINT_COLOR(12, 13, 0));
+    WordSetNumber(work->wordSet, 1, work->entries[value].price, 5, 1, 1);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->message, work->priceFormat);
+    width = GFL_FontGetBlockWidth(work->message, work->font, 0);
+    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]));
+    JoinAvenueShop_PrintToRow(work->printQueue, BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]),
+                              windowWidth - width, y, work->message, work->font, PRINT_COLOR(12, 13, 0));
 }
 
-static void JoinAvenueShop_FreeList(ResortShopWork *wk) {
+static void JoinAvenueShop_FreeList(ResortShopWork *work) {
     u16 listTop;
     u16 cursorRow;
 
-    BmpMenuList_Free(wk->list, &listTop, &cursorRow);
+    BmpMenuList_Free(work->list, &listTop, &cursorRow);
 }
 
 static BOOL JoinAvenueShop_PrintStreamCallback(u32 event) {
@@ -1639,48 +1641,48 @@ static BOOL JoinAvenueShop_PrintStreamCallback(u32 event) {
 }
 
 // Puts an item's name and pocket in the word set, and prints a message
-static void JoinAvenueShop_PrintItemMessage(ResortShopWork *wk, u32 msgId, u16 item, u16 count) {
-    u32 pocket = BagSave_GetActualItemPocket(wk->bag, item);
+static void JoinAvenueShop_PrintItemMessage(ResortShopWork *work, u32 msgId, u16 item, u16 count) {
+    u32 pocket = BagSave_GetActualItemPocket(work->bag, item);
 
-    loadItemText(wk->wordSet, 0, item, count != 1, FALSE);
-    loadBagPocketNameToStringBuffer(wk->wordSet, 1, pocket);
-    JoinAvenueShop_PrintMessage(wk, msgId);
+    loadItemText(work->wordSet, 0, item, count != 1, FALSE);
+    loadBagPocketNameToStringBuffer(work->wordSet, 1, pocket);
+    JoinAvenueShop_PrintMessage(work, msgId);
 }
 
 // Prints a message in a new frame, waiting for a button at its end
-static void JoinAvenueShop_PrintMessage(ResortShopWork *wk, u32 msgId) {
+static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 msgId) {
     StrBuf *stringBuffer;
     BmpWin *window;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
-    BmpWindow_DrawFrame(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->message, stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
+    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
-    wk->printStream = PrintStream_CreateWithCallback(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], 0, 0, wk->message,
-                                                     wk->font, TextSpeed_GetCurrentWait(), wk->tcbManager, 0,
-                                                     wk->heapId, 0xffff, JoinAvenueShop_PrintStreamCallback);
-    if (wk->keyCursor != NULL) {
-        KeyCursor_Free(wk->keyCursor);
-        wk->keyCursor = NULL;
+    work->printStream = PrintStream_CreateWithCallback(
+        work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], 0, 0, work->message, work->font, TextSpeed_GetCurrentWait(),
+        work->tcbManager, 0, work->heapId, 0xffff, JoinAvenueShop_PrintStreamCallback);
+    if (work->keyCursor != NULL) {
+        KeyCursor_Free(work->keyCursor);
+        work->keyCursor = NULL;
     }
-    wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, wk->heapId);
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
+    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, work->heapId);
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
 }
 
 // The same without waiting for a button
-static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *wk, u32 msgId) {
+static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *work, u32 msgId) {
     StrBuf *stringBuffer;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
-    BmpWindow_DrawFrame(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->message, stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
+    BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
-    wk->printStream = PrintStream_CreateWithCallback(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], 0, 0, wk->message,
-                                                     wk->font, TextSpeed_GetCurrentWait(), wk->tcbManager, 0,
-                                                     wk->heapId, 0xffff, JoinAvenueShop_PrintStreamCallback);
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
+    work->printStream = PrintStream_CreateWithCallback(
+        work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], 0, 0, work->message, work->font, TextSpeed_GetCurrentWait(),
+        work->tcbManager, 0, work->heapId, 0xffff, JoinAvenueShop_PrintStreamCallback);
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
 }
 
 static void JoinAvenueShop_DrawMessageFrame(BmpWin *window) {
@@ -1689,33 +1691,33 @@ static void JoinAvenueShop_DrawMessageFrame(BmpWin *window) {
 }
 
 // JoinAvenueShop_PrintMessage in the frame that is there already
-static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *wk, u32 msgId) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
+static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 msgId) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
 
-    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->message, stringBuffer);
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
-    wk->printStream =
-        PrintStream_CreateWithCallback(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], 0, 0, wk->message, wk->font,
-                                       TextSpeed_GetCurrentWait(), wk->tcbManager, 0, wk->heapId, 0xffff, NULL);
-    if (wk->keyCursor != NULL) {
-        KeyCursor_Free(wk->keyCursor);
-        wk->keyCursor = NULL;
+    work->printStream =
+        PrintStream_CreateWithCallback(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], 0, 0, work->message, work->font,
+                                       TextSpeed_GetCurrentWait(), work->tcbManager, 0, work->heapId, 0xffff, NULL);
+    if (work->keyCursor != NULL) {
+        KeyCursor_Free(work->keyCursor);
+        work->keyCursor = NULL;
     }
-    wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, wk->heapId);
-    BmpWindow_TransferNow(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
+    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, work->heapId);
+    BmpWindow_TransferNow(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
 }
 
 // A message about an entry, with its name, count and price in the word set
-static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *wk, u32 msgId, JoinAvenueShopEntry *entry) {
-    JoinAvenueShop_DrawMessageFrame(wk->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
-    if (entry->kind == JOIN_AVENUE_SHOP_GOODS_ITEM && wk->mode == JOIN_AVENUE_SHOP_MODE_BUY) {
-        loadItemNameToStringBuffer(wk->wordSet, 0, entry->item);
+static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 msgId, JoinAvenueShopEntry *entry) {
+    JoinAvenueShop_DrawMessageFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
+    if (entry->kind == JOIN_AVENUE_SHOP_GOODS_ITEM && work->mode == JOIN_AVENUE_SHOP_MODE_BUY) {
+        loadItemNameToStringBuffer(work->wordSet, 0, entry->item);
     } else {
-        GFL_WordSetSetStringBuffer(wk->wordSet, 0, entry->name, 2, 1, 2);
+        GFL_WordSetSetStringBuffer(work->wordSet, 0, entry->name, 2, 1, 2);
     }
-    WordSetNumber(wk->wordSet, 1, entry->count, 2, NUMBER_PAD_NONE, 1);
-    WordSetNumber(wk->wordSet, 2, entry->price, 7, NUMBER_PAD_NONE, 1);
-    JoinAvenueShop_PrintMessageInFrame(wk, msgId);
+    WordSetNumber(work->wordSet, 1, entry->count, 2, NUMBER_PAD_NONE, 1);
+    WordSetNumber(work->wordSet, 2, entry->price, 7, NUMBER_PAD_NONE, 1);
+    JoinAvenueShop_PrintMessageInFrame(work, msgId);
 }
 
 static void JoinAvenueShop_ClearListScreen(u32 which) {
@@ -1745,18 +1747,18 @@ static JoinAvenueNPC *JoinAvenueShop_GetNPC(Field *field) {
     return npc;
 }
 
-static void JoinAvenueShop_CreateItemList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
-    JoinAvenueShop_CreateItemActors(wk);
-    JoinAvenueShop_MakeItemEntries(wk, mode, subMode);
-    JoinAvenueShop_CreateList(wk, wk->cursorCallback, wk->printCallback);
+static void JoinAvenueShop_CreateItemList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
+    JoinAvenueShop_CreateItemActors(work);
+    JoinAvenueShop_MakeItemEntries(work, mode, subMode);
+    JoinAvenueShop_CreateList(work, work->cursorCallback, work->printCallback);
 }
 
-static void JoinAvenueShop_DestroyItemList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_DestroyItemList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
 }
 
 // Moves the cursor's arrow, and shows the entry's description and icon
 static void JoinAvenueShop_ItemCursorCallback(BmpMenuList *list, s32 value, u8 init) {
-    ResortShopWork *wk = BmpMenuList_GetWork(list);
+    ResortShopWork *work = BmpMenuList_GetWork(list);
     u16 top;
     u16 cursor;
     CellActorPosition pos;
@@ -1764,59 +1766,59 @@ static void JoinAvenueShop_ItemCursorCallback(BmpMenuList *list, s32 value, u8 i
     BmpMenuList_GetPosition(list, &top, &cursor);
     pos.x = 172;
     pos.y = cursor * 16 + 22;
-    CellActor_SetSurfacePosition(wk->actors[0], &pos, 0);
-    if (value < NELEMS(wk->entries)) {
-        JoinAvenueShop_PrintDescription(wk, wk->entries[value].description);
-        if (wk->entries[value].kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
-            JoinAvenueShop_ShowItemIcon(wk, wk->entries[value].item);
+    CellActor_SetSurfacePosition(work->actors[0], &pos, 0);
+    if (value < NELEMS(work->entries)) {
+        JoinAvenueShop_PrintDescription(work, work->entries[value].description);
+        if (work->entries[value].kind == JOIN_AVENUE_SHOP_GOODS_ITEM) {
+            JoinAvenueShop_ShowItemIcon(work, work->entries[value].item);
         } else {
-            JoinAvenueShop_ShowItemIcon(wk, JOIN_AVENUE_SHOP_ICON_NONE);
+            JoinAvenueShop_ShowItemIcon(work, JOIN_AVENUE_SHOP_ICON_NONE);
         }
     } else {
-        JoinAvenueShop_PrintDescription(wk, NULL);
-        JoinAvenueShop_ShowItemIcon(wk, JOIN_AVENUE_SHOP_ICON_NONE);
+        JoinAvenueShop_PrintDescription(work, NULL);
+        JoinAvenueShop_ShowItemIcon(work, JOIN_AVENUE_SHOP_ICON_NONE);
     }
 }
 
-static void JoinAvenueShop_CreateRecordList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
-    JoinAvenueShop_CreatePersonActors(wk);
-    JoinAvenueShop_MakeRecordEntries(wk, mode, subMode);
-    JoinAvenueShop_CreateList(wk, wk->cursorCallback, wk->printCallback);
+static void JoinAvenueShop_CreateRecordList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
+    JoinAvenueShop_CreatePersonActors(work);
+    JoinAvenueShop_MakeRecordEntries(work, mode, subMode);
+    JoinAvenueShop_CreateList(work, work->cursorCallback, work->printCallback);
 }
 
-static void JoinAvenueShop_DestroyRecordList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_DestroyRecordList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
 }
 
-static void JoinAvenueShop_CreatePersonList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
-    JoinAvenueShop_CreatePersonActors(wk);
-    JoinAvenueShop_MakePersonEntries(wk, mode, subMode);
-    JoinAvenueShop_CreateList(wk, wk->cursorCallback, wk->printCallback);
+static void JoinAvenueShop_CreatePersonList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
+    JoinAvenueShop_CreatePersonActors(work);
+    JoinAvenueShop_MakePersonEntries(work, mode, subMode);
+    JoinAvenueShop_CreateList(work, work->cursorCallback, work->printCallback);
 }
 
-static void JoinAvenueShop_DestroyPersonList(GameSystem *gsys, ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_DestroyPersonList(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
 }
 
 // A person's shop, its level and the date, as the description of the person
-static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *wk, JoinAvenuePerson *person) {
+static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *work, JoinAvenuePerson *person) {
     void *flags = JoinAvenuePerson_GetShop(person);
-    StrBuf *stringBuffer = GFL_StringBufCreate(128, wk->heapId);
-    u16 shop = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(wk->shops, person), 0);
+    StrBuf *stringBuffer = GFL_StringBufCreate(128, work->heapId);
+    u16 shop = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(work->shops, person), 0);
     MsgData *msgData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(wk->heapId));
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, shop + 42);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(work->heapId));
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, shop + 42);
     u16 year = joinAveTextHandler(person, JOIN_AVE_PARAM_YEAR, NULL);
     u16 month = joinAveTextHandler(person, JOIN_AVE_PARAM_MONTH, NULL);
     u16 day = joinAveTextHandler(person, JOIN_AVE_PARAM_DAY, NULL);
     u32 level = JoinAvenueShop_GetField(flags, 1);
     StrBuf *shopName = GFL_MessageDataLoadStringBufferNew(msgData, shop + 280);
 
-    GFL_WordSetSetStringBuffer(wk->wordSet, 1, shopName, 2, 1, 2);
-    WordSetNumber(wk->wordSet, 2, level + 1, 2, NUMBER_PAD_NONE, 1);
-    WordSetNumber(wk->wordSet, 4, year, 2, NUMBER_PAD_ZERO, 1);
-    WordSetNumber(wk->wordSet, 5, month, 2, NUMBER_PAD_NONE, 1);
-    WordSetNumber(wk->wordSet, 6, day, 2, NUMBER_PAD_NONE, 1);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
+    GFL_WordSetSetStringBuffer(work->wordSet, 1, shopName, 2, 1, 2);
+    WordSetNumber(work->wordSet, 2, level + 1, 2, NUMBER_PAD_NONE, 1);
+    WordSetNumber(work->wordSet, 4, year, 2, NUMBER_PAD_ZERO, 1);
+    WordSetNumber(work->wordSet, 5, month, 2, NUMBER_PAD_NONE, 1);
+    WordSetNumber(work->wordSet, 6, day, 2, NUMBER_PAD_NONE, 1);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     GFL_StringBufFree(shopName);
     GFL_StringBufFree(format);
     GFL_MessageDataFree(msgData);
@@ -1824,19 +1826,19 @@ static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *wk, JoinAven
 }
 
 // Makes a person's entry's strings, or remakes them
-static void JoinAvenueShop_MakePersonEntry(ResortShopWork *wk, JoinAvenuePersonData *data, u32 index,
+static void JoinAvenueShop_MakePersonEntry(ResortShopWork *work, JoinAvenuePersonData *data, u32 index,
                                            JoinAvenueShopEntry *entry) {
     JoinAvenuePerson *person = JoinAvenueData_GetPerson(data);
     u16 flag = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(person), 0);
-    StrBuf *label = GFL_StringBufCreate(64, wk->heapId);
-    StrBuf *name = JoinAvenueSystem_FormatShopText(wk->shops, data, flag, wk->heapId);
-    StrBuf *description = JoinAvenueShop_MakePersonDescription(wk, person);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScrcmdResortShop_Text_Empty_11);
+    StrBuf *label = GFL_StringBufCreate(64, work->heapId);
+    StrBuf *name = JoinAvenueSystem_FormatShopText(work->shops, data, flag, work->heapId);
+    StrBuf *description = JoinAvenueShop_MakePersonDescription(work, person);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_11);
     u8 gender = joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL);
 
-    WordSetNumber(wk->wordSet, 1, index + 1, 1, NUMBER_PAD_NONE, 1);
-    GFL_WordSetSetStringBuffer(wk->wordSet, 0, name, gender, 1, 2);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, label, format);
+    WordSetNumber(work->wordSet, 1, index + 1, 1, NUMBER_PAD_NONE, 1);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, name, gender, 1, 2);
+    GFL_WordSetFormatStringBuffer(work->wordSet, label, format);
     GFL_StringBufFree(format);
     if (entry->label == NULL) {
         entry->label = label;
@@ -1854,7 +1856,7 @@ static void JoinAvenueShop_MakePersonEntry(ResortShopWork *wk, JoinAvenuePersonD
 
 // Moves the cursor's arrow, and shows the entry's description and model
 static void JoinAvenueShop_ModelCursorCallback(BmpMenuList *list, s32 value, u8 init) {
-    ResortShopWork *wk = BmpMenuList_GetWork(list);
+    ResortShopWork *work = BmpMenuList_GetWork(list);
     u16 top;
     u16 cursor;
     CellActorPosition pos;
@@ -1862,19 +1864,19 @@ static void JoinAvenueShop_ModelCursorCallback(BmpMenuList *list, s32 value, u8 
     BmpMenuList_GetPosition(list, &top, &cursor);
     pos.x = 172;
     pos.y = cursor * 16 + 22;
-    CellActor_SetSurfacePosition(wk->actors[0], &pos, 0);
-    if (value < NELEMS(wk->entries)) {
-        JoinAvenueShop_PrintDescription(wk, wk->entries[value].description);
-        JoinAvenueShop_ShowPersonModel(wk, wk->entries[value].item);
+    CellActor_SetSurfacePosition(work->actors[0], &pos, 0);
+    if (value < NELEMS(work->entries)) {
+        JoinAvenueShop_PrintDescription(work, work->entries[value].description);
+        JoinAvenueShop_ShowPersonModel(work, work->entries[value].item);
     } else {
-        JoinAvenueShop_PrintDescription(wk, NULL);
-        JoinAvenueShop_ShowPersonModel(wk, JOIN_AVENUE_SHOP_ICON_NONE);
+        JoinAvenueShop_PrintDescription(work, NULL);
+        JoinAvenueShop_ShowPersonModel(work, JOIN_AVENUE_SHOP_ICON_NONE);
     }
 }
 
 // The same, and moves the arrow of the entry being moved
 static void JoinAvenueShop_OrderCursorCallback(BmpMenuList *list, s32 value, u8 init) {
-    ResortShopWork *wk = BmpMenuList_GetWork(list);
+    ResortShopWork *work = BmpMenuList_GetWork(list);
     u16 top;
     u16 cursor;
     CellActorPosition pos;
@@ -1882,23 +1884,23 @@ static void JoinAvenueShop_OrderCursorCallback(BmpMenuList *list, s32 value, u8 
     BmpMenuList_GetPosition(list, &top, &cursor);
     pos.x = 172;
     pos.y = cursor * 16 + 22;
-    CellActor_SetSurfacePosition(wk->actors[0], &pos, 0);
-    if (value < NELEMS(wk->entries)) {
-        JoinAvenueShop_PrintDescription(wk, wk->entries[value].description);
-        JoinAvenueShop_ShowPersonModel(wk, wk->entries[value].item);
+    CellActor_SetSurfacePosition(work->actors[0], &pos, 0);
+    if (value < NELEMS(work->entries)) {
+        JoinAvenueShop_PrintDescription(work, work->entries[value].description);
+        JoinAvenueShop_ShowPersonModel(work, work->entries[value].item);
     } else {
-        JoinAvenueShop_PrintDescription(wk, NULL);
-        JoinAvenueShop_ShowPersonModel(wk, JOIN_AVENUE_SHOP_ICON_NONE);
+        JoinAvenueShop_PrintDescription(work, NULL);
+        JoinAvenueShop_ShowPersonModel(work, JOIN_AVENUE_SHOP_ICON_NONE);
     }
-    if (wk->moving) {
-        JoinAvenueShop_UpdateMoveArrow(wk);
+    if (work->moving) {
+        JoinAvenueShop_UpdateMoveArrow(work);
     } else {
-        CellActor_SetVisible(wk->actors[5], FALSE);
+        CellActor_SetVisible(work->actors[5], FALSE);
     }
 }
 
 // Puts the arrow of the entry being moved at its row, showing it while the row is on the screen
-static void JoinAvenueShop_UpdateMoveArrow(ResortShopWork *wk) {
+static void JoinAvenueShop_UpdateMoveArrow(ResortShopWork *work) {
     u16 top;
     u16 cursor;
     CellActorPosition pos;
@@ -1906,46 +1908,46 @@ static void JoinAvenueShop_UpdateMoveArrow(ResortShopWork *wk) {
     int row;
     int y;
 
-    BmpMenuList_GetPosition(wk->list, &top, &cursor);
-    rowHeight = BmpMenuList_GetParam(wk->list, BMPMENULIST_PARAM_ROW_HEIGHT);
-    row = wk->moveCursor + wk->moveTop - top;
+    BmpMenuList_GetPosition(work->list, &top, &cursor);
+    rowHeight = BmpMenuList_GetParam(work->list, BMPMENULIST_PARAM_ROW_HEIGHT);
+    row = work->moveCursor + work->moveTop - top;
     y = row * rowHeight;
     pos.x = 172;
     pos.y = y + 22;
-    CellActor_SetSurfacePosition(wk->actors[5], &pos, 0);
+    CellActor_SetSurfacePosition(work->actors[5], &pos, 0);
     if (pos.y == 6) {
-        CellActor_SetSequence(wk->actors[5], 3);
+        CellActor_SetSequence(work->actors[5], 3);
     } else if (pos.y == 134) {
-        CellActor_SetSequence(wk->actors[5], 2);
+        CellActor_SetSequence(work->actors[5], 2);
     } else {
-        CellActor_SetSequence(wk->actors[5], 1);
+        CellActor_SetSequence(work->actors[5], 1);
     }
     if (pos.y > 0 && pos.y < 192) {
-        CellActor_SetVisible(wk->actors[5], TRUE);
+        CellActor_SetVisible(work->actors[5], TRUE);
     } else {
-        CellActor_SetVisible(wk->actors[5], FALSE);
+        CellActor_SetVisible(work->actors[5], FALSE);
     }
 }
 
 // Puts the records in the new order, keeping fields 0, 1 and 31 in their places
-static void JoinAvenueShop_ApplyRecordOrder(ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_ApplyRecordOrder(ResortShopWork *work, u8 mode, u8 subMode) {
     int pass;
     int i;
     u16 tmp;
     u8 record[0x58];
 
-    if (!wk->moved) {
+    if (!work->moved) {
         return;
     }
-    for (pass = 0; pass < wk->entryCount; pass++) {
-        for (i = 0; i < wk->entryCount; i++) {
-            if (i != wk->entries[i].id) {
-                u16 otherId = wk->entries[wk->entries[i].id].id;
-                void *recordA = JoinAvenueOccupants_GetRecord(wk->occupants, wk->entries[i].id);
+    for (pass = 0; pass < work->entryCount; pass++) {
+        for (i = 0; i < work->entryCount; i++) {
+            if (i != work->entries[i].id) {
+                u16 otherId = work->entries[work->entries[i].id].id;
+                void *recordA = JoinAvenueOccupants_GetRecord(work->occupants, work->entries[i].id);
                 u32 rowA = JoinAvenueRecord_GetParam(recordA, JOIN_AVE_PARAM_ROW, NULL);
                 u16 slotA = JoinAvenueRecord_GetParam(recordA, JOIN_AVE_PARAM_SLOT, NULL);
                 u16 shopKindA = JoinAvenueRecord_GetParam(recordA, JOIN_AVE_PARAM_SHOP_KIND, NULL);
-                void *recordB = JoinAvenueOccupants_GetRecord(wk->occupants, otherId);
+                void *recordB = JoinAvenueOccupants_GetRecord(work->occupants, otherId);
                 u32 rowB = JoinAvenueRecord_GetParam(recordB, JOIN_AVE_PARAM_ROW, NULL);
                 u16 slotB = JoinAvenueRecord_GetParam(recordB, JOIN_AVE_PARAM_SLOT, NULL);
                 u16 shopKindB = JoinAvenueRecord_GetParam(recordB, JOIN_AVE_PARAM_SHOP_KIND, NULL);
@@ -1959,37 +1961,37 @@ static void JoinAvenueShop_ApplyRecordOrder(ResortShopWork *wk, u8 mode, u8 subM
                 MI_CpuCopy8(recordA, record, sizeof(record));
                 MI_CpuCopy8(recordB, recordA, sizeof(record));
                 MI_CpuCopy8(record, recordB, sizeof(record));
-                tmp = wk->order[i];
-                wk->order[i] = wk->order[wk->entries[i].id];
-                wk->order[wk->entries[i].id] = tmp;
-                tmp = wk->entries[wk->entries[i].id].id;
-                wk->entries[wk->entries[i].id].id = wk->entries[i].id;
-                wk->entries[i].id = tmp;
+                tmp = work->order[i];
+                work->order[i] = work->order[work->entries[i].id];
+                work->order[work->entries[i].id] = tmp;
+                tmp = work->entries[work->entries[i].id].id;
+                work->entries[work->entries[i].id].id = work->entries[i].id;
+                work->entries[i].id = tmp;
             }
         }
     }
 }
 
 // Puts the people in the new order, keeping fields 0 and 1 in their places. The list runs from the last person
-static void JoinAvenueShop_ApplyPersonOrder(ResortShopWork *wk, u8 mode, u8 subMode) {
+static void JoinAvenueShop_ApplyPersonOrder(ResortShopWork *work, u8 mode, u8 subMode) {
     int pass;
     int i;
     u16 tmp;
     u8 person[0xc4];
 
-    if (!wk->moved) {
+    if (!work->moved) {
         return;
     }
-    for (pass = 0; pass < wk->entryCount; pass++) {
-        for (i = 0; i < wk->entryCount; i++) {
-            int j = wk->entryCount - 1 - wk->entries[i].id;
+    for (pass = 0; pass < work->entryCount; pass++) {
+        for (i = 0; i < work->entryCount; i++) {
+            int j = work->entryCount - 1 - work->entries[i].id;
 
             if (i != j) {
-                u16 otherId = JoinAvenueShop_GetEntry(wk, j)->id;
-                JoinAvenuePerson *personA = JoinAvenueOccupants_GetPerson(wk->occupants, wk->entries[i].id);
+                u16 otherId = JoinAvenueShop_GetEntry(work, j)->id;
+                JoinAvenuePerson *personA = JoinAvenueOccupants_GetPerson(work->occupants, work->entries[i].id);
                 u32 rowA = joinAveTextHandler(personA, JOIN_AVE_PARAM_ROW, NULL);
                 u16 slotA = joinAveTextHandler(personA, JOIN_AVE_PARAM_SLOT, NULL);
-                JoinAvenuePerson *personB = JoinAvenueOccupants_GetPerson(wk->occupants, otherId);
+                JoinAvenuePerson *personB = JoinAvenueOccupants_GetPerson(work->occupants, otherId);
                 u32 rowB = joinAveTextHandler(personB, JOIN_AVE_PARAM_ROW, NULL);
                 u16 slotB = joinAveTextHandler(personB, JOIN_AVE_PARAM_SLOT, NULL);
 
@@ -2000,12 +2002,12 @@ static void JoinAvenueShop_ApplyPersonOrder(ResortShopWork *wk, u8 mode, u8 subM
                 MI_CpuCopy8(personA, person, sizeof(person));
                 MI_CpuCopy8(personB, personA, sizeof(person));
                 MI_CpuCopy8(person, personB, sizeof(person));
-                tmp = wk->order[i];
-                wk->order[i] = wk->order[j];
-                wk->order[j] = tmp;
-                tmp = wk->entries[j].id;
-                wk->entries[j].id = wk->entries[i].id;
-                wk->entries[i].id = tmp;
+                tmp = work->order[i];
+                work->order[i] = work->order[j];
+                work->order[j] = tmp;
+                tmp = work->entries[j].id;
+                work->entries[j].id = work->entries[i].id;
+                work->entries[i].id = tmp;
             }
         }
     }
@@ -2026,17 +2028,17 @@ static void JoinAvenueShop_GetModelTexture(ArcTool *handle, u16 objCode, u8 *tex
 
 // A price with the avenue's discount, which grows with its rank up to 39 and is 40% from rank 40, 75% more with
 // JoinAvenueSystem_GetMaxLevelWeek, and rounded to 10
-static u32 JoinAvenueShop_GetDiscountedPrice(ResortShopWork *wk, u32 price) {
+static u32 JoinAvenueShop_GetDiscountedPrice(ResortShopWork *work, u32 price) {
     fx32 rate;
     u32 rank;
     u32 discount;
 
-    if (JoinAvenueSystem_GetMaxLevelWeek(wk->sys)) {
+    if (JoinAvenueSystem_GetMaxLevelWeek(work->sys)) {
         rate = FX32_CONST(1.75);
     } else {
         rate = FX32_ONE;
     }
-    rank = JoinAvenue_GetParam(wk->info, JOIN_AVE_INFO_RANK, 0);
+    rank = JoinAvenue_GetParam(work->info, JOIN_AVE_INFO_RANK, 0);
     if (rank > 40) {
         rank = 40;
     }

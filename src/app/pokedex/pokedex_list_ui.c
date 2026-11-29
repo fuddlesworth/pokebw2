@@ -31,75 +31,75 @@ static const TouchRect sPokedexListTouchNoHabitat[] = {
     { 144, 168, 0, 64 },    { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-int PokedexListUI_Main(PokedexListWork *wk) {
+int PokedexListUI_Main(PokedexListWork *work) {
     int ret;
 
-    if (PokemonDex_IsHabitatListEnabled(wk->param->pokedex) == TRUE) {
+    if (PokemonDex_IsHabitatListEnabled(work->param->pokedex) == TRUE) {
         ret = GFL_HIDGetTouchPressedRect(sPokedexListTouchHabitat);
     } else {
         ret = GFL_HIDGetTouchPressedRect(sPokedexListTouchNoHabitat);
     }
     if (ret != -1) {
         if (ret == POKEDEX_LIST_UI_START) {
-            if (PokemonDex_IsGiven(wk->param->pokedex) == 0) {
+            if (PokemonDex_IsGiven(work->param->pokedex) == 0) {
                 return -1;
             }
         }
         if (ret == POKEDEX_LIST_UI_SELECT) {
-            if (PokemonDex_IsHabitatListEnabled(wk->param->pokedex) == FALSE) {
+            if (PokemonDex_IsHabitatListEnabled(work->param->pokedex) == FALSE) {
                 return -1;
             }
-            if (wk->param->searched == TRUE) {
+            if (work->param->searched == TRUE) {
                 return -1;
             }
         }
         if (ret == POKEDEX_LIST_UI_SHORTCUT) {
-            if (wk->param->searched == TRUE) {
+            if (work->param->searched == TRUE) {
                 return -1;
             }
             if (GCTX_HIDIsUsingTouch() == FALSE) {
                 GCTX_HIDSetUsingTouch(TRUE);
-                FrameList_RedrawCursor(wk->frameList);
+                FrameList_RedrawCursor(work->frameList);
             }
         }
         if (ret == POKEDEX_LIST_UI_UNOVA) {
-            if (PokemonDex_IsNationalObtained(wk->param->pokedex) != TRUE ||
-                PokemonDex_IsHabitatListEnabled(wk->param->pokedex) != TRUE) {
+            if (PokemonDex_IsNationalObtained(work->param->pokedex) != TRUE ||
+                PokemonDex_IsHabitatListEnabled(work->param->pokedex) != TRUE) {
                 return -1;
             }
-            if (wk->param->searched == TRUE) {
+            if (work->param->searched == TRUE) {
                 return -1;
             }
-            if (PokemonDex_GetMode(wk->param->pokedex) != 1) {
+            if (PokemonDex_GetMode(work->param->pokedex) != 1) {
                 return -1;
             }
             GCTX_HIDSetUsingTouch(TRUE);
         }
         if (ret == POKEDEX_LIST_UI_NATIONAL) {
-            if (PokemonDex_IsNationalObtained(wk->param->pokedex) != TRUE ||
-                PokemonDex_IsHabitatListEnabled(wk->param->pokedex) != TRUE) {
+            if (PokemonDex_IsNationalObtained(work->param->pokedex) != TRUE ||
+                PokemonDex_IsHabitatListEnabled(work->param->pokedex) != TRUE) {
                 return -1;
             }
-            if (wk->param->searched == TRUE) {
+            if (work->param->searched == TRUE) {
                 return -1;
             }
             // The button of the Pokédex that the list is of does nothing
-            if (PokemonDex_IsNationalObtained(wk->param->pokedex) == TRUE) {
-                if (PokemonDex_GetMode(wk->param->pokedex) == 1) {
+            if (PokemonDex_IsNationalObtained(work->param->pokedex) == TRUE) {
+                if (PokemonDex_GetMode(work->param->pokedex) == 1) {
                     return -1;
                 }
             } else {
-                if (PokemonDex_GetMode(wk->param->pokedex) == 1) {
+                if (PokemonDex_GetMode(work->param->pokedex) == 1) {
                     return -1;
                 }
             }
             GCTX_HIDSetUsingTouch(TRUE);
         }
         if (ret == POKEDEX_LIST_UI_HABITAT) {
-            if (PokemonDex_IsHabitatListEnabled(wk->param->pokedex) == FALSE) {
+            if (PokemonDex_IsHabitatListEnabled(work->param->pokedex) == FALSE) {
                 return -1;
             }
-            if (wk->param->searched == TRUE) {
+            if (work->param->searched == TRUE) {
                 return -1;
             }
             GCTX_HIDSetUsingTouch(TRUE);
@@ -116,28 +116,28 @@ int PokedexListUI_Main(PokedexListWork *wk) {
         return POKEDEX_LIST_UI_EXIT;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START) {
-        if (PokemonDex_IsGiven(wk->param->pokedex) == 1) {
+        if (PokemonDex_IsGiven(work->param->pokedex) == 1) {
             GCTX_HIDSetUsingTouch(FALSE);
             return POKEDEX_LIST_UI_START;
         }
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) {
-        if (PokemonDex_IsHabitatListEnabled(wk->param->pokedex) == FALSE) {
+        if (PokemonDex_IsHabitatListEnabled(work->param->pokedex) == FALSE) {
             return -1;
         }
-        if (wk->param->searched == TRUE) {
+        if (work->param->searched == TRUE) {
             return -1;
         }
         GCTX_HIDSetUsingTouch(FALSE);
         return POKEDEX_LIST_UI_SELECT;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) {
-        if (wk->param->searched == TRUE) {
+        if (work->param->searched == TRUE) {
             return -1;
         }
         if (GCTX_HIDIsUsingTouch() == TRUE) {
             GCTX_HIDSetUsingTouch(FALSE);
-            FrameList_ShowCursor(wk->frameList);
+            FrameList_ShowCursor(work->frameList);
         } else {
             GCTX_HIDSetUsingTouch(FALSE);
         }

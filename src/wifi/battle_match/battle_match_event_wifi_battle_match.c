@@ -40,45 +40,45 @@ typedef struct {
 GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, void *data) {
-    EventWifiBattleMatch *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventWifiBattleMatch *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
         // Wait for the comm system to shut down
         if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
-            wk->bgm = GFL_SoundBGMGetID();
+            work->bgm = GFL_SoundBGMGetID();
             GFL_SoundBGMFadeOut(6);
             (*state)++;
         }
         break;
     case STEP_FADE_OUT:
-        if (wk->useTransitions) {
+        if (work->useTransitions) {
             GameEvent_ChainNext(
-                event, CallFieldMapEntranceOutTransitionDefault(gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0));
+                event, CallFieldMapEntranceOutTransitionDefault(gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 0));
         }
         (*state)++;
         break;
     case STEP_CLOSE_FIELD:
-        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, wk->field));
+        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, work->field));
         (*state)++;
         break;
     case STEP_CALL_PROC: {
         WifiBattleMatchParam *param =
             GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(WifiBattleMatchParam), TRUE, "event_wifibattlematch.c", 135);
 
-        wk->param = param;
-        param->startFrom = wk->startFrom;
+        work->param = param;
+        param->startFrom = work->startFrom;
         param->gameData = GSYS_GetGameData(gsys);
-        param->battleType = wk->battleType;
-        param->teamSource = wk->teamSource;
-        GSYS_QueueProc(gsys, OVERLAY_WIFIBATTLEMATCH, &WIFIBATTLEMATCH_PROC_FUNCTIONS, wk->param);
+        param->battleType = work->battleType;
+        param->teamSource = work->teamSource;
+        GSYS_QueueProc(gsys, OVERLAY_WIFIBATTLEMATCH, &WIFIBATTLEMATCH_PROC_FUNCTIONS, work->param);
         (*state)++;
         break;
     }
     case STEP_WAIT_PROC:
         if (!GSYS_GetProcManagerState(gsys)) {
-            GFL_HeapFree(wk->param);
+            GFL_HeapFree(work->param);
             (*state)++;
         }
         break;
@@ -88,14 +88,14 @@ GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, 
         break;
     case STEP_OPEN_FIELD:
         GameEvent_ChainNext(event, EventFieldOpen_CreateHeadless(gsys));
-        GFL_SoundBGMPlay(wk->bgm, SND_CHANNEL_MASK_ALL);
+        GFL_SoundBGMPlay(work->bgm, SND_CHANNEL_MASK_ALL);
         GFL_SoundBGMFadeIn(60);
         (*state)++;
         break;
     case STEP_FADE_IN:
-        if (wk->useTransitions) {
+        if (work->useTransitions) {
             GameEvent_ChainNext(
-                event, CallFieldMapEntranceInTransition(gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
+                event, CallFieldMapEntranceInTransition(gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
         }
         (*state)++;
         break;
@@ -107,19 +107,19 @@ GameEventReturnCode EventWifiBattleMatch_Callback(GameEvent *event, u32 *state, 
 
 GameEvent *EventWifiBattleMatch_Create(GameSystem *gsys, Field *field, u32 startFrom, u32 teamSource, u32 battleType) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWifiBattleMatch_Callback, sizeof(EventWifiBattleMatch));
-    EventWifiBattleMatch *wk;
+    EventWifiBattleMatch *work;
 
     if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
         GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
 
-    wk = GameEvent_GetData(event);
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->startFrom = (u16)startFrom;
-    wk->teamSource = teamSource;
-    wk->battleType = battleType;
-    wk->useTransitions = FALSE;
+    work = GameEvent_GetData(event);
+    work->gsys = gsys;
+    work->field = field;
+    work->startFrom = (u16)startFrom;
+    work->teamSource = teamSource;
+    work->battleType = battleType;
+    work->useTransitions = FALSE;
     return event;
 }
 

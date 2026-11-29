@@ -116,20 +116,20 @@ typedef struct {
     GymInsectWork *gym;
 } EffectWork;
 
-static u8 GymInsect_FindRide(GymInsectWork *wk, GameSystem *gsys, u8 dir);
-static GameEvent *GymInsect_CreateRideEvent(GymInsectWork *wk, u8 index);
+static u8 GymInsect_FindRide(GymInsectWork *work, GameSystem *gsys, u8 dir);
+static GameEvent *GymInsect_CreateRideEvent(GymInsectWork *work, u8 index);
 static GameEventReturnCode GymInsect_RideEvent(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode GymInsect_RideEventZone488(GameEvent *event, u32 *state, void *data);
 static s16 GymInsect_GetRideSpeedParam(RideWork *ride);
-static void GymInsect_StartRide(GymInsectWork *wk, RideWork *ride);
-static void GymInsect_EndRide(GymInsectWork *wk, RideWork *ride);
-static void GymInsect_UpdateRide(GymInsectWork *wk, RideWork *ride);
-static BOOL GymInsect_StepRide(GymInsectWork *wk, RideWork *ride);
+static void GymInsect_StartRide(GymInsectWork *work, RideWork *ride);
+static void GymInsect_EndRide(GymInsectWork *work, RideWork *ride);
+static void GymInsect_UpdateRide(GymInsectWork *work, RideWork *ride);
+static BOOL GymInsect_StepRide(GymInsectWork *work, RideWork *ride);
 static void GymInsect_EffectTask(TCB *tcb, void *data);
 static void GymInsect_InitAreas(Field *field);
-static void GymInsect_InitObjects(GymInsectWork *wk);
-static void GymInsect_FreeObjects(GymInsectWork *wk);
-static void GymInsect_UpdateObjects(GymInsectWork *wk);
+static void GymInsect_InitObjects(GymInsectWork *work);
+static void GymInsect_FreeObjects(GymInsectWork *work);
+static void GymInsect_UpdateObjects(GymInsectWork *work);
 
 static const G3DSceneAnimationSetup sEffectAnimations[] = { { 6, 0 } };
 
@@ -191,31 +191,31 @@ static const RideEntry sRides[RIDE_COUNT] = {
 // clang-format on
 
 void GymInsect_Init(Field *field) {
-    GymInsectWork *wk = Field_AllocGimmickWorkBlock(field, GIMMICK_ID, Field_GetHeapID(field), sizeof(GymInsectWork));
+    GymInsectWork *work = Field_AllocGimmickWorkBlock(field, GIMMICK_ID, Field_GetHeapID(field), sizeof(GymInsectWork));
     EventWork *eventWork;
     s32 i;
 
-    wk->gsys = Field_GetGameSystem(field);
-    wk->gameData = GSYS_GetGameData(wk->gsys);
-    wk->field = field;
-    wk->gimmickState = GameData_GetGimmickState(wk->gameData);
-    wk->gimmickData = GimmickState_GetUserData(wk->gimmickState, GIMMICK_STATE_ID);
-    wk->heapId = HEAPID_FIELD_MAP;
-    wk->tailHeapId = HEAPID_TAIL(HEAPID_FIELD_MAP);
-    wk->expObj = Field_GetExpObjSystem(field);
-    wk->player = Field_GetPlayer(field);
-    wk->mmSystem = GameData_GetMMSystem(wk->gameData);
-    wk->playerActor = FieldPlayer_GetActor(wk->player);
-    wk->camera = Field_GetCameraSystem(field);
-    wk->eventWork = GameData_GetEventWork(wk->gameData);
-    wk->inZone488 = Field_GetPlayerStateZoneID(field) == ZONE_CASTELIA_CITY_GYM_2;
-    eventWork = GameData_GetEventWork(wk->gameData);
+    work->gsys = Field_GetGameSystem(field);
+    work->gameData = GSYS_GetGameData(work->gsys);
+    work->field = field;
+    work->gimmickState = GameData_GetGimmickState(work->gameData);
+    work->gimmickData = GimmickState_GetUserData(work->gimmickState, GIMMICK_STATE_ID);
+    work->heapId = HEAPID_FIELD_MAP;
+    work->tailHeapId = HEAPID_TAIL(HEAPID_FIELD_MAP);
+    work->expObj = Field_GetExpObjSystem(field);
+    work->player = Field_GetPlayer(field);
+    work->mmSystem = GameData_GetMMSystem(work->gameData);
+    work->playerActor = FieldPlayer_GetActor(work->player);
+    work->camera = Field_GetCameraSystem(field);
+    work->eventWork = GameData_GetEventWork(work->gameData);
+    work->inZone488 = Field_GetPlayerStateZoneID(field) == ZONE_CASTELIA_CITY_GYM_2;
+    eventWork = GameData_GetEventWork(work->gameData);
     for (i = 0; i < OBJECT_COUNT; i++) {
-        wk->objectFlags[i] = EventWork_FlagGet(eventWork, FLAG_OBJECT_0 + i);
+        work->objectFlags[i] = EventWork_FlagGet(eventWork, FLAG_OBJECT_0 + i);
     }
     GymInsect_InitAreas(field);
-    GymInsect_InitObjects(wk);
-    if (wk->inZone488 == FALSE) {
+    GymInsect_InitObjects(work);
+    if (work->inZone488 == FALSE) {
         FieldFog *fog = Field_GetFog(field);
 
         FieldFog_SetAlphaMode(fog, 0);
@@ -239,22 +239,22 @@ void GymInsect_Update(Field *field) {
 
 // A ride starts from the tile two steps ahead of the player in the ride's direction, or in zone 488 from the tile
 // one step ahead
-static u8 GymInsect_FindRide(GymInsectWork *wk, GameSystem *gsys, u8 dir) {
+static u8 GymInsect_FindRide(GymInsectWork *work, GameSystem *gsys, u8 dir) {
     int i;
     const RideEntry *entry;
     GridPosition ahead;
     GridPosition pos;
 
-    FieldActor_GetGPosition(wk->playerActor, &pos);
+    FieldActor_GetGPosition(work->playerActor, &pos);
     AdjusGridXZByDirection(dir, &pos.x, &pos.z, 1);
     ahead = pos;
     AdjusGridXZByDirection(dir, &ahead.x, &ahead.z, 1);
     for (i = 0; i < NELEMS(sRides); i++) {
         entry = &sRides[i];
-        if (wk->inZone488 != entry->zone488) {
+        if (work->inZone488 != entry->zone488) {
             continue;
         }
-        if (i == RIDE_OBJECT_0 && EventWork_FlagGet(wk->eventWork, FLAG_OBJECT_0) == FALSE) {
+        if (i == RIDE_OBJECT_0 && EventWork_FlagGet(work->eventWork, FLAG_OBJECT_0) == FALSE) {
             continue;
         }
         if (entry->zone488 == FALSE) {
@@ -274,11 +274,11 @@ static u8 GymInsect_FindRide(GymInsectWork *wk, GameSystem *gsys, u8 dir) {
 }
 
 GameEvent *GymInsect_CheckRide(GameSystem *gsys, u8 dir) {
-    GymInsectWork *wk = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_ID);
-    u8 index = GymInsect_FindRide(wk, gsys, dir);
+    GymInsectWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_ID);
+    u8 index = GymInsect_FindRide(work, gsys, dir);
 
     if (index < RIDE_COUNT) {
-        return GymInsect_CreateRideEvent(wk, index);
+        return GymInsect_CreateRideEvent(work, index);
     }
     return NULL;
 }
@@ -289,28 +289,28 @@ BOOL GymInsect_IsRideAhead(GameSystem *gsys, u8 dir) {
 
 // Unpauses an object's animations, for a script
 void GymInsect_PlayObject(Field *field, u8 object) {
-    GymInsectWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymInsectWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
     int i = 0;
     u16 actor = ACTOR_OBJECT_0 + object;
 
     while (i < NELEMS(sObjectAnimations)) {
-        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(wk->expObj, 0, actor, i), FALSE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(work->expObj, 0, actor, i), FALSE);
         i++;
     }
 }
 
-static GameEvent *GymInsect_CreateRideEvent(GymInsectWork *wk, u8 index) {
+static GameEvent *GymInsect_CreateRideEvent(GymInsectWork *work, u8 index) {
     const RideEntry *entry = &sRides[index];
     GameEvent *event;
     RideWork *ride;
 
     if (entry->zone488 == FALSE) {
-        event = GameEvent_Create(wk->gsys, NULL, GymInsect_RideEvent, sizeof(RideWork));
+        event = GameEvent_Create(work->gsys, NULL, GymInsect_RideEvent, sizeof(RideWork));
     } else {
-        event = GameEvent_Create(wk->gsys, NULL, GymInsect_RideEventZone488, sizeof(RideWork));
+        event = GameEvent_Create(work->gsys, NULL, GymInsect_RideEventZone488, sizeof(RideWork));
     }
     ride = GameEvent_GetData(event);
-    ride->gym = wk;
+    ride->gym = work;
     ride->index = index;
     ride->entry = entry;
     return event;
@@ -327,45 +327,45 @@ enum {
 
 static GameEventReturnCode GymInsect_RideEvent(GameEvent *event, u32 *state, void *data) {
     RideWork *ride = data;
-    GymInsectWork *wk = ride->gym;
+    GymInsectWork *work = ride->gym;
     ScriptWork *script;
 
     switch (*state) {
     case RIDE_STEP_WAIT_PLAYER:
-        if (IsAllActorActionCommandFinished(wk->playerActor)) {
-            DisableAllActorsMovement(wk->mmSystem);
-            EventScriptCall_Start(event, 1, NULL, 0, wk->tailHeapId);
+        if (IsAllActorActionCommandFinished(work->playerActor)) {
+            DisableAllActorsMovement(work->mmSystem);
+            EventScriptCall_Start(event, 1, NULL, 0, work->tailHeapId);
             (*state)++;
         }
         break;
     case RIDE_STEP_START:
-        FieldCameraZoomTCB_CreateLinear(wk->field, 20, FX32_CONST(200));
-        GymInsect_StartRide(wk, ride);
+        FieldCameraZoomTCB_CreateLinear(work->field, 20, FX32_CONST(200));
+        GymInsect_StartRide(work, ride);
         (*state)++;
         break;
     case RIDE_STEP_RIDING:
         if (ride->entry->script != 0 && ride->frame == 20) {
-            FieldFadeTCB_Start(wk->gsys, wk->field, FIELD_FADE_TYPE_OUT, 0, 0);
+            FieldFadeTCB_Start(work->gsys, work->field, FIELD_FADE_TYPE_OUT, 0, 0);
         }
-        if (GymInsect_StepRide(wk, ride)) {
-            GymInsect_EndRide(wk, ride);
+        if (GymInsect_StepRide(work, ride)) {
+            GymInsect_EndRide(work, ride);
             (*state)++;
         }
         break;
     case RIDE_STEP_WAIT_FADE_OUT:
         if (ride->entry->script != 0) {
-            if (Field_GetFadeFlag(wk->field)) {
+            if (Field_GetFadeFlag(work->field)) {
                 break;
             }
             *state = 0xff;
         } else {
             (*state)++;
         }
-        script = EventScriptCall_Start(event, ride->entry->script + 2, NULL, 0, wk->tailHeapId);
+        script = EventScriptCall_Start(event, ride->entry->script + 2, NULL, 0, work->tailHeapId);
         ScriptWork_SetParams(script, ride->index, ride->entry->scriptParam, 0, 0);
         break;
     case RIDE_STEP_ZOOM_OUT:
-        FieldCameraZoomTCB_Create(wk->field, 10, -FX32_CONST(200));
+        FieldCameraZoomTCB_Create(work->field, 10, -FX32_CONST(200));
         ride->wait = 10;
         (*state)++;
         break;
@@ -375,7 +375,7 @@ static GameEventReturnCode GymInsect_RideEvent(GameEvent *event, u32 *state, voi
         }
         break;
     default:
-        EnableAllActorsMovement(wk->mmSystem);
+        EnableAllActorsMovement(work->mmSystem);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -390,40 +390,40 @@ enum {
 
 static GameEventReturnCode GymInsect_RideEventZone488(GameEvent *event, u32 *state, void *data) {
     RideWork *ride = data;
-    GymInsectWork *wk = ride->gym;
+    GymInsectWork *work = ride->gym;
 
     switch (*state) {
     case ZONE488_STEP_WAIT_PLAYER:
-        if (IsAllActorActionCommandFinished(wk->playerActor)) {
-            DisableAllActorsMovement(wk->mmSystem);
-            EventScriptCall_Start(event, ride->entry->script + 1, NULL, 0, wk->tailHeapId);
+        if (IsAllActorActionCommandFinished(work->playerActor)) {
+            DisableAllActorsMovement(work->mmSystem);
+            EventScriptCall_Start(event, ride->entry->script + 1, NULL, 0, work->tailHeapId);
             (*state)++;
         }
         break;
     case ZONE488_STEP_START:
-        SetActorHidden(wk->playerActor, TRUE);
-        GymInsect_StartRide(wk, ride);
-        FieldCamera_DisableDelay(wk->camera);
-        FieldCamera_CalculationTransform(wk->camera, 0);
-        FieldCamera_EnableDelay(wk->camera);
-        FieldFadeTCB_Start(wk->gsys, wk->field, FIELD_FADE_TYPE_IN_QUICK, 0, 0);
+        SetActorHidden(work->playerActor, TRUE);
+        GymInsect_StartRide(work, ride);
+        FieldCamera_DisableDelay(work->camera);
+        FieldCamera_CalculationTransform(work->camera, 0);
+        FieldCamera_EnableDelay(work->camera);
+        FieldFadeTCB_Start(work->gsys, work->field, FIELD_FADE_TYPE_IN_QUICK, 0, 0);
         (*state)++;
         break;
     case ZONE488_STEP_RIDING:
-        if (GymInsect_StepRide(wk, ride)) {
-            GymInsect_EndRide(wk, ride);
-            FieldActor_SetShadowGroup(FieldPlayer_GetActor(wk->player), 1);
+        if (GymInsect_StepRide(work, ride)) {
+            GymInsect_EndRide(work, ride);
+            FieldActor_SetShadowGroup(FieldPlayer_GetActor(work->player), 1);
             (*state)++;
         }
         break;
     case ZONE488_STEP_WAIT_FADE_IN:
-        if (Field_GetFadeFlag(wk->field) == FALSE) {
-            EventScriptCall_Start(event, ride->entry->script + 4, NULL, 0, wk->tailHeapId);
+        if (Field_GetFadeFlag(work->field) == FALSE) {
+            EventScriptCall_Start(event, ride->entry->script + 4, NULL, 0, work->tailHeapId);
             (*state)++;
         }
         break;
     default:
-        EnableAllActorsMovement(wk->mmSystem);
+        EnableAllActorsMovement(work->mmSystem);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -447,8 +447,8 @@ static s16 GymInsect_GetRideSpeedParam(RideWork *ride) {
     return FX_Whole(FX_Mul(VEC_Mag(&diff) - FX32_CONST(5), FX32_CONST(70)));
 }
 
-static void GymInsect_StartRide(GymInsectWork *wk, RideWork *ride) {
-    ride->curve = GFL_G3DCurveLoadFileAll(wk->tailHeapId, ARCID_GYM_INSECT, ride->entry->curveFile);
+static void GymInsect_StartRide(GymInsectWork *work, RideWork *ride) {
+    ride->curve = GFL_G3DCurveLoadFileAll(work->tailHeapId, ARCID_GYM_INSECT, ride->entry->curveFile);
     ride->frameCount = GFL_G3DCurveGetFrameCount(ride->curve);
     if (ride->entry->reverse) {
         ride->step = -1;
@@ -460,24 +460,24 @@ static void GymInsect_StartRide(GymInsectWork *wk, RideWork *ride) {
     ride->soundPlayer = GFL_SoundSequenceGetPlayerIndex(SEQ_SE_GYM_M02);
     GFL_SoundSEPlay(SEQ_SE_GYM_M02);
     GFL_SoundPlayerSetParams(ride->soundPlayer, -1, GymInsect_GetRideSpeedParam(ride), -1);
-    GymInsect_UpdateRide(wk, ride);
+    GymInsect_UpdateRide(work, ride);
 }
 
-static void GymInsect_EndRide(GymInsectWork *wk, RideWork *ride) {
+static void GymInsect_EndRide(GymInsectWork *work, RideWork *ride) {
     VecFx32 pos;
 
     if (ride->entry->destX + ride->entry->destY + ride->entry->destZ != 0) {
         ConvGXZToVector(ride->entry->destX, ride->entry->destZ, &pos);
         pos.y = ride->entry->destY * FX32_CONST(16);
-        FieldPlayer_SetWPosition(wk->player, &pos);
+        FieldPlayer_SetWPosition(work->player, &pos);
     }
     GFL_SoundStop();
-    FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_RIDE, TRUE);
+    FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_RIDE, TRUE);
     GFL_G3DCurveFree(ride->curve);
 }
 
 // Moves the player and the ride's model to the curve's current frame
-static void GymInsect_UpdateRide(GymInsectWork *wk, RideWork *ride) {
+static void GymInsect_UpdateRide(GymInsectWork *work, RideWork *ride) {
     VecFx32 pos = { 0, 0, 0 };
     VecFx32 rotation;
     VecFx32 scale;
@@ -488,13 +488,13 @@ static void GymInsect_UpdateRide(GymInsectWork *wk, RideWork *ride) {
     }
     pos.x += FX32_CONST(256);
     pos.z += FX32_CONST(256);
-    FieldPlayer_SetWPosition(wk->player, &pos);
+    FieldPlayer_SetWPosition(work->player, &pos);
     GFL_SoundPlayerSetParams(ride->soundPlayer, -1, GymInsect_GetRideSpeedParam(ride), -1);
     {
         VecFx32 rotation = { 0, 0, 0 };
         VecFx32 scale = { FX32_ONE, FX32_ONE, FX32_ONE };
 
-        matrix = FieldExpObj_GetActorMatrixPtr(wk->expObj, 0, ACTOR_RIDE);
+        matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ACTOR_RIDE);
         matrix->translation = pos;
         if (GFL_G3DCurveGetNowRotationLoop(ride->curve, &rotation, ride->frame)) {
             MAT3_RotationEulerZYX(FX_DEG_TO_IDX(rotation.x), FX_DEG_TO_IDX(rotation.y), FX_DEG_TO_IDX(rotation.z),
@@ -502,9 +502,9 @@ static void GymInsect_UpdateRide(GymInsectWork *wk, RideWork *ride) {
         }
         if (GFL_G3DCurveGetNowScaleLoop(ride->curve, &scale, ride->frame)) {
             if (scale.x + scale.y + scale.z > 0) {
-                FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_RIDE, FALSE);
+                FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_RIDE, FALSE);
             } else {
-                FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_RIDE, TRUE);
+                FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_RIDE, TRUE);
             }
             matrix->scale = scale;
         }
@@ -512,8 +512,8 @@ static void GymInsect_UpdateRide(GymInsectWork *wk, RideWork *ride) {
 }
 
 // Returns TRUE once the ride has reached the end of its curve
-static BOOL GymInsect_StepRide(GymInsectWork *wk, RideWork *ride) {
-    GymInsect_UpdateRide(wk, ride);
+static BOOL GymInsect_StepRide(GymInsectWork *work, RideWork *ride) {
+    GymInsect_UpdateRide(work, ride);
     ride->frame += ride->step;
     if (ride->step < 0) {
         if (ride->frame == 0) {
@@ -527,7 +527,7 @@ static BOOL GymInsect_StepRide(GymInsectWork *wk, RideWork *ride) {
 
 // Plays the effect on the tile ahead of the player, turned the way the player faces, for a script
 void GymInsect_ShowEffect(Field *field) {
-    GymInsectWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymInsectWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
     TCBManager *tcbManager = Field_GetTCBManager(field);
     EffectWork *effect =
         GFL_HeapAllocate(HEAPID_TAIL(Field_GetHeapID(field)), sizeof(EffectWork), TRUE, "gym_insect.c", 656);
@@ -536,9 +536,9 @@ void GymInsect_ShowEffect(Field *field) {
     s32 angle;
     int i;
 
-    effect->gym = wk;
+    effect->gym = work;
     effect->playerActor = FieldPlayer_GetActor(Field_GetPlayer(field));
-    matrix = FieldExpObj_GetActorMatrixPtr(wk->expObj, 0, ACTOR_EFFECT);
+    matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ACTOR_EFFECT);
     dir = GetActorFaceDirection(effect->playerActor);
     CopyActorWPosition(effect->playerActor, &matrix->translation);
     ExpandVecInGridDirection(dir, &matrix->translation, FX32_CONST(32));
@@ -549,11 +549,11 @@ void GymInsect_ShowEffect(Field *field) {
         angle = 270;
     }
     MAT3_RotationEulerZYX(0, FX_DEG_TO_IDX(FX32_CONST(angle)), 0, &matrix->rotation);
-    FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_EFFECT, FALSE);
+    FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_EFFECT, FALSE);
     for (i = 0; i < NELEMS(sEffectAnimations); i++) {
-        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(wk->expObj, 0, ACTOR_EFFECT, i);
+        FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(work->expObj, 0, ACTOR_EFFECT, i);
 
-        FieldExpObj_SetAnimFrame(wk->expObj, 0, ACTOR_EFFECT, i, 0);
+        FieldExpObj_SetAnimFrame(work->expObj, 0, ACTOR_EFFECT, i, 0);
         FieldExpObjAnim_SetPaused(anm, FALSE);
     }
     GFL_SoundSEPlay(SEQ_SE_GYM_M01);
@@ -562,17 +562,17 @@ void GymInsect_ShowEffect(Field *field) {
 
 static void GymInsect_EffectTask(TCB *tcb, void *data) {
     EffectWork *effect = data;
-    GymInsectWork *wk = effect->gym;
+    GymInsectWork *work = effect->gym;
     int i;
 
     for (i = 0; i < NELEMS(sEffectAnimations); i++) {
-        if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(wk->expObj, 0, ACTOR_EFFECT, i)) == FALSE) {
+        if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(work->expObj, 0, ACTOR_EFFECT, i)) == FALSE) {
             return;
         }
     }
-    FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_EFFECT, TRUE);
+    FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_EFFECT, TRUE);
     for (i = 0; i < NELEMS(sEffectAnimations); i++) {
-        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(wk->expObj, 0, ACTOR_EFFECT, i), TRUE);
+        FieldExpObjAnim_SetPaused(FieldExpObj_GetAnimInfo(work->expObj, 0, ACTOR_EFFECT, i), TRUE);
     }
     GFL_HeapFree(effect);
     GFL_TCBRemove(tcb);
@@ -590,7 +590,7 @@ static void GymInsect_InitAreas(Field *field) {
 
 // Loads the scene, hides the ride's model and the effect, and puts each object at the start or the end of its
 // animations, as its flag says
-static void GymInsect_InitObjects(GymInsectWork *wk) {
+static void GymInsect_InitObjects(GymInsectWork *work) {
     int i;
     s32 j;
     u8 object;
@@ -598,48 +598,49 @@ static void GymInsect_InitObjects(GymInsectWork *wk) {
     FieldExpObjAnm *anm;
     const u8 *tile;
 
-    if (wk->inZone488) {
+    if (work->inZone488) {
         return;
     }
-    LoadFieldExpandObjData(wk->expObj, &sSceneSetup, 0);
-    FieldExpObj_GetActorMatrixPtr(wk->expObj, 0, ACTOR_RIDE);
-    FieldExpObj_SetActorCulling(wk->expObj, 0, ACTOR_RIDE, 1);
-    FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_RIDE, TRUE);
-    FieldExpObj_GetActorMatrixPtr(wk->expObj, 0, ACTOR_EFFECT);
-    FieldExpObj_SetActorCulling(wk->expObj, 0, ACTOR_EFFECT, 1);
-    FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_EFFECT, TRUE);
+    LoadFieldExpandObjData(work->expObj, &sSceneSetup, 0);
+    FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ACTOR_RIDE);
+    FieldExpObj_SetActorCulling(work->expObj, 0, ACTOR_RIDE, 1);
+    FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_RIDE, TRUE);
+    FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ACTOR_EFFECT);
+    FieldExpObj_SetActorCulling(work->expObj, 0, ACTOR_EFFECT, 1);
+    FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_EFFECT, TRUE);
     for (i = 0; i < NELEMS(sEffectAnimations); i++) {
-        anm = FieldExpObj_GetAnimInfo(wk->expObj, 0, ACTOR_EFFECT, i);
-        FieldExpObj_SetAnim(wk->expObj, 0, ACTOR_EFFECT, i, TRUE);
+        anm = FieldExpObj_GetAnimInfo(work->expObj, 0, ACTOR_EFFECT, i);
+        FieldExpObj_SetAnim(work->expObj, 0, ACTOR_EFFECT, i, TRUE);
         FieldExpObjAnim_SetLooped(anm, FALSE);
         FieldExpObjAnim_SetPaused(anm, TRUE);
     }
     for (j = 0; j < OBJECT_COUNT; j++) {
         object = ACTOR_OBJECT_0 + j;
-        matrix = FieldExpObj_GetActorMatrixPtr(wk->expObj, 0, object);
-        FieldExpObj_SetActorCulling(wk->expObj, 0, object, 1);
+        matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, object);
+        FieldExpObj_SetActorCulling(work->expObj, 0, object, 1);
         tile = sObjectPositions[j];
         matrix->translation.x = FX32_CONST(tile[0] * 16) + FX32_CONST(8);
         matrix->translation.y = FX32_CONST(tile[1] * 16);
         matrix->translation.z = FX32_CONST(tile[2] * 16) + FX32_CONST(8);
         for (i = 0; i < NELEMS(sObjectAnimations); i++) {
-            anm = FieldExpObj_GetAnimInfo(wk->expObj, 0, object, i);
-            FieldExpObj_SetAnim(wk->expObj, 0, object, i, TRUE);
+            anm = FieldExpObj_GetAnimInfo(work->expObj, 0, object, i);
+            FieldExpObj_SetAnim(work->expObj, 0, object, i, TRUE);
             FieldExpObjAnim_SetLooped(anm, FALSE);
             FieldExpObjAnim_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnimFrame(wk->expObj, 0, object, i, FieldExpObjAnim_GetLastFrame(anm) * wk->objectFlags[j]);
+            FieldExpObj_SetAnimFrame(work->expObj, 0, object, i,
+                                     FieldExpObjAnim_GetLastFrame(anm) * work->objectFlags[j]);
         }
     }
 }
 
-static void GymInsect_FreeObjects(GymInsectWork *wk) {
-    if (wk->inZone488 == FALSE) {
-        FieldExpObj_FreeScene(wk->expObj, 0);
+static void GymInsect_FreeObjects(GymInsectWork *work) {
+    if (work->inZone488 == FALSE) {
+        FieldExpObj_FreeScene(work->expObj, 0);
     }
 }
 
-static void GymInsect_UpdateObjects(GymInsectWork *wk) {
-    if (wk->inZone488 == FALSE) {
-        FieldExpObj_StepAllAnimations(wk->expObj);
+static void GymInsect_UpdateObjects(GymInsectWork *work) {
+    if (work->inZone488 == FALSE) {
+        FieldExpObj_StepAllAnimations(work->expObj);
     }
 }

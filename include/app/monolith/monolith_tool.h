@@ -43,14 +43,14 @@ typedef struct {
     u8 lit;
 } MonolithReturnButton;
 
-void MonolithTool_CreateText(MonolithWork *wk, MonolithTextActor *text, int sub, int width, int x, int y, u32 msgId,
+void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y, u32 msgId,
                              WordSet *wordSet);
-void MonolithTool_CreateTextCentered(MonolithWork *wk, MonolithTextActor *text, int sub, int width, int x, int y,
+void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y,
                                      u32 msgId, WordSet *wordSet, u16 color);
 void MonolithTool_DeleteText(MonolithTextActor *text);
 void MonolithTool_SetTextVisible(MonolithTextActor *text, BOOL visible);
 // Uploads the text once it is printed; returns whether it did now
-BOOL MonolithTool_UpdateText(MonolithWork *wk, MonolithTextActor *text);
+BOOL MonolithTool_UpdateText(MonolithWork *work, MonolithTextActor *text);
 // Marks the text actor at cursor of count, with a pulse of the panel, or none for a cursor of 0xff
 void MonolithTool_SetTextCursor(MonolithScreenParam *param, MonolithTextActor *texts, int count, int cursor, int panel);
 // Marks the text actor at cursor of count as picked, with a flash of the panel
@@ -62,27 +62,27 @@ u8 MonolithTool_GetPanelMode(MonolithScreenParam *param, int panel);
 void MonolithTool_UpdatePanel(MonolithScreenParam *param, int req);
 PlayerInfo *MonolithTool_GetPlayerInfo(MonolithScreenParam *param);
 PassPowerLevel *MonolithTool_GetLevels(MonolithScreenParam *param);
-void MonolithTool_CreateReturnButton(MonolithWork *wk, MonolithReturnButton *button);
+void MonolithTool_CreateReturnButton(MonolithWork *work, MonolithReturnButton *button);
 void MonolithTool_DeleteReturnButton(MonolithReturnButton *button);
 void MonolithTool_UpdateReturnButton(MonolithReturnButton *button);
 void MonolithTool_PressReturnButton(MonolithReturnButton *button);
 BOOL MonolithTool_IsReturnButtonBlinking(MonolithReturnButton *button);
 // An actor of the bottom screen, with the monolith's cells
-CellActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence);
+CellActor *MonolithTool_CreateActor(MonolithWork *work, s16 x, s16 y, u16 sequence);
 void MonolithTool_DeleteActor(CellActor *actor);
 void MonolithTool_UpdateActor(CellActor *actor);
-AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *wk, u32 bg, HeapID heapId);
+AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *work, u32 bg, HeapID heapId);
 void MonolithTool_FreeMenuResource(AppTaskMenuRes *res);
-AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *wk, AppTaskMenuRes *res, HeapID heapId);
+AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *work, AppTaskMenuRes *res, HeapID heapId);
 void MonolithTool_FreeYesNoMenu(AppTaskMenu *menu);
 // Returns whether an item was picked, and sets yes to whether it was YES
-BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *wk, int unused, AppTaskMenu *menu, BOOL *yes);
+BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *work, int unused, AppTaskMenu *menu, BOOL *yes);
 // The equipped pass powers and CANCEL, to pick one to give back
-AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *wk, AppTaskMenuRes *res,
+AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *work, AppTaskMenuRes *res,
                                                 HeapID heapId);
 void MonolithTool_FreeReturnPowerMenu(AppTaskMenu *menu);
 // Returns whether an item was picked, and sets pos to it
-BOOL MonolithTool_UpdateReturnPowerMenu(MonolithWork *wk, AppTaskMenu *menu, u32 *pos);
+BOOL MonolithTool_UpdateReturnPowerMenu(MonolithWork *work, AppTaskMenu *menu, u32 *pos);
 // Draws the bar of the White level against the Black level on row 14 of the top screen layout or 20 of the bottom's
 void MonolithTool_DrawLevelBar(MonolithScreenParam *param, BOOL top, u32 bg);
 

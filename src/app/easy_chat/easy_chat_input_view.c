@@ -191,8 +191,8 @@ void EasyChatInputView_Delete(PMSInputView *vwk) {
     }
 }
 
-TCB *EasyChatInputView_AddVTask(TCBFunction func, void *wk, u32 priority) {
-    return GFL_VBlankTCBAdd(func, wk, priority);
+TCB *EasyChatInputView_AddVTask(TCBFunction func, void *work, u32 priority) {
+    return GFL_VBlankTCBAdd(func, work, priority);
 }
 
 static void EasyChatInputView_MainTask(TCB *tcb, void *data) {

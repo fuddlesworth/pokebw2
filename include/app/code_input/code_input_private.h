@@ -159,31 +159,31 @@ typedef struct {
 } CodeInputWork;
 
 // codein_pv.c
-void CodeInput_InitParam(CodeInputWork *wk);
-BOOL CodeInput_Main(CodeInputWork *wk);
-void CodeInput_InitButtons(CodeInputWork *wk);
+void CodeInput_InitParam(CodeInputWork *work);
+BOOL CodeInput_Main(CodeInputWork *work);
+void CodeInput_InitButtons(CodeInputWork *work);
 
 // codein_disp.c
-void CodeInputDisplay_InitActors(CodeInputWork *wk, const BGSystemVRAMConfig *vramConfig);
-void CodeInputDisplay_LoadResources(CodeInputWork *wk);
-void CodeInputDisplay_Free(CodeInputWork *wk);
-void CodeInputDisplay_AddCodeActors(CodeInputWork *wk);
-void CodeInputDisplay_AddCursorActors(CodeInputWork *wk);
-void CodeInputDisplay_AddButtonActors(CodeInputWork *wk);
-void CodeInputDisplay_SetCursorVisible(CodeInputWork *wk, int cursor, BOOL visible);
-void CodeInputDisplay_SetCodeCursor(CodeInputWork *wk, int digit);
-void CodeInputDisplay_SetKeyCursor(CodeInputWork *wk, int key);
-void CodeInputDisplay_SetCursorOnKey(CodeInputWork *wk, int key, int cursor);
-void CodeInputDisplay_UpdateCursors(CodeInputWork *wk);
-void CodeInputDisplay_UpdateButtons(CodeInputWork *wk);
+void CodeInputDisplay_InitActors(CodeInputWork *work, const BGSystemVRAMConfig *vramConfig);
+void CodeInputDisplay_LoadResources(CodeInputWork *work);
+void CodeInputDisplay_Free(CodeInputWork *work);
+void CodeInputDisplay_AddCodeActors(CodeInputWork *work);
+void CodeInputDisplay_AddCursorActors(CodeInputWork *work);
+void CodeInputDisplay_AddButtonActors(CodeInputWork *work);
+void CodeInputDisplay_SetCursorVisible(CodeInputWork *work, int cursor, BOOL visible);
+void CodeInputDisplay_SetCodeCursor(CodeInputWork *work, int digit);
+void CodeInputDisplay_SetKeyCursor(CodeInputWork *work, int key);
+void CodeInputDisplay_SetCursorOnKey(CodeInputWork *work, int key, int cursor);
+void CodeInputDisplay_UpdateCursors(CodeInputWork *work);
+void CodeInputDisplay_UpdateButtons(CodeInputWork *work);
 // The animation of a digit's actor
 int CodeInputDisplay_GetCodeSequence(int state, int size);
-void CodeInputDisplay_SetCodeSizes(CodeInputWork *wk);
+void CodeInputDisplay_SetCodeSizes(CodeInputWork *work);
 // Puts the digits and bars where the focus has them, at once or by starting their movement
-void CodeInputDisplay_SetCodePositions(CodeInputWork *wk, BOOL move);
-void CodeInputDisplay_UpdateCodeRects(CodeInputWork *wk);
-void CodeInputDisplay_InitBmpOam(CodeInputWork *wk);
-void CodeInputDisplay_AddButtonTexts(CodeInputWork *wk);
+void CodeInputDisplay_SetCodePositions(CodeInputWork *work, BOOL move);
+void CodeInputDisplay_UpdateCodeRects(CodeInputWork *work);
+void CodeInputDisplay_InitBmpOam(CodeInputWork *work);
+void CodeInputDisplay_AddButtonTexts(CodeInputWork *work);
 void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
                                           Font *font, int number);
 void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number);

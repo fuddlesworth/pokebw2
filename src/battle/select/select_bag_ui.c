@@ -167,72 +167,72 @@ static const CursorMoveCallbacks *const sBattleBagPageCursorCallbacks[BATTLE_BAG
     &sBattleBagUseCursorCallbacks,
 };
 
-void BattleBagUi_CreateCursor(BBagWork *work, u8 page, int pos) {
-    work->cursorMove = CursorMove_Create(sBattleBagPageCursorData[page], sBattleBagPageCursorCallbacks[page], work,
-                                         work->cursorVisible, pos, work->param->heapId);
-    CursorMove_SetHideOnTouch(work->cursorMove);
-    CursorMove_SetBOnlyShowsCursor(work->cursorMove);
-    BattleBagUi_PutCursor(work, pos);
+void BattleBagUi_CreateCursor(BBagWork *data, u8 page, int pos) {
+    data->cursorMove = CursorMove_Create(sBattleBagPageCursorData[page], sBattleBagPageCursorCallbacks[page], data,
+                                         data->cursorVisible, pos, data->param->heapId);
+    CursorMove_SetHideOnTouch(data->cursorMove);
+    CursorMove_SetBOnlyShowsCursor(data->cursorMove);
+    BattleBagUi_PutCursor(data, pos);
 }
 
-void BattleBagUi_DeleteCursor(BBagWork *work) {
-    CursorMove_Delete(work->cursorMove);
+void BattleBagUi_DeleteCursor(BBagWork *data) {
+    CursorMove_Delete(data->cursorMove);
 }
 
-void BattleBagUi_ChangeCursorPage(BBagWork *work, u8 page, int pos) {
-    if (work->cursorVisible == FALSE) {
+void BattleBagUi_ChangeCursorPage(BBagWork *data, u8 page, int pos) {
+    if (data->cursorVisible == FALSE) {
         pos = 0;
     } else {
         switch (page) {
         case BATTLE_BAG_PAGE_POCKETS:
-            pos = work->pocket;
+            pos = data->pocket;
             break;
         case BATTLE_BAG_PAGE_ITEMS:
-            pos = work->param->rows[work->pocket];
+            pos = data->param->rows[data->pocket];
             break;
         case BATTLE_BAG_PAGE_USE:
             pos = 0;
             break;
         }
     }
-    BattleBagUi_DeleteCursor(work);
-    BattleBagUi_CreateCursor(work, page, pos);
+    BattleBagUi_DeleteCursor(data);
+    BattleBagUi_CreateCursor(data, page, pos);
 }
 
-static void BattleBagUi_SetCursorVisible(BBagWork *work, BOOL visible) {
-    work->cursorVisible = visible;
-    BattleAppCursor_SetVisible(work->cursor, visible);
+static void BattleBagUi_SetCursorVisible(BBagWork *data, BOOL visible) {
+    data->cursorVisible = visible;
+    BattleAppCursor_SetVisible(data->cursor, visible);
 }
 
-static void BattleBagUi_PutCursor(BBagWork *work, int pos) {
-    BattleAppCursor_SetPosition(work->cursor, CursorMove_GetData(work->cursorMove, pos));
+static void BattleBagUi_PutCursor(BBagWork *data, int pos) {
+    BattleAppCursor_SetPosition(data->cursor, CursorMove_GetData(data->cursorMove, pos));
 }
 
-static void BattleBagUi_CallbackCursorOn(void *work, int pos, int previousPosition) {
-    BattleBagUi_PutCursor(work, pos);
-    BattleBagUi_SetCursorVisible(work, TRUE);
+static void BattleBagUi_CallbackCursorOn(void *data, int pos, int previousPosition) {
+    BattleBagUi_PutCursor(data, pos);
+    BattleBagUi_SetCursorVisible(data, TRUE);
 }
 
-static void BattleBagUi_CallbackCursorOff(void *work, int pos, int previousPosition) {
-    BattleBagUi_SetCursorVisible(work, FALSE);
+static void BattleBagUi_CallbackCursorOff(void *data, int pos, int previousPosition) {
+    BattleBagUi_SetCursorVisible(data, FALSE);
 }
 
-static void BattleBagUi_CallbackTouch(void *work, int pos, int previousPosition) {
-    BattleBagUi_SetCursorVisible(work, FALSE);
+static void BattleBagUi_CallbackTouch(void *data, int pos, int previousPosition) {
+    BattleBagUi_SetCursorVisible(data, FALSE);
 }
 
-static void BattleBagUi_CallbackMove(void *work, int pos, int previousPosition) {
-    BattleBagUi_PutCursor(work, pos);
+static void BattleBagUi_CallbackMove(void *data, int pos, int previousPosition) {
+    BattleBagUi_PutCursor(data, pos);
 }
 
 // On the items page, the cursor shown on a page arrow goes to the first item
-static void BattleBagUi_CallbackItemsCursorOn(void *wk, int pos, int previousPosition) {
-    BBagWork *work = wk;
+static void BattleBagUi_CallbackItemsCursorOn(void *work, int pos, int previousPosition) {
+    BBagWork *data = work;
 
     if (pos == BATTLE_BAG_UI_ITEM_PREVIOUS_PAGE || pos == BATTLE_BAG_UI_ITEM_NEXT_PAGE) {
-        CursorMove_SetPosition(work->cursorMove, 0);
+        CursorMove_SetPosition(data->cursorMove, 0);
         pos = 0;
     }
-    BattleBagUi_PutCursor(work, pos);
-    BattleBagUi_SetCursorVisible(work, TRUE);
+    BattleBagUi_PutCursor(data, pos);
+    BattleBagUi_SetCursorVisible(data, TRUE);
 }

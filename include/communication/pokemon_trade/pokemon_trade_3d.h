@@ -41,20 +41,20 @@ void PokemonTrade3D_SetupParticleSystemsLow(PokemonTrade3DWork *work);
 void PokemonTrade3D_SetupParticleSystemsHigh(PokemonTrade3DWork *work);
 void PokemonTrade3D_ExitParticleManager(PokemonTrade3DWork *work, int count);
 void PokemonTrade3D_InitTradeParticleSet(PokemonTrade3DWork *work);
-void PokemonTrade3D_Init3DScene(PokemonTradeWork *wk);
-void PokemonTrade3D_Update3DScene(PokemonTradeWork *wk);
-void PokemonTrade3D_Delete3DScene(PokemonTradeWork *wk);
-void PokemonTrade3D_UploadCubeTextures(PokemonTradeWork *wk);
-void PokemonTrade3D_AddUnitAndInit(PokemonTradeWork *wk, int sceneId);
-void PokemonTrade3D_RemoveCurrentUnit(PokemonTradeWork *wk);
+void PokemonTrade3D_Init3DScene(PokemonTradeWork *work);
+void PokemonTrade3D_Update3DScene(PokemonTradeWork *work);
+void PokemonTrade3D_Delete3DScene(PokemonTradeWork *work);
+void PokemonTrade3D_UploadCubeTextures(PokemonTradeWork *work);
+void PokemonTrade3D_AddUnitAndInit(PokemonTradeWork *work, int sceneId);
+void PokemonTrade3D_RemoveCurrentUnit(PokemonTradeWork *work);
 // Adds the sprite of a Pokémon on a side, facing front or back, mirrored if asked and the species allows it
-void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm, BOOL mirror);
+void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *work, int side, BOOL front, PartyPkm *pkm, BOOL mirror);
 // The same, but always facing front if asked
-void PokemonTrade3D_AddPokemonMultiCellSpriteFlipped(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm,
+void PokemonTrade3D_AddPokemonMultiCellSpriteFlipped(PokemonTradeWork *work, int side, BOOL front, PartyPkm *pkm,
                                                      BOOL mirror, BOOL alwaysFront);
-void PokemonTrade3D_AddPokemonMultiCellSpritePlain(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm,
+void PokemonTrade3D_AddPokemonMultiCellSpritePlain(PokemonTradeWork *work, int side, BOOL front, PartyPkm *pkm,
                                                    BOOL mirror);
-void PokemonTrade3D_DeleteMultiCellSpriteSlot(PokemonTradeWork *wk, int side);
-void PokemonTrade3D_FadeTexturePalette(PokemonTradeWork *wk);
+void PokemonTrade3D_DeleteMultiCellSpriteSlot(PokemonTradeWork *work, int side);
+void PokemonTrade3D_FadeTexturePalette(PokemonTradeWork *work);
 
 #endif // POKEBW2_COMMUNICATION_POKEMON_TRADE_POKEMON_TRADE_3D_H

@@ -137,40 +137,40 @@ static BOOL EggDemo_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EggDemo_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EggDemo_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static void EggDemo_VBlank(TCB *tcb, void *data);
-static void EggDemo_InitGraphics(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FreeGraphics(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_InitBG(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FreeBG(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_InitActors(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FreeActors(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_StartActors(EggDemoParam *param, EggDemoWork *wk);
-static BOOL EggDemo_AreActorsDone(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_InitBGM(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FreeBGM(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_UpdateBGM(EggDemoParam *param, EggDemoWork *wk);
-static BOOL EggDemo_IsBGMFadingOut(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_PlayBGM(EggDemoParam *param, EggDemoWork *wk);
-static BOOL EggDemo_IsBGMPlaying(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_PlayTrade(EggDemoParam *param, EggDemoWork *wk);
-static BOOL EggDemo_IsTradePlaying(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_PushBGM(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_PopBGM(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_PlayFanfare(EggDemoParam *param, EggDemoWork *wk);
-static BOOL EggDemo_IsFanfarePlaying(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FadeOutBGM(EggDemoParam *param, EggDemoWork *wk);
-static BOOL EggDemo_IsBGMFadingOutEnd(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_RestoreBGM(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_InitMessage(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FreeMessage(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_UpdateMessage(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_Print(EggDemoParam *param, EggDemoWork *wk, u32 messageId);
-static BOOL EggDemo_IsPrintDone(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_InitDialog(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_FreeDialog(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_UpdateDialog(EggDemoParam *param, EggDemoWork *wk);
-static void EggDemo_OpenDialog(EggDemoParam *param, EggDemoWork *wk);
-static u32 EggDemo_GetAnswer(EggDemoParam *param, EggDemoWork *wk);
+static void EggDemo_InitGraphics(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FreeGraphics(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_InitBG(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FreeBG(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_InitActors(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FreeActors(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_StartActors(EggDemoParam *param, EggDemoWork *work);
+static BOOL EggDemo_AreActorsDone(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_InitBGM(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FreeBGM(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_UpdateBGM(EggDemoParam *param, EggDemoWork *work);
+static BOOL EggDemo_IsBGMFadingOut(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_PlayBGM(EggDemoParam *param, EggDemoWork *work);
+static BOOL EggDemo_IsBGMPlaying(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_PlayTrade(EggDemoParam *param, EggDemoWork *work);
+static BOOL EggDemo_IsTradePlaying(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_PushBGM(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_PopBGM(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_PlayFanfare(EggDemoParam *param, EggDemoWork *work);
+static BOOL EggDemo_IsFanfarePlaying(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FadeOutBGM(EggDemoParam *param, EggDemoWork *work);
+static BOOL EggDemo_IsBGMFadingOutEnd(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_RestoreBGM(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_InitMessage(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FreeMessage(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_UpdateMessage(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_Print(EggDemoParam *param, EggDemoWork *work, u32 messageId);
+static BOOL EggDemo_IsPrintDone(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_InitDialog(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_FreeDialog(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_UpdateDialog(EggDemoParam *param, EggDemoWork *work);
+static void EggDemo_OpenDialog(EggDemoParam *param, EggDemoWork *work);
+static u32 EggDemo_GetAnswer(EggDemoParam *param, EggDemoWork *work);
 
 const GameProcFunctions EGG_DEMO_PROC_FUNCTIONS = { EggDemo_Init, EggDemo_Main, EggDemo_Exit };
 
@@ -179,42 +179,42 @@ static const CellActorSetup sActorSetups[ACTOR_COUNT] = {
     { 128, 96, 3, 0, 1 }, { 128, 96, 4, 0, 1 }, { 128, 96, 5, 0, 1 },
 };
 
-static BOOL EggDemo_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    EggDemoWork *wk;
+static BOOL EggDemo_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    EggDemoWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_EGG_DEMO, 0x50000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(EggDemoWork), HEAPID_EGG_DEMO);
-    MI_CpuFill8(wk, 0, sizeof(EggDemoWork));
-    wk->heapId = HEAPID_EGG_DEMO;
-    wk->state = EGG_DEMO_WAIT;
-    wk->wait = 5;
-    wk->bgm = BGM_IDLE;
-    wk->unk1C = 0;
-    wk->dialogState = DIALOG_CLOSED;
-    EggDemo_InitGraphics(param, wk);
-    EggDemo_InitBGM(param, wk);
+    work = GFL_ProcInitSubsystem(proc, sizeof(EggDemoWork), HEAPID_EGG_DEMO);
+    MI_CpuFill8(work, 0, sizeof(EggDemoWork));
+    work->heapId = HEAPID_EGG_DEMO;
+    work->state = EGG_DEMO_WAIT;
+    work->wait = 5;
+    work->bgm = BGM_IDLE;
+    work->unk1C = 0;
+    work->dialogState = DIALOG_CLOSED;
+    EggDemo_InitGraphics(param, work);
+    EggDemo_InitBGM(param, work);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, 0);
-    wk->procManager = CreateGameProcManager(wk->heapId);
-    GFL_NetSetIconScreen(0, wk->heapId);
+    work->procManager = CreateGameProcManager(work->heapId);
+    GFL_NetSetIconScreen(0, work->heapId);
     return TRUE;
 }
 
-static BOOL EggDemo_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    EggDemoWork *wk = work;
+static BOOL EggDemo_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    EggDemoWork *work = data;
 
-    FreeGameProcManager(wk->procManager);
-    EggDemo_FreeBGM(param, wk);
-    if (wk->state != EGG_DEMO_END_NAMED) {
-        EggDemo_FreeGraphics(param, wk);
+    FreeGameProcManager(work->procManager);
+    EggDemo_FreeBGM(param, work);
+    if (work->state != EGG_DEMO_END_NAMED) {
+        EggDemo_FreeGraphics(param, work);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_EGG_DEMO);
     return TRUE;
 }
 
-static BOOL EggDemo_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL EggDemo_Main(GameProc *proc, u32 *state, void *param, void *data) {
     EggDemoParam *demoParam = param;
-    EggDemoWork *wk = work;
+    EggDemoWork *work = data;
     PlayerState *playerState;
     PlayerInfo *playerInfo;
     PokeDexSave *pokedex;
@@ -225,101 +225,101 @@ static BOOL EggDemo_Main(GameProc *proc, u32 *state, void *param, void *work) {
     u32 answer;
 
     GCTX_HIDGetPressedKeys();
-    procRunning = GFL_ProcManagerUpdate(wk->procManager);
+    procRunning = GFL_ProcManagerUpdate(work->procManager);
     if (procRunning == TRUE) {
         return FALSE;
     }
-    switch (wk->state) {
+    switch (work->state) {
     case EGG_DEMO_WAIT:
-        if (wk->wait == 0) {
-            wk->state = EGG_DEMO_FADE_IN;
+        if (work->wait == 0) {
+            work->state = EGG_DEMO_FADE_IN;
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, -16);
         } else {
-            wk->wait--;
+            work->wait--;
         }
         break;
     case EGG_DEMO_FADE_IN:
         if (GFL_FadeIsRunning() == FALSE) {
-            wk->state = EGG_DEMO_WAIT_ACTORS;
-            EggDemo_StartActors(param, wk);
+            work->state = EGG_DEMO_WAIT_ACTORS;
+            EggDemo_StartActors(param, work);
         }
         break;
     case EGG_DEMO_WAIT_ACTORS:
-        if (EggDemo_IsBGMFadingOut(param, wk) == FALSE && EggDemo_AreActorsDone(param, wk)) {
-            wk->state = EGG_DEMO_WAIT_BGM;
-            EggDemo_PlayBGM(param, wk);
+        if (EggDemo_IsBGMFadingOut(param, work) == FALSE && EggDemo_AreActorsDone(param, work)) {
+            work->state = EGG_DEMO_WAIT_BGM;
+            EggDemo_PlayBGM(param, work);
         }
         break;
     case EGG_DEMO_WAIT_BGM:
-        if (EggDemo_IsBGMPlaying(param, wk) == FALSE) {
-            wk->state = EGG_DEMO_WAIT_TRADE;
-            EggDemo_PlayTrade(param, wk);
+        if (EggDemo_IsBGMPlaying(param, work) == FALSE) {
+            work->state = EGG_DEMO_WAIT_TRADE;
+            EggDemo_PlayTrade(param, work);
         }
         break;
     case EGG_DEMO_WAIT_TRADE:
-        if (EggDemo_IsTradePlaying(param, wk)) {
-            wk->state = EGG_DEMO_HATCH;
-            EggDemoView_Start(wk->view);
+        if (EggDemo_IsTradePlaying(param, work)) {
+            work->state = EGG_DEMO_HATCH;
+            EggDemoView_Start(work->view);
         }
         break;
     case EGG_DEMO_HATCH:
-        if (EggDemoView_IsHatched(wk->view)) {
-            wk->state = EGG_DEMO_HATCHED;
-            EggDemo_PushBGM(param, wk);
+        if (EggDemoView_IsHatched(work->view)) {
+            work->state = EGG_DEMO_HATCHED;
+            EggDemo_PushBGM(param, work);
         }
         break;
     case EGG_DEMO_HATCHED:
-        wk->state = EGG_DEMO_WAIT_WHITE;
+        work->state = EGG_DEMO_WAIT_WHITE;
         playerState = GameData_GetPlayerState(demoParam->gameData);
         playerInfo = GetGameDataPlayerInfo(demoParam->gameData);
-        hatchEgg(demoParam->pkm, playerInfo, ZoneData_GetPlaceNameID(PlayerState_GetZoneID(playerState)), wk->heapId);
+        hatchEgg(demoParam->pkm, playerInfo, ZoneData_GetPlaceNameID(PlayerState_GetZoneID(playerState)), work->heapId);
         pokedex = GameData_GetPokedex(demoParam->gameData);
         PokemonDex_RegistPkm(pokedex, demoParam->pkm);
         addPkmToDex(pokedex, demoParam->pkm);
-        EggDemoView_ShowPokemon(wk->view, demoParam->pkm);
+        EggDemoView_ShowPokemon(work->view, demoParam->pkm);
         break;
     case EGG_DEMO_WAIT_WHITE:
-        if (EggDemoView_IsWhite(wk->view)) {
-            wk->state = EGG_DEMO_REVEAL;
-            EggDemoView_Reveal(wk->view);
+        if (EggDemoView_IsWhite(work->view)) {
+            work->state = EGG_DEMO_REVEAL;
+            EggDemoView_Reveal(work->view);
         }
         break;
     case EGG_DEMO_REVEAL:
-        if (EggDemoView_IsDone(wk->view)) {
-            wk->state = EGG_DEMO_SHOW_WINDOW;
-            EggDemo_ShowWindow(param, wk);
-            EggDemo_PlayFanfare(param, wk);
+        if (EggDemoView_IsDone(work->view)) {
+            work->state = EGG_DEMO_SHOW_WINDOW;
+            EggDemo_ShowWindow(param, work);
+            EggDemo_PlayFanfare(param, work);
         }
         break;
     case EGG_DEMO_SHOW_WINDOW:
-        wk->showBG1 = TRUE;
-        wk->state = EGG_DEMO_PRINT_HATCHED;
+        work->showBG1 = TRUE;
+        work->state = EGG_DEMO_PRINT_HATCHED;
         break;
     case EGG_DEMO_PRINT_HATCHED:
-        EggDemo_Print(param, wk, 1);
-        wk->state = EGG_DEMO_WAIT_HATCHED;
+        EggDemo_Print(param, work, 1);
+        work->state = EGG_DEMO_WAIT_HATCHED;
         break;
     case EGG_DEMO_WAIT_HATCHED:
-        if (EggDemo_IsPrintDone(param, wk) && EggDemo_IsFanfarePlaying(param, wk) == FALSE) {
-            wk->state = EGG_DEMO_WAIT_QUESTION;
-            EggDemo_Print(param, wk, 2);
+        if (EggDemo_IsPrintDone(param, work) && EggDemo_IsFanfarePlaying(param, work) == FALSE) {
+            work->state = EGG_DEMO_WAIT_QUESTION;
+            EggDemo_Print(param, work, 2);
         }
         break;
     case EGG_DEMO_WAIT_QUESTION:
-        if (EggDemo_IsPrintDone(param, wk)) {
-            wk->state = EGG_DEMO_WAIT_ANSWER;
-            EggDemo_OpenDialog(param, wk);
+        if (EggDemo_IsPrintDone(param, work)) {
+            work->state = EGG_DEMO_WAIT_ANSWER;
+            EggDemo_OpenDialog(param, work);
         }
         break;
     case EGG_DEMO_WAIT_ANSWER:
-        answer = EggDemo_GetAnswer(param, wk);
+        answer = EggDemo_GetAnswer(param, work);
         if (answer == ANSWER_NUMBER) {
-            wk->state = EGG_DEMO_WAIT_BGM_END;
+            work->state = EGG_DEMO_WAIT_BGM_END;
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 2);
-            EggDemo_FadeOutBGM(param, wk);
+            EggDemo_FadeOutBGM(param, work);
             GCTX_HIDSetUsingTouch(0);
         } else if (answer == ANSWER_YES) {
-            wk->state = EGG_DEMO_WAIT_FADE_NAME;
+            work->state = EGG_DEMO_WAIT_FADE_NAME;
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
             GCTX_HIDSetUsingTouch(0);
         }
@@ -327,92 +327,92 @@ static BOOL EggDemo_Main(GameProc *proc, u32 *state, void *param, void *work) {
     case EGG_DEMO_WAIT_FADE_NAME:
         if (GFL_FadeIsRunning() == FALSE) {
             gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(demoParam->gameData));
-            EggDemo_FreeGraphics(param, wk);
-            wk->state = EGG_DEMO_NAME_ENTRY;
-            wk->nameEntryParam = setupPokemonNameEntry(wk->heapId, demoParam->pkm, 10, 0, gameInfo);
-            QueueGameProc(wk->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, wk->nameEntryParam);
+            EggDemo_FreeGraphics(param, work);
+            work->state = EGG_DEMO_NAME_ENTRY;
+            work->nameEntryParam = setupPokemonNameEntry(work->heapId, demoParam->pkm, 10, 0, gameInfo);
+            QueueGameProc(work->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, work->nameEntryParam);
         }
         break;
     case EGG_DEMO_NAME_ENTRY:
         if (procRunning != TRUE) {
-            if (NameEntryParam_IsCanceled(wk->nameEntryParam) == FALSE) {
-                name = GFL_StringBufCreate(32, wk->heapId);
-                oldName = GFL_StringBufCreate(32, wk->heapId);
-                NameEntryParam_GetName(wk->nameEntryParam, name);
+            if (NameEntryParam_IsCanceled(work->nameEntryParam) == FALSE) {
+                name = GFL_StringBufCreate(32, work->heapId);
+                oldName = GFL_StringBufCreate(32, work->heapId);
+                NameEntryParam_GetName(work->nameEntryParam, name);
                 PokemonParty_GetParam(demoParam->pkm, PKM_PARAM_NICKNAME, oldName);
                 PokemonParty_SetParam(demoParam->pkm, PKM_PARAM_NICKNAME, (u32)name);
-                if (NameEntryParam_CompareName(wk->nameEntryParam, oldName) == FALSE) {
+                if (NameEntryParam_CompareName(work->nameEntryParam, oldName) == FALSE) {
                     RecordAddOne(GameData_GetRecords(demoParam->gameData), RECORD_NICKNAMES);
                 }
                 GFL_StringBufFree(oldName);
                 GFL_StringBufFree(name);
             }
-            NameEntryParam_Free(wk->nameEntryParam);
-            wk->state = EGG_DEMO_WAIT_BGM_NAMED;
-            EggDemo_FadeOutBGM(param, wk);
+            NameEntryParam_Free(work->nameEntryParam);
+            work->state = EGG_DEMO_WAIT_BGM_NAMED;
+            EggDemo_FadeOutBGM(param, work);
             break;
         }
         return FALSE;
     case EGG_DEMO_WAIT_BGM_NAMED:
-        if (EggDemo_IsBGMFadingOutEnd(param, wk) == FALSE) {
-            wk->state = EGG_DEMO_END_NAMED;
-            EggDemo_RestoreBGM(param, wk);
+        if (EggDemo_IsBGMFadingOutEnd(param, work) == FALSE) {
+            work->state = EGG_DEMO_END_NAMED;
+            EggDemo_RestoreBGM(param, work);
             return TRUE;
         }
         break;
     case EGG_DEMO_END_NAMED:
         break;
     case EGG_DEMO_WAIT_BGM_END:
-        if (EggDemo_IsBGMFadingOutEnd(param, wk) == FALSE) {
-            wk->state = EGG_DEMO_WAIT_FADE_END;
-            EggDemo_RestoreBGM(param, wk);
+        if (EggDemo_IsBGMFadingOutEnd(param, work) == FALSE) {
+            work->state = EGG_DEMO_WAIT_FADE_END;
+            EggDemo_RestoreBGM(param, work);
         }
         break;
     case EGG_DEMO_WAIT_FADE_END:
         if (GFL_FadeIsRunning() == FALSE) {
-            wk->state = EGG_DEMO_END;
+            work->state = EGG_DEMO_END;
             return TRUE;
         }
         break;
     }
-    EggDemo_UpdateBGM(param, wk);
-    if (wk->state != EGG_DEMO_NAME_ENTRY && wk->state != EGG_DEMO_WAIT_BGM_NAMED && wk->state != EGG_DEMO_END_NAMED &&
-        wk->state != EGG_DEMO_END) {
-        EggDemo_UpdateMessage(param, wk);
-        EggDemo_UpdateDialog(param, wk);
-        EggDemoView_Update(wk->view);
-        PrintQueue_Main(wk->printQueue);
-        EggDemoGraphic_Update(wk->graphic);
-        EggDemoGraphic_Begin3D(wk->graphic);
-        EggDemoView_Draw(wk->view);
-        EggDemoGraphic_End3D(wk->graphic);
+    EggDemo_UpdateBGM(param, work);
+    if (work->state != EGG_DEMO_NAME_ENTRY && work->state != EGG_DEMO_WAIT_BGM_NAMED &&
+        work->state != EGG_DEMO_END_NAMED && work->state != EGG_DEMO_END) {
+        EggDemo_UpdateMessage(param, work);
+        EggDemo_UpdateDialog(param, work);
+        EggDemoView_Update(work->view);
+        PrintQueue_Main(work->printQueue);
+        EggDemoGraphic_Update(work->graphic);
+        EggDemoGraphic_Begin3D(work->graphic);
+        EggDemoView_Draw(work->view);
+        EggDemoGraphic_End3D(work->graphic);
     }
     return FALSE;
 }
 
 static void EggDemo_VBlank(TCB *tcb, void *data) {
-    EggDemoWork *wk = data;
+    EggDemoWork *work = data;
 
-    if (wk->showBG1) {
+    if (work->showBG1) {
         GFL_BGSystemSetBGEnabled(1, TRUE);
-        wk->showBG1 = FALSE;
+        work->showBG1 = FALSE;
     }
 }
 
-static void EggDemo_InitGraphics(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_InitGraphics(EggDemoParam *param, EggDemoWork *work) {
     u8 i;
 
     for (i = 0; i <= 7; i++) {
         GFL_BGSystemSetBGEnabled(i, FALSE);
     }
-    wk->graphic = EggDemoGraphic_Create(1, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->vblankTask = GFL_VBlankTCBAdd(EggDemo_VBlank, wk, 1);
-    EggDemo_InitBG(param, wk);
-    EggDemo_InitActors(param, wk);
-    EggDemo_InitMessage(param, wk);
-    EggDemo_InitDialog(param, wk);
+    work->graphic = EggDemoGraphic_Create(1, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    work->vblankTask = GFL_VBlankTCBAdd(EggDemo_VBlank, work, 1);
+    EggDemo_InitBG(param, work);
+    EggDemo_InitActors(param, work);
+    EggDemo_InitMessage(param, work);
+    EggDemo_InitDialog(param, work);
     GFL_BGSystemSetBGPriority(0, 2);
     GFL_BGSystemSetBGPriority(2, 1);
     GFL_BGSystemSetBGPriority(1, 0);
@@ -426,76 +426,76 @@ static void EggDemo_InitGraphics(EggDemoParam *param, EggDemoWork *wk) {
                        0, 0);
     GFL_BGSystemResetStdPalette(0, GX_RGB(16, 16, 16));
     GFL_BGSystemResetStdPalette(4, GX_RGB(0, 0, 0));
-    wk->view = EggDemoView_Create(wk->heapId, param->pkm);
+    work->view = EggDemoView_Create(work->heapId, param->pkm);
 }
 
-static void EggDemo_FreeGraphics(EggDemoParam *param, EggDemoWork *wk) {
-    EggDemoView_Free(wk->view);
-    EggDemo_FreeDialog(param, wk);
-    EggDemo_FreeMessage(param, wk);
-    EggDemo_FreeActors(param, wk);
-    EggDemo_FreeBG(param, wk);
-    GFL_TCBRemove(wk->vblankTask);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    EggDemoGraphic_Free(wk->graphic);
+static void EggDemo_FreeGraphics(EggDemoParam *param, EggDemoWork *work) {
+    EggDemoView_Free(work->view);
+    EggDemo_FreeDialog(param, work);
+    EggDemo_FreeMessage(param, work);
+    EggDemo_FreeActors(param, work);
+    EggDemo_FreeBG(param, work);
+    GFL_TCBRemove(work->vblankTask);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    EggDemoGraphic_Free(work->graphic);
 }
 
-static void EggDemo_InitBG(EggDemoParam *param, EggDemoWork *wk) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_EGG_DEMO, wk->heapId);
+static void EggDemo_InitBG(EggDemoParam *param, EggDemoWork *work) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_EGG_DEMO, work->heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 3, 0, 0, 0x20, wk->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, wk->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, wk->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 3, 0, 0, 0x20, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, 2, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, 2, 0, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(2);
 }
 
-static void EggDemo_FreeBG(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_FreeBG(EggDemoParam *param, EggDemoWork *work) {
 }
 
-static void EggDemo_InitActors(EggDemoParam *param, EggDemoWork *wk) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_EGG_DEMO, wk->heapId);
+static void EggDemo_InitActors(EggDemoParam *param, EggDemoWork *work) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_EGG_DEMO, work->heapId);
     u8 i;
 
-    wk->palette = CellActorSystem_LoadPlttRange(arc, 3, 0, 0, 0, 1, wk->heapId);
-    wk->chars = CellActorSystem_LoadChars(arc, 2, 0, 0, wk->heapId);
-    wk->cellAnims = CellActorSystem_LoadCellAnims(arc, 1, 0, wk->heapId);
+    work->palette = CellActorSystem_LoadPlttRange(arc, 3, 0, 0, 0, 1, work->heapId);
+    work->chars = CellActorSystem_LoadChars(arc, 2, 0, 0, work->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(arc, 1, 0, work->heapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        wk->actors[i] = CellActor_Create(EggDemoGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
-                                         wk->cellAnims, &sActorSetups[i], 0, wk->heapId);
-        CellActor_SetAutoAnim(wk->actors[i], FALSE);
+        work->actors[i] = CellActor_Create(EggDemoGraphic_GetCellActorUnit(work->graphic), work->chars, work->palette,
+                                           work->cellAnims, &sActorSetups[i], 0, work->heapId);
+        CellActor_SetAutoAnim(work->actors[i], FALSE);
     }
 }
 
-static void EggDemo_FreeActors(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_FreeActors(EggDemoParam *param, EggDemoWork *work) {
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        CellActor_Delete(wk->actors[i]);
+        CellActor_Delete(work->actors[i]);
     }
-    CellActorSystem_FreeCellAnims(wk->cellAnims);
-    CellActorSystem_FreeChars(wk->chars);
-    CellActorSystem_FreePltt(wk->palette);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreePltt(work->palette);
 }
 
-static void EggDemo_StartActors(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_StartActors(EggDemoParam *param, EggDemoWork *work) {
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        CellActor_SetAnimFrame(wk->actors[i], 0);
-        CellActor_SetAutoAnim(wk->actors[i], TRUE);
+        CellActor_SetAnimFrame(work->actors[i], 0);
+        CellActor_SetAutoAnim(work->actors[i], TRUE);
     }
 }
 
-static BOOL EggDemo_AreActorsDone(EggDemoParam *param, EggDemoWork *wk) {
+static BOOL EggDemo_AreActorsDone(EggDemoParam *param, EggDemoWork *work) {
     BOOL done = TRUE;
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if (CellActor_IsAnimActive(wk->actors[i])) {
+        if (CellActor_IsAnimActive(work->actors[i])) {
             done = FALSE;
             break;
         }
@@ -504,195 +504,195 @@ static BOOL EggDemo_AreActorsDone(EggDemoParam *param, EggDemoWork *wk) {
 }
 
 // Fades out the field's music, to push it once it is quiet
-static void EggDemo_InitBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_InitBGM(EggDemoParam *param, EggDemoWork *work) {
     GFL_SoundBGMFadeOut(30);
-    wk->bgm = BGM_FADE_OUT;
+    work->bgm = BGM_FADE_OUT;
 }
 
-static void EggDemo_FreeBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_FreeBGM(EggDemoParam *param, EggDemoWork *work) {
 }
 
-static void EggDemo_UpdateBGM(EggDemoParam *param, EggDemoWork *wk) {
-    switch (wk->bgm) {
+static void EggDemo_UpdateBGM(EggDemoParam *param, EggDemoWork *work) {
+    switch (work->bgm) {
     case BGM_FADE_OUT:
         if (GFL_SoundBGMIsFading() == FALSE) {
             GFL_SoundBGMSetPaused(TRUE);
             GFL_SoundBGMPush();
-            wk->bgm = BGM_IDLE;
+            work->bgm = BGM_IDLE;
         }
         break;
     case BGM_PLAY:
         if (GFL_SoundBGMIsPlaying() == FALSE) {
-            wk->bgm = BGM_IDLE;
+            work->bgm = BGM_IDLE;
         }
         break;
     case BGM_LOAD_TRADE:
-        if (GFL_SoundBGMLoadStep(SEQ_BGM_KOUKAN, &wk->bgmStep, FALSE)) {
-            wk->bgm = BGM_TRADE;
+        if (GFL_SoundBGMLoadStep(SEQ_BGM_KOUKAN, &work->bgmStep, FALSE)) {
+            work->bgm = BGM_TRADE;
         }
         break;
     case BGM_LOAD_FANFARE:
-        if (GFL_SoundBGMLoadStep(SEQ_ME_SHINKAOME, &wk->bgmStep, FALSE)) {
-            wk->bgm = BGM_FANFARE;
+        if (GFL_SoundBGMLoadStep(SEQ_ME_SHINKAOME, &work->bgmStep, FALSE)) {
+            work->bgm = BGM_FANFARE;
         }
         break;
     case BGM_FANFARE:
         if (GFL_SoundBGMIsPlaying() == FALSE) {
-            EggDemo_PopBGM(param, wk);
-            wk->bgm = BGM_TRADE;
+            EggDemo_PopBGM(param, work);
+            work->bgm = BGM_TRADE;
         }
         break;
     case BGM_FADE_OUT_END:
         if (GFL_SoundBGMIsFading() == FALSE) {
             GFL_SoundBGMStopImmediate();
-            wk->bgm = BGM_IDLE;
+            work->bgm = BGM_IDLE;
         }
         break;
     }
 }
 
-static BOOL EggDemo_IsBGMFadingOut(EggDemoParam *param, EggDemoWork *wk) {
-    return wk->bgm == BGM_FADE_OUT;
+static BOOL EggDemo_IsBGMFadingOut(EggDemoParam *param, EggDemoWork *work) {
+    return work->bgm == BGM_FADE_OUT;
 }
 
-static void EggDemo_PlayBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_PlayBGM(EggDemoParam *param, EggDemoWork *work) {
     GFL_SoundBGMPlay(SEQ_BGM_SHINKA, SND_CHANNEL_MASK_ALL);
-    wk->bgm = BGM_PLAY;
+    work->bgm = BGM_PLAY;
 }
 
-static BOOL EggDemo_IsBGMPlaying(EggDemoParam *param, EggDemoWork *wk) {
-    return wk->bgm == BGM_PLAY;
+static BOOL EggDemo_IsBGMPlaying(EggDemoParam *param, EggDemoWork *work) {
+    return work->bgm == BGM_PLAY;
 }
 
-static void EggDemo_PlayTrade(EggDemoParam *param, EggDemoWork *wk) {
-    wk->bgmStep = 0;
-    GFL_SoundBGMLoadStep(SEQ_BGM_KOUKAN, &wk->bgmStep, TRUE);
-    wk->bgm = BGM_LOAD_TRADE;
+static void EggDemo_PlayTrade(EggDemoParam *param, EggDemoWork *work) {
+    work->bgmStep = 0;
+    GFL_SoundBGMLoadStep(SEQ_BGM_KOUKAN, &work->bgmStep, TRUE);
+    work->bgm = BGM_LOAD_TRADE;
 }
 
-static BOOL EggDemo_IsTradePlaying(EggDemoParam *param, EggDemoWork *wk) {
-    return wk->bgm == BGM_TRADE;
+static BOOL EggDemo_IsTradePlaying(EggDemoParam *param, EggDemoWork *work) {
+    return work->bgm == BGM_TRADE;
 }
 
-static void EggDemo_PushBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_PushBGM(EggDemoParam *param, EggDemoWork *work) {
     GFL_SoundBGMSetPaused(TRUE);
     GFL_SoundBGMPush();
 }
 
-static void EggDemo_PopBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_PopBGM(EggDemoParam *param, EggDemoWork *work) {
     GFL_SoundBGMPop();
     GFL_SoundBGMSetPaused(FALSE);
     GFL_SoundBGMFadeIn(6);
 }
 
-static void EggDemo_PlayFanfare(EggDemoParam *param, EggDemoWork *wk) {
-    wk->bgmStep = 0;
-    GFL_SoundBGMLoadStep(SEQ_ME_SHINKAOME, &wk->bgmStep, TRUE);
-    wk->bgm = BGM_LOAD_FANFARE;
+static void EggDemo_PlayFanfare(EggDemoParam *param, EggDemoWork *work) {
+    work->bgmStep = 0;
+    GFL_SoundBGMLoadStep(SEQ_ME_SHINKAOME, &work->bgmStep, TRUE);
+    work->bgm = BGM_LOAD_FANFARE;
 }
 
-static BOOL EggDemo_IsFanfarePlaying(EggDemoParam *param, EggDemoWork *wk) {
-    return wk->bgm == BGM_LOAD_FANFARE || wk->bgm == BGM_FANFARE;
+static BOOL EggDemo_IsFanfarePlaying(EggDemoParam *param, EggDemoWork *work) {
+    return work->bgm == BGM_LOAD_FANFARE || work->bgm == BGM_FANFARE;
 }
 
-static void EggDemo_FadeOutBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_FadeOutBGM(EggDemoParam *param, EggDemoWork *work) {
     GFL_SoundBGMFadeOut(60);
-    wk->bgm = BGM_FADE_OUT_END;
+    work->bgm = BGM_FADE_OUT_END;
 }
 
-static BOOL EggDemo_IsBGMFadingOutEnd(EggDemoParam *param, EggDemoWork *wk) {
-    return wk->bgm == BGM_FADE_OUT_END;
+static BOOL EggDemo_IsBGMFadingOutEnd(EggDemoParam *param, EggDemoWork *work) {
+    return work->bgm == BGM_FADE_OUT_END;
 }
 
 // Brings back the field's music
-static void EggDemo_RestoreBGM(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_RestoreBGM(EggDemoParam *param, EggDemoWork *work) {
     GFL_SoundBGMPop();
     GFL_SoundBGMSetPaused(FALSE);
     GFL_SoundBGMFadeIn(60);
 }
 
-static void EggDemo_InitMessage(EggDemoParam *param, EggDemoWork *wk) {
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x20, 0x20, wk->heapId);
-    wk->blankWindow = BmpWindow_CreateDynamic(1, 0, 0, 1, 1, 1, 0);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->blankWindow), 0);
-    BmpWindow_FlushChar(wk->blankWindow);
-    wk->window = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 1, 0);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), 15);
-    BmpWindow_FlushChar(wk->window);
-    wk->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_2250, wk->heapId);
-    wk->tcbManager = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 1, 0);
+static void EggDemo_InitMessage(EggDemoParam *param, EggDemoWork *work) {
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x20, 0x20, work->heapId);
+    work->blankWindow = BmpWindow_CreateDynamic(1, 0, 0, 1, 1, 1, 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->blankWindow), 0);
+    BmpWindow_FlushChar(work->blankWindow);
+    work->window = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 1, 0);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
+    BmpWindow_FlushChar(work->window);
+    work->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_2250, work->heapId);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_BGSystemQueueScriptLoad(1);
-    wk->printStream = NULL;
-    wk->message = NULL;
-    wk->showBG1 = FALSE;
+    work->printStream = NULL;
+    work->message = NULL;
+    work->showBG1 = FALSE;
     GFL_BGSystemSetBGEnabled(1, FALSE);
 }
 
-static void EggDemo_FreeMessage(EggDemoParam *param, EggDemoWork *wk) {
-    if (wk->printStream != NULL) {
-        PrintStream_Delete(wk->printStream);
+static void EggDemo_FreeMessage(EggDemoParam *param, EggDemoWork *work) {
+    if (work->printStream != NULL) {
+        PrintStream_Delete(work->printStream);
     }
-    if (wk->message != NULL) {
-        GFL_StringBufFree(wk->message);
+    if (work->message != NULL) {
+        GFL_StringBufFree(work->message);
     }
-    GFL_TCBExManagerFree(wk->tcbManager);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(wk->frameChars), CHAR_SIZE(wk->frameChars));
-    BmpWindow_Free(wk->window);
-    BmpWindow_Free(wk->blankWindow);
+    GFL_TCBExManagerFree(work->tcbManager);
+    GFL_MessageDataFree(work->msgData);
+    GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
+    BmpWindow_Free(work->window);
+    BmpWindow_Free(work->blankWindow);
 }
 
-static void EggDemo_UpdateMessage(EggDemoParam *param, EggDemoWork *wk) {
-    GFL_TCBExManagerUpdate(wk->tcbManager);
+static void EggDemo_UpdateMessage(EggDemoParam *param, EggDemoWork *work) {
+    GFL_TCBExManagerUpdate(work->tcbManager);
 }
 
-static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_ShowWindow(EggDemoParam *param, EggDemoWork *work) {
     BmpWin *window;
 
-    BmpWindow_DrawFrame(wk->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(wk->frameChars), 2);
-    window = wk->window;
+    BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NOW, CHAR_POSITION(work->frameChars), 2);
+    window = work->window;
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
 }
 
 // Prints a message with the Pokémon's species name
-static void EggDemo_Print(EggDemoParam *param, EggDemoWork *wk, u32 messageId) {
+static void EggDemo_Print(EggDemoParam *param, EggDemoWork *work, u32 messageId) {
     StrBuf *format;
     WordSet *wordSet;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), 15);
-    if (wk->printStream != NULL) {
-        PrintStream_Delete(wk->printStream);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
+    if (work->printStream != NULL) {
+        PrintStream_Delete(work->printStream);
     }
-    if (wk->message != NULL) {
-        GFL_StringBufFree(wk->message);
+    if (work->message != NULL) {
+        GFL_StringBufFree(work->message);
     }
-    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, messageId);
-    wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
+    wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     setPartyPokemonSpeciesNameToStringBuffer(wordSet, 0, param->pkm);
-    wk->message = GFL_StringBufCreate(256, wk->heapId);
-    GFL_WordSetFormatStringBuffer(wordSet, wk->message, format);
+    work->message = GFL_StringBufCreate(256, work->heapId);
+    GFL_WordSetFormatStringBuffer(wordSet, work->message, format);
     GFL_WordSetSystemFree(wordSet);
     GFL_StringBufFree(format);
-    wk->printStream = PrintStream_Create(wk->window, 0, 0, wk->message, wk->font, TextSpeed_GetCurrentWait(),
-                                         wk->tcbManager, 2, wk->heapId, 15);
+    work->printStream = PrintStream_Create(work->window, 0, 0, work->message, work->font, TextSpeed_GetCurrentWait(),
+                                           work->tcbManager, 2, work->heapId, 15);
 }
 
-static BOOL EggDemo_IsPrintDone(EggDemoParam *param, EggDemoWork *wk) {
+static BOOL EggDemo_IsPrintDone(EggDemoParam *param, EggDemoWork *work) {
     BOOL done = FALSE;
 
-    switch (PrintStream_GetState(wk->printStream)) {
+    switch (PrintStream_GetState(work->printStream)) {
     case PRINT_STREAM_RUNNING:
         if ((GCTX_HIDGetHeldKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchHeld()) {
-            PrintStream_SkipWait(wk->printStream, 0);
+            PrintStream_SkipWait(work->printStream, 0);
         }
         break;
     case PRINT_STREAM_PAUSED:
         if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-            PrintStream_Continue(wk->printStream);
+            PrintStream_Continue(work->printStream);
         }
         break;
     case PRINT_STREAM_DONE:
@@ -703,43 +703,43 @@ static BOOL EggDemo_IsPrintDone(EggDemoParam *param, EggDemoWork *wk) {
 }
 
 // The yes/no dialog goes where some characters are free
-static void EggDemo_InitDialog(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_InitDialog(EggDemoParam *param, EggDemoWork *work) {
     u32 pos = GFL_BGSystemAllocChar(1, 0x500, 1);
 
     GFL_BGSystemFreeCharMemory(1, pos, 0x500);
-    wk->dialogSetup.bg = 1;
-    wk->dialogSetup.x = 24;
-    wk->dialogSetup.y = 13;
-    wk->dialogSetup.palette = 1;
-    wk->dialogSetup.frameChar = pos;
-    wk->answer = ANSWER_NONE;
+    work->dialogSetup.bg = 1;
+    work->dialogSetup.x = 24;
+    work->dialogSetup.y = 13;
+    work->dialogSetup.palette = 1;
+    work->dialogSetup.frameChar = pos;
+    work->answer = ANSWER_NONE;
 }
 
-static void EggDemo_FreeDialog(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_FreeDialog(EggDemoParam *param, EggDemoWork *work) {
 }
 
-static void EggDemo_UpdateDialog(EggDemoParam *param, EggDemoWork *wk) {
+static void EggDemo_UpdateDialog(EggDemoParam *param, EggDemoWork *work) {
     u32 result;
 
-    switch (wk->dialogState) {
+    switch (work->dialogState) {
     case DIALOG_CLOSED:
         break;
     case DIALOG_OPEN:
-        result = ConfirmDialog_Update(wk->dialog);
+        result = ConfirmDialog_Update(work->dialog);
         if (result != BMPMENU_NULL) {
-            wk->answer = result == CONFIRM_DIALOG_RESULT_YES ? ANSWER_YES : ANSWER_NUMBER;
-            wk->dialogState = DIALOG_ANSWERED;
+            work->answer = result == CONFIRM_DIALOG_RESULT_YES ? ANSWER_YES : ANSWER_NUMBER;
+            work->dialogState = DIALOG_ANSWERED;
         }
         break;
     }
 }
 
-static void EggDemo_OpenDialog(EggDemoParam *param, EggDemoWork *wk) {
-    wk->dialog = ShopUI_CreateConfirmDialog(&wk->dialogSetup, CHAR_POSITION(wk->frameChars), 2, 0, wk->heapId);
-    wk->answer = ANSWER_NONE;
-    wk->dialogState = DIALOG_OPEN;
+static void EggDemo_OpenDialog(EggDemoParam *param, EggDemoWork *work) {
+    work->dialog = ShopUI_CreateConfirmDialog(&work->dialogSetup, CHAR_POSITION(work->frameChars), 2, 0, work->heapId);
+    work->answer = ANSWER_NONE;
+    work->dialogState = DIALOG_OPEN;
 }
 
-static u32 EggDemo_GetAnswer(EggDemoParam *param, EggDemoWork *wk) {
-    return wk->answer;
+static u32 EggDemo_GetAnswer(EggDemoParam *param, EggDemoWork *work) {
+    return work->answer;
 }

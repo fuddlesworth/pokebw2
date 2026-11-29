@@ -144,11 +144,11 @@ void EventFieldFirst_SetupCity(GameSystem *gsys);
 GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void *data);
 void EventFieldContinue_SetupCity(GameSystem *gsys);
 GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, void *data);
-void EventMapChange_LoadSeasons(EventMapChange *wk);
-void EventMapChange_SetupWarpSequenceOut(EventMapChange *wk, GameEvent *parent);
-void EventMapChange_SetupWarpSequenceIn(EventMapChange *wk, GameEvent *parent);
+void EventMapChange_LoadSeasons(EventMapChange *work);
+void EventMapChange_SetupWarpSequenceOut(EventMapChange *work, GameEvent *parent);
+void EventMapChange_SetupWarpSequenceIn(EventMapChange *work, GameEvent *parent);
 GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, void *data);
-GameEvent *EventMapChangeCore_Create(EventMapChange *wk, u8 mode);
+GameEvent *EventMapChangeCore_Create(EventMapChange *work, u8 mode);
 GameEventReturnCode EventMapChangeWarp_Callback(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventMapChange_Callback(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventMapChangeEnding_Callback(GameEvent *event, u32 *state, void *data);
@@ -162,7 +162,7 @@ GameEventReturnCode EventMapChangeDiveIn_Callback(GameEvent *event, u32 *state, 
 GameEventReturnCode EventMapChangeWarpPad_Callback(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventMapChangeUnionRoomExit_Callback(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventUnionRoomWarp_Callback(GameEvent *event, u32 *state, void *data);
-void InitMapChangeEvent(EventMapChange *wk, GameSystem *gsys);
+void InitMapChangeEvent(EventMapChange *work, GameSystem *gsys);
 GameEventReturnCode EventMapChangeBlackout_Callback(GameEvent *event, u32 *state, void *data);
 
 static inline void ClearLCDCVram(void) {
@@ -190,8 +190,8 @@ enum {
 };
 
 GameEventReturnCode EventGameOpening_Callback(GameEvent *event, u32 *state, void *data) {
-    EventGameOpening *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventGameOpening *work = data;
+    GameSystem *gsys = work->gsys;
     GameData *gameData = GSYS_GetGameData(gsys);
     u32 realSeason;
     u8 season;
@@ -213,7 +213,7 @@ GameEventReturnCode EventGameOpening_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case OPENING_START_FIELD:
-        GameEvent_Replace(event, EventFieldFirst_Create(gsys, wk->procData));
+        GameEvent_Replace(event, EventFieldFirst_Create(gsys, work->procData));
         break;
     }
     return GAMEEVENT_CONTINUE;
@@ -221,10 +221,10 @@ GameEventReturnCode EventGameOpening_Callback(GameEvent *event, u32 *state, void
 
 GameEvent *EventGameOpening_Create(GameSystem *gsys, GameSystemProcData *procData) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventGameOpening_Callback, sizeof(EventGameOpening));
-    EventGameOpening *wk = GameEvent_GetData(event);
+    EventGameOpening *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->procData = procData;
+    work->gsys = gsys;
+    work->procData = procData;
     return event;
 }
 
@@ -248,24 +248,24 @@ enum {
 };
 
 GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldFirst *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventFieldFirst *work = data;
+    GameSystem *gsys = work->gsys;
     GameData *gameData = GSYS_GetGameData(gsys);
 
     GameData_GetEventWork(gameData);
     switch (*state) {
     case FIRST_LOAD_ZONE:
         FieldScript_CallPlayerInitSetup(gsys, 1);
-        FieldMapControl_LoadZone(gsys, wk->spawn.zoneId);
-        FieldMapControl_InitSpawn(gsys, &wk->spawn);
-        GameBeacon_SetZone(wk->spawn.zoneId, gameData);
+        FieldMapControl_LoadZone(gsys, work->spawn.zoneId);
+        FieldMapControl_InitSpawn(gsys, &work->spawn);
+        GameBeacon_SetZone(work->spawn.zoneId, gameData);
         (*state)++;
         break;
     case FIRST_CHANGE_BGM:
         GameEvent_ChainNext(
             event,
             EventBGMChange_Create(
-                gsys, GetMapBGMIDByPlayerState2(gameData, wk->spawn.zoneId, GameData_GetSeason(gameData)), 0, 60));
+                gsys, GetMapBGMIDByPlayerState2(gameData, work->spawn.zoneId, GameData_GetSeason(gameData)), 0, 60));
         (*state)++;
         break;
     case FIRST_OPEN_FIELD:
@@ -294,11 +294,11 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
 
 GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldFirst_Callback, sizeof(EventFieldFirst));
-    EventFieldFirst *wk = GameEvent_GetData(event);
+    EventFieldFirst *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    LoadAspertiaCitySpawnInfo(&wk->spawn);
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    LoadAspertiaCitySpawnInfo(&work->spawn);
 
     GFL_OvlLoad(OVERLAY_NEW_GAME);
     InitDreamRadarFlagSave(GSYS_GetGameData(gsys), HEAPID_USER);
@@ -311,7 +311,7 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     }
 
     EventFieldFirst_SetupCity(gsys);
-    setAdvTimeBlkRtcOffsetOwnerMacBdayMonthDay(getSaveAdventureDataBlk(GameData_GetSaveControl(wk->gameData)));
+    setAdvTimeBlkRtcOffsetOwnerMacBdayMonthDay(getSaveAdventureDataBlk(GameData_GetSaveControl(work->gameData)));
     GameSystemTimer_Start();
     ClearLCDCVram();
     return event;
@@ -335,20 +335,20 @@ enum {
 };
 
 GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldContinue *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventFieldContinue *work = data;
+    GameSystem *gsys = work->gsys;
     GameData *gameData = GSYS_GetGameData(gsys);
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     switch (*state) {
     case CONTINUE_SET_FLAG:
         FieldStatus_SetContinueFlag(GameData_GetFieldStatus(gameData), TRUE);
-        if (wk->continueFromSave) {
+        if (work->continueFromSave) {
             ZoneSpawnInfo *next = GameData_GetNextZone(gameData);
 
-            wk->zoneId = next->zoneId;
+            work->zoneId = next->zoneId;
             FieldMapControl_DeleteAllActors(gsys);
-            FieldMapControl_LoadZone(gsys, wk->zoneId);
+            FieldMapControl_LoadZone(gsys, work->zoneId);
             GameData_UpdatePartyForTimeOfDay(gameData);
             FieldMapControl_InitSpawn(gsys, next);
             GameBeacon_SetZone(next->zoneId, gameData);
@@ -356,12 +356,12 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
             s32 cacheIdx;
             MMSys *mmSystem;
 
-            FieldMapControl_LoadZone(gsys, wk->zoneId);
+            FieldMapControl_LoadZone(gsys, work->zoneId);
             GameData_UpdatePartyForTimeOfDay(gameData);
             EvTime_Update(gameData);
-            ZoneChange_OnGameStart(gameData, wk->zoneId);
-            UpdateWeatherToDefault(gameData, wk->zoneId);
-            cacheIdx = GetZoneNPCInfoCacheIdx(wk->zoneId);
+            ZoneChange_OnGameStart(gameData, work->zoneId);
+            UpdateWeatherToDefault(gameData, work->zoneId);
+            cacheIdx = GetZoneNPCInfoCacheIdx(work->zoneId);
             mmSystem = GameData_GetMMSystem(gameData);
             if (cacheIdx < 24) {
                 LoadMModelSystemInfoCache(mmSystem, cacheIdx);
@@ -374,7 +374,7 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
     case CONTINUE_CHANGE_BGM:
         GameEvent_ChainNext(
             event, EventBGMChange_Create(
-                       gsys, GetMapBGMIDByPlayerState2(gameData, wk->zoneId, GameData_GetSeason(gameData)), 0, 60));
+                       gsys, GetMapBGMIDByPlayerState2(gameData, work->zoneId, GameData_GetSeason(gameData)), 0, 60));
         (*state)++;
         break;
     case CONTINUE_OPEN_FIELD:
@@ -382,7 +382,7 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
         (*state)++;
         break;
     case CONTINUE_RESUME_SCRIPT:
-        if (wk->continueFromSave && *EventWork_GetWorkPtr(eventWork, EVENT_WORK_CONTINUE_SCRIPT) != 0) {
+        if (work->continueFromSave && *EventWork_GetWorkPtr(eventWork, EVENT_WORK_CONTINUE_SCRIPT) != 0) {
             EventScriptCall_Start(event, 0x83b, NULL, 0, HEAPID_FIELD_MAP);
         } else {
             u8 season = GameData_GetSeason(gameData);
@@ -395,7 +395,7 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
         Field *field = GSYS_GetField(gsys);
 
         if (Field_GetPlaceName(field) != NULL) {
-            BeginContinuePlaceNameDisplay(Field_GetPlaceName(field), wk->zoneId);
+            BeginContinuePlaceNameDisplay(Field_GetPlaceName(field), work->zoneId);
         }
         return GAMEEVENT_DONE;
     }
@@ -405,31 +405,31 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
 
 GameEvent *EventFieldContinue_Create(GameSystem *gsys, GameSystemProcData *procData) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventFieldContinue_Callback, sizeof(EventFieldContinue));
-    EventFieldContinue *wk = GameEvent_GetData(event);
+    EventFieldContinue *work = GameEvent_GetData(event);
     EventWork *eventWork;
     SaveControl *save;
     AdventureSave *adventure;
     PokeParty *party;
     TrainerCardSave *trainerCard;
 
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->zoneId = procData->zoneId;
-    eventWork = GameData_GetEventWork(wk->gameData);
-    wk->continueFromSave = EventWork_FlagGet(eventWork, EVENT_FLAG_CONTINUE_SCRIPT);
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->zoneId = procData->zoneId;
+    eventWork = GameData_GetEventWork(work->gameData);
+    work->continueFromSave = EventWork_FlagGet(eventWork, EVENT_FLAG_CONTINUE_SCRIPT);
     EventWork_FlagReset(eventWork, EVENT_FLAG_CONTINUE_SCRIPT);
 
-    save = GameData_GetSaveControl(wk->gameData);
+    save = GameData_GetSaveControl(work->gameData);
     adventure = getSaveAdventureDataBlk(save);
     party = SaveControl_GetPokemonPartySave(save);
-    trainerCard = getTrainerCardDataBlkAddress(wk->gameData);
+    trainerCard = getTrainerCardDataBlkAddress(work->gameData);
     if (!hasClockNotBeenTampered(adventure)) {
         setNewDayForCountdown(getSaveAdventureTimeBlock(save));
-        ShayminForm_RevertPartyAndRegister(wk->gameData, party);
+        ShayminForm_RevertPartyAndRegister(work->gameData, party);
         setSecondsCurrentTimeInTrainerCard(trainerCard, RTC_ConvertSecondsCached());
     }
     setAdvTimeBlkRtcOffsetOwnerMacBdayMonthDay(adventure);
-    TransformVsPokemonPartyBySeason(wk->gameData, party, GameData_GetSeason(wk->gameData));
+    TransformVsPokemonPartyBySeason(work->gameData, party, GameData_GetSeason(work->gameData));
 
     EventFieldContinue_SetupCity(gsys);
     GameSystemTimer_Start();
@@ -437,16 +437,16 @@ GameEvent *EventFieldContinue_Create(GameSystem *gsys, GameSystemProcData *procD
     return event;
 }
 
-void EventMapChange_LoadSeasons(EventMapChange *wk) {
+void EventMapChange_LoadSeasons(EventMapChange *work) {
     u16 previousSeason;
     u16 season;
     HeapID heapId;
     AreaData *areaData;
     BOOL isExterior;
 
-    GameData_GetSeasons(wk->gameData, &previousSeason, &season);
-    heapId = Field_GetHeapID(wk->field);
-    areaData = AreaData_Create(heapId, ZoneData_GetAreaID(wk->spawn.zoneId), 0);
+    GameData_GetSeasons(work->gameData, &previousSeason, &season);
+    heapId = Field_GetHeapID(work->field);
+    areaData = AreaData_Create(heapId, ZoneData_GetAreaID(work->spawn.zoneId), 0);
     isExterior = FALSE;
     if (AreaData_IsExterior(areaData)) {
         isExterior = TRUE;
@@ -454,51 +454,51 @@ void EventMapChange_LoadSeasons(EventMapChange *wk) {
     AreaData_Free(areaData);
 
     if (season != previousSeason && isExterior) {
-        wk->seasonChanged = TRUE;
-        wk->previousSeason = previousSeason;
-        wk->season = season;
+        work->seasonChanged = TRUE;
+        work->previousSeason = previousSeason;
+        work->season = season;
     }
 }
 
-void EventMapChange_SetupWarpSequenceOut(EventMapChange *wk, GameEvent *parent) {
-    WarpSequence *warp = &wk->warp;
+void EventMapChange_SetupWarpSequenceOut(EventMapChange *work, GameEvent *parent) {
+    WarpSequence *warp = &work->warp;
 
-    warp->gsys = wk->gsys;
-    warp->gameData = wk->gameData;
-    warp->field = wk->field;
-    warp->departureTransitionType = wk->departureTransitionType;
+    warp->gsys = work->gsys;
+    warp->gameData = work->gameData;
+    warp->field = work->field;
+    warp->departureTransitionType = work->departureTransitionType;
     warp->parent = parent;
-    warp->zoneId = wk->zoneId;
-    warp->spawn = wk->spawn;
-    warp->outTransition = GetOutTransitionTypeBetweenZones(wk->zoneId, wk->spawn.zoneId);
-    warp->inTransition = GetInTransitionTypeBetweenZones(wk->zoneId, wk->spawn.zoneId);
-    warp->seasonChanged = (wk->canChangeSeason && wk->seasonChanged) ? TRUE : FALSE;
-    warp->startSeason = Season_GetNext(wk->previousSeason);
-    warp->endSeason = wk->season;
+    warp->zoneId = work->zoneId;
+    warp->spawn = work->spawn;
+    warp->outTransition = GetOutTransitionTypeBetweenZones(work->zoneId, work->spawn.zoneId);
+    warp->inTransition = GetInTransitionTypeBetweenZones(work->zoneId, work->spawn.zoneId);
+    warp->seasonChanged = (work->canChangeSeason && work->seasonChanged) ? TRUE : FALSE;
+    warp->startSeason = Season_GetNext(work->previousSeason);
+    warp->endSeason = work->season;
     warp->zoneBGMChanged = 0;
     warp->bgmFadedOut = 0;
 }
 
-void EventMapChange_SetupWarpSequenceIn(EventMapChange *wk, GameEvent *parent) {
-    WarpSequence *warp = &wk->warp;
+void EventMapChange_SetupWarpSequenceIn(EventMapChange *work, GameEvent *parent) {
+    WarpSequence *warp = &work->warp;
 
-    warp->gsys = wk->gsys;
-    warp->gameData = wk->gameData;
-    warp->field = wk->field;
-    warp->departureTransitionType = wk->departureTransitionType;
+    warp->gsys = work->gsys;
+    warp->gameData = work->gameData;
+    warp->field = work->field;
+    warp->departureTransitionType = work->departureTransitionType;
     warp->parent = parent;
-    warp->zoneId = wk->zoneId;
-    warp->spawn = wk->spawn;
-    warp->outTransition = GetOutTransitionTypeBetweenZones(wk->zoneId, wk->spawn.zoneId);
-    warp->inTransition = GetInTransitionTypeBetweenZones(wk->zoneId, wk->spawn.zoneId);
-    warp->seasonChanged = (wk->canChangeSeason && wk->seasonChanged) ? TRUE : FALSE;
-    warp->startSeason = Season_GetNext(wk->previousSeason);
-    warp->endSeason = wk->season;
-    if (wk->spawn.changeType == ZONE_SPAWN_CHANGE_TYPE_POSITION) {
+    warp->zoneId = work->zoneId;
+    warp->spawn = work->spawn;
+    warp->outTransition = GetOutTransitionTypeBetweenZones(work->zoneId, work->spawn.zoneId);
+    warp->inTransition = GetInTransitionTypeBetweenZones(work->zoneId, work->spawn.zoneId);
+    warp->seasonChanged = (work->canChangeSeason && work->seasonChanged) ? TRUE : FALSE;
+    warp->startSeason = Season_GetNext(work->previousSeason);
+    warp->endSeason = work->season;
+    if (work->spawn.changeType == ZONE_SPAWN_CHANGE_TYPE_POSITION) {
         warp->transitionType = WARP_TRANSITION_NONE;
     } else {
         warp->transitionType =
-            GetWarpTransitionType(GetZoneWarpByID(GameData_GetEventData(wk->gameData), wk->spawn.warpId));
+            GetWarpTransitionType(GetZoneWarpByID(GameData_GetEventData(work->gameData), work->spawn.warpId));
     }
 }
 
@@ -514,10 +514,10 @@ enum {
 
 GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, void *data) {
     EventMapChangeCore *core = data;
-    EventMapChange *wk = core->mapChange;
-    GameSystem *gsys = wk->gsys;
-    GameData *gameData = wk->gameData;
-    Field *field = wk->field;
+    EventMapChange *work = core->mapChange;
+    GameSystem *gsys = work->gsys;
+    GameData *gameData = work->gameData;
+    Field *field = work->field;
     GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
 
     switch (*state) {
@@ -527,8 +527,8 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
 
         FieldStatus_SetBusyFlag(GameData_GetFieldStatus(gameData), FIELD_STATUS_BUSY_LOADING);
         lensFlare = Field_GetLensFlare(field);
-        fog = GetZoneFogIndexAll(field, wk->spawn.zoneId);
-        FieldLensFlare_DecideForZoneTransit(lensFlare, wk->spawn.zoneId, Field_GetPlayerStateZoneID(field), fog);
+        fog = GetZoneFogIndexAll(field, work->spawn.zoneId);
+        FieldLensFlare_DecideForZoneTransit(lensFlare, work->spawn.zoneId, Field_GetPlayerStateZoneID(field), fog);
         GameEvent_ChainNext(event, EventFieldCloseKeepSound_Create(gsys, field));
         (*state)++;
         break;
@@ -536,7 +536,7 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
     case CORE_LOAD_DSPROT:
         GFL_OvlLoad(OVERLAY_DSPROT);
         DSProt_Init();
-        if (IsZoneGameCommDisabled(wk->spawn.zoneId) == TRUE) {
+        if (IsZoneGameCommDisabled(work->spawn.zoneId) == TRUE) {
             u8 commNumber = GameCommSystem_BootCheck(comm);
             if (commNumber == GAME_COMM_NO_BEACON_SEARCH || commNumber == GAME_COMM_NO_INTRUDE) {
                 GameCommSystem_ExitRequest(comm);
@@ -552,40 +552,40 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
         }
         break;
     case CORE_RUN_CHECKS:
-        DSPROT_CHECKED_CALL(DSProt_CallRunChecks2, EventMapChange_DSProtNop, EventMapChange_DSProtTamper1, wk, gsys);
+        DSPROT_CHECKED_CALL(DSProt_CallRunChecks2, EventMapChange_DSProtNop, EventMapChange_DSProtTamper1, work, gsys);
         FieldMapControl_DeleteAllActors(gsys);
-        if (wk->canChangeSeason && wk->seasonChanged) {
+        if (work->canChangeSeason && work->seasonChanged) {
             AdventureTime *adventureTime;
             u8 season;
             PokeParty *party;
 
-            Season_Set(gameData, wk->season);
+            Season_Set(gameData, work->season);
             adventureTime = getSaveAdventureTimeBlock(GameData_GetSaveControl(gameData));
             season = GameData_GetSeason(gameData);
             party = GameData_GetParty(gameData);
             TransformVsPokemonPartyBySeason(gameData, party, season);
             ShayminForm_CheckNight(gameData, party, &adventureTime->time, season);
         }
-        DSPROT_CHECKED_CALL(DSProt_CallRunChecks4, EventMapChange_DSProtNop, EventMapChange_DSProtTamper2, wk, gsys);
-        FieldMapControl_LoadZone(gsys, wk->spawn.zoneId);
-        GameData_UpdateZoneChangeFlag(gameData, wk->spawn.zoneId, wk->zoneId);
-        FieldMapControl_InitSpawn(gsys, &wk->spawn);
-        if (wk->mode != MAP_CHANGE_MODE_UNION_ROOM) {
-            GameBeacon_SetZone(wk->spawn.zoneId, gameData);
+        DSPROT_CHECKED_CALL(DSProt_CallRunChecks4, EventMapChange_DSProtNop, EventMapChange_DSProtTamper2, work, gsys);
+        FieldMapControl_LoadZone(gsys, work->spawn.zoneId);
+        GameData_UpdateZoneChangeFlag(gameData, work->spawn.zoneId, work->zoneId);
+        FieldMapControl_InitSpawn(gsys, &work->spawn);
+        if (work->mode != MAP_CHANGE_MODE_UNION_ROOM) {
+            GameBeacon_SetZone(work->spawn.zoneId, gameData);
         }
-        switch (wk->mode) {
+        switch (work->mode) {
         case MAP_CHANGE_MODE_FLY:
-            ZoneChange_OnFly(gameData, wk->spawn.zoneId);
+            ZoneChange_OnFly(gameData, work->spawn.zoneId);
             break;
         case MAP_CHANGE_MODE_ESCAPE:
-            ZoneChange_OnEscape(gameData, wk->spawn.zoneId);
+            ZoneChange_OnEscape(gameData, work->spawn.zoneId);
             break;
         case MAP_CHANGE_MODE_TELEPORT:
-            ZoneChange_OnTeleport(gameData, wk->spawn.zoneId);
+            ZoneChange_OnTeleport(gameData, work->spawn.zoneId);
             break;
         }
-        if (wk->mode != MAP_CHANGE_MODE_NORMAL) {
-            ShutdownFollowWork(wk->gameData);
+        if (work->mode != MAP_CHANGE_MODE_NORMAL) {
+            ShutdownFollowWork(work->gameData);
         }
         GFL_OvlUnload(OVERLAY_DSPROT);
         Intrude_OnZoneChange(comm);
@@ -599,10 +599,10 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
         Field *currentField = GSYS_GetField(gsys);
 
         if (GameData_IsLensFlareRequested(gameData)) {
-            wk->lensFlareStarted = FALSE;
+            work->lensFlareStarted = FALSE;
             GameData_SetLensFlareRequested(gameData, FALSE);
         }
-        if (!wk->lensFlareStarted) {
+        if (!work->lensFlareStarted) {
             FieldLensFlare_RequestStart(Field_GetLensFlare(currentField));
         }
         GameData_InitEncounterTerrain(gameData, currentField);
@@ -616,12 +616,12 @@ GameEventReturnCode EventMapChangeCore_Callback(GameEvent *event, u32 *state, vo
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventMapChangeCore_Create(EventMapChange *wk, u8 mode) {
-    GameEvent *event = GameEvent_Create(wk->gsys, NULL, EventMapChangeCore_Callback, sizeof(EventMapChangeCore));
+GameEvent *EventMapChangeCore_Create(EventMapChange *work, u8 mode) {
+    GameEvent *event = GameEvent_Create(work->gsys, NULL, EventMapChangeCore_Callback, sizeof(EventMapChangeCore));
     EventMapChangeCore *core = GameEvent_GetData(event);
 
-    core->mapChange = wk;
-    wk->mode = mode;
+    core->mapChange = work;
+    work->mode = mode;
     return event;
 }
 
@@ -633,24 +633,24 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeWarp_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    Field *field = work->field;
 
     switch (*state) {
     case WARP_PREPARE:
-        EventMapChange_LoadSeasons(wk);
+        EventMapChange_LoadSeasons(work);
         DisableAllActorsMovement(Field_GetActorSystem(field));
-        EventMapChange_SetupWarpSequenceOut(wk, event);
-        GameEvent_ChainNext(event, EventWarpSequence_CreateOut(&wk->warp));
+        EventMapChange_SetupWarpSequenceOut(work, event);
+        GameEvent_ChainNext(event, EventWarpSequence_CreateOut(&work->warp));
         (*state)++;
         return GAMEEVENT_CONTINUE_DIRECT;
     case WARP_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_NORMAL));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_NORMAL));
         (*state)++;
         break;
     case WARP_IN_SEQUENCE:
-        EventMapChange_SetupWarpSequenceIn(wk, event);
-        GameEvent_ChainNext(event, EventWarpSequence_CreateIn(&wk->warp));
+        EventMapChange_SetupWarpSequenceIn(work, event);
+        GameEvent_ChainNext(event, EventWarpSequence_CreateIn(&work->warp));
         (*state)++;
         break;
     case WARP_DONE:
@@ -667,10 +667,10 @@ enum {
 };
 
 GameEventReturnCode EventMapChange_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
-    GameData *gameData = wk->gameData;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
+    GameData *gameData = work->gameData;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
 
     switch (*state) {
@@ -679,12 +679,12 @@ GameEventReturnCode EventMapChange_Callback(GameEvent *event, u32 *state, void *
         (*state)++;
         break;
     case MAP_CHANGE_SET_BGM:
-        FieldSound_SetZoneBGM(fieldSound, gameData, wk->spawn.zoneId, wk->season);
+        FieldSound_SetZoneBGM(fieldSound, gameData, work->spawn.zoneId, work->season);
         FieldSound_FadeInImmediate(fieldSound, gameData);
         (*state)++;
         break;
     case MAP_CHANGE_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, wk->mode));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, work->mode));
         (*state)++;
         break;
     case MAP_CHANGE_DONE:
@@ -700,9 +700,9 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeEnding_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
     switch (*state) {
     case ENDING_PREPARE_ACTORS:
@@ -710,7 +710,7 @@ GameEventReturnCode EventMapChangeEnding_Callback(GameEvent *event, u32 *state, 
         (*state)++;
         break;
     case ENDING_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, wk->mode));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, work->mode));
         (*state)++;
         break;
     case ENDING_DONE:
@@ -728,39 +728,39 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeFakeWarp_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
     switch (*state) {
     case FAKE_WARP_PREPARE:
-        EventMapChange_LoadSeasons(wk);
+        EventMapChange_LoadSeasons(work);
         GameEvent_ChainNext(event, CallEventPrepareResidentActorsForZoneChange(gsys, field));
         (*state)++;
         break;
     case FAKE_WARP_OUT_TRANSITION:
-        if (wk->canChangeSeason && wk->seasonChanged) {
+        if (work->canChangeSeason && work->seasonChanged) {
             GameEvent_ChainNext(event,
                                 CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0));
         } else {
-            GameEvent_ChainNext(event,
-                                CallFieldMapEntranceOutTransitionDefault(
-                                    gsys, field, GetOutTransitionTypeBetweenZones(wk->zoneId, wk->spawn.zoneId), 0));
+            GameEvent_ChainNext(
+                event, CallFieldMapEntranceOutTransitionDefault(
+                           gsys, field, GetOutTransitionTypeBetweenZones(work->zoneId, work->spawn.zoneId), 0));
         }
         (*state)++;
         break;
     case FAKE_WARP_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, wk->mode));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, work->mode));
         (*state)++;
         break;
     case FAKE_WARP_IN_TRANSITION:
-        if (wk->canChangeSeason && wk->seasonChanged) {
+        if (work->canChangeSeason && work->seasonChanged) {
             GameEvent_ChainNext(event, CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_SEASON, 0, 0,
-                                                                        wk->previousSeason, wk->season));
+                                                                        work->previousSeason, work->season));
         } else {
             GameEvent_ChainNext(
                 event, CallFieldMapEntranceInTransition(
-                           gsys, field, GetInTransitionTypeBetweenZones(wk->zoneId, wk->spawn.zoneId), 0, 1, 0, 0));
+                           gsys, field, GetInTransitionTypeBetweenZones(work->zoneId, work->spawn.zoneId), 0, 1, 0, 0));
         }
         (*state)++;
         break;
@@ -780,10 +780,10 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeQuicksand_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    GameData *gameData = wk->gameData;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    GameData *gameData = work->gameData;
+    Field *field = work->field;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
 
     switch (*state) {
@@ -792,16 +792,16 @@ GameEventReturnCode EventMapChangeQuicksand_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     case QUICKSAND_DRAW_IN:
-        GameEvent_ChainNext(event, EventQuicksandDrawIn_Create(event, gsys, field, &wk->effectPosition));
+        GameEvent_ChainNext(event, EventQuicksandDrawIn_Create(event, gsys, field, &work->effectPosition));
         (*state)++;
         break;
     case QUICKSAND_SET_BGM:
-        FieldSound_SetZoneBGM(fieldSound, gameData, wk->spawn.zoneId, wk->season);
+        FieldSound_SetZoneBGM(fieldSound, gameData, work->spawn.zoneId, work->season);
         FieldSound_FadeInImmediate(fieldSound, gameData);
         (*state)++;
         break;
     case QUICKSAND_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_NORMAL));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_NORMAL));
         (*state)++;
         break;
     case QUICKSAND_ARRIVE:
@@ -824,39 +824,39 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeEscapeRope_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    GameData *gameData = wk->gameData;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    GameData *gameData = work->gameData;
+    Field *field = work->field;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
 
     switch (*state) {
     case ESCAPE_ROPE_PREPARE_ACTORS:
-        EventMapChange_LoadSeasons(wk);
+        EventMapChange_LoadSeasons(work);
         GameEvent_ChainNext(event, CallEventPrepareResidentActorsForZoneChange(gsys, field));
         (*state)++;
         break;
     case ESCAPE_ROPE_PLAY:
-        GameEvent_ChainNext(event, EventEscapeRope_Create(event, gsys, field, wk->seasonChanged));
+        GameEvent_ChainNext(event, EventEscapeRope_Create(event, gsys, field, work->seasonChanged));
         (*state)++;
         break;
     case ESCAPE_ROPE_SET_BGM:
         GameData_AdjustPlayerStateOnDiveOut(gameData);
-        FieldSound_SetZoneBGM(fieldSound, gameData, wk->spawn.zoneId, wk->season);
+        FieldSound_SetZoneBGM(fieldSound, gameData, work->spawn.zoneId, work->season);
         FieldSound_FadeInImmediate(fieldSound, gameData);
         (*state)++;
         break;
     case ESCAPE_ROPE_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_ESCAPE));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_ESCAPE));
         (*state)++;
         break;
     case ESCAPE_ROPE_ARRIVE:
-        GameEvent_ChainNext(event, EventQuicksandArrive_CreateSpinZoom(event, gsys, field, wk->seasonChanged,
-                                                                       wk->previousSeason, wk->season));
+        GameEvent_ChainNext(event, EventQuicksandArrive_CreateSpinZoom(event, gsys, field, work->seasonChanged,
+                                                                       work->previousSeason, work->season));
         (*state)++;
         break;
     case ESCAPE_ROPE_DONE:
-        PlaceName_OnZoneChange(Field_GetPlaceName(field), wk->spawn.zoneId);
+        PlaceName_OnZoneChange(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -872,39 +872,39 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeDig_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    GameData *gameData = wk->gameData;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    GameData *gameData = work->gameData;
+    Field *field = work->field;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
 
     switch (*state) {
     case DIG_PREPARE_ACTORS:
-        EventMapChange_LoadSeasons(wk);
+        EventMapChange_LoadSeasons(work);
         GameEvent_ChainNext(event, CallEventPrepareResidentActorsForZoneChange(gsys, field));
         (*state)++;
         break;
     case DIG_PLAY:
-        GameEvent_ChainNext(event, EventDig_Create(event, gsys, field, wk->seasonChanged));
+        GameEvent_ChainNext(event, EventDig_Create(event, gsys, field, work->seasonChanged));
         (*state)++;
         break;
     case DIG_SET_BGM:
         GameData_AdjustPlayerStateOnDiveOut(gameData);
-        FieldSound_SetZoneBGM(fieldSound, gameData, wk->spawn.zoneId, wk->season);
+        FieldSound_SetZoneBGM(fieldSound, gameData, work->spawn.zoneId, work->season);
         FieldSound_FadeInImmediate(fieldSound, gameData);
         (*state)++;
         break;
     case DIG_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_ESCAPE));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_ESCAPE));
         (*state)++;
         break;
     case DIG_ARRIVE:
-        GameEvent_ChainNext(event, EventQuicksandArrive_CreateSpinZoomAlt(event, gsys, field, wk->seasonChanged,
-                                                                          wk->previousSeason, wk->season));
+        GameEvent_ChainNext(event, EventQuicksandArrive_CreateSpinZoomAlt(event, gsys, field, work->seasonChanged,
+                                                                          work->previousSeason, work->season));
         (*state)++;
         break;
     case DIG_DONE:
-        PlaceName_OnZoneChange(Field_GetPlaceName(field), wk->spawn.zoneId);
+        PlaceName_OnZoneChange(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -920,10 +920,10 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeTeleport_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    GameData *gameData = wk->gameData;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    GameData *gameData = work->gameData;
+    Field *field = work->field;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
 
     switch (*state) {
@@ -937,12 +937,12 @@ GameEventReturnCode EventMapChangeTeleport_Callback(GameEvent *event, u32 *state
         break;
     case TELEPORT_SET_BGM:
         SetPlayerSpecialState(GameData_GetPlayerState(gameData), FIELD_PLAYER_EXSTATE_NONE);
-        FieldSound_SetZoneBGM(fieldSound, gameData, wk->spawn.zoneId, wk->season);
+        FieldSound_SetZoneBGM(fieldSound, gameData, work->spawn.zoneId, work->season);
         FieldSound_FadeInImmediate(fieldSound, gameData);
         (*state)++;
         break;
     case TELEPORT_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_TELEPORT));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_TELEPORT));
         (*state)++;
         break;
     case TELEPORT_ARRIVE:
@@ -950,7 +950,7 @@ GameEventReturnCode EventMapChangeTeleport_Callback(GameEvent *event, u32 *state
         (*state)++;
         break;
     case TELEPORT_DONE:
-        PlaceName_OnZoneChange(Field_GetPlaceName(field), wk->spawn.zoneId);
+        PlaceName_OnZoneChange(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -965,9 +965,9 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeDiveOut_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
     FieldTaskManager *taskManager = Field_GetTaskManager(field);
 
     switch (*state) {
@@ -983,7 +983,7 @@ GameEventReturnCode EventMapChangeDiveOut_Callback(GameEvent *event, u32 *state,
         }
         break;
     case DIVE_OUT_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_NORMAL));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_NORMAL));
         (*state)++;
         break;
     case DIVE_OUT_FADE_IN:
@@ -992,7 +992,7 @@ GameEventReturnCode EventMapChangeDiveOut_Callback(GameEvent *event, u32 *state,
         (*state)++;
         break;
     case DIVE_OUT_DONE:
-        PlaceName_OnZoneChange(Field_GetPlaceName(field), wk->spawn.zoneId);
+        PlaceName_OnZoneChange(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1007,9 +1007,9 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeDiveIn_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
     switch (*state) {
     case DIVE_IN_PREPARE_ACTORS:
@@ -1025,7 +1025,7 @@ GameEventReturnCode EventMapChangeDiveIn_Callback(GameEvent *event, u32 *state, 
         GameEvent *mapChange = GameEvent_Create(gsys, NULL, EventMapChange_Callback, sizeof(EventMapChange));
         EventMapChange *mapChangeWork = GameEvent_GetData(mapChange);
 
-        *mapChangeWork = *wk;
+        *mapChangeWork = *work;
         GameEvent_ChainNext(event, mapChange);
         (*state)++;
         break;
@@ -1036,7 +1036,7 @@ GameEventReturnCode EventMapChangeDiveIn_Callback(GameEvent *event, u32 *state, 
         (*state)++;
         break;
     case DIVE_IN_DONE:
-        PlaceName_OnZoneChange(Field_GetPlaceName(field), wk->spawn.zoneId);
+        PlaceName_OnZoneChange(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1051,10 +1051,10 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeWarpPad_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    GameData *gameData = wk->gameData;
-    Field *field = wk->field;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    GameData *gameData = work->gameData;
+    Field *field = work->field;
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
 
     switch (*state) {
@@ -1067,9 +1067,9 @@ GameEventReturnCode EventMapChangeWarpPad_Callback(GameEvent *event, u32 *state,
         (*state)++;
         break;
     case WARP_PAD_SET_BGM:
-        FieldSound_SetZoneBGM(fieldSound, gameData, wk->spawn.zoneId, wk->season);
+        FieldSound_SetZoneBGM(fieldSound, gameData, work->spawn.zoneId, work->season);
         FieldSound_FadeInImmediate(fieldSound, gameData);
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_NORMAL));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_NORMAL));
         (*state)++;
         break;
     case WARP_PAD_SPIN_DOWN:
@@ -1077,7 +1077,7 @@ GameEventReturnCode EventMapChangeWarpPad_Callback(GameEvent *event, u32 *state,
         (*state)++;
         break;
     case WARP_PAD_DONE:
-        PlaceName_OnZoneChange(Field_GetPlaceName(field), wk->spawn.zoneId);
+        PlaceName_OnZoneChange(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1091,10 +1091,10 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeUnionRoomExit_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
-    GameData *gameData = wk->gameData;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
+    GameData *gameData = work->gameData;
 
     switch (*state) {
     case UNION_EXIT_TELEPORT:
@@ -1102,7 +1102,7 @@ GameEventReturnCode EventMapChangeUnionRoomExit_Callback(GameEvent *event, u32 *
         (*state)++;
         break;
     case UNION_EXIT_RUN_CORE:
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_NORMAL));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_NORMAL));
         (*state)++;
         break;
     case UNION_EXIT_SWAP_OVERLAY:
@@ -1128,10 +1128,10 @@ enum {
 };
 
 GameEventReturnCode EventUnionRoomWarp_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChange *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
-    GameData *gameData = wk->gameData;
+    EventMapChange *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
+    GameData *gameData = work->gameData;
 
     switch (*state) {
     case UNION_WARP_SAVE_CGEAR:
@@ -1143,7 +1143,7 @@ GameEventReturnCode EventUnionRoomWarp_Callback(GameEvent *event, u32 *state, vo
     case UNION_WARP_SWAP_OVERLAY:
         GFL_OvlUnload(OVERLAY_ID(27));
         GFL_OvlLoad(OVERLAY_ID(28));
-        GameEvent_ChainNext(event, EventMapChangeCore_Create(wk, MAP_CHANGE_MODE_UNION_ROOM));
+        GameEvent_ChainNext(event, EventMapChangeCore_Create(work, MAP_CHANGE_MODE_UNION_ROOM));
         (*state)++;
         break;
     case UNION_WARP_BOOT:
@@ -1160,179 +1160,179 @@ GameEventReturnCode EventUnionRoomWarp_Callback(GameEvent *event, u32 *state, vo
     return GAMEEVENT_CONTINUE;
 }
 
-void InitMapChangeEvent(EventMapChange *wk, GameSystem *gsys) {
+void InitMapChangeEvent(EventMapChange *work, GameSystem *gsys) {
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
     u8 season = GameData_GetSeason(gameData);
 
-    wk->gsys = gsys;
-    wk->gameData = gameData;
-    wk->field = field;
-    wk->zoneId = Field_GetPlayerStateZoneID(field);
-    wk->canChangeSeason = FALSE;
-    wk->seasonChanged = FALSE;
-    wk->previousSeason = season;
-    wk->season = season;
-    EffectEncounter_SetEffectPaused(Field_GetEncounterSystem(wk->field), 1);
+    work->gsys = gsys;
+    work->gameData = gameData;
+    work->field = field;
+    work->zoneId = Field_GetPlayerStateZoneID(field);
+    work->canChangeSeason = FALSE;
+    work->seasonChanged = FALSE;
+    work->previousSeason = season;
+    work->season = season;
+    EffectEncounter_SetEffectPaused(Field_GetEncounterSystem(work->field), 1);
 }
 
 GameEvent *EventMapChangeWarp_CreateGrid(GameSystem *gsys, Field *field, u16 zoneId, const VecFx32 *pos, u16 dir,
                                          BOOL canChangeSeason) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeWarp_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeData(&wk->spawn, zoneId, dir, pos->x, pos->y, pos->z);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->canChangeSeason = canChangeSeason;
-    wk->lensFlareStarted = TRUE;
+    CreateZoneChangeData(&work->spawn, zoneId, dir, pos->x, pos->y, pos->z);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->canChangeSeason = canChangeSeason;
+    work->lensFlareStarted = TRUE;
     return event;
 }
 
 GameEvent *EventMapChangeWarp_CreateRail(GameSystem *gsys, Field *field, u16 zoneId, const RailPosition *pos, u16 dir,
                                          BOOL canChangeSeason) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeWarp_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeDataRail(&wk->spawn, zoneId, dir, pos->componentId, pos->positionFront, pos->positionSide);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->canChangeSeason = canChangeSeason;
-    wk->lensFlareStarted = TRUE;
+    CreateZoneChangeDataRail(&work->spawn, zoneId, dir, pos->componentId, pos->positionFront, pos->positionSide);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->canChangeSeason = canChangeSeason;
+    work->lensFlareStarted = TRUE;
     return event;
 }
 
 GameEvent *EventMapChange_CreateRail(GameSystem *gsys, Field *field, u16 zoneId, const RailPosition *pos, u16 dir,
                                      BOOL canChangeSeason) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChange_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeDataRail(&wk->spawn, zoneId, dir, pos->componentId, pos->positionFront, pos->positionSide);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->canChangeSeason = canChangeSeason;
+    CreateZoneChangeDataRail(&work->spawn, zoneId, dir, pos->componentId, pos->positionFront, pos->positionSide);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->canChangeSeason = canChangeSeason;
     return event;
 }
 
 GameEvent *EventMapChangeQuicksand_Create(GameSystem *gsys, Field *field, const VecFx32 *effectPosition, u16 zoneId,
                                           VecFx32 *pos) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeQuicksand_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    CreateZoneChangeData(&wk->spawn, zoneId, WARP_DIRECTION_UP, pos->x, pos->y, pos->z);
-    VEC_Set(&wk->effectPosition, effectPosition->x, effectPosition->y, effectPosition->z);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
+    InitMapChangeEvent(work, gsys);
+    CreateZoneChangeData(&work->spawn, zoneId, WARP_DIRECTION_UP, pos->x, pos->y, pos->z);
+    VEC_Set(&work->effectPosition, effectPosition->x, effectPosition->y, effectPosition->z);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
     return event;
 }
 
 GameEvent *EventMapChangeEscapeRope_Create(Field *field, GameSystem *gsys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeEscapeRope_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    wk->spawn = *GameData_GetEscapeRopeZone(wk->gameData);
-    AdjustEscapeRopeSpawn(wk->gameData, &wk->spawn);
-    wk->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->canChangeSeason = TRUE;
+    InitMapChangeEvent(work, gsys);
+    work->spawn = *GameData_GetEscapeRopeZone(work->gameData);
+    AdjustEscapeRopeSpawn(work->gameData, &work->spawn);
+    work->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->canChangeSeason = TRUE;
     return event;
 }
 
 GameEvent *EventMapChangeDig_Create(GameSystem *gsys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeDig_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    wk->spawn = *GameData_GetEscapeRopeZone(wk->gameData);
-    AdjustEscapeRopeSpawn(wk->gameData, &wk->spawn);
-    wk->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->canChangeSeason = TRUE;
+    InitMapChangeEvent(work, gsys);
+    work->spawn = *GameData_GetEscapeRopeZone(work->gameData);
+    AdjustEscapeRopeSpawn(work->gameData, &work->spawn);
+    work->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->canChangeSeason = TRUE;
     return event;
 }
 
 GameEvent *EventMapChangeTeleport_Create(GameSystem *gsys) {
     u16 returnLocation = GetReturnLocationIdx(GSYS_GetGameData(gsys));
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeTeleport_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    LoadZoneSpawnInfoCheckRail(&wk->spawn, GetRespawnZoneMainZone(returnLocation));
-    wk->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
+    InitMapChangeEvent(work, gsys);
+    LoadZoneSpawnInfoCheckRail(&work->spawn, GetRespawnZoneMainZone(returnLocation));
+    work->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
+    work->departureTransitionType = WARP_TRANSITION_NONE;
     return event;
 }
 
 GameEvent *EventMapChangeDiveOut_Create(GameSystem *gsys) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeDiveOut_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    wk->spawn = *GameData_GetNextZone(wk->gameData);
-    wk->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
-    wk->spawn.warpDir = WARP_DIRECTION_DOWN;
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
+    InitMapChangeEvent(work, gsys);
+    work->spawn = *GameData_GetNextZone(work->gameData);
+    work->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
+    work->spawn.warpDir = WARP_DIRECTION_DOWN;
+    work->departureTransitionType = WARP_TRANSITION_NONE;
     return event;
 }
 
 GameEvent *EventMapChangeDiveIn_Create(GameSystem *gsys, u16 zoneId) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeDiveIn_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
     ZoneSpawnInfo returnSpawn;
     PlayerState *playerState;
     VecFx32 *pos;
     u16 currentZoneId;
 
-    InitMapChangeEvent(wk, gsys);
-    LoadZoneSpawnInfoCheckRail(&wk->spawn, zoneId);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->spawn.warpDir = WARP_DIRECTION_UP;
+    InitMapChangeEvent(work, gsys);
+    LoadZoneSpawnInfoCheckRail(&work->spawn, zoneId);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->spawn.warpDir = WARP_DIRECTION_UP;
 
     // Resurface where the dive started
-    playerState = GameData_GetPlayerState(wk->gameData);
+    playerState = GameData_GetPlayerState(work->gameData);
     pos = PlayerState_GetWPosition(playerState);
     currentZoneId = PlayerState_GetZoneID(playerState);
     CreateZoneChangeData(&returnSpawn, currentZoneId, PlayerState_CalculationDirection(playerState), pos->x, pos->y,
                          pos->z);
-    GameData_SetNextZone(wk->gameData, &returnSpawn);
+    GameData_SetNextZone(work->gameData, &returnSpawn);
     return event;
 }
 
 GameEvent *EventMapChangeWarpPad_Create(GameSystem *gsys, Field *field, u16 zoneId, const VecFx32 *pos, u16 dir) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeWarpPad_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeData(&wk->spawn, zoneId, dir, pos->x, pos->y, pos->z);
-    wk->departureTransitionType = WARP_TRANSITION_WARP_PAD;
-    wk->canChangeSeason = FALSE;
-    wk->lensFlareStarted = TRUE;
+    CreateZoneChangeData(&work->spawn, zoneId, dir, pos->x, pos->y, pos->z);
+    work->departureTransitionType = WARP_TRANSITION_WARP_PAD;
+    work->canChangeSeason = FALSE;
+    work->lensFlareStarted = TRUE;
     return event;
 }
 
 GameEvent *EventUnionRoomWarp_Create(GameSystem *gsys, Field *field) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventUnionRoomWarp_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    CreateZoneChangeData(&wk->spawn, ZONE_UNION_ROOM, ConvDirectionToWarpDirection(0), FX32_CONST(184), 0,
+    InitMapChangeEvent(work, gsys);
+    CreateZoneChangeData(&work->spawn, ZONE_UNION_ROOM, ConvDirectionToWarpDirection(0), FX32_CONST(184), 0,
                          FX32_CONST(248));
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
+    work->departureTransitionType = WARP_TRANSITION_NONE;
     return event;
 }
 
 GameEvent *EventMapChangeUnionRoomExit_Create(GameSystem *gsys, Field *field) {
     ZoneSpawnInfo *next = GameData_GetNextZone(GSYS_GetGameData(gsys));
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeUnionRoomExit_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
-    wk->spawn = *next;
+    InitMapChangeEvent(work, gsys);
+    work->spawn = *next;
     return event;
 }
 
@@ -1386,43 +1386,43 @@ void EventEntralinkWarp_CreateReturnLocation(ZoneSpawnInfo *spawn, Field *field)
 }
 
 GameEvent *EventMapChangeWarp_CreateFromEntity(GameSystem *gsys, Field *field, ZoneWarp *warp, u32 direction) {
-    EventMapChange *wk;
+    EventMapChange *work;
     GameEvent *event;
     ZoneSpawnInfo *remember;
     GameData *gameData;
 
     gameData = GSYS_GetGameData(gsys);
     event = GameEvent_Create(gsys, NULL, EventMapChangeWarp_Callback, sizeof(EventMapChange));
-    wk = GameEvent_GetData(event);
-    InitMapChangeEvent(wk, gsys);
-    wk->canChangeSeason = TRUE;
+    work = GameEvent_GetData(event);
+    InitMapChangeEvent(work, gsys);
+    work->canChangeSeason = TRUE;
     if (IsWarpDestId256(warp)) {
-        wk->spawn = *GameData_GetNextZone(gameData);
+        work->spawn = *GameData_GetNextZone(gameData);
     } else {
-        SetupWarpParamByWarp(warp, &wk->spawn, direction);
+        SetupWarpParamByWarp(warp, &work->spawn, direction);
     }
-    wk->departureTransitionType = GetWarpTransitionType(warp);
+    work->departureTransitionType = GetWarpTransitionType(warp);
 
     // Remember the exit when going from the overworld into a building or cave
     remember = GetOutboundWarpRememberSpawnInfo(gameData);
-    if (GetIsZoneMatrix0(remember->zoneId) == TRUE && GetIsZoneMatrix0(wk->spawn.zoneId) == FALSE) {
+    if (GetIsZoneMatrix0(remember->zoneId) == TRUE && GetIsZoneMatrix0(work->spawn.zoneId) == FALSE) {
         GameData_SetEscapeRopeZone(gameData, remember);
     }
-    GameData_UpdateEscapeRopeZone(gameData, &wk->spawn);
+    GameData_UpdateEscapeRopeZone(gameData, &work->spawn);
     FieldStatus_SetBusyFlag(GameData_GetFieldStatus(gameData), FIELD_STATUS_BUSY_LOADING);
     return event;
 }
 
 GameEvent *EventMapChange_CreateGrid(GameSystem *gsys, Field *field, u8 mode, u16 zoneId, VecFx32 *pos, u16 dir) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChange_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeData(&wk->spawn, zoneId, dir, pos->x, pos->y, pos->z);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->mode = mode;
-    wk->lensFlareStarted = TRUE;
+    CreateZoneChangeData(&work->spawn, zoneId, dir, pos->x, pos->y, pos->z);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->mode = mode;
+    work->lensFlareStarted = TRUE;
     return event;
 }
 
@@ -1433,42 +1433,42 @@ GameEvent *EventMapChange_CreateGridDefault(GameSystem *gsys, Field *field, u16 
 GameEvent *EventMapChange_CreateForFly(GameSystem *gsys, Field *field, u32 unused, ZoneSpawnInfo *spawn, u16 warpDir) {
     GameData *gameData = GSYS_GetGameData(gsys);
     GameEvent *event;
-    EventMapChange *wk;
+    EventMapChange *work;
 
     SetPlayerSpecialState(GameData_GetPlayerState(gameData), FIELD_PLAYER_EXSTATE_NONE);
     event = GameEvent_Create(gsys, NULL, EventMapChange_Callback, sizeof(EventMapChange));
-    wk = GameEvent_GetData(event);
-    InitMapChangeEvent(wk, gsys);
-    wk->spawn = *spawn;
-    wk->spawn.warpDir = warpDir;
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->mode = MAP_CHANGE_MODE_FLY;
-    GameData_UpdateEscapeRopeZone(gameData, &wk->spawn);
+    work = GameEvent_GetData(event);
+    InitMapChangeEvent(work, gsys);
+    work->spawn = *spawn;
+    work->spawn.warpDir = warpDir;
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->mode = MAP_CHANGE_MODE_FLY;
+    GameData_UpdateEscapeRopeZone(gameData, &work->spawn);
     return event;
 }
 
 GameEvent *EventMapChangeFakeWarp_Create(GameSystem *gsys, Field *field, u16 zoneId, const VecFx32 *pos, u16 dir) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeFakeWarp_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeData(&wk->spawn, zoneId, dir, pos->x, pos->y, pos->z);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->lensFlareStarted = TRUE;
+    CreateZoneChangeData(&work->spawn, zoneId, dir, pos->x, pos->y, pos->z);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->lensFlareStarted = TRUE;
     return event;
 }
 
 GameEvent *EventMapChangeEnding_Create(GameSystem *gsys, Field *field, u16 zoneId, const VecFx32 *pos, u16 dir) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeEnding_Callback, sizeof(EventMapChange));
-    EventMapChange *wk = GameEvent_GetData(event);
+    EventMapChange *work = GameEvent_GetData(event);
 
-    InitMapChangeEvent(wk, gsys);
+    InitMapChangeEvent(work, gsys);
     dir = ConvDirectionToWarpDirection(dir);
-    CreateZoneChangeData(&wk->spawn, zoneId, dir, pos->x, pos->y, pos->z);
-    wk->departureTransitionType = WARP_TRANSITION_NONE;
-    wk->mode = MAP_CHANGE_MODE_NORMAL;
-    wk->lensFlareStarted = TRUE;
+    CreateZoneChangeData(&work->spawn, zoneId, dir, pos->x, pos->y, pos->z);
+    work->departureTransitionType = WARP_TRANSITION_NONE;
+    work->mode = MAP_CHANGE_MODE_NORMAL;
+    work->lensFlareStarted = TRUE;
     return event;
 }
 
@@ -1497,25 +1497,25 @@ enum {
 };
 
 GameEventReturnCode EventMapChangeBlackout_Callback(GameEvent *event, u32 *state, void *data) {
-    EventMapChangeBlackout *wk = data;
+    EventMapChangeBlackout *work = data;
 
     switch (*state) {
     case BLACKOUT_LOAD_ZONE:
-        FieldMapControl_LoadBlackoutZone(wk->gsys);
+        FieldMapControl_LoadBlackoutZone(work->gsys);
         (*state)++;
         break;
     case BLACKOUT_RESET_STATE:
-        SetPlayerSpecialState(GameData_GetPlayerState(GSYS_GetGameData(wk->gsys)), FIELD_PLAYER_EXSTATE_NONE);
+        SetPlayerSpecialState(GameData_GetPlayerState(GSYS_GetGameData(work->gsys)), FIELD_PLAYER_EXSTATE_NONE);
         InteractiveSoundSwitchSystem_ResetSwitches(
-            InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(wk->gsys)));
-        GameEvent_ChainNext(event, EventBGMChange_Create(wk->gsys,
-                                                         GetMapBGMIDByPlayerState2(wk->gameData, wk->spawn.zoneId,
-                                                                                   GameData_GetSeason(wk->gameData)),
+            InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(work->gsys)));
+        GameEvent_ChainNext(event, EventBGMChange_Create(work->gsys,
+                                                         GetMapBGMIDByPlayerState2(work->gameData, work->spawn.zoneId,
+                                                                                   GameData_GetSeason(work->gameData)),
                                                          0, 60));
         (*state)++;
         break;
     case BLACKOUT_OPEN_FIELD:
-        GameEvent_ChainNext(event, EventFieldOpen_Create(wk->gsys));
+        GameEvent_ChainNext(event, EventFieldOpen_Create(work->gsys));
         (*state)++;
         break;
     case BLACKOUT_DONE:
@@ -1527,11 +1527,11 @@ GameEventReturnCode EventMapChangeBlackout_Callback(GameEvent *event, u32 *state
 GameEvent *EventMapChangeBlackout_Create(GameSystem *gsys) {
     GSYS_GetGameData(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventMapChangeBlackout_Callback, sizeof(EventMapChangeBlackout));
-    EventMapChangeBlackout *wk = GameEvent_GetData(event);
+    EventMapChangeBlackout *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    SetupTeleportZoneChange(GetReturnLocationIdx(wk->gameData), &wk->spawn);
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    SetupTeleportZoneChange(GetReturnLocationIdx(work->gameData), &work->spawn);
     return event;
 }
 
@@ -1782,26 +1782,26 @@ void GameData_SetGimmickByZone(GameData *gameData, s32 zoneId) {
 
 GameEvent *EventEntralinkWarpIn_CreateCore(GameSystem *gsys, Field *field, ZoneSpawnInfo *spawn, u32 a3, u32 a4) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventEntralinkWarpIn_Callback, sizeof(EventEntralinkWarp));
-    EventEntralinkWarp *wk = GameEvent_GetData(event);
+    EventEntralinkWarp *work = GameEvent_GetData(event);
 
-    wk->spawn = *spawn;
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->field = field;
-    wk->unk28 = a3;
-    wk->unk2C = a4;
+    work->spawn = *spawn;
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->field = field;
+    work->unk28 = a3;
+    work->unk2C = a4;
     return event;
 }
 
 GameEvent *EventEntralinkWarp_Create(GameSystem *gsys, Field *field, ZoneSpawnInfo *spawn) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventEntralinkWarp_Callback, sizeof(EventEntralinkWarp));
-    EventEntralinkWarp *wk = GameEvent_GetData(event);
+    EventEntralinkWarp *work = GameEvent_GetData(event);
 
-    wk->spawn = *spawn;
-    wk->gsys = gsys;
-    wk->gameData = GSYS_GetGameData(gsys);
-    wk->field = field;
-    wk->funfestMissionStatus = getStatusOfFunfestMission(GSYS_GetLinkFestival(gsys));
+    work->spawn = *spawn;
+    work->gsys = gsys;
+    work->gameData = GSYS_GetGameData(gsys);
+    work->field = field;
+    work->funfestMissionStatus = getStatusOfFunfestMission(GSYS_GetLinkFestival(gsys));
     return event;
 }
 
@@ -1813,14 +1813,14 @@ enum {
 };
 
 GameEventReturnCode EventEntralinkWarp_Callback(GameEvent *event, u32 *state, void *data) {
-    EventEntralinkWarp *wk = data;
-    GameSystem *gsys = wk->gsys;
-    Field *field = wk->field;
+    EventEntralinkWarp *work = data;
+    GameSystem *gsys = work->gsys;
+    Field *field = work->field;
 
     switch (*state) {
     case ENTRALINK_PREPARE:
         PlaceName_Cancel(Field_GetPlaceName(field));
-        if (wk->funfestMissionStatus != 0) {
+        if (work->funfestMissionStatus != 0) {
             GFL_SoundSEPlay(SEQ_SE_FLD_131);
             GameEvent_ChainNext(event,
                                 CallFieldMapEntranceOutTransition(gsys, field, FIELD_TRANSITION_FADE_WHITE, 0, 4));
@@ -1835,7 +1835,7 @@ GameEventReturnCode EventEntralinkWarp_Callback(GameEvent *event, u32 *state, vo
         EventMapChange *mapChangeWork = GameEvent_GetData(mapChange);
 
         InitMapChangeEvent(mapChangeWork, gsys);
-        mapChangeWork->spawn = wk->spawn;
+        mapChangeWork->spawn = work->spawn;
         mapChangeWork->departureTransitionType = WARP_TRANSITION_NONE;
         mapChangeWork->canChangeSeason = FALSE;
         GameEvent_ChainNext(event, mapChange);
@@ -1843,7 +1843,7 @@ GameEventReturnCode EventEntralinkWarp_Callback(GameEvent *event, u32 *state, vo
         break;
     }
     case ENTRALINK_FADE_IN:
-        if (wk->funfestMissionStatus != 0) {
+        if (work->funfestMissionStatus != 0) {
             GameEvent_ChainNext(event, EventGameTransition_CreateFadeInEventWithBgRestore(
                                            gsys, field, FIELD_TRANSITION_FADE_WHITE, 0, 2));
         } else {
@@ -1853,7 +1853,7 @@ GameEventReturnCode EventEntralinkWarp_Callback(GameEvent *event, u32 *state, vo
         (*state)++;
         break;
     case ENTRALINK_DONE:
-        BeginForcePlaceNameDisplay(Field_GetPlaceName(field), wk->spawn.zoneId);
+        BeginForcePlaceNameDisplay(Field_GetPlaceName(field), work->spawn.zoneId);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1866,17 +1866,17 @@ enum {
 };
 
 GameEventReturnCode EventEntralinkWarpIn_Callback(GameEvent *event, u32 *state, void *data) {
-    EventEntralinkWarp *wk = data;
-    GameCommSys *comm = GSYS_GetGameCommSystem(wk->gsys);
+    EventEntralinkWarp *work = data;
+    GameCommSys *comm = GSYS_GetGameCommSystem(work->gsys);
 
     switch (*state) {
     case ENTRALINK_IN_CHECK_ALLOWED: {
         u32 scriptId;
 
-        if (!EventEntralinkWarpIn_CheckAllowed(wk->gsys)) {
+        if (!EventEntralinkWarpIn_CheckAllowed(work->gsys)) {
             scriptId = 0x279c;
             *state = ENTRALINK_IN_DONE;
-        } else if (GameData_CheckPairFlag(wk->gameData)) {
+        } else if (GameData_CheckPairFlag(work->gameData)) {
             scriptId = 0x27a1;
             *state = ENTRALINK_IN_DONE;
         } else {
@@ -1884,15 +1884,15 @@ GameEventReturnCode EventEntralinkWarpIn_Callback(GameEvent *event, u32 *state, 
             GameCommSystem_ExitRequest(comm);
             *state = ENTRALINK_IN_WAIT_COMM_END;
         }
-        EventScriptCall_Start(event, scriptId, NULL, 0, Field_GetHeapID(wk->field));
+        EventScriptCall_Start(event, scriptId, NULL, 0, Field_GetHeapID(work->field));
         break;
     }
     case ENTRALINK_IN_WAIT_COMM_END:
         if (!GameCommSystem_BootCheck(comm)) {
             GameCommSystem_ClearCounter(comm);
-            GameData_SetForceSeasonSync(wk->gameData, TRUE);
-            GameData_SetNetID(wk->gameData, NetSystem_GetNetId());
-            GameEvent_ChainNext(event, EventEntralinkWarp_Create(wk->gsys, wk->field, &wk->spawn));
+            GameData_SetForceSeasonSync(work->gameData, TRUE);
+            GameData_SetNetID(work->gameData, NetSystem_GetNetId());
+            GameEvent_ChainNext(event, EventEntralinkWarp_Create(work->gsys, work->field, &work->spawn));
             *state = ENTRALINK_IN_DONE;
         }
         break;

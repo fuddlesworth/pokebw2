@@ -33,57 +33,57 @@ GameProcFunctions MUSICAL_STAGE_PROC_FUNCTIONS = {
     MusicalStageProc_Exit,
 };
 
-static BOOL MusicalStageProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalStageWork *wk;
+static BOOL MusicalStageProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    MusicalStageWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MUSICAL, 0xa8000);
     GFL_OvlLoad(OVERLAY_ID(209));
-    wk = GFL_ProcInitSubsystem(proc, sizeof(MusicalStageWork), HEAPID_MUSICAL);
+    work = GFL_ProcInitSubsystem(proc, sizeof(MusicalStageWork), HEAPID_MUSICAL);
     if (param == NULL) {
         // A test show of four Spinda
-        wk->param = MusicalStageParam_Create(HEAPID_MUSICAL, NULL);
-        MusicalStageParam_CreateNpcPokemon(wk->param, 0, SPECIES_SPINDA, 0, 0xff000000, 60, HEAPID_MUSICAL);
-        MusicalStageParam_CreateNpcPokemon(wk->param, 1, SPECIES_SPINDA, 0, 0xff0000, 120, HEAPID_MUSICAL);
-        MusicalStageParam_CreateNpcPokemon(wk->param, 2, SPECIES_SPINDA, 0, 0xff00, 0xfffd, HEAPID_MUSICAL);
-        MusicalStageParam_CreateNpcPokemon(wk->param, 3, SPECIES_SPINDA, 0, 0xff, 0xffff, HEAPID_MUSICAL);
-        MusicalStageParam_SetEquip(wk->param, 0, 7, 19, 0, 0);
-        MusicalStageParam_SetEquip(wk->param, 0, 8, 19, 0, 1);
-        MusicalStageParam_SetEquip(wk->param, 0, 2, 16, 0, 2);
-        MusicalStageParam_SetEquip(wk->param, 1, 1, 7, 0, 0);
-        MusicalStageParam_SetEquip(wk->param, 1, 5, 9, 0, 1);
-        MusicalStageParam_SetEquip(wk->param, 1, 7, 24, 0, 2);
-        MusicalStageParam_SetEquip(wk->param, 1, 8, 43, 0, 3);
-        MusicalStageParam_SetEquip(wk->param, 2, 7, 31, 0, 0);
-        MusicalStageParam_SetEquip(wk->param, 2, 8, 30, 0, 1);
-        MusicalStageParam_SetEquip(wk->param, 2, 2, 15, 0, 2);
-        MusicalStageParam_SetEquip(wk->param, 3, 7, 30, 0, 0);
-        MusicalStageParam_SetEquip(wk->param, 3, 8, 30, 0, 1);
-        MusicalStageParam_SetEquip(wk->param, 3, 2, 21, 0, 2);
-        wk->param->pokes[1]->owner = MUSICAL_POKEMON_OWNER_EVENT;
+        work->param = MusicalStageParam_Create(HEAPID_MUSICAL, NULL);
+        MusicalStageParam_CreateNpcPokemon(work->param, 0, SPECIES_SPINDA, 0, 0xff000000, 60, HEAPID_MUSICAL);
+        MusicalStageParam_CreateNpcPokemon(work->param, 1, SPECIES_SPINDA, 0, 0xff0000, 120, HEAPID_MUSICAL);
+        MusicalStageParam_CreateNpcPokemon(work->param, 2, SPECIES_SPINDA, 0, 0xff00, 0xfffd, HEAPID_MUSICAL);
+        MusicalStageParam_CreateNpcPokemon(work->param, 3, SPECIES_SPINDA, 0, 0xff, 0xffff, HEAPID_MUSICAL);
+        MusicalStageParam_SetEquip(work->param, 0, 7, 19, 0, 0);
+        MusicalStageParam_SetEquip(work->param, 0, 8, 19, 0, 1);
+        MusicalStageParam_SetEquip(work->param, 0, 2, 16, 0, 2);
+        MusicalStageParam_SetEquip(work->param, 1, 1, 7, 0, 0);
+        MusicalStageParam_SetEquip(work->param, 1, 5, 9, 0, 1);
+        MusicalStageParam_SetEquip(work->param, 1, 7, 24, 0, 2);
+        MusicalStageParam_SetEquip(work->param, 1, 8, 43, 0, 3);
+        MusicalStageParam_SetEquip(work->param, 2, 7, 31, 0, 0);
+        MusicalStageParam_SetEquip(work->param, 2, 8, 30, 0, 1);
+        MusicalStageParam_SetEquip(work->param, 2, 2, 15, 0, 2);
+        MusicalStageParam_SetEquip(work->param, 3, 7, 30, 0, 0);
+        MusicalStageParam_SetEquip(work->param, 3, 8, 30, 0, 1);
+        MusicalStageParam_SetEquip(work->param, 3, 2, 21, 0, 2);
+        work->param->pokes[1]->owner = MUSICAL_POKEMON_OWNER_EVENT;
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_TAIL(HEAPID_MUSICAL_EVENT), 0x80000);
-        wk->param->ov210 = MusicalSystem_InitProgramData(HEAPID_USER);
-        MusicalSystem_LoadProgramData(wk->param->ov210, NULL, NULL, 0, HEAPID_MUSICAL_EVENT);
-        wk->param->program = MusicalProgram_Create(HEAPID_MUSICAL, wk->param->ov210, 0);
-        MusicalProgram_CalculationPoints(HEAPID_MUSICAL, wk->param->program, wk->param);
-        wk->param->pokes[0]->points = 75;
-        wk->param->pokes[1]->points = 45;
-        wk->param->pokes[2]->points = 30;
-        wk->param->pokes[3]->points = 0;
+        work->param->ov210 = MusicalSystem_InitProgramData(HEAPID_USER);
+        MusicalSystem_LoadProgramData(work->param->ov210, NULL, NULL, 0, HEAPID_MUSICAL_EVENT);
+        work->param->program = MusicalProgram_Create(HEAPID_MUSICAL, work->param->ov210, 0);
+        MusicalProgram_CalculationPoints(HEAPID_MUSICAL, work->param->program, work->param);
+        work->param->pokes[0]->points = 75;
+        work->param->pokes[1]->points = 45;
+        work->param->pokes[2]->points = 30;
+        work->param->pokes[3]->points = 0;
     } else {
-        wk->param = param;
+        work->param = param;
     }
     return TRUE;
 }
 
-static BOOL MusicalStageProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalStageWork *wk = work;
+static BOOL MusicalStageProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    MusicalStageWork *work = data;
 
     if (param == NULL) {
-        MusicalProgram_Free(wk->param->program);
-        MusicalSystem_FreeProgramData(wk->param->ov210);
+        MusicalProgram_Free(work->param->program);
+        MusicalSystem_FreeProgramData(work->param->ov210);
         GFL_HeapDelete(HEAPID_MUSICAL_EVENT);
-        wk->param->pokes[1]->owner = MUSICAL_POKEMON_OWNER_STAGE;
-        MusicalStageParam_Free(wk->param);
+        work->param->pokes[1]->owner = MUSICAL_POKEMON_OWNER_STAGE;
+        MusicalStageParam_Free(work->param);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_OvlUnload(OVERLAY_ID(209));
@@ -91,21 +91,21 @@ static BOOL MusicalStageProc_Exit(GameProc *proc, u32 *state, void *param, void 
     return TRUE;
 }
 
-static BOOL MusicalStageProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    MusicalStageWork *wk = work;
+static BOOL MusicalStageProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    MusicalStageWork *work = data;
 
     switch (*state) {
     case MUSICAL_STAGE_STEP_INIT:
-        wk->stage = StageActing_Init(wk->param, HEAPID_MUSICAL);
+        work->stage = StageActing_Init(work->param, HEAPID_MUSICAL);
         *state = MUSICAL_STAGE_STEP_MAIN;
         break;
     case MUSICAL_STAGE_STEP_MAIN:
-        if (StageActing_Main(wk->stage) == TRUE) {
+        if (StageActing_Main(work->stage) == TRUE) {
             *state = MUSICAL_STAGE_STEP_TERM;
         }
         break;
     case MUSICAL_STAGE_STEP_TERM:
-        StageActing_Term(wk->stage);
+        StageActing_Term(work->stage);
         return TRUE;
     }
     return FALSE;

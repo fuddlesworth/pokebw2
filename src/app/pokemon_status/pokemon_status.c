@@ -24,9 +24,9 @@ static BOOL PokemonStatus_ProcMain(GameProc *proc, u32 *state, void *data, void 
 
 GameProcFunctions PSTATUS_PROC_FUNCTIONS = { PokemonStatus_ProcInit, PokemonStatus_ProcMain, PokemonStatus_ProcExit };
 
-static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *work) {
+static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void *arg) {
     PokemonStatusParam *param = data;
-    PStatusWork *wk;
+    PStatusWork *work;
     PokeParty *party;
     PartyPkm *partyPkm;
     BoxPkm *boxPkm;
@@ -35,9 +35,9 @@ static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void 
     switch (*state) {
     case 0:
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEMON_STATUS, 0x50000);
-        wk = GFL_ProcInitSubsystem(proc, sizeof(PStatusWork), HEAPID_POKEMON_STATUS);
-        MI_CpuFill8(wk, 0, sizeof(PStatusWork));
-        wk->heapId = HEAPID_POKEMON_STATUS;
+        work = GFL_ProcInitSubsystem(proc, sizeof(PStatusWork), HEAPID_POKEMON_STATUS);
+        MI_CpuFill8(work, 0, sizeof(PStatusWork));
+        work->heapId = HEAPID_POKEMON_STATUS;
         if (param == NULL) {
             param = GFL_HeapAllocate(HEAPID_USER, sizeof(PokemonStatusParam), FALSE, "p_status.c", 77);
             if (!(GCTX_HIDGetHeldKeys() & PAD_BUTTON_X)) {
@@ -100,11 +100,11 @@ static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void 
             }
             GCTX_HIDSetUsingTouch(TRUE);
         }
-        wk->param = param;
+        work->param = param;
         *state = 1;
         break;
     case 1:
-        if (PokemonStatus_Init(work) == TRUE) {
+        if (PokemonStatus_Init(arg) == TRUE) {
             return TRUE;
         }
         break;
@@ -112,24 +112,24 @@ static BOOL PokemonStatus_ProcInit(GameProc *proc, u32 *state, void *data, void 
     return FALSE;
 }
 
-static BOOL PokemonStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *work) {
-    PStatusWork *wk = work;
+static BOOL PokemonStatus_ProcExit(GameProc *proc, u32 *state, void *data, void *arg) {
+    PStatusWork *work = arg;
 
-    if (PokemonStatus_Exit(wk) == FALSE) {
+    if (PokemonStatus_Exit(work) == FALSE) {
         return FALSE;
     }
     if (data == NULL) {
-        GameData_Free(wk->param->gameData);
-        GFL_HeapFree(wk->param->party);
-        GFL_HeapFree(wk->param);
+        GameData_Free(work->param->gameData);
+        GFL_HeapFree(work->param->party);
+        GFL_HeapFree(work->param);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_POKEMON_STATUS);
     return TRUE;
 }
 
-static BOOL PokemonStatus_ProcMain(GameProc *proc, u32 *state, void *data, void *work) {
-    int result = PokemonStatus_Main(work);
+static BOOL PokemonStatus_ProcMain(GameProc *proc, u32 *state, void *data, void *arg) {
+    int result = PokemonStatus_Main(arg);
 
     if (result == PSTATUS_RESULT_BACK) {
         return TRUE;

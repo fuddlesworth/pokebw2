@@ -405,40 +405,40 @@ BOOL LiveBattleMatchIrc_StepDeliveryEnd(LiveBattleMatchIrc *irc) {
     return FALSE;
 }
 
-static void LiveBattleMatchIrc_OnPlayerData(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    LiveBattleMatchIrc *irc = work;
+static void LiveBattleMatchIrc_OnPlayerData(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    LiveBattleMatchIrc *irc = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         irc->playerDataArrived = TRUE;
     }
 }
 
-static void LiveBattleMatchIrc_OnParty(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    LiveBattleMatchIrc *irc = work;
+static void LiveBattleMatchIrc_OnParty(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    LiveBattleMatchIrc *irc = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         irc->partyArrived = TRUE;
     }
 }
 
-static void LiveBattleMatchIrc_OnUnused(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    LiveBattleMatchIrc *irc = work;
+static void LiveBattleMatchIrc_OnUnused(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    LiveBattleMatchIrc *irc = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         irc->unusedArrived = TRUE;
     }
 }
 
-static void LiveBattleMatchIrc_OnReady(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    LiveBattleMatchIrc *irc = work;
+static void LiveBattleMatchIrc_OnReady(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    LiveBattleMatchIrc *irc = arg;
 
     if (handle == NetHandle_GetOwn() && netId != GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         irc->readyArrived = TRUE;
     }
 }
 
-static void *LiveBattleMatchIrc_GetBuffer(int netId, void *work, int size) {
-    LiveBattleMatchIrc *irc = work;
+static void *LiveBattleMatchIrc_GetBuffer(int netId, void *data, int size) {
+    LiveBattleMatchIrc *irc = data;
 
     if (netId == GFL_NetGetHandleNetId(NetHandle_GetOwn())) {
         GFL_ASSERT(0);

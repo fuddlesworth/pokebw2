@@ -22,6 +22,6 @@ enum {
     POKEDEX_LIST_UI_CANCEL,
 };
 
-int PokedexListUI_Main(PokedexListWork *wk);
+int PokedexListUI_Main(PokedexListWork *work);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_LIST_UI_H

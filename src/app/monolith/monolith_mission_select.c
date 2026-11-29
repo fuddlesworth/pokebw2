@@ -260,25 +260,25 @@ static void MonolithMission_LoadFestival(MonolithScreenParam *screen, MonolithMi
 static void MonolithMission_FreeFestival(MonolithScreenParam *screen, MonolithMissionWork *mfw);
 static void MonolithMission_CreateBGs(void);
 static void MonolithMission_ReleaseBGs(void);
-static void MonolithMission_LoadGraphics(MonolithMissionWork *mfw, MonolithWork *wk);
+static void MonolithMission_LoadGraphics(MonolithMissionWork *mfw, MonolithWork *work);
 static void MonolithMission_FreeBarChar(MonolithMissionWork *mfw);
-static void MonolithMission_CreateWindows(MonolithMissionWork *mfw, MonolithWork *wk);
+static void MonolithMission_CreateWindows(MonolithMissionWork *mfw, MonolithWork *work);
 static void MonolithMission_FreeWindows(MonolithMissionWork *mfw);
 static void MonolithMission_DrawTitle(MonolithScreenParam *screen, MonolithMissionWork *mfw);
-static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *wk, u32 msgId);
-static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, MonolithWork *wk, u32 msgId);
-static BOOL MonolithMission_UpdateMessage(MonolithWork *wk, MonolithMissionWork *mfw);
+static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *work, u32 msgId);
+static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, MonolithWork *work, u32 msgId);
+static BOOL MonolithMission_UpdateMessage(MonolithWork *work, MonolithMissionWork *mfw);
 static void MonolithMission_ClearMessage(MonolithMissionWork *mfw);
 static void MonolithMission_ClearUnusedRows(MonolithMissionWork *mfw);
-static void MonolithMission_CreateList(MonolithScreenParam *screen, MonolithMissionWork *mfw, MonolithWork *wk);
+static void MonolithMission_CreateList(MonolithScreenParam *screen, MonolithMissionWork *mfw, MonolithWork *work);
 static void MonolithMission_FreeList(MonolithMissionWork *mfw);
-static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *wk, int count);
-static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *wk, int level);
-static void MonolithMission_CreateRowActors(MonolithMissionWork *mfw, MonolithWork *wk);
+static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *work, int count);
+static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *work, int level);
+static void MonolithMission_CreateRowActors(MonolithMissionWork *mfw, MonolithWork *work);
 static void MonolithMission_DeleteRowActors(MonolithMissionWork *mfw);
 static void MonolithMission_CreateStartButton(MonolithScreenParam *screen, MonolithMissionWork *mfw);
 static void MonolithMission_DeleteStartButton(MonolithMissionWork *mfw);
-static void MonolithMission_UpdateStartButton(MonolithWork *wk, MonolithMissionWork *mfw);
+static void MonolithMission_UpdateStartButton(MonolithWork *work, MonolithMissionWork *mfw);
 static void MonolithMission_CreateReturnButton(MonolithScreenParam *screen, MonolithMissionWork *mfw);
 static void MonolithMission_DeleteReturnButton(MonolithMissionWork *mfw);
 static void MonolithMission_UpdateReturnButton(MonolithMissionWork *mfw);
@@ -306,9 +306,9 @@ static void MonolithMission_SetIconVisible(MonolithMissionWork *mfw, int index, 
 static void MonolithMission_SetIconSequence(MonolithMissionWork *mfw, int index, int sequence);
 static void MonolithMission_UpdateNewIcons(MonolithMissionWork *mfw);
 static void MonolithMission_UpdateClearedIcons(MonolithMissionWork *mfw);
-static void MonolithMission_CreateLevelButtons(MonolithWork *wk, MonolithMissionWork *mfw);
+static void MonolithMission_CreateLevelButtons(MonolithWork *work, MonolithMissionWork *mfw);
 static void MonolithMission_DeleteLevelButtons(MonolithMissionWork *mfw);
-static void MonolithMission_DrawLevelButton(MonolithWork *wk, MonolithMissionWork *mfw, int index);
+static void MonolithMission_DrawLevelButton(MonolithWork *work, MonolithMissionWork *mfw, int index);
 static void MonolithMission_SetLevelButtonVisible(MonolithMissionWork *mfw, int index, BOOL visible);
 static void MonolithMission_UpdateLevelButtons(MonolithScreenParam *screen, MonolithMissionWork *mfw);
 static BOOL MonolithMission_IsAvailable(MonolithScreenParam *screen, MonolithMissionWork *mfw, int index);
@@ -408,9 +408,9 @@ static const MonolithMissionIcon sMonolithMissionIcons[MONOLITH_MISSION_ICON_COU
 
 // clang-format on
 
-static BOOL MonolithMission_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithMission_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithMissionWork *mfw = work;
+    MonolithMissionWork *mfw = data;
     BOOL printing;
 
     switch (*state) {
@@ -474,9 +474,9 @@ static BOOL MonolithMission_Init(GameProc *proc, u32 *state, void *param, void *
     return FALSE;
 }
 
-static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithMissionWork *mfw = work;
+    MonolithMissionWork *mfw = data;
     u32 pressed;
     int hit;
     BOOL yes;
@@ -680,9 +680,9 @@ static BOOL MonolithMission_Main(GameProc *proc, u32 *state, void *param, void *
     return FALSE;
 }
 
-static BOOL MonolithMission_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithMission_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithMissionWork *mfw = work;
+    MonolithMissionWork *mfw = data;
 
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
@@ -745,12 +745,12 @@ static void MonolithMission_ReleaseBGs(void) {
     GFL_BGSystemReleaseBG(MONOLITH_MISSION_BG_LIST);
 }
 
-static void MonolithMission_LoadGraphics(MonolithMissionWork *mfw, MonolithWork *wk) {
+static void MonolithMission_LoadGraphics(MonolithMissionWork *mfw, MonolithWork *work) {
     ArcTool *menuArc;
 
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 7, MONOLITH_MISSION_BG_LIST, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSystemLoadArcNCGRStatic(wk->arc, 16, MONOLITH_MISSION_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 9, MONOLITH_MISSION_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 7, MONOLITH_MISSION_BG_LIST, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadArcNCGRStatic(work->arc, 16, MONOLITH_MISSION_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 9, MONOLITH_MISSION_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
     menuArc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_MONOLITH);
     mfw->barChar = GFL_BGSystemAllocChar(MONOLITH_MISSION_BG_FRAME, 0x80, TRUE);
     GFL_BGSystemLoadArcNCGRStatic(menuArc, 28, MONOLITH_MISSION_BG_FRAME, mfw->barChar, 0x80, FALSE, HEAPID_MONOLITH);
@@ -764,9 +764,9 @@ static void MonolithMission_FreeBarChar(MonolithMissionWork *mfw) {
     GFL_BGSystemFreeCharMemory(MONOLITH_MISSION_BG_FRAME, mfw->barChar, 0x80);
 }
 
-static void MonolithMission_CreateWindows(MonolithMissionWork *mfw, MonolithWork *wk) {
+static void MonolithMission_CreateWindows(MonolithMissionWork *mfw, MonolithWork *work) {
     LoadSystemMessageBoxBGChar(MONOLITH_MISSION_BG_TEXT, 1, 0, HEAPID_MONOLITH);
-    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
+    PaletteFade_LoadNCLREx(work->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
                            PALFADE_BUFFER_SUB_BG, 0x20, 11 * 0x10, 0);
     mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE] =
         BmpWindow_CreateDynamic(MONOLITH_MISSION_BG_TEXT, 1, 19, 30, 4, 13, TRUE);
@@ -788,39 +788,41 @@ static void MonolithMission_FreeWindows(MonolithMissionWork *mfw) {
 
 static void MonolithMission_DrawTitle(MonolithScreenParam *screen, MonolithMissionWork *mfw) {
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 44);
-    MonolithWork *wk = screen->work;
+    MonolithWork *work = screen->work;
 
-    PrintWindow_PrintNoColor(&mfw->titlePrint, wk->printQueue, 24, 4, str, wk->font);
+    PrintWindow_PrintNoColor(&mfw->titlePrint, work->printQueue, 24, 4, str, work->font);
     GFL_StringBufFree(str);
 }
 
-static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *wk, u32 msgId) {
+static void MonolithMission_ShowMessage(MonolithMissionWork *mfw, MonolithWork *work, u32 msgId) {
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mfw->messageString = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->messageString,
-                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mfw->messageString = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    mfw->print_stream =
+        PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->messageString, work->font,
+                           TextSpeed_GetCurrentWait(), work->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
-static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, MonolithWork *wk, u32 msgId) {
+static void MonolithMission_ShowMessageExpanded(MonolithMissionWork *mfw, MonolithWork *work, u32 msgId) {
     StrBuf *str;
 
     GFL_ASSERT(mfw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
     mfw->messageString = GFL_StringBufCreate(256, HEAPID_MONOLITH);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, mfw->messageString, str);
+    GFL_WordSetFormatStringBuffer(work->wordSet, mfw->messageString, str);
     GFL_StringBufFree(str);
-    mfw->print_stream = PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->messageString,
-                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mfw->print_stream =
+        PrintStream_Create(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], 0, 0, mfw->messageString, work->font,
+                           TextSpeed_GetCurrentWait(), work->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mfw->windows[MONOLITH_MISSION_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
-static BOOL MonolithMission_UpdateMessage(MonolithWork *wk, MonolithMissionWork *mfw) {
-    return AppPrintSystemCommon_Update(&wk->printSystem, mfw->print_stream);
+static BOOL MonolithMission_UpdateMessage(MonolithWork *work, MonolithMissionWork *mfw) {
+    return AppPrintSystemCommon_Update(&work->printSystem, mfw->print_stream);
 }
 
 static void MonolithMission_ClearMessage(MonolithMissionWork *mfw) {
@@ -849,7 +851,7 @@ static void MonolithMission_ClearUnusedRows(MonolithMissionWork *mfw) {
 }
 
 // Lists the missions that can be joined, with an empty row at each end
-static void MonolithMission_CreateList(MonolithScreenParam *screen, MonolithMissionWork *mfw, MonolithWork *wk) {
+static void MonolithMission_CreateList(MonolithScreenParam *screen, MonolithMissionWork *mfw, MonolithWork *work) {
     int i;
     int count = 0;
 
@@ -880,7 +882,7 @@ static void MonolithMission_FreeList(MonolithMissionWork *mfw) {
 }
 
 // Draws the names of the list into their bitmaps, at most 100 rows a frame; returns whether all are drawn
-static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *wk, int count) {
+static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *work, int count) {
     int drawn = 0;
     StrBuf *str = GFL_StringBufCreate(37, HEAPID_MONOLITH);
     FestMissionConfig mission;
@@ -890,7 +892,7 @@ static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *wk,
         if (i >= 1 && i < mfw->count - 1) {
             FestivalText_LoadMission(mfw->funfestText, mfw->ids[i], 0, &mission);
             FunfestMission_GetMessage(mfw->funfestText, str, &mission, MONOLITH_MISSION_TEXT_HEAP);
-            GFL_TextRendererDrawToBitmapEx(mfw->listBitmaps[i], 0, 0, str, wk->font, MONOLITH_MISSION_TEXT_COLOR);
+            GFL_TextRendererDrawToBitmapEx(mfw->listBitmaps[i], 0, 0, str, work->font, MONOLITH_MISSION_TEXT_COLOR);
         }
         if (++drawn >= 100) {
             break;
@@ -905,7 +907,7 @@ static BOOL MonolithMission_DrawList(MonolithMissionWork *mfw, MonolithWork *wk,
 }
 
 // Draws the cursor's row again, with its mission at a level
-static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *wk, int level) {
+static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *work, int level) {
     StrBuf *str;
     FestMissionConfig mission;
 
@@ -913,20 +915,20 @@ static void MonolithMission_RedrawRow(MonolithMissionWork *mfw, MonolithWork *wk
     str = GFL_StringBufCreate(37, HEAPID_MONOLITH);
     FestivalText_LoadMission(mfw->funfestText, mfw->ids[mfw->cursor], level, &mission);
     FunfestMission_GetMessage(mfw->funfestText, str, &mission, MONOLITH_MISSION_TEXT_HEAP);
-    GFL_TextRendererDrawToBitmapEx(mfw->listBitmaps[mfw->cursor], 0, 0, str, wk->font, MONOLITH_MISSION_TEXT_COLOR);
+    GFL_TextRendererDrawToBitmapEx(mfw->listBitmaps[mfw->cursor], 0, 0, str, work->font, MONOLITH_MISSION_TEXT_COLOR);
     GFL_StringBufFree(str);
     MonolithMission_UpdateRows(mfw);
     mfw->rowsChanged = TRUE;
 }
 
-static void MonolithMission_CreateRowActors(MonolithMissionWork *mfw, MonolithWork *wk) {
-    BmpOamActorSetup setup = { NULL, 32, 0, wk->actorResource[1].fontPalette, 0, 10, 3, 1, CELL_ACTOR_VRAM_SUB };
+static void MonolithMission_CreateRowActors(MonolithMissionWork *mfw, MonolithWork *work) {
+    BmpOamActorSetup setup = { NULL, 32, 0, work->actorResource[1].fontPalette, 0, 10, 3, 1, CELL_ACTOR_VRAM_SUB };
     int i;
 
     for (i = 0; i < MONOLITH_MISSION_ROW_COUNT; i++) {
         mfw->rowBitmaps[i] = GFL_BitmapCreate(23, 2, 0x20, HEAPID_MONOLITH);
         setup.bitmap = mfw->rowBitmaps[i];
-        mfw->rowActors[i] = BmpOam_ActorAdd(wk->bmpOam, &setup);
+        mfw->rowActors[i] = BmpOam_ActorAdd(work->bmpOam, &setup);
     }
 }
 
@@ -950,8 +952,8 @@ static void MonolithMission_DeleteStartButton(MonolithMissionWork *mfw) {
     MonolithTool_DeleteText(&mfw->startButton);
 }
 
-static void MonolithMission_UpdateStartButton(MonolithWork *wk, MonolithMissionWork *mfw) {
-    MonolithTool_UpdateText(wk, &mfw->startButton);
+static void MonolithMission_UpdateStartButton(MonolithWork *work, MonolithMissionWork *mfw) {
+    MonolithTool_UpdateText(work, &mfw->startButton);
 }
 
 static void MonolithMission_CreateReturnButton(MonolithScreenParam *screen, MonolithMissionWork *mfw) {
@@ -1398,12 +1400,12 @@ static void MonolithMission_UpdateClearedIcons(MonolithMissionWork *mfw) {
     }
 }
 
-static void MonolithMission_CreateLevelButtons(MonolithWork *wk, MonolithMissionWork *mfw) {
+static void MonolithMission_CreateLevelButtons(MonolithWork *work, MonolithMissionWork *mfw) {
     BmpOamActorSetup setup;
     int i;
 
     setup.bitmap = NULL;
-    setup.palette = wk->actorResource[1].fontPalette;
+    setup.palette = work->actorResource[1].fontPalette;
     setup.paletteOffset = 0;
     setup.surface = 1;
     setup.vramType = CELL_ACTOR_VRAM_SUB;
@@ -1414,8 +1416,8 @@ static void MonolithMission_CreateLevelButtons(MonolithWork *wk, MonolithMission
         setup.bgPriority = sMonolithMissionLevelButtons[i * LEVEL_BUTTON_VALUES + LEVEL_BUTTON_BG_PRIORITY];
         mfw->levelBitmaps[i] = GFL_BitmapCreate(6, 2, 0x20, HEAPID_MONOLITH);
         setup.bitmap = mfw->levelBitmaps[i];
-        mfw->levelActors[i] = BmpOam_ActorAdd(wk->bmpOam, &setup);
-        MonolithMission_DrawLevelButton(wk, mfw, i);
+        mfw->levelActors[i] = BmpOam_ActorAdd(work->bmpOam, &setup);
+        MonolithMission_DrawLevelButton(work, mfw, i);
     }
 }
 
@@ -1429,14 +1431,14 @@ static void MonolithMission_DeleteLevelButtons(MonolithMissionWork *mfw) {
 }
 
 // Draws the text of a level's button
-static void MonolithMission_DrawLevelButton(MonolithWork *wk, MonolithMissionWork *mfw, int index) {
+static void MonolithMission_DrawLevelButton(MonolithWork *work, MonolithMissionWork *mfw, int index) {
     StrBuf *str;
     StrBuf *format;
 
-    WordSetNumber(wk->wordSet, 0, index + 1, 1, 0, TRUE);
+    WordSetNumber(work->wordSet, 0, index + 1, 1, 0, TRUE);
     str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
-    format = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 63);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, str, format);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 63);
+    GFL_WordSetFormatStringBuffer(work->wordSet, str, format);
     GFL_TextRendererDrawToBitmapEx(mfw->levelBitmaps[index], 0, 0, str, mfw->font, MONOLITH_MISSION_TEXT_COLOR);
     BmpOam_ActorBmpTrans(mfw->levelActors[index]);
     GFL_StringBufFree(format);

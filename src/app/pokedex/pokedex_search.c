@@ -19,24 +19,24 @@ const GameProcFunctions PokedexSearch_ProcFunctions = {
     PokedexSearch_ProcEnd,
 };
 
-static BOOL PokedexSearch_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    PokedexSearchWork *wk;
+static BOOL PokedexSearch_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
+    PokedexSearchWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEDEX_SEARCH, 0x60000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PokedexSearchWork), HEAPID_POKEDEX_SEARCH);
-    MI_CpuFill8(wk, 0, sizeof(PokedexSearchWork));
-    wk->param = param;
+    work = GFL_ProcInitSubsystem(proc, sizeof(PokedexSearchWork), HEAPID_POKEDEX_SEARCH);
+    MI_CpuFill8(work, 0, sizeof(PokedexSearchWork));
+    work->param = param;
     return TRUE;
 }
 
-static BOOL PokedexSearch_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    if (PokedexSearchSequence_Main(work) == FALSE) {
+static BOOL PokedexSearch_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    if (PokedexSearchSequence_Main(data) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL PokedexSearch_ProcEnd(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PokedexSearch_ProcEnd(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_POKEDEX_SEARCH);
     return TRUE;

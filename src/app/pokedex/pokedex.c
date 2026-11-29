@@ -126,190 +126,190 @@ static const PokedexStateFunction sPokedexStates[STATE_EXIT] = {
     Pokedex_StateAfterAwards,
 };
 
-static BOOL Pokedex_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    PokedexWork *wk;
+static BOOL Pokedex_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    PokedexWork *work;
     PokedexParam *pokedexParam = param;
     PokedexHabitatSave *habitat;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_POKEDEX, 0x10000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PokedexWork), HEAPID_POKEDEX);
-    MI_CpuFill8(wk, 0, sizeof(PokedexWork));
-    wk->param = pokedexParam;
-    wk->procManager = CreateGameProcManager(HEAPID_POKEDEX);
-    wk->count = PokedexCommon_CreateList(wk->param->pokedex, &wk->list, HEAPID_POKEDEX);
-    wk->searched = FALSE;
-    PokedexCommon_SelectSeen(wk->param->pokedex, wk->list, wk->count);
-    PokedexCommon_InitCriteria(wk->param->pokedex, &wk->criteria);
-    habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(wk->param->gameData));
+    work = GFL_ProcInitSubsystem(proc, sizeof(PokedexWork), HEAPID_POKEDEX);
+    MI_CpuFill8(work, 0, sizeof(PokedexWork));
+    work->param = pokedexParam;
+    work->procManager = CreateGameProcManager(HEAPID_POKEDEX);
+    work->count = PokedexCommon_CreateList(work->param->pokedex, &work->list, HEAPID_POKEDEX);
+    work->searched = FALSE;
+    PokedexCommon_SelectSeen(work->param->pokedex, work->list, work->count);
+    PokedexCommon_InitCriteria(work->param->pokedex, &work->criteria);
+    habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(work->param->gameData));
     PokedexHabitatSave_SetSeason(habitat, Season_GetRealTime());
     PokedexHabitatSave_SetType(habitat, 0);
-    if (wk->param->start == POKEDEX_START_OPEN) {
-        wk->state = STATE_OPEN;
-    } else if (wk->param->start == POKEDEX_START_LIST) {
-        if (PokemonDex_GetMode(wk->param->pokedex) == DEX_HABITAT) {
-            wk->state = STATE_AWARDS;
+    if (work->param->start == POKEDEX_START_OPEN) {
+        work->state = STATE_OPEN;
+    } else if (work->param->start == POKEDEX_START_LIST) {
+        if (PokemonDex_GetMode(work->param->pokedex) == DEX_HABITAT) {
+            work->state = STATE_AWARDS;
         } else {
-            wk->state = STATE_LIST;
+            work->state = STATE_LIST;
         }
-    } else if (wk->param->start == POKEDEX_START_INFO) {
-        wk->state = STATE_DETAIL;
-        wk->page = POKEDEX_DETAIL_PAGE_INFO;
-    } else if (wk->param->start == POKEDEX_START_MAP) {
-        wk->state = STATE_DETAIL;
-        wk->page = POKEDEX_DETAIL_PAGE_MAP;
-    } else if (wk->param->start == POKEDEX_START_VOICE) {
-        wk->state = STATE_DETAIL;
-        wk->page = POKEDEX_DETAIL_PAGE_VOICE;
-    } else if (wk->param->start == POKEDEX_START_FORM) {
-        wk->state = STATE_DETAIL;
-        wk->page = POKEDEX_DETAIL_PAGE_FORM;
-    } else if (wk->param->start == POKEDEX_START_AWARDS) {
-        wk->state = STATE_AWARDS;
-    } else if (wk->param->start == POKEDEX_START_HABITATS) {
-        wk->state = STATE_HABITAT;
+    } else if (work->param->start == POKEDEX_START_INFO) {
+        work->state = STATE_DETAIL;
+        work->page = POKEDEX_DETAIL_PAGE_INFO;
+    } else if (work->param->start == POKEDEX_START_MAP) {
+        work->state = STATE_DETAIL;
+        work->page = POKEDEX_DETAIL_PAGE_MAP;
+    } else if (work->param->start == POKEDEX_START_VOICE) {
+        work->state = STATE_DETAIL;
+        work->page = POKEDEX_DETAIL_PAGE_VOICE;
+    } else if (work->param->start == POKEDEX_START_FORM) {
+        work->state = STATE_DETAIL;
+        work->page = POKEDEX_DETAIL_PAGE_FORM;
+    } else if (work->param->start == POKEDEX_START_AWARDS) {
+        work->state = STATE_AWARDS;
+    } else if (work->param->start == POKEDEX_START_HABITATS) {
+        work->state = STATE_HABITAT;
     } else {
-        wk->state = STATE_SEARCH;
+        work->state = STATE_SEARCH;
     }
     return TRUE;
 }
 
-static BOOL Pokedex_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    PokedexWork *wk = work;
+static BOOL Pokedex_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    PokedexWork *work = data;
 
-    if (wk->state == STATE_EXIT) {
+    if (work->state == STATE_EXIT) {
         return TRUE;
     }
-    wk->procRunning = GFL_ProcManagerUpdate(wk->procManager);
-    wk->state = sPokedexStates[wk->state](wk);
+    work->procRunning = GFL_ProcManagerUpdate(work->procManager);
+    work->state = sPokedexStates[work->state](work);
     return FALSE;
 }
 
-static BOOL Pokedex_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    PokedexWork *wk = work;
+static BOOL Pokedex_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    PokedexWork *work = data;
 
-    Pokedex_FreeList(wk);
-    Pokedex_FreeHabitatList(wk);
-    FreeGameProcManager(wk->procManager);
+    Pokedex_FreeList(work);
+    Pokedex_FreeHabitatList(work);
+    FreeGameProcManager(work->procManager);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_POKEDEX);
     return TRUE;
 }
 
-static void Pokedex_FreeList(PokedexWork *work) {
-    if (work->list != NULL) {
-        GFL_HeapFree(work->list);
-        work->list = NULL;
+static void Pokedex_FreeList(PokedexWork *data) {
+    if (data->list != NULL) {
+        GFL_HeapFree(data->list);
+        data->list = NULL;
     }
 }
 
-static void Pokedex_FreeHabitatList(PokedexWork *work) {
-    if (work->habitatList != NULL) {
-        GFL_HeapFree(work->habitatList);
-        work->habitatList = NULL;
+static void Pokedex_FreeHabitatList(PokedexWork *data) {
+    if (data->habitatList != NULL) {
+        GFL_HeapFree(data->habitatList);
+        data->habitatList = NULL;
     }
 }
 
-static u32 Pokedex_SetNextState(PokedexWork *work, u32 state) {
-    work->nextState = state;
+static u32 Pokedex_SetNextState(PokedexWork *data, u32 state) {
+    data->nextState = state;
     return STATE_WAIT_PROC;
 }
 
-static u32 Pokedex_StateWaitProc(PokedexWork *work) {
-    if (work->procRunning != TRUE) {
-        return work->nextState;
+static u32 Pokedex_StateWaitProc(PokedexWork *data) {
+    if (data->procRunning != TRUE) {
+        return data->nextState;
     }
     return STATE_WAIT_PROC;
 }
 
-static u32 Pokedex_StateOpen(PokedexWork *work) {
+static u32 Pokedex_StateOpen(PokedexWork *data) {
     PokedexOpenParam *open = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexOpenParam), FALSE, "zukan.c", 362);
 
-    work->subParam = open;
-    open->gameData = work->param->gameData;
-    open->playerInfo = work->param->playerInfo;
-    QueueGameProc(work->procManager, OVERLAY_POKEDEX_OPEN, &POKEDEX_OPEN_PROC_FUNCTIONS, work->subParam);
-    return Pokedex_SetNextState(work, STATE_AFTER_OPEN);
+    data->subParam = open;
+    open->gameData = data->param->gameData;
+    open->playerInfo = data->param->playerInfo;
+    QueueGameProc(data->procManager, OVERLAY_POKEDEX_OPEN, &POKEDEX_OPEN_PROC_FUNCTIONS, data->subParam);
+    return Pokedex_SetNextState(data, STATE_AFTER_OPEN);
 }
 
-static u32 Pokedex_StateAfterOpen(PokedexWork *work) {
-    PokedexOpenParam *open = work->subParam;
+static u32 Pokedex_StateAfterOpen(PokedexWork *data) {
+    PokedexOpenParam *open = data->subParam;
     u32 next;
 
     switch (open->result) {
     case POKEDEX_OPEN_RESULT_BACK:
-        work->param->result = 0;
+        data->param->result = 0;
         next = STATE_EXIT;
         break;
     case POKEDEX_OPEN_RESULT_CLOSE:
-        work->param->result = 1;
+        data->param->result = 1;
         next = STATE_EXIT;
         break;
     case POKEDEX_OPEN_RESULT_DONE:
-        if (PokemonDex_GetMode(work->param->pokedex) == DEX_HABITAT) {
+        if (PokemonDex_GetMode(data->param->pokedex) == DEX_HABITAT) {
             next = STATE_AWARDS;
         } else {
             next = STATE_LIST;
         }
         break;
     }
-    GFL_HeapFree(work->subParam);
+    GFL_HeapFree(data->subParam);
     return next;
 }
 
-static u32 Pokedex_StateList(PokedexWork *work) {
+static u32 Pokedex_StateList(PokedexWork *data) {
     PokedexListParam *list = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexListParam), FALSE, "zukan.c", 430);
 
-    work->subParam = list;
-    list->gameData = work->param->gameData;
-    list->pokedex = work->param->pokedex;
+    data->subParam = list;
+    list->gameData = data->param->gameData;
+    list->pokedex = data->param->pokedex;
     if (PokemonDex_GetMode(list->pokedex) == DEX_HABITAT) {
-        PokemonDex_SetMode(work->param->pokedex, DEX_REGIONAL);
+        PokemonDex_SetMode(data->param->pokedex, DEX_REGIONAL);
     }
-    list->searched = work->searched;
-    if (work->searched == 0 && PokedexCommon_IsFirstShown(work->param->pokedex) == 0) {
-        list->list = work->list + 1;
-        list->count = work->count - 1;
+    list->searched = data->searched;
+    if (data->searched == 0 && PokedexCommon_IsFirstShown(data->param->pokedex) == 0) {
+        list->list = data->list + 1;
+        list->count = data->count - 1;
     } else {
-        list->list = work->list;
-        list->count = work->count;
+        list->list = data->list;
+        list->count = data->count;
     }
-    QueueGameProc(work->procManager, OVERLAY_ID(299), &PokedexList_ProcFunctions, work->subParam);
-    return Pokedex_SetNextState(work, STATE_AFTER_LIST);
+    QueueGameProc(data->procManager, OVERLAY_ID(299), &PokedexList_ProcFunctions, data->subParam);
+    return Pokedex_SetNextState(data, STATE_AFTER_LIST);
 }
 
-static u32 Pokedex_StateAfterList(PokedexWork *work) {
-    PokedexListParam *list = work->subParam;
+static u32 Pokedex_StateAfterList(PokedexWork *data) {
+    PokedexListParam *list = data->subParam;
     u32 next;
 
     switch (list->result) {
     case LIST_RESULT_BACK:
-        if (work->searched == 0) {
-            work->param->result = 0;
+        if (data->searched == 0) {
+            data->param->result = 0;
             next = STATE_EXIT;
         } else {
-            Pokedex_FreeList(work);
-            work->count = PokedexCommon_CreateList(work->param->pokedex, &work->list, HEAPID_POKEDEX);
-            work->searched = 0;
+            Pokedex_FreeList(data);
+            data->count = PokedexCommon_CreateList(data->param->pokedex, &data->list, HEAPID_POKEDEX);
+            data->searched = 0;
             next = STATE_LIST;
         }
         break;
     case LIST_RESULT_CLOSE:
-        work->param->result = 1;
+        data->param->result = 1;
         next = STATE_EXIT;
         break;
     case LIST_RESULT_DETAIL_NEXT:
-        Pokedex_FreeList(work);
-        work->count = PokedexCommon_CreateList(work->param->pokedex, &work->list, HEAPID_POKEDEX);
+        Pokedex_FreeList(data);
+        data->count = PokedexCommon_CreateList(data->param->pokedex, &data->list, HEAPID_POKEDEX);
         next = STATE_LIST;
         break;
     case LIST_RESULT_DETAIL:
         next = STATE_DETAIL;
-        work->page = POKEDEX_DETAIL_PAGE_INFO;
+        data->page = POKEDEX_DETAIL_PAGE_INFO;
         break;
     case LIST_RESULT_SEARCH:
-        if (work->searched == 1) {
-            Pokedex_FreeList(work);
-            work->count = PokedexCommon_CreateList(work->param->pokedex, &work->list, HEAPID_POKEDEX);
+        if (data->searched == 1) {
+            Pokedex_FreeList(data);
+            data->count = PokedexCommon_CreateList(data->param->pokedex, &data->list, HEAPID_POKEDEX);
         }
         next = STATE_SEARCH;
         break;
@@ -317,74 +317,74 @@ static u32 Pokedex_StateAfterList(PokedexWork *work) {
         next = STATE_AWARDS;
         break;
     default:
-        work->param->result = 0;
+        data->param->result = 0;
         next = STATE_EXIT;
         break;
     }
-    GFL_HeapFree(work->subParam);
+    GFL_HeapFree(data->subParam);
     return next;
 }
 
-static u32 Pokedex_StateSearch(PokedexWork *work) {
+static u32 Pokedex_StateSearch(PokedexWork *data) {
     PokedexSearchParam *search = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexSearchParam), FALSE, "zukan.c", 537);
 
-    work->subParam = search;
-    search->gameData = work->param->gameData;
-    search->pokedex = work->param->pokedex;
-    search->criteria = &work->criteria;
+    data->subParam = search;
+    search->gameData = data->param->gameData;
+    search->pokedex = data->param->pokedex;
+    search->criteria = &data->criteria;
     search->list = NULL;
     search->count = 0;
-    QueueGameProc(work->procManager, OVERLAY_ID(300), &PokedexSearch_ProcFunctions, work->subParam);
-    return Pokedex_SetNextState(work, STATE_AFTER_SEARCH);
+    QueueGameProc(data->procManager, OVERLAY_ID(300), &PokedexSearch_ProcFunctions, data->subParam);
+    return Pokedex_SetNextState(data, STATE_AFTER_SEARCH);
 }
 
-static u32 Pokedex_StateAfterSearch(PokedexWork *work) {
-    PokedexSearchParam *search = work->subParam;
+static u32 Pokedex_StateAfterSearch(PokedexWork *data) {
+    PokedexSearchParam *search = data->subParam;
     u32 next;
 
     switch (search->result) {
     case SEARCH_RESULT_FOUND:
-        Pokedex_FreeList(work);
-        if (PokemonDex_GetMode(work->param->pokedex) == DEX_HABITAT) {
-            PokemonDex_SetMode(work->param->pokedex, DEX_REGIONAL);
+        Pokedex_FreeList(data);
+        if (PokemonDex_GetMode(data->param->pokedex) == DEX_HABITAT) {
+            PokemonDex_SetMode(data->param->pokedex, DEX_REGIONAL);
         }
-        work->list = search->list;
-        work->count = search->count;
-        work->searched = 1;
+        data->list = search->list;
+        data->count = search->count;
+        data->searched = 1;
         next = STATE_LIST;
         break;
     case SEARCH_RESULT_CANCEL:
-        if (PokemonDex_GetMode(work->param->pokedex) == DEX_HABITAT) {
-            PokemonDex_SetMode(work->param->pokedex, DEX_REGIONAL);
+        if (PokemonDex_GetMode(data->param->pokedex) == DEX_HABITAT) {
+            PokemonDex_SetMode(data->param->pokedex, DEX_REGIONAL);
         }
-        work->searched = 0;
+        data->searched = 0;
         next = STATE_LIST;
         break;
     case SEARCH_RESULT_CLOSE:
     default:
-        work->param->result = 1;
+        data->param->result = 1;
         next = STATE_EXIT;
         break;
     }
-    GFL_HeapFree(work->subParam);
+    GFL_HeapFree(data->subParam);
     return next;
 }
 
-static u32 Pokedex_StateDetail(PokedexWork *work) {
-    u16 current = PokemonDex_GetLastSpecies(GameData_GetPokedex(work->param->gameData));
+static u32 Pokedex_StateDetail(PokedexWork *data) {
+    u16 current = PokemonDex_GetLastSpecies(GameData_GetPokedex(data->param->gameData));
     PokedexDetailParam *detail = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexDetailParam), FALSE, "zukan.c", 622);
     u16 i;
 
-    detail->gameData = work->param->gameData;
-    detail->page = work->page;
+    detail->gameData = data->param->gameData;
+    detail->page = data->page;
     detail->index = 0;
-    detail->mode = work->fromHabitat;
-    if (work->fromHabitat == 1) {
-        detail->list = work->habitatList;
-        detail->count = work->habitatCount;
+    detail->mode = data->fromHabitat;
+    if (data->fromHabitat == 1) {
+        detail->list = data->habitatList;
+        detail->count = data->habitatCount;
     } else {
-        detail->list = work->list;
-        detail->count = work->count;
+        detail->list = data->list;
+        detail->count = data->count;
     }
     for (i = 0; i < detail->count; i++) {
         if (current == detail->list[i]) {
@@ -392,164 +392,164 @@ static u32 Pokedex_StateDetail(PokedexWork *work) {
             break;
         }
     }
-    QueueGameProc(work->procManager, OVERLAY_POKEDEX_DETAIL, &POKEDEX_DETAIL_PROC_FUNCTIONS, detail);
-    work->subParam = detail;
-    return Pokedex_SetNextState(work, STATE_AFTER_DETAIL);
+    QueueGameProc(data->procManager, OVERLAY_POKEDEX_DETAIL, &POKEDEX_DETAIL_PROC_FUNCTIONS, detail);
+    data->subParam = detail;
+    return Pokedex_SetNextState(data, STATE_AFTER_DETAIL);
 }
 
-static u32 Pokedex_StateAfterDetail(PokedexWork *work) {
-    PokeDexSave *pokedex = GameData_GetPokedex(work->param->gameData);
-    PokedexDetailParam *detail = work->subParam;
+static u32 Pokedex_StateAfterDetail(PokedexWork *data) {
+    PokeDexSave *pokedex = GameData_GetPokedex(data->param->gameData);
+    PokedexDetailParam *detail = data->subParam;
     u32 next;
 
-    if (work->fromHabitat == 0) {
-        work->fromDetail = 0;
+    if (data->fromHabitat == 0) {
+        data->fromDetail = 0;
     }
     PokemonDex_SetLastSpecies(pokedex, detail->list[detail->index]);
     switch (detail->result) {
     case POKEDEX_DETAIL_RESULT_CLOSE:
-        work->param->result = 1;
+        data->param->result = 1;
         next = STATE_EXIT;
         break;
     case POKEDEX_DETAIL_RESULT_PLACE:
         next = STATE_HABITAT;
-        work->fromDetail = 1;
+        data->fromDetail = 1;
         break;
     case POKEDEX_DETAIL_RESULT_RETURN:
-        if (work->fromHabitat == 0) {
-            if (PokemonDex_GetMode(work->param->pokedex) == DEX_HABITAT) {
-                PokemonDex_SetMode(work->param->pokedex, DEX_REGIONAL);
+        if (data->fromHabitat == 0) {
+            if (PokemonDex_GetMode(data->param->pokedex) == DEX_HABITAT) {
+                PokemonDex_SetMode(data->param->pokedex, DEX_REGIONAL);
             }
-            work->param->result = 0;
+            data->param->result = 0;
             next = STATE_LIST;
         } else {
-            work->param->result = 0;
+            data->param->result = 0;
             next = STATE_HABITAT;
         }
         break;
     }
-    if (work->fromHabitat == 1) {
-        Pokedex_FreeHabitatList(work);
+    if (data->fromHabitat == 1) {
+        Pokedex_FreeHabitatList(data);
     }
-    GFL_HeapFree(work->subParam);
+    GFL_HeapFree(data->subParam);
     return next;
 }
 
-static u32 Pokedex_StateHabitat(PokedexWork *work) {
-    PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(work->param->gameData));
+static u32 Pokedex_StateHabitat(PokedexWork *data) {
+    PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(data->param->gameData));
     PokedexHabitatListParam *habitatList;
 
-    work->subParam = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexHabitatListParam), FALSE, "zukan.c", 751);
-    MI_CpuFill8(work->subParam, 0, sizeof(PokedexHabitatListParam));
-    habitatList = work->subParam;
-    habitatList->gameData = work->param->gameData;
-    if (work->fromDetail == 1 && work->fromHabitat == 0) {
+    data->subParam = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexHabitatListParam), FALSE, "zukan.c", 751);
+    MI_CpuFill8(data->subParam, 0, sizeof(PokedexHabitatListParam));
+    habitatList = data->subParam;
+    habitatList->gameData = data->param->gameData;
+    if (data->fromDetail == 1 && data->fromHabitat == 0) {
         PokedexCommon_BuildHabitatList(habitat, habitatList, TRUE);
-    } else if (work->fromDetail == 1 && work->fromHabitat == 1) {
+    } else if (data->fromDetail == 1 && data->fromHabitat == 1) {
         PokedexCommon_BuildHabitatList(habitat, habitatList, TRUE);
     } else {
         PokedexCommon_BuildHabitatList(habitat, habitatList, FALSE);
     }
-    QueueGameProc(work->procManager, OVERLAY_ID(303), &PokedexHabitat_ProcFunctions, habitatList);
-    return Pokedex_SetNextState(work, STATE_AFTER_HABITAT);
+    QueueGameProc(data->procManager, OVERLAY_ID(303), &PokedexHabitat_ProcFunctions, habitatList);
+    return Pokedex_SetNextState(data, STATE_AFTER_HABITAT);
 }
 
-static u32 Pokedex_StateAfterHabitat(PokedexWork *work) {
-    PokedexHabitatListParam *habitatList = work->subParam;
+static u32 Pokedex_StateAfterHabitat(PokedexWork *data) {
+    PokedexHabitatListParam *habitatList = data->subParam;
     u32 next;
 
     switch (habitatList->result) {
     case HABITAT_RESULT_BACK:
-        work->param->result = 1;
+        data->param->result = 1;
         next = STATE_EXIT;
-        work->fromHabitat = 0;
+        data->fromHabitat = 0;
         break;
     case HABITAT_RESULT_BACK_TO_DETAIL:
-        if (work->fromDetail == 1) {
-            work->page = POKEDEX_DETAIL_PAGE_MAP;
+        if (data->fromDetail == 1) {
+            data->page = POKEDEX_DETAIL_PAGE_MAP;
             next = STATE_DETAIL;
         } else {
-            PokemonDex_SetMode(work->param->pokedex, DEX_HABITAT);
+            PokemonDex_SetMode(data->param->pokedex, DEX_HABITAT);
             next = STATE_AWARDS;
         }
-        work->fromHabitat = 0;
+        data->fromHabitat = 0;
         break;
     case HABITAT_RESULT_AREA: {
-        PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(work->param->gameData));
+        PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(data->param->gameData));
 
         next = STATE_DETAIL;
-        work->page = POKEDEX_DETAIL_PAGE_INFO;
-        work->fromHabitat = 1;
-        work->habitatCount =
-            PokedexCommon_LoadHabitatSpecies(work->param->pokedex, habitat, &work->habitatList, HEAPID_POKEDEX);
+        data->page = POKEDEX_DETAIL_PAGE_INFO;
+        data->fromHabitat = 1;
+        data->habitatCount =
+            PokedexCommon_LoadHabitatSpecies(data->param->pokedex, habitat, &data->habitatList, HEAPID_POKEDEX);
         break;
     }
     default:
-        work->param->result = 1;
+        data->param->result = 1;
         next = STATE_EXIT;
-        work->fromHabitat = 0;
+        data->fromHabitat = 0;
         break;
     }
-    GFL_HeapFree(work->subParam);
+    GFL_HeapFree(data->subParam);
     return next;
 }
 
-static u32 Pokedex_StateAwards(PokedexWork *work) {
-    PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(work->param->gameData));
+static u32 Pokedex_StateAwards(PokedexWork *data) {
+    PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(data->param->gameData));
     PokedexHabitatSummaryParam *summary;
 
-    work->subParam = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexHabitatSummaryParam), FALSE, "zukan.c", 860);
-    MI_CpuFill8(work->subParam, 0, sizeof(PokedexHabitatSummaryParam));
-    summary = work->subParam;
-    summary->gameData = work->param->gameData;
-    Pokedex_FreeList(work);
-    Pokedex_FreeHabitatList(work);
+    data->subParam = GFL_HeapAllocate(HEAPID_POKEDEX, sizeof(PokedexHabitatSummaryParam), FALSE, "zukan.c", 860);
+    MI_CpuFill8(data->subParam, 0, sizeof(PokedexHabitatSummaryParam));
+    summary = data->subParam;
+    summary->gameData = data->param->gameData;
+    Pokedex_FreeList(data);
+    Pokedex_FreeHabitatList(data);
     PokedexCommon_BuildHabitatSummary(habitat, summary);
-    QueueGameProc(work->procManager, OVERLAY_ID(304), &PokedexAreaList_ProcFunctions, summary);
-    return Pokedex_SetNextState(work, STATE_AFTER_AWARDS);
+    QueueGameProc(data->procManager, OVERLAY_ID(304), &PokedexAreaList_ProcFunctions, summary);
+    return Pokedex_SetNextState(data, STATE_AFTER_AWARDS);
 }
 
-static u32 Pokedex_StateAfterAwards(PokedexWork *work) {
-    PokedexHabitatSummaryParam *summary = work->subParam;
+static u32 Pokedex_StateAfterAwards(PokedexWork *data) {
+    PokedexHabitatSummaryParam *summary = data->subParam;
     u32 next;
 
     switch (summary->result) {
     case AWARDS_RESULT_NONE:
         next = STATE_EXIT;
-        work->param->result = 1;
+        data->param->result = 1;
         break;
     case AWARDS_RESULT_CLOSE:
         next = STATE_EXIT;
-        work->param->result = 0;
+        data->param->result = 0;
         break;
     case AWARDS_RESULT_HABITATS: {
-        PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(work->param->gameData));
+        PokedexHabitatSave *habitat = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(data->param->gameData));
 
         PokedexHabitatSave_SetSeason(habitat, Season_GetRealTime());
         PokedexHabitatSave_SetType(habitat, 0);
-        PokemonDex_SetMode(work->param->pokedex, DEX_HABITAT);
+        PokemonDex_SetMode(data->param->pokedex, DEX_HABITAT);
         next = STATE_HABITAT;
         break;
     }
     case AWARDS_RESULT_NATIONAL:
-        PokemonDex_GetMode(work->param->pokedex);
-        PokemonDex_SetMode(work->param->pokedex, DEX_NATIONAL);
-        Pokedex_FreeList(work);
-        work->count = PokedexCommon_CreateList(work->param->pokedex, &work->list, HEAPID_POKEDEX);
+        PokemonDex_GetMode(data->param->pokedex);
+        PokemonDex_SetMode(data->param->pokedex, DEX_NATIONAL);
+        Pokedex_FreeList(data);
+        data->count = PokedexCommon_CreateList(data->param->pokedex, &data->list, HEAPID_POKEDEX);
         next = STATE_LIST;
         break;
     case AWARDS_RESULT_REGIONAL:
-        PokemonDex_GetMode(work->param->pokedex);
-        PokemonDex_SetMode(work->param->pokedex, DEX_REGIONAL);
-        Pokedex_FreeList(work);
-        work->count = PokedexCommon_CreateList(work->param->pokedex, &work->list, HEAPID_POKEDEX);
+        PokemonDex_GetMode(data->param->pokedex);
+        PokemonDex_SetMode(data->param->pokedex, DEX_REGIONAL);
+        Pokedex_FreeList(data);
+        data->count = PokedexCommon_CreateList(data->param->pokedex, &data->list, HEAPID_POKEDEX);
         next = STATE_LIST;
         break;
     default:
         next = STATE_EXIT;
-        work->param->result = 1;
+        data->param->result = 1;
         break;
     }
-    GFL_HeapFree(work->subParam);
+    GFL_HeapFree(data->subParam);
     return next;
 }

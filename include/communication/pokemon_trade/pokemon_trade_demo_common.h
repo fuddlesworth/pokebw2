@@ -10,13 +10,13 @@
 // Does nothing and returns its argument. The frame that a scene's step happens at goes through it
 int PokemonTradeDemo_Frames(int frame);
 // Creates the sprite that the scenes' effects use, or restarts it
-void PokemonTradeDemo_ShowActor(PokemonTradeWork *wk);
+void PokemonTradeDemo_ShowActor(PokemonTradeWork *work);
 // Loads the sprite's resources
-void PokemonTradeDemo_LoadResources(PokemonTradeWork *wk);
+void PokemonTradeDemo_LoadResources(PokemonTradeWork *work);
 // Sets the frame counter of the scene
-void PokemonTradeDemo_SetTimer(PokemonTradeWork *wk, int timer);
+void PokemonTradeDemo_SetTimer(PokemonTradeWork *work, int timer);
 // Frees the effects and goes on to the save
-void PokemonTradeDemo_Finish(PokemonTradeWork *wk);
+void PokemonTradeDemo_Finish(PokemonTradeWork *work);
 // The emitters' callbacks, which make them follow the paths of the 3D effects
 void PokemonTradeDemo_InitEmitter0(SPLEmitter *emitter);
 void PokemonTradeDemo_InitEmitter1(SPLEmitter *emitter);

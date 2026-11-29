@@ -44,27 +44,27 @@ void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_AC
 void Wifi2DMap_OBJSystemMain(WIFI_2D_MAP_OBJSYS *sys);
 u32 Wifi2DMap_OBJSystemObjNumberGet(const WIFI_2D_MAP_OBJSYS *sys);
 WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkNew(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_OBJDATA *data);
-void Wifi2DMap_OBJWorkDel(WIFI_2D_MAP_OBJWK *wk);
+void Wifi2DMap_OBJWorkDel(WIFI_2D_MAP_OBJWK *work);
 // The object of a player, or NULL
 WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkGet(WIFI_2D_MAP_OBJSYS *sys, u16 playId);
 // The object in a slot, or NULL when the slot is free
 WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkIdxGet(WIFI_2D_MAP_OBJSYS *sys, u16 index);
 const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkConstGet(const WIFI_2D_MAP_OBJSYS *sys, u16 playId);
 const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkConstIdxGet(const WIFI_2D_MAP_OBJSYS *sys, u16 index);
-s32 Wifi2DMap_OBJWorkDataGet(const WIFI_2D_MAP_OBJWK *wk, u32 id);
-void Wifi2DMap_OBJWorkDataSet(WIFI_2D_MAP_OBJWK *wk, u32 id, s32 data);
+s32 Wifi2DMap_OBJWorkDataGet(const WIFI_2D_MAP_OBJWK *work, u32 id);
+void Wifi2DMap_OBJWorkDataSet(WIFI_2D_MAP_OBJWK *work, u32 id, s32 data);
 // The position one square from pos
 WIFI_2D_MAP_POSITION Wifi2DMap_OBJToolWayPositionGet(WIFI_2D_MAP_POSITION pos, u32 way);
 // The opposite way
 u32 Wifi2DMap_OBJToolRetWayGet(u32 way);
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkMatrixGet(const WIFI_2D_MAP_OBJWK *wk);
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkLastMatrixGet(const WIFI_2D_MAP_OBJWK *wk);
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkMatrixGet(const WIFI_2D_MAP_OBJWK *work);
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkLastMatrixGet(const WIFI_2D_MAP_OBJWK *work);
 // Where it is between its last position and its position at this frame of its move
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkFrameMatrixGet(const WIFI_2D_MAP_OBJWK *wk);
-void Wifi2DMap_OBJWorkMatrixSet(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos);
-void Wifi2DMap_OBJWorkLastMatrixSet(WIFI_2D_MAP_OBJWK *wk, WIFI_2D_MAP_POSITION pos);
+WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkFrameMatrixGet(const WIFI_2D_MAP_OBJWK *work);
+void Wifi2DMap_OBJWorkMatrixSet(WIFI_2D_MAP_OBJWK *work, WIFI_2D_MAP_POSITION pos);
+void Wifi2DMap_OBJWorkLastMatrixSet(WIFI_2D_MAP_OBJWK *work, WIFI_2D_MAP_POSITION pos);
 // Another object on, or leaving, the square in front of wk, or NULL
-const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *wk, const WIFI_2D_MAP_OBJSYS *sys,
+const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *work, const WIFI_2D_MAP_OBJSYS *sys,
                                                      u32 way);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_OBJ_H

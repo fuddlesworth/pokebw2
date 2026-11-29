@@ -301,7 +301,7 @@ enum {
     BATTLE_VIEW_CORE_BATTLE_START_SEQUENCE_WAIT_ENCOUNTER,
 };
 
-BOOL BattleViewCore_CommandBattleStart(BtlvCore *core, s32 *seq, void *work) {
+BOOL BattleViewCore_CommandBattleStart(BtlvCore *core, s32 *seq, void *arg) {
     void *data;
 
     switch (*seq) {
@@ -361,8 +361,8 @@ enum {
     BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_RESTORE_KEY_CURSOR,
 };
 
-BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
-    BattleViewCaptureDemoWork *wk = work;
+BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *arg) {
+    BattleViewCaptureDemoWork *work = arg;
     void *data;
     u8 *keys;
     BattleMon *mon;
@@ -373,12 +373,13 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         BattleViewEffect_Init(data, core->font2, core->heapId);
         GFL_HeapFree(data);
         keys = BattleViewLowerScreen_GetKeyCursorFlag(core->lowerScreen);
-        wk->savedKeys = *keys;
+        work->savedKeys = *keys;
         *keys = 0;
         BattleViewUpperScreen_Setup(core->upperScreen);
         BattleViewLowerScreen_CreateInput(core->lowerScreen);
-        wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_CORE, core->heapId);
-        wk->wait = 0;
+        work->msgData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_CORE, core->heapId);
+        work->wait = 0;
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_START_ENCOUNTER:
@@ -470,14 +471,14 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_BALL_HINT:
         if (BattleViewCore_WaitMessage(core)) {
-            GFL_MessageDataLoadStringBuffer(wk->msgData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
             BattleViewCore_StartMessageString(core, core->stringBuffer, 0, NULL);
-            wk->wait = 60;
+            work->wait = 60;
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_START_COMMAND_DEMO_AGAIN:
-        if (BattleViewCore_WaitMessage(core) && --wk->wait == 0) {
+        if (BattleViewCore_WaitMessage(core) && --work->wait == 0) {
             BattleViewLowerScreen_StartCommandDemo(core->lowerScreen, core->mon, core->laterMon, core->action);
             (*seq)++;
         }
@@ -490,7 +491,7 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_BIANCA_BALL:
         if (BattleViewCore_WaitItemSelect(core)) {
-            GFL_MessageDataLoadStringBuffer(wk->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->stringBuffer);
             BattleViewCore_StartMessageString(core, core->stringBuffer, 0, NULL);
             BattleViewLowerScreen_ResetScreen(core->lowerScreen);
             (*seq)++;
@@ -524,12 +525,12 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_WAIT_BGM_END:
         if (!GFL_SoundBGMIsPlaying()) {
             BattleViewEffect_Resume();
-            GFL_MessageDataFree(wk->msgData);
+            GFL_MessageDataFree(work->msgData);
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_RESTORE_KEY_CURSOR:
-        *BattleViewLowerScreen_GetKeyCursorFlag(core->lowerScreen) = wk->savedKeys;
+        *BattleViewLowerScreen_GetKeyCursorFlag(core->lowerScreen) = work->savedKeys;
         return TRUE;
     }
     return FALSE;
@@ -545,7 +546,7 @@ enum {
     BATTLE_VIEW_CORE_COMMAND_SELECT_SEQUENCE_WAIT,
 };
 
-BOOL BattleViewCore_ProcCommandSelect(BtlvCore *core, s32 *seq, void *work) {
+BOOL BattleViewCore_ProcCommandSelect(BtlvCore *core, s32 *seq, void *data) {
     switch (*seq) {
     case BATTLE_VIEW_CORE_COMMAND_SELECT_SEQUENCE_START:
         BattleViewLowerScreen_StartCommandSelect(core->lowerScreen, core->mon, core->laterMon,
@@ -567,7 +568,7 @@ enum {
     BATTLE_VIEW_CORE_TARGET_SELECT_SEQUENCE_WAIT,
 };
 
-BOOL BattleViewCore_ProcTargetSelect(BtlvCore *core, s32 *seq, void *work) {
+BOOL BattleViewCore_ProcTargetSelect(BtlvCore *core, s32 *seq, void *data) {
     switch (*seq) {
     case BATTLE_VIEW_CORE_TARGET_SELECT_SEQUENCE_START:
         BattleViewLowerScreen_StartTargetSelect(core->lowerScreen, core->mon, core->action);
@@ -648,7 +649,7 @@ void BattleViewCore_ResumeMoveSelect(BtlvCore *core) {
     BattleViewCore_SetMainProc(core, BattleViewCore_ProcWaitSelect);
 }
 
-BOOL BattleViewCore_ProcWaitSelect(BtlvCore *core, s32 *seq, void *work) {
+BOOL BattleViewCore_ProcWaitSelect(BtlvCore *core, s32 *seq, void *data) {
     if (BattleViewLowerScreen_IsDone(core->lowerScreen)) {
         return TRUE;
     }
@@ -1187,13 +1188,13 @@ BOOL BattleViewCore_WaitMoveEffect(BtlvCore *core) {
 }
 
 void BattleViewCore_StartDamage(BtlvCore *core, u16 move, u8 pos, u8 type) {
-    BattleViewPositionEffectWork *work;
+    BattleViewPositionEffectWork *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
-    work->type = type;
-    work->pos = pos;
-    work->unk08 = 0;
-    work->move = move;
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
+    data->type = type;
+    data->pos = pos;
+    data->unk08 = 0;
+    data->move = move;
     BattleViewCore_SetSubProc(core, BattleViewCore_ProcDamage);
 }
 
@@ -1209,14 +1210,14 @@ enum {
 
 BOOL BattleViewCore_ProcDamage(s32 *seq, void *arg) {
     BtlvCore *core = arg;
-    BattleViewPositionEffectWork *work;
+    BattleViewPositionEffectWork *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_DAMAGE_SEQUENCE_START:
-        BattleViewUpperScreen_StartDamage(core->upperScreen, work->pos, work->move,
+        BattleViewUpperScreen_StartDamage(core->upperScreen, data->pos, data->move,
                                           BattleClient_IsChapterSkipping(core->client));
-        BattleViewCore_PlayDamageSE(core, work->type);
+        BattleViewCore_PlayDamageSE(core, data->type);
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_DAMAGE_SEQUENCE_WAIT:
@@ -1229,14 +1230,14 @@ BOOL BattleViewCore_ProcDamage(s32 *seq, void *arg) {
 }
 
 void BattleViewCore_StartDamageEffect(BtlvCore *core, u16 move, u8 pos, u32 type) {
-    BattleViewPositionEffectWork *work;
+    BattleViewPositionEffectWork *data;
 
     if (!BattleClient_IsChapterSkipping(core->client)) {
-        work = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
-        work->type = type;
-        work->pos = pos;
-        work->unk08 = 0;
-        work->move = move;
+        data = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
+        data->type = type;
+        data->pos = pos;
+        data->unk08 = 0;
+        data->move = move;
         BattleViewCore_SetSubProc(core, BattleViewCore_ProcDamageEffect);
     }
 }
@@ -1253,13 +1254,13 @@ enum {
 
 BOOL BattleViewCore_ProcDamageEffect(s32 *seq, void *arg) {
     BtlvCore *core = arg;
-    BattleViewPositionEffectWork *work;
+    BattleViewPositionEffectWork *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewPositionEffectWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_DAMAGE_EFFECT_SEQUENCE_START:
-        BattleViewUpperScreen_StartDamageEffect(core->upperScreen, work->pos, work->move);
-        BattleViewCore_PlayDamageSE(core, work->type);
+        BattleViewUpperScreen_StartDamageEffect(core->upperScreen, data->pos, data->move);
+        BattleViewCore_PlayDamageSE(core, data->type);
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_DAMAGE_EFFECT_SEQUENCE_WAIT:
@@ -1272,16 +1273,16 @@ BOOL BattleViewCore_ProcDamageEffect(s32 *seq, void *arg) {
 }
 
 void BattleViewCore_StartMultiDamage(BtlvCore *core, u16 count, u32 type, const u8 *monIds, u16 move) {
-    BattleViewMultiEffectWork *work;
+    BattleViewMultiEffectWork *data;
     u32 i;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewMultiEffectWork));
-    work->type = type;
-    work->count = count;
-    work->move = move;
-    work->seq = 0;
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewMultiEffectWork));
+    data->type = type;
+    data->count = count;
+    data->move = move;
+    data->seq = 0;
     for (i = 0; i < count; i++) {
-        work->pos[i] = MonIDToBattlePosition(core->mainModule, core->pokemonCon, monIds[i]);
+        data->pos[i] = MonIDToBattlePosition(core->mainModule, core->pokemonCon, monIds[i]);
     }
 }
 
@@ -1292,19 +1293,19 @@ enum {
 };
 
 BOOL BattleViewCore_WaitMultiDamage(BtlvCore *core) {
-    BattleViewMultiEffectWork *work;
+    BattleViewMultiEffectWork *data;
     BOOL flag;
     u32 i;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewMultiEffectWork));
-    switch (work->seq) {
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewMultiEffectWork));
+    switch (data->seq) {
     case BATTLE_VIEW_CORE_MULTI_DAMAGE_SEQUENCE_START:
         flag = BattleClient_IsChapterSkipping(core->client);
-        for (i = 0; i < work->count; i++) {
-            BattleViewUpperScreen_StartDamage(core->upperScreen, work->pos[i], work->move, flag);
+        for (i = 0; i < data->count; i++) {
+            BattleViewUpperScreen_StartDamage(core->upperScreen, data->pos[i], data->move, flag);
         }
-        BattleViewCore_PlayDamageSE(core, work->type);
-        work->seq++;
+        BattleViewCore_PlayDamageSE(core, data->type);
+        data->seq++;
         break;
     case BATTLE_VIEW_CORE_MULTI_DAMAGE_SEQUENCE_WAIT:
         if (BattleViewUpperScreen_WaitDamage(core->upperScreen) &&
@@ -1405,15 +1406,15 @@ BOOL BattleViewCore_WaitSwitchOut(BtlvCore *core) {
 }
 
 void BattleViewCore_StartSwitchIn(BtlvCore *core, u8 pos, u8 clientId, u8 slot) {
-    BattleViewMonEffectWork *work;
+    BattleViewMonEffectWork *data;
     BattleMon *mon;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewMonEffectWork));
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewMonEffectWork));
     mon = PokemonCon_GetPositionMonInner(core->pokemonCon, pos);
-    work->clientId = clientId;
-    work->slot = slot;
-    work->pos = pos;
-    work->monId = GetMonID(mon);
+    data->clientId = clientId;
+    data->slot = slot;
+    data->pos = pos;
+    data->monId = GetMonID(mon);
     BattleViewCore_SetSubProc(core, BattleViewCore_ProcSwitchIn);
 }
 
@@ -1429,12 +1430,12 @@ enum {
 
 BOOL BattleViewCore_ProcSwitchIn(s32 *seq, void *arg) {
     BtlvCore *core = arg;
-    BattleViewMonEffectWork *work;
+    BattleViewMonEffectWork *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewMonEffectWork));
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewMonEffectWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_SWITCH_IN_SEQUENCE_START:
-        BattleViewUpperScreen_StartMemberIn(core->upperScreen, work->pos, work->clientId, work->slot,
+        BattleViewUpperScreen_StartMemberIn(core->upperScreen, data->pos, data->clientId, data->slot,
                                             BattleClient_IsChapterSkipping(core->client));
         (*seq)++;
         break;
@@ -1649,16 +1650,16 @@ BOOL BattleViewCore_WaitHideMessageWindow(BtlvCore *core) {
 
 void BattleViewCore_StartSwapPokemon(BtlvCore *core, u8 clientId, u8 viewPosition1, u8 viewPosition2, u8 slot1,
                                      u8 slot2) {
-    BattleViewSwapWork *work;
+    BattleViewSwapWork *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewSwapWork));
-    work->clientId = clientId;
-    work->viewPosition1 = viewPosition1;
-    work->viewPosition2 = viewPosition2;
-    work->slot1 = slot1;
-    work->slot2 = slot2;
-    work->position1 = GetClientBattlePosition(core->mainModule, clientId, slot1);
-    work->pos2 = GetClientBattlePosition(core->mainModule, clientId, slot2);
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewSwapWork));
+    data->clientId = clientId;
+    data->viewPosition1 = viewPosition1;
+    data->viewPosition2 = viewPosition2;
+    data->slot1 = slot1;
+    data->slot2 = slot2;
+    data->position1 = GetClientBattlePosition(core->mainModule, clientId, slot1);
+    data->pos2 = GetClientBattlePosition(core->mainModule, clientId, slot2);
     BattleViewCore_SetSubProc(core, BattleViewCore_ProcSwapPokemon);
 }
 
@@ -1675,23 +1676,23 @@ enum {
 
 BOOL BattleViewCore_ProcSwapPokemon(s32 *seq, void *arg) {
     BtlvCore *core = arg;
-    BattleViewSwapWork *work;
+    BattleViewSwapWork *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewSwapWork));
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewSwapWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_SWAP_POKEMON_SEQUENCE_START:
-        BattleViewEffect_SwapPokemon(work->viewPosition1, work->viewPosition2);
+        BattleViewEffect_SwapPokemon(data->viewPosition1, data->viewPosition2);
         BattleViewCore_PlaySE(core, 0x57b);
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_SWAP_POKEMON_SEQUENCE_HIDE_GAUGE:
         if (!BattleViewEffect_IsBusy()) {
-            BattleViewUpperScreen_HideGaugePair(core->upperScreen, work->position1, work->pos2);
+            BattleViewUpperScreen_HideGaugePair(core->upperScreen, data->position1, data->pos2);
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_SWAP_POKEMON_SEQUENCE_SHOW_GAUGE:
-        if (BattleViewUpperScreen_ShowGaugePair(core->upperScreen, work->position1, work->pos2)) {
+        if (BattleViewUpperScreen_ShowGaugePair(core->upperScreen, data->position1, data->pos2)) {
             return TRUE;
         }
         break;
@@ -1700,11 +1701,11 @@ BOOL BattleViewCore_ProcSwapPokemon(s32 *seq, void *arg) {
 }
 
 void BattleViewCore_ShowRotationScreen(BtlvCore *core, u8 dir) {
-    void *work;
+    void *data;
 
-    work = BattleViewCore_GetWork(core, 0x3c);
+    data = BattleViewCore_GetWork(core, 0x3c);
     GetClientParty(core->pokemonCon, core->clientId);
-    BattleViewLowerScreen_ShowRotationScreen(core->lowerScreen, work);
+    BattleViewLowerScreen_ShowRotationScreen(core->lowerScreen, data);
 }
 
 BOOL BattleViewCore_PollRotationInput(BtlvCore *core, u8 *out) {
@@ -1719,18 +1720,18 @@ void BattleViewCore_HideRotationScreen(BtlvCore *core) {
 }
 
 void BattleViewCore_StartRotation(BtlvCore *core, u8 clientId, u8 dir) {
-    BattleViewRotateWork *work;
+    BattleViewRotateWork *data;
 
     if (dir != BATTLE_VIEW_EFFECT_ROTATE_NONE) {
-        work = BattleViewCore_GetWork(core, sizeof(BattleViewRotateWork));
-        work->clientId = clientId;
-        work->dir = dir;
-        work->pos[0] = GetClientBattlePosition(core->mainModule, clientId, 0);
-        work->pos[1] = GetClientBattlePosition(core->mainModule, clientId, 1);
-        work->pos[2] = GetClientBattlePosition(core->mainModule, clientId, 2);
-        work->viewPosition[0] = BattlePositionToViewPosition(core->mainModule, work->pos[0]);
-        work->viewPosition[1] = BattlePositionToViewPosition(core->mainModule, work->pos[1]);
-        work->viewPosition[2] = BattlePositionToViewPosition(core->mainModule, work->pos[2]);
+        data = BattleViewCore_GetWork(core, sizeof(BattleViewRotateWork));
+        data->clientId = clientId;
+        data->dir = dir;
+        data->pos[0] = GetClientBattlePosition(core->mainModule, clientId, 0);
+        data->pos[1] = GetClientBattlePosition(core->mainModule, clientId, 1);
+        data->pos[2] = GetClientBattlePosition(core->mainModule, clientId, 2);
+        data->viewPosition[0] = BattlePositionToViewPosition(core->mainModule, data->pos[0]);
+        data->viewPosition[1] = BattlePositionToViewPosition(core->mainModule, data->pos[1]);
+        data->viewPosition[2] = BattlePositionToViewPosition(core->mainModule, data->pos[2]);
         BattleViewCore_SetSubProc(core, BattleViewCore_ProcRotation);
     }
 }
@@ -1748,33 +1749,33 @@ enum {
 
 BOOL BattleViewCore_ProcRotation(s32 *seq, void *arg) {
     BtlvCore *core = arg;
-    BattleViewRotateWork *work;
+    BattleViewRotateWork *data;
     BOOL done;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewRotateWork));
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewRotateWork));
     switch (*seq) {
     case BATTLE_VIEW_CORE_ROTATION_SEQUENCE_START:
-        BattleViewEffect_StartRotation(work->dir, work->viewPosition[0] & 1,
+        BattleViewEffect_StartRotation(data->dir, data->viewPosition[0] & 1,
                                        !BattleClient_IsChapterSkipping(core->client));
         (*seq)++;
         break;
     case BATTLE_VIEW_CORE_ROTATION_SEQUENCE_HIDE_GAUGE:
         if (!BattleViewEffect_IsBusy()) {
-            BattleViewUpperScreen_HideGauge(core->upperScreen, work->pos[0]);
-            BattleViewUpperScreen_HideGauge(core->upperScreen, work->pos[1]);
-            BattleViewUpperScreen_HideGauge(core->upperScreen, work->pos[2]);
+            BattleViewUpperScreen_HideGauge(core->upperScreen, data->pos[0]);
+            BattleViewUpperScreen_HideGauge(core->upperScreen, data->pos[1]);
+            BattleViewUpperScreen_HideGauge(core->upperScreen, data->pos[2]);
             (*seq)++;
         }
         break;
     case BATTLE_VIEW_CORE_ROTATION_SEQUENCE_SHOW_GAUGE:
         done = TRUE;
-        if (!BattleViewUpperScreen_ShowGauge(core->upperScreen, work->pos[0])) {
+        if (!BattleViewUpperScreen_ShowGauge(core->upperScreen, data->pos[0])) {
             done = FALSE;
         }
-        if (!BattleViewUpperScreen_ShowGauge(core->upperScreen, work->pos[1])) {
+        if (!BattleViewUpperScreen_ShowGauge(core->upperScreen, data->pos[1])) {
             done = FALSE;
         }
-        if (!BattleViewUpperScreen_ShowGauge(core->upperScreen, work->pos[2])) {
+        if (!BattleViewUpperScreen_ShowGauge(core->upperScreen, data->pos[2])) {
             done = FALSE;
         }
         if (done) {
@@ -1787,17 +1788,17 @@ BOOL BattleViewCore_ProcRotation(s32 *seq, void *arg) {
 
 void BattleViewCore_ShowYesNumber(BtlvCore *core, const BtlvStringParam *yes, const BtlvStringParam *no,
                                   u32 canCancel) {
-    BattleViewInputYesNoParam *work;
+    BattleViewInputYesNoParam *data;
 
-    work = BattleViewCore_GetWork(core, sizeof(BattleViewInputYesNoParam));
-    work->strs[0] = GFL_StringBufCreate(0x20, HEAPID_TAIL(core->heapId));
-    work->strs[1] = GFL_StringBufCreate(0x20, HEAPID_TAIL(core->heapId));
-    work->canCancel = canCancel;
-    BattleViewCore_MakeString(yes, work->strs[0]);
-    BattleViewCore_MakeString(no, work->strs[1]);
-    BattleViewLowerScreen_ShowYesNumber(core->lowerScreen, work);
-    GFL_HeapFree(work->strs[0]);
-    GFL_HeapFree(work->strs[1]);
+    data = BattleViewCore_GetWork(core, sizeof(BattleViewInputYesNoParam));
+    data->strs[0] = GFL_StringBufCreate(0x20, HEAPID_TAIL(core->heapId));
+    data->strs[1] = GFL_StringBufCreate(0x20, HEAPID_TAIL(core->heapId));
+    data->canCancel = canCancel;
+    BattleViewCore_MakeString(yes, data->strs[0]);
+    BattleViewCore_MakeString(no, data->strs[1]);
+    BattleViewLowerScreen_ShowYesNumber(core->lowerScreen, data);
+    GFL_HeapFree(data->strs[0]);
+    GFL_HeapFree(data->strs[1]);
 }
 
 BOOL BattleViewCore_PollYesNumber(BtlvCore *core, u32 *answer) {

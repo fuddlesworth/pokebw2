@@ -60,7 +60,7 @@ typedef struct {
 
 PMSInputView *EasyChatInputView_Create(const PMSInputWork *mwk, const PMSInputData *dwk);
 void EasyChatInputView_Delete(PMSInputView *vwk);
-TCB *EasyChatInputView_AddVTask(TCBFunction func, void *wk, u32 priority);
+TCB *EasyChatInputView_AddVTask(TCBFunction func, void *work, u32 priority);
 void EasyChatInputView_SetCommand(PMSInputView *vwk, int cmd);
 BOOL EasyChatInputView_WaitCommandAll(PMSInputView *vwk);
 BOOL EasyChatInputView_WaitCommand(PMSInputView *vwk, int cmd);

@@ -206,7 +206,7 @@ static const struct {
     },
 };
 
-static BOOL BattleRecorderRecord_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderRecord_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderRecordProcParam *p_param = param;
     BattleRecorderRecordWork *p_work;
     int i;
@@ -284,9 +284,9 @@ static BOOL BattleRecorderRecord_ProcInit(GameProc *proc, u32 *state, void *para
     return TRUE;
 }
 
-static BOOL BattleRecorderRecord_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderRecord_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderRecordProcParam *p_param = param;
-    BattleRecorderRecordWork *p_work = work;
+    BattleRecorderRecordWork *p_work = data;
     int i;
 
     BattleRecorderRecord_DeleteProfile(p_work, p_param);
@@ -312,8 +312,8 @@ static BOOL BattleRecorderRecord_ProcExit(GameProc *proc, u32 *state, void *para
     return TRUE;
 }
 
-static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderRecordWork *p_work = work;
+static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderRecordWork *p_work = data;
     int i;
 
     if (!GameData_CheckEventsPaused(p_work->p_param->gameData) &&

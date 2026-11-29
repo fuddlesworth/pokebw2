@@ -41,7 +41,7 @@ static inline const BmpOamActorSetup *MonolithTool_GetUnusedTextSetup(void) {
     return &MonolithTool_UnusedTextSetup;
 }
 
-void MonolithTool_CreateText(MonolithWork *wk, MonolithTextActor *text, int sub, int width, int x, int y, u32 msgId,
+void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y, u32 msgId,
                              WordSet *wordSet) {
     CellActorSetup frameSetup = sMonolithTextFrameSetup;
     BmpOamActorSetup textSetup = sMonolithTextSetup;
@@ -72,28 +72,29 @@ void MonolithTool_CreateText(MonolithWork *wk, MonolithTextActor *text, int sub,
     frameSetup.y = y;
     textSetup.y = y - 8;
     textSetup.bitmap = text->bitmap;
-    textSetup.palette = wk->actorResource[sub].fontPalette;
+    textSetup.palette = work->actorResource[sub].fontPalette;
     vramType = sub == 0 ? CELL_ACTOR_VRAM_MAIN : CELL_ACTOR_VRAM_SUB;
     textSetup.vramType = vramType;
     textSetup.surface = vramType;
-    text->frame = CellActor_Create(wk->cellActorUnit, wk->actorResource[sub].chars, wk->actorResource[sub].palette,
-                                   wk->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
-    text->text = BmpOam_ActorAdd(wk->bmpOam, &textSetup);
-    str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+    text->frame =
+        CellActor_Create(work->cellActorUnit, work->actorResource[sub].chars, work->actorResource[sub].palette,
+                         work->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
+    text->text = BmpOam_ActorAdd(work->bmpOam, &textSetup);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
     if (wordSet != NULL) {
         StrBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
 
         GFL_WordSetFormatStringBuffer(wordSet, expanded, str);
-        PrintQueue_Print(wk->printQueue, text->bitmap, 0, 0, expanded, wk->font);
+        PrintQueue_Print(work->printQueue, text->bitmap, 0, 0, expanded, work->font);
         GFL_StringBufFree(expanded);
     } else {
-        PrintQueue_Print(wk->printQueue, text->bitmap, 0, 0, str, wk->font);
+        PrintQueue_Print(work->printQueue, text->bitmap, 0, 0, str, work->font);
     }
     GFL_StringBufFree(str);
     text->printing = TRUE;
 }
 
-void MonolithTool_CreateTextCentered(MonolithWork *wk, MonolithTextActor *text, int sub, int width, int x, int y,
+void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y,
                                      u32 msgId, WordSet *wordSet, u16 color) {
     CellActorSetup frameSetup = sMonolithTextFrameSetup;
     BmpOamActorSetup textSetup = sMonolithTextSetup;
@@ -126,24 +127,25 @@ void MonolithTool_CreateTextCentered(MonolithWork *wk, MonolithTextActor *text, 
     frameSetup.y = y;
     textSetup.y = y - 8;
     textSetup.bitmap = text->bitmap;
-    textSetup.palette = wk->actorResource[sub].fontPalette;
+    textSetup.palette = work->actorResource[sub].fontPalette;
     vramType = sub == 0 ? CELL_ACTOR_VRAM_MAIN : CELL_ACTOR_VRAM_SUB;
     textSetup.vramType = vramType;
     textSetup.surface = vramType;
-    text->frame = CellActor_Create(wk->cellActorUnit, wk->actorResource[sub].chars, wk->actorResource[sub].palette,
-                                   wk->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
-    text->text = BmpOam_ActorAdd(wk->bmpOam, &textSetup);
-    str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    halfWidth = GFL_FontGetBlockWidth(str, wk->font, 0) / 2;
+    text->frame =
+        CellActor_Create(work->cellActorUnit, work->actorResource[sub].chars, work->actorResource[sub].palette,
+                         work->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
+    text->text = BmpOam_ActorAdd(work->bmpOam, &textSetup);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    halfWidth = GFL_FontGetBlockWidth(str, work->font, 0) / 2;
     textX = tiles * 8 / 2 - halfWidth;
     if (wordSet != NULL) {
         StrBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
 
         GFL_WordSetFormatStringBuffer(wordSet, expanded, str);
-        PrintQueue_PrintColor(wk->printQueue, text->bitmap, textX, 0, expanded, wk->font, color);
+        PrintQueue_PrintColor(work->printQueue, text->bitmap, textX, 0, expanded, work->font, color);
         GFL_StringBufFree(expanded);
     } else {
-        PrintQueue_PrintColor(wk->printQueue, text->bitmap, textX, 0, str, wk->font, color);
+        PrintQueue_PrintColor(work->printQueue, text->bitmap, textX, 0, str, work->font, color);
     }
     GFL_StringBufFree(str);
     text->printing = TRUE;
@@ -163,8 +165,8 @@ void MonolithTool_SetTextVisible(MonolithTextActor *text, BOOL visible) {
     BmpOam_ActorSetDrawEnable(text->text, visible);
 }
 
-BOOL MonolithTool_UpdateText(MonolithWork *wk, MonolithTextActor *text) {
-    if (text->printing == TRUE && PrintQueue_IsBitmapPending(wk->printQueue, text->bitmap) == FALSE) {
+BOOL MonolithTool_UpdateText(MonolithWork *work, MonolithTextActor *text) {
+    if (text->printing == TRUE && PrintQueue_IsBitmapPending(work->printQueue, text->bitmap) == FALSE) {
         BmpOam_ActorBmpTrans(text->text);
         text->printing = FALSE;
         return TRUE;
@@ -321,10 +323,11 @@ PassPowerLevel *MonolithTool_GetLevels(MonolithScreenParam *param) {
     return GameData_GetMyPassPowerLevels(GSYS_GetGameData(param->param->gsys));
 }
 
-void MonolithTool_CreateReturnButton(MonolithWork *wk, MonolithReturnButton *button) {
+void MonolithTool_CreateReturnButton(MonolithWork *work, MonolithReturnButton *button) {
     CellActorSetup setup = { 240, 180, 6, 0, 2 };
-    CellActor *actor = CellActor_Create(wk->cellActorUnit, wk->actorResource[1].chars, wk->actorResource[1].palette,
-                                        wk->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
+    CellActor *actor =
+        CellActor_Create(work->cellActorUnit, work->actorResource[1].chars, work->actorResource[1].palette,
+                         work->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
 
     CellActor_SetAutoAnim(actor, TRUE);
     button->actor = actor;
@@ -357,12 +360,12 @@ BOOL MonolithTool_IsReturnButtonBlinking(MonolithReturnButton *button) {
     return button->blinking;
 }
 
-CellActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence) {
+CellActor *MonolithTool_CreateActor(MonolithWork *work, s16 x, s16 y, u16 sequence) {
     CellActorSetup setup = { x, y, sequence, 0, 1 };
     CellActor *actor;
 
-    actor = CellActor_Create(wk->cellActorUnit, wk->actorResource[1].chars, wk->actorResource[1].palette,
-                             wk->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
+    actor = CellActor_Create(work->cellActorUnit, work->actorResource[1].chars, work->actorResource[1].palette,
+                             work->actorResource[1].cellAnims, &setup, CELL_ACTOR_VRAM_SUB, HEAPID_MONOLITH);
     CellActor_SetAutoAnim(actor, TRUE);
     return actor;
 }
@@ -374,21 +377,21 @@ void MonolithTool_DeleteActor(CellActor *actor) {
 void MonolithTool_UpdateActor(CellActor *actor) {
 }
 
-AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *wk, u32 bg, HeapID heapId) {
-    return AppTaskMenuResource_Create(bg, 14, wk->font, wk->printQueue, heapId);
+AppTaskMenuRes *MonolithTool_CreateMenuResource(MonolithWork *work, u32 bg, HeapID heapId) {
+    return AppTaskMenuResource_Create(bg, 14, work->font, work->printQueue, heapId);
 }
 
 void MonolithTool_FreeMenuResource(AppTaskMenuRes *res) {
     AppTaskMenuResource_Free(res);
 }
 
-AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *wk, AppTaskMenuRes *res, HeapID heapId) {
+AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *work, AppTaskMenuRes *res, HeapID heapId) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 32);
-    items[1].str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 33);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 32);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 33);
     items[0].color = MONOLITH_MENU_TEXT_COLOR;
     items[1].color = MONOLITH_MENU_TEXT_COLOR;
     items[0].type = 0;
@@ -411,7 +414,7 @@ void MonolithTool_FreeYesNoMenu(AppTaskMenu *menu) {
     AppTaskMenu_Free(menu);
 }
 
-BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *wk, int unused, AppTaskMenu *menu, BOOL *yes) {
+BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *work, int unused, AppTaskMenu *menu, BOOL *yes) {
     AppTaskMenu_Update(menu);
     if (AppTaskMenu_IsFlashFinished(menu) == TRUE) {
         *yes = AppTaskMenu_GetCursorPosition(menu) == 0 ? TRUE : FALSE;
@@ -420,7 +423,7 @@ BOOL MonolithTool_UpdateYesNoMenu(MonolithWork *wk, int unused, AppTaskMenu *men
     return FALSE;
 }
 
-AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *wk, AppTaskMenuRes *res,
+AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, MonolithWork *work, AppTaskMenuRes *res,
                                                 HeapID heapId) {
     AppTaskMenuItem items[4];
     AppTaskMenuInit init;
@@ -429,13 +432,13 @@ AppTaskMenu *MonolithTool_CreateReturnPowerMenu(MonolithScreenParam *param, Mono
 
     for (i = 0; i < 4; i++) {
         if (i != MONOLITH_RETURN_POWER_MENU_CANCEL) {
-            PassPowerData *powers = wk->passPowerData;
+            PassPowerData *powers = work->passPowerData;
 
             items[i].str =
-                GFL_MessageDataLoadStringBufferNew(wk->messagePowerNames, powers[param->state->equipped[i]].name);
+                GFL_MessageDataLoadStringBufferNew(work->messagePowerNames, powers[param->state->equipped[i]].name);
             items[i].type = 0;
         } else {
-            items[i].str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, 74);
+            items[i].str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, 74);
             items[i].type = APP_TASKMENU_ITEM_RETURN;
         }
         items[i].color = MONOLITH_MENU_TEXT_COLOR;
@@ -459,7 +462,7 @@ void MonolithTool_FreeReturnPowerMenu(AppTaskMenu *menu) {
     AppTaskMenu_Free(menu);
 }
 
-BOOL MonolithTool_UpdateReturnPowerMenu(MonolithWork *wk, AppTaskMenu *menu, u32 *pos) {
+BOOL MonolithTool_UpdateReturnPowerMenu(MonolithWork *work, AppTaskMenu *menu, u32 *pos) {
     AppTaskMenu_Update(menu);
     if (AppTaskMenu_IsFlashFinished(menu) == TRUE) {
         *pos = AppTaskMenu_GetCursorPosition(menu);

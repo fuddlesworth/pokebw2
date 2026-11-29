@@ -15,24 +15,24 @@ static BOOL HallOfFamePCProc_Exit(GameProc *proc, u32 *state, void *param, void 
 const GameProcFunctions HALL_OF_FAME_PC_PROC_FUNCTIONS = { HallOfFamePCProc_Init, HallOfFamePCProc_Main,
                                                            HallOfFamePCProc_Exit };
 
-static BOOL HallOfFamePCProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    HallOfFamePCWork *wk;
+static BOOL HallOfFamePCProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    HallOfFamePCWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_HALL_OF_FAME_PC, 0x60000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(HallOfFamePCWork), HEAPID_HALL_OF_FAME_PC);
-    MI_CpuFill8(wk, 0, sizeof(HallOfFamePCWork));
-    wk->param = param;
+    work = GFL_ProcInitSubsystem(proc, sizeof(HallOfFamePCWork), HEAPID_HALL_OF_FAME_PC);
+    MI_CpuFill8(work, 0, sizeof(HallOfFamePCWork));
+    work->param = param;
     return TRUE;
 }
 
-static BOOL HallOfFamePCProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    if (HallOfFamePCSequence_Main(work) == FALSE) {
+static BOOL HallOfFamePCProc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    if (HallOfFamePCSequence_Main(data) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL HallOfFamePCProc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL HallOfFamePCProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_HALL_OF_FAME_PC);
     return TRUE;

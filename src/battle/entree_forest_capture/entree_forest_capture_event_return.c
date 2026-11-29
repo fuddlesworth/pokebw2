@@ -73,35 +73,35 @@ void EventPdcReturn_FreeParam(EventPdcReturnParam *param) {
     GFL_HeapFree(param);
 }
 
-static BOOL EventPdcReturn_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    EventPdcReturnWork *wk;
+static BOOL EventPdcReturn_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    EventPdcReturnWork *work;
 
     GFL_HeapCreateChild(1, HEAPID_PDC_RETURN, 0x1000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(EventPdcReturnWork), HEAPID_PDC_RETURN);
-    wk->name = GFL_StringBufCreate(32, HEAPID_PDC_RETURN);
-    wk->nameEntry = NULL;
-    wk->boxMessage = NULL;
-    wk->box = 0;
-    wk->heapId = HEAPID_PDC_RETURN;
-    wk->procManager = CreateGameProcManager(wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(EventPdcReturnWork), HEAPID_PDC_RETURN);
+    work->name = GFL_StringBufCreate(32, HEAPID_PDC_RETURN);
+    work->nameEntry = NULL;
+    work->boxMessage = NULL;
+    work->box = 0;
+    work->heapId = HEAPID_PDC_RETURN;
+    work->procManager = CreateGameProcManager(work->heapId);
     return TRUE;
 }
 
-static BOOL EventPdcReturn_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    EventPdcReturnWork *wk = work;
+static BOOL EventPdcReturn_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    EventPdcReturnWork *work = data;
 
-    FreeGameProcManager(wk->procManager);
-    if (wk->boxMessage != NULL) {
-        GFL_StringBufFree(wk->boxMessage);
+    FreeGameProcManager(work->procManager);
+    if (work->boxMessage != NULL) {
+        GFL_StringBufFree(work->boxMessage);
     }
-    GFL_StringBufFree(wk->name);
+    GFL_StringBufFree(work->name);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_PDC_RETURN);
     return TRUE;
 }
 
-static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    EventPdcReturnWork *wk = work;
+static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    EventPdcReturnWork *work = data;
     EventPdcReturnParam *prm = param;
     BOOL procRunning;
     PokeParty *party;
@@ -117,7 +117,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
     StrBuf *oldName;
     BOOL nickname;
 
-    procRunning = GFL_ProcManagerUpdate(wk->procManager);
+    procRunning = GFL_ProcManagerUpdate(work->procManager);
     if (procRunning == TRUE) {
         return FALSE;
     }
@@ -132,23 +132,23 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
             RecordAddOne(records, 7);
             RecordAddOne(records, 0x54);
             JoinAvenue_RecordActivity(0x1f);
-            textCopy(playerInfo->name, wk->name);
-            PokemonParty_SetParam(prm->pkm, PKM_PARAM_OT_NAME, (u32)wk->name);
+            textCopy(playerInfo->name, work->name);
+            PokemonParty_SetParam(prm->pkm, PKM_PARAM_OT_NAME, (u32)work->name);
             if (PokemonParty_GetPkmCount(party) >= PokemonParty_GetCapacity(party)) {
                 box = BoxSaveAccessor_GetLastOpenedBox(boxes);
                 slot = 0;
                 BoxSaveAccessor_GetNextFreeBoxSlot(boxes, &box, &slot);
-                wk->box = box;
+                work->box = box;
                 msgData =
                     GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, HEAPID_PDC_RETURN);
-                wk->boxMessage = GFL_MessageDataLoadStringBufferNew(
+                work->boxMessage = GFL_MessageDataLoadStringBufferNew(
                     msgData,
                     EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_PDC_RETURN_BOX_MESSAGE) ? 0xb2 : 0xb1);
                 GFL_MessageDataFree(msgData);
             }
             PokemonParty_SetupMetData(
                 prm->pkm, 0, playerInfo,
-                ZoneData_GetPlaceNameID(PlayerState_GetZoneID(GameData_GetPlayerState(prm->gameData))), wk->heapId);
+                ZoneData_GetPlaceNameID(PlayerState_GetZoneID(GameData_GetPlayerState(prm->gameData))), work->heapId);
             firstCatch = FALSE;
             nationalDex = PokemonDex_IsNationalObtained(pokedex);
             if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(prm->pkm, PKM_PARAM_SPECIES, NULL))) {
@@ -156,18 +156,18 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
             }
             PokemonDex_RegistPkm(pokedex, prm->pkm);
             addPkmToDex(pokedex, prm->pkm);
-            wk->dex.pkm = prm->pkm;
-            wk->dex.nationalDex = nationalDex;
-            wk->dex.boxMessage = wk->boxMessage;
-            wk->dex.boxes = boxes;
-            wk->dex.box = wk->box;
-            wk->dex.gameData = prm->gameData;
+            work->dex.pkm = prm->pkm;
+            work->dex.nationalDex = nationalDex;
+            work->dex.boxMessage = work->boxMessage;
+            work->dex.boxes = boxes;
+            work->dex.box = work->box;
+            work->dex.gameData = prm->gameData;
             if (firstCatch) {
-                wk->dex.mode = 0;
+                work->dex.mode = 0;
             } else {
-                wk->dex.mode = 1;
+                work->dex.mode = 1;
             }
-            QueueGameProc(wk->procManager, OVERLAY_ID(297), &POKEDEX_REGISTRATION_PROC_FUNCTIONS, &wk->dex);
+            QueueGameProc(work->procManager, OVERLAY_ID(297), &POKEDEX_REGISTRATION_PROC_FUNCTIONS, &work->dex);
             (*state)++;
         } else {
             if (prm->result == PDC_RESULT_SEEN) {
@@ -181,13 +181,13 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
         if (procRunning != TRUE) {
             boxes = GameData_GetBoxSaveAccessor(prm->gameData);
             nickname = FALSE;
-            if (wk->dex.nickname == TRUE) {
+            if (work->dex.nickname == TRUE) {
                 nickname = TRUE;
             }
             if (nickname) {
-                wk->nameEntry = pokemonNameEntry(wk->heapId, prm->pkm, 10, NULL, wk->boxMessage, boxes, wk->box,
-                                                 getTrainerGameInfoAddress(GameData_GetSaveControl(prm->gameData)));
-                QueueGameProc(wk->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, wk->nameEntry);
+                work->nameEntry = pokemonNameEntry(work->heapId, prm->pkm, 10, NULL, work->boxMessage, boxes, work->box,
+                                                   getTrainerGameInfoAddress(GameData_GetSaveControl(prm->gameData)));
+                QueueGameProc(work->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, work->nameEntry);
                 (*state)++;
             } else {
                 *state = PDC_RETURN_SEQUENCE_STORE;
@@ -198,18 +198,18 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
         break;
     case PDC_RETURN_SEQUENCE_NAME_ENTRY:
         if (procRunning != TRUE) {
-            if (NameEntryParam_IsCanceled(wk->nameEntry) == FALSE) {
-                oldName = GFL_StringBufCreate(32, wk->heapId);
-                NameEntryParam_GetName(wk->nameEntry, wk->name);
+            if (NameEntryParam_IsCanceled(work->nameEntry) == FALSE) {
+                oldName = GFL_StringBufCreate(32, work->heapId);
+                NameEntryParam_GetName(work->nameEntry, work->name);
                 PokemonParty_GetParam(prm->pkm, PKM_PARAM_NICKNAME, oldName);
-                PokemonParty_SetParam(prm->pkm, PKM_PARAM_NICKNAME, (u32)wk->name);
-                if (NameEntryParam_CompareName(wk->nameEntry, oldName) == FALSE) {
+                PokemonParty_SetParam(prm->pkm, PKM_PARAM_NICKNAME, (u32)work->name);
+                if (NameEntryParam_CompareName(work->nameEntry, oldName) == FALSE) {
                     RecordAddOne(GameData_GetRecords(prm->gameData), 0x1e);
                 }
                 GFL_StringBufFree(oldName);
             }
-            NameEntryParam_Free(wk->nameEntry);
-            wk->nameEntry = NULL;
+            NameEntryParam_Free(work->nameEntry);
+            work->nameEntry = NULL;
             (*state)++;
         } else {
             return FALSE;
@@ -217,7 +217,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
         break;
     case PDC_RETURN_SEQUENCE_STORE:
         party = GameData_GetParty(prm->gameData);
-        if (wk->boxMessage == NULL) {
+        if (work->boxMessage == NULL) {
             PokemonParty_AddPkm(party, prm->pkm);
         } else {
             BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokemonParty_GetBoxPkm(prm->pkm));

@@ -249,7 +249,7 @@ typedef struct {
 } IrcRhythmFlash;
 
 typedef struct IrcRhythmCheckWork IrcRhythmCheckWork;
-typedef void (*IrcRhythmStepFunction)(IrcRhythmCheckWork *wk, u16 *state);
+typedef void (*IrcRhythmStepFunction)(IrcRhythmCheckWork *work, u16 *state);
 
 struct IrcRhythmCheckWork {
     IrcRhythmGraphic graphic;
@@ -324,13 +324,13 @@ static void IrcRhythmCountdown_Free(IrcRhythmCountdown *countdown);
 static void IrcRhythmCountdown_Update(IrcRhythmCountdown *countdown);
 static void IrcRhythmCountdown_Start(IrcRhythmCountdown *countdown);
 static BOOL IrcRhythmCountdown_IsDone(IrcRhythmCountdown *countdown);
-static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *wk, IrcRhythmStepFunction step);
-static void IrcRhythmCheck_SetStepDone(IrcRhythmCheckWork *wk);
-static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *wk, u16 *state);
-static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *wk, u16 *state);
-static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *wk, u16 *state);
-static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state);
-static void IrcRhythmCheck_StepInterrupted(IrcRhythmCheckWork *wk, u16 *state);
+static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *work, IrcRhythmStepFunction step);
+static void IrcRhythmCheck_SetStepDone(IrcRhythmCheckWork *work);
+static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *work, u16 *state);
+static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *work, u16 *state);
+static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *work, u16 *state);
+static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *work, u16 *state);
+static void IrcRhythmCheck_StepInterrupted(IrcRhythmCheckWork *work, u16 *state);
 static void IrcRhythmData_Clear(IrcRhythmData *data);
 static void IrcRhythmData_Start(IrcRhythmData *data);
 static BOOL IrcRhythmData_IsFull(IrcRhythmData *data);
@@ -343,7 +343,7 @@ static void IrcRhythmNet_GetReceived(IrcRhythmNet *net, IrcRhythmData *dest);
 static void IrcRhythmNet_OnReceive(int netId, int size, const void *data, void *work, NetHandle *handle);
 static void *IrcRhythmNet_GetBuffer(int netId, void *work, int size);
 static BOOL IrcRhythm_GetTouch(IrcRhythmPoint *point);
-static u8 IrcRhythmCheck_ComputeScore(IrcRhythmCheckWork *wk);
+static u8 IrcRhythmCheck_ComputeScore(IrcRhythmCheckWork *work);
 static void IrcRhythm_BlendColor(NNS_GFD_DST_TYPE type, u16 *dest, int angle, u32 palette, u8 index, u16 from, u16 to);
 static void IrcRhythmParticles_Init(IrcRhythmParticles *particles, IrcRhythmGraphic *graphic, int mode, int firstActor,
                                     u32 surface);
@@ -404,75 +404,75 @@ static const BGSetup sIrcRhythmBGSetups[BG_COUNT] = {
       GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
 };
 
-static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcRhythmCheckWork *wk;
+static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcRhythmCheckWork *work;
     IrcCompatibleParam2 *rhythmParam = param;
     CellActorUnit *unit;
     Font *font;
     PrintQueue *queue;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x20000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcRhythmCheckWork), HEAP_ID);
-    MI_CpuFill8(wk, 0, sizeof(IrcRhythmCheckWork));
-    wk->param = rhythmParam;
-    IrcRhythmGraphic_Create(&wk->graphic, HEAP_ID);
-    IrcRhythmText_Init(&wk->text, 0, HEAP_ID);
-    if (wk->param->gsys != NULL) {
-        GSYS_GetGameCommSystem(wk->param->gsys);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcRhythmCheckWork), HEAP_ID);
+    MI_CpuFill8(work, 0, sizeof(IrcRhythmCheckWork));
+    work->param = rhythmParam;
+    IrcRhythmGraphic_Create(&work->graphic, HEAP_ID);
+    IrcRhythmText_Init(&work->text, 0, HEAP_ID);
+    if (work->param->gsys != NULL) {
+        GSYS_GetGameCommSystem(work->param->gsys);
     }
-    IrcRhythmWindow_Init(&wk->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
-    BmpWindow_DrawFrame(wk->messageWindow.window, 0, (u16)wk->graphic.bg.frameChars, 6);
-    IrcRhythmFlash_Init(&wk->flash, HEAP_ID);
-    if (wk->param->gsys != NULL) {
-        IrcRhythmWindow_PrintMessagePlayer(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10,
-                                           wk->param->profile, 0, 0, HEAP_ID);
+    IrcRhythmWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
+    BmpWindow_DrawFrame(work->messageWindow.window, 0, (u16)work->graphic.bg.frameChars, 6);
+    IrcRhythmFlash_Init(&work->flash, HEAP_ID);
+    if (work->param->gsys != NULL) {
+        IrcRhythmWindow_PrintMessagePlayer(&work->messageWindow, &work->text, IrRhythmCheck_Text_TapTouchScreen10,
+                                           work->param->profile, 0, 0, HEAP_ID);
     } else {
-        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_TapTouchScreen10, 0, 0);
+        IrcRhythmWindow_PrintMessage(&work->messageWindow, &work->text, IrRhythmCheck_Text_TapTouchScreen10, 0, 0);
     }
-    IrcRhythmCountdown_Init(&wk->countdown, &wk->graphic, HEAP_ID);
-    IrcRhythmWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
-    IrcRhythmWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrRhythmCheck_Text_RhythmCheck);
+    IrcRhythmCountdown_Init(&work->countdown, &work->graphic, HEAP_ID);
+    IrcRhythmWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
+    IrcRhythmWindow_PrintMessageCentered(&work->titleWindow, &work->text, IrRhythmCheck_Text_RhythmCheck);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
-    IrcRhythmWindow_InitWithColor(&wk->hintWindow, 2, 8, 10, 16, 2, 13, 0, FALSE, HEAP_ID);
-    IrcRhythmNet_Init(&wk->net, wk->param->sys);
-    IrcRhythmData_Clear(&wk->data);
-    IrcRhythmParticles_Init(&wk->particles, &wk->graphic, PARTICLES_TAPS_ONLY, 0, 0);
-    unit = IrcRhythmGraphic_GetUnit(&wk->graphic);
-    font = IrcRhythmText_GetFont(&wk->text);
-    queue = IrcRhythmText_GetQueue(&wk->text);
-    wk->button = IrcAppBar_Create(2, unit, 0, 14, 13, 2, font, queue, HEAP_ID);
-    CompatibleIrcSystem_SetCount(wk->param->sys, 1);
+    IrcRhythmWindow_InitWithColor(&work->hintWindow, 2, 8, 10, 16, 2, 13, 0, FALSE, HEAP_ID);
+    IrcRhythmNet_Init(&work->net, work->param->sys);
+    IrcRhythmData_Clear(&work->data);
+    IrcRhythmParticles_Init(&work->particles, &work->graphic, PARTICLES_TAPS_ONLY, 0, 0);
+    unit = IrcRhythmGraphic_GetUnit(&work->graphic);
+    font = IrcRhythmText_GetFont(&work->text);
+    queue = IrcRhythmText_GetQueue(&work->text);
+    work->button = IrcAppBar_Create(2, unit, 0, 14, 13, 2, font, queue, HEAP_ID);
+    CompatibleIrcSystem_SetCount(work->param->sys, 1);
     G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 0x22, -8);
-    wk->vblankTask = GFL_VBlankTCBAdd(IrcRhythmCheck_VBlank, wk, 0);
-    IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepStart);
+    work->vblankTask = GFL_VBlankTCBAdd(IrcRhythmCheck_VBlank, work, 0);
+    IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepStart);
     return TRUE;
 }
 
-static BOOL IrcRhythmCheck_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcRhythmCheckWork *wk = work;
+static BOOL IrcRhythmCheck_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcRhythmCheckWork *work = data;
 
-    GFL_TCBRemove(wk->vblankTask);
-    IrcRhythmParticles_Free(&wk->particles);
+    GFL_TCBRemove(work->vblankTask);
+    IrcRhythmParticles_Free(&work->particles);
     G2_BlendNone();
-    IrcAppBar_Free(wk->button);
-    IrcRhythmNet_Free(&wk->net);
-    IrcRhythmCountdown_Free(&wk->countdown);
-    IrcRhythmFlash_Free(&wk->flash);
-    IrcRhythmWindow_Free(&wk->hintWindow);
-    IrcRhythmWindow_Free(&wk->titleWindow);
-    IrcRhythmWindow_Free(&wk->messageWindow);
-    IrcRhythmGraphic_Free(&wk->graphic);
-    IrcRhythmText_Free(&wk->text);
+    IrcAppBar_Free(work->button);
+    IrcRhythmNet_Free(&work->net);
+    IrcRhythmCountdown_Free(&work->countdown);
+    IrcRhythmFlash_Free(&work->flash);
+    IrcRhythmWindow_Free(&work->hintWindow);
+    IrcRhythmWindow_Free(&work->titleWindow);
+    IrcRhythmWindow_Free(&work->messageWindow);
+    IrcRhythmGraphic_Free(&work->graphic);
+    IrcRhythmText_Free(&work->text);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAP_ID);
     return TRUE;
 }
 
-static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcRhythmCheckWork *wk = work;
+static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcRhythmCheckWork *work = data;
 
     switch (*state) {
     case MAIN_START:
@@ -489,11 +489,11 @@ static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *w
         *state = MAIN_RUN;
         break;
     case MAIN_RUN:
-        wk->step(wk, &wk->stepState);
-        if (wk->stepDone) {
+        work->step(work, &work->stepState);
+        if (work->stepDone) {
             *state = MAIN_FADE_OUT;
         }
-        IrcRhythmFlash_Update(&wk->flash);
+        IrcRhythmFlash_Update(&work->flash);
         break;
     case MAIN_FADE_OUT:
         GFL_FadeSet(3, 0, 16, 0);
@@ -508,17 +508,17 @@ static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *w
     case MAIN_END:
         return TRUE;
     }
-    if (IrcRhythmText_Update(&wk->text)) {
-        IrcRhythmWindow_Flush(&wk->messageWindow, &wk->text);
-        IrcRhythmWindow_Flush(&wk->titleWindow, &wk->text);
-        IrcRhythmWindow_Flush(&wk->hintWindow, &wk->text);
+    if (IrcRhythmText_Update(&work->text)) {
+        IrcRhythmWindow_Flush(&work->messageWindow, &work->text);
+        IrcRhythmWindow_Flush(&work->titleWindow, &work->text);
+        IrcRhythmWindow_Flush(&work->hintWindow, &work->text);
     }
-    IrcRhythmGraphic_Update(&wk->graphic);
-    IrcRhythmParticles_Update(&wk->particles);
-    if (!wk->tapped) {
-        IrcAppBar_Update(wk->button);
+    IrcRhythmGraphic_Update(&work->graphic);
+    IrcRhythmParticles_Update(&work->particles);
+    if (!work->tapped) {
+        IrcAppBar_Update(work->button);
     }
-    CompatibleIrcSystem_Update(wk->param->sys);
+    CompatibleIrcSystem_Update(work->param->sys);
     return FALSE;
 }
 
@@ -862,20 +862,20 @@ static BOOL IrcRhythmCountdown_IsDone(IrcRhythmCountdown *countdown) {
     return countdown->done;
 }
 
-static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *wk, IrcRhythmStepFunction step) {
-    wk->step = step;
-    wk->stepState = 0;
+static void IrcRhythmCheck_SetStep(IrcRhythmCheckWork *work, IrcRhythmStepFunction step) {
+    work->step = step;
+    work->stepState = 0;
 }
 
-static void IrcRhythmCheck_SetStepDone(IrcRhythmCheckWork *wk) {
-    wk->stepDone = TRUE;
+static void IrcRhythmCheck_SetStepDone(IrcRhythmCheckWork *work) {
+    work->stepDone = TRUE;
 }
 
 // Waits for the screen to appear, and starts the countdown
-static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *wk, u16 *state) {
+static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *work, u16 *state) {
     switch (*state) {
     case START_BEGIN:
-        wk->timer = 0;
+        work->timer = 0;
         *state = START_HIDE_BG;
         break;
     case START_HIDE_BG:
@@ -883,185 +883,185 @@ static void IrcRhythmCheck_StepStart(IrcRhythmCheckWork *wk, u16 *state) {
         *state = START_COUNTDOWN;
         break;
     case START_COUNTDOWN:
-        IrcRhythmCountdown_Start(&wk->countdown);
-        IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepCountdown);
+        IrcRhythmCountdown_Start(&work->countdown);
+        IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepCountdown);
         break;
     }
-    if (IrcAppBar_GetResult(wk->button) == 1) {
-        wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
-        IrcRhythmCheck_SetStepDone(wk);
+    if (IrcAppBar_GetResult(work->button) == 1) {
+        work->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
+        IrcRhythmCheck_SetStepDone(work);
     }
-    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
-        IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
+    if (CompatibleIrcSystem_GetPendingCount(work->param->sys) != 0) {
+        IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepInterrupted);
     }
 }
 
-static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *wk, u16 *state) {
-    IrcRhythmCountdown_Update(&wk->countdown);
-    if (IrcRhythmCountdown_IsDone(&wk->countdown)) {
-        wk->clearBlend = TRUE;
-        IrcRhythmData_Start(&wk->data);
-        IrcRhythmFlash_Start(&wk->flash);
-        IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepTap);
+static void IrcRhythmCheck_StepCountdown(IrcRhythmCheckWork *work, u16 *state) {
+    IrcRhythmCountdown_Update(&work->countdown);
+    if (IrcRhythmCountdown_IsDone(&work->countdown)) {
+        work->clearBlend = TRUE;
+        IrcRhythmData_Start(&work->data);
+        IrcRhythmFlash_Start(&work->flash);
+        IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepTap);
     }
-    if (IrcAppBar_GetResult(wk->button) == 1) {
-        wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
-        IrcRhythmCheck_SetStepDone(wk);
+    if (IrcAppBar_GetResult(work->button) == 1) {
+        work->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
+        IrcRhythmCheck_SetStepDone(work);
     }
-    if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
-        IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
+    if (CompatibleIrcSystem_GetPendingCount(work->param->sys) != 0) {
+        IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepInterrupted);
     }
 }
 
 // Takes the taps, and scores them once there are ten
-static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *wk, u16 *state) {
+static void IrcRhythmCheck_StepTap(IrcRhythmCheckWork *work, u16 *state) {
     IrcRhythmPoint touch;
-    IrcRhythmData *data = &wk->data;
+    IrcRhythmData *data = &work->data;
 
-    wk->tapped = FALSE;
-    if (!IrcAppBar_IsPressedOrDone(wk->button)) {
+    work->tapped = FALSE;
+    if (!IrcAppBar_IsPressedOrDone(work->button)) {
         if (IrcRhythm_GetTouch(&touch)) {
             int grade = IrcRhythmData_GetTapGrade(data);
 
-            IrcRhythmParticles_Burst(&wk->particles, &touch, grade);
-            if (wk->resultState == 0) {
+            IrcRhythmParticles_Burst(&work->particles, &touch, grade);
+            if (work->resultState == 0) {
                 IrcRhythmData_AddTap(data);
             }
-            wk->tapped = TRUE;
+            work->tapped = TRUE;
         }
     }
     if (IrcRhythmData_IsFull(data)) {
-        if (!wk->scoring) {
-            IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckCompleteCreateInfrared,
-                                         0, 0);
+        if (!work->scoring) {
+            IrcRhythmWindow_PrintMessage(&work->messageWindow, &work->text,
+                                         IrRhythmCheck_Text_CheckCompleteCreateInfrared, 0, 0);
             GFL_SoundSEPlay(SEQ_SE_SYS_21);
-            wk->scoring = TRUE;
+            work->scoring = TRUE;
         }
-        if (wk->scoring) {
-            IrcRhythmCheck_StepResult(wk, &wk->resultState);
+        if (work->scoring) {
+            IrcRhythmCheck_StepResult(work, &work->resultState);
         }
     }
-    if (!wk->scoring) {
-        if (IrcAppBar_GetResult(wk->button) == 1) {
-            wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
-            IrcRhythmCheck_SetStepDone(wk);
+    if (!work->scoring) {
+        if (IrcAppBar_GetResult(work->button) == 1) {
+            work->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
+            IrcRhythmCheck_SetStepDone(work);
         }
-        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
-            IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
+        if (CompatibleIrcSystem_GetPendingCount(work->param->sys) != 0) {
+            IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepInterrupted);
         }
     }
 }
 
 // Sends the taps to the other player, and scores the two
-static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *wk, u16 *state) {
+static void IrcRhythmCheck_StepResult(IrcRhythmCheckWork *work, u16 *state) {
     IrcRhythmData received;
     int diff;
 
     if (*state < RESULT_WAIT_CONNECTED) {
-        if (IrcAppBar_GetResult(wk->button) == 1) {
-            CompatibleIrcSystem_ResetState(wk->param->sys);
-            wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
-            IrcRhythmCheck_SetStepDone(wk);
+        if (IrcAppBar_GetResult(work->button) == 1) {
+            CompatibleIrcSystem_ResetState(work->param->sys);
+            work->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
+            IrcRhythmCheck_SetStepDone(work);
             return;
         }
     }
     switch (*state) {
     case RESULT_EXCHANGE_IDS_FIRST:
-        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 2)) {
+        if (CompatibleIrcSystem_ExchangeIds(work->param->sys, 2)) {
             *state = RESULT_PRINT_CHECKING;
         }
         break;
     case RESULT_PRINT_CHECKING:
-        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_CheckingPleaseMaintainInfrared,
-                                     0, 0);
+        IrcRhythmWindow_PrintMessage(&work->messageWindow, &work->text,
+                                     IrRhythmCheck_Text_CheckingPleaseMaintainInfrared, 0, 0);
         *state = RESULT_SEND_TAPS;
         break;
     case RESULT_SEND_TAPS:
-        if (IrcRhythmNet_Send(&wk->net, &wk->data)) {
+        if (IrcRhythmNet_Send(&work->net, &work->data)) {
             *state = RESULT_SEND_COUNT;
         }
         break;
     case RESULT_SEND_COUNT:
-        CompatibleIrcSystem_SetCount(wk->param->sys, 2);
-        if (CompatibleIrcSystem_SendCount(wk->param->sys)) {
+        CompatibleIrcSystem_SetCount(work->param->sys, 2);
+        if (CompatibleIrcSystem_SendCount(work->param->sys)) {
             *state = RESULT_EXCHANGE_IDS_LAST;
         }
         break;
     case RESULT_EXCHANGE_IDS_LAST:
-        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 3)) {
-            IrcAppBar_SetActive(wk->button, FALSE);
+        if (CompatibleIrcSystem_ExchangeIds(work->param->sys, 3)) {
+            IrcAppBar_SetActive(work->button, FALSE);
             *state = RESULT_WAIT_CONNECTED;
         }
         break;
     case RESULT_WAIT_CONNECTED:
-        if (wk->timer < CONNECTED_FRAMES) {
+        if (work->timer < CONNECTED_FRAMES) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_12);
-        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text, IrRhythmCheck_Text_YouveCreatedInfraredConnection,
-                                     0, 0);
+        IrcRhythmWindow_PrintMessage(&work->messageWindow, &work->text,
+                                     IrRhythmCheck_Text_YouveCreatedInfraredConnection, 0, 0);
         *state = RESULT_WAIT_SCORE;
         break;
     case RESULT_WAIT_SCORE:
-        if (wk->resultTimer++ < SCORE_FRAMES) {
+        if (work->resultTimer++ < SCORE_FRAMES) {
             return;
         }
-        wk->param->score = IrcRhythmCheck_ComputeScore(wk);
-        IrcRhythmNet_GetReceived(&wk->net, &received);
-        diff = wk->data.extraTaps - received.extraTaps;
+        work->param->score = IrcRhythmCheck_ComputeScore(work);
+        IrcRhythmNet_GetReceived(&work->net, &received);
+        diff = work->data.extraTaps - received.extraTaps;
         if (diff < 0) {
             diff = -diff;
         }
-        wk->param->extraTapDiff = diff;
-        wk->param->result = IRC_RHYTHM_CHECK_RESULT_DONE;
+        work->param->extraTapDiff = diff;
+        work->param->result = IRC_RHYTHM_CHECK_RESULT_DONE;
         *state = RESULT_FINISH;
         return;
     case RESULT_FINISH:
-        IrcRhythmCheck_SetStepDone(wk);
+        IrcRhythmCheck_SetStepDone(work);
         return;
     }
-    if (*state >= RESULT_PRINT_CHECKING && *state <= RESULT_WAIT_CONNECTED && wk->timer <= CONNECTED_FRAMES) {
-        wk->timer++;
+    if (*state >= RESULT_PRINT_CHECKING && *state <= RESULT_WAIT_CONNECTED && work->timer <= CONNECTED_FRAMES) {
+        work->timer++;
     }
     if (*state < RESULT_SEND_COUNT) {
-        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
-            IrcRhythmCheck_SetStep(wk, IrcRhythmCheck_StepInterrupted);
+        if (CompatibleIrcSystem_GetPendingCount(work->param->sys) != 0) {
+            IrcRhythmCheck_SetStep(work, IrcRhythmCheck_StepInterrupted);
         }
     }
 }
 
 // The link broke: ends the screen
-static void IrcRhythmCheck_StepInterrupted(IrcRhythmCheckWork *wk, u16 *state) {
+static void IrcRhythmCheck_StepInterrupted(IrcRhythmCheckWork *work, u16 *state) {
     switch (*state) {
     case INTERRUPTED_CHECK:
-        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) > 0) {
-            wk->param->score = 0;
-            wk->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
-            IrcRhythmCheck_SetStepDone(wk);
+        if (CompatibleIrcSystem_GetPendingCount(work->param->sys) > 0) {
+            work->param->score = 0;
+            work->param->result = IRC_RHYTHM_CHECK_RESULT_CANCELLED;
+            IrcRhythmCheck_SetStepDone(work);
             return;
         }
-        if (CompatibleIrcSystem_GetPendingCount(wk->param->sys) < 0) {
+        if (CompatibleIrcSystem_GetPendingCount(work->param->sys) < 0) {
             *state = INTERRUPTED_SET_RESULT;
             return;
         }
         break;
     case INTERRUPTED_SET_RESULT:
-        wk->param->score = 0;
-        wk->param->result = IRC_RHYTHM_CHECK_RESULT_INTERRUPTED;
+        work->param->score = 0;
+        work->param->result = IRC_RHYTHM_CHECK_RESULT_INTERRUPTED;
         *state = INTERRUPTED_PRINT;
         break;
     case INTERRUPTED_PRINT:
-        IrcRhythmWindow_PrintMessage(&wk->messageWindow, &wk->text,
+        IrcRhythmWindow_PrintMessage(&work->messageWindow, &work->text,
                                      IrRhythmCheck_Text_ConnectionInterruptedPleaseRealign, 0, 0);
         *state = INTERRUPTED_EXCHANGE_IDS;
         break;
     case INTERRUPTED_EXCHANGE_IDS:
-        if (CompatibleIrcSystem_ExchangeIds(wk->param->sys, 6)) {
+        if (CompatibleIrcSystem_ExchangeIds(work->param->sys, 6)) {
             *state = INTERRUPTED_FINISH;
         }
         break;
     case INTERRUPTED_FINISH:
-        IrcRhythmCheck_SetStepDone(wk);
+        IrcRhythmCheck_SetStepDone(work);
         break;
     }
 }
@@ -1179,8 +1179,8 @@ static void IrcRhythmNet_GetReceived(IrcRhythmNet *net, IrcRhythmData *dest) {
     *dest = net->peer;
 }
 
-static void IrcRhythmNet_OnReceive(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    IrcRhythmNet *net = work;
+static void IrcRhythmNet_OnReceive(int netId, int size, const void *data, void *arg, NetHandle *handle) {
+    IrcRhythmNet *net = arg;
 
     if (handle == NetHandle_GetOwn()) {
         if (netId != NetSystem_GetNetId()) {
@@ -1189,8 +1189,8 @@ static void IrcRhythmNet_OnReceive(int netId, int size, const void *data, void *
     }
 }
 
-static void *IrcRhythmNet_GetBuffer(int netId, void *work, int size) {
-    IrcRhythmNet *net = work;
+static void *IrcRhythmNet_GetBuffer(int netId, void *arg, int size) {
+    IrcRhythmNet *net = arg;
 
     if (netId == NetSystem_GetNetId()) {
         return &net->own;
@@ -1212,8 +1212,8 @@ static BOOL IrcRhythm_GetTouch(IrcRhythmPoint *point) {
 }
 
 // Scores how close the two players' rhythms were, from how long all the taps took and how each interval differed
-static u8 IrcRhythmCheck_ComputeScore(IrcRhythmCheckWork *wk) {
-    IrcRhythmData own = wk->data;
+static u8 IrcRhythmCheck_ComputeScore(IrcRhythmCheckWork *work) {
+    IrcRhythmData own = work->data;
     IrcRhythmData peer;
     // BUG: nothing sets this if the two durations differ by 30000 ms or more
 #ifdef BUGFIX
@@ -1225,7 +1225,7 @@ static u8 IrcRhythmCheck_ComputeScore(IrcRhythmCheckWork *wk) {
     u32 diff;
     int i;
 
-    IrcRhythmNet_GetReceived(&wk->net, &peer);
+    IrcRhythmNet_GetReceived(&work->net, &peer);
     diff = (own.taps[own.count - 1].time - own.taps[0].time) - (peer.taps[peer.count - 1].time - peer.taps[0].time);
     if ((int)diff < 0) {
         diff = -diff;
@@ -1491,10 +1491,10 @@ static void IrcRhythmFlash_Start(IrcRhythmFlash *flash) {
 
 // Puts the blend back to none once the countdown is done
 static void IrcRhythmCheck_VBlank(TCB *tcb, void *data) {
-    IrcRhythmCheckWork *wk = data;
+    IrcRhythmCheckWork *work = data;
 
-    if (wk->clearBlend) {
-        wk->clearBlend = FALSE;
+    if (work->clearBlend) {
+        work->clearBlend = FALSE;
         G2_BlendNone();
     }
 }

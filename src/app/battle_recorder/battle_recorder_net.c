@@ -448,38 +448,38 @@ static void BattleRecorderNet_SequenceFavoriteVideo(BattleRecorderNetSequence *p
     BattleRecorderNetSequence_SetNext(p_seqwk, BattleRecorderNet_SequenceWaitEnd);
 }
 
-static void BattleRecorderNet_OnUploadMusicalShotEnd(void *work, const GdsWrapperResult *result) {
-    BrNet *net = work;
+static void BattleRecorderNet_OnUploadMusicalShotEnd(void *data, const GdsWrapperResult *result) {
+    BrNet *net = data;
 
     net->uploadMusicalShotEnd = TRUE;
 }
 
-static void BattleRecorderNet_OnDownloadMusicalShotEnd(void *work, const GdsWrapperResult *result) {
-    BrNet *net = work;
+static void BattleRecorderNet_OnDownloadMusicalShotEnd(void *data, const GdsWrapperResult *result) {
+    BrNet *net = data;
 
     net->downloadMusicalShotEnd = TRUE;
 }
 
-static void BattleRecorderNet_OnUploadVideoEnd(void *work, const GdsWrapperResult *result) {
-    BrNet *net = work;
+static void BattleRecorderNet_OnUploadVideoEnd(void *data, const GdsWrapperResult *result) {
+    BrNet *net = data;
 
     net->uploadVideoEnd = TRUE;
 }
 
-static void BattleRecorderNet_OnDownloadVideoListEnd(void *work, const GdsWrapperResult *result) {
-    BrNet *net = work;
+static void BattleRecorderNet_OnDownloadVideoListEnd(void *data, const GdsWrapperResult *result) {
+    BrNet *net = data;
 
     net->downloadVideoListEnd = TRUE;
 }
 
-static void BattleRecorderNet_OnDownloadVideoEnd(void *work, const GdsWrapperResult *result) {
-    BrNet *net = work;
+static void BattleRecorderNet_OnDownloadVideoEnd(void *data, const GdsWrapperResult *result) {
+    BrNet *net = data;
 
     net->downloadVideoEnd = TRUE;
 }
 
-static void BattleRecorderNet_OnFavoriteVideoEnd(void *work, const GdsWrapperResult *result) {
-    BrNet *net = work;
+static void BattleRecorderNet_OnFavoriteVideoEnd(void *data, const GdsWrapperResult *result) {
+    BrNet *net = data;
 
     net->favoriteVideoEnd = TRUE;
 }
@@ -516,8 +516,8 @@ static BOOL BattleRecorderNetSequence_IsComp(const BattleRecorderNetSequence *cp
     return cp_work->func == func;
 }
 
-static u32 BattleRecorderNet_EventFunction(void *work, int code, int errorType, int error) {
-    BrNet *net = work;
+static u32 BattleRecorderNet_EventFunction(void *data, int code, int errorType, int error) {
+    BrNet *net = data;
 
     if (GameData_CheckEventsPaused(net->gameData)) {
         return TRUE;

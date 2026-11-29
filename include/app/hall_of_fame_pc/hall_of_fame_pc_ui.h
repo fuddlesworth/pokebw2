@@ -19,7 +19,7 @@ enum {
 };
 
 // The input of a page, and of the page while a Pokémon's data is shown
-u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *wk);
-u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *wk);
+u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *work);
+u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *work);
 
 #endif // POKEBW2_APP_HALL_OF_FAME_PC_HALL_OF_FAME_PC_UI_H

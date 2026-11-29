@@ -100,41 +100,41 @@ static const BattleRecorderProcData sBattleRecorderProcTable[BATTLE_RECORDER_PRO
 
 // clang-format on
 
-static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderCoreParam *coreParam = param;
-    BattleRecorderCoreWork *wk;
+    BattleRecorderCoreWork *work;
     u8 color;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_BATTLE_RECORDER, 0x90000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderCoreWork), HEAPID_BATTLE_RECORDER);
-    MI_CpuFill8(wk, 0, sizeof(BattleRecorderCoreWork));
-    wk->param = coreParam;
+    work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderCoreWork), HEAPID_BATTLE_RECORDER);
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderCoreWork));
+    work->param = coreParam;
     coreParam->mainParam->result = BATTLE_RECORDER_RESULT_EXIT;
 
-    wk->graphic = BattleRecorderGraphic_Init(wk->param->mainParam->mode == BATTLE_RECORDER_MODE_GLOBAL_MUSICAL, 1,
-                                             HEAPID_BATTLE_RECORDER);
-    color = TrainerCard_GetBattleRecorderColor(getTrainerCardDataBlkAddress(wk->param->mainParam->gameData));
-    wk->res = BattleRecorderResource_Init(color, wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE,
-                                          HEAPID_BATTLE_RECORDER);
-    BattleRecorderResource_LoadBG(wk->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, HEAPID_BATTLE_RECORDER);
-    BattleRecorderResource_LoadBG(wk->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_S, HEAPID_BATTLE_RECORDER);
-    wk->procSystem = BattleRecorderProcSystem_Init(BATTLE_RECORDER_PROCID_START, sBattleRecorderProcTable,
-                                                   BATTLE_RECORDER_PROCID_MAX, wk, &wk->param->data->procRecovery,
-                                                   HEAPID_BATTLE_RECORDER);
-    wk->fade = BattleRecorderFade_Init(HEAPID_BATTLE_RECORDER);
-    BattleRecorderFade_LoadPltt(wk->fade);
-    BattleRecorderFade_SetColor(wk->fade, BattleRecorderResource_GetFadeColor(wk->res));
-    if (wk->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
-        BattleRecorderFade_FillColor(wk->fade, BATTLE_RECORDER_FADE_DISPLAY_BOTH);
+    work->graphic = BattleRecorderGraphic_Init(work->param->mainParam->mode == BATTLE_RECORDER_MODE_GLOBAL_MUSICAL, 1,
+                                               HEAPID_BATTLE_RECORDER);
+    color = TrainerCard_GetBattleRecorderColor(getTrainerCardDataBlkAddress(work->param->mainParam->gameData));
+    work->res = BattleRecorderResource_Init(color, work->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE,
+                                            HEAPID_BATTLE_RECORDER);
+    BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, HEAPID_BATTLE_RECORDER);
+    BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_S, HEAPID_BATTLE_RECORDER);
+    work->procSystem = BattleRecorderProcSystem_Init(BATTLE_RECORDER_PROCID_START, sBattleRecorderProcTable,
+                                                     BATTLE_RECORDER_PROCID_MAX, work, &work->param->data->procRecovery,
+                                                     HEAPID_BATTLE_RECORDER);
+    work->fade = BattleRecorderFade_Init(HEAPID_BATTLE_RECORDER);
+    BattleRecorderFade_LoadPltt(work->fade);
+    BattleRecorderFade_SetColor(work->fade, BattleRecorderResource_GetFadeColor(work->res));
+    if (work->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
+        BattleRecorderFade_FillColor(work->fade, BATTLE_RECORDER_FADE_DISPLAY_BOTH);
     }
-    wk->sidebar = BattleRecorderSidebar_Init(BattleRecorderGraphic_GetClunit(wk->graphic), wk->fade, wk->res,
-                                             HEAPID_BATTLE_RECORDER);
-    BattleRecorderCore_LoadRecordInfo(&wk->param->data->recordInfo, TRUE, wk->param->mainParam->gameData,
+    work->sidebar = BattleRecorderSidebar_Init(BattleRecorderGraphic_GetClunit(work->graphic), work->fade, work->res,
+                                               HEAPID_BATTLE_RECORDER);
+    BattleRecorderCore_LoadRecordInfo(&work->param->data->recordInfo, TRUE, work->param->mainParam->gameData,
                                       HEAPID_BATTLE_RECORDER);
 
-    if (wk->param->mainParam->mode != BATTLE_RECORDER_MODE_BROWSE) {
-        wk->net = BattleRecorderNet_Init(wk->param->mainParam->gameData, wk->param->mainParam->loginBuffer,
-                                         HEAPID_BATTLE_RECORDER);
+    if (work->param->mainParam->mode != BATTLE_RECORDER_MODE_BROWSE) {
+        work->net = BattleRecorderNet_Init(work->param->mainParam->gameData, work->param->mainParam->loginBuffer,
+                                           HEAPID_BATTLE_RECORDER);
     } else {
         GFL_OvlLoad(OVERLAY_ID(201));
     }
@@ -142,54 +142,54 @@ static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param,
         GFL_NetSetIconScreen(FALSE, HEAPID_BATTLE_RECORDER);
     }
 
-    if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
-        if (wk->param->mode != BATTLE_RECORDER_CORE_MODE_RETURN) {
-            FieldSound_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(wk->param->mainParam->gameData), 64, 0);
+    if (work->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
+        if (work->param->mode != BATTLE_RECORDER_CORE_MODE_RETURN) {
+            FieldSound_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(work->param->mainParam->gameData), 64, 0);
         }
     } else {
         GFL_SoundBGMPlay(0x484, 0xffff);
     }
 
-    if (wk->param->mode == BATTLE_RECORDER_CORE_MODE_RETURN) {
-        BattleRecorderSidebar_SetEndPosition(wk->sidebar);
-        BattleRecorderSidebar_StartBound(wk->sidebar);
-        BattleRecorderFade_SetAlpha(wk->fade, BATTLE_RECORDER_FADE_DISPLAY_BOTH, 0);
+    if (work->param->mode == BATTLE_RECORDER_CORE_MODE_RETURN) {
+        BattleRecorderSidebar_SetEndPosition(work->sidebar);
+        BattleRecorderSidebar_StartBound(work->sidebar);
+        BattleRecorderFade_SetAlpha(work->fade, BATTLE_RECORDER_FADE_DISPLAY_BOTH, 0);
     }
-    if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO &&
-        wk->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
+    if (work->param->mainParam->mode == BATTLE_RECORDER_MODE_GLOBAL_BATTLE_VIDEO &&
+        work->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
         JoinAvenue_RecordActivity(0x13);
     }
     return TRUE;
 }
 
-static BOOL BattleRecorderCore_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderCoreWork *wk = work;
+static BOOL BattleRecorderCore_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderCoreWork *work = data;
 
-    if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
-        FieldSound_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(wk->param->mainParam->gameData), 127, 0);
+    if (work->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
+        FieldSound_SetPlayerVolumeFade(GameData_GetFieldSoundSystem(work->param->mainParam->gameData), 127, 0);
     }
 
-    if (wk->net != NULL) {
-        if (BattleRecorderNet_IsFailed(wk->net)) {
-            wk->param->mainParam->result = BATTLE_RECORDER_RESULT_NETWORK_FAILED;
+    if (work->net != NULL) {
+        if (BattleRecorderNet_IsFailed(work->net)) {
+            work->param->mainParam->result = BATTLE_RECORDER_RESULT_NETWORK_FAILED;
         }
-        BattleRecorderNet_Exit(wk->net);
-        wk->net = NULL;
+        BattleRecorderNet_Exit(work->net);
+        work->net = NULL;
     } else {
         GFL_OvlUnload(OVERLAY_ID(201));
     }
 
-    BattleRecorderSidebar_Exit(wk->sidebar, wk->res);
-    BattleRecorderFade_Exit(wk->fade);
-    BattleRecorderProcSystem_Exit(wk->procSystem);
-    if (wk->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
-        TrainerCardSave *trainerCard = getTrainerCardDataBlkAddress(wk->param->mainParam->gameData);
-        TrainerCard_SetBattleRecorderColor(trainerCard, BattleRecorderResource_GetColor(wk->res));
+    BattleRecorderSidebar_Exit(work->sidebar, work->res);
+    BattleRecorderFade_Exit(work->fade);
+    BattleRecorderProcSystem_Exit(work->procSystem);
+    if (work->param->mainParam->mode == BATTLE_RECORDER_MODE_BROWSE) {
+        TrainerCardSave *trainerCard = getTrainerCardDataBlkAddress(work->param->mainParam->gameData);
+        TrainerCard_SetBattleRecorderColor(trainerCard, BattleRecorderResource_GetColor(work->res));
     }
-    BattleRecorderResource_UnloadBG(wk->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M);
-    BattleRecorderResource_UnloadBG(wk->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_S);
-    BattleRecorderResource_Exit(wk->res);
-    BattleRecorderGraphic_Exit(wk->graphic);
+    BattleRecorderResource_UnloadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M);
+    BattleRecorderResource_UnloadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_S);
+    BattleRecorderResource_Exit(work->res);
+    BattleRecorderGraphic_Exit(work->graphic);
 
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_BATTLE_RECORDER);
@@ -206,8 +206,8 @@ enum {
     STEP_END,
 };
 
-static BOOL BattleRecorderCore_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderCoreWork *wk = work;
+static BOOL BattleRecorderCore_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderCoreWork *work = data;
 
     switch (*state) {
     case STEP_START:
@@ -223,14 +223,14 @@ static BOOL BattleRecorderCore_ProcMain(GameProc *proc, u32 *state, void *param,
         }
         break;
     case STEP_RUN:
-        BattleRecorderFade_Main(wk->fade);
-        BattleRecorderSidebar_Main(wk->sidebar);
-        BattleRecorderProcSystem_Main(wk->procSystem);
-        BattleRecorderGraphic_Main(wk->graphic);
-        if (wk->net != NULL) {
-            BattleRecorderNet_Main(wk->net);
+        BattleRecorderFade_Main(work->fade);
+        BattleRecorderSidebar_Main(work->sidebar);
+        BattleRecorderProcSystem_Main(work->procSystem);
+        BattleRecorderGraphic_Main(work->graphic);
+        if (work->net != NULL) {
+            BattleRecorderNet_Main(work->net);
         }
-        if (BattleRecorderProcSystem_IsEnd(wk->procSystem)) {
+        if (BattleRecorderProcSystem_IsEnd(work->procSystem)) {
             *state = STEP_FADE_OUT;
         }
         break;
@@ -249,37 +249,37 @@ static BOOL BattleRecorderCore_ProcMain(GameProc *proc, u32 *state, void *param,
     return FALSE;
 }
 
-static void BattleRecorderCore_StartBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_StartBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderStartProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->sidebar = wk->sidebar;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->sidebar = work->sidebar;
     if (preID == BATTLE_RECORDER_PROCID_MENU) {
         p->mode = BATTLE_RECORDER_START_MODE_CLOSE;
-    } else if (wk->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
+    } else if (work->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
         p->mode = BATTLE_RECORDER_START_MODE_OPEN;
     } else {
         p->mode = BATTLE_RECORDER_START_MODE_RETURN;
     }
 }
 
-static void BattleRecorderCore_StartAfter(void *param, void *work) {
+static void BattleRecorderCore_StartAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_MenuBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_MenuBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderMenuProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
     p->fadeType = BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012;
-    p->result = &wk->param->mainParam->result;
-    p->buttonRecovery = &wk->param->data->buttonRecovery;
+    p->result = &work->param->mainParam->result;
+    p->buttonRecovery = &work->param->data->buttonRecovery;
 
-    if (wk->param->mode == BATTLE_RECORDER_CORE_MODE_RETURN) {
-        switch (wk->param->mainParam->mode) {
+    if (work->param->mode == BATTLE_RECORDER_CORE_MODE_RETURN) {
+        switch (work->param->mainParam->mode) {
         case BATTLE_RECORDER_MODE_BROWSE:
             p->menuID = BATTLE_RECORDER_MENUID_BROWSE_RECORD;
             break;
@@ -332,7 +332,7 @@ static void BattleRecorderCore_MenuBefore(void *param, void *work, const void *p
             break;
         }
         default:
-            switch (wk->param->mainParam->mode) {
+            switch (work->param->mainParam->mode) {
             case BATTLE_RECORDER_MODE_BROWSE:
                 p->menuID = BATTLE_RECORDER_MENUID_BROWSE_TOP;
                 break;
@@ -346,14 +346,14 @@ static void BattleRecorderCore_MenuBefore(void *param, void *work, const void *p
         }
     }
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->recordInfo = &wk->param->data->recordInfo;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->recordInfo = &work->param->data->recordInfo;
 }
 
-static void BattleRecorderCore_MenuAfter(void *param, void *work) {
+static void BattleRecorderCore_MenuAfter(void *param, void *data) {
     BattleRecorderMenuProcParam *p = param;
     BattleRecorderButtonRecovery *recovery = p->buttonRecovery;
     u16 last = recovery->stack_number - 1;
@@ -363,21 +363,21 @@ static void BattleRecorderCore_MenuAfter(void *param, void *work) {
     }
 }
 
-static void BattleRecorderCore_RecordBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_RecordBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderRecordProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
     u32 result;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->net = wk->net;
-    p->gameData = wk->param->mainParam->gameData;
-    p->downloadedVideoNumberLowWord = &wk->param->data->downloadedVideoNumberLowWord;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->net = work->net;
+    p->gameData = work->param->mainParam->gameData;
+    p->downloadedVideoNumberLowWord = &work->param->data->downloadedVideoNumberLowWord;
     p->isRecovery = FALSE;
-    p->recordInfo = &wk->param->data->recordInfo;
-    p->recordReadComplete = &wk->param->data->recordReadComplete;
+    p->recordInfo = &work->param->data->recordInfo;
+    p->recordReadComplete = &work->param->data->recordReadComplete;
 
     switch (preID) {
     case BATTLE_RECORDER_PROCID_MENU: {
@@ -386,8 +386,8 @@ static void BattleRecorderCore_RecordBefore(void *param, void *work, const void 
 
         p->mode = menuParam->nextMode;
         p->outline = NULL;
-        wk->param->data->recordMode = menuParam->nextMode;
-        gameData = wk->param->mainParam->gameData;
+        work->param->data->recordMode = menuParam->nextMode;
+        gameData = work->param->mainParam->gameData;
         BattleRecord_LoadToCurrent(GameData_GetSaveControl(gameData), HEAPID_BATTLE_RECORDER_SYSTEM, &result, p->mode);
         if (result == BATTLE_RECORD_LOAD_RESULT_VALID) {
             if (p->mode == BATTLE_RECORDER_RECORD_MODE_MINE) {
@@ -400,8 +400,8 @@ static void BattleRecorderCore_RecordBefore(void *param, void *work, const void 
     }
     case BATTLE_RECORDER_PROCID_BATTLE_VIDEO_RANK:
         p->mode = BATTLE_RECORDER_RECORD_MODE_BROWSE;
-        p->outline = &wk->param->data->outline;
-        wk->param->data->recordMode = BATTLE_RECORDER_RECORD_MODE_BROWSE;
+        p->outline = &work->param->data->outline;
+        work->param->data->recordMode = BATTLE_RECORDER_RECORD_MODE_BROWSE;
         break;
     case BATTLE_RECORDER_PROCID_CODE_INPUT: {
         const BattleRecorderCodeInputProcParam *codeInputParam = preParam;
@@ -409,14 +409,14 @@ static void BattleRecorderCore_RecordBefore(void *param, void *work, const void 
         p->mode = BATTLE_RECORDER_RECORD_MODE_CODE_INPUT;
         p->videoNumber = codeInputParam->videoNumber;
         p->outline = NULL;
-        wk->param->data->recordMode = BATTLE_RECORDER_RECORD_MODE_CODE_INPUT;
+        work->param->data->recordMode = BATTLE_RECORDER_RECORD_MODE_CODE_INPUT;
         break;
     }
     case BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SAVE: {
         const BattleRecorderBattleVideoSaveProcParam *saveParam = preParam;
 
-        p->mode = wk->param->data->recordMode;
-        p->outline = &wk->param->data->outline;
+        p->mode = work->param->data->recordMode;
+        p->outline = &work->param->data->outline;
         p->videoNumber = saveParam->videoNumber;
         p->isRecovery = TRUE;
         break;
@@ -424,161 +424,161 @@ static void BattleRecorderCore_RecordBefore(void *param, void *work, const void 
     case BATTLE_RECORDER_PROCID_START:
         break;
     case BATTLE_RECORDER_PROCID_RECOVERY:
-        p->mode = wk->param->data->recordMode;
-        p->outline = &wk->param->data->outline;
+        p->mode = work->param->data->recordMode;
+        p->outline = &work->param->data->outline;
         p->isRecovery = TRUE;
         break;
     }
 }
 
-static void BattleRecorderCore_RecordAfter(void *param, void *work) {
+static void BattleRecorderCore_RecordAfter(void *param, void *data) {
     BattleRecorderRecordProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
     if (p->result == BATTLE_RECORDER_RECORD_RESULT_PLAY_VIDEO) {
-        wk->param->result = BATTLE_RECORDER_CORE_RESULT_PLAY_VIDEO;
+        work->param->result = BATTLE_RECORDER_CORE_RESULT_PLAY_VIDEO;
     }
 }
 
-static void BattleRecorderCore_BattleSubwayBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_BattleSubwayBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderBattleSubwayProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
-    SaveControl *save = GameData_GetSaveControl(wk->param->mainParam->gameData);
+    BattleRecorderCoreWork *work = data;
+    SaveControl *save = GameData_GetSaveControl(work->param->mainParam->gameData);
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
     p->score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
-    p->gameData = wk->param->mainParam->gameData;
+    p->gameData = work->param->mainParam->gameData;
 }
 
-static void BattleRecorderCore_BattleSubwayAfter(void *param, void *work) {
+static void BattleRecorderCore_BattleSubwayAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_RndMatchBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_RndMatchBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderRndMatchProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
-    SaveControl *save = GameData_GetSaveControl(wk->param->mainParam->gameData);
+    BattleRecorderCoreWork *work = data;
+    SaveControl *save = GameData_GetSaveControl(work->param->mainParam->gameData);
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->gameData = wk->param->mainParam->gameData;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->gameData = work->param->mainParam->gameData;
     p->record = RecordSave_GetRndMatchData(getRecordBlkAddress(save));
 }
 
-static void BattleRecorderCore_RndMatchAfter(void *param, void *work) {
+static void BattleRecorderCore_RndMatchAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_BattleVideoRankBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_BattleVideoRankBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderBattleVideoRankProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->p_outline = &wk->param->data->outline;
-    p->listPosition = &wk->param->data->battleVideoRankListPosition;
+    p->p_outline = &work->param->data->outline;
+    p->listPosition = &work->param->data->battleVideoRankListPosition;
     if (preID == BATTLE_RECORDER_PROCID_MENU) {
         const BattleRecorderMenuProcParam *menuParam = preParam;
 
         p->mode = menuParam->nextMode;
-        wk->param->data->battleVideoRankMode = menuParam->nextMode;
+        work->param->data->battleVideoRankMode = menuParam->nextMode;
         MI_CpuFill8(p->listPosition, 0, sizeof(BattleRecorderListPosition));
     } else if (preID == BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SEARCH) {
         const BattleRecorderBattleVideoSearchProcParam *searchParam = preParam;
 
         p->mode = BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH;
         p->search = searchParam->search;
-        wk->param->data->battleVideoRankMode = BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH;
+        work->param->data->battleVideoRankMode = BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH;
         MI_CpuFill8(p->listPosition, 0, sizeof(BattleRecorderListPosition));
     } else if (preID == BATTLE_RECORDER_PROCID_RECORD) {
-        p->mode = wk->param->data->battleVideoRankMode;
+        p->mode = work->param->data->battleVideoRankMode;
         p->isReturn = TRUE;
     }
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->net = wk->net;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->net = work->net;
 }
 
-static void BattleRecorderCore_BattleVideoRankAfter(void *param, void *work) {
+static void BattleRecorderCore_BattleVideoRankAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_BattleVideoSearchBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_BattleVideoSearchBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderBattleVideoSearchProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->gameData = wk->param->mainParam->gameData;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->gameData = work->param->mainParam->gameData;
 }
 
-static void BattleRecorderCore_BattleVideoSearchAfter(void *param, void *work) {
+static void BattleRecorderCore_BattleVideoSearchAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_CodeInputBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_CodeInputBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderCodeInputProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
 }
 
-static void BattleRecorderCore_CodeInputAfter(void *param, void *work) {
+static void BattleRecorderCore_CodeInputAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_BattleVideoSendBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_BattleVideoSendBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderBattleVideoSendProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-    p->net = wk->net;
-    p->gameData = wk->param->mainParam->gameData;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->net = work->net;
+    p->gameData = work->param->mainParam->gameData;
 }
 
-static void BattleRecorderCore_BattleVideoSendAfter(void *param, void *work) {
+static void BattleRecorderCore_BattleVideoSendAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_BattleVideoDeleteBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_BattleVideoDeleteBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderBattleVideoDeleteProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
     if (preID == BATTLE_RECORDER_PROCID_MENU) {
         const BattleRecorderMenuProcParam *menuParam = preParam;
 
         p->mode = menuParam->nextMode;
-        p->res = wk->res;
-        p->fade = wk->fade;
-        p->procSystem = wk->procSystem;
-        p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
-        p->gameData = wk->param->mainParam->gameData;
-        p->recordInfo = &wk->param->data->recordInfo;
+        p->res = work->res;
+        p->fade = work->fade;
+        p->procSystem = work->procSystem;
+        p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+        p->gameData = work->param->mainParam->gameData;
+        p->recordInfo = &work->param->data->recordInfo;
     } else {
         GFL_ASSERT(0);
     }
 }
 
-static void BattleRecorderCore_BattleVideoDeleteAfter(void *param, void *work) {
+static void BattleRecorderCore_BattleVideoDeleteAfter(void *param, void *data) {
     BattleRecorderBattleVideoDeleteProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
     if (p->isDelete) {
-        BattleRecorderCore_LoadRecordInfo(&wk->param->data->recordInfo, FALSE, wk->param->mainParam->gameData,
+        BattleRecorderCore_LoadRecordInfo(&work->param->data->recordInfo, FALSE, work->param->mainParam->gameData,
                                           HEAPID_BATTLE_RECORDER);
     }
 }
 
-static void BattleRecorderCore_BattleVideoSaveBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_BattleVideoSaveBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderBattleVideoSaveProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
     const BattleRecorderRecordProcParam *recordParam = preParam;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_PROCID_RECORD
@@ -586,60 +586,60 @@ static void BattleRecorderCore_BattleVideoSaveBefore(void *param, void *work, co
     if (!(preID == BATTLE_RECORDER_PROCID_RECORD)) {
         GFL_DebugAssertFail("", 0, "preID == BR_PROCID_RECORD");
     }
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->net = wk->net;
-    p->procSystem = wk->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(wk->graphic);
+    p->res = work->res;
+    p->fade = work->fade;
+    p->net = work->net;
+    p->procSystem = work->procSystem;
+    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
     p->videoNumber = recordParam->videoNumber;
-    p->gameData = wk->param->mainParam->gameData;
-    p->recordInfo = &wk->param->data->recordInfo;
+    p->gameData = work->param->mainParam->gameData;
+    p->recordInfo = &work->param->data->recordInfo;
     p->isSecure = recordParam->isSecure;
 }
 
-static void BattleRecorderCore_BattleVideoSaveAfter(void *param, void *work) {
+static void BattleRecorderCore_BattleVideoSaveAfter(void *param, void *data) {
     BattleRecorderBattleVideoSaveProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
     u32 result;
 
     if (p->isSave) {
-        BattleRecorderCore_LoadRecordInfo(&wk->param->data->recordInfo, FALSE, wk->param->mainParam->gameData,
+        BattleRecorderCore_LoadRecordInfo(&work->param->data->recordInfo, FALSE, work->param->mainParam->gameData,
                                           HEAPID_BATTLE_RECORDER);
-        BattleRecord_LoadToCurrent(GameData_GetSaveControl(wk->param->mainParam->gameData),
+        BattleRecord_LoadToCurrent(GameData_GetSaveControl(work->param->mainParam->gameData),
                                    HEAPID_TAIL(HEAPID_BATTLE_RECORDER), &result, p->saveSlot);
     }
 }
 
-static void BattleRecorderCore_MusicalLookBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_MusicalLookBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderMusicalLookProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->graphic = wk->graphic;
-    p->net = wk->net;
-    p->sidebar = wk->sidebar;
-    p->gameData = wk->param->mainParam->gameData;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->graphic = work->graphic;
+    p->net = work->net;
+    p->sidebar = work->sidebar;
+    p->gameData = work->param->mainParam->gameData;
 }
 
-static void BattleRecorderCore_MusicalLookAfter(void *param, void *work) {
+static void BattleRecorderCore_MusicalLookAfter(void *param, void *data) {
 }
 
-static void BattleRecorderCore_MusicalSendBefore(void *param, void *work, const void *preParam, u32 preID) {
+static void BattleRecorderCore_MusicalSendBefore(void *param, void *data, const void *preParam, u32 preID) {
     BattleRecorderMusicalSendProcParam *p = param;
-    BattleRecorderCoreWork *wk = work;
+    BattleRecorderCoreWork *work = data;
 
-    p->res = wk->res;
-    p->fade = wk->fade;
-    p->procSystem = wk->procSystem;
-    p->graphic = wk->graphic;
-    p->net = wk->net;
-    p->sidebar = wk->sidebar;
-    p->gameData = wk->param->mainParam->gameData;
+    p->res = work->res;
+    p->fade = work->fade;
+    p->procSystem = work->procSystem;
+    p->graphic = work->graphic;
+    p->net = work->net;
+    p->sidebar = work->sidebar;
+    p->gameData = work->param->mainParam->gameData;
 }
 
-static void BattleRecorderCore_MusicalSendAfter(void *param, void *work) {
+static void BattleRecorderCore_MusicalSendAfter(void *param, void *data) {
 }
 
 // Loads the names and numbers of the saved videos, unless keepLoaded is set and they are loaded already

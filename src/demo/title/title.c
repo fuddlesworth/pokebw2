@@ -144,11 +144,11 @@ typedef struct {
 static BOOL Title_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL Title_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void Title_UpdateTimer(TitleWork *wk);
-static void Title_HandleInput(TitleWork *wk);
+static void Title_UpdateTimer(TitleWork *work);
+static void Title_HandleInput(TitleWork *work);
 static void Title_ResetDisplay(void);
 static void Title_SetBanks(void);
-static void Title_Update(TitleWork *wk);
+static void Title_Update(TitleWork *work);
 static void TitleSystem_VBlank(TCB *tcb, void *data);
 static void TitleSystem_Init(TitleSystem *sys, HeapID heapId);
 static void TitleSystem_Update(TitleSystem *sys, HeapID heapId);
@@ -311,125 +311,126 @@ static const BGSystemVRAMConfig sVRAMConfig = {
 
 const GameProcFunctions TITLE_PROC_FUNCTIONS = { Title_Init, Title_Main, Title_Exit };
 
-static BOOL Title_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    TitleWork *wk;
+static BOOL Title_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    TitleWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_TITLE, 0x120000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(TitleWork), HEAPID_TITLE);
-    MI_CpuFill8(wk, 0, sizeof(TitleWork));
-    wk->heapId = HEAPID_TITLE;
+    work = GFL_ProcInitSubsystem(proc, sizeof(TitleWork), HEAPID_TITLE);
+    MI_CpuFill8(work, 0, sizeof(TitleWork));
+    work->heapId = HEAPID_TITLE;
     GFL_SoundStreamInit(HEAPID_TITLE);
     return TRUE;
 }
 
-static void Title_UpdateTimer(TitleWork *wk) {
-    if (wk->frames == HIDE_LAYERS_FRAMES) {
+static void Title_UpdateTimer(TitleWork *work) {
+    if (work->frames == HIDE_LAYERS_FRAMES) {
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 3);
         GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
         GFL_BGSystemSetBGEnabled(6, FALSE);
         GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
         GFL_BGSystemSetBGEnabledA(GX_PLANEMASK_BG3, FALSE);
-        wk->layers = LAYERS_HIDDEN;
+        work->layers = LAYERS_HIDDEN;
     }
-    if (wk->layers == LAYERS_BACK && GFL_G3DCurveGetNowFrame(wk->g3d.curve) == CURVE_END_FRAME * FX32_ONE) {
-        TitleG3D_SetFrame(&wk->g3d, CURVE_LOOP_FRAME);
+    if (work->layers == LAYERS_BACK && GFL_G3DCurveGetNowFrame(work->g3d.curve) == CURVE_END_FRAME * FX32_ONE) {
+        TitleG3D_SetFrame(&work->g3d, CURVE_LOOP_FRAME);
     }
-    if (++wk->frames > TIMEOUT_FRAMES) {
-        wk->next = NEXT_NONE;
-        wk->state = STATE_FADE_OUT;
+    if (++work->frames > TIMEOUT_FRAMES) {
+        work->next = NEXT_NONE;
+        work->state = STATE_FADE_OUT;
     }
 }
 
-static void Title_HandleInput(TitleWork *wk) {
-    if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_START)) && wk->layers == LAYERS_HIDDEN) {
+static void Title_HandleInput(TitleWork *work) {
+    if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_START)) &&
+        work->layers == LAYERS_HIDDEN) {
         GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
         GFL_BGSystemSetBGEnabled(6, TRUE);
         GFL_BGSystemSetBGEnabled(3, TRUE);
         GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-        TitleG3D_SetFrame(&wk->g3d, CURVE_LOOP_FRAME);
-        wk->layers = LAYERS_BACK;
+        TitleG3D_SetFrame(&work->g3d, CURVE_LOOP_FRAME);
+        work->layers = LAYERS_BACK;
         return;
     }
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_START)) {
-        wk->next = NEXT_START_MENU;
-        wk->state = STATE_WAIT_CRY;
-        wk->cry = PokemonVoice_Play(SPECIES_KYUREM, KYUREM_FORM, 64, 0, 0, 0, 0, 0);
-        TitleG3D_SetFrame(&wk->g3d, CURVE_LEAVE_FRAME);
+        work->next = NEXT_START_MENU;
+        work->state = STATE_WAIT_CRY;
+        work->cry = PokemonVoice_Play(SPECIES_KYUREM, KYUREM_FORM, 64, 0, 0, 0, 0, 0);
+        TitleG3D_SetFrame(&work->g3d, CURVE_LEAVE_FRAME);
         GFL_BGSystemSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
         GFL_BGSystemSetBGEnabled(6, TRUE);
         GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 3);
         GFL_SoundStreamFadeStop(4);
-        TitleSystem_SetCaptureBlend(&wk->sys, 8, 8);
+        TitleSystem_SetCaptureBlend(&work->sys, 8, 8);
         return;
     }
     if (GCTX_HIDGetHeldKeys() == DELETE_SAVE_KEYS) {
-        wk->next = NEXT_DELETE_SAVE;
-        wk->state = STATE_FADE_OUT;
+        work->next = NEXT_DELETE_SAVE;
+        work->state = STATE_FADE_OUT;
         return;
     }
     if (GCTX_HIDGetHeldKeys() == MIC_TEST_KEYS) {
-        wk->next = NEXT_MICROPHONE_TEST;
-        wk->state = STATE_FADE_OUT;
+        work->next = NEXT_MICROPHONE_TEST;
+        work->state = STATE_FADE_OUT;
     }
 }
 
-static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    TitleWork *wk = work;
+static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    TitleWork *work = data;
 
     GFL_SoundStreamUpdate();
-    switch (wk->state) {
+    switch (work->state) {
     case STATE_INIT_DISPLAY:
         Title_ResetDisplay();
         Title_SetBanks();
-        wk->state = STATE_INIT;
+        work->state = STATE_INIT;
         break;
     case STATE_INIT:
-        TitleSystem_Init(&wk->sys, wk->heapId);
-        TitleBG_Init(&wk->bg, wk->heapId);
-        TitleG3D_Init(&wk->g3d, wk->heapId);
-        TitleObj_Init(&wk->obj, wk->heapId);
+        TitleSystem_Init(&work->sys, work->heapId);
+        TitleBG_Init(&work->bg, work->heapId);
+        TitleG3D_Init(&work->g3d, work->heapId);
+        TitleObj_Init(&work->obj, work->heapId);
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2);
-        wk->frames = 0;
-        wk->state = STATE_WAIT_FADE_IN;
+        work->frames = 0;
+        work->state = STATE_WAIT_FADE_IN;
         GFL_SoundStreamPlay(0);
-        wk->vblankCount = OS_GetVBlankCount();
+        work->vblankCount = OS_GetVBlankCount();
         break;
     case STATE_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            wk->state = STATE_RUN;
+            work->state = STATE_RUN;
         }
-        Title_Update(wk);
+        Title_Update(work);
         break;
     case STATE_RUN:
-        Title_Update(wk);
-        Title_HandleInput(wk);
-        Title_UpdateTimer(wk);
+        Title_Update(work);
+        Title_HandleInput(work);
+        Title_UpdateTimer(work);
         break;
     case STATE_WAIT_CRY:
-        if (!PokemonVoice_IsPlaying(wk->cry)) {
-            wk->state = STATE_FADE_OUT;
+        if (!PokemonVoice_IsPlaying(work->cry)) {
+            work->state = STATE_FADE_OUT;
         }
-        Title_Update(wk);
+        Title_Update(work);
         break;
     case STATE_FADE_OUT:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 2);
-        wk->state = STATE_WAIT_FADE_OUT;
-        Title_Update(wk);
+        work->state = STATE_WAIT_FADE_OUT;
+        Title_Update(work);
         GFL_SoundStreamFadeStop(16);
         break;
     case STATE_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning() && !GFL_SoundStreamIsPlaying()) {
             GFL_SoundStreamStop();
-            wk->state = STATE_FREE;
+            work->state = STATE_FREE;
         }
-        Title_Update(wk);
+        Title_Update(work);
         break;
     case STATE_FREE:
-        TitleObj_Free(&wk->obj);
-        TitleG3D_Free(&wk->g3d);
-        TitleBG_Free(&wk->bg);
-        TitleSystem_Free(&wk->sys);
+        TitleObj_Free(&work->obj);
+        TitleG3D_Free(&work->g3d);
+        TitleBG_Free(&work->bg);
+        TitleSystem_Free(&work->sys);
         return TRUE;
     case STATE_END:
         return TRUE;
@@ -437,9 +438,9 @@ static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
     return FALSE;
 }
 
-static BOOL Title_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    TitleWork *wk = work;
-    u32 next = wk->next;
+static BOOL Title_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    TitleWork *work = data;
+    u32 next = work->next;
 
     GFL_SoundStreamFree();
     GFL_ProcReleaseSubsystem(proc);
@@ -471,18 +472,18 @@ static void Title_SetBanks(void) {
 }
 
 // Steps the camera once for each VBlank since the last update, so that it keeps its speed when frames are dropped
-static void Title_Update(TitleWork *wk) {
+static void Title_Update(TitleWork *work) {
     u32 vblankCount = OS_GetVBlankCount();
-    s32 frames = vblankCount - wk->vblankCount;
+    s32 frames = vblankCount - work->vblankCount;
 
-    wk->vblankCount = vblankCount;
-    TitleSystem_Update(&wk->sys, wk->heapId);
-    TitleBG_Update(&wk->bg, wk->heapId);
+    work->vblankCount = vblankCount;
+    TitleSystem_Update(&work->sys, work->heapId);
+    TitleBG_Update(&work->bg, work->heapId);
     do {
-        TitleG3D_StepCurve(&wk->g3d, wk->heapId);
+        TitleG3D_StepCurve(&work->g3d, work->heapId);
     } while (--frames != 0);
-    TitleG3D_Draw(&wk->g3d, wk->heapId);
-    TitleObj_Update(&wk->obj, wk->heapId);
+    TitleG3D_Draw(&work->g3d, work->heapId);
+    TitleObj_Update(&work->obj, work->heapId);
 }
 
 static void TitleSystem_VBlank(TCB *tcb, void *data) {

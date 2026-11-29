@@ -11,54 +11,55 @@
 // The Global Trade Station's summary screen of a Pokémon in the boxes, which runs overlay 207's summary. The names
 // are ours, guessed
 
-int WorldTrade_Status_Init(WorldTradeWork *wk, int seq) {
+int WorldTrade_Status_Init(WorldTradeWork *work, int seq) {
     PokemonStatusParam *status;
 
-    WorldTrade_ExitGraphics(wk);
-    wk->subProcParam =
+    WorldTrade_ExitGraphics(work);
+    work->subProcParam =
         GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(PokemonStatusParam), FALSE, "worldtrade_status.c", 76);
-    MI_CpuFill8(wk->subProcParam, 0, sizeof(PokemonStatusParam));
-    status = wk->subProcParam;
-    status->trainerData = wk->param->config;
-    status->gameData = GSYS_GetGameData(wk->param->gsys);
-    if (WorldTrade_GetPPorPPP(wk->boxTrayNumber)) {
-        status->partyCount = WorldTrade_GetBoxPokemonNumber(wk->param->myparty, wk->param->mybox, wk->boxTrayNumber);
+    MI_CpuFill8(work->subProcParam, 0, sizeof(PokemonStatusParam));
+    status = work->subProcParam;
+    status->trainerData = work->param->config;
+    status->gameData = GSYS_GetGameData(work->param->gsys);
+    if (WorldTrade_GetPPorPPP(work->boxTrayNumber)) {
+        status->partyCount =
+            WorldTrade_GetBoxPokemonNumber(work->param->myparty, work->param->mybox, work->boxTrayNumber);
     } else {
         status->partyCount = 30;
     }
-    status->partyIndex = wk->boxCursorPosition;
+    status->partyIndex = work->boxCursorPosition;
     status->mode = PSTATUS_MODE_1;
     status->move = 0;
     status->page = PSTATUS_PAGE_INFO;
-    status->isNationalDex = wk->param->isNationalDex;
+    status->isNationalDex = work->param->isNationalDex;
     status->fromFieldMenu = FALSE;
-    if (WorldTrade_GetPPorPPP(wk->boxTrayNumber)) {
-        status->party = wk->param->myparty;
+    if (WorldTrade_GetPPorPPP(work->boxTrayNumber)) {
+        status->party = work->param->myparty;
         status->dataType = PSTATUS_DATA_PARTY;
     } else {
         status->party =
-            (PokeParty *)WorldTrade_GetPokemonPtr(wk->param->myparty, wk->param->mybox, wk->boxTrayNumber, 0);
+            (PokeParty *)WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber, 0);
         status->dataType = PSTATUS_DATA_BOX;
     }
-    QueueGameProc(wk->procManager, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, status);
-    wk->subprocFlag = 1;
+    QueueGameProc(work->procManager, OVERLAY_PSTATUS, &PSTATUS_PROC_FUNCTIONS, status);
+    work->subprocFlag = 1;
     return WT_SEQUENCE_FADEIN;
 }
 
-int WorldTrade_Status_Main(WorldTradeWork *wk, int seq) {
+int WorldTrade_Status_Main(WorldTradeWork *work, int seq) {
     int ret = WT_SEQUENCE_MAIN;
 
-    if (!wk->procResult) {
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, wk->subProcessMode);
+    if (!work->procResult) {
+        WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, work->subProcessMode);
         ret = WT_SEQUENCE_FADEOUT;
     }
     return ret;
 }
 
-int WorldTrade_Status_End(WorldTradeWork *wk, int seq) {
-    wk->boxCursorPosition = ((PokemonStatusParam *)wk->subProcParam)->partyIndex;
-    GFL_HeapFree(wk->subProcParam);
-    WorldTrade_InitGraphics(wk);
-    WorldTrade_SubProcessUpdate(wk);
+int WorldTrade_Status_End(WorldTradeWork *work, int seq) {
+    work->boxCursorPosition = ((PokemonStatusParam *)work->subProcParam)->partyIndex;
+    GFL_HeapFree(work->subProcParam);
+    WorldTrade_InitGraphics(work);
+    WorldTrade_SubProcessUpdate(work);
     return WT_SEQUENCE_INIT;
 }

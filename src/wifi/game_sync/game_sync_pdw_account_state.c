@@ -28,7 +28,7 @@
 #include "wifi/game_sync/game_sync_pdw_account_message.h"
 
 typedef struct PdwAccWork PdwAccWork;
-typedef void (*PdwAccStateFunction)(PdwAccWork *wk);
+typedef void (*PdwAccStateFunction)(PdwAccWork *work);
 
 struct PdwAccWork {
     HeapID heapId;
@@ -49,29 +49,29 @@ struct PdwAccWork {
     u32 error;
 };
 
-static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *wk, int status);
-static void PdwAcc_SetState(PdwAccWork *wk, PdwAccStateFunction state);
-static void PdwAcc_ChangeState(PdwAccWork *wk, PdwAccStateFunction state, int line);
-static void PdwAcc_StateWaitFadeOut(PdwAccWork *wk);
-static void PdwAcc_StateFadeOut(PdwAccWork *wk);
-static void PdwAcc_StateWaitSavedMessage(PdwAccWork *wk);
-static void PdwAcc_StateWaitSave(PdwAccWork *wk);
-static void PdwAcc_StateStartSave(PdwAccWork *wk);
-static void PdwAcc_StateSave(PdwAccWork *wk);
-static void PdwAcc_StateIdNext(PdwAccWork *wk);
-static void PdwAcc_StateIdWait(PdwAccWork *wk);
-static void PdwAcc_StateShowId(PdwAccWork *wk);
-static void PdwAcc_StateErrorWait(PdwAccWork *wk);
-static void PdwAcc_StateError(PdwAccWork *wk);
-static void PdwAcc_StateWaitCreateMessage(PdwAccWork *wk);
-static void PdwAcc_StateCreateStart(PdwAccWork *wk);
-static void PdwAcc_StateCreateAnswer(PdwAccWork *wk);
-static void PdwAcc_StateCreateAsk(PdwAccWork *wk);
-static void PdwAcc_StateStart(PdwAccWork *wk);
-static void PdwAcc_StateWaitCreate(PdwAccWork *wk);
-static void PdwAcc_StateCreate(PdwAccWork *wk);
-static void PdwAcc_StateIdOnlyWait(PdwAccWork *wk);
-static void PdwAcc_StateShowIdOnly(PdwAccWork *wk);
+static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *work, int status);
+static void PdwAcc_SetState(PdwAccWork *work, PdwAccStateFunction state);
+static void PdwAcc_ChangeState(PdwAccWork *work, PdwAccStateFunction state, int line);
+static void PdwAcc_StateWaitFadeOut(PdwAccWork *work);
+static void PdwAcc_StateFadeOut(PdwAccWork *work);
+static void PdwAcc_StateWaitSavedMessage(PdwAccWork *work);
+static void PdwAcc_StateWaitSave(PdwAccWork *work);
+static void PdwAcc_StateStartSave(PdwAccWork *work);
+static void PdwAcc_StateSave(PdwAccWork *work);
+static void PdwAcc_StateIdNext(PdwAccWork *work);
+static void PdwAcc_StateIdWait(PdwAccWork *work);
+static void PdwAcc_StateShowId(PdwAccWork *work);
+static void PdwAcc_StateErrorWait(PdwAccWork *work);
+static void PdwAcc_StateError(PdwAccWork *work);
+static void PdwAcc_StateWaitCreateMessage(PdwAccWork *work);
+static void PdwAcc_StateCreateStart(PdwAccWork *work);
+static void PdwAcc_StateCreateAnswer(PdwAccWork *work);
+static void PdwAcc_StateCreateAsk(PdwAccWork *work);
+static void PdwAcc_StateStart(PdwAccWork *work);
+static void PdwAcc_StateWaitCreate(PdwAccWork *work);
+static void PdwAcc_StateCreate(PdwAccWork *work);
+static void PdwAcc_StateIdOnlyWait(PdwAccWork *work);
+static void PdwAcc_StateShowIdOnly(PdwAccWork *work);
 static void PdwAcc_OnDwcError(void *work, int code, int errorType, int error);
 static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
@@ -84,273 +84,273 @@ const GameProcFunctions PDW_ACCOUNT_PROC_FUNCTIONS = {
 };
 
 // Returns whether the HTTP status is an error, and shows it
-static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *wk, int status) {
+static BOOL PdwAcc_CheckHttpStatus(PdwAccWork *work, int status) {
     switch (status) {
     case GAME_SYNC_HTTP_STATUS_SERVICE_UNAVAILABLE:
-        wk->error = GAME_SYNC_ERROR_SERVICE_UNAVAILABLE;
-        PdwAcc_ChangeState(wk, PdwAcc_StateError, 153);
+        work->error = GAME_SYNC_ERROR_SERVICE_UNAVAILABLE;
+        PdwAcc_ChangeState(work, PdwAcc_StateError, 153);
         return TRUE;
     case GAME_SYNC_HTTP_STATUS_BAD_GATEWAY:
-        wk->error = GAME_SYNC_ERROR_BAD_GATEWAY;
-        PdwAcc_ChangeState(wk, PdwAcc_StateError, 157);
+        work->error = GAME_SYNC_ERROR_BAD_GATEWAY;
+        PdwAcc_ChangeState(work, PdwAcc_StateError, 157);
         return TRUE;
     default:
         if (status >= 400) {
-            wk->error = GAME_SYNC_ERROR_HTTP;
-            PdwAcc_ChangeState(wk, PdwAcc_StateError, 163);
+            work->error = GAME_SYNC_ERROR_HTTP;
+            PdwAcc_ChangeState(work, PdwAcc_StateError, 163);
             return TRUE;
         }
         return FALSE;
     }
 }
 
-static void PdwAcc_SetState(PdwAccWork *wk, PdwAccStateFunction state) {
-    wk->state = state;
+static void PdwAcc_SetState(PdwAccWork *work, PdwAccStateFunction state) {
+    work->state = state;
 }
 
 // Changes the state, from a line that the debug build reported
-static void PdwAcc_ChangeState(PdwAccWork *wk, PdwAccStateFunction state, int line) {
-    PdwAcc_SetState(wk, state);
+static void PdwAcc_ChangeState(PdwAccWork *work, PdwAccStateFunction state, int line) {
+    PdwAcc_SetState(work, state);
 }
 
-static void PdwAcc_StateWaitFadeOut(PdwAccWork *wk) {
+static void PdwAcc_StateWaitFadeOut(PdwAccWork *work) {
     if (GFL_WipeIsFinished()) {
-        PdwAcc_ChangeState(wk, NULL, 213);
+        PdwAcc_ChangeState(work, NULL, 213);
     }
 }
 
-static void PdwAcc_StateFadeOut(PdwAccWork *wk) {
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 6, 1, wk->heapId);
+static void PdwAcc_StateFadeOut(PdwAccWork *work) {
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_WHITE, 6, 1, work->heapId);
     GFL_SoundBGMFadeOut(6);
-    PdwAcc_ChangeState(wk, PdwAcc_StateWaitFadeOut, 231);
+    PdwAcc_ChangeState(work, PdwAcc_StateWaitFadeOut, 231);
 }
 
-static void PdwAcc_StateWaitSavedMessage(PdwAccWork *wk) {
-    if (PdwAccMessage_IsPrintFinished(wk->msg) && GCTX_HIDGetPressedKeys()) {
-        PdwAcc_ChangeState(wk, PdwAcc_StateFadeOut, 241);
+static void PdwAcc_StateWaitSavedMessage(PdwAccWork *work) {
+    if (PdwAccMessage_IsPrintFinished(work->msg) && GCTX_HIDGetPressedKeys()) {
+        PdwAcc_ChangeState(work, PdwAcc_StateFadeOut, 241);
     }
 }
 
-static void PdwAcc_StateWaitSave(PdwAccWork *wk) {
-    int result = GameData_UpdateSave(wk->gameData);
+static void PdwAcc_StateWaitSave(PdwAccWork *work) {
+    int result = GameData_UpdateSave(work->gameData);
 
     if (result == SAVE_RESULT_OK || result == SAVE_RESULT_NG) {
-        wk->saving = FALSE;
-        PdwAccMessage_PrintStream(wk->msg, Bank0107_Text_GameSyncIdHas_2);
-        PdwAcc_ChangeState(wk, PdwAcc_StateWaitSavedMessage, 254);
+        work->saving = FALSE;
+        PdwAccMessage_PrintStream(work->msg, Bank0107_Text_GameSyncIdHas_2);
+        PdwAcc_ChangeState(work, PdwAcc_StateWaitSavedMessage, 254);
     }
 }
 
-static void PdwAcc_StateStartSave(PdwAccWork *wk) {
-    if (PdwAccMessage_IsPrintFinished(wk->msg)) {
-        wk->saving = TRUE;
-        GameData_StartSave(wk->gameData);
-        PdwAcc_ChangeState(wk, PdwAcc_StateWaitSave, 265);
+static void PdwAcc_StateStartSave(PdwAccWork *work) {
+    if (PdwAccMessage_IsPrintFinished(work->msg)) {
+        work->saving = TRUE;
+        GameData_StartSave(work->gameData);
+        PdwAcc_ChangeState(work, PdwAcc_StateWaitSave, 265);
     }
 }
 
-static void PdwAcc_StateSave(PdwAccWork *wk) {
-    PdwAccMessage_PrintStream(wk->msg, Bank0107_Text_SavingDontTurnOff);
-    PdwAccMessage_StartWaitIcon(wk->msg);
-    PdwAcc_ChangeState(wk, PdwAcc_StateStartSave, 274);
+static void PdwAcc_StateSave(PdwAccWork *work) {
+    PdwAccMessage_PrintStream(work->msg, Bank0107_Text_SavingDontTurnOff);
+    PdwAccMessage_StartWaitIcon(work->msg);
+    PdwAcc_ChangeState(work, PdwAcc_StateStartSave, 274);
 }
 
-static void PdwAcc_StateIdNext(PdwAccWork *wk) {
+static void PdwAcc_StateIdNext(PdwAccWork *work) {
     if (GCTX_HIDGetPressedKeys()) {
-        PdwAccMessage_ClearInfo(wk->msg);
-        DreamWorldSave_SetIDShown(getDreamWorldStuffAddress(wk->save), TRUE);
-        PdwAcc_ChangeState(wk, PdwAcc_StateSave, 282);
+        PdwAccMessage_ClearInfo(work->msg);
+        DreamWorldSave_SetIDShown(getDreamWorldStuffAddress(work->save), TRUE);
+        PdwAcc_ChangeState(work, PdwAcc_StateSave, 282);
     }
 }
 
-static void PdwAcc_StateIdWait(PdwAccWork *wk) {
+static void PdwAcc_StateIdWait(PdwAccWork *work) {
     if (GCTX_HIDGetPressedKeys()) {
-        PdwAccMessage_ShowGameSyncId(wk->msg, wk->profileId, wk->profileId);
-        PdwAccMessage_PrintInfo(wk->msg, Bank0107_Text_UseComputerAccessPokemon_2);
-        PdwAcc_ChangeState(wk, PdwAcc_StateIdNext, 298);
+        PdwAccMessage_ShowGameSyncId(work->msg, work->profileId, work->profileId);
+        PdwAccMessage_PrintInfo(work->msg, Bank0107_Text_UseComputerAccessPokemon_2);
+        PdwAcc_ChangeState(work, PdwAcc_StateIdNext, 298);
     }
 }
 
-static void PdwAcc_StateShowId(PdwAccWork *wk) {
-    PdwAccMessage_ShowGameSyncId(wk->msg, wk->profileId, wk->profileId);
-    PdwAccMessage_PrintInfo(wk->msg, Bank0107_Text_GameSyncIdHas);
-    PdwAcc_ChangeState(wk, PdwAcc_StateIdWait, 316);
+static void PdwAcc_StateShowId(PdwAccWork *work) {
+    PdwAccMessage_ShowGameSyncId(work->msg, work->profileId, work->profileId);
+    PdwAccMessage_PrintInfo(work->msg, Bank0107_Text_GameSyncIdHas);
+    PdwAcc_ChangeState(work, PdwAcc_StateIdWait, 316);
 }
 
-static void PdwAcc_StateErrorWait(PdwAccWork *wk) {
+static void PdwAcc_StateErrorWait(PdwAccWork *work) {
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-        PdwAcc_ChangeState(wk, PdwAcc_StateFadeOut, 331);
+        PdwAcc_ChangeState(work, PdwAcc_StateFadeOut, 331);
     }
 }
 
-static void PdwAcc_StateError(PdwAccWork *wk) {
-    u32 msgId = wk->error + 11;
+static void PdwAcc_StateError(PdwAccWork *work) {
+    u32 msgId = work->error + 11;
 
-    if (wk->http != NULL) {
-        NHttpRap_EndRequest(wk->http);
+    if (work->http != NULL) {
+        NHttpRap_EndRequest(work->http);
     }
-    if (wk->error == GAME_SYNC_ERROR_SERVICE_UNAVAILABLE) {
+    if (work->error == GAME_SYNC_ERROR_SERVICE_UNAVAILABLE) {
         msgId = Bank0107_Text_ServerExperiencingHighTraffic;
-    } else if (wk->error == GAME_SYNC_ERROR_BAD_GATEWAY) {
+    } else if (work->error == GAME_SYNC_ERROR_BAD_GATEWAY) {
         msgId = Bank0107_Text_ServerUndergoingMaintenanceDetails;
-    } else if (wk->error == GAME_SYNC_ERROR_HTTP) {
+    } else if (work->error == GAME_SYNC_ERROR_HTTP) {
         msgId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
-    } else if (wk->error >= 11) {
+    } else if (work->error >= 11) {
         msgId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
     }
-    PdwAccMessage_PrintInfo(wk->msg, msgId);
-    PdwAcc_ChangeState(wk, PdwAcc_StateErrorWait, 359);
+    PdwAccMessage_PrintInfo(work->msg, msgId);
+    PdwAcc_ChangeState(work, PdwAcc_StateErrorWait, 359);
 }
 
-static void PdwAcc_StateWaitCreateMessage(PdwAccWork *wk) {
-    if (PdwAccMessage_IsPrintFinished(wk->msg)) {
-        PdwAcc_ChangeState(wk, PdwAcc_StateCreate, 370);
+static void PdwAcc_StateWaitCreateMessage(PdwAccWork *work) {
+    if (PdwAccMessage_IsPrintFinished(work->msg)) {
+        PdwAcc_ChangeState(work, PdwAcc_StateCreate, 370);
     }
 }
 
-static void PdwAcc_StateCreateStart(PdwAccWork *wk) {
-    PdwAccMessage_PrintStream(wk->msg, Bank0107_Text_CreatingDataPleaseWait);
-    PdwAccMessage_StartWaitIcon(wk->msg);
-    PdwAcc_ChangeState(wk, PdwAcc_StateWaitCreateMessage, 379);
+static void PdwAcc_StateCreateStart(PdwAccWork *work) {
+    PdwAccMessage_PrintStream(work->msg, Bank0107_Text_CreatingDataPleaseWait);
+    PdwAccMessage_StartWaitIcon(work->msg);
+    PdwAcc_ChangeState(work, PdwAcc_StateWaitCreateMessage, 379);
 }
 
-static void PdwAcc_StateCreateAnswer(PdwAccWork *wk) {
-    if (AppTaskMenu_IsFlashFinished(wk->yesNumber)) {
-        if (AppTaskMenu_GetCursorPosition(wk->yesNumber) == 0) {
-            PdwAcc_ChangeState(wk, PdwAcc_StateCreateStart, 397);
+static void PdwAcc_StateCreateAnswer(PdwAccWork *work) {
+    if (AppTaskMenu_IsFlashFinished(work->yesNumber)) {
+        if (AppTaskMenu_GetCursorPosition(work->yesNumber) == 0) {
+            PdwAcc_ChangeState(work, PdwAcc_StateCreateStart, 397);
         } else {
-            PdwAcc_ChangeState(wk, PdwAcc_StateFadeOut, 400);
+            PdwAcc_ChangeState(work, PdwAcc_StateFadeOut, 400);
         }
-        PdwAccMessage_ClearMessage(wk->msg);
-        AppTaskMenu_Free(wk->yesNumber);
-        wk->yesNumber = NULL;
+        PdwAccMessage_ClearMessage(work->msg);
+        AppTaskMenu_Free(work->yesNumber);
+        work->yesNumber = NULL;
     }
 }
 
-static void PdwAcc_StateCreateAsk(PdwAccWork *wk) {
-    if (PdwAccMessage_IsPrintFinished(wk->msg)) {
-        wk->yesNumber = PdwAccMessage_CreateYesNumber(wk->msg, PDW_ACCOUNT_YESNO_POSITION_UPPER);
-        PdwAcc_ChangeState(wk, PdwAcc_StateCreateAnswer, 422);
+static void PdwAcc_StateCreateAsk(PdwAccWork *work) {
+    if (PdwAccMessage_IsPrintFinished(work->msg)) {
+        work->yesNumber = PdwAccMessage_CreateYesNumber(work->msg, PDW_ACCOUNT_YESNO_POSITION_UPPER);
+        PdwAcc_ChangeState(work, PdwAcc_StateCreateAnswer, 422);
     }
 }
 
-static void PdwAcc_StateStart(PdwAccWork *wk) {
-    PdwAccMessage_PrintStream(wk->msg, Bank0107_Text_OkCreateDataPlay);
-    PdwAcc_ChangeState(wk, PdwAcc_StateCreateAsk, 439);
+static void PdwAcc_StateStart(PdwAccWork *work) {
+    PdwAccMessage_PrintStream(work->msg, Bank0107_Text_OkCreateDataPlay);
+    PdwAcc_ChangeState(work, PdwAcc_StateCreateAsk, 439);
 }
 
-static void PdwAcc_StateWaitCreate(PdwAccWork *wk) {
+static void PdwAcc_StateWaitCreate(PdwAccWork *work) {
     if (GFL_NetIsInitialized()) {
-        if (!PdwAcc_CheckHttpStatus(wk, NHttpRap_GetStatus(wk->http)) && NHttpRap_Poll(wk->http) == 0) {
-            u32 *response = NHttpRap_GetAnswer(wk->http);
+        if (!PdwAcc_CheckHttpStatus(work, NHttpRap_GetStatus(work->http)) && NHttpRap_Poll(work->http) == 0) {
+            u32 *response = NHttpRap_GetAnswer(work->http);
 
-            PdwAccMessage_ClearMessage(wk->msg);
+            PdwAccMessage_ClearMessage(work->msg);
             if (*response == 2) {
-                PdwAcc_ChangeState(wk, PdwAcc_StateShowId, 468);
+                PdwAcc_ChangeState(work, PdwAcc_StateShowId, 468);
             } else if (*response == 0) {
-                PdwAcc_ChangeState(wk, PdwAcc_StateShowId, 471);
+                PdwAcc_ChangeState(work, PdwAcc_StateShowId, 471);
             } else {
-                wk->error = *response;
-                PdwAcc_ChangeState(wk, PdwAcc_StateError, 475);
+                work->error = *response;
+                PdwAcc_ChangeState(work, PdwAcc_StateError, 475);
             }
         }
     }
 }
 
-static void PdwAcc_StateCreate(PdwAccWork *wk) {
+static void PdwAcc_StateCreate(PdwAccWork *work) {
     u32 size;
 
     if (GFL_NetIsInitialized()) {
-        if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_ACCOUNT_CREATE_UPLOAD, wk->http)) {
-            void *data = SaveControl_GetUploadData(wk->save, &size);
+        if (NHttpRap_SendRequest(NHTTP_RAP_REQUEST_ACCOUNT_CREATE_UPLOAD, work->http)) {
+            void *data = SaveControl_GetUploadData(work->save, &size);
 
-            NHTTPSetPostDataRaw(NHttpRap_GetConnection(wk->http), data, 0x80000);
-            if (NHttpRap_StartRequest(wk->http) == 0) {
-                PdwAcc_ChangeState(wk, PdwAcc_StateWaitCreate, 502);
+            NHTTPSetPostDataRaw(NHttpRap_GetConnection(work->http), data, 0x80000);
+            if (NHttpRap_StartRequest(work->http) == 0) {
+                PdwAcc_ChangeState(work, PdwAcc_StateWaitCreate, 502);
             }
         }
     } else if (GCTX_HIDGetPressedKeys()) {
-        PdwAcc_ChangeState(wk, PdwAcc_StateWaitCreate, 508);
+        PdwAcc_ChangeState(work, PdwAcc_StateWaitCreate, 508);
     }
 }
 
-static void PdwAcc_StateIdOnlyWait(PdwAccWork *wk) {
+static void PdwAcc_StateIdOnlyWait(PdwAccWork *work) {
     if (GFL_WipeIsFinished() && GCTX_HIDGetPressedKeys()) {
-        PdwAccMessage_ClearGameSyncId(wk->msg);
-        PdwAcc_ChangeState(wk, PdwAcc_StateFadeOut, 556);
+        PdwAccMessage_ClearGameSyncId(work->msg);
+        PdwAcc_ChangeState(work, PdwAcc_StateFadeOut, 556);
     }
 }
 
-static void PdwAcc_StateShowIdOnly(PdwAccWork *wk) {
-    PdwAccMessage_ShowGameSyncId(wk->msg, wk->profileId, wk->profileId);
-    PdwAccMessage_PrintInfo(wk->msg, Bank0107_Text_UseComputerAccessPokemon);
-    PdwAcc_ChangeState(wk, PdwAcc_StateIdOnlyWait, 572);
+static void PdwAcc_StateShowIdOnly(PdwAccWork *work) {
+    PdwAccMessage_ShowGameSyncId(work->msg, work->profileId, work->profileId);
+    PdwAccMessage_PrintInfo(work->msg, Bank0107_Text_UseComputerAccessPokemon);
+    PdwAcc_ChangeState(work, PdwAcc_StateIdOnlyWait, 572);
 }
 
-static void PdwAcc_OnDwcError(void *work, int code, int errorType, int error) {
-    PdwAccWork *wk = work;
+static void PdwAcc_OnDwcError(void *data, int code, int errorType, int error) {
+    PdwAccWork *work = data;
 
-    if (wk->http != NULL) {
-        NHttpRap_EndRequest(wk->http);
-        NHttpRap_Destroy(wk->http);
-        wk->http = NULL;
+    if (work->http != NULL) {
+        NHttpRap_EndRequest(work->http);
+        NHttpRap_Destroy(work->http);
+        work->http = NULL;
     }
 }
 
-static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     PdwAccParam *pdwParam = param;
-    PdwAccWork *wk;
+    PdwAccWork *work;
 
     GFL_OvlLoad(OVERLAY_ID(189));
-    wk = GFL_ProcInitSubsystem(proc, sizeof(PdwAccWork), pdwParam->heapId);
-    MI_CpuFill8(wk, 0, sizeof(PdwAccWork));
-    wk->heapId = pdwParam->heapId;
-    wk->save = GameData_GetSaveControl(pdwParam->gameData);
-    wk->gameData = pdwParam->gameData;
-    wk->profileId = PlayerInfo_GetProfileId(GetGameDataPlayerInfo(pdwParam->gameData));
+    work = GFL_ProcInitSubsystem(proc, sizeof(PdwAccWork), pdwParam->heapId);
+    MI_CpuFill8(work, 0, sizeof(PdwAccWork));
+    work->heapId = pdwParam->heapId;
+    work->save = GameData_GetSaveControl(pdwParam->gameData);
+    work->gameData = pdwParam->gameData;
+    work->profileId = PlayerInfo_GetProfileId(GetGameDataPlayerInfo(pdwParam->gameData));
     if (GFL_NetIsInitialized()) {
-        wk->http = NHttpRap_Create(pdwParam->heapId, wk->profileId, pdwParam->loginBuffer);
-        DWCRap_SetErrorFunc(PdwAcc_OnDwcError, wk);
+        work->http = NHttpRap_Create(pdwParam->heapId, work->profileId, pdwParam->loginBuffer);
+        DWCRap_SetErrorFunc(PdwAcc_OnDwcError, work);
     }
-    wk->disp = PdwAccDisplay_Create(wk->heapId);
-    wk->msg = PdwAccMessage_Create(wk->heapId, TEXT_BANK_0107);
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
+    work->disp = PdwAccDisplay_Create(work->heapId);
+    work->msg = PdwAccMessage_Create(work->heapId, TEXT_BANK_0107);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
     GFL_SoundBGMPlay(SEQ_BGM_GAME_SYNC, SND_CHANNEL_MASK_ALL);
     switch (pdwParam->mode) {
     case PDW_ACCOUNT_MODE_CREATE:
-        PdwAcc_ChangeState(wk, PdwAcc_StateStart, 630);
+        PdwAcc_ChangeState(work, PdwAcc_StateStart, 630);
         break;
     case PDW_ACCOUNT_MODE_SHOW_ID:
-        PdwAcc_ChangeState(wk, PdwAcc_StateShowIdOnly, 633);
+        PdwAcc_ChangeState(work, PdwAcc_StateShowIdOnly, 633);
         break;
     }
     pdwParam->disconnected = FALSE;
     return TRUE;
 }
 
-static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
     PdwAccParam *pdwParam = param;
-    PdwAccWork *wk = work;
-    PdwAccStateFunction func = wk->state;
+    PdwAccWork *work = data;
+    PdwAccStateFunction func = work->state;
     BOOL done = TRUE;
 
     if (func != NULL) {
         if (!GFL_NetErrCheck()) {
-            func(wk);
+            func(work);
         }
         done = FALSE;
     }
-    if (wk->yesNumber != NULL) {
-        AppTaskMenu_Update(wk->yesNumber);
+    if (work->yesNumber != NULL) {
+        AppTaskMenu_Update(work->yesNumber);
     }
-    PdwAccDisplay_Main(wk->disp);
-    PdwAccMessage_Main(wk->msg);
+    PdwAccDisplay_Main(work->disp);
+    PdwAccMessage_Main(work->msg);
     if (GFL_WipeIsFinished()) {
         if (GFL_NetErrCheck()) {
-            NHttpRap_EndRequest(wk->http);
-            if (wk->saving) {
-                GameData_CancelSave(wk->gameData);
-                wk->saving = FALSE;
+            NHttpRap_EndRequest(work->http);
+            if (work->saving) {
+                GameData_CancelSave(work->gameData);
+                work->saving = FALSE;
             }
             Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
             Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
@@ -364,23 +364,23 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *work)
     return done;
 }
 
-static BOOL PdwAcc_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    PdwAccWork *wk = work;
+static BOOL PdwAcc_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    PdwAccWork *work = data;
 
-    if (wk->yesNumber != NULL) {
-        AppTaskMenu_Free(wk->yesNumber);
+    if (work->yesNumber != NULL) {
+        AppTaskMenu_Free(work->yesNumber);
     }
-    PdwAccMessage_Free(wk->msg);
-    PdwAccDisplay_Free(wk->disp);
-    if (wk->unk4 != NULL) {
-        GFL_HeapFree(wk->unk4);
+    PdwAccMessage_Free(work->msg);
+    PdwAccDisplay_Free(work->disp);
+    if (work->unk4 != NULL) {
+        GFL_HeapFree(work->unk4);
     }
-    if (wk->unk24 != NULL) {
-        GFL_HeapFree(wk->unk24);
+    if (work->unk24 != NULL) {
+        GFL_HeapFree(work->unk24);
     }
-    if (wk->http != NULL) {
-        NHttpRap_Destroy(wk->http);
-        wk->http = NULL;
+    if (work->http != NULL) {
+        NHttpRap_Destroy(work->http);
+        work->http = NULL;
     }
     if (GFL_NetIsInitialized()) {
         DWCRap_SetErrorFunc(NULL, NULL);

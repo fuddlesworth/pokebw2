@@ -604,8 +604,8 @@ enum {
 
 // Runs a movie that is watched: the title card, the briefing, the battle, and the screen after it
 static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, void *data) {
-    PokestarMovieEvent *wk = data;
-    PokestarMovieParam *param = wk->param;
+    PokestarMovieEvent *work = data;
+    PokestarMovieParam *param = work->param;
     GameSystem *gsys = param->gsys;
     Field *field = GSYS_GetField(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
@@ -615,7 +615,7 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
 
     switch (*state) {
     case STEP_FADE_OUT_BGM:
-        wk->setup = EventPokestar_CreateSetup(param, gsys, gameData, field, param->heapId);
+        work->setup = EventPokestar_CreateSetup(param, gsys, gameData, field, param->heapId);
         GameEvent_ChainNext(event, CreateBGMFadeOutEvent(gsys, 20));
         (*state)++;
         break;
@@ -624,7 +624,7 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
         (*state)++;
         break;
     case STEP_START_TITLE:
-        EventPokestar_InitTitleParam(&param->title, wk->setup);
+        EventPokestar_InitTitleParam(&param->title, work->setup);
         GSYS_QueueProcAsEvent(event, OVERLAY_POKESTAR_COUNT, &POKESTAR_COUNT_PROC_FUNCTIONS, &param->title);
         (*state)++;
         break;
@@ -633,12 +633,12 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
         (*state)++;
         break;
     case STEP_START_BRIEFING:
-        EventPokestar_InitBriefingParam(&param->briefing, wk->setup, playerInfo, gameData);
+        EventPokestar_InitBriefingParam(&param->briefing, work->setup, playerInfo, gameData);
         GSYS_QueueProcAsEvent(event, OVERLAY_POKESTAR_BRIEFING, &POKESTAR_BRIEFING_PROC_FUNCTIONS, &param->briefing);
         (*state)++;
         break;
     case STEP_END_BRIEFING:
-        wk->setup->audience = param->briefing.audience;
+        work->setup->audience = param->briefing.audience;
         if (param->briefing.skip != 0) {
             *state = STEP_OPEN_FIELD;
         } else {
@@ -647,13 +647,13 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
         EventPokestar_OnBriefingDone(&param->briefing);
         break;
     case STEP_START_BATTLE:
-        GFL_SoundBGMPlay(wk->setup->fieldSituation.bgm, 0xffff);
-        GSYS_QueueProcAsEvent(event, OVERLAY_BATTLE_MAIN, &BATTLE_PROC_FUNCTIONS, wk->setup);
+        GFL_SoundBGMPlay(work->setup->fieldSituation.bgm, 0xffff);
+        GSYS_QueueProcAsEvent(event, OVERLAY_BATTLE_MAIN, &BATTLE_PROC_FUNCTIONS, work->setup);
         (*state)++;
         break;
     case STEP_START_RESULT:
-        if (wk->setup->recordPlayQuit == 0) {
-            EventPokestar_InitResultParam(&param->result, wk->setup, playerInfo, gameData);
+        if (work->setup->recordPlayQuit == 0) {
+            EventPokestar_InitResultParam(&param->result, work->setup, playerInfo, gameData);
             GSYS_QueueProcAsEvent(event, OVERLAY_POKESTAR_BRIEFING, &POKESTAR_BRIEFING_CREDITS_PROC_FUNCTIONS,
                                   &param->result);
         }
@@ -672,22 +672,22 @@ static GameEventReturnCode EventPokestar_RunWatch(GameEvent *event, u32 *state, 
         u16 *var;
 
         GFL_StringBufFree(param->introText);
-        if (wk->setup->studioMovie < POKESTAR_MOVIE_COUNT) {
+        if (work->setup->studioMovie < POKESTAR_MOVIE_COUNT) {
             sys = *GameData_GetPokestarSystemPtr(gameData);
             var = PokestarSystem_GetResultVar(sys);
             if (var != NULL) {
-                *var = (wk->setup->result != BATTLE_RESULT_FLEE) ? TRUE : FALSE;
+                *var = (work->setup->result != BATTLE_RESULT_FLEE) ? TRUE : FALSE;
                 if (*var != 0) {
-                    PokestarSystem_SetResultFlag(sys, gameData, wk->setup->studioMovie, wk->setup->studioEnding);
-                    PokestarSystem_AddGradePoints(gameData, sys, wk->setup->studioEnding, param->slot);
-                    PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_WATCHED, wk->setup->studioMovie);
+                    PokestarSystem_SetResultFlag(sys, gameData, work->setup->studioMovie, work->setup->studioEnding);
+                    PokestarSystem_AddGradePoints(gameData, sys, work->setup->studioEnding, param->slot);
+                    PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_WATCHED, work->setup->studioMovie);
                     Pokestar_CheckMedals(gameData);
-                    EventPokestar_UnlockMovies(save, gameData, wk->setup->studioMovie, wk->setup->studioEnding,
-                                               wk->setup->studioScore);
+                    EventPokestar_UnlockMovies(save, gameData, work->setup->studioMovie, work->setup->studioEnding,
+                                               work->setup->studioScore);
                 }
             }
         }
-        EventPokestar_FreeSetup(wk->setup);
+        EventPokestar_FreeSetup(work->setup);
         (*state)++;
         break;
     }
@@ -730,8 +730,8 @@ enum {
 };
 
 static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, void *data) {
-    PokestarMovieEvent *wk = data;
-    PokestarMovieParam *param = wk->param;
+    PokestarMovieEvent *work = data;
+    PokestarMovieParam *param = work->param;
     GameSystem *gsys = param->gsys;
     Field *field = GSYS_GetField(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
@@ -739,8 +739,8 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
 
     switch (*state) {
     case STEP_FILM_START_BGM:
-        wk->setup = EventPokestar_CreateSetup(param, gsys, gameData, field, param->heapId);
-        GameEvent_ChainNext(event, EventBattleBGMPlay_Create(gsys, wk->setup->fieldSituation.bgm));
+        work->setup = EventPokestar_CreateSetup(param, gsys, gameData, field, param->heapId);
+        GameEvent_ChainNext(event, EventBattleBGMPlay_Create(gsys, work->setup->fieldSituation.bgm));
         (*state)++;
         break;
     case STEP_FILM_START_ENCOUNTER:
@@ -753,13 +753,13 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
         break;
     case STEP_FILM_START_BATTLE:
         FieldSound_SetPlayerVolumeFade(fieldSound, 127, 1);
-        GSYS_QueueProcAsEvent(event, OVERLAY_BATTLE_MAIN, &BATTLE_PROC_FUNCTIONS, wk->setup);
+        GSYS_QueueProcAsEvent(event, OVERLAY_BATTLE_MAIN, &BATTLE_PROC_FUNCTIONS, work->setup);
         (*state)++;
         break;
     case STEP_FILM_STORE_RESULT:
-        if (wk->setup->result != BATTLE_RESULT_FLEE) {
+        if (work->setup->result != BATTLE_RESULT_FLEE) {
             EventPokestar_LoadSlotInfo(gameData, param->heapId, param);
-            EventPokestar_StoreRecordedSetup(gameData, wk->setup, param->heapId);
+            EventPokestar_StoreRecordedSetup(gameData, work->setup, param->heapId);
         }
         (*state)++;
         break;
@@ -789,11 +789,11 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
         GameData_GetRecords(gameData);
         var = PokestarSystem_GetResultVar(sys);
         if (var != NULL) {
-            *var = (wk->setup->result != BATTLE_RESULT_FLEE) ? TRUE : FALSE;
+            *var = (work->setup->result != BATTLE_RESULT_FLEE) ? TRUE : FALSE;
         }
-        PokestarSystem_SetRecord(sys, wk->setup, wk->setup->studioMovie);
+        PokestarSystem_SetRecord(sys, work->setup, work->setup->studioMovie);
         PokestarSystem_SetSlotInfo(sys, param->slotInfo);
-        EventPokestar_FreeSetup(wk->setup);
+        EventPokestar_FreeSetup(work->setup);
         (*state)++;
         break;
     }
@@ -805,15 +805,15 @@ static GameEventReturnCode EventPokestar_RunFilm(GameEvent *event, u32 *state, v
 
 static GameEvent *EventPokestar_CreateRunEvent(GameSystem *gsys, PokestarMovieParam *param) {
     GameEvent *event;
-    PokestarMovieEvent *wk;
+    PokestarMovieEvent *work;
 
     if (param->kind == POKESTAR_KIND_FILM) {
         event = GameEvent_Create(gsys, NULL, EventPokestar_RunFilm, sizeof(PokestarMovieEvent));
     } else {
         event = GameEvent_Create(gsys, NULL, EventPokestar_RunWatch, sizeof(PokestarMovieEvent));
     }
-    wk = GameEvent_GetData(event);
-    wk->param = param;
+    work = GameEvent_GetData(event);
+    work->param = param;
     return event;
 }
 
@@ -885,12 +885,12 @@ GameEvent *EventPokestar_CreateWatchBlockEvent(GameSystem *gsys, void *args) {
 GameEvent *EventPokestar_CreateMoviePickerEvent(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokestar_RunPicker, sizeof(PokestarPickerEvent));
-    PokestarPickerEvent *wk = GameEvent_GetData(event);
+    PokestarPickerEvent *work = GameEvent_GetData(event);
 
-    MI_CpuFill8(wk, 0, sizeof(PokestarPickerEvent));
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->param = *(PokestarBookParam *)args;
+    MI_CpuFill8(work, 0, sizeof(PokestarPickerEvent));
+    work->gsys = gsys;
+    work->field = field;
+    work->param = *(PokestarBookParam *)args;
     return event;
 }
 
@@ -900,21 +900,21 @@ enum {
 };
 
 static GameEventReturnCode EventPokestar_RunPicker(GameEvent *event, u32 *state, void *data) {
-    PokestarPickerEvent *wk = data;
+    PokestarPickerEvent *work = data;
 
     switch (*state) {
     case STEP_OPEN_PICKER:
-        GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_POKESTAR_BOOK,
-                                                                         &POKESTAR_BOOK_PROC_FUNCTIONS, &wk->param));
+        GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(work->gsys, work->field, OVERLAY_POKESTAR_BOOK,
+                                                                         &POKESTAR_BOOK_PROC_FUNCTIONS, &work->param));
         *state = STEP_SET_MOVIE;
         break;
     case STEP_SET_MOVIE:
-        if (wk->param.result != NULL && *wk->param.result == POKESTAR_BOOK_CANCEL) {
-            *wk->param.result = POKESTAR_PICKER_CANCEL;
+        if (work->param.result != NULL && *work->param.result == POKESTAR_BOOK_CANCEL) {
+            *work->param.result = POKESTAR_PICKER_CANCEL;
         } else {
-            PokewoodSystem **sys = GameData_GetPokestarSystemPtr(GSYS_GetGameData(wk->gsys));
+            PokewoodSystem **sys = GameData_GetPokestarSystemPtr(GSYS_GetGameData(work->gsys));
 
-            PokestarSystem_SetMovie(*sys, *wk->param.result);
+            PokestarSystem_SetMovie(*sys, *work->param.result);
         }
         return GAMEEVENT_DONE;
     }
@@ -924,12 +924,12 @@ static GameEventReturnCode EventPokestar_RunPicker(GameEvent *event, u32 *state,
 GameEvent *EventPokestar_CreateMenuEvent(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokestar_RunMenu, sizeof(PokestarMenuEvent));
-    PokestarMenuEvent *wk = GameEvent_GetData(event);
+    PokestarMenuEvent *work = GameEvent_GetData(event);
 
-    MI_CpuFill8(wk, 0, sizeof(PokestarMenuEvent));
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->param = *(PokestarSelectScreenParam *)args;
+    MI_CpuFill8(work, 0, sizeof(PokestarMenuEvent));
+    work->gsys = gsys;
+    work->field = field;
+    work->param = *(PokestarSelectScreenParam *)args;
     return event;
 }
 
@@ -939,20 +939,20 @@ enum {
 };
 
 static GameEventReturnCode EventPokestar_RunMenu(GameEvent *event, u32 *state, void *data) {
-    PokestarMenuEvent *wk = data;
+    PokestarMenuEvent *work = data;
 
     switch (*state) {
     case STEP_OPEN_MENU:
-        GameEvent_ChainNext(event,
-                            EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_POKESTAR_SELECTSCREEN,
-                                                                  &POKESTAR_SELECTSCREEN_PROC_FUNCTIONS, &wk->param));
+        GameEvent_ChainNext(
+            event, EventFieldSubprocessTransition_Create(work->gsys, work->field, OVERLAY_POKESTAR_SELECTSCREEN,
+                                                         &POKESTAR_SELECTSCREEN_PROC_FUNCTIONS, &work->param));
         *state = STEP_FINISH_MENU;
         break;
     case STEP_FINISH_MENU:
-        if (wk->param.result != NULL && *wk->param.result == POKESTAR_SELECTSCREEN_CANCEL) {
-            *wk->param.result = POKESTAR_SELECTSCREEN_CANCEL;
+        if (work->param.result != NULL && *work->param.result == POKESTAR_SELECTSCREEN_CANCEL) {
+            *work->param.result = POKESTAR_SELECTSCREEN_CANCEL;
         } else {
-            GSYS_GetGameData(wk->gsys);
+            GSYS_GetGameData(work->gsys);
         }
         return GAMEEVENT_DONE;
     }
@@ -970,21 +970,21 @@ enum {
 
 // Picks the cast from the party
 static GameEventReturnCode EventPokestar_RunCastSelect(GameEvent *event, u32 *state, void *data) {
-    PokestarCastEvent *wk = data;
-    GameSystem *gsys = wk->gsys;
+    PokestarCastEvent *work = data;
+    GameSystem *gsys = work->gsys;
 
     switch (*state) {
     case STEP_CAST_FADE_OUT:
-        GameEvent_ChainNext(event,
-                            CallFieldMapEntranceOutTransitionDefault(gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0));
+        GameEvent_ChainNext(
+            event, CallFieldMapEntranceOutTransitionDefault(gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 0));
         (*state)++;
         break;
     case STEP_CAST_CLOSE_FIELD:
-        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, wk->field));
+        GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, work->field));
         (*state)++;
         break;
     case STEP_CAST_SELECT:
-        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, wk->field, &wk->pokemonList, &wk->status));
+        GameEvent_ChainNext(event, EventPokemonList_Create(gsys, work->field, &work->pokemonList, &work->status));
         (*state)++;
         break;
     case STEP_CAST_OPEN_FIELD:
@@ -992,12 +992,12 @@ static GameEventReturnCode EventPokestar_RunCastSelect(GameEvent *event, u32 *st
         (*state)++;
         break;
     case STEP_CAST_FADE_IN:
-        GameEvent_ChainNext(event,
-                            CallFieldMapEntranceInTransition(gsys, wk->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
+        GameEvent_ChainNext(
+            event, CallFieldMapEntranceInTransition(gsys, work->field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
         (*state)++;
         break;
     case STEP_SET_CAST:
-        PokestarSystem_SetCastFromPokemonList(wk->sys, &wk->pokemonList);
+        PokestarSystem_SetCastFromPokemonList(work->sys, &work->pokemonList);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -1008,13 +1008,13 @@ GameEvent *EventPokestar_CreateCastSelectEvent(GameSystem *gsys, void *args) {
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokestar_RunCastSelect, sizeof(PokestarCastEvent));
-    PokestarCastEvent *wk = GameEvent_GetData(event);
+    PokestarCastEvent *work = GameEvent_GetData(event);
 
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->sys = sys;
-    PokestarSystem_SetupPokemonList(sys, gameData, &wk->pokemonList);
-    PokestarSystem_SetupPokemonStatus(sys, gameData, &wk->status);
+    work->gsys = gsys;
+    work->field = field;
+    work->sys = sys;
+    PokestarSystem_SetupPokemonList(sys, gameData, &work->pokemonList);
+    PokestarSystem_SetupPokemonStatus(sys, gameData, &work->status);
     return event;
 }
 
@@ -1092,12 +1092,12 @@ u8 EventPokestar_GetUnlockKind(u32 movie) {
 GameEvent *EventPokestar_CreateScreenEvent(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventPokestar_RunScreen, sizeof(PokestarScreenEvent));
-    PokestarScreenEvent *wk = GameEvent_GetData(event);
+    PokestarScreenEvent *work = GameEvent_GetData(event);
 
-    MI_CpuFill8(wk, 0, sizeof(PokestarScreenEvent));
-    wk->gsys = gsys;
-    wk->field = field;
-    wk->param = *(PokestarRecordMonitorParam *)args;
+    MI_CpuFill8(work, 0, sizeof(PokestarScreenEvent));
+    work->gsys = gsys;
+    work->field = field;
+    work->param = *(PokestarRecordMonitorParam *)args;
     return event;
 }
 
@@ -1107,13 +1107,13 @@ enum {
 };
 
 static GameEventReturnCode EventPokestar_RunScreen(GameEvent *event, u32 *state, void *data) {
-    PokestarScreenEvent *wk = data;
+    PokestarScreenEvent *work = data;
 
     switch (*state) {
     case STEP_OPEN_MONITOR:
-        GameEvent_ChainNext(event,
-                            EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_POKESTAR_RECORD_MONITOR,
-                                                                  &POKESTAR_RECORD_MONITOR_PROC_FUNCTIONS, &wk->param));
+        GameEvent_ChainNext(
+            event, EventFieldSubprocessTransition_Create(work->gsys, work->field, OVERLAY_POKESTAR_RECORD_MONITOR,
+                                                         &POKESTAR_RECORD_MONITOR_PROC_FUNCTIONS, &work->param));
         *state = STEP_SCREEN_DONE;
         break;
     case STEP_SCREEN_DONE:

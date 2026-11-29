@@ -206,54 +206,54 @@ typedef struct {
 static BOOL WinRecord_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WinRecord_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WinRecord_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WinRecord_InitWork(WinRecordWork *wk);
-static void WinRecord_Update(WinRecordWork *wk);
-static void WinRecord_ExitWork(WinRecordWork *wk);
-static void WinRecord_RunSequence(WinRecordWork *wk);
-static void WinRecord_Sequence(WinRecordWork *wk);
-static void WinRecord_FlushWindows(WinRecordWork *wk);
-static s16 WinRecord_GetPosition(WinRecordWork *wk, u32 index);
-static void WinRecord_LoadBG(WinRecordWork *wk);
-static void WinRecord_CreateActors(WinRecordWork *wk, u32 surface, const WinRecordActorData *data,
+static void WinRecord_InitWork(WinRecordWork *work);
+static void WinRecord_Update(WinRecordWork *work);
+static void WinRecord_ExitWork(WinRecordWork *work);
+static void WinRecord_RunSequence(WinRecordWork *work);
+static void WinRecord_Sequence(WinRecordWork *work);
+static void WinRecord_FlushWindows(WinRecordWork *work);
+static s16 WinRecord_GetPosition(WinRecordWork *work, u32 index);
+static void WinRecord_LoadBG(WinRecordWork *work);
+static void WinRecord_CreateActors(WinRecordWork *work, u32 surface, const WinRecordActorData *data,
                                    const WinRecordActorResource *res);
-static void WinRecord_LoadObjResource(WinRecordWork *wk, u32 vramType, const WinRecordObjResource *res);
-static void WinRecord_LoadUIResource(WinRecordWork *wk, u32 vramType);
-static void WinRecord_LoadTrainerResource(WinRecordWork *wk, u32 vramType, u32 trainerClass);
-static void WinRecord_InitObj(WinRecordWork *wk);
-static void WinRecord_ExitObj(WinRecordWork *wk);
-static void WinRecord_SetActorAnim(WinRecordWork *wk, int kind, int index, int anim);
-static void WinRecord_SetActorVisible(WinRecordWork *wk, int kind, int index, BOOL visible);
-static BOOL WinRecord_IsActorAnimating(WinRecordWork *wk, int kind, int index);
-static void WinRecord_InitWindows(WinRecordWork *wk);
-static void WinRecord_Print(WinRecordWork *wk, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
+static void WinRecord_LoadObjResource(WinRecordWork *work, u32 vramType, const WinRecordObjResource *res);
+static void WinRecord_LoadUIResource(WinRecordWork *work, u32 vramType);
+static void WinRecord_LoadTrainerResource(WinRecordWork *work, u32 vramType, u32 trainerClass);
+static void WinRecord_InitObj(WinRecordWork *work);
+static void WinRecord_ExitObj(WinRecordWork *work);
+static void WinRecord_SetActorAnim(WinRecordWork *work, int kind, int index, int anim);
+static void WinRecord_SetActorVisible(WinRecordWork *work, int kind, int index, BOOL visible);
+static BOOL WinRecord_IsActorAnimating(WinRecordWork *work, int kind, int index);
+static void WinRecord_InitWindows(WinRecordWork *work);
+static void WinRecord_Print(WinRecordWork *work, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
                             u16 color);
-static void WinRecord_ExitWindows(WinRecordWork *wk);
-static void WinRecord_PrintMessage(WinRecordWork *wk, int window, u32 msgId, int x, int y, u32 align);
-static void WinRecord_PrintTotal(WinRecordWork *wk);
-static void WinRecord_InitTouch(WinRecordWork *wk);
-static void WinRecord_InitWins(WinRecordWork *wk);
-static void WinRecord_PressButton(WinRecordWork *wk, int button);
-static void WinRecord_SequenceMain(WinRecordWork *wk);
-static BOOL WinRecord_KeyInput(WinRecordWork *wk);
-static void WinRecord_GetTouchRect(WinRecordWork *wk, int index, TouchRect *rect);
-static BOOL WinRecord_TouchInput(WinRecordWork *wk);
-static void WinRecord_UpdateButtons(WinRecordWork *wk);
-static BOOL WinRecord_IsTournamentShown(WinRecordWork *wk, int recordIndex);
-static void WinRecord_InitList(WinRecordWork *wk);
-static u32 WinRecord_UpdateList(WinRecordWork *wk);
-static int WinRecord_ListResult(WinRecordWork *wk, u32 result);
-static void WinRecord_FreeList(WinRecordWork *wk);
+static void WinRecord_ExitWindows(WinRecordWork *work);
+static void WinRecord_PrintMessage(WinRecordWork *work, int window, u32 msgId, int x, int y, u32 align);
+static void WinRecord_PrintTotal(WinRecordWork *work);
+static void WinRecord_InitTouch(WinRecordWork *work);
+static void WinRecord_InitWins(WinRecordWork *work);
+static void WinRecord_PressButton(WinRecordWork *work, int button);
+static void WinRecord_SequenceMain(WinRecordWork *work);
+static BOOL WinRecord_KeyInput(WinRecordWork *work);
+static void WinRecord_GetTouchRect(WinRecordWork *work, int index, TouchRect *rect);
+static BOOL WinRecord_TouchInput(WinRecordWork *work);
+static void WinRecord_UpdateButtons(WinRecordWork *work);
+static BOOL WinRecord_IsTournamentShown(WinRecordWork *work, int recordIndex);
+static void WinRecord_InitList(WinRecordWork *work);
+static u32 WinRecord_UpdateList(WinRecordWork *work);
+static int WinRecord_ListResult(WinRecordWork *work, u32 result);
+static void WinRecord_FreeList(WinRecordWork *work);
 static void WinRecord_ListPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void WinRecord_ListSelect(void *work, u32 index, BOOL moved);
 static void WinRecord_ListScroll(void *work, s16 delta);
-static void WinRecord_PrintItem(WinRecordWork *wk, u32 index, PrintWindow *window, MsgData *msgData);
-static void WinRecord_PrintItemAt(WinRecordWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+static void WinRecord_PrintItem(WinRecordWork *work, u32 index, PrintWindow *window, MsgData *msgData);
+static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
                                   u32 msgId, u16 color, int y, u32 index);
-static void WinRecord_PrintItemLine(WinRecordWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+static void WinRecord_PrintItemLine(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
                                     u32 msgId, u32 index);
-static void WinRecord_UpdateScrollBar(WinRecordWork *wk);
-static void WinRecord_ScrollBG(WinRecordWork *wk);
-static void WinRecord_ListInput(WinRecordWork *wk, BOOL updated);
+static void WinRecord_UpdateScrollBar(WinRecordWork *work);
+static void WinRecord_ScrollBG(WinRecordWork *work);
+static void WinRecord_ListInput(WinRecordWork *work, BOOL updated);
 
 static const WinRecordActorResource sWinRecordButtonActorResource = {
     WIN_RECORD_RESOURCE_UI_PLTT, WIN_RECORD_RESOURCE_UI_CHARS, WIN_RECORD_RESOURCE_UI_CELLS,
@@ -397,54 +397,54 @@ static const s16 sWinRecordTournaments[WIN_RECORD_TOURNAMENT_COUNT] = {
     8,
 };
 
-static BOOL WinRecord_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    WinRecordWork *wk;
+static BOOL WinRecord_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    WinRecordWork *work;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WORLD_TOURNAMENT_RECORD, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WinRecordWork), HEAPID_WORLD_TOURNAMENT_RECORD);
-    MI_CpuFill8(wk, 0, sizeof(WinRecordWork));
-    wk->heapId = HEAPID_WORLD_TOURNAMENT_RECORD;
-    wk->param = param;
-    wk->graphic = WinRecordGraphic_Create(0, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIN_RECORD, wk->heapId);
-    wk->msgData[1] = NULL;
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    WinRecord_InitWork(wk);
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(WinRecordWork), HEAPID_WORLD_TOURNAMENT_RECORD);
+    MI_CpuFill8(work, 0, sizeof(WinRecordWork));
+    work->heapId = HEAPID_WORLD_TOURNAMENT_RECORD;
+    work->param = param;
+    work->graphic = WinRecordGraphic_Create(0, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIN_RECORD, work->heapId);
+    work->msgData[1] = NULL;
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
+    WinRecord_InitWork(work);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, work->heapId);
     return TRUE;
 }
 
-static BOOL WinRecord_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WinRecordWork *wk = work;
+static BOOL WinRecord_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    WinRecordWork *work = data;
     HeapID heapId;
     int i;
 
-    if (wk->flags & WIN_RECORD_FLAG_KEYS) {
+    if (work->flags & WIN_RECORD_FLAG_KEYS) {
         GCTX_HIDSetUsingTouch(FALSE);
     } else {
         GCTX_HIDSetUsingTouch(TRUE);
     }
-    WinRecord_ExitWork(wk);
+    WinRecord_ExitWork(work);
     for (i = 0; i < 2; i++) {
-        if (wk->msgData[i] != NULL) {
+        if (work->msgData[i] != NULL) {
             // BUG: Frees the first message data for each of them. It is latent and harmless, as only the first is ever
             // loaded
 #ifdef BUGFIX
-            GFL_MessageDataFree(wk->msgData[i]);
+            GFL_MessageDataFree(work->msgData[i]);
 #else
-            GFL_MessageDataFree(wk->msgData[0]);
+            GFL_MessageDataFree(work->msgData[0]);
 #endif
-            wk->msgData[i] = NULL;
+            work->msgData[i] = NULL;
         }
     }
-    GFL_WordSetSystemFree(wk->wordSet);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    WinRecordGraphic_Delete(wk->graphic);
-    heapId = wk->heapId;
+    GFL_WordSetSystemFree(work->wordSet);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    WinRecordGraphic_Delete(work->graphic);
+    heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
     GFL_OvlUnload(OVERLAY_APP_UI);
@@ -458,8 +458,8 @@ enum {
     STEP_WAIT_WIPE_OUT,
 };
 
-static BOOL WinRecord_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WinRecordWork *wk = work;
+static BOOL WinRecord_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    WinRecordWork *work = data;
 
     switch (*state) {
     case STEP_WAIT_WIPE_IN:
@@ -468,12 +468,12 @@ static BOOL WinRecord_Main(GameProc *proc, u32 *state, void *param, void *work) 
         }
         break;
     case STEP_WAIT_SEQUENCE_END:
-        if (wk->seq == WIN_RECORD_SEQUENCE_END && PrintQueue_IsEmpty(wk->printQueue) == TRUE) {
+        if (work->seq == WIN_RECORD_SEQUENCE_END && PrintQueue_IsEmpty(work->printQueue) == TRUE) {
             (*state)++;
         }
         break;
     case STEP_WIPE_OUT:
-        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, wk->heapId);
+        GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, work->heapId);
         (*state)++;
         break;
     case STEP_WAIT_WIPE_OUT:
@@ -482,99 +482,99 @@ static BOOL WinRecord_Main(GameProc *proc, u32 *state, void *param, void *work) 
         }
         break;
     }
-    WinRecord_Update(wk);
-    WinRecord_FlushWindows(wk);
-    WinRecordGraphic_Main(wk->graphic);
-    WinRecordGraphic_Begin3D(wk->graphic);
-    WinRecordGraphic_End3D(wk->graphic);
+    WinRecord_Update(work);
+    WinRecord_FlushWindows(work);
+    WinRecordGraphic_Main(work->graphic);
+    WinRecordGraphic_Begin3D(work->graphic);
+    WinRecordGraphic_End3D(work->graphic);
     return FALSE;
 }
 
-static void WinRecord_InitWork(WinRecordWork *wk) {
+static void WinRecord_InitWork(WinRecordWork *work) {
     int i;
 
-    wk->seq = WIN_RECORD_SEQUENCE_INIT;
-    wk->unk8C = wk->param->unk0;
-    wk->flags = 0;
-    wk->trainerClass = 0;
-    wk->count = 0;
-    wk->bgScroll = 0;
-    wk->totalWins = 0;
+    work->seq = WIN_RECORD_SEQUENCE_INIT;
+    work->unk8C = work->param->unk0;
+    work->flags = 0;
+    work->trainerClass = 0;
+    work->count = 0;
+    work->bgScroll = 0;
+    work->totalWins = 0;
     for (i = 0; i < 31; i++) {
-        wk->wins[i] = i;
-        wk->items[i] = 0;
+        work->wins[i] = i;
+        work->items[i] = 0;
     }
-    wk->positions = GFL_ArcSystemReadHeapNew(ARCID_WIN_RECORD, 15, wk->heapId);
-    wk->rects = GFL_ArcSystemReadHeapNew(ARCID_WIN_RECORD, 14, wk->heapId);
-    WinRecord_InitWins(wk);
-    WinRecord_LoadBG(wk);
-    WinRecord_InitWindows(wk);
-    WinRecord_InitObj(wk);
-    WinRecord_InitTouch(wk);
-    WinRecord_InitList(wk);
+    work->positions = GFL_ArcSystemReadHeapNew(ARCID_WIN_RECORD, 15, work->heapId);
+    work->rects = GFL_ArcSystemReadHeapNew(ARCID_WIN_RECORD, 14, work->heapId);
+    WinRecord_InitWins(work);
+    WinRecord_LoadBG(work);
+    WinRecord_InitWindows(work);
+    WinRecord_InitObj(work);
+    WinRecord_InitTouch(work);
+    WinRecord_InitList(work);
 }
 
-static void WinRecord_Update(WinRecordWork *wk) {
-    WinRecord_RunSequence(wk);
-    WinRecord_ScrollBG(wk);
+static void WinRecord_Update(WinRecordWork *work) {
+    WinRecord_RunSequence(work);
+    WinRecord_ScrollBG(work);
 }
 
-static void WinRecord_ExitWork(WinRecordWork *wk) {
-    if (wk->flags & WIN_RECORD_FLAG_X) {
-        if (wk->param->closedWithXVar != NULL) {
-            *wk->param->closedWithXVar = TRUE;
+static void WinRecord_ExitWork(WinRecordWork *work) {
+    if (work->flags & WIN_RECORD_FLAG_X) {
+        if (work->param->closedWithXVar != NULL) {
+            *work->param->closedWithXVar = TRUE;
         }
     } else {
-        if (wk->param->closedWithXVar != NULL) {
-            *wk->param->closedWithXVar = FALSE;
+        if (work->param->closedWithXVar != NULL) {
+            *work->param->closedWithXVar = FALSE;
         }
     }
-    GFL_HeapFree(wk->positions);
-    GFL_HeapFree(wk->rects);
-    WinRecord_FreeList(wk);
-    WinRecord_ExitWindows(wk);
-    WinRecord_ExitObj(wk);
+    GFL_HeapFree(work->positions);
+    GFL_HeapFree(work->rects);
+    WinRecord_FreeList(work);
+    WinRecord_ExitWindows(work);
+    WinRecord_ExitObj(work);
 }
 
-static void WinRecord_RunSequence(WinRecordWork *wk) {
-    WinRecord_Sequence(wk);
+static void WinRecord_RunSequence(WinRecordWork *work) {
+    WinRecord_Sequence(work);
 }
 
-static void WinRecord_Sequence(WinRecordWork *wk) {
-    switch (wk->seq) {
+static void WinRecord_Sequence(WinRecordWork *work) {
+    switch (work->seq) {
     case WIN_RECORD_SEQUENCE_INIT:
-        if (!(wk->flags & WIN_RECORD_FLAG_LIST_PRINTED)) {
-            if (FrameList_Draw(wk->list) == FALSE) {
-                wk->seq = WIN_RECORD_SEQUENCE_MAIN;
-                wk->flags |= WIN_RECORD_FLAG_LIST_PRINTED;
-                WinRecord_ListInput(wk, FALSE);
+        if (!(work->flags & WIN_RECORD_FLAG_LIST_PRINTED)) {
+            if (FrameList_Draw(work->list) == FALSE) {
+                work->seq = WIN_RECORD_SEQUENCE_MAIN;
+                work->flags |= WIN_RECORD_FLAG_LIST_PRINTED;
+                WinRecord_ListInput(work, FALSE);
             }
         } else {
-            wk->seq = WIN_RECORD_SEQUENCE_MAIN;
-            WinRecord_ListInput(wk, FALSE);
+            work->seq = WIN_RECORD_SEQUENCE_MAIN;
+            WinRecord_ListInput(work, FALSE);
         }
         break;
     case WIN_RECORD_SEQUENCE_MAIN:
-        WinRecord_SequenceMain(wk);
+        WinRecord_SequenceMain(work);
         break;
     case WIN_RECORD_SEQUENCE_DOWN:
-        if (WinRecord_IsActorAnimating(wk, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_DOWN) == FALSE) {
-            WinRecord_SetActorAnim(wk, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_DOWN, 5);
-            wk->flags &= ~(1 << WIN_RECORD_BUTTON_DOWN);
-            wk->seq = WIN_RECORD_SEQUENCE_MAIN;
+        if (WinRecord_IsActorAnimating(work, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_DOWN) == FALSE) {
+            WinRecord_SetActorAnim(work, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_DOWN, 5);
+            work->flags &= ~(1 << WIN_RECORD_BUTTON_DOWN);
+            work->seq = WIN_RECORD_SEQUENCE_MAIN;
         }
         break;
     case WIN_RECORD_SEQUENCE_UP:
-        if (WinRecord_IsActorAnimating(wk, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_UP) == FALSE) {
-            WinRecord_SetActorAnim(wk, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_UP, 4);
-            wk->flags &= ~(1 << WIN_RECORD_BUTTON_UP);
-            wk->seq = WIN_RECORD_SEQUENCE_MAIN;
+        if (WinRecord_IsActorAnimating(work, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_UP) == FALSE) {
+            WinRecord_SetActorAnim(work, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_UP, 4);
+            work->flags &= ~(1 << WIN_RECORD_BUTTON_UP);
+            work->seq = WIN_RECORD_SEQUENCE_MAIN;
         }
         break;
     case WIN_RECORD_SEQUENCE_CLOSE:
-        WinRecord_UpdateButtons(wk);
-        if (wk->flags & WIN_RECORD_FLAG_END) {
-            wk->seq = WIN_RECORD_SEQUENCE_END;
+        WinRecord_UpdateButtons(work);
+        if (work->flags & WIN_RECORD_FLAG_END) {
+            work->seq = WIN_RECORD_SEQUENCE_END;
         }
         break;
     case WIN_RECORD_SEQUENCE_END:
@@ -582,41 +582,41 @@ static void WinRecord_Sequence(WinRecordWork *wk) {
     }
 }
 
-static void WinRecord_FlushWindows(WinRecordWork *wk) {
+static void WinRecord_FlushWindows(WinRecordWork *work) {
     int i;
 
-    PrintQueue_Main(wk->printQueue);
+    PrintQueue_Main(work->printQueue);
     for (i = 0; i < WIN_RECORD_WINDOW_COUNT; i++) {
-        PrintWindow_Flush(&wk->windows[i], wk->printQueue);
+        PrintWindow_Flush(&work->windows[i], work->printQueue);
     }
 }
 
-static s16 WinRecord_GetPosition(WinRecordWork *wk, u32 index) {
+static s16 WinRecord_GetPosition(WinRecordWork *work, u32 index) {
     if (index >= 30) {
         return 0;
     }
-    return wk->positions[index];
+    return work->positions[index];
 }
 
-static void WinRecord_LoadBG(WinRecordWork *wk) {
+static void WinRecord_LoadBG(WinRecordWork *work) {
     int i;
     const WinRecordBGResource *pltts = sWinRecordBGPltts;
     const WinRecordBGResource *chars = sWinRecordBGChars;
     const WinRecordBGResource *screens = sWinRecordBGScreens;
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WIN_RECORD, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WIN_RECORD, work->heapId);
 
     for (i = 0; i < 8; i++) {
         if (pltts->bg == WIN_RECORD_TABLE_END) {
             break;
         }
-        GFL_G2DIOLoadArcNCLRDefault(arc, pltts->file, pltts->bg, pltts->offset * 32, pltts->size * 32, wk->heapId);
+        GFL_G2DIOLoadArcNCLRDefault(arc, pltts->file, pltts->bg, pltts->offset * 32, pltts->size * 32, work->heapId);
         pltts++;
     }
     for (i = 0; i < 8; i++) {
         if (chars->bg == WIN_RECORD_TABLE_END) {
             break;
         }
-        GFL_BGSystemLoadArcNCGRStatic(arc, chars->file, chars->bg, chars->offset, 0, FALSE, wk->heapId);
+        GFL_BGSystemLoadArcNCGRStatic(arc, chars->file, chars->bg, chars->offset, 0, FALSE, work->heapId);
         chars++;
     }
     for (i = 0; i < 8; i++) {
@@ -624,16 +624,16 @@ static void WinRecord_LoadBG(WinRecordWork *wk) {
             break;
         }
         loadBGScreenToVramByFileNoReserveNegAlign(arc, screens->file, screens->bg, screens->offset, 0, FALSE,
-                                                  wk->heapId);
+                                                  work->heapId);
         screens++;
     }
     GFL_ArcToolFree(arc);
 }
 
-static void WinRecord_CreateActors(WinRecordWork *wk, u32 surface, const WinRecordActorData *data,
+static void WinRecord_CreateActors(WinRecordWork *work, u32 surface, const WinRecordActorData *data,
                                    const WinRecordActorResource *res) {
     int i;
-    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(wk->graphic);
+    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(work->graphic);
     CellActorSetup setup;
     CellActor **actors;
     s16 pltt, chars, cells, count;
@@ -647,25 +647,26 @@ static void WinRecord_CreateActors(WinRecordWork *wk, u32 surface, const WinReco
     cells = res->cells;
     count = res->count;
     if (res->kind == WIN_RECORD_ACTOR_SCROLL) {
-        actors = wk->scrollActors;
+        actors = work->scrollActors;
     } else if (res->kind == WIN_RECORD_ACTOR_BUTTON) {
-        actors = wk->buttons;
+        actors = work->buttons;
     } else {
-        actors = wk->trainer;
+        actors = work->trainer;
     }
     for (i = 0; i < count; i++) {
         if (data->anim == WIN_RECORD_TABLE_END) {
             break;
         }
         pos = data->pos * 2;
-        x = WinRecord_GetPosition(wk, pos);
-        y = WinRecord_GetPosition(wk, pos + 1);
+        x = WinRecord_GetPosition(work, pos);
+        y = WinRecord_GetPosition(work, pos + 1);
         setup.x = x;
         setup.y = y;
         setup.sequence = data->anim;
         setup.priority = data->priority;
         setup.bgPriority = data->bgPriority;
-        actors[i] = CellActor_Create(unit, wk->res[chars], wk->res[pltt], wk->res[cells], &setup, surface, wk->heapId);
+        actors[i] =
+            CellActor_Create(unit, work->res[chars], work->res[pltt], work->res[cells], &setup, surface, work->heapId);
         visible = FALSE;
         if (data->visible == TRUE) {
             visible = TRUE;
@@ -686,140 +687,141 @@ static void WinRecord_CreateActors(WinRecordWork *wk, u32 surface, const WinReco
     }
 }
 
-static void WinRecord_LoadObjResource(WinRecordWork *wk, u32 vramType, const WinRecordObjResource *res) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WIN_RECORD, wk->heapId);
-    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(wk->graphic);
+static void WinRecord_LoadObjResource(WinRecordWork *work, u32 vramType, const WinRecordObjResource *res) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WIN_RECORD, work->heapId);
+    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(work->graphic);
 
-    wk->res[res->pltt.index] =
-        CellActorSystem_LoadPlttRange(arc, res->pltt.file, vramType, res->pltt.offset, 0, res->pltt.count, wk->heapId);
-    wk->res[res->chars.index] = CellActorSystem_LoadChars(arc, res->chars.file, FALSE, vramType, wk->heapId);
-    wk->res[res->cells.index] = CellActorSystem_LoadCellAnims(arc, res->cells.file, res->anims.file, wk->heapId);
+    work->res[res->pltt.index] = CellActorSystem_LoadPlttRange(arc, res->pltt.file, vramType, res->pltt.offset, 0,
+                                                               res->pltt.count, work->heapId);
+    work->res[res->chars.index] = CellActorSystem_LoadChars(arc, res->chars.file, FALSE, vramType, work->heapId);
+    work->res[res->cells.index] = CellActorSystem_LoadCellAnims(arc, res->cells.file, res->anims.file, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void WinRecord_LoadUIResource(WinRecordWork *wk, u32 vramType) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), wk->heapId);
-    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(wk->graphic);
+static void WinRecord_LoadUIResource(WinRecordWork *work, u32 vramType) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), work->heapId);
+    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(work->graphic);
     u32 pltt = AppMenuCommon_GetTouchBarPaletteFile();
     u32 chars = AppMenuCommon_GetTouchBarCharFile();
     u32 cells = AppMenuCommon_GetTouchBarCellFile(2);
     u32 anims = AppMenuCommon_GetTouchBarAnimFile(2);
 
-    wk->res[WIN_RECORD_RESOURCE_UI_PLTT] = CellActorSystem_LoadPlttRange(arc, pltt, vramType, 0x160, 0, 4, wk->heapId);
-    wk->res[WIN_RECORD_RESOURCE_UI_CHARS] = CellActorSystem_LoadChars(arc, chars, FALSE, vramType, wk->heapId);
-    wk->res[WIN_RECORD_RESOURCE_UI_CELLS] = CellActorSystem_LoadCellAnims(arc, cells, anims, wk->heapId);
+    work->res[WIN_RECORD_RESOURCE_UI_PLTT] =
+        CellActorSystem_LoadPlttRange(arc, pltt, vramType, 0x160, 0, 4, work->heapId);
+    work->res[WIN_RECORD_RESOURCE_UI_CHARS] = CellActorSystem_LoadChars(arc, chars, FALSE, vramType, work->heapId);
+    work->res[WIN_RECORD_RESOURCE_UI_CELLS] = CellActorSystem_LoadCellAnims(arc, cells, anims, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void WinRecord_LoadTrainerResource(WinRecordWork *wk, u32 vramType, u32 trainerClass) {
-    ArcTool *arc = MakeTrainerGraphicArcHandle(wk->heapId);
+static void WinRecord_LoadTrainerResource(WinRecordWork *work, u32 vramType, u32 trainerClass) {
+    ArcTool *arc = MakeTrainerGraphicArcHandle(work->heapId);
 
-    wk->res[WIN_RECORD_RESOURCE_TRAINER_PLTT] =
-        TrainerGraphic_LoadCellActorPalette(arc, trainerClass, vramType, 0, wk->heapId);
-    wk->res[WIN_RECORD_RESOURCE_TRAINER_CHARS] =
-        TrainerGraphic_LoadCellActorChars(arc, trainerClass, vramType, wk->heapId);
-    wk->res[WIN_RECORD_RESOURCE_TRAINER_CELLS] =
-        TrainerGraphic_LoadCellActorCellAnims(trainerClass, 0, vramType, wk->heapId);
+    work->res[WIN_RECORD_RESOURCE_TRAINER_PLTT] =
+        TrainerGraphic_LoadCellActorPalette(arc, trainerClass, vramType, 0, work->heapId);
+    work->res[WIN_RECORD_RESOURCE_TRAINER_CHARS] =
+        TrainerGraphic_LoadCellActorChars(arc, trainerClass, vramType, work->heapId);
+    work->res[WIN_RECORD_RESOURCE_TRAINER_CELLS] =
+        TrainerGraphic_LoadCellActorCellAnims(trainerClass, 0, vramType, work->heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void WinRecord_InitObj(WinRecordWork *wk) {
-    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(wk->graphic);
+static void WinRecord_InitObj(WinRecordWork *work) {
+    CellActorUnit *unit = WinRecordGraphic_GetCellActorUnit(work->graphic);
 
-    WinRecord_LoadObjResource(wk, 0, &sWinRecordObjResource);
-    WinRecord_LoadUIResource(wk, 0);
-    WinRecord_LoadTrainerResource(wk, 1, wk->trainerClass);
-    WinRecord_CreateActors(wk, 0, sWinRecordScrollActors, &sWinRecordScrollActorResource);
-    WinRecord_CreateActors(wk, 0, sWinRecordButtonActors, &sWinRecordButtonActorResource);
-    WinRecord_CreateActors(wk, 1, sWinRecordTrainerActors, &sWinRecordTrainerActorResource);
-    GFL_NetSetIconScreen(TRUE, wk->heapId);
+    WinRecord_LoadObjResource(work, 0, &sWinRecordObjResource);
+    WinRecord_LoadUIResource(work, 0);
+    WinRecord_LoadTrainerResource(work, 1, work->trainerClass);
+    WinRecord_CreateActors(work, 0, sWinRecordScrollActors, &sWinRecordScrollActorResource);
+    WinRecord_CreateActors(work, 0, sWinRecordButtonActors, &sWinRecordButtonActorResource);
+    WinRecord_CreateActors(work, 1, sWinRecordTrainerActors, &sWinRecordTrainerActorResource);
+    GFL_NetSetIconScreen(TRUE, work->heapId);
 }
 
-static void WinRecord_ExitObj(WinRecordWork *wk) {
+static void WinRecord_ExitObj(WinRecordWork *work) {
     int i;
 
     for (i = 0; i < WIN_RECORD_SCROLL_ACTOR_COUNT; i++) {
-        CellActor_Delete(wk->scrollActors[i]);
+        CellActor_Delete(work->scrollActors[i]);
     }
     for (i = 0; i < WIN_RECORD_BUTTON_COUNT; i++) {
-        CellActor_Delete(wk->buttons[i]);
+        CellActor_Delete(work->buttons[i]);
     }
-    CellActor_Delete(wk->trainer[0]);
-    CellActorSystem_FreePltt(wk->res[WIN_RECORD_RESOURCE_OBJ_PLTT]);
-    CellActorSystem_FreeChars(wk->res[WIN_RECORD_RESOURCE_OBJ_CHARS]);
-    CellActorSystem_FreeCellAnims(wk->res[WIN_RECORD_RESOURCE_OBJ_CELLS]);
-    CellActorSystem_FreePltt(wk->res[WIN_RECORD_RESOURCE_UI_PLTT]);
-    CellActorSystem_FreeChars(wk->res[WIN_RECORD_RESOURCE_UI_CHARS]);
-    CellActorSystem_FreeCellAnims(wk->res[WIN_RECORD_RESOURCE_UI_CELLS]);
-    CellActorSystem_FreePltt(wk->res[WIN_RECORD_RESOURCE_TRAINER_PLTT]);
-    CellActorSystem_FreeChars(wk->res[WIN_RECORD_RESOURCE_TRAINER_CHARS]);
-    CellActorSystem_FreeCellAnims(wk->res[WIN_RECORD_RESOURCE_TRAINER_CELLS]);
+    CellActor_Delete(work->trainer[0]);
+    CellActorSystem_FreePltt(work->res[WIN_RECORD_RESOURCE_OBJ_PLTT]);
+    CellActorSystem_FreeChars(work->res[WIN_RECORD_RESOURCE_OBJ_CHARS]);
+    CellActorSystem_FreeCellAnims(work->res[WIN_RECORD_RESOURCE_OBJ_CELLS]);
+    CellActorSystem_FreePltt(work->res[WIN_RECORD_RESOURCE_UI_PLTT]);
+    CellActorSystem_FreeChars(work->res[WIN_RECORD_RESOURCE_UI_CHARS]);
+    CellActorSystem_FreeCellAnims(work->res[WIN_RECORD_RESOURCE_UI_CELLS]);
+    CellActorSystem_FreePltt(work->res[WIN_RECORD_RESOURCE_TRAINER_PLTT]);
+    CellActorSystem_FreeChars(work->res[WIN_RECORD_RESOURCE_TRAINER_CHARS]);
+    CellActorSystem_FreeCellAnims(work->res[WIN_RECORD_RESOURCE_TRAINER_CELLS]);
 }
 
-static void WinRecord_SetActorAnim(WinRecordWork *wk, int kind, int index, int anim) {
+static void WinRecord_SetActorAnim(WinRecordWork *work, int kind, int index, int anim) {
     if (kind == WIN_RECORD_ACTOR_SCROLL) {
         if (index < WIN_RECORD_SCROLL_ACTOR_COUNT) {
-            CellActor_SetSequence(wk->scrollActors[index], anim);
-            CellActor_SetAutoAnim(wk->scrollActors[index], TRUE);
+            CellActor_SetSequence(work->scrollActors[index], anim);
+            CellActor_SetAutoAnim(work->scrollActors[index], TRUE);
         }
     } else if (kind == WIN_RECORD_ACTOR_BUTTON) {
         if (index < WIN_RECORD_BUTTON_COUNT) {
-            CellActor_SetSequence(wk->buttons[index], anim);
-            CellActor_SetAutoAnim(wk->buttons[index], TRUE);
+            CellActor_SetSequence(work->buttons[index], anim);
+            CellActor_SetAutoAnim(work->buttons[index], TRUE);
         }
     } else if (kind == WIN_RECORD_ACTOR_TRAINER) {
         if (index < WIN_RECORD_TRAINER_ACTOR_COUNT) {
-            CellActor_SetSequence(wk->trainer[index], anim);
-            CellActor_SetAutoAnim(wk->trainer[index], TRUE);
+            CellActor_SetSequence(work->trainer[index], anim);
+            CellActor_SetAutoAnim(work->trainer[index], TRUE);
         }
     }
 }
 
-static void WinRecord_SetActorVisible(WinRecordWork *wk, int kind, int index, BOOL visible) {
+static void WinRecord_SetActorVisible(WinRecordWork *work, int kind, int index, BOOL visible) {
     if (kind == WIN_RECORD_ACTOR_SCROLL) {
         if (index < WIN_RECORD_SCROLL_ACTOR_COUNT) {
-            CellActor_SetVisible(wk->scrollActors[index], visible);
+            CellActor_SetVisible(work->scrollActors[index], visible);
         }
     } else if (kind == WIN_RECORD_ACTOR_BUTTON) {
         if (index < WIN_RECORD_BUTTON_COUNT) {
-            CellActor_SetVisible(wk->buttons[index], visible);
+            CellActor_SetVisible(work->buttons[index], visible);
         }
     } else if (kind == WIN_RECORD_ACTOR_TRAINER) {
         if (index < WIN_RECORD_TRAINER_ACTOR_COUNT) {
-            CellActor_SetVisible(wk->trainer[index], visible);
+            CellActor_SetVisible(work->trainer[index], visible);
         }
     }
 }
 
-static BOOL WinRecord_IsActorAnimating(WinRecordWork *wk, int kind, int index) {
+static BOOL WinRecord_IsActorAnimating(WinRecordWork *work, int kind, int index) {
     BOOL animating = TRUE;
 
     if (kind == WIN_RECORD_ACTOR_SCROLL) {
         if (index >= WIN_RECORD_SCROLL_ACTOR_COUNT) {
             return FALSE;
         }
-        if (CellActor_IsAnimActive(wk->scrollActors[index]) == FALSE) {
+        if (CellActor_IsAnimActive(work->scrollActors[index]) == FALSE) {
             animating = FALSE;
         }
     } else if (kind == WIN_RECORD_ACTOR_BUTTON) {
         if (index >= WIN_RECORD_BUTTON_COUNT) {
             return FALSE;
         }
-        if (CellActor_IsAnimActive(wk->buttons[index]) == FALSE) {
+        if (CellActor_IsAnimActive(work->buttons[index]) == FALSE) {
             animating = FALSE;
         }
     } else if (kind == WIN_RECORD_ACTOR_TRAINER) {
         if (index >= WIN_RECORD_TRAINER_ACTOR_COUNT) {
             return FALSE;
         }
-        if (CellActor_IsAnimActive(wk->trainer[index]) == FALSE) {
+        if (CellActor_IsAnimActive(work->trainer[index]) == FALSE) {
             animating = FALSE;
         }
     }
     return animating;
 }
 
-static void WinRecord_InitWindows(WinRecordWork *wk) {
+static void WinRecord_InitWindows(WinRecordWork *work) {
     int i;
     const WinRecordWindowData *data = sWinRecordWindows;
     ArcTool *arc;
@@ -828,41 +830,41 @@ static void WinRecord_InitWindows(WinRecordWork *wk) {
         if (data->bg == WIN_RECORD_TABLE_END) {
             break;
         }
-        wk->windows[i].window =
+        work->windows[i].window =
             BmpWindow_CreateDynamic(data->bg, data->x, data->y, data->width, data->height, data->palette, TRUE);
-        BmpWindow_FlushMap(wk->windows[i].window);
-        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->windows[i].window));
+        BmpWindow_FlushMap(work->windows[i].window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->windows[i].window));
         data++;
     }
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 0x100, 0x20, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0x100, 0x20, wk->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 4, 0x100, 0x20, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 6, 0, 0x100, 0x20, work->heapId);
     GFL_ArcToolFree(arc);
-    WinRecord_PrintMessage(wk, 0, 1, 0, 0, 0);
-    WinRecord_PrintTotal(wk);
+    WinRecord_PrintMessage(work, 0, 1, 0, 0, 0);
+    WinRecord_PrintTotal(work);
 }
 
-static void WinRecord_Print(WinRecordWork *wk, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
+static void WinRecord_Print(WinRecordWork *work, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
                             u16 color) {
-    PrintStringAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
+    PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
 }
 
-static void WinRecord_ExitWindows(WinRecordWork *wk) {
+static void WinRecord_ExitWindows(WinRecordWork *work) {
     int i;
 
     for (i = 0; i < WIN_RECORD_WINDOW_COUNT; i++) {
-        BmpWindow_Free(wk->windows[i].window);
+        BmpWindow_Free(work->windows[i].window);
     }
 }
 
-static void WinRecord_PrintMessage(WinRecordWork *wk, int window, u32 msgId, int x, int y, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], msgId);
+static void WinRecord_PrintMessage(WinRecordWork *work, int window, u32 msgId, int x, int y, u32 align) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], msgId);
 
-    WinRecord_Print(wk, window, x, y, stringBuffer, align, 0x3c40);
+    WinRecord_Print(work, window, x, y, stringBuffer, align, 0x3c40);
     GFL_StringBufFree(stringBuffer);
 }
 
-static void WinRecord_PrintTotal(WinRecordWork *wk) {
+static void WinRecord_PrintTotal(WinRecordWork *work) {
     // Unused, and only here for the layout of .rodata. As u16s it reads 1, 2, 0x22, 0x21 and 0x20, which may be the
     // messages the record prints
     static const u32 unused[] = { 0x00020001, 0x00210022, 0x00000020 };
@@ -871,146 +873,146 @@ static void WinRecord_PrintTotal(WinRecordWork *wk) {
     StrBuf *format;
     StrBuf *number;
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], WinRecord_Text_Name);
-    WinRecord_Print(wk, 1, 0, 0, stringBuffer, 0, 0x39e0);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Name);
+    WinRecord_Print(work, 1, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
-    name = GFL_StringBufCreate(64, wk->heapId);
-    textCopy(wk->param->playerInfo->name, name);
-    GFL_WordSetSetStringBuffer(wk->wordSet, 0, name, 0, 1, 2);
-    stringBuffer = GFL_StringBufCreate(64, wk->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], WinRecord_Text_Empty_3);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
-    WinRecord_Print(wk, 2, 0, 0, stringBuffer, 0, 0x39e0);
+    name = GFL_StringBufCreate(64, work->heapId);
+    textCopy(work->param->playerInfo->name, name);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
+    stringBuffer = GFL_StringBufCreate(64, work->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Empty_3);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
+    WinRecord_Print(work, 2, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(format);
     GFL_StringBufFree(name);
     GFL_StringBufFree(stringBuffer);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], WinRecord_Text_TotalWins);
-    WinRecord_Print(wk, 3, 0, 0, stringBuffer, 0, 0x39e0);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_TotalWins);
+    WinRecord_Print(work, 3, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
-    number = GFL_StringBufCreate(64, wk->heapId);
-    GFL_WordSetFormatNumber(number, wk->totalWins, 4, 1, TRUE);
-    GFL_WordSetSetStringBuffer(wk->wordSet, 0, number, 0, 1, 2);
-    stringBuffer = GFL_StringBufCreate(64, wk->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], WinRecord_Text_Empty_2);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
-    WinRecord_Print(wk, 4, 0, 0, stringBuffer, 0, 0x39e0);
+    number = GFL_StringBufCreate(64, work->heapId);
+    GFL_WordSetFormatNumber(number, work->totalWins, 4, 1, TRUE);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, number, 0, 1, 2);
+    stringBuffer = GFL_StringBufCreate(64, work->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Empty_2);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
+    WinRecord_Print(work, 4, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(format);
     GFL_StringBufFree(number);
     GFL_StringBufFree(stringBuffer);
 }
 
-static void WinRecord_InitTouch(WinRecordWork *wk) {
+static void WinRecord_InitTouch(WinRecordWork *work) {
     s16 i;
-    TouchRect *rect = wk->touchRects;
+    TouchRect *rect = work->touchRects;
 
     for (i = 0; i < WIN_RECORD_TOUCH_RECT_COUNT; i++) {
-        WinRecord_GetTouchRect(wk, i, rect);
+        WinRecord_GetTouchRect(work, i, rect);
         rect++;
     }
     rect->top = TOUCH_RECT_END;
     rect->bottom = 0;
     rect->left = 0;
     rect->right = 0;
-    if (wk->flags & WIN_RECORD_FLAG_NO_SCROLL) {
-        WinRecord_SetActorVisible(wk, WIN_RECORD_ACTOR_SCROLL, 0, FALSE);
-        WinRecord_SetActorVisible(wk, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_UP, FALSE);
-        WinRecord_SetActorVisible(wk, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_DOWN, FALSE);
+    if (work->flags & WIN_RECORD_FLAG_NO_SCROLL) {
+        WinRecord_SetActorVisible(work, WIN_RECORD_ACTOR_SCROLL, 0, FALSE);
+        WinRecord_SetActorVisible(work, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_UP, FALSE);
+        WinRecord_SetActorVisible(work, WIN_RECORD_ACTOR_BUTTON, WIN_RECORD_BUTTON_DOWN, FALSE);
     }
 }
 
-static void WinRecord_InitWins(WinRecordWork *wk) {
+static void WinRecord_InitWins(WinRecordWork *work) {
     int i;
     int count;
     int total;
     u16 wins;
-    u32 gender = getTrainerGender(wk->param->playerInfo);
+    u32 gender = getTrainerGender(work->param->playerInfo);
 
-    wk->trainerClass = 0;
+    work->trainerClass = 0;
     if (gender == GENDER_FEMALE) {
-        wk->trainerClass = 1;
+        work->trainerClass = 1;
     }
     for (i = 0; i < WIN_RECORD_TOURNAMENT_COUNT; i++) {
-        wins = WorldTournamentSave_GetCount(wk->param->save, sWinRecordTournaments[i]);
+        wins = WorldTournamentSave_GetCount(work->param->save, sWinRecordTournaments[i]);
         if (wins >= WIN_RECORD_MAX_WINS) {
             wins = WIN_RECORD_MAX_WINS;
         }
-        wk->wins[i] = wins;
+        work->wins[i] = wins;
     }
     count = 0;
     for (i = 0; i < WIN_RECORD_TOURNAMENT_COUNT; i++) {
-        if (WinRecord_IsTournamentShown(wk, sWinRecordTournaments[i]) == TRUE) {
-            wk->items[count] = i;
+        if (WinRecord_IsTournamentShown(work, sWinRecordTournaments[i]) == TRUE) {
+            work->items[count] = i;
             count++;
         }
     }
-    wk->count = count;
+    work->count = count;
     if (count <= WIN_RECORD_LIST_ROWS) {
-        wk->flags |= WIN_RECORD_FLAG_NO_SCROLL;
+        work->flags |= WIN_RECORD_FLAG_NO_SCROLL;
     }
     total = 0;
-    for (i = 0; i < wk->count; i++) {
-        total += wk->wins[wk->items[i]];
+    for (i = 0; i < work->count; i++) {
+        total += work->wins[work->items[i]];
     }
     if (total >= WIN_RECORD_MAX_WINS) {
         total = WIN_RECORD_MAX_WINS;
     }
-    wk->totalWins = total;
+    work->totalWins = total;
 }
 
-static void WinRecord_PressButton(WinRecordWork *wk, int button) {
-    WinRecord_SetActorAnim(wk, WIN_RECORD_ACTOR_BUTTON, button, sWinRecordButtonAnims[button].pressed);
-    wk->flags |= 1 << button;
+static void WinRecord_PressButton(WinRecordWork *work, int button) {
+    WinRecord_SetActorAnim(work, WIN_RECORD_ACTOR_BUTTON, button, sWinRecordButtonAnims[button].pressed);
+    work->flags |= 1 << button;
 }
 
-static void WinRecord_SequenceMain(WinRecordWork *wk) {
+static void WinRecord_SequenceMain(WinRecordWork *work) {
     BOOL done = FALSE;
 
-    WinRecord_UpdateButtons(wk);
-    if (WinRecord_ListResult(wk, WinRecord_UpdateList(wk))) {
+    WinRecord_UpdateButtons(work);
+    if (WinRecord_ListResult(work, WinRecord_UpdateList(work))) {
         done = TRUE;
     }
-    if (done == FALSE && WinRecord_TouchInput(wk) == FALSE) {
-        WinRecord_KeyInput(wk);
+    if (done == FALSE && WinRecord_TouchInput(work) == FALSE) {
+        WinRecord_KeyInput(work);
     }
-    WinRecord_UpdateScrollBar(wk);
+    WinRecord_UpdateScrollBar(work);
 }
 
-static BOOL WinRecord_KeyInput(WinRecordWork *wk) {
+static BOOL WinRecord_KeyInput(WinRecordWork *work) {
     BOOL pressed = FALSE;
     BOOL result = FALSE;
 
-    if (wk->flags & WIN_RECORD_FLAG_END) {
+    if (work->flags & WIN_RECORD_FLAG_END) {
         return FALSE;
     }
-    if (wk->flags & WIN_RECORD_FLAG_BUTTONS) {
+    if (work->flags & WIN_RECORD_FLAG_BUTTONS) {
         return FALSE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
-        WinRecord_PressButton(wk, WIN_RECORD_BUTTON_X);
+        WinRecord_PressButton(work, WIN_RECORD_BUTTON_X);
         pressed = TRUE;
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        WinRecord_PressButton(wk, WIN_RECORD_BUTTON_RETURN);
+        WinRecord_PressButton(work, WIN_RECORD_BUTTON_RETURN);
         pressed = TRUE;
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
     if (pressed == TRUE) {
-        wk->seq = WIN_RECORD_SEQUENCE_CLOSE;
+        work->seq = WIN_RECORD_SEQUENCE_CLOSE;
         result = TRUE;
-        wk->flags |= WIN_RECORD_FLAG_KEYS;
+        work->flags |= WIN_RECORD_FLAG_KEYS;
     }
     return result;
 }
 
-static void WinRecord_GetTouchRect(WinRecordWork *wk, int index, TouchRect *rect) {
+static void WinRecord_GetTouchRect(WinRecordWork *work, int index, TouchRect *rect) {
     s16 i;
     s16 bounds[4];
 
     for (i = 0; i < 4; i++) {
-        bounds[i] = wk->rects[index][i];
+        bounds[i] = work->rects[index][i];
     }
     bounds[2] += bounds[0];
     bounds[3] += bounds[1];
@@ -1028,62 +1030,62 @@ static void WinRecord_GetTouchRect(WinRecordWork *wk, int index, TouchRect *rect
     rect->bottom = bounds[3];
 }
 
-static BOOL WinRecord_TouchInput(WinRecordWork *wk) {
+static BOOL WinRecord_TouchInput(WinRecordWork *work) {
     int pressed = 0;
-    int touched = GFL_HIDGetTouchPressedRect(wk->touchRects);
+    int touched = GFL_HIDGetTouchPressedRect(work->touchRects);
     BOOL result = FALSE;
 
-    if (wk->flags & WIN_RECORD_FLAG_END) {
+    if (work->flags & WIN_RECORD_FLAG_END) {
         return FALSE;
     }
-    if (wk->flags & WIN_RECORD_FLAG_BUTTONS) {
+    if (work->flags & WIN_RECORD_FLAG_BUTTONS) {
         return FALSE;
     }
     if (touched == WIN_RECORD_BUTTON_X) {
-        WinRecord_PressButton(wk, WIN_RECORD_BUTTON_X);
+        WinRecord_PressButton(work, WIN_RECORD_BUTTON_X);
         pressed = 2;
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     } else if (touched == WIN_RECORD_BUTTON_RETURN) {
-        WinRecord_PressButton(wk, WIN_RECORD_BUTTON_RETURN);
+        WinRecord_PressButton(work, WIN_RECORD_BUTTON_RETURN);
         pressed = 2;
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
     }
     if (pressed) {
         result = TRUE;
-        wk->seq = WIN_RECORD_SEQUENCE_CLOSE;
+        work->seq = WIN_RECORD_SEQUENCE_CLOSE;
     }
     return result;
 }
 
-static void WinRecord_UpdateButtons(WinRecordWork *wk) {
+static void WinRecord_UpdateButtons(WinRecordWork *work) {
     BOOL pressed = FALSE;
     s16 button = 0;
 
-    if (wk->flags & (1 << WIN_RECORD_BUTTON_X)) {
+    if (work->flags & (1 << WIN_RECORD_BUTTON_X)) {
         button = WIN_RECORD_BUTTON_X;
         pressed = TRUE;
-    } else if (wk->flags & (1 << WIN_RECORD_BUTTON_RETURN)) {
+    } else if (work->flags & (1 << WIN_RECORD_BUTTON_RETURN)) {
         button = WIN_RECORD_BUTTON_RETURN;
         pressed = TRUE;
     }
-    if (pressed == TRUE && WinRecord_IsActorAnimating(wk, WIN_RECORD_ACTOR_BUTTON, button) == FALSE) {
-        WinRecord_SetActorAnim(wk, WIN_RECORD_ACTOR_BUTTON, button, sWinRecordButtonAnims[button].normal);
-        wk->flags &= ~(1 << button);
+    if (pressed == TRUE && WinRecord_IsActorAnimating(work, WIN_RECORD_ACTOR_BUTTON, button) == FALSE) {
+        WinRecord_SetActorAnim(work, WIN_RECORD_ACTOR_BUTTON, button, sWinRecordButtonAnims[button].normal);
+        work->flags &= ~(1 << button);
         if (button == WIN_RECORD_BUTTON_X || button == WIN_RECORD_BUTTON_RETURN) {
-            wk->flags |= WIN_RECORD_FLAG_END;
+            work->flags |= WIN_RECORD_FLAG_END;
             if (button == WIN_RECORD_BUTTON_X) {
-                wk->flags |= WIN_RECORD_FLAG_X;
+                work->flags |= WIN_RECORD_FLAG_X;
             } else if (button == WIN_RECORD_BUTTON_RETURN) {
-                wk->flags |= WIN_RECORD_FLAG_RETURN;
+                work->flags |= WIN_RECORD_FLAG_RETURN;
             }
         }
     }
 }
 
-static BOOL WinRecord_IsTournamentShown(WinRecordWork *wk, int recordIndex) {
+static BOOL WinRecord_IsTournamentShown(WinRecordWork *work, int recordIndex) {
     BOOL shown = FALSE;
 
-    if (wk->param->open[recordIndex] == TRUE) {
+    if (work->param->open[recordIndex] == TRUE) {
         shown = TRUE;
     }
     // The save's count 18 is listed even when its tournament isn't open
@@ -1093,53 +1095,53 @@ static BOOL WinRecord_IsTournamentShown(WinRecordWork *wk, int recordIndex) {
     return shown;
 }
 
-static void WinRecord_InitList(WinRecordWork *wk) {
+static void WinRecord_InitList(WinRecordWork *work) {
     FrameListSetup setup = sWinRecordListSetup;
     ArcTool *arc;
     int i;
 
-    setup.work = wk;
-    WinRecord_FreeList(wk);
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIN_RECORD, wk->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 2, 0, 0, FALSE, wk->heapId);
+    setup.work = work;
+    WinRecord_FreeList(work);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_WIN_RECORD, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 3, 2, 0, 0, FALSE, work->heapId);
     setup.callbacks = &sWinRecordListCallbacks;
-    setup.count = wk->count;
+    setup.count = work->count;
     setup.cursorPos = 0;
     setup.scroll = 0;
-    if (wk->count <= WIN_RECORD_LIST_ROWS) {
+    if (work->count <= WIN_RECORD_LIST_ROWS) {
         setup.touch = sWinRecordListTouchRectsNoScroll;
     }
-    wk->list = FrameList_Create(&setup, wk->heapId);
-    FrameList_LoadScreen(wk->list, arc, 9, FALSE, 0);
-    FrameList_LoadCursorPalette(wk->list, arc, 0, 2, 2);
+    work->list = FrameList_Create(&setup, work->heapId);
+    FrameList_LoadScreen(work->list, arc, 9, FALSE, 0);
+    FrameList_LoadCursorPalette(work->list, arc, 0, 2, 2);
     GFL_ArcToolFree(arc);
     for (i = 0; i < setup.count; i++) {
-        FrameList_AddItem(wk->list, 0, sWinRecordTournamentNames[wk->items[i]]);
+        FrameList_AddItem(work->list, 0, sWinRecordTournamentNames[work->items[i]]);
     }
-    wk->flags &= ~WIN_RECORD_FLAG_LIST_PRINTED;
-    if (FrameList_Draw(wk->list) == FALSE) {
-        wk->flags |= WIN_RECORD_FLAG_LIST_PRINTED;
+    work->flags &= ~WIN_RECORD_FLAG_LIST_PRINTED;
+    if (FrameList_Draw(work->list) == FALSE) {
+        work->flags |= WIN_RECORD_FLAG_LIST_PRINTED;
     }
-    FrameList_SetShownRows(wk->list, 7);
+    FrameList_SetShownRows(work->list, 7);
 }
 
-static u32 WinRecord_UpdateList(WinRecordWork *wk) {
+static u32 WinRecord_UpdateList(WinRecordWork *work) {
     u32 result = FRAMELIST_NONE;
 
-    if (wk->flags & WIN_RECORD_FLAG_LIST_DONE) {
+    if (work->flags & WIN_RECORD_FLAG_LIST_DONE) {
         return result;
     }
-    WinRecord_ListInput(wk, TRUE);
-    if (wk->list != NULL) {
-        result = FrameList_Main(wk->list);
+    WinRecord_ListInput(work, TRUE);
+    if (work->list != NULL) {
+        result = FrameList_Main(work->list);
     }
-    if (wk->flags & WIN_RECORD_FLAG_NO_SCROLL) {
-        wk->flags |= WIN_RECORD_FLAG_LIST_DONE;
+    if (work->flags & WIN_RECORD_FLAG_NO_SCROLL) {
+        work->flags |= WIN_RECORD_FLAG_LIST_DONE;
     }
     return result;
 }
 
-static int WinRecord_ListResult(WinRecordWork *wk, u32 result) {
+static int WinRecord_ListResult(WinRecordWork *work, u32 result) {
     int handled = FALSE;
 
     switch (result) {
@@ -1154,15 +1156,15 @@ static int WinRecord_ListResult(WinRecordWork *wk, u32 result) {
         break;
     case FRAMELIST_PAGE_UP:
     case FRAMELIST_CURSOR_TOP:
-        WinRecord_PressButton(wk, WIN_RECORD_BUTTON_UP);
+        WinRecord_PressButton(work, WIN_RECORD_BUTTON_UP);
         handled = TRUE;
-        wk->seq = WIN_RECORD_SEQUENCE_UP;
+        work->seq = WIN_RECORD_SEQUENCE_UP;
         break;
     case FRAMELIST_PAGE_DOWN:
     case FRAMELIST_CURSOR_BOTTOM:
-        WinRecord_PressButton(wk, WIN_RECORD_BUTTON_DOWN);
+        WinRecord_PressButton(work, WIN_RECORD_BUTTON_DOWN);
         handled = TRUE;
-        wk->seq = WIN_RECORD_SEQUENCE_DOWN;
+        work->seq = WIN_RECORD_SEQUENCE_DOWN;
         break;
     case FRAMELIST_JUMP_TOP:
     case FRAMELIST_JUMP_BOTTOM:
@@ -1174,37 +1176,37 @@ static int WinRecord_ListResult(WinRecordWork *wk, u32 result) {
         break;
     }
     if (handled == TRUE) {
-        FrameList_SetShownRows(wk->list, 7);
+        FrameList_SetShownRows(work->list, 7);
     }
     return handled;
 }
 
-static void WinRecord_FreeList(WinRecordWork *wk) {
-    if (wk->list != NULL) {
-        FrameList_Free(wk->list);
-        wk->list = NULL;
+static void WinRecord_FreeList(WinRecordWork *work) {
+    if (work->list != NULL) {
+        FrameList_Free(work->list);
+        work->list = NULL;
     }
 }
 
-static void WinRecord_ListPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
-    WinRecordWork *wk = work;
+static void WinRecord_ListPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
+    WinRecordWork *work = data;
 
-    WinRecord_PrintItem(wk, index, window, wk->msgData[0]);
+    WinRecord_PrintItem(work, index, window, work->msgData[0]);
 }
 
-static void WinRecord_ListSelect(void *work, u32 index, BOOL moved) {
+static void WinRecord_ListSelect(void *data, u32 index, BOOL moved) {
 }
 
-static void WinRecord_ListScroll(void *work, s16 delta) {
+static void WinRecord_ListScroll(void *data, s16 delta) {
 }
 
-static void WinRecord_PrintItem(WinRecordWork *wk, u32 index, PrintWindow *window, MsgData *msgData) {
-    PrintQueue *queue = FrameList_GetPrintQueue(wk->list);
+static void WinRecord_PrintItem(WinRecordWork *work, u32 index, PrintWindow *window, MsgData *msgData) {
+    PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
-    WinRecord_PrintItemLine(wk, window, queue, msgData, FrameList_GetValue(wk->list, index), index);
+    WinRecord_PrintItemLine(work, window, queue, msgData, FrameList_GetValue(work->list, index), index);
 }
 
-static void WinRecord_PrintItemAt(WinRecordWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
                                   u32 msgId, u16 color, int y, u32 index) {
     // The x of the tournament's name and of its wins
     static const u16 columns[] = { 0, 144 };
@@ -1213,70 +1215,70 @@ static void WinRecord_PrintItemAt(WinRecordWork *wk, PrintWindow *window, PrintQ
     StrBuf *format;
 
     stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
-    PrintWindow_Print(window, queue, columns[0], y, stringBuffer, wk->font, color);
+    PrintWindow_Print(window, queue, columns[0], y, stringBuffer, work->font, color);
     GFL_StringBufFree(stringBuffer);
-    number = GFL_StringBufCreate(64, wk->heapId);
-    GFL_WordSetFormatNumber(number, wk->wins[wk->items[index]], 4, 1, TRUE);
-    GFL_WordSetSetStringBuffer(wk->wordSet, 0, number, 0, 1, 2);
-    stringBuffer = GFL_StringBufCreate(64, wk->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(wk->msgData[0], WinRecord_Text_Empty_2);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, stringBuffer, format);
-    PrintWindow_Print(window, queue, columns[1], y, stringBuffer, wk->font, color);
+    number = GFL_StringBufCreate(64, work->heapId);
+    GFL_WordSetFormatNumber(number, work->wins[work->items[index]], 4, 1, TRUE);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, number, 0, 1, 2);
+    stringBuffer = GFL_StringBufCreate(64, work->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Empty_2);
+    GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
+    PrintWindow_Print(window, queue, columns[1], y, stringBuffer, work->font, color);
     GFL_StringBufFree(number);
     GFL_StringBufFree(format);
     GFL_StringBufFree(stringBuffer);
 }
 
-static void WinRecord_PrintItemLine(WinRecordWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
+static void WinRecord_PrintItemLine(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
                                     u32 msgId, u32 index) {
-    WinRecord_PrintItemAt(wk, window, queue, msgData, msgId, 0x39e0, 4, index);
+    WinRecord_PrintItemAt(work, window, queue, msgData, msgId, 0x39e0, 4, index);
 }
 
-static void WinRecord_UpdateScrollBar(WinRecordWork *wk) {
+static void WinRecord_UpdateScrollBar(WinRecordWork *work) {
     CellActorPosition pos;
 
-    if (!(wk->flags & WIN_RECORD_FLAG_NO_SCROLL)) {
-        CellActor_GetSurfacePosition(wk->scrollActors[0], &pos, 0);
-        pos.y = FrameList_ClampBarPosition(wk->list, pos.y);
+    if (!(work->flags & WIN_RECORD_FLAG_NO_SCROLL)) {
+        CellActor_GetSurfacePosition(work->scrollActors[0], &pos, 0);
+        pos.y = FrameList_ClampBarPosition(work->list, pos.y);
         if (pos.y < 40) {
             pos.y = 40;
         } else if (pos.y > 152) {
             pos.y = 152;
         }
-        CellActor_SetSurfacePosition(wk->scrollActors[0], &pos, 0);
+        CellActor_SetSurfacePosition(work->scrollActors[0], &pos, 0);
     }
 }
 
-static void WinRecord_ScrollBG(WinRecordWork *wk) {
+static void WinRecord_ScrollBG(WinRecordWork *work) {
     // The speed of the scroll, and where it wraps around
     static const u16 scroll[] = { 0x40, 0x2000 };
     int y;
 
-    wk->bgScroll += scroll[0];
-    if (wk->bgScroll >= scroll[1]) {
-        wk->bgScroll = 0;
+    work->bgScroll += scroll[0];
+    if (work->bgScroll >= scroll[1]) {
+        work->bgScroll = 0;
     }
-    y = -(u8)(wk->bgScroll >> 8);
+    y = -(u8)(work->bgScroll >> 8);
     GFL_BGSystemMoveBGRequest(3, BG_MOVE_SET_Y, y);
     GFL_BGSystemMoveBGRequest(7, BG_MOVE_SET_Y, y);
 }
 
-static void WinRecord_ListInput(WinRecordWork *wk, BOOL updated) {
+static void WinRecord_ListInput(WinRecordWork *work, BOOL updated) {
     BOOL touch = GCTX_HIDIsUsingTouch();
     int pos;
 
-    if (wk->flags & WIN_RECORD_FLAG_NO_SCROLL) {
+    if (work->flags & WIN_RECORD_FLAG_NO_SCROLL) {
         if (updated == FALSE) {
             if (GCTX_HIDGetHeldKeys() & (PAD_KEY_LEFT | PAD_KEY_UP)) {
-                FrameList_SetCursor(wk->list, 0);
+                FrameList_SetCursor(work->list, 0);
             } else if (GCTX_HIDGetHeldKeys() & (PAD_KEY_RIGHT | PAD_KEY_DOWN)) {
-                pos = wk->count - 1;
+                pos = work->count - 1;
                 if (pos < 0) {
                     pos = 0;
                 } else if (pos >= WIN_RECORD_LIST_ROWS) {
                     pos = WIN_RECORD_LIST_ROWS - 1;
                 }
-                FrameList_SetCursor(wk->list, pos);
+                FrameList_SetCursor(work->list, pos);
             }
         }
     } else {
@@ -1285,15 +1287,15 @@ static void WinRecord_ListInput(WinRecordWork *wk, BOOL updated) {
         }
         if (updated == FALSE) {
             if (GCTX_HIDGetHeldKeys() & (PAD_KEY_LEFT | PAD_KEY_UP)) {
-                FrameList_SetCursor(wk->list, 0);
+                FrameList_SetCursor(work->list, 0);
             } else if (GCTX_HIDGetHeldKeys() & (PAD_KEY_RIGHT | PAD_KEY_DOWN)) {
-                FrameList_SetCursor(wk->list, WIN_RECORD_LIST_ROWS - 1);
+                FrameList_SetCursor(work->list, WIN_RECORD_LIST_ROWS - 1);
             }
         } else {
             if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
-                FrameList_SetCursor(wk->list, 0);
+                FrameList_SetCursor(work->list, 0);
             } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_DOWN) {
-                FrameList_SetCursor(wk->list, WIN_RECORD_LIST_ROWS - 1);
+                FrameList_SetCursor(work->list, WIN_RECORD_LIST_ROWS - 1);
             }
         }
     }

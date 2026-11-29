@@ -57,10 +57,10 @@ static BOOL MonolithStatus_Main(GameProc *proc, u32 *state, void *param, void *w
 static BOOL MonolithStatus_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static void MonolithStatus_CreateBGs(MonolithStatusWork *sw);
 static void MonolithStatus_ReleaseBGs(MonolithStatusWork *sw);
-static void MonolithStatus_LoadScreen(MonolithScreenParam *screen, MonolithWork *wk, MonolithStatusWork *sw);
-static void MonolithStatus_CreateWindows(MonolithWork *wk, MonolithStatusWork *sw);
+static void MonolithStatus_LoadScreen(MonolithScreenParam *screen, MonolithWork *work, MonolithStatusWork *sw);
+static void MonolithStatus_CreateWindows(MonolithWork *work, MonolithStatusWork *sw);
 static void MonolithStatus_FreeWindows(MonolithStatusWork *sw);
-static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *wk, MonolithStatusWork *sw);
+static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *work, MonolithStatusWork *sw);
 
 const GameProcFunctions MONOLITH_STATUS_PROC_FUNCTIONS = {
     MonolithStatus_Init,
@@ -100,7 +100,7 @@ static const BGSetup sMonolithStatusBGSetup = {
     FALSE,
 };
 
-static BOOL MonolithStatus_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithStatus_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
     MonolithStatusWork *sw;
     BOOL printing;
@@ -117,7 +117,7 @@ static BOOL MonolithStatus_Init(GameProc *proc, u32 *state, void *param, void *w
         (*state)++;
         break;
     case MONOLITH_STATUS_INIT_WAIT_PRINT:
-        sw = work;
+        sw = data;
         printing = FALSE;
         for (i = 0; i < MONOLITH_STATUS_WINDOW_COUNT; i++) {
             PrintWindow_Flush(&sw->prints[i], screen->work->printQueue);
@@ -136,9 +136,9 @@ static BOOL MonolithStatus_Init(GameProc *proc, u32 *state, void *param, void *w
     return FALSE;
 }
 
-static BOOL MonolithStatus_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithStatus_Main(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithStatusWork *sw = work;
+    MonolithStatusWork *sw = data;
     int i;
 
     if (screen->exiting == TRUE) {
@@ -157,9 +157,9 @@ static BOOL MonolithStatus_Main(GameProc *proc, u32 *state, void *param, void *w
     return FALSE;
 }
 
-static BOOL MonolithStatus_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithStatus_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithStatusWork *sw = work;
+    MonolithStatusWork *sw = data;
 
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
@@ -185,14 +185,14 @@ static void MonolithStatus_ReleaseBGs(MonolithStatusWork *sw) {
     GFL_BGSystemReleaseBG(MONOLITH_STATUS_BG);
 }
 
-static void MonolithStatus_LoadScreen(MonolithScreenParam *screen, MonolithWork *wk, MonolithStatusWork *sw) {
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 12, MONOLITH_STATUS_BG, 0, 0, TRUE, HEAPID_MONOLITH);
+static void MonolithStatus_LoadScreen(MonolithScreenParam *screen, MonolithWork *work, MonolithStatusWork *sw) {
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 12, MONOLITH_STATUS_BG, 0, 0, TRUE, HEAPID_MONOLITH);
     MonolithTool_DrawLevelBar(screen, FALSE, MONOLITH_STATUS_BG);
     GFL_BGSystemLoadScript(MONOLITH_STATUS_BG);
     GFL_BGSystemLoadScript(MONOLITH_STATUS_BG_TEXT);
 }
 
-static void MonolithStatus_CreateWindows(MonolithWork *wk, MonolithStatusWork *sw) {
+static void MonolithStatus_CreateWindows(MonolithWork *work, MonolithStatusWork *sw) {
     int i;
 
     sw->windows[MONOLITH_STATUS_WINDOW_TITLE] = BmpWindow_CreateDynamic(MONOLITH_STATUS_BG_TEXT, 2, 0, 30, 3, 13, TRUE);
@@ -224,7 +224,7 @@ static void MonolithStatus_FreeWindows(MonolithStatusWork *sw) {
     }
 }
 
-static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *wk, MonolithStatusWork *sw) {
+static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *work, MonolithStatusWork *sw) {
     BOOL visited;
     PassPowerLevel *levels;
     StrBuf *str;
@@ -236,38 +236,39 @@ static void MonolithStatus_Draw(MonolithScreenParam *screen, MonolithWork *wk, M
     str = GFL_StringBufCreate(256, HEAPID_MONOLITH);
     expanded = GFL_StringBufCreate(256, HEAPID_MONOLITH);
 
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 0, str);
-    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_TITLE], wk->printQueue, 0, 4, str, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 0, str);
+    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_TITLE], work->printQueue, 0, 4, str, work->font);
 
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 7, str);
-    WordSetNumber(wk->wordSet, 0, levels->level2 + levels->level1, 5, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_TOTAL_LEVEL], wk->printQueue, 0, 0, expanded, wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 7, str);
+    WordSetNumber(work->wordSet, 0, levels->level2 + levels->level1, 5, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_TOTAL_LEVEL], work->printQueue, 0, 0, expanded,
+                             work->font);
 
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 9, str);
-    WordSetNumber(wk->wordSet, 0, levels->level2, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_BLACK_WHITE_LEVELS], wk->printQueue, 0, 0, expanded,
-                             wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 9, str);
+    WordSetNumber(work->wordSet, 0, levels->level2, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_BLACK_WHITE_LEVELS], work->printQueue, 0, 0, expanded,
+                             work->font);
 
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 8, str);
-    WordSetNumber(wk->wordSet, 0, levels->level1, 4, 0, TRUE);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_BLACK_WHITE_LEVELS], wk->printQueue, 120, 0, expanded,
-                             wk->font);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 8, str);
+    WordSetNumber(work->wordSet, 0, levels->level1, 4, 0, TRUE);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_BLACK_WHITE_LEVELS], work->printQueue, 120, 0, expanded,
+                             work->font);
 
-    GFL_MessageDataLoadStringBuffer(wk->messageMonolith, 10, str);
+    GFL_MessageDataLoadStringBuffer(work->messageMonolith, 10, str);
     if (visited == TRUE) {
         WordSetNumber(
-            wk->wordSet, 0,
-            GetUnlockedPassPowerCount(wk->passPowerData, MonolithTool_GetLevels(screen), screen->param->powerFlags), 4,
-            0, TRUE);
+            work->wordSet, 0,
+            GetUnlockedPassPowerCount(work->passPowerData, MonolithTool_GetLevels(screen), screen->param->powerFlags),
+            4, 0, TRUE);
     } else {
-        WordSetNumber(wk->wordSet, 0, 0, 4, 0, TRUE);
+        WordSetNumber(work->wordSet, 0, 0, 4, 0, TRUE);
     }
-    GFL_WordSetFormatStringBuffer(wk->wordSet, expanded, str);
-    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_UNLOCKED_POWERS], wk->printQueue, 0, 0, expanded,
-                             wk->font);
+    GFL_WordSetFormatStringBuffer(work->wordSet, expanded, str);
+    PrintWindow_PrintNoColor(&sw->prints[MONOLITH_STATUS_WINDOW_UNLOCKED_POWERS], work->printQueue, 0, 0, expanded,
+                             work->font);
 
     GFL_StringBufFree(str);
     GFL_StringBufFree(expanded);

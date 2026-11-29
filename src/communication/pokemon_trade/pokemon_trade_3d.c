@@ -39,8 +39,8 @@
 
 // A scene's camera setup, and what it draws each frame
 typedef struct {
-    void (*init)(PokemonTradeWork *wk);
-    void (*draw)(PokemonTradeWork *wk, SRTMatrix *mtx);
+    void (*init)(PokemonTradeWork *work);
+    void (*draw)(PokemonTradeWork *work, SRTMatrix *mtx);
 } TradeSceneFuncs;
 
 // A TradeSpriteOffset's sex that matches every sex
@@ -76,14 +76,14 @@ typedef struct {
 
 static void PokemonTradeSave_Init3DProjection(HeapID heapId);
 static void PokemonTradeSave_Free3DLightSet(void);
-static void PokemonTradeSave_SetCameraSummary(PokemonTradeWork *wk);
-static void PokemonTradeSave_SetCameraTrade(PokemonTradeWork *wk);
-static void PokemonTrade3D_DrawBoxCubes(PokemonTradeWork *wk, SRTMatrix *mtx);
-static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *wk, SRTMatrix *mtx);
+static void PokemonTradeSave_SetCameraSummary(PokemonTradeWork *work);
+static void PokemonTradeSave_SetCameraTrade(PokemonTradeWork *work);
+static void PokemonTrade3D_DrawBoxCubes(PokemonTradeWork *work, SRTMatrix *mtx);
+static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *work, SRTMatrix *mtx);
 static void PokemonTrade3D_DeleteIcaStreams(PokemonTrade3DWork *work);
-static void PokemonTrade3D_AddUnit(PokemonTradeWork *wk, int sceneId);
-static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *wk);
-static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *wk);
+static void PokemonTrade3D_AddUnit(PokemonTradeWork *work, int sceneId);
+static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *work);
+static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *work);
 static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *multiCellSprite, const VecFx32 *scale,
                                                               BOOL front, PartyPkm *pkm);
 static void PokemonTrade3D_EmitCubeVertex(int vertex);
@@ -92,11 +92,11 @@ static void PokemonTrade3D_SetCubeTexCoord(int texCoord);
 static void PokemonTrade3D_FillTextureCell(u16 *tex, int col, int row, u8 color);
 static void PokemonTrade3D_FillTexturePage(u16 *tex, const u8 (*boxes)[30], int box, int unused);
 static void PokemonTrade3D_FillTextureHeader(u16 *tex, const u8 *party, int unused);
-static void PokemonTrade3D_UploadTexturePages(PokemonTradeWork *wk, int count);
+static void PokemonTrade3D_UploadTexturePages(PokemonTradeWork *work, int count);
 static void PokemonTrade3D_SetToonEdgeColors(BOOL vtxColor, BOOL shininess);
 static void PokemonTrade3D_DrawCubeFace(fx32 distance, int index, u16 angle, u16 rotation);
-static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *wk);
-static void PokemonTrade3D_LoadTexturePalette(PokemonTradeWork *wk);
+static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *work);
+static void PokemonTrade3D_LoadTexturePalette(PokemonTradeWork *work);
 
 // Nothing reads it
 const u32 data_ov194_021c679c = 16;
@@ -229,7 +229,7 @@ static void PokemonTradeSave_Free3DLightSet(void) {
     GFL_G3DLightFree(sG3DLight);
 }
 
-static void PokemonTradeSave_SetCameraSummary(PokemonTradeWork *wk) {
+static void PokemonTradeSave_SetCameraSummary(PokemonTradeWork *work) {
     VecFx32 pos;
     VecFx32 vec;
 
@@ -239,17 +239,17 @@ static void PokemonTradeSave_SetCameraSummary(PokemonTradeWork *wk) {
     vec.x = 0;
     vec.y = FX32_CONST(43);
     vec.z = 0;
-    GFL_G3DCameraSetLookatPosition(wk->sceneCamera, &pos);
-    GFL_G3DCameraSetLookatTarget(wk->sceneCamera, &vec);
+    GFL_G3DCameraSetLookatPosition(work->sceneCamera, &pos);
+    GFL_G3DCameraSetLookatTarget(work->sceneCamera, &vec);
     pos.z -= FX32_ONE;
-    GFL_G3DCameraSetProjectionZFar(wk->sceneCamera, &pos.z);
+    GFL_G3DCameraSetProjectionZFar(work->sceneCamera, &pos.z);
     vec.x = 0;
     vec.y = FX32_ONE;
     vec.z = 0;
-    GFL_G3DCameraSetLookatUpVector(wk->sceneCamera, &vec);
+    GFL_G3DCameraSetLookatUpVector(work->sceneCamera, &vec);
 }
 
-static void PokemonTradeSave_SetCameraTrade(PokemonTradeWork *wk) {
+static void PokemonTradeSave_SetCameraTrade(PokemonTradeWork *work) {
     VecFx32 pos;
     VecFx32 vec;
     fx32 far;
@@ -263,22 +263,22 @@ static void PokemonTradeSave_SetCameraTrade(PokemonTradeWork *wk) {
     vec.x = 0;
     vec.y = 0;
     vec.z = 0;
-    GFL_G3DCameraSetLookatPosition(wk->sceneCamera, &pos);
-    GFL_G3DCameraSetLookatTarget(wk->sceneCamera, &vec);
-    GFL_G3DCameraSetProjectionZNear(wk->sceneCamera, &near);
-    GFL_G3DCameraSetProjectionZFar(wk->sceneCamera, &far);
+    GFL_G3DCameraSetLookatPosition(work->sceneCamera, &pos);
+    GFL_G3DCameraSetLookatTarget(work->sceneCamera, &vec);
+    GFL_G3DCameraSetProjectionZNear(work->sceneCamera, &near);
+    GFL_G3DCameraSetProjectionZFar(work->sceneCamera, &far);
     vec.x = 0;
     vec.y = FX32_CONST(16);
     vec.z = FX32_ONE;
-    GFL_G3DCameraSetLookatUpVector(wk->sceneCamera, &vec);
+    GFL_G3DCameraSetLookatUpVector(work->sceneCamera, &vec);
 }
 
 // Scene 0's drawing: the ring of box cubes
-static void PokemonTrade3D_DrawBoxCubes(PokemonTradeWork *wk, SRTMatrix *mtx) {
-    PokemonTrade3D_DrawRotatingCube(wk);
+static void PokemonTrade3D_DrawBoxCubes(PokemonTradeWork *work, SRTMatrix *mtx) {
+    PokemonTrade3D_DrawRotatingCube(work);
 }
 
-static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *wk, SRTMatrix *mtx) {
+static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *work, SRTMatrix *mtx) {
     u32 i;
 
     mtx->translation.x = 0;
@@ -288,15 +288,15 @@ static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *wk, SRTMatrix *m
     mtx->scale.y = FX32_ONE;
     mtx->scale.z = FX32_ONE;
     MTX_Identity33_(&mtx->rotation);
-    if (wk->work3D != NULL) {
-        if (!wk->work3D->cameraPositionDone) {
-            GFL_G3DCurveApplyCameraPositionTranslation(wk->sceneCamera, wk->work3D->cameraPositionPath);
+    if (work->work3D != NULL) {
+        if (!work->work3D->cameraPositionDone) {
+            GFL_G3DCurveApplyCameraPositionTranslation(work->sceneCamera, work->work3D->cameraPositionPath);
         }
-        if (!wk->work3D->cameraTargetDone) {
-            GFL_G3DCurveApplyCameraTgtTranslation(wk->sceneCamera, wk->work3D->cameraTargetPath);
+        if (!work->work3D->cameraTargetDone) {
+            GFL_G3DCurveApplyCameraTgtTranslation(work->sceneCamera, work->work3D->cameraTargetPath);
         }
     }
-    GFL_G3DCameraFlush(wk->sceneCamera);
+    GFL_G3DCameraFlush(work->sceneCamera);
     G3X_SetShading(GX_SHADING_HIGHLIGHT);
     G3X_AntiAlias(TRUE);
     G3X_AlphaTest(FALSE, 0);
@@ -308,82 +308,82 @@ static void PokemonTradeSave_Setup3DDrawState(PokemonTradeWork *wk, SRTMatrix *m
     for (i = 0; i < NELEMS(sLights); i++) {
         GFL_G3DSystemLightSet(i, &sLights[i]);
     }
-    if (wk->work3D != NULL) {
-        if (wk->work3D->emitters[0] != NULL) {
+    if (work->work3D != NULL) {
+        if (work->work3D->emitters[0] != NULL) {
             VecFx32 pos;
-            GFL_G3DCurveGetNowTranslation(wk->work3D->emitterPaths[0], &pos);
-            ParticleEmitter_SetPosition(wk->work3D->emitters[0], &pos);
+            GFL_G3DCurveGetNowTranslation(work->work3D->emitterPaths[0], &pos);
+            ParticleEmitter_SetPosition(work->work3D->emitters[0], &pos);
         }
-        if (wk->work3D->emitters[1] != NULL) {
+        if (work->work3D->emitters[1] != NULL) {
             VecFx32 pos;
-            GFL_G3DCurveGetNowTranslation(wk->work3D->emitterPaths[1], &pos);
-            ParticleEmitter_SetPosition(wk->work3D->emitters[1], &pos);
+            GFL_G3DCurveGetNowTranslation(work->work3D->emitterPaths[1], &pos);
+            ParticleEmitter_SetPosition(work->work3D->emitters[1], &pos);
         }
     }
 }
 
-void PokemonTrade3D_CreateIcaStreamsForMode(PokemonTrade3DWork *work, int path) {
+void PokemonTrade3D_CreateIcaStreamsForMode(PokemonTrade3DWork *data, int path) {
     switch (path) {
     case 0:
-        work->cameraPositionPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x38, 10);
-        work->cameraTargetPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x39, 10);
-        work->emitterPaths[0] = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x36, 10);
-        work->emitterPaths[1] = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x37, 10);
+        data->cameraPositionPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x38, 10);
+        data->cameraTargetPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x39, 10);
+        data->emitterPaths[0] = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x36, 10);
+        data->emitterPaths[1] = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x37, 10);
         break;
     case 1:
-        work->cameraPositionPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x3f, 10);
-        work->cameraTargetPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x3e, 10);
-        work->emitterPaths[0] = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x36, 10);
+        data->cameraPositionPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x3f, 10);
+        data->cameraTargetPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x3e, 10);
+        data->emitterPaths[0] = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x36, 10);
         break;
     case 2:
-        work->cameraPositionPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x3d, 10);
-        work->cameraTargetPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x3c, 10);
+        data->cameraPositionPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x3d, 10);
+        data->cameraTargetPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x3c, 10);
         break;
     case 3:
-        work->cameraPositionPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x3b, 10);
-        work->cameraTargetPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x3a, 10);
-        work->emitterPaths[1] = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_DEMO, 0x37, 10);
-        GFL_G3DCurveFrameSet(work->emitterPaths[1], FX32_CONST(693));
+        data->cameraPositionPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x3b, 10);
+        data->cameraTargetPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x3a, 10);
+        data->emitterPaths[1] = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_DEMO, 0x37, 10);
+        GFL_G3DCurveFrameSet(data->emitterPaths[1], FX32_CONST(693));
         break;
     }
 }
 
-static void PokemonTrade3D_DeleteIcaStreams(PokemonTrade3DWork *work) {
-    if (work->cameraPositionPath != NULL) {
-        GFL_G3DCurveFree(work->cameraPositionPath);
-        work->cameraPositionPath = NULL;
+static void PokemonTrade3D_DeleteIcaStreams(PokemonTrade3DWork *data) {
+    if (data->cameraPositionPath != NULL) {
+        GFL_G3DCurveFree(data->cameraPositionPath);
+        data->cameraPositionPath = NULL;
     }
-    if (work->cameraTargetPath != NULL) {
-        GFL_G3DCurveFree(work->cameraTargetPath);
-        work->cameraTargetPath = NULL;
+    if (data->cameraTargetPath != NULL) {
+        GFL_G3DCurveFree(data->cameraTargetPath);
+        data->cameraTargetPath = NULL;
     }
-    if (work->emitterPaths[0] != NULL) {
-        GFL_G3DCurveFree(work->emitterPaths[0]);
-        work->emitterPaths[0] = NULL;
+    if (data->emitterPaths[0] != NULL) {
+        GFL_G3DCurveFree(data->emitterPaths[0]);
+        data->emitterPaths[0] = NULL;
     }
-    if (work->emitterPaths[1] != NULL) {
-        GFL_G3DCurveFree(work->emitterPaths[1]);
-        work->emitterPaths[1] = NULL;
+    if (data->emitterPaths[1] != NULL) {
+        GFL_G3DCurveFree(data->emitterPaths[1]);
+        data->emitterPaths[1] = NULL;
     }
 }
 
-void PokemonTrade3D_CreateIcaStreamsEnding(PokemonTrade3DWork *work) {
-    work->cameraPositionPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_2D, 0xb, 10);
-    work->cameraTargetPath = GFL_G3DCurveLoadFileStream(work->heapId, ARCID_POKEMONTRADE_2D, 0xc, 10);
+void PokemonTrade3D_CreateIcaStreamsEnding(PokemonTrade3DWork *data) {
+    data->cameraPositionPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_2D, 0xb, 10);
+    data->cameraTargetPath = GFL_G3DCurveLoadFileStream(data->heapId, ARCID_POKEMONTRADE_2D, 0xc, 10);
 }
 
-void PokemonTrade3D_FreeParticleResources(PokemonTrade3DWork *work) {
-    PokemonTrade3D_DeleteIcaStreams(work);
+void PokemonTrade3D_FreeParticleResources(PokemonTrade3DWork *data) {
+    PokemonTrade3D_DeleteIcaStreams(data);
 }
 
-void PokemonTrade3D_InitParticleSystems(PokemonTrade3DWork *work) {
+void PokemonTrade3D_InitParticleSystems(PokemonTrade3DWork *data) {
     int i;
     BOOL camera;
 
-    Particle_Init(work->heapId);
-    work->resource = NULL;
+    Particle_Init(data->heapId);
+    data->resource = NULL;
     for (i = 0; i < 9; i++) {
-        work->systemWork[i] = GFL_HeapAllocate(work->heapId, PARTICLE_WORK_SIZE, TRUE, "pokemontrade_3d.c", 513);
+        data->systemWork[i] = GFL_HeapAllocate(data->heapId, PARTICLE_WORK_SIZE, TRUE, "pokemontrade_3d.c", 513);
         switch (i) {
         case 0:
         case 1:
@@ -397,126 +397,126 @@ void PokemonTrade3D_InitParticleSystems(PokemonTrade3DWork *work) {
             camera = TRUE;
             break;
         }
-        work->systems[i] = Particle_CreateSystem(work->systemWork[i], PARTICLE_WORK_SIZE, camera, work->heapId);
+        data->systems[i] = Particle_CreateSystem(data->systemWork[i], PARTICLE_WORK_SIZE, camera, data->heapId);
     }
 }
 
 // Reads the particles' resource and gives it to the first four systems, PokemonTrade3D_SetupParticleSystemsHigh to the
 // others
-void PokemonTrade3D_SetupParticleSystemsLow(PokemonTrade3DWork *work) {
+void PokemonTrade3D_SetupParticleSystemsLow(PokemonTrade3DWork *data) {
     int i;
 
-    work->resource = Particle_ReadResource(ARCID_POKEMONTRADE_DEMO, 0x35, HEAPID_TAIL(work->heapId));
+    data->resource = Particle_ReadResource(ARCID_POKEMONTRADE_DEMO, 0x35, HEAPID_TAIL(data->heapId));
     for (i = 0; i < 4; i++) {
         OS_WaitInterrupt(TRUE, OS_IE_V_BLANK);
-        Particle_SetExternalResource(work->systems[i], work->resource, TRUE, GFL_VBlankGetTCBManager());
+        Particle_SetExternalResource(data->systems[i], data->resource, TRUE, GFL_VBlankGetTCBManager());
     }
 }
 
-void PokemonTrade3D_SetupParticleSystemsHigh(PokemonTrade3DWork *work) {
+void PokemonTrade3D_SetupParticleSystemsHigh(PokemonTrade3DWork *data) {
     int i;
 
     for (i = 4; i < 9; i++) {
         OS_WaitInterrupt(TRUE, OS_IE_V_BLANK);
-        Particle_SetExternalResource(work->systems[i], work->resource, TRUE, GFL_VBlankGetTCBManager());
+        Particle_SetExternalResource(data->systems[i], data->resource, TRUE, GFL_VBlankGetTCBManager());
     }
 }
 
-void PokemonTrade3D_ExitParticleManager(PokemonTrade3DWork *work, int count) {
+void PokemonTrade3D_ExitParticleManager(PokemonTrade3DWork *data, int count) {
     int i;
 
     Particle_Free();
-    if (work->resource != NULL) {
-        GFL_HeapFree(work->resource);
-        work->resource = NULL;
+    if (data->resource != NULL) {
+        GFL_HeapFree(data->resource);
+        data->resource = NULL;
     }
     for (i = 0; i < 9; i++) {
-        if (work->systemWork[i] != NULL) {
-            GFL_HeapFree(work->systemWork[i]);
-            work->systemWork[i] = NULL;
+        if (data->systemWork[i] != NULL) {
+            GFL_HeapFree(data->systemWork[i]);
+            data->systemWork[i] = NULL;
         }
     }
 }
 
-void PokemonTrade3D_InitTradeParticleSet(PokemonTrade3DWork *work) {
+void PokemonTrade3D_InitTradeParticleSet(PokemonTrade3DWork *data) {
     int i;
     void *resource;
 
-    Particle_Init(work->heapId);
+    Particle_Init(data->heapId);
     for (i = 0; i < 6; i++) {
-        work->systemWork[i] = GFL_HeapAllocate(work->heapId, PARTICLE_WORK_SIZE, TRUE, "pokemontrade_3d.c", 627);
-        work->systems[i] = Particle_CreateSystem(work->systemWork[i], PARTICLE_WORK_SIZE, FALSE, work->heapId);
+        data->systemWork[i] = GFL_HeapAllocate(data->heapId, PARTICLE_WORK_SIZE, TRUE, "pokemontrade_3d.c", 627);
+        data->systems[i] = Particle_CreateSystem(data->systemWork[i], PARTICLE_WORK_SIZE, FALSE, data->heapId);
     }
-    resource = Particle_ReadResource(ARCID_POKEMONTRADE_2D, 0xa, work->heapId);
+    resource = Particle_ReadResource(ARCID_POKEMONTRADE_2D, 0xa, data->heapId);
     for (i = 0; i < 6; i++) {
-        Particle_SetResource(work->systems[i], resource, TRUE, NULL);
+        Particle_SetResource(data->systems[i], resource, TRUE, NULL);
     }
 }
 
-void PokemonTrade3D_Init3DScene(PokemonTradeWork *wk) {
-    wk->scene = SCENE_NONE;
-    wk->sceneId = -1;
+void PokemonTrade3D_Init3DScene(PokemonTradeWork *work) {
+    work->scene = SCENE_NONE;
+    work->sceneId = -1;
     PokemonTradeSave_Init3DProjection(HEAPID_POKEMON_TRADE);
-    wk->sceneManager = GFL_G3DManagerCreate(20, 20, HEAPID_POKEMON_TRADE);
-    if (wk->sceneCamera == NULL) {
+    work->sceneManager = GFL_G3DManagerCreate(20, 20, HEAPID_POKEMON_TRADE);
+    if (work->sceneCamera == NULL) {
         VecFx32 pos = { 0, 0, 0 };
         VecFx32 target = { 0, 0, 0 };
-        HeapID heapId = wk->heapId;
+        HeapID heapId = work->heapId;
         VecFx32 up = { 0, FX32_ONE, 0 };
 
-        wk->sceneCamera =
+        work->sceneCamera =
             GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)),
                                 FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &pos, &up, &target, heapId);
     }
-    if (wk->sceneId != -1) {
-        sSceneFuncs[wk->sceneId].init(wk);
+    if (work->sceneId != -1) {
+        sSceneFuncs[work->sceneId].init(work);
     }
 }
 
-void PokemonTrade3D_Update3DScene(PokemonTradeWork *wk) {
-    PokemonTrade3D_Draw3DScene(wk);
+void PokemonTrade3D_Update3DScene(PokemonTradeWork *work) {
+    PokemonTrade3D_Draw3DScene(work);
 }
 
-void PokemonTrade3D_Delete3DScene(PokemonTradeWork *wk) {
-    if (wk->sceneCamera != NULL) {
-        GFL_G3DCameraFree(wk->sceneCamera);
+void PokemonTrade3D_Delete3DScene(PokemonTradeWork *work) {
+    if (work->sceneCamera != NULL) {
+        GFL_G3DCameraFree(work->sceneCamera);
     }
-    GFL_G3DManagerFree(wk->sceneManager);
-    if (wk->work3D != NULL) {
-        PokemonTrade3D_ExitParticleManager(wk->work3D, 6);
-        PokemonTrade3D_FreeParticleResources(wk->work3D);
-        GFL_HeapFree(wk->work3D);
-        wk->work3D = NULL;
+    GFL_G3DManagerFree(work->sceneManager);
+    if (work->work3D != NULL) {
+        PokemonTrade3D_ExitParticleManager(work->work3D, 6);
+        PokemonTrade3D_FreeParticleResources(work->work3D);
+        GFL_HeapFree(work->work3D);
+        work->work3D = NULL;
     }
     PokemonTradeSave_Free3DLightSet();
 }
 
-void PokemonTrade3D_UploadCubeTextures(PokemonTradeWork *wk) {
-    PokemonTrade3D_UploadTexturePages(wk, 25);
+void PokemonTrade3D_UploadCubeTextures(PokemonTradeWork *work) {
+    PokemonTrade3D_UploadTexturePages(work, 25);
 }
 
-void PokemonTrade3D_AddUnitAndInit(PokemonTradeWork *wk, int sceneId) {
-    PokemonTrade3D_AddUnit(wk, sceneId);
-    if (wk->sceneId != -1) {
-        sSceneFuncs[wk->sceneId].init(wk);
+void PokemonTrade3D_AddUnitAndInit(PokemonTradeWork *work, int sceneId) {
+    PokemonTrade3D_AddUnit(work, sceneId);
+    if (work->sceneId != -1) {
+        sSceneFuncs[work->sceneId].init(work);
     }
 }
 
-void PokemonTrade3D_RemoveCurrentUnit(PokemonTradeWork *wk) {
-    if (wk->sceneId != -1) {
-        PokemonTrade3D_RemoveUnit(wk);
-        wk->sceneId = -1;
+void PokemonTrade3D_RemoveCurrentUnit(PokemonTradeWork *work) {
+    if (work->sceneId != -1) {
+        PokemonTrade3D_RemoveUnit(work);
+        work->sceneId = -1;
     }
 }
 
-static void PokemonTrade3D_AddUnit(PokemonTradeWork *wk, int sceneId) {
+static void PokemonTrade3D_AddUnit(PokemonTradeWork *work, int sceneId) {
     if (sSceneSetups[sceneId].actorCount != 0) {
-        wk->scene = GFL_G3DManagerNewScene(wk->sceneManager, &sSceneSetups[sceneId]);
+        work->scene = GFL_G3DManagerNewScene(work->sceneManager, &sSceneSetups[sceneId]);
     } else {
-        wk->scene = SCENE_NONE;
+        work->scene = SCENE_NONE;
     }
-    if (wk->scene != SCENE_NONE) {
-        G3DActor *actor = GFL_G3DManagerGetActor(wk->sceneManager, wk->scene);
+    if (work->scene != SCENE_NONE) {
+        G3DActor *actor = GFL_G3DManagerGetActor(work->sceneManager, work->scene);
         int i;
         int count = GFL_G3DActorGetAnimCount(actor);
 
@@ -524,25 +524,25 @@ static void PokemonTrade3D_AddUnit(PokemonTradeWork *wk, int sceneId) {
             GFL_G3DActorBindAnim(actor, i);
         }
     }
-    wk->sceneId = sceneId;
+    work->sceneId = sceneId;
 }
 
-static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *wk) {
-    if (wk->scene != SCENE_NONE) {
-        GFL_G3DManagerDeleteScene(wk->sceneManager, wk->scene);
+static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *work) {
+    if (work->scene != SCENE_NONE) {
+        GFL_G3DManagerDeleteScene(work->sceneManager, work->scene);
     }
-    wk->scene = SCENE_NONE;
+    work->scene = SCENE_NONE;
 }
 
-static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *wk) {
+static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *work) {
     SRTMatrix mtx;
 
-    if (wk->sceneId != -1) {
-        if (sSceneFuncs[wk->sceneId].draw != NULL) {
-            sSceneFuncs[wk->sceneId].draw(wk, &mtx);
+    if (work->sceneId != -1) {
+        if (sSceneFuncs[work->sceneId].draw != NULL) {
+            sSceneFuncs[work->sceneId].draw(work, &mtx);
         }
-        if (wk->scene != SCENE_NONE) {
-            G3DActor *actor = GFL_G3DManagerGetActor(wk->sceneManager, wk->scene);
+        if (work->scene != SCENE_NONE) {
+            G3DActor *actor = GFL_G3DManagerGetActor(work->sceneManager, work->scene);
             int count = GFL_G3DActorGetAnimCount(actor);
             int i;
 
@@ -551,31 +551,31 @@ static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *wk) {
             }
         }
         GFL_G3DSystemReset();
-        GFL_G3DCameraFlush(wk->sceneCamera);
+        GFL_G3DCameraFlush(work->sceneCamera);
         GFL_G3DSystemMtxViewFlush();
-        if (wk->work3D != NULL) {
+        if (work->work3D != NULL) {
             Particle_DrawAll();
             Particle_UpdateAll();
         }
-        if (wk->scene != SCENE_NONE) {
-            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(wk->sceneManager, wk->scene), &mtx);
+        if (work->scene != SCENE_NONE) {
+            GFL_G3DSystemDrawObj(GFL_G3DManagerGetActor(work->sceneManager, work->scene), &mtx);
         }
-        if (wk->work3D != NULL) {
-            if (wk->work3D->cameraPositionPath != NULL) {
-                if (!wk->work3D->cameraPositionDone) {
-                    wk->work3D->cameraPositionDone =
-                        GFL_G3DCurveFrameStepLoop(wk->work3D->cameraPositionPath, sCubeParams.step);
+        if (work->work3D != NULL) {
+            if (work->work3D->cameraPositionPath != NULL) {
+                if (!work->work3D->cameraPositionDone) {
+                    work->work3D->cameraPositionDone =
+                        GFL_G3DCurveFrameStepLoop(work->work3D->cameraPositionPath, sCubeParams.step);
                 }
-                if (!wk->work3D->cameraTargetDone) {
-                    wk->work3D->cameraTargetDone =
-                        GFL_G3DCurveFrameStepLoop(wk->work3D->cameraTargetPath, sCubeParams.step);
+                if (!work->work3D->cameraTargetDone) {
+                    work->work3D->cameraTargetDone =
+                        GFL_G3DCurveFrameStepLoop(work->work3D->cameraTargetPath, sCubeParams.step);
                 }
             }
-            if (wk->work3D->emitterPaths[1] != NULL) {
-                GFL_G3DCurveFrameStepLoop(wk->work3D->emitterPaths[1], sCubeParams.step);
+            if (work->work3D->emitterPaths[1] != NULL) {
+                GFL_G3DCurveFrameStepLoop(work->work3D->emitterPaths[1], sCubeParams.step);
             }
-            if (wk->work3D->emitterPaths[0] != NULL) {
-                GFL_G3DCurveFrameStepLoop(wk->work3D->emitterPaths[0], sCubeParams.step);
+            if (work->work3D->emitterPaths[0] != NULL) {
+                GFL_G3DCurveFrameStepLoop(work->work3D->emitterPaths[0], sCubeParams.step);
             }
         }
     }
@@ -629,14 +629,15 @@ static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE 
     MultiCellSprite_SetPositionOffset(multiCellSprite, &offset);
 }
 
-void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm, BOOL mirror) {
+void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *work, int side, BOOL front, PartyPkm *pkm,
+                                              BOOL mirror) {
     VecFx32 scale = { FX32_CONST(16), FX32_CONST(16), FX32_ONE };
     fx32 x[4] = { FX32_CONST(-55), FX32_CONST(55), FX32_CONST(-55), FX32_CONST(55) };
 
     if (mirror) {
         u16 species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
         u16 form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-        PersonalData *personal = PML_PersonalLoad(species, form, wk->heapId);
+        PersonalData *personal = PML_PersonalLoad(species, form, work->heapId);
         // The species' flag that its sprite is never mirrored
         u32 noMirror = PML_PersonalGetParam(personal, PERSONAL_NO_FLIP);
 
@@ -645,44 +646,44 @@ void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *wk, int side, BO
             scale.x = -scale.x;
         }
     }
-    if (wk->type == TRADE_TYPE_WIFICLUB) {
+    if (work->type == TRADE_TYPE_WIFICLUB) {
         DWCRap_SetMic(TRUE);
     }
     if (front) {
-        wk->multiCellSprite[side] =
-            MultiCellSpriteSystem_AddPartyPkm(wk->multiCellSpriteSystem, pkm, 0, x[side], FX32_CONST(-28), 0);
+        work->multiCellSprite[side] =
+            MultiCellSpriteSystem_AddPartyPkm(work->multiCellSpriteSystem, pkm, 0, x[side], FX32_CONST(-28), 0);
     } else {
-        wk->multiCellSprite[side] =
-            MultiCellSpriteSystem_AddPartyPkm(wk->multiCellSpriteSystem, pkm, 1, x[side], FX32_CONST(-28), 0);
+        work->multiCellSprite[side] =
+            MultiCellSpriteSystem_AddPartyPkm(work->multiCellSpriteSystem, pkm, 1, x[side], FX32_CONST(-28), 0);
     }
-    if (wk->type == TRADE_TYPE_WIFICLUB) {
+    if (work->type == TRADE_TYPE_WIFICLUB) {
         DWCRap_SetMic(FALSE);
     }
-    MultiCellSprite_SetLoopAnimation(wk->multiCellSprite[side]);
-    MultiCellSprite_SetScale(wk->multiCellSprite[side], &scale);
-    MultiCellSprite_SetNoShadow(wk->multiCellSprite[side], 1);
-    PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(wk->multiCellSprite[side], &scale, front, pkm);
+    MultiCellSprite_SetLoopAnimation(work->multiCellSprite[side]);
+    MultiCellSprite_SetScale(work->multiCellSprite[side], &scale);
+    MultiCellSprite_SetNoShadow(work->multiCellSprite[side], 1);
+    PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(work->multiCellSprite[side], &scale, front, pkm);
 }
 
-void PokemonTrade3D_AddPokemonMultiCellSpriteFlipped(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm,
+void PokemonTrade3D_AddPokemonMultiCellSpriteFlipped(PokemonTradeWork *work, int side, BOOL front, PartyPkm *pkm,
                                                      BOOL mirror, BOOL alwaysFront) {
     if (alwaysFront && !front) {
         front = TRUE;
         mirror = FALSE;
     }
-    PokemonTrade3D_AddPokemonMultiCellSprite(wk, side, front, pkm, mirror);
+    PokemonTrade3D_AddPokemonMultiCellSprite(work, side, front, pkm, mirror);
 }
 
-void PokemonTrade3D_AddPokemonMultiCellSpritePlain(PokemonTradeWork *wk, int side, BOOL front, PartyPkm *pkm,
+void PokemonTrade3D_AddPokemonMultiCellSpritePlain(PokemonTradeWork *work, int side, BOOL front, PartyPkm *pkm,
                                                    BOOL mirror) {
-    PokemonTrade3D_AddPokemonMultiCellSprite(wk, side, front, pkm, mirror);
+    PokemonTrade3D_AddPokemonMultiCellSprite(work, side, front, pkm, mirror);
 }
 
-void PokemonTrade3D_DeleteMultiCellSpriteSlot(PokemonTradeWork *wk, int side) {
-    if (wk->multiCellSprite[side] != NULL) {
-        MultiCellSprite_Hide(wk->multiCellSprite[side]);
-        MultiCellSpriteSystem_Remove(wk->multiCellSpriteSystem, wk->multiCellSprite[side]);
-        wk->multiCellSprite[side] = NULL;
+void PokemonTrade3D_DeleteMultiCellSpriteSlot(PokemonTradeWork *work, int side) {
+    if (work->multiCellSprite[side] != NULL) {
+        MultiCellSprite_Hide(work->multiCellSprite[side]);
+        MultiCellSpriteSystem_Remove(work->multiCellSpriteSystem, work->multiCellSprite[side]);
+        work->multiCellSprite[side] = NULL;
     }
 }
 
@@ -736,25 +737,25 @@ static void PokemonTrade3D_FillTextureHeader(u16 *tex, const u8 *party, int unus
 }
 
 // Draws the textures of the partner's party and boxes' cubes and loads their palette
-static void PokemonTrade3D_UploadTexturePages(PokemonTradeWork *wk, int count) {
+static void PokemonTrade3D_UploadTexturePages(PokemonTradeWork *work, int count) {
     u16 *tex;
     int i;
 
     GX_BeginLoadTex();
-    tex = GFL_HeapAllocate(wk->heapId, CUBE_TEX_SIZE, TRUE, "pokemontrade_3d.c", 1296);
+    tex = GFL_HeapAllocate(work->heapId, CUBE_TEX_SIZE, TRUE, "pokemontrade_3d.c", 1296);
     for (i = 0; i < count; i++) {
         MI_CpuFill8(tex, 0, CUBE_TEX_SIZE);
         if (i == 0) {
-            PokemonTrade3D_FillTextureHeader(tex, wk->boxColors[1].party, 2);
+            PokemonTrade3D_FillTextureHeader(tex, work->boxColors[1].party, 2);
         } else {
-            PokemonTrade3D_FillTexturePage(tex, wk->boxColors[1].boxes, i - 1, 2);
+            PokemonTrade3D_FillTexturePage(tex, work->boxColors[1].boxes, i - 1, 2);
         }
         DC_FlushRange(tex, CUBE_TEX_SIZE);
         GX_LoadTex(tex, i * CUBE_TEX_SIZE + CUBE_TEX_ADDR, CUBE_TEX_SIZE);
     }
     GFL_HeapFree(tex);
     GX_EndLoadTex();
-    PokemonTrade3D_LoadTexturePalette(wk);
+    PokemonTrade3D_LoadTexturePalette(work);
 }
 
 static void PokemonTrade3D_SetToonEdgeColors(BOOL vtxColor, BOOL shininess) {
@@ -801,7 +802,7 @@ static void PokemonTrade3D_DrawCubeFace(fx32 distance, int index, u16 angle, u16
 
 // Draws the ring of cubes, the party's and one per box, turned so that the one the strip is scrolled to faces the
 // camera
-static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *wk) {
+static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *work) {
     int boxCount;
     int i;
     int count;
@@ -815,10 +816,10 @@ static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *wk) {
     G3i_LookAt_(&sCameraPos, &sCameraUp, &sCameraTarget, TRUE, NULL);
     G3_LightVector(GX_LIGHTID_0, FX16_CONST(0.577), -FX16_CONST(0.577), -FX16_CONST(0.577));
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
-    boxCount = PokemonTrade_GetStoredBoxIndex(wk);
+    boxCount = PokemonTrade_GetStoredBoxIndex(work);
     count = boxCount + 1;
     width = count * 160;
-    scroll = wk->partnerScrollX;
+    scroll = work->partnerScrollX;
     if (scroll < 96) {
         if (scroll < 48) {
             x = scroll * 112 / 48;
@@ -847,10 +848,10 @@ static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *wk) {
 }
 
 // Loads the palette of the box slots' colours, its first colour a dark grey, and keeps a copy
-static void PokemonTrade3D_LoadTexturePalette(PokemonTradeWork *wk) {
+static void PokemonTrade3D_LoadTexturePalette(PokemonTradeWork *work) {
     NNSG2dPaletteData *palette;
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(0x75, wk->heapId);
-    void *file = GFL_G2DIOReadNCLRArc(arc, 0x48, &palette, wk->heapId);
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(0x75, work->heapId);
+    void *file = GFL_G2DIOReadNCLRArc(arc, 0x48, &palette, work->heapId);
     u16 *colors = palette->pRawData;
 
     DC_FlushRange(&colors[16], 16 * sizeof(GXRgb));
@@ -860,30 +861,30 @@ static void PokemonTrade3D_LoadTexturePalette(PokemonTradeWork *wk) {
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt(&colors[16], CUBE_PLTT_ADDR, 16 * sizeof(GXRgb));
     GX_EndLoadTexPltt();
-    MI_CpuCopy8(&colors[16], wk->boxPalette, sizeof(wk->boxPalette));
+    MI_CpuCopy8(&colors[16], work->boxPalette, sizeof(work->boxPalette));
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
 }
 
 // Loads the box slots' palette a step darker
-void PokemonTrade3D_FadeTexturePalette(PokemonTradeWork *wk) {
+void PokemonTrade3D_FadeTexturePalette(PokemonTradeWork *work) {
     int i;
     int j;
 
     for (i = 0; i < 16; i++) {
-        wk->boxPaletteDim[i] = 0;
+        work->boxPaletteDim[i] = 0;
         for (j = 0; j < 3; j++) {
             // The order of these declarations sets the locals' registers
             int c;
             int shift = j * 5;
-            c = (wk->boxPalette[i] >> shift) & 0x1f;
+            c = (work->boxPalette[i] >> shift) & 0x1f;
             if (c != 0) {
                 c--;
             }
-            wk->boxPaletteDim[i] |= (c & 0x1f) << shift;
+            work->boxPaletteDim[i] |= (c & 0x1f) << shift;
         }
     }
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(wk->boxPaletteDim, CUBE_PLTT_ADDR, sizeof(wk->boxPaletteDim));
+    GX_LoadTexPltt(work->boxPaletteDim, CUBE_PLTT_ADDR, sizeof(work->boxPaletteDim));
     GX_EndLoadTexPltt();
 }

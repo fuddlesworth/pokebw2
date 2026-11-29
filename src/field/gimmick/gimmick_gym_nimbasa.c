@@ -254,7 +254,7 @@ typedef struct {
 } BurstArea;
 
 static GymElecSave *GymElec_GetSave(Field *field);
-static void GymElec_ApplyProgress(GymElecWork *wk, GymElecSave *save, Field *field);
+static void GymElec_ApplyProgress(GymElecWork *work, GymElecSave *save, Field *field);
 static GymElecScene *GymElecScene_Create(FieldExpObjSystem *expObj, HeapID heapId);
 static void GymElecScene_Delete(GymElecScene *scene);
 static void GymElecScene_Update(GymElecScene *scene);
@@ -422,60 +422,60 @@ static const s8 sBurstSizes[] = { 3, 2, 1, 3, 2, 3, 1, 3, 2 };
 
 void GymElec_Init(Field *field) {
     HeapID heapId = Field_GetHeapID(field);
-    GymElecWork *wk = Field_AllocGimmickWorkBlock(field, GIMMICK_ID, heapId, sizeof(GymElecWork));
+    GymElecWork *work = Field_AllocGimmickWorkBlock(field, GIMMICK_ID, heapId, sizeof(GymElecWork));
 
-    wk->save = GymElec_GetSave(field);
-    wk->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
-    wk->scene = GymElecScene_Create(Field_GetExpObjSystem(field), heapId);
-    wk->fog =
+    work->save = GymElec_GetSave(field);
+    work->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(Field_GetGameSystem(field)));
+    work->scene = GymElecScene_Create(Field_GetExpObjSystem(field), heapId);
+    work->fog =
         GymElecFog_Create(Field_GetFog(field), Field_GetCameraSystem(field), sFogStages, NELEMS(sFogStages), 0, heapId);
-    wk->followers = GymElecFollowers_Create(Field_GetActorSystem(field), wk->scene, heapId);
-    wk->stageObjects = GymElecStageObjects_Create(wk->scene, heapId);
-    wk->models = GymElecModels_Create(wk->scene, heapId);
-    wk->effects = GymElecEffects_Create(wk->scene, Field_GetPlayer(field), heapId);
-    GymElec_ApplyProgress(wk, wk->save, field);
+    work->followers = GymElecFollowers_Create(Field_GetActorSystem(field), work->scene, heapId);
+    work->stageObjects = GymElecStageObjects_Create(work->scene, heapId);
+    work->models = GymElecModels_Create(work->scene, heapId);
+    work->effects = GymElecEffects_Create(work->scene, Field_GetPlayer(field), heapId);
+    GymElec_ApplyProgress(work, work->save, field);
 }
 
 void GymElec_End(Field *field) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
-    InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(wk->switchSystem);
-    GymElecEffects_Delete(wk->effects);
-    GymElecModels_Delete(wk->models);
-    GymElecStageObjects_Delete(wk->stageObjects);
-    GymElecFollowers_Delete(wk->followers);
-    GymElecFog_Delete(wk->fog);
-    GymElecScene_Delete(wk->scene);
+    InteractiveSoundSwitchSystem_ResetMuteStateChangeRequests(work->switchSystem);
+    GymElecEffects_Delete(work->effects);
+    GymElecModels_Delete(work->models);
+    GymElecStageObjects_Delete(work->stageObjects);
+    GymElecFollowers_Delete(work->followers);
+    GymElecFog_Delete(work->fog);
+    GymElecScene_Delete(work->scene);
     Field_DeleteGimmickWorkBlock(field, GIMMICK_ID);
 }
 
 void GymElec_Update(Field *field) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
-    GymElecFog_Update(wk->fog);
-    GymElecFollowers_Update(wk->followers);
-    GymElecStageObjects_Update(wk->stageObjects);
-    GymElecModels_Update(wk->models);
-    GymElecEffects_Update(wk->effects);
-    GymElecScene_Update(wk->scene);
+    GymElecFog_Update(work->fog);
+    GymElecFollowers_Update(work->followers);
+    GymElecStageObjects_Update(work->stageObjects);
+    GymElecModels_Update(work->models);
+    GymElecEffects_Update(work->effects);
+    GymElecScene_Update(work->scene);
 }
 
 // Saves the gym's progress, and returns the event that shows the step to it, if any
 GameEvent *GymElec_SetProgress(GameSystem *gsys, u8 progress) {
     Field *field = GSYS_GetField(gsys);
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
     FieldPlayer *player = Field_GetPlayer(field);
 
-    GymElecSave_SetProgress(wk->save, progress);
+    GymElecSave_SetProgress(work->save, progress);
     switch (progress) {
     case PROGRESS_START:
         return NULL;
     case PROGRESS_STAGE_1:
-        return GymElec_CreateProgressEvent(gsys, wk->fog, wk->stageObjects, wk->effects, TRANSITION_STAGE_1);
+        return GymElec_CreateProgressEvent(gsys, work->fog, work->stageObjects, work->effects, TRANSITION_STAGE_1);
     case PROGRESS_STAGE_2:
-        return GymElec_CreateProgressEvent(gsys, wk->fog, wk->stageObjects, wk->effects, TRANSITION_STAGE_2);
+        return GymElec_CreateProgressEvent(gsys, work->fog, work->stageObjects, work->effects, TRANSITION_STAGE_2);
     case PROGRESS_FOG_CLEARED:
-        return GymElec_CreateProgressEvent(gsys, wk->fog, wk->stageObjects, wk->effects, TRANSITION_FOG_CLEARED);
+        return GymElec_CreateProgressEvent(gsys, work->fog, work->stageObjects, work->effects, TRANSITION_FOG_CLEARED);
     case PROGRESS_COMPLETE:
         return NULL;
     }
@@ -483,57 +483,57 @@ GameEvent *GymElec_SetProgress(GameSystem *gsys, u8 progress) {
 }
 
 void GymElec_SetFollower(Field *field, BOOL attach, u16 actorId, u32 index) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
     if (attach) {
         GFL_SoundSEPlay(SEQ_SE_GYM_E03);
-        GymElecFollowers_Attach(wk->followers, actorId, index);
+        GymElecFollowers_Attach(work->followers, actorId, index);
     } else {
-        GymElecFollowers_Detach(wk->followers, actorId, index);
+        GymElecFollowers_Detach(work->followers, actorId, index);
     }
 }
 
 void GymElec_SetEffectsMode(Field *field, u32 mode) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
-    GymElecEffects_SetMode(wk->effects, mode);
+    GymElecEffects_SetMode(work->effects, mode);
 }
 
 // Shows the first model, or the one for the player's gender
 void GymElec_ShowModel(Field *field, u32 mode) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
     switch (mode) {
     case MODEL_SHOW_FIRST:
-        GymElecModels_Show(wk->models, 0);
+        GymElecModels_Show(work->models, 0);
         break;
     case MODEL_SHOW_BY_GENDER:
         if (FieldPlayer_GetSex(Field_GetPlayer(field)) == GENDER_MALE) {
-            GymElecModels_Show(wk->models, 1);
+            GymElecModels_Show(work->models, 1);
         } else {
-            GymElecModels_Show(wk->models, 2);
+            GymElecModels_Show(work->models, 2);
         }
         break;
     }
 }
 
 void GymElec_ShowStageObject5(Field *field, u32 mode) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
     switch (mode) {
     case STAGE_OBJECT_5_FADE_IN:
-        GymElecStageObjects_FadeIn(wk->stageObjects, 5, 60);
+        GymElecStageObjects_FadeIn(work->stageObjects, 5, 60);
         break;
     case STAGE_OBJECT_5_PLAY:
-        GymElecStageObjects_Play(wk->stageObjects, 5);
+        GymElecStageObjects_Play(work->stageObjects, 5);
         break;
     }
 }
 
 void GymElec_ReapplyProgress(Field *field) {
-    GymElecWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
+    GymElecWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
 
-    GymElec_ApplyProgress(wk, wk->save, field);
+    GymElec_ApplyProgress(work, work->save, field);
 }
 
 void GymElec_SetBrightness(Field *field, s32 brightness) {
@@ -545,48 +545,48 @@ static GymElecSave *GymElec_GetSave(Field *field) {
                                     GIMMICK_STATE_ID);
 }
 
-static void GymElec_ApplyProgress(GymElecWork *wk, GymElecSave *save, Field *field) {
+static void GymElec_ApplyProgress(GymElecWork *work, GymElecSave *save, Field *field) {
     switch (GymElecSave_GetProgress(save)) {
     case PROGRESS_START:
-        GymElecFog_SetEnabled(wk->fog, TRUE);
-        GymElecFog_SetStage(wk->fog, 0);
-        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 1, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
-        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 2, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
+        GymElecFog_SetEnabled(work->fog, TRUE);
+        GymElecFog_SetStage(work->fog, 0);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(work->switchSystem, 1, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(work->switchSystem, 2, FALSE, SEQ_BGM_ERECTRIC_GYM_01);
         break;
     case PROGRESS_STAGE_1:
-        GymElecFog_SetEnabled(wk->fog, TRUE);
-        GymElecFog_SetStage(wk->fog, 1);
-        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 0);
-        GymElecStageObjects_Play(wk->stageObjects, 3);
+        GymElecFog_SetEnabled(work->fog, TRUE);
+        GymElecFog_SetStage(work->fog, 1);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(work->switchSystem, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 0);
+        GymElecStageObjects_Play(work->stageObjects, 3);
         break;
     case PROGRESS_STAGE_2:
-        GymElecFog_SetEnabled(wk->fog, TRUE);
-        GymElecFog_SetStage(wk->fog, 2);
-        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
-        InteractiveSoundSwitch_RequestSwitchMuteStateChange(wk->switchSystem, 2, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 0);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 1);
-        GymElecStageObjects_Play(wk->stageObjects, 3);
-        GymElecStageObjects_Play(wk->stageObjects, 4);
+        GymElecFog_SetEnabled(work->fog, TRUE);
+        GymElecFog_SetStage(work->fog, 2);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(work->switchSystem, 1, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
+        InteractiveSoundSwitch_RequestSwitchMuteStateChange(work->switchSystem, 2, TRUE, SEQ_BGM_ERECTRIC_GYM_01);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 0);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 1);
+        GymElecStageObjects_Play(work->stageObjects, 3);
+        GymElecStageObjects_Play(work->stageObjects, 4);
         break;
     case PROGRESS_FOG_CLEARED:
-        GymElecFog_SetEnabled(wk->fog, FALSE);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 0);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 1);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 2);
-        GymElecStageObjects_Play(wk->stageObjects, 3);
-        GymElecStageObjects_Play(wk->stageObjects, 4);
-        GymElecModels_Show(wk->models, 0);
+        GymElecFog_SetEnabled(work->fog, FALSE);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 0);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 1);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 2);
+        GymElecStageObjects_Play(work->stageObjects, 3);
+        GymElecStageObjects_Play(work->stageObjects, 4);
+        GymElecModels_Show(work->models, 0);
         break;
     case PROGRESS_COMPLETE:
-        GymElecFog_SetEnabled(wk->fog, FALSE);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 0);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 1);
-        GymElecStageObjects_ShowEnd(wk->stageObjects, 2);
-        GymElecStageObjects_Play(wk->stageObjects, 3);
-        GymElecStageObjects_Play(wk->stageObjects, 4);
-        GymElecStageObjects_Play(wk->stageObjects, 5);
+        GymElecFog_SetEnabled(work->fog, FALSE);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 0);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 1);
+        GymElecStageObjects_ShowEnd(work->stageObjects, 2);
+        GymElecStageObjects_Play(work->stageObjects, 3);
+        GymElecStageObjects_Play(work->stageObjects, 4);
+        GymElecStageObjects_Play(work->stageObjects, 5);
         GymElec_ShowModel(field, MODEL_SHOW_BY_GENDER);
         break;
     }
@@ -1231,56 +1231,56 @@ static BOOL GymElecBurst_IsActive(Burst *burst) {
 static GameEvent *GymElec_CreateProgressEvent(GameSystem *gsys, GymElecFog *fog, GymElecStageObjects *stageObjects,
                                               GymElecEffects *effects, u32 progress) {
     GameEvent *event = GameEvent_Create(gsys, NULL, GymElec_ProgressEvent, sizeof(ProgressEventWork));
-    ProgressEventWork *work = GameEvent_GetData(event);
+    ProgressEventWork *data = GameEvent_GetData(event);
 
-    work->fog = fog;
-    work->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(gsys));
-    work->progress = progress;
-    work->gsys = gsys;
-    work->stageObjects = stageObjects;
-    work->effects = effects;
+    data->fog = fog;
+    data->switchSystem = InteractiveSound_GetSwitchSystem(GameSystem_GetInteractiveSound(gsys));
+    data->progress = progress;
+    data->gsys = gsys;
+    data->stageObjects = stageObjects;
+    data->effects = effects;
     return event;
 }
 
 // Fades the fog out and unmutes the next switch of the music, then moves the fog to the next stage
 static GameEventReturnCode GymElec_ProgressEvent(GameEvent *event, u32 *state, void *data) {
-    ProgressEventWork *work = data;
+    ProgressEventWork *arg = data;
 
     switch (*state) {
     case PROGRESS_EVENT_START:
-        switch (work->progress) {
+        switch (arg->progress) {
         case TRANSITION_STAGE_1:
-            InteractiveSoundSwitchSystem_RequestSwitchFadeIn(work->switchSystem, 1);
-            GymElecStageObjects_FadeIn(work->stageObjects, 3, 60);
+            InteractiveSoundSwitchSystem_RequestSwitchFadeIn(arg->switchSystem, 1);
+            GymElecStageObjects_FadeIn(arg->stageObjects, 3, 60);
             break;
         case TRANSITION_STAGE_2:
-            InteractiveSoundSwitchSystem_RequestSwitchFadeIn(work->switchSystem, 2);
-            GymElecStageObjects_FadeIn(work->stageObjects, 4, 60);
+            InteractiveSoundSwitchSystem_RequestSwitchFadeIn(arg->switchSystem, 2);
+            GymElecStageObjects_FadeIn(arg->stageObjects, 4, 60);
             break;
         case TRANSITION_FOG_CLEARED:
             break;
         }
-        GymElecFog_StartFade(work->fog, 60);
+        GymElecFog_StartFade(arg->fog, 60);
         (*state)++;
         break;
     case PROGRESS_EVENT_WAIT_FADE:
-        if (GymElecFog_IsFadeDone(work->fog)) {
+        if (GymElecFog_IsFadeDone(arg->fog)) {
             (*state)++;
         }
         break;
     case PROGRESS_EVENT_APPLY:
-        switch (work->progress) {
+        switch (arg->progress) {
         case TRANSITION_STAGE_1:
-            GymElecStageObjects_Play(work->stageObjects, 0);
-            GymElecFog_SetStage(work->fog, 1);
+            GymElecStageObjects_Play(arg->stageObjects, 0);
+            GymElecFog_SetStage(arg->fog, 1);
             break;
         case TRANSITION_STAGE_2:
-            GymElecStageObjects_Play(work->stageObjects, 1);
-            GymElecFog_SetStage(work->fog, 2);
+            GymElecStageObjects_Play(arg->stageObjects, 1);
+            GymElecFog_SetStage(arg->fog, 2);
             break;
         case TRANSITION_FOG_CLEARED:
-            GymElecStageObjects_Play(work->stageObjects, 2);
-            GymElecFog_SetEnabled(work->fog, FALSE);
+            GymElecStageObjects_Play(arg->stageObjects, 2);
+            GymElecFog_SetEnabled(arg->fog, FALSE);
             break;
         }
         (*state)++;

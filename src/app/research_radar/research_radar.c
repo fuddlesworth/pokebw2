@@ -40,25 +40,25 @@ typedef struct {
 static BOOL ResearchRadar_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL ResearchRadar_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL ResearchRadar_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void ResearchRadar_UpdateComm(ResearchRadarWork *wk);
-static void ResearchRadar_ChangeSequence(ResearchRadarWork *wk, u32 *state, u32 next);
-static void ResearchRadar_EndSequence(ResearchRadarWork *wk, u32 *state);
-static void ResearchRadar_StartSequence(ResearchRadarWork *wk, u32 *state, u32 next);
-static u32 ResearchRadar_SequenceInit(ResearchRadarWork *wk);
-static u32 ResearchRadar_SequenceTop(ResearchRadarWork *wk);
-static u32 ResearchRadar_SequenceList(ResearchRadarWork *wk);
-static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *wk);
-static u32 ResearchRadar_GetFrames(ResearchRadarWork *wk);
-static void ResearchRadar_CountFrame(ResearchRadarWork *wk);
-static void ResearchRadar_InitWork(ResearchRadarWork *wk, GameSystem *gsys);
-static void ResearchRadar_CreateCommon(ResearchRadarWork *wk);
-static void ResearchRadar_DeleteCommon(ResearchRadarWork *wk);
-static void ResearchRadar_CreateRecovery(ResearchRadarWork *wk);
-static void ResearchRadar_DeleteRecovery(ResearchRadarWork *wk);
+static void ResearchRadar_UpdateComm(ResearchRadarWork *work);
+static void ResearchRadar_ChangeSequence(ResearchRadarWork *work, u32 *state, u32 next);
+static void ResearchRadar_EndSequence(ResearchRadarWork *work, u32 *state);
+static void ResearchRadar_StartSequence(ResearchRadarWork *work, u32 *state, u32 next);
+static u32 ResearchRadar_SequenceInit(ResearchRadarWork *work);
+static u32 ResearchRadar_SequenceTop(ResearchRadarWork *work);
+static u32 ResearchRadar_SequenceList(ResearchRadarWork *work);
+static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *work);
+static u32 ResearchRadar_GetFrames(ResearchRadarWork *work);
+static void ResearchRadar_CountFrame(ResearchRadarWork *work);
+static void ResearchRadar_InitWork(ResearchRadarWork *work, GameSystem *gsys);
+static void ResearchRadar_CreateCommon(ResearchRadarWork *work);
+static void ResearchRadar_DeleteCommon(ResearchRadarWork *work);
+static void ResearchRadar_CreateRecovery(ResearchRadarWork *work);
+static void ResearchRadar_DeleteRecovery(ResearchRadarWork *work);
 static void ResearchRadar_InitBG(HeapID heapId);
 static void ResearchRadar_ExitBG(void);
 static void ResearchRadar_LoadSubBG(HeapID heapId);
-static void ResearchRadar_AnimateSubBG(ResearchRadarWork *wk);
+static void ResearchRadar_AnimateSubBG(ResearchRadarWork *work);
 static void ResearchRadar_LoadMainBG(HeapID heapId);
 
 static const BGSystemLCDConfig sRadarLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
@@ -118,8 +118,8 @@ enum {
     INIT_STEP_SETUP,
 };
 
-static BOOL ResearchRadar_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    ResearchRadarWork *wk = work;
+static BOOL ResearchRadar_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    ResearchRadarWork *work = data;
     GameSystem **gsys = param;
 
     switch (*state) {
@@ -128,99 +128,99 @@ static BOOL ResearchRadar_Init(GameProc *proc, u32 *state, void *param, void *wo
         (*state)++;
         break;
     case INIT_STEP_SETUP:
-        ResearchRadar_InitWork(wk, *gsys);
+        ResearchRadar_InitWork(work, *gsys);
         GFL_BGSystemSetVRAMBanks(&sRadarVRAMConfig);
         GFL_BGSystemSetDisplayLayout(0);
-        ResearchRadar_InitBG(wk->heapId);
-        ResearchRadar_LoadMainBG(wk->heapId);
-        ResearchRadar_LoadSubBG(wk->heapId);
-        ResearchRadar_CreateCommon(wk);
-        ResearchRadar_CreateRecovery(wk);
+        ResearchRadar_InitBG(work->heapId);
+        ResearchRadar_LoadMainBG(work->heapId);
+        ResearchRadar_LoadSubBG(work->heapId);
+        ResearchRadar_CreateCommon(work);
+        ResearchRadar_CreateRecovery(work);
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL ResearchRadar_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    ResearchRadarWork *wk = work;
+static BOOL ResearchRadar_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    ResearchRadarWork *work = data;
 
-    ResearchRadar_DeleteRecovery(wk);
-    ResearchRadar_DeleteCommon(wk);
+    ResearchRadar_DeleteRecovery(work);
+    ResearchRadar_DeleteCommon(work);
     ResearchRadar_ExitBG();
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
-static BOOL ResearchRadar_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    ResearchRadarWork *wk = work;
+static BOOL ResearchRadar_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    ResearchRadarWork *work = data;
     u32 next;
 
-    ResearchRadar_UpdateComm(wk);
-    if (GSYS_IsLowBatteryCGearOff(wk->gsys)) {
-        ResearchCommon_SetForceExit(wk->common);
+    ResearchRadar_UpdateComm(work);
+    if (GSYS_IsLowBatteryCGearOff(work->gsys)) {
+        ResearchCommon_SetForceExit(work->common);
     }
 
     switch (*state) {
     case RESEARCH_SEQUENCE_INIT:
-        next = ResearchRadar_SequenceInit(wk);
+        next = ResearchRadar_SequenceInit(work);
         break;
     case RESEARCH_SEQUENCE_TOP:
-        next = ResearchRadar_SequenceTop(wk);
+        next = ResearchRadar_SequenceTop(work);
         break;
     case RESEARCH_SEQUENCE_LIST:
-        next = ResearchRadar_SequenceList(wk);
+        next = ResearchRadar_SequenceList(work);
         break;
     case RESEARCH_SEQUENCE_GRAPH:
-        next = ResearchRadar_SequenceGraph(wk);
+        next = ResearchRadar_SequenceGraph(work);
         break;
     case RESEARCH_SEQUENCE_END:
         return TRUE;
     }
 
-    ResearchRadar_AnimateSubBG(wk);
-    ResearchRadar_CountFrame(wk);
+    ResearchRadar_AnimateSubBG(work);
+    ResearchRadar_CountFrame(work);
     if (*state != next) {
-        ResearchRadar_ChangeSequence(wk, state, next);
+        ResearchRadar_ChangeSequence(work, state, next);
     }
     return FALSE;
 }
 
-static void ResearchRadar_UpdateComm(ResearchRadarWork *wk) {
-    WirelessScanDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(wk->gsys)));
-    if (GSYS_TryBootGameComm(wk->gsys)) {
-        GFL_NetSetIconScreen(TRUE, wk->heapId);
+static void ResearchRadar_UpdateComm(ResearchRadarWork *work) {
+    WirelessScanDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(work->gsys)));
+    if (GSYS_TryBootGameComm(work->gsys)) {
+        GFL_NetSetIconScreen(TRUE, work->heapId);
     }
 }
 
-static void ResearchRadar_ChangeSequence(ResearchRadarWork *wk, u32 *state, u32 next) {
-    ResearchRadar_EndSequence(wk, state);
-    ResearchRadar_StartSequence(wk, state, next);
+static void ResearchRadar_ChangeSequence(ResearchRadarWork *work, u32 *state, u32 next) {
+    ResearchRadar_EndSequence(work, state);
+    ResearchRadar_StartSequence(work, state, next);
 
     switch (*state) {
     case RESEARCH_SEQUENCE_TOP:
-        ResearchCommon_SetSequence(wk->common, RESEARCH_SEQUENCE_TOP);
+        ResearchCommon_SetSequence(work->common, RESEARCH_SEQUENCE_TOP);
         break;
     case RESEARCH_SEQUENCE_LIST:
-        ResearchCommon_SetSequence(wk->common, RESEARCH_SEQUENCE_LIST);
+        ResearchCommon_SetSequence(work->common, RESEARCH_SEQUENCE_LIST);
         break;
     case RESEARCH_SEQUENCE_GRAPH:
-        ResearchCommon_SetSequence(wk->common, RESEARCH_SEQUENCE_GRAPH);
+        ResearchCommon_SetSequence(work->common, RESEARCH_SEQUENCE_GRAPH);
         break;
     }
 }
 
-static void ResearchRadar_EndSequence(ResearchRadarWork *wk, u32 *state) {
+static void ResearchRadar_EndSequence(ResearchRadarWork *work, u32 *state) {
     switch (*state) {
     case RESEARCH_SEQUENCE_INIT:
         break;
     case RESEARCH_SEQUENCE_TOP:
-        ResearchTop_Delete(wk->top);
+        ResearchTop_Delete(work->top);
         break;
     case RESEARCH_SEQUENCE_LIST:
-        ResearchList_Delete(wk->list);
+        ResearchList_Delete(work->list);
         break;
     case RESEARCH_SEQUENCE_GRAPH:
-        ResearchGraph_Delete(wk->graph);
+        ResearchGraph_Delete(work->graph);
         break;
     case RESEARCH_SEQUENCE_END:
         break;
@@ -230,31 +230,31 @@ static void ResearchRadar_EndSequence(ResearchRadarWork *wk, u32 *state) {
     case RESEARCH_SEQUENCE_INIT:
         break;
     case RESEARCH_SEQUENCE_TOP:
-        wk->top = NULL;
+        work->top = NULL;
         break;
     case RESEARCH_SEQUENCE_LIST:
-        wk->list = NULL;
+        work->list = NULL;
         break;
     case RESEARCH_SEQUENCE_GRAPH:
-        wk->graph = NULL;
+        work->graph = NULL;
         break;
     case RESEARCH_SEQUENCE_END:
         break;
     }
 }
 
-static void ResearchRadar_StartSequence(ResearchRadarWork *wk, u32 *state, u32 next) {
+static void ResearchRadar_StartSequence(ResearchRadarWork *work, u32 *state, u32 next) {
     switch (next) {
     case RESEARCH_SEQUENCE_INIT:
         break;
     case RESEARCH_SEQUENCE_TOP:
-        wk->top = ResearchTop_Create(wk->common);
+        work->top = ResearchTop_Create(work->common);
         break;
     case RESEARCH_SEQUENCE_LIST:
-        wk->list = ResearchList_Create(wk->common, wk->recovery);
+        work->list = ResearchList_Create(work->common, work->recovery);
         break;
     case RESEARCH_SEQUENCE_GRAPH:
-        wk->graph = ResearchGraph_Create(wk->common);
+        work->graph = ResearchGraph_Create(work->common);
         break;
     case RESEARCH_SEQUENCE_END:
         break;
@@ -262,14 +262,14 @@ static void ResearchRadar_StartSequence(ResearchRadarWork *wk, u32 *state, u32 n
     *state = next;
 }
 
-static u32 ResearchRadar_SequenceInit(ResearchRadarWork *wk) {
+static u32 ResearchRadar_SequenceInit(ResearchRadarWork *work) {
     return RESEARCH_SEQUENCE_TOP;
 }
 
-static u32 ResearchRadar_SequenceTop(ResearchRadarWork *wk) {
-    ResearchTop_Main(wk->top);
-    if (ResearchTop_IsEnd(wk->top)) {
-        switch (ResearchTop_GetNext(wk->top)) {
+static u32 ResearchRadar_SequenceTop(ResearchRadarWork *work) {
+    ResearchTop_Main(work->top);
+    if (ResearchTop_IsEnd(work->top)) {
+        switch (ResearchTop_GetNext(work->top)) {
         case RESEARCH_TOP_NEXT_LIST:
             return RESEARCH_SEQUENCE_LIST;
         case RESEARCH_TOP_NEXT_GRAPH:
@@ -282,10 +282,10 @@ static u32 ResearchRadar_SequenceTop(ResearchRadarWork *wk) {
     return RESEARCH_SEQUENCE_TOP;
 }
 
-static u32 ResearchRadar_SequenceList(ResearchRadarWork *wk) {
-    ResearchList_Main(wk->list);
-    if (ResearchList_IsEnd(wk->list)) {
-        if (ResearchList_GetNext(wk->list) == RESEARCH_LIST_NEXT_TOP) {
+static u32 ResearchRadar_SequenceList(ResearchRadarWork *work) {
+    ResearchList_Main(work->list);
+    if (ResearchList_IsEnd(work->list)) {
+        if (ResearchList_GetNext(work->list) == RESEARCH_LIST_NEXT_TOP) {
             return RESEARCH_SEQUENCE_TOP;
         }
         return RESEARCH_SEQUENCE_END;
@@ -293,10 +293,10 @@ static u32 ResearchRadar_SequenceList(ResearchRadarWork *wk) {
     return RESEARCH_SEQUENCE_LIST;
 }
 
-static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *wk) {
-    ResearchGraph_Main(wk->graph);
-    if (ResearchGraph_IsEnd(wk->graph)) {
-        if (ResearchGraph_GetNext(wk->graph) == RESEARCH_GRAPH_NEXT_TOP) {
+static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *work) {
+    ResearchGraph_Main(work->graph);
+    if (ResearchGraph_IsEnd(work->graph)) {
+        if (ResearchGraph_GetNext(work->graph) == RESEARCH_GRAPH_NEXT_TOP) {
             return RESEARCH_SEQUENCE_TOP;
         }
         return RESEARCH_SEQUENCE_END;
@@ -304,42 +304,42 @@ static u32 ResearchRadar_SequenceGraph(ResearchRadarWork *wk) {
     return RESEARCH_SEQUENCE_GRAPH;
 }
 
-static u32 ResearchRadar_GetFrames(ResearchRadarWork *wk) {
-    return wk->frames;
+static u32 ResearchRadar_GetFrames(ResearchRadarWork *work) {
+    return work->frames;
 }
 
-static void ResearchRadar_CountFrame(ResearchRadarWork *wk) {
-    wk->frames++;
+static void ResearchRadar_CountFrame(ResearchRadarWork *work) {
+    work->frames++;
 }
 
-static void ResearchRadar_InitWork(ResearchRadarWork *wk, GameSystem *gsys) {
-    wk->heapId = HEAPID_USER;
-    wk->gsys = gsys;
-    wk->frames = 0;
-    wk->common = NULL;
-    wk->top = NULL;
-    wk->list = NULL;
-    wk->graph = NULL;
-    wk->recovery = NULL;
+static void ResearchRadar_InitWork(ResearchRadarWork *work, GameSystem *gsys) {
+    work->heapId = HEAPID_USER;
+    work->gsys = gsys;
+    work->frames = 0;
+    work->common = NULL;
+    work->top = NULL;
+    work->list = NULL;
+    work->graph = NULL;
+    work->recovery = NULL;
 }
 
-static void ResearchRadar_CreateCommon(ResearchRadarWork *wk) {
-    wk->common = ResearchCommon_Create(wk->heapId, wk->gsys);
+static void ResearchRadar_CreateCommon(ResearchRadarWork *work) {
+    work->common = ResearchCommon_Create(work->heapId, work->gsys);
 }
 
-static void ResearchRadar_DeleteCommon(ResearchRadarWork *wk) {
-    ResearchCommon_Delete(wk->common);
-    wk->common = NULL;
+static void ResearchRadar_DeleteCommon(ResearchRadarWork *work) {
+    ResearchCommon_Delete(work->common);
+    work->common = NULL;
 }
 
-static void ResearchRadar_CreateRecovery(ResearchRadarWork *wk) {
-    wk->recovery = ResearchListRecovery_Create(wk->heapId);
-    ResearchListRecovery_Init(wk->recovery);
+static void ResearchRadar_CreateRecovery(ResearchRadarWork *work) {
+    work->recovery = ResearchListRecovery_Create(work->heapId);
+    ResearchListRecovery_Init(work->recovery);
 }
 
-static void ResearchRadar_DeleteRecovery(ResearchRadarWork *wk) {
-    ResearchListRecovery_Delete(wk->recovery);
-    wk->recovery = NULL;
+static void ResearchRadar_DeleteRecovery(ResearchRadarWork *work) {
+    ResearchListRecovery_Delete(work->recovery);
+    work->recovery = NULL;
 }
 
 static void ResearchRadar_InitBG(HeapID heapId) {
@@ -394,9 +394,9 @@ static void ResearchRadar_LoadSubBG(HeapID heapId) {
     GFL_ArcToolFree(handle);
 }
 
-static void ResearchRadar_AnimateSubBG(ResearchRadarWork *wk) {
+static void ResearchRadar_AnimateSubBG(ResearchRadarWork *work) {
     GFL_BGSystemSetScriptPaletteNumber(RESEARCH_BG_SUB_PATTERN, 0, 0, 32, 24,
-                                       (u8)(ResearchRadar_GetFrames(wk) / PATTERN_FRAMES % PATTERN_PALETTES) +
+                                       (u8)(ResearchRadar_GetFrames(work) / PATTERN_FRAMES % PATTERN_PALETTES) +
                                            PATTERN_PALETTE_FIRST);
     GFL_BGSystemLoadScript(RESEARCH_BG_SUB_PATTERN);
 }

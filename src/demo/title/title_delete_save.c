@@ -77,26 +77,26 @@ typedef struct {
 static BOOL DeleteSave_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL DeleteSave_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL DeleteSave_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static void DeleteSave_Start(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_WaitWipeIn(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_PrintQuestion(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_Ask(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_PrintWarning(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_AskAgain(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_Delete(DeleteSaveWork *wk, u32 *state);
-static void DeleteSave_WaitWipeOut(DeleteSaveWork *wk, u32 *state);
+static void DeleteSave_Start(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_WaitWipeIn(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_PrintQuestion(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_Ask(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_PrintWarning(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_AskAgain(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_Delete(DeleteSaveWork *work, u32 *state);
+static void DeleteSave_WaitWipeOut(DeleteSaveWork *work, u32 *state);
 static void DeleteSave_InitVRAM(void);
 static void DeleteSave_InitBG(void);
 static void DeleteSave_FreeBG(void);
-static void DeleteSave_InitMessage(DeleteSaveWork *wk);
-static void DeleteSave_FreeMessage(DeleteSaveWork *wk);
-static void DeleteSave_InitWindow(DeleteSaveWork *wk);
-static void DeleteSave_FreeWindow(DeleteSaveWork *wk);
-static void DeleteSave_AddVBlankTask(DeleteSaveWork *wk);
-static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *wk);
-static void DeleteSave_Print(DeleteSaveWork *wk, u32 messageId);
-static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *wk);
-static void DeleteSave_OpenYesNumber(DeleteSaveWork *wk);
+static void DeleteSave_InitMessage(DeleteSaveWork *work);
+static void DeleteSave_FreeMessage(DeleteSaveWork *work);
+static void DeleteSave_InitWindow(DeleteSaveWork *work);
+static void DeleteSave_FreeWindow(DeleteSaveWork *work);
+static void DeleteSave_AddVBlankTask(DeleteSaveWork *work);
+static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *work);
+static void DeleteSave_Print(DeleteSaveWork *work, u32 messageId);
+static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *work);
+static void DeleteSave_OpenYesNumber(DeleteSaveWork *work);
 static void DeleteSave_WipeIn(void);
 static void DeleteSave_WipeOut(void);
 
@@ -105,37 +105,37 @@ const GameProcFunctions DELETE_SAVE_PROC_FUNCTIONS = { DeleteSave_Init, DeleteSa
 // Stepped at VBlank while the save is deleted, as the VBlank tasks do not run then
 static WaitIcon *sWaitIcon;
 
-static BOOL DeleteSave_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL DeleteSave_Init(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_SAVEDATA_DELETE, 0x30000);
     MI_CpuFill8(GFL_ProcInitSubsystem(proc, sizeof(DeleteSaveWork), HEAPID_SAVEDATA_DELETE), 0, sizeof(DeleteSaveWork));
     return TRUE;
 }
 
-static BOOL DeleteSave_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL DeleteSave_Main(GameProc *proc, u32 *state, void *param, void *data) {
     switch (*state) {
     case STATE_INIT:
-        DeleteSave_Start(work, state);
+        DeleteSave_Start(data, state);
         break;
     case STATE_WAIT_WIPE_IN:
-        DeleteSave_WaitWipeIn(work, state);
+        DeleteSave_WaitWipeIn(data, state);
         break;
     case STATE_PRINT_QUESTION:
-        DeleteSave_PrintQuestion(work, state);
+        DeleteSave_PrintQuestion(data, state);
         break;
     case STATE_ASK:
-        DeleteSave_Ask(work, state);
+        DeleteSave_Ask(data, state);
         break;
     case STATE_PRINT_WARNING:
-        DeleteSave_PrintWarning(work, state);
+        DeleteSave_PrintWarning(data, state);
         break;
     case STATE_ASK_AGAIN:
-        DeleteSave_AskAgain(work, state);
+        DeleteSave_AskAgain(data, state);
         break;
     case STATE_DELETE:
-        DeleteSave_Delete(work, state);
+        DeleteSave_Delete(data, state);
         break;
     case STATE_WAIT_WIPE_OUT:
-        DeleteSave_WaitWipeOut(work, state);
+        DeleteSave_WaitWipeOut(data, state);
         break;
     case STATE_END:
         return TRUE;
@@ -144,41 +144,41 @@ static BOOL DeleteSave_Main(GameProc *proc, u32 *state, void *param, void *work)
 }
 
 // Goes back to the title screen
-static BOOL DeleteSave_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL DeleteSave_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_SAVEDATA_DELETE);
     GCTX_ProcManagerReplaceProc(OVERLAY_ID(162), &TITLE_PROC_FUNCTIONS, NULL);
     return TRUE;
 }
 
-static void DeleteSave_Start(DeleteSaveWork *wk, u32 *state) {
+static void DeleteSave_Start(DeleteSaveWork *work, u32 *state) {
     DeleteSave_InitVRAM();
     DeleteSave_InitBG();
-    DeleteSave_InitMessage(wk);
-    DeleteSave_InitWindow(wk);
-    DeleteSave_AddVBlankTask(wk);
+    DeleteSave_InitMessage(work);
+    DeleteSave_InitWindow(work);
+    DeleteSave_AddVBlankTask(work);
     DeleteSave_WipeIn();
     *state = STATE_WAIT_WIPE_IN;
 }
 
-static void DeleteSave_WaitWipeIn(DeleteSaveWork *wk, u32 *state) {
+static void DeleteSave_WaitWipeIn(DeleteSaveWork *work, u32 *state) {
     if (GFL_WipeIsFinished() == TRUE) {
-        DeleteSave_Print(wk, MESSAGE_DELETE_ALL);
+        DeleteSave_Print(work, MESSAGE_DELETE_ALL);
         *state = STATE_PRINT_QUESTION;
     }
 }
 
-static void DeleteSave_PrintQuestion(DeleteSaveWork *wk, u32 *state) {
-    if (DeleteSave_UpdatePrint(wk) == FALSE) {
-        DeleteSave_OpenYesNumber(wk);
+static void DeleteSave_PrintQuestion(DeleteSaveWork *work, u32 *state) {
+    if (DeleteSave_UpdatePrint(work) == FALSE) {
+        DeleteSave_OpenYesNumber(work);
         *state = STATE_ASK;
     }
 }
 
-static void DeleteSave_Ask(DeleteSaveWork *wk, u32 *state) {
-    switch (ConfirmDialog_Update(wk->dialog)) {
+static void DeleteSave_Ask(DeleteSaveWork *work, u32 *state) {
+    switch (ConfirmDialog_Update(work->dialog)) {
     case CONFIRM_DIALOG_RESULT_YES:
-        DeleteSave_Print(wk, MESSAGE_NO_WAY_TO_RECOVER);
+        DeleteSave_Print(work, MESSAGE_NO_WAY_TO_RECOVER);
         *state = STATE_PRINT_WARNING;
         break;
     case BMPMENU_CANCEL:
@@ -188,17 +188,17 @@ static void DeleteSave_Ask(DeleteSaveWork *wk, u32 *state) {
     }
 }
 
-static void DeleteSave_PrintWarning(DeleteSaveWork *wk, u32 *state) {
-    if (DeleteSave_UpdatePrint(wk) == FALSE) {
-        DeleteSave_OpenYesNumber(wk);
+static void DeleteSave_PrintWarning(DeleteSaveWork *work, u32 *state) {
+    if (DeleteSave_UpdatePrint(work) == FALSE) {
+        DeleteSave_OpenYesNumber(work);
         *state = STATE_ASK_AGAIN;
     }
 }
 
-static void DeleteSave_AskAgain(DeleteSaveWork *wk, u32 *state) {
-    switch (ConfirmDialog_Update(wk->dialog)) {
+static void DeleteSave_AskAgain(DeleteSaveWork *work, u32 *state) {
+    switch (ConfirmDialog_Update(work->dialog)) {
     case CONFIRM_DIALOG_RESULT_YES:
-        DeleteSave_Print(wk, MESSAGE_DELETING);
+        DeleteSave_Print(work, MESSAGE_DELETING);
         *state = STATE_DELETE;
         break;
     case BMPMENU_CANCEL:
@@ -213,13 +213,13 @@ static void DeleteSave_VBlank(void *data) {
 }
 
 // Once the last message is shown, clears the save and restarts the game
-static void DeleteSave_Delete(DeleteSaveWork *wk, u32 *state) {
+static void DeleteSave_Delete(DeleteSaveWork *work, u32 *state) {
     SaveControl *save;
     u32 i;
 
-    if (DeleteSave_UpdatePrint(wk) == FALSE) {
-        sWaitIcon = WaitIcon_Create(NULL, wk->window, 15, 16, HEAPID_SAVEDATA_DELETE);
-        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(wk->window));
+    if (DeleteSave_UpdatePrint(work) == FALSE) {
+        sWaitIcon = WaitIcon_Create(NULL, work->window, 15, 16, HEAPID_SAVEDATA_DELETE);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->window));
         GFL_VBlankSetCallback(DeleteSave_VBlank, NULL);
         save = SaveControl_GetInstance();
         GFL_OvlLoad(OVERLAY_ID(331));
@@ -238,11 +238,11 @@ static void DeleteSave_Delete(DeleteSaveWork *wk, u32 *state) {
     }
 }
 
-static void DeleteSave_WaitWipeOut(DeleteSaveWork *wk, u32 *state) {
+static void DeleteSave_WaitWipeOut(DeleteSaveWork *work, u32 *state) {
     if (GFL_WipeIsFinished() == TRUE) {
-        DeleteSave_RemoveVBlankTask(wk);
-        DeleteSave_FreeWindow(wk);
-        DeleteSave_FreeMessage(wk);
+        DeleteSave_RemoveVBlankTask(work);
+        DeleteSave_FreeWindow(work);
+        DeleteSave_FreeMessage(work);
         DeleteSave_FreeBG();
         *state = STATE_END;
     }
@@ -296,34 +296,35 @@ static void DeleteSave_FreeBG(void) {
 }
 
 // The messages are read in language 0 while the screen is up
-static void DeleteSave_InitMessage(DeleteSaveWork *wk) {
-    wk->langId = GFL_MessageDataGetDefaultLangID();
+static void DeleteSave_InitMessage(DeleteSaveWork *work) {
+    work->langId = GFL_MessageDataGetDefaultLangID();
     GFL_MessageDataSetDefaultLangID(0);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVEDATA_DELETE);
-    wk->stringBuffer = GFL_StringBufCreate(1024, HEAPID_SAVEDATA_DELETE);
-    wk->tcbManager = GFL_TCBExManagerCreate(HEAPID_SAVEDATA_DELETE, HEAPID_SAVEDATA_DELETE, 1, 4);
-    wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVEDATA_DELETE);
+    work->msgData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVEDATA_DELETE);
+    work->stringBuffer = GFL_StringBufCreate(1024, HEAPID_SAVEDATA_DELETE);
+    work->tcbManager = GFL_TCBExManagerCreate(HEAPID_SAVEDATA_DELETE, HEAPID_SAVEDATA_DELETE, 1, 4);
+    work->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVEDATA_DELETE);
 }
 
-static void DeleteSave_FreeMessage(DeleteSaveWork *wk) {
-    KeyCursor_Free(wk->keyCursor);
-    GFL_TCBExManagerFree(wk->tcbManager);
-    GFL_StringBufFree(wk->stringBuffer);
-    GFL_FontFree(wk->font);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_MessageDataSetDefaultLangID(wk->langId);
+static void DeleteSave_FreeMessage(DeleteSaveWork *work) {
+    KeyCursor_Free(work->keyCursor);
+    GFL_TCBExManagerFree(work->tcbManager);
+    GFL_StringBufFree(work->stringBuffer);
+    GFL_FontFree(work->font);
+    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataSetDefaultLangID(work->langId);
 }
 
-static void DeleteSave_InitWindow(DeleteSaveWork *wk) {
+static void DeleteSave_InitWindow(DeleteSaveWork *work) {
     BmpWindow_InitAllocator(HEAPID_SAVEDATA_DELETE);
-    wk->window = BmpWindow_CreateDynamic(0, 1, 19, 30, 4, 15, 1);
+    work->window = BmpWindow_CreateDynamic(0, 1, 19, 30, 4, 15, 1);
     LoadSystemMessageBox(0, 1, 14, 0, HEAPID_SAVEDATA_DELETE);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_SAVEDATA_DELETE);
 }
 
-static void DeleteSave_FreeWindow(DeleteSaveWork *wk) {
-    BmpWindow_Free(wk->window);
+static void DeleteSave_FreeWindow(DeleteSaveWork *work) {
+    BmpWindow_Free(work->window);
     BmpWindow_FreeAllocator();
 }
 
@@ -332,49 +333,49 @@ static void DeleteSave_VBlankTask(TCB *tcb, void *data) {
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
-static void DeleteSave_AddVBlankTask(DeleteSaveWork *wk) {
-    wk->vblankTask = GFL_VBlankTCBAdd(DeleteSave_VBlankTask, wk, 0);
+static void DeleteSave_AddVBlankTask(DeleteSaveWork *work) {
+    work->vblankTask = GFL_VBlankTCBAdd(DeleteSave_VBlankTask, work, 0);
 }
 
-static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *wk) {
-    GFL_TCBRemove(wk->vblankTask);
+static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *work) {
+    GFL_TCBRemove(work->vblankTask);
 }
 
-static void DeleteSave_Print(DeleteSaveWork *wk, u32 messageId) {
-    GFL_MessageDataLoadStringBuffer(wk->msgData, messageId, wk->stringBuffer);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->window), 15);
-    BmpWindow_DrawFrame(wk->window, WINFRAME_TRANSFER_NONE, 1, 14);
-    wk->printStream = PrintStream_Create(wk->window, 0, 0, wk->stringBuffer, wk->font, TextSpeed_GetWait(0),
-                                         wk->tcbManager, 10, HEAPID_SAVEDATA_DELETE, 15);
-    wk->continued = FALSE;
-    BmpWindow_Transfer(wk->window);
+static void DeleteSave_Print(DeleteSaveWork *work, u32 messageId) {
+    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->stringBuffer);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
+    BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NONE, 1, 14);
+    work->printStream = PrintStream_Create(work->window, 0, 0, work->stringBuffer, work->font, TextSpeed_GetWait(0),
+                                           work->tcbManager, 10, HEAPID_SAVEDATA_DELETE, 15);
+    work->continued = FALSE;
+    BmpWindow_Transfer(work->window);
 }
 
 // Returns FALSE once the message has ended
-static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *wk) {
-    GFL_TCBExManagerUpdate(wk->tcbManager);
-    KeyCursor_Update(wk->keyCursor, wk->printStream, wk->window);
-    switch (PrintStream_GetState(wk->printStream)) {
+static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *work) {
+    GFL_TCBExManagerUpdate(work->tcbManager);
+    KeyCursor_Update(work->keyCursor, work->printStream, work->window);
+    switch (PrintStream_GetState(work->printStream)) {
     case PRINT_STREAM_RUNNING:
-        wk->continued = FALSE;
+        work->continued = FALSE;
         break;
     case PRINT_STREAM_PAUSED:
-        if (wk->continued == FALSE && (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (work->continued == FALSE && (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B))) {
             GFL_SoundSEPlay(SEQ_SE_MESSAGE);
-            PrintStream_Continue(wk->printStream);
-            wk->continued = TRUE;
+            PrintStream_Continue(work->printStream);
+            work->continued = TRUE;
         }
         break;
     case PRINT_STREAM_DONE:
-        PrintStream_Delete(wk->printStream);
-        wk->continued = FALSE;
+        PrintStream_Delete(work->printStream);
+        work->continued = FALSE;
         return FALSE;
     }
     return TRUE;
 }
 
 // No is chosen at first
-static void DeleteSave_OpenYesNumber(DeleteSaveWork *wk) {
+static void DeleteSave_OpenYesNumber(DeleteSaveWork *work) {
     ConfirmDialogSetup setup;
 
     setup.bg = 0;
@@ -382,7 +383,7 @@ static void DeleteSave_OpenYesNumber(DeleteSaveWork *wk) {
     setup.y = 13;
     setup.palette = 15;
     setup.frameChar = 0;
-    wk->dialog = ShopUI_CreateConfirmDialog(&setup, 1, 14, 1, HEAPID_SAVEDATA_DELETE);
+    work->dialog = ShopUI_CreateConfirmDialog(&setup, 1, 14, 1, HEAPID_SAVEDATA_DELETE);
 }
 
 static void DeleteSave_WipeIn(void) {

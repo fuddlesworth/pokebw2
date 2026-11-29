@@ -319,7 +319,7 @@ const BattleEventHandlerEntry *EventAddIntimidate(u32 *priority) {
     return sHandlersIntimidate;
 }
 
-void HandlerIntimidateMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerIntimidateMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 *mons;
     u32 side;
     u32 count;
@@ -355,7 +355,7 @@ const BattleEventHandlerEntry *EventAddInnerFocus(u32 *priority) {
     return sHandlersInnerFocus;
 }
 
-void HandlerInnerFocus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerInnerFocus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
@@ -370,7 +370,7 @@ const BattleEventHandlerEntry *EventAddSteadfast(u32 *priority) {
     return sHandlersSteadfast;
 }
 
-void HandlerSteadfast(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSteadfast(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerStatChangeParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_FAIL_CAUSE) == 6) {
@@ -396,7 +396,7 @@ const BattleEventHandlerEntry *EventAddThickFat(u32 *priority) {
     return sHandlersThickFat;
 }
 
-void HandlerThickFat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerThickFat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 type;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -416,7 +416,7 @@ const BattleEventHandlerEntry *EventAddHugePower(u32 *priority) {
     return sHandlersHugePower;
 }
 
-void HandlerHugePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHugePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 move;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -427,7 +427,7 @@ void HandlerHugePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 
     }
 }
 
-void HandlerSwiftSwim(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSwiftSwim(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (GetWeather(flow) == BTL_WEATHER_RAIN) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(2));
@@ -444,7 +444,7 @@ const BattleEventHandlerEntry *EventAddSwiftSwim(u32 *priority) {
     return sHandlersSwiftSwim;
 }
 
-void HandlerChlorophyll(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerChlorophyll(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (GetWeather(flow) == 1) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(2));
@@ -461,7 +461,7 @@ const BattleEventHandlerEntry *EventAddChlorophyll(u32 *priority) {
     return sHandlersChlorophyll;
 }
 
-void HandlerQuickFeet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerQuickFeet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (GetBattleMonStatus(GetBattleMon(flow, monId)) != 0) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
@@ -479,7 +479,7 @@ const BattleEventHandlerEntry *EventAddQuickFeet(u32 *priority) {
     return sHandlersQuickFeet;
 }
 
-void HandlerTangledFeet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTangledFeet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (CheckCondition(GetBattleMon(flow, monId), 6)) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.5));
@@ -496,7 +496,7 @@ const BattleEventHandlerEntry *EventAddTangledFeet(u32 *priority) {
     return sHandlersTangledFeet;
 }
 
-void HandlerHustleAccuracy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHustleAccuracy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 move;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -507,7 +507,7 @@ void HandlerHustleAccuracy(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-void HandlerHustlePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHustlePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 value;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -529,7 +529,7 @@ const BattleEventHandlerEntry *EventAddHustle(u32 *priority) {
     return sHandlersHustle;
 }
 
-void HandlerStall(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStall(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_SPECIAL_PRIORITY, 0);
     }
@@ -544,39 +544,39 @@ const BattleEventHandlerEntry *EventAddStall(u32 *priority) {
     return sHandlersStall;
 }
 
-void HandlerSlowStartCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && work[3] != 0) {
+void HandlerSlowStartCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && data[3] != 0) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x800);
     }
 }
 
-void HandlerSlowStartAttackPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && work[3] != 0) {
+void HandlerSlowStartAttackPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && data[3] != 0) {
         if (PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == 1) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x800);
         }
     }
 }
 
-void HandlerSlowStartMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSlowStartMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        HandlerSlowStartTextSet(item, flow, monId, work);
+        HandlerSlowStartTextSet(item, flow, monId, data);
     }
 }
 
-void HandlerSlowStartAfterRotation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (work[0] == 0) {
-        HandlerSlowStartTextSet(item, flow, monId, work);
+void HandlerSlowStartAfterRotation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (data[0] == 0) {
+        HandlerSlowStartTextSet(item, flow, monId, data);
     }
 }
 
-void HandlerSlowStartTextSet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSlowStartTextSet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
-    work[0] = 1;
-    work[1] = 0;
-    work[2] = 0;
-    work[3] = work[0];
+    data[0] = 1;
+    data[1] = 0;
+    data[2] = 0;
+    data[3] = data[0];
     param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
     param->popup = 1;
     BattleHandler_StringSetup(&param->string, 2, 0x1f0);
@@ -584,27 +584,27 @@ void HandlerSlowStartTextSet(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     BattleHandler_PopWork(flow, param);
 }
 
-void HandlerSlowStartTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSlowStartTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleAction action;
     BattleHandlerMessageParam *param;
 
-    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && work[2] == 0) {
-        if (work[1] < 5) {
+    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && data[2] == 0) {
+        if (data[1] < 5) {
             if (!BattleServerFlow_GetPendingAction(flow, monId, &action)) {
                 return;
             }
             if (action.bits.action == BATTLE_ACTION_CHANGE) {
                 return;
             }
-            work[1]++;
+            data[1]++;
         }
-        if (work[1] >= 5) {
+        if (data[1] >= 5) {
             param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
             BattleHandler_StringSetup(&param->string, 2, 0x1f3);
             BattleHandler_AddArg(&param->string, monId);
             BattleHandler_PopWork(flow, param);
-            work[3] = 0;
-            work[2] = 1;
+            data[3] = 0;
+            data[2] = 1;
         }
     }
 }
@@ -623,7 +623,7 @@ const BattleEventHandlerEntry *EventAddSlowStart(u32 *priority) {
     return sHandlersSlowStart;
 }
 
-void HandlerCompoundEyes(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerCompoundEyes(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.3));
     }
@@ -638,7 +638,7 @@ const BattleEventHandlerEntry *EventAddCompoundEyes(u32 *priority) {
     return sHandlersCompoundEyes;
 }
 
-void HandlerSandVeil(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSandVeil(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (GetWeather(flow) == BTL_WEATHER_SANDSTORM) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.8));
@@ -646,8 +646,8 @@ void HandlerSandVeil(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *
     }
 }
 
-void HandlerSandVeilWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonWeatherGuard(item, flow, monId, work, 4);
+void HandlerSandVeilWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonWeatherGuard(item, flow, monId, data, 4);
 }
 
 static const BattleEventHandlerEntry sHandlersSandVeil[] = {
@@ -660,7 +660,7 @@ const BattleEventHandlerEntry *EventAddSandVeil(u32 *priority) {
     return sHandlersSandVeil;
 }
 
-void HandlerSnowCloak(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSnowCloak(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (GetWeather(flow) == BTL_WEATHER_HAIL) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.8));
@@ -668,8 +668,8 @@ void HandlerSnowCloak(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 
     }
 }
 
-void HandlerSnowCloakWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonWeatherGuard(item, flow, monId, work, 3);
+void HandlerSnowCloakWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonWeatherGuard(item, flow, monId, data, 3);
 }
 
 static const BattleEventHandlerEntry sHandlersSnowCloak[] = {
@@ -682,7 +682,7 @@ const BattleEventHandlerEntry *EventAddSnowCloak(u32 *priority) {
     return sHandlersSnowCloak;
 }
 
-void CommonWeatherGuard(BattleEventItem *item, BtlServerFlow *flow, u32 monId, u32 *work, u8 weather) {
+void CommonWeatherGuard(BattleEventItem *item, BtlServerFlow *flow, u32 monId, u32 *data, u8 weather) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if ((s32)BattleEventVar_GetValue(BATTLE_EVAR_DAMAGE) > 0) {
             if (BattleEventVar_GetValue(BATTLE_EVAR_WEATHER) == weather) {
@@ -692,7 +692,7 @@ void CommonWeatherGuard(BattleEventItem *item, BtlServerFlow *flow, u32 monId, u
     }
 }
 
-void HandlerTintedLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTintedLens(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (BattleCalculation_GetEffectivenessCategory(BattleEventVar_GetValue(BATTLE_EVAR_EFFECTIVENESS)) == 3) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(2));
@@ -709,7 +709,7 @@ const BattleEventHandlerEntry *EventAddTintedLens(u32 *priority) {
     return sHandlersTintedLens;
 }
 
-void HandlerSolidRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSolidRock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (BattleCalculation_GetEffectivenessCategory(BattleEventVar_GetValue(BATTLE_EVAR_EFFECTIVENESS)) == 2) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(0.75));
@@ -726,7 +726,7 @@ const BattleEventHandlerEntry *EventAddSolidRock(u32 *priority) {
     return sHandlersSolidRock;
 }
 
-void HandlerSniper(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSniper(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (BattleEventVar_GetValue(0x45) != 0) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
@@ -743,7 +743,7 @@ const BattleEventHandlerEntry *EventAddSniper(u32 *priority) {
     return sHandlersSniper;
 }
 
-void HandlerSpeedBoost(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSpeedBoost(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerStatChangeParam *param;
 
@@ -770,7 +770,7 @@ const BattleEventHandlerEntry *EventAddSpeedBoost(u32 *priority) {
     return sHandlersSpeedBoost;
 }
 
-void HandlerAdaptability(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAdaptability(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_SAME_TYPE_BONUS_FLAG) != 0) {
             BattleEventVar_RewriteValue(BATTLE_EVAR_RATIO, (2 << 12));
@@ -787,7 +787,7 @@ const BattleEventHandlerEntry *EventAddAdaptability(u32 *priority) {
     return sHandlersAdaptability;
 }
 
-void HandlerBlaze(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerBlaze(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonLowHPBoostAbility(flow, monId, 9);
 }
 
@@ -800,7 +800,7 @@ const BattleEventHandlerEntry *EventAddBlaze(u32 *priority) {
     return sHandlersBlaze;
 }
 
-void HandlerTorrent(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTorrent(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonLowHPBoostAbility(flow, monId, 10);
 }
 
@@ -813,7 +813,7 @@ const BattleEventHandlerEntry *EventAddTorrent(u32 *priority) {
     return sHandlersTorrent;
 }
 
-void HandlerOvergrow(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerOvergrow(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonLowHPBoostAbility(flow, monId, 11);
 }
 
@@ -826,7 +826,7 @@ const BattleEventHandlerEntry *EventAddOvergrow(u32 *priority) {
     return sHandlersOvergrow;
 }
 
-void HandlerSwarm(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSwarm(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonLowHPBoostAbility(flow, monId, 6);
 }
 
@@ -856,7 +856,7 @@ void CommonLowHPBoostAbility(BtlServerFlow *flow, u8 monId, u32 type) {
     }
 }
 
-void HandlerGuts(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerGuts(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -878,9 +878,9 @@ const BattleEventHandlerEntry *EventAddGuts(u32 *priority) {
     return sHandlersGuts;
 }
 
-void HandlerPlusMinus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPlusMinus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
-        if (CheckAllyHasAbility(flow, monId, (u8 *)work, 0x39) || CheckAllyHasAbility(flow, monId, (u8 *)work, 0x3a)) {
+        if (CheckAllyHasAbility(flow, monId, (u8 *)data, 0x39) || CheckAllyHasAbility(flow, monId, (u8 *)data, 0x3a)) {
             if (PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == MOVE_CATEGORY_SPECIAL) {
                 BattleEventVar_MulValue(BATTLE_EVAR_RATIO, FX32_CONST(1.5));
             }
@@ -921,7 +921,7 @@ BOOL CheckFlowerGiftEnablePokemon(BtlServerFlow *flow, u8 monId) {
     return GetBattleMonSpecies(GetBattleMon(flow, monId)) == SPECIES_CHERRIM;
 }
 
-void HandlerFlowerGiftMemberOnField(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlowerGiftMemberOnField(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 sunny;
     u32 weather;
 
@@ -932,37 +932,37 @@ void HandlerFlowerGiftMemberOnField(BattleEventItem *item, BtlServerFlow *flow, 
             sunny = 0;
         }
         CommonFlowerGiftFormChange(item, flow, monId, sunny, 1);
-        *work = 1;
+        *data = 1;
     }
 }
 
-void HandlerFlowerGiftGotAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlowerGiftGotAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        HandlerFlowerGiftMemberOnField(item, flow, monId, work);
+        HandlerFlowerGiftMemberOnField(item, flow, monId, data);
     }
 }
 
 void CommonFlowerGiftFormChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, u8 sunny, u8 cause) {
     BattleMon *mon;
-    BattleHandlerChangeFormParam *work;
+    BattleHandlerChangeFormParam *data;
 
     mon = GetBattleMon(flow, monId);
     if (sunny != GetBattleMonStat(mon, BATTLEMON_FORM)) {
-        work = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_FORM, monId);
-        work->monIndex = monId;
-        work->form = sunny;
-        work->popup = cause;
-        BattleHandler_StringSetup(&work->string, 2, 0xde);
-        BattleHandler_AddArg(&work->string, monId);
-        BattleHandler_PopWork(flow, work);
+        data = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_FORM, monId);
+        data->monIndex = monId;
+        data->form = sunny;
+        data->popup = cause;
+        BattleHandler_StringSetup(&data->string, 2, 0xde);
+        BattleHandler_AddArg(&data->string, monId);
+        BattleHandler_PopWork(flow, data);
     }
 }
 
-void HandlerFlowerGiftWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlowerGiftWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 weather;
     u32 sunny;
 
-    if (*work) {
+    if (*data) {
         if (CheckFlowerGiftEnablePokemon(flow, monId)) {
             weather = GetWeather(flow);
             sunny = 1;
@@ -974,8 +974,8 @@ void HandlerFlowerGiftWeather(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     }
 }
 
-void HandlerFlowerGiftAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (*work) {
+void HandlerFlowerGiftAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (*data) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
             if (CheckFlowerGiftEnablePokemon(flow, monId)) {
                 CommonFlowerGiftFormChange(item, flow, monId, 0, 0);
@@ -984,18 +984,18 @@ void HandlerFlowerGiftAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 
     }
 }
 
-void HandlerFlowerGiftAirLock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (*work) {
+void HandlerFlowerGiftAirLock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (*data) {
         if (CheckFlowerGiftEnablePokemon(flow, monId)) {
             CommonFlowerGiftFormChange(item, flow, monId, 0, 0);
         }
     }
 }
 
-void HandlerFlowerGiftAbilityChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlowerGiftAbilityChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 ability;
 
-    if (*work) {
+    if (*data) {
         if (CheckFlowerGiftEnablePokemon(flow, monId)) {
             if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
                 ability = BattleEventVar_GetValue(BATTLE_EVAR_NEW_ABILITY);
@@ -1007,7 +1007,7 @@ void HandlerFlowerGiftAbilityChange(BattleEventItem *item, BtlServerFlow *flow, 
     }
 }
 
-void HandlerFlowerGiftPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlowerGiftPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 allyMonId;
 
     if (CheckFlowerGiftEnablePokemon(flow, monId)) {
@@ -1022,7 +1022,7 @@ void HandlerFlowerGiftPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-void HandlerFlowerGiftSpecialDefense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlowerGiftSpecialDefense(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 allyMonId;
 
     if (CheckFlowerGiftEnablePokemon(flow, monId)) {
@@ -1056,7 +1056,7 @@ const BattleEventHandlerEntry *EventAddFlowerGift(u32 *priority) {
     return sHandlersFlowerGift;
 }
 
-void HandlerRivalry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRivalry(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *attacker;
     BattleMon *defender;
     u8 attackerGender;
@@ -1090,7 +1090,7 @@ const BattleEventHandlerEntry *EventAddRivalry(u32 *priority) {
     return sHandlersRivalry;
 }
 
-void HandlerTechnician(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTechnician(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_POWER) <= 0x3c) {
             BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, FX32_CONST(1.5));
@@ -1107,7 +1107,7 @@ const BattleEventHandlerEntry *EventAddTechnician(u32 *priority) {
     return sHandlersTechnician;
 }
 
-void HandlerIronFist(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerIronFist(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (getMoveFlag(BattleEventVar_GetValue(BATTLE_EVAR_MOVE), 7)) {
             BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, FX32_CONST(1.2));
@@ -1124,7 +1124,7 @@ const BattleEventHandlerEntry *EventAddIronFist(u32 *priority) {
     return sHandlersIronFist;
 }
 
-void HandlerReckless(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerReckless(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 move;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -1144,7 +1144,7 @@ const BattleEventHandlerEntry *EventAddReckless(u32 *priority) {
     return sHandlersReckless;
 }
 
-void HandlerMarvelScale(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMarvelScale(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -1167,7 +1167,7 @@ const BattleEventHandlerEntry *EventAddMarvelScale(u32 *priority) {
     return sHandlersMarvelScale;
 }
 
-void HandlerSkillLink(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSkillLink(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
@@ -1192,12 +1192,12 @@ const BattleEventHandlerEntry *EventAddHyperCutter(u32 *priority) {
     return sHandlersHyperCutter;
 }
 
-void HandlerHyperCutterCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardCheck(flow, monId, work, BATTLEMON_ATTACK_STAGE);
+void HandlerHyperCutterCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardCheck(flow, monId, data, BATTLEMON_ATTACK_STAGE);
 }
 
-void HandlerHyperCutterGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardFixed(flow, monId, work, 0xc9);
+void HandlerHyperCutterGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardFixed(flow, monId, data, 0xc9);
 }
 
 static const BattleEventHandlerEntry sHandlersKeenEye[] = {
@@ -1210,12 +1210,12 @@ const BattleEventHandlerEntry *EventAddKeenEye(u32 *priority) {
     return sHandlersKeenEye;
 }
 
-void HandlerKeenEyeCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardCheck(flow, monId, work, BATTLEMON_ACCURACY_STAGE);
+void HandlerKeenEyeCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardCheck(flow, monId, data, BATTLEMON_ACCURACY_STAGE);
 }
 
-void HandlerKeenEyeGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardFixed(flow, monId, work, 0xcf);
+void HandlerKeenEyeGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardFixed(flow, monId, data, 0xcf);
 }
 
 static const BattleEventHandlerEntry sHandlersClearBody[] = {
@@ -1228,12 +1228,12 @@ const BattleEventHandlerEntry *EventAddClearBody(u32 *priority) {
     return sHandlersClearBody;
 }
 
-void HandlerClearBodyCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardCheck(flow, monId, work, MOVE_STAT_CHANGE_MULTI);
+void HandlerClearBodyCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardCheck(flow, monId, data, MOVE_STAT_CHANGE_MULTI);
 }
 
-void HandlerClearBodyGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardFixed(flow, monId, work, 0xc6);
+void HandlerClearBodyGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardFixed(flow, monId, data, 0xc6);
 }
 
 void CommonStatDropGuardCheck(BtlServerFlow *flow, u32 monId, u32 *result, u32 stat) {
@@ -1250,16 +1250,16 @@ void CommonStatDropGuardCheck(BtlServerFlow *flow, u32 monId, u32 *result, u32 s
 
 void CommonStatDropGuardFixed(BtlServerFlow *flow, u32 monId, u32 *result, u16 message) {
     u32 serial;
-    BattleHandlerMessageParam *work;
+    BattleHandlerMessageParam *data;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && result[0]) {
         serial = BattleEventVar_GetValue(BATTLE_EVAR_STAT_CHANGE_SERIAL);
         if (serial == 0 || result[1] != serial) {
             BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_ADD, monId);
-            work = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
-            BattleHandler_StringSetup(&work->string, 2, message);
-            BattleHandler_AddArg(&work->string, monId);
-            BattleHandler_PopWork(flow, work);
+            data = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+            BattleHandler_StringSetup(&data->string, 2, message);
+            BattleHandler_AddArg(&data->string, monId);
+            BattleHandler_PopWork(flow, data);
             BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_REMOVE, monId);
             result[1] = serial;
         }
@@ -1267,7 +1267,7 @@ void CommonStatDropGuardFixed(BtlServerFlow *flow, u32 monId, u32 *result, u16 m
     }
 }
 
-void HandlerSimple(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSimple(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_AMOUNT, BattleEventVar_GetValue(BATTLE_EVAR_AMOUNT) << 1);
     }
@@ -1282,20 +1282,20 @@ const BattleEventHandlerEntry *EventAddSimple(u32 *priority) {
     return sHandlersSimple;
 }
 
-void HandlerLeafGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLeafGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 condition;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (GetWeather(flow) == 1) {
             condition = BattleEventVar_GetValue(BATTLE_EVAR_CONDITION);
             if (IsBasicStatus(condition) || condition == CONDITION_YAWN) {
-                *work = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
+                *data = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
             }
         }
     }
 }
 
-void HandlerLeafGuardYawnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLeafGuardYawnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (GetWeather(flow) == 1) {
             BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
@@ -1314,15 +1314,15 @@ const BattleEventHandlerEntry *EventAddLeafGuard(u32 *priority) {
     return sHandlersLeafGuard;
 }
 
-void HandlerLimberStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 1);
+void HandlerLimberStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 1);
 }
 
-void HandlerLimberCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLimberCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 1);
 }
 
-void HandlerLimberActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLimberActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 1);
 }
 
@@ -1339,22 +1339,22 @@ const BattleEventHandlerEntry *EventAddLimber(u32 *priority) {
     return sHandlersLimber;
 }
 
-void HandlerInsomniaStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 2);
-    if (!*work) {
-        *work = HandlerCommonGuardStatus(flow, monId, 0xe);
+void HandlerInsomniaStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 2);
+    if (!*data) {
+        *data = HandlerCommonGuardStatus(flow, monId, 0xe);
     }
 }
 
-void HandlerInsomniaWake(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerInsomniaWake(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 2);
 }
 
-void HandlerInsomniaActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerInsomniaActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 2);
 }
 
-void HandlerInsomniaYawnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerInsomniaYawnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
@@ -1374,15 +1374,15 @@ const BattleEventHandlerEntry *EventAddInsomnia(u32 *priority) {
     return sHandlersInsomnia;
 }
 
-void HandlerMagmaArmorStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 3);
+void HandlerMagmaArmorStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 3);
 }
 
-void HandlerMagmaArmorCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMagmaArmorCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 3);
 }
 
-void HandlerMagmaArmorActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMagmaArmorActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 3);
 }
 
@@ -1399,15 +1399,15 @@ const BattleEventHandlerEntry *EventAddMagmaArmor(u32 *priority) {
     return sHandlersMagmaArmor;
 }
 
-void HandlerImmunity(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 5);
+void HandlerImmunity(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 5);
 }
 
-void HandlerImmunityCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerImmunityCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 5);
 }
 
-void HandlerImmunityActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerImmunityActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 5);
 }
 
@@ -1424,15 +1424,15 @@ const BattleEventHandlerEntry *EventAddImmunity(u32 *priority) {
     return sHandlersImmunity;
 }
 
-void HandlerWaterVeil(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 4);
+void HandlerWaterVeil(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 4);
 }
 
-void HandlerWaterVeilCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerWaterVeilCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 4);
 }
 
-void HandlerWaterVeilActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerWaterVeilActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 4);
 }
 
@@ -1449,19 +1449,19 @@ const BattleEventHandlerEntry *EventAddWaterVeil(u32 *priority) {
     return sHandlersWaterVeil;
 }
 
-void HandlerOwnTempoStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 6);
+void HandlerOwnTempoStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 6);
 }
 
-void HandlerOwnTempoAddStatusFailed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonAddStatusFailed(item, flow, monId, work, 0x165);
+void HandlerOwnTempoAddStatusFailed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonAddStatusFailed(item, flow, monId, data, 0x165);
 }
 
-void HandlerOwnTempoCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerOwnTempoCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 6);
 }
 
-void HandlerOwnTempoActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerOwnTempoActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 6);
 }
 
@@ -1477,19 +1477,19 @@ const BattleEventHandlerEntry *EventAddOwnTempo(u32 *priority) {
     return sHandlersOwnTempo;
 }
 
-void HandlerOblivious(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = HandlerCommonGuardStatus(flow, monId, 7);
+void HandlerOblivious(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = HandlerCommonGuardStatus(flow, monId, 7);
 }
 
-void HandlerObliviousCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerObliviousCureStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatus(flow, monId, 7);
 }
 
-void HandlerObliviousActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerObliviousActionEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonAbilityCureStatusCore(flow, monId, 7);
 }
 
-void HandlerObliviousNoEffectCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerObliviousNoEffectCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -1529,23 +1529,23 @@ BOOL HandlerCommonGuardStatus(BtlServerFlow *flow, u32 monId, u32 status) {
 }
 
 void CommonAddStatusFailed(BattleEventItem *item, BtlServerFlow *flow, u32 monId, u32 *result, u16 message) {
-    BattleHandlerMessageParam *work;
+    BattleHandlerMessageParam *data;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (*result == 1) {
             BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_ADD, monId);
-            work = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
-            BattleHandler_StringSetup(&work->string, 2, message);
-            BattleHandler_AddArg(&work->string, monId);
-            BattleHandler_PopWork(flow, work);
+            data = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+            BattleHandler_StringSetup(&data->string, 2, message);
+            BattleHandler_AddArg(&data->string, monId);
+            BattleHandler_PopWork(flow, data);
             BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_REMOVE, monId);
             *result = 0;
         }
     }
 }
 
-void HandlerAddStatusFailedCommon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonAddStatusFailed(item, flow, monId, work, 0xd2);
+void HandlerAddStatusFailedCommon(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonAddStatusFailed(item, flow, monId, data, 0xd2);
 }
 
 void CommonAbilityCureStatus(BtlServerFlow *flow, u8 monId, u32 status) {
@@ -1556,21 +1556,21 @@ void CommonAbilityCureStatus(BtlServerFlow *flow, u8 monId, u32 status) {
 
 void CommonAbilityCureStatusCore(BtlServerFlow *flow, u8 monId, u32 status) {
     BattleMon *mon;
-    BattleHandlerCureConditionParam *work;
+    BattleHandlerCureConditionParam *data;
 
     mon = GetBattleMon(flow, monId);
     if (CheckCondition(mon, status)) {
         BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_ADD, monId);
-        work = BattleHandler_PushWork(flow, BATTLE_HANDLER_CURE_CONDITION, monId);
-        work->condition = status;
-        work->count = 1;
-        work->monIds[0] = monId;
-        BattleHandler_PopWork(flow, work);
+        data = BattleHandler_PushWork(flow, BATTLE_HANDLER_CURE_CONDITION, monId);
+        data->condition = status;
+        data->count = 1;
+        data->monIds[0] = monId;
+        BattleHandler_PopWork(flow, data);
         BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_REMOVE, monId);
     }
 }
 
-void HandlerDrizzle(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDrizzle(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonWeatherChangeAbility(flow, monId, 2);
 }
 
@@ -1584,7 +1584,7 @@ const BattleEventHandlerEntry *EventAddDrizzle(u32 *priority) {
     return sHandlersDrizzle;
 }
 
-void HandlerDrought(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDrought(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonWeatherChangeAbility(flow, monId, 1);
 }
 
@@ -1598,7 +1598,7 @@ const BattleEventHandlerEntry *EventAddDrought(u32 *priority) {
     return sHandlersDrought;
 }
 
-void HandlerSandStream(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSandStream(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonWeatherChangeAbility(flow, monId, 4);
 }
 
@@ -1612,7 +1612,7 @@ const BattleEventHandlerEntry *EventAddSandStream(u32 *priority) {
     return sHandlersSandStream;
 }
 
-void HandlerSnowWarning(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSnowWarning(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonWeatherChangeAbility(flow, monId, 3);
 }
 
@@ -1627,18 +1627,18 @@ const BattleEventHandlerEntry *EventAddSnowWarning(u32 *priority) {
 }
 
 void CommonWeatherChangeAbility(BtlServerFlow *flow, u32 monId, u32 weather) {
-    BattleHandlerChangeWeatherParam *work;
+    BattleHandlerChangeWeatherParam *data;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        work = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_WEATHER, monId);
-        work->popup = 1;
-        work->weather = weather;
-        work->duration = 0xff;
-        BattleHandler_PopWork(flow, work);
+        data = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_WEATHER, monId);
+        data->popup = 1;
+        data->weather = weather;
+        data->duration = 0xff;
+        BattleHandler_PopWork(flow, data);
     }
 }
 
-void HandlerAirLockMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAirLockMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerChangeWeatherParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -1651,7 +1651,7 @@ void HandlerAirLockMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-void HandlerAirLockChangeWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAirLockChangeWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
 }
 
@@ -1665,7 +1665,7 @@ const BattleEventHandlerEntry *EventAddAirLock(u32 *priority) {
     return sHandlersAirLock;
 }
 
-void HandlerIceBody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerIceBody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonWeatherRecoveryAbility(flow, monId, 3);
 }
 
@@ -1678,7 +1678,7 @@ const BattleEventHandlerEntry *EventAddIceBody(u32 *priority) {
     return sHandlersIceBody;
 }
 
-void HandlerRainDish(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRainDish(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     CommonWeatherRecoveryAbility(flow, monId, 2);
 }
 
@@ -1693,22 +1693,22 @@ const BattleEventHandlerEntry *EventAddRainDish(u32 *priority) {
 
 void CommonWeatherRecoveryAbility(BtlServerFlow *flow, u8 monId, u32 weather) {
     BattleMon *mon;
-    BattleHandlerRecoverHPParam *work;
+    BattleHandlerRecoverHPParam *data;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_WEATHER) == weather) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
             mon = GetBattleMon(flow, monId);
-            work = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_HP, monId);
-            work->popup = 1;
-            work->targetIndex = monId;
-            work->amount = DivideMaxHPZeroCheck(mon, 0x10);
-            BattleHandler_PopWork(flow, work);
+            data = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_HP, monId);
+            data->popup = 1;
+            data->targetIndex = monId;
+            data->amount = DivideMaxHPZeroCheck(mon, 0x10);
+            BattleHandler_PopWork(flow, data);
             BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
         }
     }
 }
 
-void HandlerSolarPowerWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSolarPowerWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerDamageParam *param;
     u16 amount;
@@ -1727,7 +1727,7 @@ void HandlerSolarPowerWeather(BattleEventItem *item, BtlServerFlow *flow, u8 mon
     }
 }
 
-void HandlerSolarPowerPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSolarPowerPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (GetWeather(flow) == 1) {
             if (PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == MOVE_CATEGORY_SPECIAL) {
@@ -1747,7 +1747,7 @@ const BattleEventHandlerEntry *EventAddSolarPower(u32 *priority) {
     return sHandlersSolarPower;
 }
 
-void HandlerShieldDustStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShieldDustStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) != monId) {
             if (BattleEventVar_GetValue(BATTLE_EVAR_CONDITION) != CONDITION_BIND) {
@@ -1757,7 +1757,7 @@ void HandlerShieldDustStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     }
 }
 
-void HandlerShieldDustRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShieldDustRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) != monId) {
             BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
@@ -1765,19 +1765,19 @@ void HandlerShieldDustRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-void HandlerShieldDustShrink(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShieldDustShrink(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
 }
 
-void HandlerShieldDustGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShieldDustGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_EFFECT_BLOCKED_FLAG, 1);
     }
 }
 
-void HandlerShieldDustGuardHitEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShieldDustGuardHitEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (IsEventTargetMon(monId)) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_TARGET_COUNT) == 1) {
             BattleEventVar_RewriteValue(BATTLE_EVAR_EFFECT_BLOCKED_FLAG, 1);
@@ -1798,7 +1798,7 @@ const BattleEventHandlerEntry *EventAddShieldDust(u32 *priority) {
     return sHandlersShieldDust;
 }
 
-void HandlerSereneGrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSereneGrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 chance;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -1808,7 +1808,7 @@ void HandlerSereneGrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s3
     }
 }
 
-void HandlerSereneGraceShrink(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSereneGraceShrink(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_RewriteValue(0x45, 1);
     }
@@ -1825,7 +1825,7 @@ const BattleEventHandlerEntry *EventAddSereneGrace(u32 *priority) {
     return sHandlersSereneGrace;
 }
 
-void HandlerHydration(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHydration(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerCureConditionParam *param;
 
@@ -1855,7 +1855,7 @@ const BattleEventHandlerEntry *EventAddHydration(u32 *priority) {
     return sHandlersHydration;
 }
 
-void HandlerShedSkin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShedSkin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerCureConditionParam *param;
 
@@ -1884,7 +1884,7 @@ const BattleEventHandlerEntry *EventAddShedSkin(u32 *priority) {
     return sHandlersShedSkin;
 }
 
-void HandlerPoisonHeal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPoisonHeal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerRecoverHPParam *param;
 
@@ -1910,7 +1910,7 @@ const BattleEventHandlerEntry *EventAddPoisonHeal(u32 *priority) {
     return sHandlersPoisonHeal;
 }
 
-void HandlerBattleArmor(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerBattleArmor(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
@@ -1925,7 +1925,7 @@ const BattleEventHandlerEntry *EventAddBattleArmor(u32 *priority) {
     return sHandlersBattleArmor;
 }
 
-void HandlerSuperLuck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSuperLuck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 level;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -1944,7 +1944,7 @@ const BattleEventHandlerEntry *EventAddSuperLuck(u32 *priority) {
     return sHandlersSuperLuck;
 }
 
-void HandlerAngerPoint(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAngerPoint(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerStatChangeParam *param;
     s32 amount;
@@ -1981,7 +1981,7 @@ const BattleEventHandlerEntry *EventAddAngerPoint(u32 *priority) {
     return sHandlersAngerPoint;
 }
 
-void HandlerPoisonPoint(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPoisonPoint(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleCondition condition;
 
     condition = BattleCalculation_MakeStatusCondition(5);
@@ -1998,7 +1998,7 @@ const BattleEventHandlerEntry *EventAddPoisonPoint(u32 *priority) {
     return sHandlersPoisonPoint;
 }
 
-void HandlerStatic(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStatic(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleCondition condition;
 
     condition = BattleCalculation_MakeStatusCondition(1);
@@ -2015,7 +2015,7 @@ const BattleEventHandlerEntry *EventAddStatic(u32 *priority) {
     return sHandlersStatic;
 }
 
-void HandlerFlameBody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlameBody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleCondition condition;
 
     condition = BattleCalculation_MakeStatusCondition(4);
@@ -2032,7 +2032,7 @@ const BattleEventHandlerEntry *EventAddFlameBody(u32 *priority) {
     return sHandlersFlameBody;
 }
 
-void HandlerCuteCharm(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerCuteCharm(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleMon *attacker;
     u8 sex;
@@ -2061,7 +2061,7 @@ const BattleEventHandlerEntry *EventAddCuteCharm(u32 *priority) {
     return sHandlersCuteCharm;
 }
 
-void HandlerEffectSpore(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerEffectSpore(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 rand;
     u32 status;
     BattleCondition condition;
@@ -2107,7 +2107,7 @@ void CommonContactStatusAbility(BtlServerFlow *flow, u32 monId, u32 status, Batt
     }
 }
 
-void HandlerRoughSkin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRoughSkin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleMon *attacker;
     BattleHandlerDamageParam *param;
@@ -2139,7 +2139,7 @@ const BattleEventHandlerEntry *EventAddRoughSkin(u32 *priority) {
     return sHandlersRoughSkin;
 }
 
-void HandlerAftermath(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAftermath(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleMon *attacker;
     BattleHandlerDamageParam *param;
@@ -2169,7 +2169,7 @@ const BattleEventHandlerEntry *EventAddAftermath(u32 *priority) {
     return sHandlersAftermath;
 }
 
-void HandlerColorChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerColorChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     u8 type;
     BattleHandlerChangeTypeParam *param;
@@ -2199,7 +2199,7 @@ const BattleEventHandlerEntry *EventAddColorChange(u32 *priority) {
     return sHandlersColorChange;
 }
 
-void HandlerSynchronize(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSynchronize(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleConditionCont cont;
     u8 attackerId;
     BattleMon *mon;
@@ -2239,7 +2239,7 @@ const BattleEventHandlerEntry *EventAddSynchronize(u32 *priority) {
     return sHandlersSynchronize;
 }
 
-void HandlerRockHead(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRockHead(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
@@ -2254,7 +2254,7 @@ const BattleEventHandlerEntry *EventAddRockHead(u32 *priority) {
     return sHandlersRockHead;
 }
 
-void HandlerNormalize(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerNormalize(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_MOVE_TYPE, 0);
     }
@@ -2278,7 +2278,7 @@ const BattleEventHandlerEntry *EventAddTrace(u32 *priority) {
     return sHandlersTrace;
 }
 
-void HandlerTrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 enteringId;
     u32 targetId;
     u32 ability;
@@ -2309,9 +2309,9 @@ void HandlerTrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *wor
             ability = GetBattleMonStat(mon, BATTLEMON_ABILITY);
             targetId = GetMonID(mon);
         } else {
-            work[0] = 1;
+            data[0] = 1;
         }
-    } else if (!IsAllyMonID(enteringId, monId) && work[0] == 1) {
+    } else if (!IsAllyMonID(enteringId, monId) && data[0] == 1) {
         pos = BattleServerFlow_MonIDToPosition(flow, enteringId);
         myPosition = BattleServerFlow_GetMonBattlePosition(flow, monId);
         if (pos != BATTLE_POSITION_NONE &&
@@ -2338,7 +2338,7 @@ void HandlerTrace(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *wor
     }
 }
 
-void HandlerNaturalCure(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerNaturalCure(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerCureConditionParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2360,7 +2360,7 @@ const BattleEventHandlerEntry *EventAddNaturalCure(u32 *priority) {
     return sHandlersNaturalCure;
 }
 
-void HandlerDownload(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDownload(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 count;
     u16 defense;
     u16 specialDefense;
@@ -2406,7 +2406,7 @@ const BattleEventHandlerEntry *EventAddDownload(u32 *priority) {
     return sHandlersDownload;
 }
 
-void HandlerForewarn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerForewarn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     ForewarnEntry *entries;
     u8 count;
@@ -2478,7 +2478,7 @@ const BattleEventHandlerEntry *EventAddForewarn(u32 *priority) {
     return sHandlersForewarn;
 }
 
-void HandlerAnticipation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAnticipation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 count;
     BattleMon *mon;
     u8 i;
@@ -2534,7 +2534,7 @@ const BattleEventHandlerEntry *EventAddAnticipation(u32 *priority) {
     return sHandlersAnticipation;
 }
 
-void HandlerFrisk(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFrisk(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 count;
     u8 numberItems;
     u8 i;
@@ -2587,7 +2587,7 @@ const BattleEventHandlerEntry *EventAddSturdy(u32 *priority) {
     return sHandlersSturdy;
 }
 
-void HandlerSturdyOneshotCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSturdyOneshotCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -2602,33 +2602,33 @@ void HandlerSturdyOneshotCheck(BattleEventItem *item, BtlServerFlow *flow, u8 mo
     }
 }
 
-void HandlerSturdyEndureCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSturdyEndureCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (IsMonFullHP(GetBattleMon(flow, monId))) {
-            *work = BattleEventVar_RewriteValue(BATTLE_EVAR_ENDURE_CAUSE, 4);
+            *data = BattleEventVar_RewriteValue(BATTLE_EVAR_ENDURE_CAUSE, 4);
         } else {
-            *work = 0;
+            *data = 0;
         }
     }
 }
 
-void HandlerSturdySurvive(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSturdySurvive(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        if (*work) {
+        if (*data) {
             BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_ADD, monId);
             param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
             BattleHandler_StringSetup(&param->string, 2, 0x202);
             BattleHandler_AddArg(&param->string, monId);
             BattleHandler_PopWork(flow, param);
             BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_REMOVE, monId);
-            *work = 0;
+            *data = 0;
         }
     }
 }
 
-void HandlerUnawareHitRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerUnawareHitRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_EVASION_STAGE, 6);
     } else if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
@@ -2636,13 +2636,13 @@ void HandlerUnawareHitRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-void HandlerUnawareAttackRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerUnawareAttackRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
 }
 
-void HandlerUnawareDefenseRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerUnawareDefenseRank(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
@@ -2659,7 +2659,7 @@ const BattleEventHandlerEntry *EventAddUnaware(u32 *priority) {
     return sHandlersUnaware;
 }
 
-void HandlerHeatproofPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHeatproofPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_FIRE) {
             BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, FX32_CONST(0.5));
@@ -2667,7 +2667,7 @@ void HandlerHeatproofPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-void HandlerHeatproofStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHeatproofStatus(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     s32 damage;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -2702,18 +2702,18 @@ BOOL CommonDamageRecoverCheck(BtlServerFlow *flow, u32 monId, u32 type) {
 
 void CommonTypeRecoverHP(BtlServerFlow *flow, u8 monId, u32 divisor) {
     BattleMon *mon;
-    BattleHandlerRecoverHPParam *work;
+    BattleHandlerRecoverHPParam *data;
     BattleHandlerMessageParam *message;
 
     mon = GetBattleMon(flow, monId);
     if (!IsMonFullHP(mon)) {
-        work = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_HP, monId);
-        work->targetIndex = monId;
-        work->amount = DivideMaxHPZeroCheck(mon, divisor);
-        work->popup = 1;
-        BattleHandler_StringSetup(&work->string, 2, 0x183);
-        BattleHandler_AddArg(&work->string, monId);
-        BattleHandler_PopWork(flow, work);
+        data = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_HP, monId);
+        data->targetIndex = monId;
+        data->amount = DivideMaxHPZeroCheck(mon, divisor);
+        data->popup = 1;
+        BattleHandler_StringSetup(&data->string, 2, 0x183);
+        BattleHandler_AddArg(&data->string, monId);
+        BattleHandler_PopWork(flow, data);
     } else {
         message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
         BattleHandler_StringSetup(&message->string, 2, 0xd2);
@@ -2726,19 +2726,19 @@ void CommonTypeRecoverHP(BtlServerFlow *flow, u8 monId, u32 divisor) {
 
 void CommonTypeNoEffectRankUp(BtlServerFlow *flow, u8 monId, u32 stat, u32 amount) {
     BattleMon *mon;
-    BattleHandlerStatChangeParam *work;
+    BattleHandlerStatChangeParam *data;
     BattleHandlerMessageParam *message;
 
     mon = GetBattleMon(flow, monId);
     if (IsStatChangeValid(mon, stat, amount)) {
-        work = BattleHandler_PushWork(flow, BATTLE_HANDLER_STAT_CHANGE, monId);
-        work->count = 1;
-        work->monIds[0] = monId;
-        work->showFail = 1;
-        work->stat = stat;
-        work->change = amount;
-        work->popup = 1;
-        BattleHandler_PopWork(flow, work);
+        data = BattleHandler_PushWork(flow, BATTLE_HANDLER_STAT_CHANGE, monId);
+        data->count = 1;
+        data->monIds[0] = monId;
+        data->showFail = 1;
+        data->stat = stat;
+        data->change = amount;
+        data->popup = 1;
+        BattleHandler_PopWork(flow, data);
     } else {
         message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
         BattleHandler_StringSetup(&message->string, 2, 0xd2);
@@ -2748,7 +2748,7 @@ void CommonTypeNoEffectRankUp(BtlServerFlow *flow, u8 monId, u32 stat, u32 amoun
     }
 }
 
-void HandlerDrySkinWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDrySkinWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BattleHandlerDamageParam *damage;
     BattleHandlerRecoverHPParam *recover;
@@ -2774,7 +2774,7 @@ void HandlerDrySkinWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-void HandlerDrySkinDamageRecover(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDrySkinDamageRecover(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_FIRE) {
             BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, FX32_CONST(1.25));
@@ -2782,7 +2782,7 @@ void HandlerDrySkinDamageRecover(BattleEventItem *item, BtlServerFlow *flow, u8 
     }
 }
 
-void HandlerDrySkinCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDrySkinCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 10)) {
         CommonTypeRecoverHP(flow, monId, 4);
     }
@@ -2799,7 +2799,7 @@ const BattleEventHandlerEntry *EventAddDrySkin(u32 *priority) {
     return sHandlersDrySkin;
 }
 
-void HandlerWaterAbsorbCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerWaterAbsorbCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 10)) {
         CommonTypeRecoverHP(flow, monId, 4);
     }
@@ -2814,7 +2814,7 @@ const BattleEventHandlerEntry *EventAddWaterAbsorb(u32 *priority) {
     return sHandlersWaterAbsorb;
 }
 
-void HandlerVoltAbsorbCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerVoltAbsorbCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 12)) {
         CommonTypeRecoverHP(flow, monId, 4);
     }
@@ -2838,13 +2838,13 @@ const BattleEventHandlerEntry *EventAddMotorDrive(u32 *priority) {
     return sHandlersMotorDrive;
 }
 
-void HandlerMotorDriveCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMotorDriveCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 12)) {
         CommonTypeNoEffectRankUp(flow, monId, 5, 1);
     }
 }
 
-void HandlerScrappy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerScrappy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER_TYPE) == TYPE_GHOST) {
             BattleEventVar_RewriteValue(0x4b, 1);
@@ -2861,7 +2861,7 @@ const BattleEventHandlerEntry *EventAddScrappy(u32 *priority) {
     return sHandlersScrappy;
 }
 
-void HandlerSoundproof(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSoundproof(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
     u16 move;
 
@@ -2889,32 +2889,32 @@ const BattleEventHandlerEntry *EventAddSoundproof(u32 *priority) {
     return sHandlersSoundproof;
 }
 
-void HandlerLevitate(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLevitate(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_FLAG) == 0) {
-            *work = BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
+            *data = BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
         }
     }
 }
 
-void HandlerLevitateAddImmunity(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLevitateAddImmunity(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        if (*work) {
+        if (*data) {
             param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
             param->popup = 1;
             BattleHandler_StringSetup(&param->string, 2, 0xd2);
             BattleHandler_AddArg(&param->string, monId);
             BattleHandler_PopWork(flow, param);
-            *work = 0;
+            *data = 0;
         }
     }
 }
 
-void HandlerLevitateTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLevitateTurnCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        *work = 0;
+        *data = 0;
     }
 }
 
@@ -2929,7 +2929,7 @@ const BattleEventHandlerEntry *EventAddLevitate(u32 *priority) {
     return sHandlersLevitate;
 }
 
-void HandlerWonderGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerWonderGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
     u16 move;
     u32 run;
@@ -2966,44 +2966,44 @@ const BattleEventHandlerEntry *EventAddWonderGuard(u32 *priority) {
     return sHandlersWonderGuard;
 }
 
-void HandlerTruant(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTruant(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        if (work[0] != 0) {
-            work[1] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_CAUSE, 0x13);
-            work[0] = 0;
+        if (data[0] != 0) {
+            data[1] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_CAUSE, 0x13);
+            data[0] = 0;
         } else {
-            work[0] = 1;
+            data[0] = 1;
         }
     }
 }
 
-void HandlerTruantGet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTruantGet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (GetTurnFlag(GetBattleMon(flow, monId), 0)) {
-            *work = 1;
+            *data = 1;
         }
     }
 }
 
-void HandlerTruantFailed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTruantFailed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        if (work[1] != 0) {
+        if (data[1] != 0) {
             param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
             param->popup = 1;
             BattleHandler_StringSetup(&param->string, 2, 0x1bd);
             BattleHandler_AddArg(&param->string, monId);
             BattleHandler_PopWork(flow, param);
-            work[1] = 0;
+            data[1] = 0;
         }
     }
 }
 
-void HandlerTruantEndAction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTruantEndAction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         if (BattleEventVar_GetValue(BATTLE_EVAR_ACTION) == BATTLE_ACTION_SKIP) {
-            *work = 0;
+            *data = 0;
         }
     }
 }
@@ -3020,46 +3020,46 @@ const BattleEventHandlerEntry *EventAddTruant(u32 *priority) {
     return sHandlersTruant;
 }
 
-void HandlerDamp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDamp(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 move;
     u32 key;
 
     move = BattleEventVar_GetValue(BATTLE_EVAR_MOVE);
-    work[0] = 0;
+    data[0] = 0;
     if (move == MOVE_EXPLOSION || move == MOVE_SELFDESTRUCT) {
         key = BATTLE_EVAR_FAIL_CAUSE;
         if (BattleEventVar_GetValue(key) == 0) {
-            work[0] = BattleEventVar_RewriteValue(key, 0x13);
-            work[1] = move;
+            data[0] = BattleEventVar_RewriteValue(key, 0x13);
+            data[1] = move;
         }
     }
 }
 
-void HandlerDampEffective(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDampEffective(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 target;
     BattleHandlerMessageParam *param;
 
-    if (work[0]) {
+    if (data[0]) {
         target = BattleEventVar_GetValue(BATTLE_EVAR_MON);
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
         param->popup = 1;
         BattleHandler_StringSetup(&param->string, 2, 0x389);
         BattleHandler_AddArg(&param->string, target);
-        BattleHandler_AddArg(&param->string, work[1]);
+        BattleHandler_AddArg(&param->string, data[1]);
         BattleHandler_PopWork(flow, param);
-        work[0] = 0;
+        data[0] = 0;
     }
 }
 
-void HandlerDampStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDampStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleEventItem_AttachSkipCheckHandler(item, HandlerDampSkipCheck);
 }
 
-void HandlerDampMoveEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDampMoveEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleEventItem_DetachSkipCheckHandler(item);
 }
 
-void HandlerDampEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDampEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventItem_DetachSkipCheckHandler(item);
     }
@@ -3085,7 +3085,7 @@ const BattleEventHandlerEntry *EventAddDamp(u32 *priority) {
     return sHandlersDamp;
 }
 
-void HandlerFlashFirePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlashFirePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (GetAdditionalConditionFlag(GetBattleMon(flow, monId), 0xd)) {
             if (BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_FIRE) {
@@ -3095,7 +3095,7 @@ void HandlerFlashFirePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
     }
 }
 
-void HandlerFlashFireRemove(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlashFireRemove(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerFlagParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -3108,7 +3108,7 @@ void HandlerFlashFireRemove(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-void HandlerFlashFireCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlashFireCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *message;
     BattleHandlerFlagParam *param;
 
@@ -3144,7 +3144,7 @@ const BattleEventHandlerEntry *EventAddFlashFire(u32 *priority) {
     return sHandlersFlashFire;
 }
 
-void HandlerBadDreams(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerBadDreams(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     u8 count;
     u8 i;
@@ -3185,11 +3185,11 @@ const BattleEventHandlerEntry *EventAddBadDreams(u32 *priority) {
     return sHandlersBadDreams;
 }
 
-void HandlerRunAway(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonRunCalculationSkip(item, flow, monId, work);
+void HandlerRunAway(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonRunCalculationSkip(item, flow, monId, data);
 }
 
-void HandlerRunAwayMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRunAwayMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (CommonCheckRunMessage(item, flow, monId)) {
@@ -3211,7 +3211,7 @@ const BattleEventHandlerEntry *EventAddRunAway(u32 *priority) {
     return sHandlersRunAway;
 }
 
-void HandlerMoldBreakerMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMoldBreakerMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 message;
     BattleHandlerMessageParam *param;
 
@@ -3244,29 +3244,29 @@ BOOL HandlerMoldBreakerSkipCheck(BattleEventItem *item, BtlServerFlow *flow, u32
     return FALSE;
 }
 
-void HandlerMoldBreakerStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMoldBreakerStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
-        if (*work == 0) {
+        if (*data == 0) {
             BattleEventItem_AttachSkipCheckHandler(item, HandlerMoldBreakerSkipCheck);
-            *work = 1;
+            *data = 1;
         }
     }
 }
 
-void HandlerMoldBreakerEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMoldBreakerEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        if (*work == 1) {
+        if (*data == 1) {
             BattleEventItem_DetachSkipCheckHandler(item);
-            *work = 0;
+            *data = 0;
         }
     }
 }
 
-void HandlerMoldBreakerConfirm(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMoldBreakerConfirm(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        if (*work == 1) {
+        if (*data == 1) {
             BattleEventItem_DetachSkipCheckHandler(item);
-            *work = 0;
+            *data = 0;
         }
     }
 }
@@ -3284,36 +3284,36 @@ const BattleEventHandlerEntry *EventAddMoldBreaker(u32 *priority) {
     return sHandlersMoldBreaker;
 }
 
-void HandlerForecastMemberOnField(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerForecastMemberOnField(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 weather;
 
     weather = GetWeather(flow);
     CommonForecastFormChange(flow, monId, weather);
-    *work = 1;
+    *data = 1;
 }
 
-void HandlerForecastGetAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerForecastGetAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        HandlerForecastMemberOnField(item, flow, monId, work);
+        HandlerForecastMemberOnField(item, flow, monId, data);
     }
 }
 
-void HandlerForecastWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerForecastWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 weather;
 
-    if (*work) {
+    if (*data) {
         weather = GetWeather(flow);
         CommonForecastFormChange(flow, monId, weather);
     }
 }
 
-void HandlerForecastAirLock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (*work) {
+void HandlerForecastAirLock(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (*data) {
         CommonForecastOff(item, flow, monId);
     }
 }
 
-void HandlerForecastChangeAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerForecastChangeAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 subId;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -3324,7 +3324,7 @@ void HandlerForecastChangeAbility(BattleEventItem *item, BtlServerFlow *flow, u8
     }
 }
 
-void HandlerForecastAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerForecastAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         CommonForecastOff(item, flow, monId);
     }
@@ -3332,24 +3332,24 @@ void HandlerForecastAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 mo
 
 void CommonForecastOff(BattleEventItem *item, BtlServerFlow *flow, u8 monId) {
     BattleMon *mon;
-    BattleHandlerChangeFormParam *work;
+    BattleHandlerChangeFormParam *data;
 
     mon = GetBattleMon(flow, monId);
     if (GetBattleMonSpecies(mon) == SPECIES_CASTFORM) {
         if (GetBattleMonStat(mon, BATTLEMON_FORM) != 0) {
-            work = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_FORM, monId);
-            work->monIndex = monId;
-            work->form = 0;
-            BattleHandler_StringSetup(&work->string, 2, 0xde);
-            BattleHandler_AddArg(&work->string, monId);
-            BattleHandler_PopWork(flow, work);
+            data = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_FORM, monId);
+            data->monIndex = monId;
+            data->form = 0;
+            BattleHandler_StringSetup(&data->string, 2, 0xde);
+            BattleHandler_AddArg(&data->string, monId);
+            BattleHandler_PopWork(flow, data);
         }
     }
 }
 
 void CommonForecastFormChange(BtlServerFlow *flow, u8 monId, u32 weather) {
     BattleMon *mon;
-    BattleHandlerChangeFormParam *work;
+    BattleHandlerChangeFormParam *data;
     u8 currentForm;
     u32 newForm;
 
@@ -3374,13 +3374,13 @@ void CommonForecastFormChange(BtlServerFlow *flow, u8 monId, u32 weather) {
             break;
         }
         if (newForm != currentForm) {
-            work = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_FORM, monId);
-            work->popup = 1;
-            work->monIndex = monId;
-            work->form = newForm;
-            BattleHandler_StringSetup(&work->string, 2, 0xde);
-            BattleHandler_AddArg(&work->string, monId);
-            BattleHandler_PopWork(flow, work);
+            data = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHANGE_FORM, monId);
+            data->popup = 1;
+            data->monIndex = monId;
+            data->form = newForm;
+            BattleHandler_StringSetup(&data->string, 2, 0xde);
+            BattleHandler_AddArg(&data->string, monId);
+            BattleHandler_PopWork(flow, data);
         }
     }
 }
@@ -3413,11 +3413,11 @@ const BattleEventHandlerEntry *EventAddStormDrain(u32 *priority) {
     return sHandlersStormDrain;
 }
 
-void HandlerStormDrain(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = CommonMoveTargetChangeToMe(flow, monId, work, 10);
+void HandlerStormDrain(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = CommonMoveTargetChangeToMe(flow, monId, data, 10);
 }
 
-void HandlerStormDrainCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStormDrainCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 10)) {
         CommonTypeNoEffectRankUp(flow, monId, 3, 1);
     }
@@ -3434,14 +3434,14 @@ const BattleEventHandlerEntry *EventAddLightningRod(u32 *priority) {
     return sHandlersLightningRod;
 }
 
-void HandlerLightningRod(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    *work = CommonMoveTargetChangeToMe(flow, monId, work, 12);
+void HandlerLightningRod(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    *data = CommonMoveTargetChangeToMe(flow, monId, data, 12);
 }
 
-void HandlerLightningRodStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLightningRodStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
-    if (*work) {
+    if (*data) {
         if (IsEventTargetMon(monId)) {
             param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
             param->popup = 1;
@@ -3449,17 +3449,17 @@ void HandlerLightningRodStart(BattleEventItem *item, BtlServerFlow *flow, u8 mon
             BattleHandler_AddArg(&param->string, monId);
             BattleHandler_PopWork(flow, param);
         }
-        *work = 0;
+        *data = 0;
     }
 }
 
-void HandlerLightningRodCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLightningRodCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 12)) {
         CommonTypeNoEffectRankUp(flow, monId, 3, 1);
     }
 }
 
-BOOL CommonMoveTargetChangeToMe(BtlServerFlow *flow, u8 monId, s32 *work, u32 type) {
+BOOL CommonMoveTargetChangeToMe(BtlServerFlow *flow, u8 monId, s32 *data, u32 type) {
     u8 attackerId;
     u16 move;
     u8 targetId;
@@ -3477,7 +3477,7 @@ BOOL CommonMoveTargetChangeToMe(BtlServerFlow *flow, u8 monId, s32 *work, u32 ty
     return FALSE;
 }
 
-void HandlerSuctionCups(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSuctionCups(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
@@ -3499,7 +3499,7 @@ const BattleEventHandlerEntry *EventAddSuctionCups(u32 *priority) {
     return sHandlersSuctionCups;
 }
 
-void HandlerLiquidOoze(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLiquidOoze(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 amount;
     BattleHandlerDamageParam *param;
 
@@ -3518,7 +3518,7 @@ void HandlerLiquidOoze(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32
     }
 }
 
-void HandlerLiquidOozeFainted(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLiquidOozeFainted(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventItem_ConvertToIsolated(item);
     }
@@ -3556,26 +3556,26 @@ BOOL HandlerKlutzSkipCheck(BattleEventItem *item, BtlServerFlow *flow, u32 facto
     return FALSE;
 }
 
-void HandlerKlutzMemberInPrevious(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (work[0] == 0) {
+void HandlerKlutzMemberInPrevious(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (data[0] == 0) {
         BattleEventItem_AttachSkipCheckHandler(item, HandlerKlutzSkipCheck);
-        work[0] = 1;
+        data[0] = 1;
     }
 }
 
-void HandlerKlutzGetAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerKlutzGetAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        HandlerKlutzMemberInPrevious(item, flow, monId, work);
+        HandlerKlutzMemberInPrevious(item, flow, monId, data);
     }
 }
 
-void HandlerKlutzPreChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerKlutzPreChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventItem_DetachSkipCheckHandler(item);
     }
 }
 
-void HandlerKlutzGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerKlutzGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerCheckHeldItemParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && GetBattleMonHeldItem(GetBattleMon(flow, monId)) != 0) {
@@ -3585,23 +3585,23 @@ void HandlerKlutzGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId
     }
 }
 
-void HandlerKlutzCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerKlutzCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 move;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         move = BattleEventVar_GetValue(BATTLE_EVAR_MOVE);
-        work[2] = 0;
+        data[2] = 0;
         if (move == MOVE_NATURAL_GIFT && BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-            work[2] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_CAUSE, 0x13);
+            data[2] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_CAUSE, 0x13);
         }
     }
 }
 
-void HandlerKlutzFail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerKlutzFail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleHandlerMessageParam *param;
 
-    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && work[2] != 0) {
+    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && data[2] != 0) {
         attackerId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
         param->popup = 1;
@@ -3609,7 +3609,7 @@ void HandlerKlutzFail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 
         BattleHandler_AddArg(&param->string, monId);
         BattleHandler_AddArg(&param->string, BattleEventVar_GetValue(BATTLE_EVAR_MOVE));
         BattleHandler_PopWork(flow, param);
-        work[2] = 0;
+        data[2] = 0;
     }
 }
 
@@ -3628,7 +3628,7 @@ const BattleEventHandlerEntry *EventAddKlutz(u32 *priority) {
     return sHandlersKlutz;
 }
 
-void HandlerStickyHoldNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStickyHoldNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u16 move;
     BattleHandlerMessageParam *param;
 
@@ -3645,22 +3645,22 @@ void HandlerStickyHoldNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 mo
     }
 }
 
-void HandlerStickyHold(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStickyHold(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && BattleEventVar_GetValue(BATTLE_EVAR_ITEM) == 0) {
-        work[0] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
+        data[0] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
 }
 
-void HandlerStickyHoldReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStickyHoldReaction(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
-    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && work[0] != 0) {
+    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && data[0] != 0) {
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
         param->popup = 1;
         BattleHandler_StringSetup(&param->string, 2, 0x1ed);
         BattleHandler_AddArg(&param->string, monId);
         BattleHandler_PopWork(flow, param);
-        work[0] = 0;
+        data[0] = 0;
     }
 }
 
@@ -3686,7 +3686,7 @@ const BattleEventHandlerEntry *EventAddPressure(u32 *priority) {
     return sHandlersPressure;
 }
 
-void HandlerPressureMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPressureMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerMessageParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
@@ -3699,7 +3699,7 @@ void HandlerPressureMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monI
     }
 }
 
-void HandlerPressure(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPressure(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BOOL apply;
     u16 move;
     u8 volume;
@@ -3732,7 +3732,7 @@ const BattleEventHandlerEntry *EventAddMagicGuard(u32 *priority) {
     return sHandlersMagicGuard;
 }
 
-void HandlerMagicGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMagicGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 0);
     }
@@ -3747,7 +3747,7 @@ const BattleEventHandlerEntry *EventAddStench(u32 *priority) {
     return sHandlersStench;
 }
 
-void HandlerStench(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerStench(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 chance;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -3767,7 +3767,7 @@ const BattleEventHandlerEntry *EventAddShadowTag(u32 *priority) {
     return sHandlersShadowTag;
 }
 
-void HandlerShadowTag(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerShadowTag(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 count;
     u8 i;
     u8 mons[4];
@@ -3792,7 +3792,7 @@ const BattleEventHandlerEntry *EventAddArenaTrap(u32 *priority) {
     return sHandlersArenaTrap;
 }
 
-void HandlerArenaTrap(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerArenaTrap(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 count;
     u8 i;
     u8 mons[4];
@@ -3817,7 +3817,7 @@ const BattleEventHandlerEntry *EventAddMagnetPull(u32 *priority) {
     return sHandlersMagnetPull;
 }
 
-void HandlerMagnetPull(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMagnetPull(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 count;
     u8 i;
     u8 mons[4];
@@ -3842,16 +3842,16 @@ const BattleEventHandlerEntry *EventAddUnburden(u32 *priority) {
     return sHandlersUnburden;
 }
 
-void HandlerUnburdenBeforeItemSet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerUnburdenBeforeItemSet(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && BattleEventVar_GetValue(BATTLE_EVAR_ITEM) == 0) {
         if (GetBattleMonHeldItem(GetBattleMon(flow, monId)) != 0) {
-            work[0] = 1;
+            data[0] = 1;
         }
     }
 }
 
-void HandlerUnburdenSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && work[0] == 1) {
+void HandlerUnburdenSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && data[0] == 1) {
         if (GetBattleMonHeldItem(GetBattleMon(flow, monId)) == 0) {
             BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x2000);
         }
@@ -3867,9 +3867,9 @@ const BattleEventHandlerEntry *EventAddPickup(u32 *priority) {
     return sHandlersPickup;
 }
 
-void HandlerPickup(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPickup(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 pos;
-    PickupWork *wk;
+    PickupWork *work;
     u8 numberCandidates;
     u8 i;
     BattleMon *mon;
@@ -3879,19 +3879,20 @@ void HandlerPickup(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *wo
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && GetBattleMonHeldItem(GetBattleMon(flow, monId)) == 0) {
         pos = BattleServerFlow_GetMonBattlePosition(flow, monId);
-        wk = (PickupWork *)BattleServerFlow_GetHandlerWork(flow, 0xe);
-        wk->count = HandlerGetAlivePartyCount(flow, BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_OTHERS, pos), wk->mons);
+        work = (PickupWork *)BattleServerFlow_GetHandlerWork(flow, 0xe);
+        work->count =
+            HandlerGetAlivePartyCount(flow, BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_OTHERS, pos), work->mons);
         numberCandidates = 0;
-        wk->numberCandidates = 0;
-        for (i = 0; i < wk->count; i++) {
-            mon = GetBattleMon(flow, wk->mons[i]);
+        work->numberCandidates = 0;
+        for (i = 0; i < work->count; i++) {
+            mon = GetBattleMon(flow, work->mons[i]);
             if (GetTurnFlag(mon, 8) && GetConsumedItem(mon) != 0) {
-                wk->candidates[numberCandidates++] = GetMonID(mon);
+                work->candidates[numberCandidates++] = GetMonID(mon);
             }
         }
         if (numberCandidates != 0) {
             i = BattleRandom(numberCandidates);
-            targetId = wk->candidates[i];
+            targetId = work->candidates[i];
             consumed = GetConsumedItem(GetBattleMon(flow, targetId));
             if (consumed != 0) {
                 param = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_ITEM, monId);
@@ -3918,7 +3919,7 @@ const BattleEventHandlerEntry *EventAddPickpocket(u32 *priority) {
     return sHandlersPickpocket;
 }
 
-void HandlerPickpocket(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPickpocket(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleMon *mon;
     BattleMon *attacker;
@@ -3942,7 +3943,7 @@ void HandlerPickpocket(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32
     }
 }
 
-void HandlerCursedBody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerCursedBody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleMon *attacker;
     u16 move;
@@ -3981,7 +3982,7 @@ const BattleEventHandlerEntry *EventAddCursedBody(u32 *priority) {
     return sHandlersCursedBody;
 }
 
-void HandlerWeakArmor(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerWeakArmor(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     BOOL apply;
     BattleHandlerStatChangeParam *param;
@@ -4024,27 +4025,27 @@ const BattleEventHandlerEntry *EventAddWeakArmor(u32 *priority) {
     return sHandlersWeakArmor;
 }
 
-void HandlerSheerForcePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSheerForcePower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         IsAffectedBySheerForce(BattleEventVar_GetValue(BATTLE_EVAR_MOVE))) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, 0x14cd);
     }
 }
 
-void HandlerSheerForceCheckFail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSheerForceCheckFail(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         IsAffectedBySheerForce(BattleEventVar_GetValue(BATTLE_EVAR_MOVE))) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
 }
 
-void HandlerSheerForceShrinkCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSheerForceShrinkCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
 }
 
-void HandlerSheerForceHitCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSheerForceHitCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         IsAffectedBySheerForce(BattleEventVar_GetValue(BATTLE_EVAR_MOVE))) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_SKIP_EVENT_FLAG, 1);
@@ -4097,7 +4098,7 @@ BOOL IsAffectedBySheerForce(u16 move) {
     return FALSE;
 }
 
-void HandlerDefiant(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDefiant(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleHandlerStatChangeParam *param;
 
@@ -4125,7 +4126,7 @@ const BattleEventHandlerEntry *EventAddDefiant(u32 *priority) {
     return sHandlersDefiant;
 }
 
-void HandlerDefeatist(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerDefeatist(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     u32 hp;
 
@@ -4147,7 +4148,7 @@ const BattleEventHandlerEntry *EventAddDefeatist(u32 *priority) {
     return sHandlersDefeatist;
 }
 
-void HandlerMultiscale(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMultiscale(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId && IsMonFullHP(GetBattleMon(flow, monId))) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x800);
     }
@@ -4162,7 +4163,7 @@ const BattleEventHandlerEntry *EventAddMultiscale(u32 *priority) {
     return sHandlersMultiscale;
 }
 
-void HandlerFriendGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFriendGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 targetId;
 
     targetId = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
@@ -4180,7 +4181,7 @@ const BattleEventHandlerEntry *EventAddFriendGuard(u32 *priority) {
     return sHandlersFriendGuard;
 }
 
-void HandlerHealer(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHealer(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 count;
     u8 i;
     BattleHandlerCureConditionParam *param;
@@ -4214,7 +4215,7 @@ const BattleEventHandlerEntry *EventAddHealer(u32 *priority) {
     return sHandlersHealer;
 }
 
-void HandlerToxicBoost(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerToxicBoost(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && CheckCondition(GetBattleMon(flow, monId), 5) &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_CATEGORY) == 1) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, 0x1800);
@@ -4230,7 +4231,7 @@ const BattleEventHandlerEntry *EventAddToxicBoost(u32 *priority) {
     return sHandlersToxicBoost;
 }
 
-void HandlerFlareBoost(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerFlareBoost(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && CheckCondition(GetBattleMon(flow, monId), 4) &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_CATEGORY) == MOVE_CATEGORY_SPECIAL) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, 0x1800);
@@ -4246,7 +4247,7 @@ const BattleEventHandlerEntry *EventAddFlareBoost(u32 *priority) {
     return sHandlersFlareBoost;
 }
 
-void HandlerTelepathy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerTelepathy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleHandlerMessageParam *param;
 
@@ -4273,7 +4274,7 @@ const BattleEventHandlerEntry *EventAddTelepathy(u32 *priority) {
     return sHandlersTelepathy;
 }
 
-void HandlerMoody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMoody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 i;
     u8 numberPairs;
     u8 numberUp;
@@ -4283,41 +4284,41 @@ void HandlerMoody(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *wor
     u32 j;
     BattleMon *mon;
     u8 numberDown;
-    MoodyWork *wk;
+    MoodyWork *work;
     u16 pair;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        wk = (MoodyWork *)BattleServerFlow_GetHandlerWork(flow, 0xb6);
+        work = (MoodyWork *)BattleServerFlow_GetHandlerWork(flow, 0xb6);
         mon = GetBattleMon(flow, monId);
         numberDown = 0;
         numberUp = 0;
         for (i = 0; i < 7; i++) {
             if (IsStatChangeValid(mon, i + 1, 1)) {
-                wk->up[numberUp++] = i + 1;
+                work->up[numberUp++] = i + 1;
             }
             if (IsStatChangeValid(mon, i + 1, -1)) {
-                wk->down[numberDown++] = i + 1;
+                work->down[numberDown++] = i + 1;
             }
         }
         downStat = 0;
         upStat = 0;
         if (numberUp == 0 && numberDown != 0) {
-            downStat = wk->down[BattleRandom(numberDown)];
+            downStat = work->down[BattleRandom(numberDown)];
         } else if (numberUp != 0 && numberDown == 0) {
-            upStat = wk->up[BattleRandom(numberUp)];
+            upStat = work->up[BattleRandom(numberUp)];
         } else if (numberUp != 0 && numberDown != 0) {
             numberPairs = 0;
             for (i = 0; i < numberUp; i++) {
                 for (j = 0; j < numberDown; j++) {
-                    if (wk->up[i] != wk->down[j]) {
-                        wk->pairs[numberPairs++] = (wk->up[i] << 8) | wk->down[j];
+                    if (work->up[i] != work->down[j]) {
+                        work->pairs[numberPairs++] = (work->up[i] << 8) | work->down[j];
                         if (numberPairs >= 0x54) {
                             break;
                         }
                     }
                 }
             }
-            pair = wk->pairs[BattleRandom(numberPairs)];
+            pair = work->pairs[BattleRandom(numberPairs)];
             upStat = pair >> 8;
             downStat = pair;
         }
@@ -4351,7 +4352,7 @@ const BattleEventHandlerEntry *EventAddMoody(u32 *priority) {
     return sHandlersMoody;
 }
 
-void HandlerOvercoat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerOvercoat(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && (s32)BattleEventVar_GetValue(BATTLE_EVAR_DAMAGE) > 0) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
@@ -4366,7 +4367,7 @@ const BattleEventHandlerEntry *EventAddOvercoat(u32 *priority) {
     return sHandlersOvercoat;
 }
 
-void HandlerPoisonTouch(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPoisonTouch(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerAddConditionParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -4393,7 +4394,7 @@ const BattleEventHandlerEntry *EventAddPoisonTouch(u32 *priority) {
     return sHandlersPoisonTouch;
 }
 
-void HandlerRegenerator(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRegenerator(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     u32 amount;
     u32 missing;
@@ -4437,12 +4438,12 @@ const BattleEventHandlerEntry *EventAddBigPecks(u32 *priority) {
     return sHandlersBigPecks;
 }
 
-void HandlerBigPecksCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardCheck(flow, monId, work, BATTLEMON_DEFENSE_STAGE);
+void HandlerBigPecksCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardCheck(flow, monId, data, BATTLEMON_DEFENSE_STAGE);
 }
 
-void HandlerBigPecksGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonStatDropGuardFixed(flow, monId, work, 0xcc);
+void HandlerBigPecksGuard(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonStatDropGuardFixed(flow, monId, data, 0xcc);
 }
 
 static const BattleEventHandlerEntry sHandlersSandRush[] = {
@@ -4455,7 +4456,7 @@ const BattleEventHandlerEntry *EventAddSandRush(u32 *priority) {
     return sHandlersSandRush;
 }
 
-void HandlerSandRush(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSandRush(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && GetWeather(flow) == BTL_WEATHER_SANDSTORM) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x2000);
     }
@@ -4470,7 +4471,7 @@ const BattleEventHandlerEntry *EventAddWonderSkin(u32 *priority) {
     return sHandlersWonderSkin;
 }
 
-void HandlerWonderSkin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerWonderSkin(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_MOVE_CATEGORY) == 0 && BattleEventVar_GetValue(BATTLE_EVAR_ACCURACY) > 50) {
         BattleEventVar_RewriteValue(BATTLE_EVAR_ACCURACY, 50);
@@ -4486,7 +4487,7 @@ const BattleEventHandlerEntry *EventAddAnalytic(u32 *priority) {
     return sHandlersAnalytic;
 }
 
-void HandlerAnalytic(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerAnalytic(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         !IsDelayedAttackMove(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) && IsMonLastInTurnOrder(flow, monId)) {
         BattleEventVar_MulValue(BATTLE_EVAR_POWER_RATIO, 0x14cd);
@@ -4503,7 +4504,7 @@ const BattleEventHandlerEntry *EventAddSandForce(u32 *priority) {
     return sHandlersSandForce;
 }
 
-void HandlerSandForce(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSandForce(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId && GetWeather(flow) == BTL_WEATHER_SANDSTORM) {
         switch ((u8)BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE)) {
         case TYPE_GROUND:
@@ -4515,7 +4516,7 @@ void HandlerSandForce(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 
     }
 }
 
-void HandlerZenMode(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerZenMode(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     u8 form;
     BattleHandlerChangeFormParam *param;
@@ -4536,7 +4537,7 @@ void HandlerZenMode(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *w
     }
 }
 
-void HandlerZenModeGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerZenModeGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerChangeFormParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId &&
@@ -4574,13 +4575,13 @@ BOOL HandlerInfiltratorSkipCheck(BattleEventItem *item, BtlServerFlow *flow, u32
     return FALSE;
 }
 
-void HandlerInfiltratorStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerInfiltratorStart(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         BattleEventItem_AttachSkipCheckHandler(item, HandlerInfiltratorSkipCheck);
     }
 }
 
-void HandlerInfiltratorEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerInfiltratorEnd(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventItem_DetachSkipCheckHandler(item);
     }
@@ -4605,7 +4606,7 @@ const BattleEventHandlerEntry *EventAddMoxie(u32 *priority) {
     return sHandlersMoxie;
 }
 
-void HandlerMoxie(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMoxie(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u32 count;
     u32 i;
     BattleHandlerStatChangeParam *param;
@@ -4635,7 +4636,7 @@ const BattleEventHandlerEntry *EventAddJustified(u32 *priority) {
     return sHandlersJustified;
 }
 
-void HandlerJustified(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerJustified(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleHandlerStatChangeParam *param;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
@@ -4660,7 +4661,7 @@ const BattleEventHandlerEntry *EventAddRattled(u32 *priority) {
     return sHandlersRattled;
 }
 
-void HandlerRattled(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerRattled(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 type;
     BattleHandlerStatChangeParam *param;
 
@@ -4688,7 +4689,7 @@ const BattleEventHandlerEntry *EventAddMummy(u32 *priority) {
     return sHandlersMummy;
 }
 
-void HandlerMummy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMummy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
     BattleHandlerAbilityChangeParam *param;
 
@@ -4710,7 +4711,7 @@ void HandlerMummy(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *wor
     }
 }
 
-void HandlerSapSipperCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerSapSipperCheckNoEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (CommonDamageRecoverCheck(flow, monId, 0xb)) {
         CommonTypeNoEffectRankUp(flow, monId, 1, 1);
     }
@@ -4725,7 +4726,7 @@ const BattleEventHandlerEntry *EventAddSapSipper(u32 *priority) {
     return sHandlersSapSipper;
 }
 
-void HandlerPrankster(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerPrankster(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 priority;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
@@ -4744,18 +4745,18 @@ const BattleEventHandlerEntry *EventAddPrankster(u32 *priority) {
     return sHandlersPrankster;
 }
 
-void HandlerMagicBounceCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonMagicCoatCheckMoveEffect(item, flow, monId, work);
+void HandlerMagicBounceCheck(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonMagicCoatCheckMoveEffect(item, flow, monId, data);
 }
 
-void HandlerMagicBounceWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    CommonMagicCoatWait(item, flow, monId, work);
+void HandlerMagicBounceWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
+    CommonMagicCoatWait(item, flow, monId, data);
 }
 
-void HandlerMagicBounceReflect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerMagicBounceReflect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId && BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1)) {
         BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_ADD, monId);
-        CommonMoveProtectedMessage(item, flow, monId, work);
+        CommonMoveProtectedMessage(item, flow, monId, data);
         BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_REMOVE, monId);
     }
 }
@@ -4771,7 +4772,7 @@ const BattleEventHandlerEntry *EventAddMagicBounce(u32 *priority) {
     return sHandlersMagicBounce;
 }
 
-void HandlerHarvest(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHarvest(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     BattleMon *mon;
     u16 berry;
     BattleHandlerSetItemParam *param;
@@ -4813,7 +4814,7 @@ const BattleEventHandlerEntry *EventAddHeavyMetal(u32 *priority) {
     return sHandlersHeavyMetal;
 }
 
-void HandlerHeavyMetal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerHeavyMetal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x2000);
     }
@@ -4828,15 +4829,15 @@ const BattleEventHandlerEntry *EventAddLightMetal(u32 *priority) {
     return sHandlersLightMetal;
 }
 
-void HandlerLightMetal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerLightMetal(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x800);
     }
 }
 
-void HandlerContrary(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerContrary(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        work[0] = BattleEventVar_RewriteValue(BATTLE_EVAR_AMOUNT, -BattleEventVar_GetValue(BATTLE_EVAR_AMOUNT));
+        data[0] = BattleEventVar_RewriteValue(BATTLE_EVAR_AMOUNT, -BattleEventVar_GetValue(BATTLE_EVAR_AMOUNT));
     }
 }
 
@@ -4849,17 +4850,17 @@ const BattleEventHandlerEntry *EventAddContrary(u32 *priority) {
     return sHandlersContrary;
 }
 
-void HandlerUnnerveMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerUnnerveMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
-        HandlerUnnerveRotationIn(item, flow, monId, work);
+        HandlerUnnerveRotationIn(item, flow, monId, data);
     }
 }
 
-void HandlerUnnerveRotationIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerUnnerveRotationIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 opposingSide;
     BattleHandlerMessageParam *param;
 
-    if (work[0] == 0) {
+    if (data[0] == 0) {
         opposingSide = GetOpposingSide(GetSideFromMonID(monId));
         BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_ADD, monId);
         param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
@@ -4868,7 +4869,7 @@ void HandlerUnnerveRotationIn(BattleEventItem *item, BtlServerFlow *flow, u8 mon
         BattleHandler_PopWork(flow, param);
         BattleHandler_PushRun(flow, BATTLE_HANDLER_ABILITY_POPUP_REMOVE, monId);
         BattleEventItem_AttachSkipCheckHandler(item, HandlerUnnerveSkipCheck);
-        work[0] = 1;
+        data[0] = 1;
     }
 }
 
@@ -4892,7 +4893,7 @@ const BattleEventHandlerEntry *EventAddUnnerve(u32 *priority) {
     return sHandlersUnnerve;
 }
 
-void HandlerImposter(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerImposter(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 pos;
     u8 targetId;
     BattleMon *target;
@@ -4935,20 +4936,20 @@ const BattleEventHandlerEntry *EventAddIllusion(u32 *priority) {
     return sHandlersIllusion;
 }
 
-void HandlerIllusionDamage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerIllusionDamage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) == monId &&
         BattleEventVar_GetValue(BATTLE_EVAR_SUBSTITUTE_FLAG) == 0) {
         CommonIllusionBreak(item, flow, monId);
     }
 }
 
-void HandlerIllusionGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerIllusionGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         CommonIllusionBreak(item, flow, monId);
     }
 }
 
-void HandlerIllusionChangeAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerIllusionChangeAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     if (BattleEventVar_GetValue(BATTLE_EVAR_NEW_ABILITY) != BattleEventItem_GetSubID(item) &&
         BattleEventVar_GetValue(BATTLE_EVAR_MON) == monId) {
         CommonIllusionBreak(item, flow, monId);
@@ -4976,7 +4977,7 @@ const BattleEventHandlerEntry *EventAddVictoryStar(u32 *priority) {
     return sHandlersVictoryStar;
 }
 
-void HandlerVictoryStar(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+void HandlerVictoryStar(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *data) {
     u8 attackerId;
 
     attackerId = BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER);

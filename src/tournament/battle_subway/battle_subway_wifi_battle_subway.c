@@ -376,12 +376,12 @@ typedef struct {
     BSubwayScoreData *score;
 } WifiBSubwayWork;
 
-typedef u32 (*WifiBSubwayModeFunction)(WifiBSubwayWork *wk, HeapID heapId);
+typedef u32 (*WifiBSubwayModeFunction)(WifiBSubwayWork *work, HeapID heapId);
 
 static BOOL WifiBSubway_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL WifiBSubway_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WifiBSubway_CanCheckError(WifiBSubwayWork *wk, int state);
+static BOOL WifiBSubway_CanCheckError(WifiBSubwayWork *work, int state);
 static void WifiBSubwayRoom_Init(WifiBSubwayRoom *room);
 static void WifiBSubwayRoom_RequestCount(WifiBSubwayRoom *room, WifiBSubwayError *error, u16 rank);
 static BOOL WifiBSubwayRoom_WaitCount(WifiBSubwayRoom *room, WifiBSubwayError *error);
@@ -419,25 +419,25 @@ static void WifiBSubwayError_SetCheckError(WifiBSubwayError *error, u32 checkErr
 static void WifiBSubwayError_SetHttpError(WifiBSubwayError *error, s32 status);
 static void WifiBSubwayError_StartHttp(WifiBSubwayError *error);
 static void WifiBSubwayError_CountHttp(WifiBSubwayError *error);
-static void WifiBSubway_CallRoomInput(WifiBSubwayWork *wk, HeapID heapId);
-static void WifiBSubway_CallRankInput(WifiBSubwayWork *wk, HeapID heapId);
-static void WifiBSubway_FreeCodeInput(WifiBSubwayWork *wk);
-static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *wk);
-static void WifiBSubway_CallLogin(WifiBSubwayWork *wk);
-static void WifiBSubway_FreeLogin(WifiBSubwayWork *wk);
-static u32 WifiBSubway_GetLoginResult(const WifiBSubwayWork *wk);
-static void WifiBSubway_CallLogout(WifiBSubwayWork *wk);
-static void WifiBSubway_FreeLogout(WifiBSubwayWork *wk);
-static u32 WifiBSubway_RunMode(WifiBSubwayWork *wk, HeapID heapId);
-static u32 WifiBSubway_UploadMain(WifiBSubwayWork *wk, HeapID heapId);
-static u32 WifiBSubway_DownloadTrainMain(WifiBSubwayWork *wk, HeapID heapId);
-static u32 WifiBSubway_DownloadLeadersMain(WifiBSubwayWork *wk, HeapID heapId);
-static void WifiBSubway_Connect(WifiBSubwayWork *wk);
-static BOOL WifiBSubway_WaitConnect(WifiBSubwayWork *wk);
-static void WifiBSubway_Disconnect(WifiBSubwayWork *wk);
-static BOOL WifiBSubway_WaitDisconnect(WifiBSubwayWork *wk);
-static BOOL WifiBSubway_PrintError(WifiBSubwayWork *wk);
-static BOOL WifiBSubway_WaitError(WifiBSubwayWork *wk);
+static void WifiBSubway_CallRoomInput(WifiBSubwayWork *work, HeapID heapId);
+static void WifiBSubway_CallRankInput(WifiBSubwayWork *work, HeapID heapId);
+static void WifiBSubway_FreeCodeInput(WifiBSubwayWork *work);
+static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *work);
+static void WifiBSubway_CallLogin(WifiBSubwayWork *work);
+static void WifiBSubway_FreeLogin(WifiBSubwayWork *work);
+static u32 WifiBSubway_GetLoginResult(const WifiBSubwayWork *work);
+static void WifiBSubway_CallLogout(WifiBSubwayWork *work);
+static void WifiBSubway_FreeLogout(WifiBSubwayWork *work);
+static u32 WifiBSubway_RunMode(WifiBSubwayWork *work, HeapID heapId);
+static u32 WifiBSubway_UploadMain(WifiBSubwayWork *work, HeapID heapId);
+static u32 WifiBSubway_DownloadTrainMain(WifiBSubwayWork *work, HeapID heapId);
+static u32 WifiBSubway_DownloadLeadersMain(WifiBSubwayWork *work, HeapID heapId);
+static void WifiBSubway_Connect(WifiBSubwayWork *work);
+static BOOL WifiBSubway_WaitConnect(WifiBSubwayWork *work);
+static void WifiBSubway_Disconnect(WifiBSubwayWork *work);
+static BOOL WifiBSubway_WaitDisconnect(WifiBSubwayWork *work);
+static BOOL WifiBSubway_PrintError(WifiBSubwayWork *work);
+static BOOL WifiBSubway_WaitError(WifiBSubwayWork *work);
 static void WifiBSubwayView_Init(WifiBSubwayView *view, HeapID heapId);
 static void WifiBSubwayView_Free(WifiBSubwayView *view);
 static void WifiBSubwayView_Update(WifiBSubwayView *view);
@@ -451,8 +451,8 @@ static void WifiBSubwayView_StartYesNumber(WifiBSubwayView *view);
 static u32 WifiBSubwayView_UpdateYesNumber(WifiBSubwayView *view);
 static void WifiBSubwayView_StartWaitIcon(WifiBSubwayView *view);
 static void WifiBSubwayView_StopWaitIcon(WifiBSubwayView *view);
-static void WifiBSubway_StartSave(WifiBSubwayWork *wk);
-static BOOL WifiBSubway_WaitSave(WifiBSubwayWork *wk);
+static void WifiBSubway_StartSave(WifiBSubwayWork *work);
+static BOOL WifiBSubway_WaitSave(WifiBSubwayWork *work);
 
 const GameProcFunctions WIFI_BATTLE_SUBWAY_PROC_FUNCTIONS = {
     WifiBSubway_ProcInit,
@@ -465,37 +465,37 @@ static ConfirmDialogSetup sWifiBSubwayYesNoSetup = { YES_NO_BG, 24, 13, 12, 0 };
 static int sWifiBSubwayRoomBlocks[CODE_INPUT_BLOCK_COUNT] = { 3, 0, 0 };
 static int sWifiBSubwayRankBlocks[CODE_INPUT_BLOCK_COUNT] = { 2, 0, 0 };
 
-static BOOL WifiBSubway_ProcInit(GameProc *proc, u32 *state, void *paramPtr, void *work) {
+static BOOL WifiBSubway_ProcInit(GameProc *proc, u32 *state, void *paramPtr, void *data) {
     WifiBSubwayParam *param = paramPtr;
-    WifiBSubwayWork *wk;
+    WifiBSubwayWork *work;
     GameData *gameData;
     SaveControl *save;
 
     GFL_OvlLoad(OVERLAY_ID(189));
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFI_BATTLE_SUBWAY, 0x18000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiBSubwayWork), HEAPID_WIFI_BATTLE_SUBWAY);
-    MI_CpuFill8(wk, 0, sizeof(WifiBSubwayWork));
-    wk->param = param;
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBSubwayWork), HEAPID_WIFI_BATTLE_SUBWAY);
+    MI_CpuFill8(work, 0, sizeof(WifiBSubwayWork));
+    work->param = param;
     param->result = WIFI_BATTLE_SUBWAY_RESULT_ERROR;
-    gameData = GSYS_GetGameData(wk->param->gsys);
+    gameData = GSYS_GetGameData(work->param->gsys);
     save = GameData_GetSaveControl(gameData);
-    wk->gameData = gameData;
-    wk->adventure = getSaveAdventureDataBlk(save);
-    wk->wifiList = GameData_GetWifiList(gameData);
-    wk->playerInfo = GetGameDataPlayerInfo(gameData);
-    wk->wifiData = GameData_GetBSubwayWifiData(gameData);
-    wk->score = GameData_GetBSubwayScoreData(gameData);
-    WifiBSubwayRoom_Init(&wk->room);
-    WifiBSubwayUpload_Init(&wk->upload, HEAPID_WIFI_BATTLE_SUBWAY);
-    WifiBSubwayError_Init(&wk->error);
+    work->gameData = gameData;
+    work->adventure = getSaveAdventureDataBlk(save);
+    work->wifiList = GameData_GetWifiList(gameData);
+    work->playerInfo = GetGameDataPlayerInfo(gameData);
+    work->wifiData = GameData_GetBSubwayWifiData(gameData);
+    work->score = GameData_GetBSubwayScoreData(gameData);
+    WifiBSubwayRoom_Init(&work->room);
+    WifiBSubwayUpload_Init(&work->upload, HEAPID_WIFI_BATTLE_SUBWAY);
+    WifiBSubwayError_Init(&work->error);
     return TRUE;
 }
 
-static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBSubwayWork *wk = work;
+static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiBSubwayWork *work = data;
 
-    if (WifiBSubway_CanCheckError(wk, *state)) {
-        if (WifiBSubwayError_Check(&wk->error) || GFL_NetErrCheck()) {
+    if (WifiBSubway_CanCheckError(work, *state)) {
+        if (WifiBSubwayError_Check(&work->error) || GFL_NetErrCheck()) {
             *state = STATE_ERROR;
         }
     }
@@ -514,19 +514,19 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
         }
         break;
     case STATE_LOGIN:
-        WifiBSubway_CallLogin(wk);
+        WifiBSubway_CallLogin(work);
         (*state)++;
         break;
     case STATE_LOGIN_WAIT:
-        if (WifiBSubway_GetLoginResult(wk) == WIFILOGIN_RESULT_OK) {
+        if (WifiBSubway_GetLoginResult(work) == WIFILOGIN_RESULT_OK) {
             (*state)++;
         } else {
-            wk->param->result = WIFI_BATTLE_SUBWAY_RESULT_CANCEL;
+            work->param->result = WIFI_BATTLE_SUBWAY_RESULT_CANCEL;
             *state = STATE_BGM_END;
         }
         break;
     case STATE_VIEW_INIT:
-        WifiBSubwayView_Init(&wk->view, HEAPID_WIFI_BATTLE_SUBWAY);
+        WifiBSubwayView_Init(&work->view, HEAPID_WIFI_BATTLE_SUBWAY);
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
         (*state)++;
         break;
@@ -536,65 +536,65 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
         }
         break;
     case STATE_CONNECT:
-        WifiBSubway_Connect(wk);
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_CommunicatingPleaseStandBy);
-        WifiBSubwayView_StartWaitIcon(&wk->view);
+        WifiBSubway_Connect(work);
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_CommunicatingPleaseStandBy);
+        WifiBSubwayView_StartWaitIcon(&work->view);
         (*state)++;
         break;
     case STATE_CONNECT_WAIT:
-        if (WifiBSubway_WaitConnect(wk)) {
+        if (WifiBSubway_WaitConnect(work)) {
             (*state)++;
         }
         break;
     case STATE_CONNECT_PRINT_WAIT:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
             (*state)++;
         }
         break;
     case STATE_CHECK_NAME:
-        WifiBSubwayUpload_CheckName(&wk->upload, wk->gameData, HEAPID_WIFI_BATTLE_SUBWAY);
+        WifiBSubwayUpload_CheckName(&work->upload, work->gameData, HEAPID_WIFI_BATTLE_SUBWAY);
         (*state)++;
         break;
     case STATE_CHECK_NAME_WAIT:
-        if (WifiBSubwayUpload_WaitCheckName(&wk->upload, HEAPID_WIFI_BATTLE_SUBWAY)) {
+        if (WifiBSubwayUpload_WaitCheckName(&work->upload, HEAPID_WIFI_BATTLE_SUBWAY)) {
             (*state)++;
         }
         break;
     case STATE_SET_PROFILE:
-        WifiBSubwayUpload_SetProfile(&wk->upload, wk->gameData, &wk->error);
+        WifiBSubwayUpload_SetProfile(&work->upload, work->gameData, &work->error);
         (*state)++;
         break;
     case STATE_SET_PROFILE_WAIT:
-        if (WifiBSubwayUpload_WaitProfile(&wk->upload, &wk->error)) {
+        if (WifiBSubwayUpload_WaitProfile(&work->upload, &work->error)) {
             (*state)++;
         }
         break;
     case STATE_MODE_MAIN: {
-        u32 result = WifiBSubway_RunMode(wk, HEAPID_WIFI_BATTLE_SUBWAY);
+        u32 result = WifiBSubway_RunMode(work, HEAPID_WIFI_BATTLE_SUBWAY);
 
         if (result == MODE_RESULT_END) {
-            wk->param->result = WIFI_BATTLE_SUBWAY_RESULT_OK;
+            work->param->result = WIFI_BATTLE_SUBWAY_RESULT_OK;
             (*state)++;
         } else if (result == MODE_RESULT_CANCEL) {
-            wk->param->result = WIFI_BATTLE_SUBWAY_RESULT_CANCEL;
+            work->param->result = WIFI_BATTLE_SUBWAY_RESULT_CANCEL;
             (*state)++;
         }
         break;
     }
     case STATE_DISCONNECT:
-        WifiBSubway_Disconnect(wk);
+        WifiBSubway_Disconnect(work);
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 1);
         (*state)++;
         break;
     case STATE_DISCONNECT_WAIT:
-        if (WifiBSubway_WaitDisconnect(wk) && !GFL_FadeIsRunning()) {
-            WifiBSubwayView_Free(&wk->view);
+        if (WifiBSubway_WaitDisconnect(work) && !GFL_FadeIsRunning()) {
+            WifiBSubwayView_Free(&work->view);
             (*state)++;
         }
         break;
     case STATE_LOGOUT:
         if (!GFL_NetErrShow(FALSE)) {
-            WifiBSubway_CallLogout(wk);
+            WifiBSubway_CallLogout(work);
         }
         (*state)++;
         break;
@@ -610,34 +610,34 @@ static BOOL WifiBSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *
     case STATE_END:
         return TRUE;
     case STATE_ERROR:
-        if (WifiBSubway_PrintError(wk)) {
+        if (WifiBSubway_PrintError(work)) {
             *state = STATE_ERROR_WAIT;
         } else {
             *state = STATE_DISCONNECT;
         }
-        WifiBSubwayUpload_CancelCheck(&wk->upload);
+        WifiBSubwayUpload_CancelCheck(&work->upload);
         break;
     case STATE_ERROR_WAIT:
-        if (WifiBSubway_WaitError(wk)) {
+        if (WifiBSubway_WaitError(work)) {
             *state = STATE_DISCONNECT;
         }
         break;
     }
-    if (wk->dpwActive) {
+    if (work->dpwActive) {
         DpwBt_Process();
     }
-    WifiBSubwayView_Update(&wk->view);
+    WifiBSubwayView_Update(&work->view);
     return FALSE;
 }
 
-static BOOL WifiBSubway_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBSubwayWork *wk = work;
+static BOOL WifiBSubway_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiBSubwayWork *work = data;
 
-    WifiBSubway_FreeCodeInput(wk);
-    WifiBSubway_FreeLogin(wk);
-    WifiBSubway_FreeLogout(wk);
-    WifiBSubwayUpload_Free(&wk->upload);
-    WifiBSubwayView_Free(&wk->view);
+    WifiBSubway_FreeCodeInput(work);
+    WifiBSubway_FreeLogin(work);
+    WifiBSubway_FreeLogout(work);
+    WifiBSubwayUpload_Free(&work->upload);
+    WifiBSubwayView_Free(&work->view);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFI_BATTLE_SUBWAY);
     GFL_OvlUnload(OVERLAY_ID(189));
@@ -648,8 +648,8 @@ static BOOL WifiBSubway_ProcExit(GameProc *proc, u32 *state, void *param, void *
 }
 
 // Whether an error is acted on: up to the mode's steps, while the server library runs and nothing is being saved
-static BOOL WifiBSubway_CanCheckError(WifiBSubwayWork *wk, int state) {
-    if (state <= STATE_MODE_MAIN && !GFL_FadeIsRunning() && wk->dpwActive && !wk->saving) {
+static BOOL WifiBSubway_CanCheckError(WifiBSubwayWork *work, int state) {
+    if (state <= STATE_MODE_MAIN && !GFL_FadeIsRunning() && work->dpwActive && !work->saving) {
         return TRUE;
     }
     return FALSE;
@@ -864,8 +864,8 @@ static void WifiBSubwayUpload_FillPlayer(Dpw_Bt_Player *player, GameData *gameDa
 }
 
 // Ends the check's request when the Wi-Fi library reports an error
-static void WifiBSubwayUpload_OnError(void *work, int code, int type, int error) {
-    WifiBSubwayUpload *upload = work;
+static void WifiBSubwayUpload_OnError(void *data, int code, int type, int error) {
+    WifiBSubwayUpload *upload = data;
 
     if (upload->nhttp != NULL) {
         NHttpRap_EndRequest(upload->nhttp);
@@ -1145,30 +1145,30 @@ static void WifiBSubwayError_CountHttp(WifiBSubwayError *error) {
 }
 
 // Opens the code input screen for a train's number
-static void WifiBSubway_CallRoomInput(WifiBSubwayWork *wk, HeapID heapId) {
-    sWifiBSubwayRoomBlocks[0] = WifiBSubwayRoom_GetCountDigits(&wk->room);
-    wk->codeInput = CodeInputParam_Create(heapId, CODE_INPUT_MODE_TRAIN, WifiBSubwayRoom_GetCount(&wk->room), 3,
-                                          sWifiBSubwayRoomBlocks);
-    GSYS_QueueProc(wk->param->gsys, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS, wk->codeInput);
+static void WifiBSubway_CallRoomInput(WifiBSubwayWork *work, HeapID heapId) {
+    sWifiBSubwayRoomBlocks[0] = WifiBSubwayRoom_GetCountDigits(&work->room);
+    work->codeInput = CodeInputParam_Create(heapId, CODE_INPUT_MODE_TRAIN, WifiBSubwayRoom_GetCount(&work->room), 3,
+                                            sWifiBSubwayRoomBlocks);
+    GSYS_QueueProc(work->param->gsys, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS, work->codeInput);
 }
 
 // Opens the code input screen for a rank
-static void WifiBSubway_CallRankInput(WifiBSubwayWork *wk, HeapID heapId) {
-    wk->codeInput = CodeInputParam_Create(heapId, CODE_INPUT_MODE_RANK, RANK_MAX, 2, sWifiBSubwayRankBlocks);
-    GSYS_QueueProc(wk->param->gsys, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS, wk->codeInput);
+static void WifiBSubway_CallRankInput(WifiBSubwayWork *work, HeapID heapId) {
+    work->codeInput = CodeInputParam_Create(heapId, CODE_INPUT_MODE_RANK, RANK_MAX, 2, sWifiBSubwayRankBlocks);
+    GSYS_QueueProc(work->param->gsys, OVERLAY_CODE_INPUT, &CODE_INPUT_PROC_FUNCTIONS, work->codeInput);
 }
 
-static void WifiBSubway_FreeCodeInput(WifiBSubwayWork *wk) {
-    if (wk->codeInput != NULL) {
-        CodeInputParam_Free(wk->codeInput);
-        wk->codeInput = NULL;
+static void WifiBSubway_FreeCodeInput(WifiBSubwayWork *work) {
+    if (work->codeInput != NULL) {
+        CodeInputParam_Free(work->codeInput);
+        work->codeInput = NULL;
     }
 }
 
 // The number typed, from ASCII or full-width digits
-static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *wk) {
+static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *work) {
     u16 terminator = GFL_StringBufGetTerminator();
-    const u16 *chars = GFL_StringBufGetStringPtr(wk->codeInput->str);
+    const u16 *chars = GFL_StringBufGetStringPtr(work->codeInput->str);
     u32 number = 0;
     u16 i;
 
@@ -1184,99 +1184,99 @@ static u32 WifiBSubway_GetCodeInputNumber(WifiBSubwayWork *wk) {
     return number;
 }
 
-static void WifiBSubway_CallLogin(WifiBSubwayWork *wk) {
-    wk->login.gameData = wk->gameData;
-    wk->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
-    wk->login.keepBgm = TRUE;
-    wk->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
-    wk->login.serviceId = WIFILOGIN_SERVICE_BATTLE_SUBWAY;
-    wk->login.buffer = wk->loginBuffer;
-    GSYS_QueueProc(wk->param->gsys, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &wk->login);
+static void WifiBSubway_CallLogin(WifiBSubwayWork *work) {
+    work->login.gameData = work->gameData;
+    work->login.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    work->login.keepBgm = TRUE;
+    work->login.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
+    work->login.serviceId = WIFILOGIN_SERVICE_BATTLE_SUBWAY;
+    work->login.buffer = work->loginBuffer;
+    GSYS_QueueProc(work->param->gsys, OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, &work->login);
 }
 
-static void WifiBSubway_FreeLogin(WifiBSubwayWork *wk) {
+static void WifiBSubway_FreeLogin(WifiBSubwayWork *work) {
 }
 
-static u32 WifiBSubway_GetLoginResult(const WifiBSubwayWork *wk) {
-    return wk->login.result;
+static u32 WifiBSubway_GetLoginResult(const WifiBSubwayWork *work) {
+    return work->login.result;
 }
 
-static void WifiBSubway_CallLogout(WifiBSubwayWork *wk) {
-    wk->logout.gameData = wk->gameData;
-    wk->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
-    wk->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
-    wk->logout.keepBgm = TRUE;
-    GSYS_QueueProc(wk->param->gsys, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &wk->logout);
+static void WifiBSubway_CallLogout(WifiBSubwayWork *work) {
+    work->logout.gameData = work->gameData;
+    work->logout.displayStyle = WIFILOGIN_DISPLAY_STYLE_PDW_ACCOUNT;
+    work->logout.messageStyle = WIFILOGIN_MESSAGE_STYLE_GAME_SYNC;
+    work->logout.keepBgm = TRUE;
+    GSYS_QueueProc(work->param->gsys, OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, &work->logout);
 }
 
-static void WifiBSubway_FreeLogout(WifiBSubwayWork *wk) {
+static void WifiBSubway_FreeLogout(WifiBSubwayWork *work) {
 }
 
 // Runs the mode's step, and returns a MODE_RESULT_*
-static u32 WifiBSubway_RunMode(WifiBSubwayWork *wk, HeapID heapId) {
+static u32 WifiBSubway_RunMode(WifiBSubwayWork *work, HeapID heapId) {
     WifiBSubwayModeFunction funcs[] = {
         WifiBSubway_UploadMain,
         WifiBSubway_DownloadTrainMain,
         WifiBSubway_DownloadLeadersMain,
     };
 
-    return funcs[wk->param->mode](wk, heapId);
+    return funcs[work->param->mode](work, heapId);
 }
 
 // Sends the record: the team's Pokémon are checked, a second time if one failed, and the record sent and marked sent
-static u32 WifiBSubway_UploadMain(WifiBSubwayWork *wk, HeapID heapId) {
-    switch (wk->seq) {
+static u32 WifiBSubway_UploadMain(WifiBSubwayWork *work, HeapID heapId) {
+    switch (work->seq) {
     case UPLOAD_PRINT_SENDING:
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_SendingRecordDataDont);
-        wk->seq++;
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_SendingRecordDataDont);
+        work->seq++;
         break;
     case UPLOAD_CHECK_TEAM:
-        WifiBSubwayUpload_CheckPokemon(&wk->upload, &wk->error, wk->loginBuffer, heapId);
-        wk->seq++;
+        WifiBSubwayUpload_CheckPokemon(&work->upload, &work->error, work->loginBuffer, heapId);
+        work->seq++;
         break;
     case UPLOAD_WAIT_CHECK_TEAM: {
-        u32 result = WifiBSubwayUpload_WaitCheckPokemon(&wk->upload, &wk->error, FALSE);
+        u32 result = WifiBSubwayUpload_WaitCheckPokemon(&work->upload, &work->error, FALSE);
 
         if (result == CHECK_RESULT_OK) {
-            wk->seq = UPLOAD_SEND_RECORD;
+            work->seq = UPLOAD_SEND_RECORD;
         } else if (result == CHECK_RESULT_NG) {
-            wk->seq = UPLOAD_RECHECK_TEAM;
+            work->seq = UPLOAD_RECHECK_TEAM;
         }
         break;
     }
     case UPLOAD_RECHECK_TEAM:
-        WifiBSubwayUpload_CheckPokemon(&wk->upload, &wk->error, wk->loginBuffer, heapId);
-        wk->seq++;
+        WifiBSubwayUpload_CheckPokemon(&work->upload, &work->error, work->loginBuffer, heapId);
+        work->seq++;
         break;
     case UPLOAD_WAIT_RECHECK_TEAM:
-        if (WifiBSubwayUpload_WaitCheckPokemon(&wk->upload, &wk->error, TRUE) == CHECK_RESULT_OK) {
-            wk->seq = UPLOAD_SEND_RECORD;
+        if (WifiBSubwayUpload_WaitCheckPokemon(&work->upload, &work->error, TRUE) == CHECK_RESULT_OK) {
+            work->seq = UPLOAD_SEND_RECORD;
         }
         break;
     case UPLOAD_SEND_RECORD:
-        WifiBSubwayUpload_Send(&wk->upload, &wk->error);
-        wk->seq++;
+        WifiBSubwayUpload_Send(&work->upload, &work->error);
+        work->seq++;
         break;
     case UPLOAD_WAIT_SEND_RECORD:
-        if (WifiBSubwayUpload_WaitSend(&wk->upload, &wk->error) && WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayUpload_WaitSend(&work->upload, &work->error) && WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case UPLOAD_SAVE_SENT_RECORD:
-        BSubwayScoreData_SetFlag(wk->score, 1, BATTLE_SUBWAY_FLAG_RESET);
-        WifiBSubway_StartSave(wk);
-        wk->seq++;
+        BSubwayScoreData_SetFlag(work->score, 1, BATTLE_SUBWAY_FLAG_RESET);
+        WifiBSubway_StartSave(work);
+        work->seq++;
         break;
     case UPLOAD_WAIT_SAVE:
-        if (WifiBSubway_WaitSave(wk)) {
-            WifiBSubwayView_StopWaitIcon(&wk->view);
-            WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_DataHasBeenSent);
-            wk->seq++;
+        if (WifiBSubway_WaitSave(work)) {
+            WifiBSubwayView_StopWaitIcon(&work->view);
+            WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_DataHasBeenSent);
+            work->seq++;
         }
         break;
     case UPLOAD_WAIT_SENT_MESSAGE:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case UPLOAD_END:
@@ -1286,130 +1286,130 @@ static u32 WifiBSubway_UploadMain(WifiBSubwayWork *wk, HeapID heapId) {
 }
 
 // Downloads a train of the player's rank: the player types its number, and a train already taken today is refused
-static u32 WifiBSubway_DownloadTrainMain(WifiBSubwayWork *wk, HeapID heapId) {
+static u32 WifiBSubway_DownloadTrainMain(WifiBSubwayWork *work, HeapID heapId) {
     RTCTime time;
     RTCDate date;
 
-    switch (wk->seq) {
+    switch (work->seq) {
     case TRAIN_REQUEST_COUNT:
-        WifiBSubwayRoom_RequestCount(&wk->room, &wk->error, BSubwayScoreData_GetWifiRank(wk->score));
-        wk->seq++;
+        WifiBSubwayRoom_RequestCount(&work->room, &work->error, BSubwayScoreData_GetWifiRank(work->score));
+        work->seq++;
         break;
     case TRAIN_WAIT_COUNT:
-        if (WifiBSubwayRoom_WaitCount(&wk->room, &wk->error)) {
-            wk->seq++;
+        if (WifiBSubwayRoom_WaitCount(&work->room, &work->error)) {
+            work->seq++;
         }
         break;
     case TRAIN_PRINT_ROOM_PROMPT:
-        WifiBSubwayView_StopWaitIcon(&wk->view);
-        WifiBSubwayView_SetNumber(&wk->view, 0, WifiBSubwayRoom_GetCount(&wk->room),
-                                  WifiBSubwayRoom_GetCountDigits(&wk->room));
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_EnterTrainNumber01);
-        wk->seq++;
+        WifiBSubwayView_StopWaitIcon(&work->view);
+        WifiBSubwayView_SetNumber(&work->view, 0, WifiBSubwayRoom_GetCount(&work->room),
+                                  WifiBSubwayRoom_GetCountDigits(&work->room));
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_EnterTrainNumber01);
+        work->seq++;
         break;
     case TRAIN_WAIT_ROOM_PROMPT:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case TRAIN_FADE_OUT:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 1);
-        wk->seq++;
+        work->seq++;
         break;
     case TRAIN_WAIT_FADE_OUT:
         if (!GFL_FadeIsRunning()) {
-            WifiBSubwayView_Free(&wk->view);
-            wk->seq++;
+            WifiBSubwayView_Free(&work->view);
+            work->seq++;
         }
         break;
     case TRAIN_CALL_ROOM_INPUT:
-        WifiBSubway_CallRoomInput(wk, heapId);
-        wk->seq++;
+        WifiBSubway_CallRoomInput(work, heapId);
+        work->seq++;
         break;
     case TRAIN_RESTORE_VIEW:
-        wk->inputNumber = WifiBSubway_GetCodeInputNumber(wk);
-        WifiBSubway_FreeCodeInput(wk);
-        WifiBSubwayView_Init(&wk->view, heapId);
+        work->inputNumber = WifiBSubway_GetCodeInputNumber(work);
+        WifiBSubway_FreeCodeInput(work);
+        WifiBSubwayView_Init(&work->view, heapId);
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
-        wk->seq++;
+        work->seq++;
         break;
     case TRAIN_CHECK_ROOM_INPUT:
         if (!GFL_FadeIsRunning()) {
-            u32 rank = WifiBSubwayRoom_GetRank(&wk->room);
-            u32 number = wk->inputNumber;
-            u32 count = WifiBSubwayRoom_GetCount(&wk->room);
+            u32 rank = WifiBSubwayRoom_GetRank(&work->room);
+            u32 number = work->inputNumber;
+            u32 count = WifiBSubwayRoom_GetCount(&work->room);
 
             DWC_GetDateTime(&date, &time);
             if (number < 1 || number > count) {
-                wk->seq = TRAIN_PRINT_CANCEL_PROMPT;
-            } else if (BSubwayWifiData_GetRoomFlag(wk->wifiData, rank, number, &date)) {
-                wk->seq = TRAIN_PRINT_ALREADY_TAKEN;
+                work->seq = TRAIN_PRINT_CANCEL_PROMPT;
+            } else if (BSubwayWifiData_GetRoomFlag(work->wifiData, rank, number, &date)) {
+                work->seq = TRAIN_PRINT_ALREADY_TAKEN;
             } else {
-                WifiBSubwayRoom_Download(&wk->room, &wk->error, wk->inputNumber);
-                WifiBSubwayView_SetNumber(&wk->view, 0, WifiBSubwayRoom_GetNumber(&wk->room),
-                                          WifiBSubwayRoom_GetCountDigits(&wk->room));
-                WifiBSubwayView_SetNumber(&wk->view, 1, WifiBSubwayRoom_GetRank(&wk->room), 2);
-                WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_ReceivingDataRankTrain);
-                WifiBSubwayView_StartWaitIcon(&wk->view);
-                wk->seq++;
+                WifiBSubwayRoom_Download(&work->room, &work->error, work->inputNumber);
+                WifiBSubwayView_SetNumber(&work->view, 0, WifiBSubwayRoom_GetNumber(&work->room),
+                                          WifiBSubwayRoom_GetCountDigits(&work->room));
+                WifiBSubwayView_SetNumber(&work->view, 1, WifiBSubwayRoom_GetRank(&work->room), 2);
+                WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_ReceivingDataRankTrain);
+                WifiBSubwayView_StartWaitIcon(&work->view);
+                work->seq++;
             }
         }
         break;
     case TRAIN_WAIT_DOWNLOAD:
-        if (WifiBSubwayRoom_WaitDownload(&wk->room, &wk->error) && WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayRoom_WaitDownload(&work->room, &work->error) && WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case TRAIN_SAVE_TRAIN:
-        WifiBSubwayRoom_FixData(&wk->room);
-        WifiBSubwayRoom_SavePlayers(&wk->room, wk->wifiData);
-        WifiBSubwayRoom_SaveLeaders(&wk->room, wk->wifiData);
-        WifiBSubway_StartSave(wk);
-        wk->seq++;
+        WifiBSubwayRoom_FixData(&work->room);
+        WifiBSubwayRoom_SavePlayers(&work->room, work->wifiData);
+        WifiBSubwayRoom_SaveLeaders(&work->room, work->wifiData);
+        WifiBSubway_StartSave(work);
+        work->seq++;
         break;
     case TRAIN_WAIT_SAVE:
-        if (WifiBSubway_WaitSave(wk)) {
-            WifiBSubwayView_StopWaitIcon(&wk->view);
-            WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_DataHasBeenReceived);
-            wk->seq++;
+        if (WifiBSubway_WaitSave(work)) {
+            WifiBSubwayView_StopWaitIcon(&work->view);
+            WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_DataHasBeenReceived);
+            work->seq++;
         }
         break;
     case TRAIN_WAIT_RECEIVED_MESSAGE:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case TRAIN_END:
         return MODE_RESULT_END;
     case TRAIN_PRINT_ALREADY_TAKEN:
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_MayNotChallengeTrain);
-        wk->seq++;
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_MayNotChallengeTrain);
+        work->seq++;
         break;
     case TRAIN_WAIT_ALREADY_TAKEN:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq = TRAIN_PRINT_ROOM_PROMPT;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq = TRAIN_PRINT_ROOM_PROMPT;
         }
         break;
     case TRAIN_PRINT_CANCEL_PROMPT:
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_CancelChallenge);
-        wk->seq++;
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_CancelChallenge);
+        work->seq++;
         break;
     case TRAIN_WAIT_CANCEL_PROMPT:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case TRAIN_START_CANCEL_MENU:
-        WifiBSubwayView_StartYesNumber(&wk->view);
-        wk->seq++;
+        WifiBSubwayView_StartYesNumber(&work->view);
+        work->seq++;
         break;
     case TRAIN_WAIT_CANCEL_MENU: {
-        u32 result = WifiBSubwayView_UpdateYesNumber(&wk->view);
+        u32 result = WifiBSubwayView_UpdateYesNumber(&work->view);
 
         if (result == CONFIRM_DIALOG_RESULT_YES) {
             return MODE_RESULT_CANCEL;
         } else if (result == BMPMENU_CANCEL) {
-            wk->seq = TRAIN_PRINT_ROOM_PROMPT;
+            work->seq = TRAIN_PRINT_ROOM_PROMPT;
         }
         break;
     }
@@ -1418,149 +1418,149 @@ static u32 WifiBSubway_DownloadTrainMain(WifiBSubwayWork *wk, HeapID heapId) {
 }
 
 // Downloads the leaders of a train: the player types its rank and its number
-static u32 WifiBSubway_DownloadLeadersMain(WifiBSubwayWork *wk, HeapID heapId) {
-    switch (wk->seq) {
+static u32 WifiBSubway_DownloadLeadersMain(WifiBSubwayWork *work, HeapID heapId) {
+    switch (work->seq) {
     case LEADERS_PRINT_RANK_PROMPT:
-        WifiBSubwayView_StopWaitIcon(&wk->view);
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_EnterRankTrain01);
-        wk->seq++;
+        WifiBSubwayView_StopWaitIcon(&work->view);
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_EnterRankTrain01);
+        work->seq++;
         break;
     case LEADERS_WAIT_RANK_PROMPT:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case LEADERS_FADE_OUT_RANK:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 1);
-        wk->seq++;
+        work->seq++;
         break;
     case LEADERS_WAIT_FADE_OUT_RANK:
         if (!GFL_FadeIsRunning()) {
-            WifiBSubwayView_Free(&wk->view);
-            wk->seq++;
+            WifiBSubwayView_Free(&work->view);
+            work->seq++;
         }
         break;
     case LEADERS_CALL_RANK_INPUT:
-        WifiBSubway_CallRankInput(wk, heapId);
-        wk->seq++;
+        WifiBSubway_CallRankInput(work, heapId);
+        work->seq++;
         break;
     case LEADERS_RESTORE_RANK_VIEW:
-        wk->inputNumber = WifiBSubway_GetCodeInputNumber(wk);
-        WifiBSubway_FreeCodeInput(wk);
-        WifiBSubwayView_Init(&wk->view, heapId);
+        work->inputNumber = WifiBSubway_GetCodeInputNumber(work);
+        WifiBSubway_FreeCodeInput(work);
+        WifiBSubwayView_Init(&work->view, heapId);
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
-        wk->seq++;
+        work->seq++;
         break;
     case LEADERS_CHECK_RANK_INPUT:
         if (!GFL_FadeIsRunning()) {
-            if (wk->inputNumber >= 1 && wk->inputNumber <= RANK_MAX) {
-                WifiBSubwayRoom_RequestCount(&wk->room, &wk->error, wk->inputNumber);
-                WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_CommunicatingPleaseStandBy);
-                WifiBSubwayView_StartWaitIcon(&wk->view);
-                wk->seq++;
+            if (work->inputNumber >= 1 && work->inputNumber <= RANK_MAX) {
+                WifiBSubwayRoom_RequestCount(&work->room, &work->error, work->inputNumber);
+                WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_CommunicatingPleaseStandBy);
+                WifiBSubwayView_StartWaitIcon(&work->view);
+                work->seq++;
             } else {
-                wk->seq = LEADERS_PRINT_CANCEL_PROMPT;
+                work->seq = LEADERS_PRINT_CANCEL_PROMPT;
             }
         }
         break;
     case LEADERS_WAIT_COUNT:
-        if (WifiBSubwayRoom_WaitCount(&wk->room, &wk->error)) {
-            WifiBSubwayView_StopWaitIcon(&wk->view);
-            WifiBSubwayView_SetNumber(&wk->view, 0, WifiBSubwayRoom_GetCount(&wk->room),
-                                      WifiBSubwayRoom_GetCountDigits(&wk->room));
-            WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_EnterTrainNumber01_2);
-            wk->seq++;
+        if (WifiBSubwayRoom_WaitCount(&work->room, &work->error)) {
+            WifiBSubwayView_StopWaitIcon(&work->view);
+            WifiBSubwayView_SetNumber(&work->view, 0, WifiBSubwayRoom_GetCount(&work->room),
+                                      WifiBSubwayRoom_GetCountDigits(&work->room));
+            WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_EnterTrainNumber01_2);
+            work->seq++;
         }
         break;
     case LEADERS_WAIT_ROOM_PROMPT:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case LEADERS_FADE_OUT_ROOM:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 1);
-        wk->seq++;
+        work->seq++;
         break;
     case LEADERS_WAIT_FADE_OUT_ROOM:
         if (!GFL_FadeIsRunning()) {
-            WifiBSubwayView_Free(&wk->view);
-            wk->seq++;
+            WifiBSubwayView_Free(&work->view);
+            work->seq++;
         }
         break;
     case LEADERS_CALL_ROOM_INPUT:
-        WifiBSubway_CallRoomInput(wk, heapId);
-        wk->seq++;
+        WifiBSubway_CallRoomInput(work, heapId);
+        work->seq++;
         break;
     case LEADERS_RESTORE_ROOM_VIEW:
-        wk->inputNumber = WifiBSubway_GetCodeInputNumber(wk);
-        WifiBSubway_FreeCodeInput(wk);
-        WifiBSubwayView_Init(&wk->view, heapId);
+        work->inputNumber = WifiBSubway_GetCodeInputNumber(work);
+        WifiBSubway_FreeCodeInput(work);
+        WifiBSubwayView_Init(&work->view, heapId);
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
-        wk->seq++;
+        work->seq++;
         break;
     case LEADERS_CHECK_ROOM_INPUT:
         if (!GFL_FadeIsRunning()) {
-            u32 count = WifiBSubwayRoom_GetCount(&wk->room);
+            u32 count = WifiBSubwayRoom_GetCount(&work->room);
 
-            if (wk->inputNumber < 1 || wk->inputNumber > count) {
-                wk->seq = LEADERS_PRINT_CANCEL_PROMPT;
+            if (work->inputNumber < 1 || work->inputNumber > count) {
+                work->seq = LEADERS_PRINT_CANCEL_PROMPT;
             } else {
-                WifiBSubwayRoom_Download(&wk->room, &wk->error, wk->inputNumber);
-                WifiBSubwayView_SetNumber(&wk->view, 0, WifiBSubwayRoom_GetNumber(&wk->room),
-                                          WifiBSubwayRoom_GetCountDigits(&wk->room));
-                WifiBSubwayView_SetNumber(&wk->view, 1, WifiBSubwayRoom_GetRank(&wk->room), 2);
-                WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_ReceivingDataRankTrain);
-                WifiBSubwayView_StartWaitIcon(&wk->view);
-                wk->seq++;
+                WifiBSubwayRoom_Download(&work->room, &work->error, work->inputNumber);
+                WifiBSubwayView_SetNumber(&work->view, 0, WifiBSubwayRoom_GetNumber(&work->room),
+                                          WifiBSubwayRoom_GetCountDigits(&work->room));
+                WifiBSubwayView_SetNumber(&work->view, 1, WifiBSubwayRoom_GetRank(&work->room), 2);
+                WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_ReceivingDataRankTrain);
+                WifiBSubwayView_StartWaitIcon(&work->view);
+                work->seq++;
             }
         }
         break;
     case LEADERS_WAIT_DOWNLOAD:
-        if (WifiBSubwayRoom_WaitDownload(&wk->room, &wk->error) && WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayRoom_WaitDownload(&work->room, &work->error) && WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case LEADERS_SAVE_LEADERS:
-        WifiBSubwayRoom_FixData(&wk->room);
-        WifiBSubwayRoom_SaveLeaders(&wk->room, wk->wifiData);
-        WifiBSubway_StartSave(wk);
-        wk->seq++;
+        WifiBSubwayRoom_FixData(&work->room);
+        WifiBSubwayRoom_SaveLeaders(&work->room, work->wifiData);
+        WifiBSubway_StartSave(work);
+        work->seq++;
         break;
     case LEADERS_WAIT_SAVE:
-        if (WifiBSubway_WaitSave(wk)) {
-            WifiBSubwayView_StopWaitIcon(&wk->view);
-            WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_DataHasBeenReceived);
-            wk->seq++;
+        if (WifiBSubway_WaitSave(work)) {
+            WifiBSubwayView_StopWaitIcon(&work->view);
+            WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_DataHasBeenReceived);
+            work->seq++;
         }
         break;
     case LEADERS_WAIT_RECEIVED_MESSAGE:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case LEADERS_END:
         return MODE_RESULT_END;
     case LEADERS_PRINT_CANCEL_PROMPT:
-        WifiBSubwayView_Print(&wk->view, WifiBattleSubway_Text_WouldLikeCancelData);
-        wk->seq++;
+        WifiBSubwayView_Print(&work->view, WifiBattleSubway_Text_WouldLikeCancelData);
+        work->seq++;
         break;
     case LEADERS_WAIT_CANCEL_PROMPT:
-        if (WifiBSubwayView_WaitPrint(&wk->view)) {
-            wk->seq++;
+        if (WifiBSubwayView_WaitPrint(&work->view)) {
+            work->seq++;
         }
         break;
     case LEADERS_START_CANCEL_MENU:
-        WifiBSubwayView_StartYesNumber(&wk->view);
-        wk->seq++;
+        WifiBSubwayView_StartYesNumber(&work->view);
+        work->seq++;
         break;
     case LEADERS_WAIT_CANCEL_MENU: {
-        u32 result = WifiBSubwayView_UpdateYesNumber(&wk->view);
+        u32 result = WifiBSubwayView_UpdateYesNumber(&work->view);
 
         if (result == CONFIRM_DIALOG_RESULT_YES) {
             return MODE_RESULT_CANCEL;
         } else if (result == BMPMENU_CANCEL) {
-            WifiBSubwayRoom_Init(&wk->room);
-            wk->seq = LEADERS_PRINT_RANK_PROMPT;
+            WifiBSubwayRoom_Init(&work->room);
+            work->seq = LEADERS_PRINT_RANK_PROMPT;
         }
         break;
     }
@@ -1569,41 +1569,41 @@ static u32 WifiBSubway_DownloadLeadersMain(WifiBSubwayWork *wk, HeapID heapId) {
 }
 
 // Starts the server library and asks for the server's state
-static void WifiBSubway_Connect(WifiBSubwayWork *wk) {
-    DWCUserData *userData = WifiList_GetMyUserData(wk->wifiList);
+static void WifiBSubway_Connect(WifiBSubwayWork *work) {
+    DWCUserData *userData = WifiList_GetMyUserData(work->wifiList);
     s32 profileId;
 
-    PlayerInfo_InitProfileId(wk->playerInfo, WifiList_GetMyGSID(wk->wifiList));
-    profileId = PlayerInfo_GetProfileId(wk->playerInfo);
+    PlayerInfo_InitProfileId(work->playerInfo, WifiList_GetMyGSID(work->wifiList));
+    profileId = PlayerInfo_GetProfileId(work->playerInfo);
     DpwBt_Init(profileId, DWC_CreateFriendKey(userData), GAMESTATS_SERVER_LIVE);
     DpwBt_GetServerState();
-    WifiBSubwayError_StartDpw(&wk->error);
-    wk->dpwActive = TRUE;
+    WifiBSubwayError_StartDpw(&work->error);
+    work->dpwActive = TRUE;
 }
 
-static BOOL WifiBSubway_WaitConnect(WifiBSubwayWork *wk) {
+static BOOL WifiBSubway_WaitConnect(WifiBSubwayWork *work) {
     s32 result;
 
-    return WifiBSubwayError_WaitDpw(&wk->error, &result);
+    return WifiBSubwayError_WaitDpw(&work->error, &result);
 }
 
 // Cancels the request that runs, if any
-static void WifiBSubway_Disconnect(WifiBSubwayWork *wk) {
+static void WifiBSubway_Disconnect(WifiBSubwayWork *work) {
     if (!DpwBt_IsFinished()) {
         DpwBt_Cancel();
-        WifiBSubwayError_StartDpw(&wk->error);
+        WifiBSubwayError_StartDpw(&work->error);
     }
 }
 
-static BOOL WifiBSubway_WaitDisconnect(WifiBSubwayWork *wk) {
+static BOOL WifiBSubway_WaitDisconnect(WifiBSubwayWork *work) {
     s32 result;
 
-    if (!wk->dpwActive) {
+    if (!work->dpwActive) {
         return TRUE;
     }
-    if (WifiBSubwayError_WaitDpw(&wk->error, &result)) {
+    if (WifiBSubwayError_WaitDpw(&work->error, &result)) {
         DpwBt_End();
-        wk->dpwActive = FALSE;
+        work->dpwActive = FALSE;
         return TRUE;
     }
     return FALSE;
@@ -1611,7 +1611,7 @@ static BOOL WifiBSubway_WaitDisconnect(WifiBSubwayWork *wk) {
 
 // Prints the message of the screen's own error and returns TRUE; an error of the Wi-Fi library or the network is left
 // to the error screen
-static BOOL WifiBSubway_PrintError(WifiBSubwayWork *wk) {
+static BOOL WifiBSubway_PrintError(WifiBSubwayWork *work) {
     if (DWCRapCommon_CheckError(TRUE, FALSE)) {
         return FALSE;
     }
@@ -1619,22 +1619,22 @@ static BOOL WifiBSubway_PrintError(WifiBSubwayWork *wk) {
         NetState_GetErrorInfo();
         return FALSE;
     }
-    if (WifiBSubwayError_Check(&wk->error)) {
+    if (WifiBSubwayError_Check(&work->error)) {
         u32 message;
 
-        if (WifiBSubwayError_ShowHttpError(&wk->error)) {
+        if (WifiBSubwayError_ShowHttpError(&work->error)) {
             return FALSE;
         }
-        message = WifiBSubwayError_GetMessage(&wk->error);
-        WifiBSubwayView_StopWaitIcon(&wk->view);
-        WifiBSubwayView_Print(&wk->view, message);
+        message = WifiBSubwayError_GetMessage(&work->error);
+        WifiBSubwayView_StopWaitIcon(&work->view);
+        WifiBSubwayView_Print(&work->view, message);
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL WifiBSubway_WaitError(WifiBSubwayWork *wk) {
-    return WifiBSubwayView_WaitPrint(&wk->view);
+static BOOL WifiBSubway_WaitError(WifiBSubwayWork *work) {
+    return WifiBSubwayView_WaitPrint(&work->view);
 }
 
 static void WifiBSubwayView_Init(WifiBSubwayView *view, HeapID heapId) {
@@ -1760,8 +1760,8 @@ static void WifiBSubwayView_LoadGraphics(WifiBSubwayView *view, HeapID heapId) {
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 12 * 0x20, 0x20, heapId);
 }
 
-static void WifiBSubwayView_CyclePalette(TCB *task, void *work) {
-    WifiBSubwayPaletteCycle *cycle = work;
+static void WifiBSubwayView_CyclePalette(TCB *task, void *data) {
+    WifiBSubwayPaletteCycle *cycle = data;
 
     if (cycle->active) {
         cycle->skip ^= 1;
@@ -1859,17 +1859,17 @@ static void WifiBSubwayView_StopWaitIcon(WifiBSubwayView *view) {
     }
 }
 
-static void WifiBSubway_StartSave(WifiBSubwayWork *wk) {
-    GameData_StartSave(wk->gameData);
-    wk->saving = TRUE;
+static void WifiBSubway_StartSave(WifiBSubwayWork *work) {
+    GameData_StartSave(work->gameData);
+    work->saving = TRUE;
 }
 
-static BOOL WifiBSubway_WaitSave(WifiBSubwayWork *wk) {
-    if (!wk->saving) {
+static BOOL WifiBSubway_WaitSave(WifiBSubwayWork *work) {
+    if (!work->saving) {
         return TRUE;
     }
-    if (GameData_UpdateSave(wk->gameData) == SAVE_RESULT_OK) {
-        wk->saving = FALSE;
+    if (GameData_UpdateSave(work->gameData) == SAVE_RESULT_OK) {
+        work->saving = FALSE;
         return TRUE;
     }
     return FALSE;

@@ -16,7 +16,7 @@ static BOOL Box2Proc_Exit(GameProc *proc, u32 *state, void *param, void *work);
 
 const GameProcFunctions BOX2_PROC_FUNCTIONS = { Box2Proc_Init, Box2Proc_Main, Box2Proc_Exit };
 
-static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     Box2SysWork *syswk;
     u32 count;
     u16 tray;
@@ -52,8 +52,8 @@ static BOOL Box2Proc_Init(GameProc *proc, u32 *state, void *param, void *work) {
     return TRUE;
 }
 
-static BOOL Box2Proc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    Box2SysWork *syswk = work;
+static BOOL Box2Proc_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    Box2SysWork *syswk = data;
 
     syswk->procManagerResult = GFL_ProcManagerUpdate(syswk->procManager);
     if (Box2Sequence_Main(syswk, state) == FALSE) {
@@ -62,8 +62,8 @@ static BOOL Box2Proc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     return FALSE;
 }
 
-static BOOL Box2Proc_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    Box2SysWork *syswk = work;
+static BOOL Box2Proc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    Box2SysWork *syswk = data;
 
     saveLastOpenedBoxIdx(syswk->param->boxes, syswk->tray);
     FreeGameProcManager(syswk->procManager);

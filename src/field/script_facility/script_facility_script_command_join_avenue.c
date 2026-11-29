@@ -364,14 +364,14 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_JoinAvenue_GetScriptValue(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *arg = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
     u16 query = ScriptReadAny(vm, env);
     u16 *var = ScriptReadVar(vm, env);
     JoinAvenuePeople *people = JoinAvenueCommand_GetPeople(field);
     HeapID heapId = Field_GetHeapID(field);
-    WordSet *wordSet = ScriptWork_GetWordSet(work);
+    WordSet *wordSet = ScriptWork_GetWordSet(arg);
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
     JoinAvenuePersonData *data = NULL;
     GameData *gameData = GSYS_GetGameData(gsys);
@@ -427,10 +427,10 @@ BOOL ScriptCommand_JoinAvenue_MakeData(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_JoinAvenue_SetWord(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
-    WordSet *wordSet = ScriptWork_GetWordSet(work);
+    WordSet *wordSet = ScriptWork_GetWordSet(data);
     HeapID heapId = Field_GetHeapID(field);
     u16 type = VM_Read16(vm);
     u16 who = ScriptReadAny(vm, env);
@@ -725,13 +725,13 @@ BOOL ScriptCommand_JoinAvenue_SetShopFlag(VM *vm, FieldScriptEnv *env) {
 
 // Takes ten times the amount from the player's money, and sets a flag of the person
 BOOL ScriptCommand_JoinAvenue_PayAndSetShopFlag(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     Field *field = GSYS_GetField(gsys);
     JoinAvenuePeople *people = JoinAvenueCommand_GetPeople(field);
     ResortPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
-    WordSet *wordSet = ScriptWork_GetWordSet(work);
+    WordSet *wordSet = ScriptWork_GetWordSet(data);
     u16 amount = ScriptReadAny(vm, env);
     u16 bit = ScriptReadAny(vm, env);
     u32 cost = amount * 10;
@@ -1004,12 +1004,12 @@ BOOL ScriptCommand_JoinAvenue_CheckRank100Unlock(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_JoinAvenue_NameEntry(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 target = VM_Read16(vm);
     u16 useCurrent = VM_Read16(vm);
 
-    ScriptWork_CallEvent(work, JoinAvenueNameEntry_Create(target, gsys, 0, useCurrent));
+    ScriptWork_CallEvent(data, JoinAvenueNameEntry_Create(target, gsys, 0, useCurrent));
     return TRUE;
 }
 
@@ -1097,7 +1097,7 @@ BOOL ScriptCommand_JoinAvenue_GetNPCValue(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work;
+    ScriptWork *data;
     GameSystem *gsys;
     Field *field;
     u16 param;
@@ -1109,7 +1109,7 @@ BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
     int i;
     JoinAvenuePerson *person;
 
-    work = FieldScriptEnv_GetScriptWork(env);
+    data = FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
     FieldScriptEnv_GetGameData(env);
     field = GSYS_GetField(gsys);
@@ -1141,7 +1141,7 @@ BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
 
             if (value != 0) {
                 if (n == 0) {
-                    WordSet *wordSet = ScriptWork_GetWordSet(work);
+                    WordSet *wordSet = ScriptWork_GetWordSet(data);
                     StrBuf *stringBuffer = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
                     u32 gender = joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL);
                     u16 text[64];
@@ -1174,7 +1174,7 @@ BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field;
     u16 id;
@@ -1191,7 +1191,7 @@ BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
     id = ScriptReadAny(vm, env);
     column = ScriptReadAny(vm, env);
     index = VM_Read16(vm);
-    wordSet = ScriptWork_GetWordSet(work);
+    wordSet = ScriptWork_GetWordSet(data);
     heapId = Field_GetHeapID(field);
     npc = JoinAvenueCommand_GetNPC(field);
     msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
@@ -1205,7 +1205,7 @@ BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
 // Puts things about one of the avenue's people in the script's WordSet, and sets a variable to the message that
 // tells them
 BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work;
+    ScriptWork *data;
     GameSystem *gsys;
     Field *field;
     JoinAvenueOccupants *occupants;
@@ -1252,14 +1252,14 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     u32 count;
     StrBuf *stringBuffer;
 
-    work = FieldScriptEnv_GetScriptWork(env);
+    data = FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
     FieldScriptEnv_GetGameData(env);
     field = GSYS_GetField(gsys);
     JoinAvenueCommand_GetNPC(field);
     occupants =
         getAddressOfBeginningOfOccupants(SaveControl_GetJoinAvenue(GameData_GetSaveControl(GSYS_GetGameData(gsys))));
-    wordSet = ScriptWork_GetWordSet(work);
+    wordSet = ScriptWork_GetWordSet(data);
     heapId = Field_GetHeapID(field);
     index = ScriptReadAny(vm, env);
     mode = ScriptReadAny(vm, env);
@@ -1467,7 +1467,7 @@ BOOL ScriptCommand_JoinAvenue_GetGoodsValue(VM *vm, FieldScriptEnv *env) {
 
 // Sets a field of the player's own entry or the avenue's info
 BOOL ScriptCommand_JoinAvenue_SetOwnValue(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     Field *field = GSYS_GetField(gsys);
@@ -1527,7 +1527,7 @@ BOOL ScriptCommand_JoinAvenue_SetOwnValue(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case JOIN_AVENUE_OWN_PARENT_ACTOR:
-        ScriptWork_SetParentActor(work, FindFieldActor(GameData_GetMMSystem(gameData), value));
+        ScriptWork_SetParentActor(data, FindFieldActor(GameData_GetMMSystem(gameData), value));
         break;
     }
     return FALSE;
@@ -1672,59 +1672,59 @@ BOOL ScriptCommand_JoinAvenue_AddEntryOrRecord(VM *vm, FieldScriptEnv *env) {
 
 static BOOL JoinAvenueCommand_UpdateRecords(VM *vm, void *data) {
     FieldScriptEnv *env = data;
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *arg = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     Field *field = GSYS_GetField(gsys);
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
-    void **ptr = ScriptWork_GetUserHeapPtr(work);
+    void **ptr = ScriptWork_GetUserHeapPtr(arg);
     HeapID heapId = Field_GetHeapID(field);
-    JoinAvenueRecordsWork *wk = *ptr;
+    JoinAvenueRecordsWork *work = *ptr;
     FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(field);
-    WordSet *wordSet = ScriptWork_GetWordSet(work);
+    WordSet *wordSet = ScriptWork_GetWordSet(arg);
 
-    switch (wk->state) {
+    switch (work->state) {
     case JOIN_AVENUE_RECORDS_STATE_CREATE:
-        wk->window = JoinAvenueRecords_CreateWindow(messageBGSystem, heapId);
-        wk->state++;
+        work->window = JoinAvenueRecords_CreateWindow(messageBGSystem, heapId);
+        work->state++;
         break;
     case JOIN_AVENUE_RECORDS_STATE_PRINT:
         JoinAvenueWork_UpdateRecords(GameData_GetJoinAvenueWork(gameData), GameData_GetSaveControl(gameData));
-        JoinAvenueRecords_PrintPage(wk->window, JoinAvenueSystem_GetOccupants(sys), messageBGSystem, wordSet, gameData,
-                                    wk->page, heapId);
-        wk->state++;
+        JoinAvenueRecords_PrintPage(work->window, JoinAvenueSystem_GetOccupants(sys), messageBGSystem, wordSet,
+                                    gameData, work->page, heapId);
+        work->state++;
         break;
     case JOIN_AVENUE_RECORDS_STATE_WAIT_PRINT:
-        if (MessageBGPrinter_IsMessageWindowTransDone(wk->window)) {
-            GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(wk->window)));
-            wk->state++;
+        if (MessageBGPrinter_IsMessageWindowTransDone(work->window)) {
+            GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(work->window)));
+            work->state++;
         }
         break;
     case JOIN_AVENUE_RECORDS_STATE_INPUT:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
             GFL_SoundSEPlay(1361);
-            wk->state = JOIN_AVENUE_RECORDS_STATE_CLOSE;
+            work->state = JOIN_AVENUE_RECORDS_STATE_CLOSE;
         } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_RIGHT) {
             GFL_SoundSEPlay(1352);
-            wk->page++;
-            wk->page %= 9;
-            wk->state = JOIN_AVENUE_RECORDS_STATE_PRINT;
+            work->page++;
+            work->page %= 9;
+            work->state = JOIN_AVENUE_RECORDS_STATE_PRINT;
         } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_LEFT) {
             GFL_SoundSEPlay(1352);
-            wk->page--;
-            wk->page = wk->page < 0 ? 8 : wk->page;
-            wk->state = JOIN_AVENUE_RECORDS_STATE_PRINT;
+            work->page--;
+            work->page = work->page < 0 ? 8 : work->page;
+            work->state = JOIN_AVENUE_RECORDS_STATE_PRINT;
         }
         break;
     case JOIN_AVENUE_RECORDS_STATE_CLOSE:
-        MessageBGPrinter_ClearMessageWindow(wk->window);
-        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(wk->window)));
-        MessageBGPrinter_DeleteMessageWindow(wk->window);
-        wk->state++;
+        MessageBGPrinter_ClearMessageWindow(work->window);
+        GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(MessageBGPrinter_GetMessageWindowBmpWindow(work->window)));
+        MessageBGPrinter_DeleteMessageWindow(work->window);
+        work->state++;
         break;
     case JOIN_AVENUE_RECORDS_STATE_FINISH:
-        *wk->var = wk->page;
-        GFL_HeapFree(wk);
+        *work->var = work->page;
+        GFL_HeapFree(work);
         *ptr = NULL;
         return TRUE;
     }
@@ -1733,26 +1733,26 @@ static BOOL JoinAvenueCommand_UpdateRecords(VM *vm, void *data) {
 
 // Shows the avenue's records, from the page, and sets a variable to the page it closes on
 BOOL ScriptCommand_JoinAvenue_ShowRecords(VM *vm, FieldScriptEnv *env) {
-    ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
+    ScriptWork *data = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field;
     HeapID heapId;
     void **ptr;
     u16 page;
     u16 *var;
-    JoinAvenueRecordsWork *wk;
+    JoinAvenueRecordsWork *work;
 
     FieldScriptEnv_GetGameData(env);
     field = GSYS_GetField(gsys);
     JoinAvenueSystem_GetSlots(JoinAvenueSystem_Get(field));
     heapId = Field_GetHeapID(field);
-    ptr = ScriptWork_GetUserHeapPtr(work);
+    ptr = ScriptWork_GetUserHeapPtr(data);
     page = ScriptReadAny(vm, env);
     var = ScriptReadVar(vm, env);
-    wk = GFL_HeapAllocate(heapId, sizeof(JoinAvenueRecordsWork), TRUE, "scrcmd_resort.c", 2716);
-    wk->page = page;
-    wk->var = var;
-    *ptr = wk;
+    work = GFL_HeapAllocate(heapId, sizeof(JoinAvenueRecordsWork), TRUE, "scrcmd_resort.c", 2716);
+    work->page = page;
+    work->var = var;
+    *ptr = work;
     VM_SetNativeCallback(vm, JoinAvenueCommand_UpdateRecords);
     return TRUE;
 }

@@ -68,25 +68,25 @@ static const SubwayMapBGSetup sSubBGSetups[1] = {
       TRUE },
 };
 
-static BOOL SubwayMap_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    SubwayMapWork *wk;
+static BOOL SubwayMap_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    SubwayMapWork *work;
     ArcTool *arc;
     HeapID heapId;
     u32 palette;
     int i;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_SUBWAY_MAP, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(SubwayMapWork), HEAPID_SUBWAY_MAP);
-    MI_CpuFill8(wk, 0, sizeof(SubwayMapWork));
-    wk->heapId = HEAPID_SUBWAY_MAP;
-    wk->param = param;
-    wk->graphic = SubwayMapGraphic_Create(1, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(SubwayMapWork), HEAPID_SUBWAY_MAP);
+    MI_CpuFill8(work, 0, sizeof(SubwayMapWork));
+    work->heapId = HEAPID_SUBWAY_MAP;
+    work->param = param;
+    work->graphic = SubwayMapGraphic_Create(1, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
     GFL_BGSystemSetBGPriority(1, 1);
     GFL_BGSystemSetBGPriority(2, 0);
-    wk->vblankTask = GFL_VBlankTCBAdd(SubwayMap_VBlank, wk, 1);
-    SubwayMap_LoadGraphics(wk);
+    work->vblankTask = GFL_VBlankTCBAdd(SubwayMap_VBlank, work, 1);
+    SubwayMap_LoadGraphics(work);
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_DispOn();
@@ -99,9 +99,9 @@ static BOOL SubwayMap_Init(GameProc *proc, u32 *state, void *param, void *work) 
         GFL_BGSystemSetBGEnabled(sSubBGSetups[i].bg, sSubBGSetups[i].enabled);
     }
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    heapId = wk->heapId;
+    heapId = work->heapId;
     palette = TRUE;
-    if (wk->param->playerInfo->gender != GENDER_FEMALE) {
+    if (work->param->playerInfo->gender != GENDER_FEMALE) {
         palette = FALSE;
     }
     arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, heapId);
@@ -111,12 +111,12 @@ static BOOL SubwayMap_Init(GameProc *proc, u32 *state, void *param, void *work) 
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_SUB_MAP);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
+    GFL_NetSetIconScreen(FALSE, work->heapId);
     return TRUE;
 }
 
-static BOOL SubwayMap_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    SubwayMapWork *wk = work;
+static BOOL SubwayMap_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    SubwayMapWork *work = data;
     int i;
 
     for (i = 0; i < NELEMS(sSubBGSetups); i++) {
@@ -124,19 +124,19 @@ static BOOL SubwayMap_Exit(GameProc *proc, u32 *state, void *param, void *work) 
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    SubwayMap_Unused(wk);
-    GFL_TCBRemove(wk->vblankTask);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    SubwayMapGraphic_Free(wk->graphic);
+    SubwayMap_Unused(work);
+    GFL_TCBRemove(work->vblankTask);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    SubwayMapGraphic_Free(work->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_SUBWAY_MAP);
     return TRUE;
 }
 
-static BOOL SubwayMap_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    SubwayMapWork *wk = work;
+static BOOL SubwayMap_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    SubwayMapWork *work = data;
     BOOL done;
     u32 x;
     u32 y;
@@ -172,25 +172,25 @@ static BOOL SubwayMap_Main(GameProc *proc, u32 *state, void *param, void *work) 
     case STEP_END:
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    SubwayMapGraphic_Update(wk->graphic);
+    PrintQueue_Main(work->printQueue);
+    SubwayMapGraphic_Update(work->graphic);
     return FALSE;
 }
 
 static void SubwayMap_VBlank(TCB *tcb, void *data) {
 }
 
-static void SubwayMap_LoadGraphics(SubwayMapWork *work) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_SUBWAY_MAP, work->heapId);
+static void SubwayMap_LoadGraphics(SubwayMapWork *data) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_SUBWAY_MAP, data->heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, work->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 1, BG_MAIN_MAP, 0, 0, FALSE, work->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, BG_MAIN_MAP, 0, 0, FALSE, work->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_MAIN_STATIONS, 0, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, data->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 1, BG_MAIN_MAP, 0, 0, FALSE, data->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 2, BG_MAIN_MAP, 0, 0, FALSE, data->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_MAIN_STATIONS, 0, 0, FALSE, data->heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_MAIN_MAP);
     GFL_BGSystemLoadScript(BG_MAIN_STATIONS);
 }
 
-static void SubwayMap_Unused(SubwayMapWork *work) {
+static void SubwayMap_Unused(SubwayMapWork *data) {
 }

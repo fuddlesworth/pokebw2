@@ -85,7 +85,7 @@ typedef struct {
 static BOOL EventBattleReturn_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EventBattleReturn_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *wk, EventBattleReturnParam *prm);
+static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *work, EventBattleReturnParam *prm);
 static void EventBattleReturn_PickupItems(PokeParty *party);
 static void EventBattleReturn_NaturalCure(PokeParty *party);
 static void EventBattleReturn_BurmyForms(EventBattleReturnParam *prm, PokeParty *party, u32 terrain);
@@ -121,39 +121,39 @@ const GameProcFunctions EVENT_BATTLE_RETURN_PROC_FUNCTIONS = {
     EventBattleReturn_Exit,
 };
 
-static BOOL EventBattleReturn_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    EventBattleReturnWork *wk;
+static BOOL EventBattleReturn_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    EventBattleReturnWork *work;
 
     GFL_HeapCreateChild(1, HEAPID_BATTLE_RETURN, 0x1000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(EventBattleReturnWork), HEAPID_BATTLE_RETURN);
-    wk->name = GFL_StringBufCreate(32, HEAPID_BATTLE_RETURN);
-    wk->nameEntry = NULL;
-    wk->pkm = NULL;
-    wk->boxMessage = NULL;
-    wk->box = 0;
-    wk->evolutionDemo = NULL;
-    wk->heapId = HEAPID_BATTLE_RETURN;
-    wk->procManager = CreateGameProcManager(wk->heapId);
-    wk->musicDone = FALSE;
-    wk->musicFading = FALSE;
+    work = GFL_ProcInitSubsystem(proc, sizeof(EventBattleReturnWork), HEAPID_BATTLE_RETURN);
+    work->name = GFL_StringBufCreate(32, HEAPID_BATTLE_RETURN);
+    work->nameEntry = NULL;
+    work->pkm = NULL;
+    work->boxMessage = NULL;
+    work->box = 0;
+    work->evolutionDemo = NULL;
+    work->heapId = HEAPID_BATTLE_RETURN;
+    work->procManager = CreateGameProcManager(work->heapId);
+    work->musicDone = FALSE;
+    work->musicFading = FALSE;
     return TRUE;
 }
 
-static BOOL EventBattleReturn_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    EventBattleReturnWork *wk = work;
+static BOOL EventBattleReturn_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    EventBattleReturnWork *work = data;
 
-    FreeGameProcManager(wk->procManager);
-    if (wk->boxMessage != NULL) {
-        GFL_StringBufFree(wk->boxMessage);
+    FreeGameProcManager(work->procManager);
+    if (work->boxMessage != NULL) {
+        GFL_StringBufFree(work->boxMessage);
     }
-    GFL_StringBufFree(wk->name);
+    GFL_StringBufFree(work->name);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_BATTLE_RETURN);
     return TRUE;
 }
 
-static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    EventBattleReturnWork *wk = work;
+static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    EventBattleReturnWork *work = data;
     EventBattleReturnParam *prm = param;
     BOOL procRunning;
     PokeParty *party;
@@ -176,7 +176,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
     u32 method;
     EvolutionDemoParam *demo;
 
-    procRunning = GFL_ProcManagerUpdate(wk->procManager);
+    procRunning = GFL_ProcManagerUpdate(work->procManager);
     if (procRunning == TRUE) {
         return FALSE;
     }
@@ -186,10 +186,10 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         playerInfo = GetGameDataPlayerInfo(prm->gameData);
         pokedex = GameData_GetPokedex(prm->gameData);
         boxes = GameData_GetBoxSaveAccessor(prm->gameData);
-        wk->evolveSlot = 0;
-        wk->evolveMask = 0;
+        work->evolveSlot = 0;
+        work->evolveMask = 0;
         if (prm->setup->battleType <= BTL_TYPE_TRAINER) {
-            EventBattleReturn_CheckLevelUps(wk, prm);
+            EventBattleReturn_CheckLevelUps(work, prm);
             PokemonParty_Copy(prm->setup->party[0], party);
             pokerusHandler(party);
             pokerusSpread(party);
@@ -197,7 +197,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
                 EventBattleReturn_PickupItems(party);
             }
             EventBattleReturn_BurmyForms(prm, party,
-                                         EventBattleReturn_GetBurmyTerrain(&prm->setup->fieldSituation, wk->heapId));
+                                         EventBattleReturn_GetBurmyTerrain(&prm->setup->fieldSituation, work->heapId));
             EventBattleReturn_ShayminForms(prm, party);
             money = prm->setup->moneyChange;
             if (money > 0) {
@@ -208,15 +208,15 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         }
         EventBattleReturn_NaturalCure(party);
         if (prm->setup->result == BATTLE_RESULT_CAPTURE) {
-            wk->pkm = PokemonParty_GetPkm(prm->setup->party[1], prm->setup->capturedSlot);
+            work->pkm = PokemonParty_GetPkm(prm->setup->party[1], prm->setup->capturedSlot);
             if (PokemonParty_GetPkmCount(party) >= PokemonParty_GetCapacity(party)) {
                 box = BoxSaveAccessor_GetLastOpenedBox(boxes);
                 slot = 0;
                 BoxSaveAccessor_GetNextFreeBoxSlot(boxes, &box, &slot);
-                wk->box = box;
+                work->box = box;
                 msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL,
                                                     HEAPID_BATTLE_RETURN);
-                wk->boxMessage = GFL_MessageDataLoadStringBufferNew(
+                work->boxMessage = GFL_MessageDataLoadStringBufferNew(
                     msgData, EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_BATTLE_RETURN_BOX_MESSAGE)
                                  ? 0xb2
                                  : 0xb1);
@@ -224,30 +224,30 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
             }
             playerState = GameData_GetPlayerState(prm->gameData);
             metKind = 0;
-            if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_N_POKEMON, NULL)) {
+            if (PokemonParty_GetParam(work->pkm, PKM_PARAM_N_POKEMON, NULL)) {
                 metKind = 7;
             }
-            PokemonParty_SetupMetData(wk->pkm, metKind, playerInfo,
-                                      ZoneData_GetPlaceNameID(PlayerState_GetZoneID(playerState)), wk->heapId);
+            PokemonParty_SetupMetData(work->pkm, metKind, playerInfo,
+                                      ZoneData_GetPlaceNameID(PlayerState_GetZoneID(playerState)), work->heapId);
             nationalDex = PokemonDex_IsNationalObtained(pokedex);
             firstCatch = FALSE;
-            if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(wk->pkm, PKM_PARAM_SPECIES, NULL))) {
+            if (!PokemonDex_IsCaught(pokedex, PokemonParty_GetParam(work->pkm, PKM_PARAM_SPECIES, NULL))) {
                 firstCatch = TRUE;
             }
-            PokemonDex_RegistPkm(pokedex, wk->pkm);
-            addPkmToDex(pokedex, wk->pkm);
-            wk->dex.pkm = wk->pkm;
-            wk->dex.nationalDex = nationalDex;
-            wk->dex.boxMessage = wk->boxMessage;
-            wk->dex.boxes = boxes;
-            wk->dex.box = wk->box;
-            wk->dex.gameData = prm->gameData;
+            PokemonDex_RegistPkm(pokedex, work->pkm);
+            addPkmToDex(pokedex, work->pkm);
+            work->dex.pkm = work->pkm;
+            work->dex.nationalDex = nationalDex;
+            work->dex.boxMessage = work->boxMessage;
+            work->dex.boxes = boxes;
+            work->dex.box = work->box;
+            work->dex.gameData = prm->gameData;
             if (firstCatch) {
-                wk->dex.mode = 0;
+                work->dex.mode = 0;
             } else {
-                wk->dex.mode = 1;
+                work->dex.mode = 1;
             }
-            QueueGameProc(wk->procManager, OVERLAY_ID(297), &POKEDEX_REGISTRATION_PROC_FUNCTIONS, &wk->dex);
+            QueueGameProc(work->procManager, OVERLAY_ID(297), &POKEDEX_REGISTRATION_PROC_FUNCTIONS, &work->dex);
             (*state)++;
         } else {
             *state = STEP_CHECK_EVOLUTIONS;
@@ -257,13 +257,14 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         if (procRunning != TRUE) {
             boxes = GameData_GetBoxSaveAccessor(prm->gameData);
             nickname = FALSE;
-            if (wk->dex.nickname == TRUE) {
+            if (work->dex.nickname == TRUE) {
                 nickname = TRUE;
             }
             if (nickname) {
-                wk->nameEntry = pokemonNameEntry(wk->heapId, wk->pkm, 10, NULL, wk->boxMessage, boxes, wk->box,
-                                                 getTrainerGameInfoAddress(GameData_GetSaveControl(prm->gameData)));
-                QueueGameProc(wk->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, wk->nameEntry);
+                work->nameEntry =
+                    pokemonNameEntry(work->heapId, work->pkm, 10, NULL, work->boxMessage, boxes, work->box,
+                                     getTrainerGameInfoAddress(GameData_GetSaveControl(prm->gameData)));
+                QueueGameProc(work->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, work->nameEntry);
                 (*state)++;
             } else {
                 *state = STEP_STORE_CAUGHT;
@@ -274,18 +275,18 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         break;
     case STEP_WAIT_NAME_ENTRY:
         if (procRunning != TRUE) {
-            if (NameEntryParam_IsCanceled(wk->nameEntry) == FALSE) {
-                oldName = GFL_StringBufCreate(32, wk->heapId);
-                NameEntryParam_GetName(wk->nameEntry, wk->name);
-                PokemonParty_GetParam(wk->pkm, PKM_PARAM_NICKNAME, oldName);
-                PokemonParty_SetParam(wk->pkm, PKM_PARAM_NICKNAME, (u32)wk->name);
-                if (NameEntryParam_CompareName(wk->nameEntry, oldName) == FALSE) {
+            if (NameEntryParam_IsCanceled(work->nameEntry) == FALSE) {
+                oldName = GFL_StringBufCreate(32, work->heapId);
+                NameEntryParam_GetName(work->nameEntry, work->name);
+                PokemonParty_GetParam(work->pkm, PKM_PARAM_NICKNAME, oldName);
+                PokemonParty_SetParam(work->pkm, PKM_PARAM_NICKNAME, (u32)work->name);
+                if (NameEntryParam_CompareName(work->nameEntry, oldName) == FALSE) {
                     RecordAddOne(GameData_GetRecords(prm->gameData), 0x1e);
                 }
                 GFL_StringBufFree(oldName);
             }
-            NameEntryParam_Free(wk->nameEntry);
-            wk->nameEntry = NULL;
+            NameEntryParam_Free(work->nameEntry);
+            work->nameEntry = NULL;
             (*state)++;
         } else {
             return FALSE;
@@ -293,43 +294,43 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         break;
     case STEP_STORE_CAUGHT:
         party = GameData_GetParty(prm->gameData);
-        EventBattleReturn_HealBall(wk->pkm);
-        if (wk->boxMessage == NULL) {
-            PokemonParty_AddPkm(party, wk->pkm);
+        EventBattleReturn_HealBall(work->pkm);
+        if (work->boxMessage == NULL) {
+            PokemonParty_AddPkm(party, work->pkm);
         } else {
-            BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokemonParty_GetBoxPkm(wk->pkm));
+            BoxSaveAccessor_InsertPkm(GameData_GetBoxSaveAccessor(prm->gameData), PokemonParty_GetBoxPkm(work->pkm));
         }
         (*state)++;
         break;
     case STEP_CHECK_EVOLUTIONS:
-        if (!wk->musicDone) {
-            if (prm->setup->result == BATTLE_RESULT_CAPTURE && wk->evolveMask != 0) {
-                if (!wk->musicFading) {
+        if (!work->musicDone) {
+            if (prm->setup->result == BATTLE_RESULT_CAPTURE && work->evolveMask != 0) {
+                if (!work->musicFading) {
                     GFL_SoundBGMFadeOut(30);
-                    wk->musicFading = TRUE;
+                    work->musicFading = TRUE;
                 } else if (!GFL_SoundBGMIsFading()) {
                     GFL_SoundBGMStopImmediate();
-                    wk->musicDone = TRUE;
+                    work->musicDone = TRUE;
                 }
             } else {
-                wk->musicDone = TRUE;
+                work->musicDone = TRUE;
             }
-        } else if (wk->evolveMask != 0) {
+        } else if (work->evolveMask != 0) {
             species = 0;
             party = GameData_GetParty(prm->gameData);
             *state = STEP_END;
-            while (wk->evolveMask != 0) {
-                if (wk->evolveMask & 1) {
-                    pkm = PokemonParty_GetPkm(party, wk->evolveSlot);
+            while (work->evolveMask != 0) {
+                if (work->evolveMask & 1) {
+                    pkm = PokemonParty_GetPkm(party, work->evolveSlot);
                     species = CheckEvolveSpecies(party, pkm, 0, prm->setup->fieldSituation.env.zoneId,
-                                                 GameData_GetSeason(prm->gameData), &method, wk->heapId);
-                    evolveSlot = wk->evolveSlot;
+                                                 GameData_GetSeason(prm->gameData), &method, work->heapId);
+                    evolveSlot = work->evolveSlot;
                 }
-                wk->evolveMask = wk->evolveMask >> 1;
-                wk->evolveSlot++;
+                work->evolveMask = work->evolveMask >> 1;
+                work->evolveSlot++;
                 if (species != 0) {
                     demo =
-                        GFL_HeapAllocate(wk->heapId, sizeof(EvolutionDemoParam), FALSE, "event_battle_return.c", 465);
+                        GFL_HeapAllocate(work->heapId, sizeof(EvolutionDemoParam), FALSE, "event_battle_return.c", 465);
                     demo->gameData = prm->gameData;
                     demo->party = party;
                     demo->species = species;
@@ -337,8 +338,8 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
                     demo->method = method;
                     demo->fromField = 0;
                     demo->canCancel = TRUE;
-                    wk->evolutionDemo = demo;
-                    QueueGameProc(wk->procManager, OVERLAY_EVOLUTION_DEMO, &EVOLUTION_DEMO_PROC_FUNCTIONS, demo);
+                    work->evolutionDemo = demo;
+                    QueueGameProc(work->procManager, OVERLAY_EVOLUTION_DEMO, &EVOLUTION_DEMO_PROC_FUNCTIONS, demo);
                     *state = STEP_WAIT_EVOLUTION;
                     break;
                 }
@@ -349,9 +350,9 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         break;
     case STEP_WAIT_EVOLUTION:
         if (procRunning != TRUE) {
-            GFL_HeapFree(wk->evolutionDemo);
-            wk->evolutionDemo = NULL;
-            if (wk->evolveMask != 0) {
+            GFL_HeapFree(work->evolutionDemo);
+            work->evolutionDemo = NULL;
+            if (work->evolveMask != 0) {
                 *state = STEP_CHECK_EVOLUTIONS;
             } else {
                 (*state)++;
@@ -368,7 +369,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
 }
 
 // Marks the party slots whose Pokémon gained a level in the battle, which may evolve
-static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *wk, EventBattleReturnParam *prm) {
+static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *work, EventBattleReturnParam *prm) {
     BtlSetup *setup = prm->setup;
     PokeParty *party;
     int count;
@@ -390,7 +391,7 @@ static void EventBattleReturn_CheckLevelUps(EventBattleReturnWork *wk, EventBatt
 
                 levelBefore = PokemonParty_GetParam(before, PKM_PARAM_LEVEL, NULL);
                 if (levelBefore < PokemonParty_GetParam(after, PKM_PARAM_LEVEL, NULL)) {
-                    wk->evolveMask |= 1 << i;
+                    work->evolveMask |= 1 << i;
                 }
             }
             break;

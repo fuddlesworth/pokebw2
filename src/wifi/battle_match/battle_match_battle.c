@@ -79,40 +79,40 @@ const GameProcFunctions WIFIBATTLEMATCH_BATTLE_PROC_FUNCTIONS = {
     WifiBattleMatchSystem_BattleProcExit,
 };
 
-static BOOL WifiBattleMatchSystem_BattleProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_BattleProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchBattleParam *battle = param;
-    WifiBattleMatchBattleWork *wk;
+    WifiBattleMatchBattleWork *work;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_BATTLE, 0x150);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchBattleWork), HEAPID_WIFIBATTLEMATCH_BATTLE);
-    MI_CpuFill8(wk, 0, sizeof(WifiBattleMatchBattleWork));
+    work = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchBattleWork), HEAPID_WIFIBATTLEMATCH_BATTLE);
+    MI_CpuFill8(work, 0, sizeof(WifiBattleMatchBattleWork));
     battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED;
-    wk->manager = CreateGameProcManager(HEAPID_WIFIBATTLEMATCH_BATTLE);
+    work->manager = CreateGameProcManager(HEAPID_WIFIBATTLEMATCH_BATTLE);
     GFL_SoundBGMFadeOut(0x10);
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSystem_BattleProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    WifiBattleMatchBattleWork *wk = work;
+static BOOL WifiBattleMatchSystem_BattleProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    WifiBattleMatchBattleWork *work = data;
 
-    if (wk->ov167Loaded) {
+    if (work->ov167Loaded) {
         GFL_OvlUnload(OVERLAY_ID(167));
-        wk->ov167Loaded = FALSE;
+        work->ov167Loaded = FALSE;
     }
-    if (wk->commandsSet) {
+    if (work->commandsSet) {
         NetCommand_RemoveTable(0x100);
-        wk->commandsSet = FALSE;
+        work->commandsSet = FALSE;
     }
-    FreeGameProcManager(wk->manager);
+    FreeGameProcManager(work->manager);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WIFIBATTLEMATCH_BATTLE);
     return TRUE;
 }
 
-static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, void *param, void *data) {
     WifiBattleMatchBattleParam *battle = param;
-    WifiBattleMatchBattleWork *wk = work;
-    int running = GFL_ProcManagerUpdate(wk->manager);
+    WifiBattleMatchBattleWork *work = data;
+    int running = GFL_ProcManagerUpdate(work->manager);
     BOOL queue;
     int last;
     u32 first;
@@ -126,7 +126,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
     case BATTLE_START_INTRO:
         GFL_SoundBGMPlay(battle->setup->fieldSituation.bgm, SND_CHANNEL_MASK_ALL);
         battle->players->base.demoType = COMM_BATTLE_DEMO_TYPE_SINGLE_START;
-        QueueGameProc(wk->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
+        QueueGameProc(work->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
         running = PROCMGR_PROC_ENDED;
         *state = BATTLE_WAIT_INTRO;
         break;
@@ -138,9 +138,9 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
         break;
     case BATTLE_START_SYNC:
         GFL_OvlLoad(OVERLAY_ID(167));
-        wk->ov167Loaded = TRUE;
+        work->ov167Loaded = TRUE;
         NetCommand_AddTable(0x100, BATTLE_NET_COMMANDS, 9, NULL);
-        wk->commandsSet = TRUE;
+        work->commandsSet = TRUE;
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xc8, 0x24);
         *state = BATTLE_WAIT_SYNC;
         break;
@@ -150,7 +150,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
         }
         break;
     case BATTLE_START_PROC:
-        QueueGameProc(wk->manager, OVERLAY_NONE, &BATTLE_PROC_FUNCTIONS, battle->setup);
+        QueueGameProc(work->manager, OVERLAY_NONE, &BATTLE_PROC_FUNCTIONS, battle->setup);
         running = PROCMGR_PROC_ENDED;
         *state = BATTLE_WAIT_PROC;
         break;
@@ -165,26 +165,26 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
         break;
     case BATTLE_START_RESULT_SYNC:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xd2, 0x24);
-        wk->timer = 0;
+        work->timer = 0;
         *state = BATTLE_WAIT_RESULT_SYNC;
         break;
     case BATTLE_WAIT_RESULT_SYNC:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xd2, 0x24)) {
             NetCommand_RemoveTable(0x100);
-            wk->commandsSet = FALSE;
+            work->commandsSet = FALSE;
             GFL_OvlUnload(OVERLAY_ID(167));
-            wk->ov167Loaded = FALSE;
+            work->ov167Loaded = FALSE;
             *state = BATTLE_START_RESULT_ACK;
         }
         if (GFL_NetIsInitialized()) {
             if (GFL_NetGetInitData()->bNetType == GFL_NET_TYPE_IRC) {
-                if (wk->timer++ > 600) {
+                if (work->timer++ > 600) {
                     NetCommand_RemoveTable(0x100);
-                    wk->commandsSet = FALSE;
+                    work->commandsSet = FALSE;
                     GFL_OvlUnload(OVERLAY_ID(167));
-                    wk->ov167Loaded = FALSE;
+                    work->ov167Loaded = FALSE;
                     *state = BATTLE_START_RESULT_ACK;
-                    wk->timer = 0;
+                    work->timer = 0;
                 }
             }
         }
@@ -192,7 +192,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
     case BATTLE_START_RESULT_ACK:
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0xd3, 0x24);
         *state = BATTLE_WAIT_RESULT_ACK;
-        wk->timer = 0;
+        work->timer = 0;
         break;
     case BATTLE_WAIT_RESULT_ACK:
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0xd3, 0x24)) {
@@ -200,9 +200,9 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
         }
         if (GFL_NetIsInitialized()) {
             if (GFL_NetGetInitData()->bNetType == GFL_NET_TYPE_IRC) {
-                if (wk->timer++ > 600) {
+                if (work->timer++ > 600) {
                     *state = BATTLE_START_RESULT_DEMO;
-                    wk->timer = 0;
+                    work->timer = 0;
                 }
             }
         }
@@ -227,7 +227,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
             battle->players->base.result = COMM_BATTLE_DEMO_RESULT_DRAW;
             break;
         case BATTLE_RESULT_6:
-            wk->timer = 0;
+            work->timer = 0;
             queue = FALSE;
             *state = BATTLE_WAIT_ERROR;
             break;
@@ -267,7 +267,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
             }
         }
         if (queue) {
-            QueueGameProc(wk->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
+            QueueGameProc(work->manager, OVERLAY_ID(305), &CommBattleDemoProc, battle->players);
             running = PROCMGR_PROC_ENDED;
             *state = BATTLE_WAIT_RESULT_DEMO;
         }
@@ -283,7 +283,7 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
     case BATTLE_END:
         return TRUE;
     case BATTLE_WAIT_ERROR:
-        if (wk->timer++ > 1800) {
+        if (work->timer++ > 1800) {
             GFL_NetErrMarkShown();
             battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_ERROR;
             return TRUE;

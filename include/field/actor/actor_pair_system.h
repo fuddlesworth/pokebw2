@@ -27,7 +27,7 @@ struct FieldFollowWk {
 };
 
 FieldFollowWk *InitFieldFollowWork(HeapID heapId);
-void FreeFieldFollowWork(FieldFollowWk *wk);
+void FreeFieldFollowWork(FieldFollowWk *work);
 // Makes the follower again after a map change, behind the player when behind is 1
 void TryRespawnFollowActor(GameData *gameData, u32 behind);
 void updateFollowerModel(GameData *gameData);

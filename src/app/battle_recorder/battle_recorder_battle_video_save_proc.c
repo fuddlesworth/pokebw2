@@ -124,7 +124,7 @@ const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PROC_FUNCTIONS = {
     BattleRecorderBattleVideoSave_ProcExit,
 };
 
-static BOOL BattleRecorderBattleVideoSave_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL BattleRecorderBattleVideoSave_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoSaveProcParam *p_param = param;
     BattleRecorderBattleVideoSaveWork *p_work;
     int i;
@@ -144,8 +144,8 @@ static BOOL BattleRecorderBattleVideoSave_ProcInit(GameProc *proc, u32 *state, v
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoSave_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoSaveWork *p_work = work;
+static BOOL BattleRecorderBattleVideoSave_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderBattleVideoSaveWork *p_work = data;
     int i;
 
     BattleRecorderBattleVideoSave_DeletePage(&p_work->page, p_work, p_work->p_param);
@@ -164,8 +164,8 @@ static BOOL BattleRecorderBattleVideoSave_ProcExit(GameProc *proc, u32 *state, v
     return TRUE;
 }
 
-static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    BattleRecorderBattleVideoSaveWork *p_work = work;
+static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    BattleRecorderBattleVideoSaveWork *p_work = data;
     int i;
 
     if (!GameData_CheckEventsPaused(p_work->p_param->gameData) &&

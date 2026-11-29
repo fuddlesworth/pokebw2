@@ -58,26 +58,26 @@ static void MarineTubeBoard_LoadGraphics(u16 board, HeapID heapId);
 const GameProcFunctions MARINE_TUBE_BOARD_PROC_FUNCTIONS = { MarineTubeBoard_Init, MarineTubeBoard_Main,
                                                              MarineTubeBoard_Exit };
 
-static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MarineTubeBoardParam *boardParam = param;
     GameData *gameData = GSYS_GetGameData(boardParam->gsys);
-    MarineTubeBoardWork *wk;
+    MarineTubeBoardWork *work;
     ArcTool *arc;
     HeapID heapId;
     u32 palette = 1;
     u32 gender;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_MARINE_TUBE_BOARD, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(MarineTubeBoardWork), HEAPID_MARINE_TUBE_BOARD);
-    MI_CpuFill8(wk, 0, sizeof(MarineTubeBoardWork));
-    wk->heapId = HEAPID_MARINE_TUBE_BOARD;
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MARINE_TUBE_BOARD, wk->heapId);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    wk->graphic = MarineTubeBoardGraphic_Create(1, wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(MarineTubeBoardWork), HEAPID_MARINE_TUBE_BOARD);
+    MI_CpuFill8(work, 0, sizeof(MarineTubeBoardWork));
+    work->heapId = HEAPID_MARINE_TUBE_BOARD;
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MARINE_TUBE_BOARD, work->heapId);
+    work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
+    work->graphic = MarineTubeBoardGraphic_Create(1, work->heapId);
     gender = GetGameDataPlayerInfo(gameData)->gender;
-    heapId = wk->heapId;
+    heapId = work->heapId;
     if (gender != GENDER_FEMALE) {
         palette = 0;
     }
@@ -87,36 +87,37 @@ static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_SUB_BACKGROUND, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_SUB_BACKGROUND);
-    MarineTubeBoard_LoadGraphics(boardParam->board, wk->heapId);
-    MarineTubeBoardMessageWindow_Init(&wk->msgWin, wk->font, wk->msgData, wk->printQueue, wk->wordSet, wk->heapId);
-    MarineTubeBoardPrinter_Init(&wk->printer, wk->heapId);
+    MarineTubeBoard_LoadGraphics(boardParam->board, work->heapId);
+    MarineTubeBoardMessageWindow_Init(&work->msgWin, work->font, work->msgData, work->printQueue, work->wordSet,
+                                      work->heapId);
+    MarineTubeBoardPrinter_Init(&work->printer, work->heapId);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, 0);
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
+    GFL_NetSetIconScreen(FALSE, work->heapId);
     return TRUE;
 }
 
-static BOOL MarineTubeBoard_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    MarineTubeBoardWork *wk = work;
+static BOOL MarineTubeBoard_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    MarineTubeBoardWork *work = data;
     HeapID heapId;
 
-    MarineTubeBoardPrinter_Free(&wk->printer);
-    MarineTubeBoardMessageWindow_Free(&wk->msgWin);
-    GFL_WordSetSystemFree(wk->wordSet);
-    GFL_MessageDataFree(wk->msgData);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
+    MarineTubeBoardPrinter_Free(&work->printer);
+    MarineTubeBoardMessageWindow_Free(&work->msgWin);
+    GFL_WordSetSystemFree(work->wordSet);
+    GFL_MessageDataFree(work->msgData);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
     GFL_BGSystemFreeFilledChar(BG_MESSAGE, 1, 0);
-    MarineTubeBoardGraphic_Free(wk->graphic);
-    heapId = wk->heapId;
+    MarineTubeBoardGraphic_Free(work->graphic);
+    heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
     return TRUE;
 }
 
-static BOOL MarineTubeBoard_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MarineTubeBoard_Main(GameProc *proc, u32 *state, void *param, void *data) {
     MarineTubeBoardParam *boardParam = param;
-    MarineTubeBoardWork *wk = work;
+    MarineTubeBoardWork *work = data;
     BOOL input = FALSE;
     u32 x;
     u32 y;
@@ -135,12 +136,12 @@ static BOOL MarineTubeBoard_Main(GameProc *proc, u32 *state, void *param, void *
         break;
     case STEP_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            MarineTubeBoardPrinter_Print(&wk->printer, &wk->msgWin, boardParam->board, wk->heapId);
+            MarineTubeBoardPrinter_Print(&work->printer, &work->msgWin, boardParam->board, work->heapId);
             *state = STEP_PRINT;
         }
         break;
     case STEP_PRINT:
-        if (MarineTubeBoardPrinter_Update(&wk->printer, &wk->msgWin) == TRUE) {
+        if (MarineTubeBoardPrinter_Update(&work->printer, &work->msgWin) == TRUE) {
             *state = STEP_WAIT_INPUT;
         }
         break;
@@ -158,8 +159,8 @@ static BOOL MarineTubeBoard_Main(GameProc *proc, u32 *state, void *param, void *
     case STEP_END:
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    MarineTubeBoardGraphic_Update(wk->graphic);
+    PrintQueue_Main(work->printQueue);
+    MarineTubeBoardGraphic_Update(work->graphic);
     return FALSE;
 }
 

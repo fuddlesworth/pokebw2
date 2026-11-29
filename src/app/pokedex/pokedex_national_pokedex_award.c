@@ -108,18 +108,18 @@ static BOOL NationalPokedexAward_Init(GameProc *proc, u32 *state, void *param, v
 static BOOL NationalPokedexAward_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void NationalPokedexAward_VBlank(TCB *tcb, void *data);
-static void NationalPokedexAward_LoadGraphics(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_Unused(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_InitText(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_FreeText(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_TransferPrinted(NationalPokedexAwardWork *wk);
-static BOOL NationalPokedexAward_IsAllPrinted(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_InitBackdrop(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_InitRibbon(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_FreeRibbon(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_StartSlide(NationalPokedexAwardWork *wk);
-static void NationalPokedexAward_UpdateSlide(NationalPokedexAwardWork *wk);
-static BOOL NationalPokedexAward_IsSlideDone(NationalPokedexAwardWork *wk);
+static void NationalPokedexAward_LoadGraphics(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_Unused(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_FreeText(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_TransferPrinted(NationalPokedexAwardWork *work);
+static BOOL NationalPokedexAward_IsAllPrinted(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_InitBackdrop(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_InitRibbon(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_FreeRibbon(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_StartSlide(NationalPokedexAwardWork *work);
+static void NationalPokedexAward_UpdateSlide(NationalPokedexAwardWork *work);
+static BOOL NationalPokedexAward_IsSlideDone(NationalPokedexAwardWork *work);
 
 static const CellActorSetup sNationalPokedexAwardRibbonSetup[1] = { { 18, 17, 0, 0, 1 } };
 
@@ -145,8 +145,8 @@ static const NationalPokedexAwardWindowPosition sNationalPokedexAwardKanjiWindow
 const GameProcFunctions NATIONAL_POKEDEX_AWARD_PROC_FUNCTIONS = { NationalPokedexAward_Init, NationalPokedexAward_Main,
                                                                   NationalPokedexAward_Exit };
 
-static BOOL NationalPokedexAward_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    NationalPokedexAwardWork *wk;
+static BOOL NationalPokedexAward_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    NationalPokedexAwardWork *work;
     PlayerInfo *playerInfo;
     ArcTool *arc;
     HeapID heapId;
@@ -154,21 +154,21 @@ static BOOL NationalPokedexAward_Init(GameProc *proc, u32 *state, void *param, v
     int i;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_AWARD, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(NationalPokedexAwardWork), HEAPID_AWARD);
-    MI_CpuFill8(wk, 0, sizeof(NationalPokedexAwardWork));
-    wk->heapId = HEAPID_AWARD;
-    wk->param = param;
-    wk->graphic = NationalPokedexAwardGraphic_Create(1, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(NationalPokedexAwardWork), HEAPID_AWARD);
+    MI_CpuFill8(work, 0, sizeof(NationalPokedexAwardWork));
+    work->heapId = HEAPID_AWARD;
+    work->param = param;
+    work->graphic = NationalPokedexAwardGraphic_Create(1, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
     GFL_BGSystemSetBGPriority(1, 1);
     GFL_BGSystemSetBGPriority(2, 0);
-    wk->vblankTask = GFL_VBlankTCBAdd(NationalPokedexAward_VBlank, wk, 1);
-    NationalPokedexAward_LoadGraphics(wk);
-    NationalPokedexAward_InitText(wk);
-    NationalPokedexAward_InitBackdrop(wk);
-    NationalPokedexAward_InitRibbon(wk);
-    playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
+    work->vblankTask = GFL_VBlankTCBAdd(NationalPokedexAward_VBlank, work, 1);
+    NationalPokedexAward_LoadGraphics(work);
+    NationalPokedexAward_InitText(work);
+    NationalPokedexAward_InitBackdrop(work);
+    NationalPokedexAward_InitRibbon(work);
+    playerInfo = GetGameDataPlayerInfo(work->param->gameData);
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_DispOn();
@@ -182,7 +182,7 @@ static BOOL NationalPokedexAward_Init(GameProc *proc, u32 *state, void *param, v
         GFL_BGSystemSetBGEnabled(sNationalPokedexAwardSubBGSetups[i].bg, sNationalPokedexAwardSubBGSetups[i].enabled);
     }
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    heapId = wk->heapId;
+    heapId = work->heapId;
     palette = TRUE;
     if (playerInfo->gender != GENDER_FEMALE) {
         palette = FALSE;
@@ -193,17 +193,17 @@ static BOOL NationalPokedexAward_Init(GameProc *proc, u32 *state, void *param, v
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 3, BG_SUB_C_GEAR, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_SUB_C_GEAR);
-    NationalPokedexAward_StartSlide(wk);
+    NationalPokedexAward_StartSlide(work);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, 0);
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
-    if (wk->param->skipIntro == 0) {
+    GFL_NetSetIconScreen(FALSE, work->heapId);
+    if (work->param->skipIntro == 0) {
         GFL_SoundBGMFadeOut(6);
     }
     return TRUE;
 }
 
-static BOOL NationalPokedexAward_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    NationalPokedexAwardWork *wk = work;
+static BOOL NationalPokedexAward_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    NationalPokedexAwardWork *work = data;
     int i;
 
     for (i = 0; i < NELEMS(sNationalPokedexAwardSubBGSetups); i++) {
@@ -211,21 +211,21 @@ static BOOL NationalPokedexAward_Exit(GameProc *proc, u32 *state, void *param, v
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    NationalPokedexAward_FreeRibbon(wk);
-    NationalPokedexAward_FreeText(wk);
-    NationalPokedexAward_Unused(wk);
-    GFL_TCBRemove(wk->vblankTask);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    NationalPokedexAwardGraphic_Free(wk->graphic);
+    NationalPokedexAward_FreeRibbon(work);
+    NationalPokedexAward_FreeText(work);
+    NationalPokedexAward_Unused(work);
+    GFL_TCBRemove(work->vblankTask);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    NationalPokedexAwardGraphic_Free(work->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_AWARD);
     return TRUE;
 }
 
-static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    NationalPokedexAwardWork *wk = work;
+static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    NationalPokedexAwardWork *work = data;
     BOOL done;
     u32 x;
     u32 y;
@@ -233,10 +233,10 @@ static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, v
     switch (*state) {
     case STEP_WAIT_TEXT:
         done = TRUE;
-        if (!NationalPokedexAward_IsAllPrinted(wk)) {
+        if (!NationalPokedexAward_IsAllPrinted(work)) {
             done = FALSE;
         }
-        if (done && wk->param->skipIntro == 0) {
+        if (done && work->param->skipIntro == 0) {
             if (GFL_SoundBGMIsFading()) {
                 done = FALSE;
             } else {
@@ -252,7 +252,7 @@ static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, v
         break;
     case STEP_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            if (wk->param->skipIntro != 0) {
+            if (work->param->skipIntro != 0) {
                 *state = STEP_WAIT_INPUT;
             } else {
                 *state = STEP_WAIT_SLIDE;
@@ -260,7 +260,7 @@ static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, v
         }
         break;
     case STEP_WAIT_SLIDE:
-        if (NationalPokedexAward_IsSlideDone(wk)) {
+        if (NationalPokedexAward_IsSlideDone(work)) {
             *state = STEP_WAIT_JINGLE;
         }
         break;
@@ -294,34 +294,34 @@ static BOOL NationalPokedexAward_Main(GameProc *proc, u32 *state, void *param, v
     case STEP_END:
         return TRUE;
     }
-    PrintQueue_Main(wk->printQueue);
-    NationalPokedexAward_TransferPrinted(wk);
+    PrintQueue_Main(work->printQueue);
+    NationalPokedexAward_TransferPrinted(work);
     if ((s32)*state >= STEP_WAIT_FADE_IN && (s32)*state <= STEP_WAIT_FADE_OUT) {
-        NationalPokedexAward_UpdateSlide(wk);
+        NationalPokedexAward_UpdateSlide(work);
     }
-    NationalPokedexAwardGraphic_Update(wk->graphic);
+    NationalPokedexAwardGraphic_Update(work->graphic);
     return FALSE;
 }
 
 static void NationalPokedexAward_VBlank(TCB *tcb, void *data) {
 }
 
-static void NationalPokedexAward_LoadGraphics(NationalPokedexAwardWork *wk) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_AWARD, wk->heapId);
+static void NationalPokedexAward_LoadGraphics(NationalPokedexAwardWork *work) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_AWARD, work->heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_MAIN_BG, 0, 0x1e0, wk->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 5, BG_MAIN_DIPLOMA, 0, 0, FALSE, wk->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, BG_MAIN_DIPLOMA, 0, 0, FALSE, wk->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 2, PALTYPE_MAIN_BG, 0, 0x1e0, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 5, BG_MAIN_DIPLOMA, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 7, BG_MAIN_DIPLOMA, 0, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_MAIN_DIPLOMA);
 }
 
-static void NationalPokedexAward_Unused(NationalPokedexAwardWork *wk) {
+static void NationalPokedexAward_Unused(NationalPokedexAwardWork *work) {
 }
 
-static void NationalPokedexAward_InitText(NationalPokedexAwardWork *wk) {
-    PlayerInfo *playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
-    u32 kanji = Config_GetKanji((Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(wk->param->gameData)));
+static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
+    PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
+    u32 kanji = Config_GetKanji((Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(work->param->gameData)));
     StrBuf *stringBuffer;
     StrBuf *certifies;
     StrBuf *staff;
@@ -332,97 +332,97 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *wk) {
     s16 x;
     u8 i;
 
-    wk->msgData = NULL;
+    work->msgData = NULL;
     for (i = 0; i < WINDOW_COUNT; i++) {
-        wk->windows[i] = NULL;
-        wk->printed[i] = FALSE;
+        work->windows[i] = NULL;
+        work->printed[i] = FALSE;
     }
-    wk->printed[0] = TRUE;
-    wk->printed[1] = TRUE;
-    GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x1e0, 0x20, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_TITLE, wk->heapId);
+    work->printed[0] = TRUE;
+    work->printed[1] = TRUE;
+    GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x1e0, 0x20, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_TITLE, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         const NationalPokedexAwardWindowSetup *setup = &sNationalPokedexAwardWindowSetups[i];
 
-        wk->windows[i] = BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height,
-                                                 setup->palette, setup->fromEnd);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[i]), 0);
-        BmpWindow_FlushChar(wk->windows[i]);
+        work->windows[i] = BmpWindow_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height,
+                                                   setup->palette, setup->fromEnd);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[i]), 0);
+        BmpWindow_FlushChar(work->windows[i]);
     }
     if (kanji == 1) {
         for (i = 0; i < WINDOW_COUNT; i++) {
-            BmpWindow_SetPositionX(wk->windows[i], sNationalPokedexAwardKanjiWindowPositions[i].x);
-            BmpWindow_SetPositionY(wk->windows[i], sNationalPokedexAwardKanjiWindowPositions[i].y);
+            BmpWindow_SetPositionX(work->windows[i], sNationalPokedexAwardKanjiWindowPositions[i].x);
+            BmpWindow_SetPositionY(work->windows[i], sNationalPokedexAwardKanjiWindowPositions[i].y);
         }
     }
 
-    wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScriptTitle_Text_Player_2);
-    stringBuffer = GFL_StringBufCreate(32, wk->heapId);
+    wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_Player_2);
+    stringBuffer = GFL_StringBufCreate(32, work->heapId);
     x = 0;
     copyVarForText(wordSet, 0, playerInfo);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, format);
-    GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
-    GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]));
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]), 0, 0, stringBuffer,
-                          wk->font, PRINT_COLOR(1, 2, 0));
+    GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
+    GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_PLAYER_NAME]));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_PLAYER_NAME]), 0, 0, stringBuffer,
+                          work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(stringBuffer);
     GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
 
-    certifies = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScriptTitle_Text_DocumentCertifiesHaveSuccessfully);
-    textWidth = GFL_FontGetBlockWidth(certifies, wk->font, 0);
-    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[WINDOW_CERTIFIES]));
+    certifies = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_DocumentCertifiesHaveSuccessfully);
+    textWidth = GFL_FontGetBlockWidth(certifies, work->font, 0);
+    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_CERTIFIES]));
     if (windowWidth >= textWidth && kanji == 1) {
         x = (windowWidth - textWidth) / 2;
     }
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_CERTIFIES]), x, 0, certifies, wk->font,
-                          PRINT_COLOR(1, 2, 0));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_CERTIFIES]), x, 0, certifies,
+                          work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(certifies);
 
-    staff = GFL_MessageDataLoadStringBufferNew(wk->msgData, ScriptTitle_Text_GameFreakAllStaff_2);
-    GFL_FontGetBlockWidth(staff, wk->font, 0);
-    GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[WINDOW_STAFF]));
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_STAFF]), 0, 0, staff, wk->font,
+    staff = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_GameFreakAllStaff_2);
+    GFL_FontGetBlockWidth(staff, work->font, 0);
+    GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_STAFF]));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_STAFF]), 0, 0, staff, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(staff);
 
     for (i = 1; i < WINDOW_COUNT; i++) {
-        BmpWindow_Transfer(wk->windows[i]);
+        BmpWindow_Transfer(work->windows[i]);
     }
-    NationalPokedexAward_TransferPrinted(wk);
+    NationalPokedexAward_TransferPrinted(work);
 }
 
-static void NationalPokedexAward_FreeText(NationalPokedexAwardWork *wk) {
+static void NationalPokedexAward_FreeText(NationalPokedexAwardWork *work) {
     u8 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (wk->windows[i] != NULL) {
-            BmpWindow_Free(wk->windows[i]);
+        if (work->windows[i] != NULL) {
+            BmpWindow_Free(work->windows[i]);
         }
     }
-    if (wk->msgData != NULL) {
-        GFL_MessageDataFree(wk->msgData);
+    if (work->msgData != NULL) {
+        GFL_MessageDataFree(work->msgData);
     }
 }
 
 // Sends the windows that have finished printing to the screen
-static void NationalPokedexAward_TransferPrinted(NationalPokedexAwardWork *wk) {
+static void NationalPokedexAward_TransferPrinted(NationalPokedexAwardWork *work) {
     u8 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (!wk->printed[i] && !PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(wk->windows[i]))) {
-            BmpWindow_Transfer(wk->windows[i]);
-            wk->printed[i] = TRUE;
+        if (!work->printed[i] && !PrintQueue_IsBitmapPending(work->printQueue, BmpWindow_GetBitmap(work->windows[i]))) {
+            BmpWindow_Transfer(work->windows[i]);
+            work->printed[i] = TRUE;
         }
     }
 }
 
-static BOOL NationalPokedexAward_IsAllPrinted(NationalPokedexAwardWork *wk) {
+static BOOL NationalPokedexAward_IsAllPrinted(NationalPokedexAwardWork *work) {
     u8 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (!wk->printed[i]) {
+        if (!work->printed[i]) {
             return FALSE;
         }
     }
@@ -430,8 +430,8 @@ static BOOL NationalPokedexAward_IsAllPrinted(NationalPokedexAwardWork *wk) {
 }
 
 // Fills the BG behind the diploma's text with one color
-static void NationalPokedexAward_InitBackdrop(NationalPokedexAwardWork *wk) {
-    u16 *palette = GFL_HeapAllocate(wk->heapId, 0x20, TRUE, "zenkoku_zukan_award.c", 987);
+static void NationalPokedexAward_InitBackdrop(NationalPokedexAwardWork *work) {
+    u16 *palette = GFL_HeapAllocate(work->heapId, 0x20, TRUE, "zenkoku_zukan_award.c", 987);
     u16 *screen;
     u16 entry;
     u8 x;
@@ -444,10 +444,10 @@ static void NationalPokedexAward_InitBackdrop(NationalPokedexAwardWork *wk) {
     palette[3] = GX_RGB(0, 0, 0);
     GFL_BGSystemUploadStdPalette(BG_MAIN_BACKDROP, palette, 0x20, 0x1e0);
     GFL_HeapFree(palette);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[1]), 3);
-    BmpWindow_FlushChar(wk->windows[1]);
-    screen = GFL_HeapAllocate(wk->heapId, 32 * 24 * sizeof(u16), TRUE, "zenkoku_zukan_award.c", 1004);
-    entry = BmpWindow_GetCharPosition(wk->windows[1]);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[1]), 3);
+    BmpWindow_FlushChar(work->windows[1]);
+    screen = GFL_HeapAllocate(work->heapId, 32 * 24 * sizeof(u16), TRUE, "zenkoku_zukan_award.c", 1004);
+    entry = BmpWindow_GetCharPosition(work->windows[1]);
     entry |= 15 << 12;
     for (y = 0; y < 24; y++) {
         for (x = 0; x < 32; x++) {
@@ -460,72 +460,72 @@ static void NationalPokedexAward_InitBackdrop(NationalPokedexAwardWork *wk) {
     GFL_HeapFree(screen);
 }
 
-static void NationalPokedexAward_InitRibbon(NationalPokedexAwardWork *wk) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_AWARD, wk->heapId);
+static void NationalPokedexAward_InitRibbon(NationalPokedexAwardWork *work) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_AWARD, work->heapId);
 
-    wk->palette = CellActorSystem_LoadPlttRange(arc, 0, 0, 0, 0, 2, wk->heapId);
-    wk->chars = CellActorSystem_LoadChars(arc, 3, FALSE, 0, wk->heapId);
-    wk->cellAnims = CellActorSystem_LoadCellAnims(arc, 8, 9, wk->heapId);
+    work->palette = CellActorSystem_LoadPlttRange(arc, 0, 0, 0, 0, 2, work->heapId);
+    work->chars = CellActorSystem_LoadChars(arc, 3, FALSE, 0, work->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(arc, 8, 9, work->heapId);
     GFL_ArcToolFree(arc);
-    wk->ribbon = CellActor_Create(NationalPokedexAwardGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
-                                  wk->cellAnims, sNationalPokedexAwardRibbonSetup, 0, wk->heapId);
-    CellActor_SetVisible(wk->ribbon, TRUE);
-    CellActor_SetAutoAnim(wk->ribbon, TRUE);
+    work->ribbon = CellActor_Create(NationalPokedexAwardGraphic_GetCellActorUnit(work->graphic), work->chars,
+                                    work->palette, work->cellAnims, sNationalPokedexAwardRibbonSetup, 0, work->heapId);
+    CellActor_SetVisible(work->ribbon, TRUE);
+    CellActor_SetAutoAnim(work->ribbon, TRUE);
 }
 
-static void NationalPokedexAward_FreeRibbon(NationalPokedexAwardWork *wk) {
-    CellActor_Delete(wk->ribbon);
-    CellActorSystem_FreeCellAnims(wk->cellAnims);
-    CellActorSystem_FreeChars(wk->chars);
-    CellActorSystem_FreePltt(wk->palette);
+static void NationalPokedexAward_FreeRibbon(NationalPokedexAwardWork *work) {
+    CellActor_Delete(work->ribbon);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreePltt(work->palette);
 }
 
 // Puts the diploma's BGs and the ribbon below the screen, to slide up
-static void NationalPokedexAward_StartSlide(NationalPokedexAwardWork *wk) {
+static void NationalPokedexAward_StartSlide(NationalPokedexAwardWork *work) {
     CellActorPosition pos;
     u32 i;
 
-    if (wk->param->skipIntro == 0) {
+    if (work->param->skipIntro == 0) {
         GFL_BGSystemMoveBG(BG_MAIN_DIPLOMA, BG_MOVE_SET_Y, 64);
         GFL_BGSystemMoveBG(BG_MAIN_BACKDROP, BG_MOVE_SET_Y, 64);
         for (i = 0; i < NELEMS(sNationalPokedexAwardRibbonSetup); i++) {
             pos.x = sNationalPokedexAwardRibbonSetup[i].x;
             pos.y = sNationalPokedexAwardRibbonSetup[i].y - 64;
-            CellActor_SetSurfacePosition(wk->ribbon, &pos, 0);
+            CellActor_SetSurfacePosition(work->ribbon, &pos, 0);
         }
-        wk->slideWait = 0;
+        work->slideWait = 0;
     }
 }
 
-static void NationalPokedexAward_UpdateSlide(NationalPokedexAwardWork *wk) {
+static void NationalPokedexAward_UpdateSlide(NationalPokedexAwardWork *work) {
     CellActorPosition pos;
     int y;
 
-    if (wk->param->skipIntro == 0) {
+    if (work->param->skipIntro == 0) {
         y = GFL_BGSystemGetBGOffsetY(BG_MAIN_DIPLOMA);
         if (y != 0) {
-            if (wk->slideWait == 0) {
+            if (work->slideWait == 0) {
                 if (y >= 2) {
                     y = 2;
                 }
                 GFL_BGSystemMoveBGRequest(BG_MAIN_DIPLOMA, BG_MOVE_UP, y);
                 GFL_BGSystemMoveBGRequest(BG_MAIN_BACKDROP, BG_MOVE_UP, y);
-                CellActor_GetSurfacePosition(wk->ribbon, &pos, 0);
+                CellActor_GetSurfacePosition(work->ribbon, &pos, 0);
                 pos.y += y;
-                CellActor_SetSurfacePosition(wk->ribbon, &pos, 0);
-                wk->slideWait = 0;
+                CellActor_SetSurfacePosition(work->ribbon, &pos, 0);
+                work->slideWait = 0;
             } else {
-                wk->slideWait--;
+                work->slideWait--;
             }
         }
     }
 }
 
-static BOOL NationalPokedexAward_IsSlideDone(NationalPokedexAwardWork *wk) {
+static BOOL NationalPokedexAward_IsSlideDone(NationalPokedexAwardWork *work) {
     BOOL done;
     BOOL result;
 
-    if (wk->param->skipIntro != 0) {
+    if (work->param->skipIntro != 0) {
         return TRUE;
     }
     done = TRUE;

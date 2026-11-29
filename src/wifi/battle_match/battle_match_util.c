@@ -313,12 +313,12 @@ s32 WifiBattleMatchMenu_Update(WifiBattleMatchMenu *menu) {
     return result;
 }
 
-WifiBattleMatchTask *WifiBattleMatchTask_Create(void *work, WifiBattleMatchTaskFunction func, HeapID heapId) {
+WifiBattleMatchTask *WifiBattleMatchTask_Create(void *data, WifiBattleMatchTaskFunction func, HeapID heapId) {
     WifiBattleMatchTask *task =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchTask), FALSE, "wifibattlematch_util.c", 638);
 
     MI_CpuFill8(task, 0, sizeof(WifiBattleMatchTask));
-    task->work = work;
+    task->work = data;
     WifiBattleMatchTask_SetFunction(task, func);
     return task;
 }

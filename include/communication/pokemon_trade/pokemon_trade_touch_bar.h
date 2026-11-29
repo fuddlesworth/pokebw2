@@ -4,6 +4,6 @@
 #include "types.h"
 #include "struct_decls.h"
 
-void PokemonTrade_CreateTouchBar(PokemonTradeWork *wk);
+void PokemonTrade_CreateTouchBar(PokemonTradeWork *work);
 
 #endif // POKEBW2_COMMUNICATION_POKEMON_TRADE_POKEMON_TRADE_TOUCH_BAR_H

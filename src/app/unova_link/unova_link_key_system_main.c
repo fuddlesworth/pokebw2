@@ -119,7 +119,7 @@ static void KeySystemCellActor_LoadResources(KeySystemCellActor *cellActor, Heap
 static void KeySystemCellActor_FreeResources(KeySystemCellActor *cellActor);
 static void KeySystemTags_Init(KeySystemTag *tags, HeapID heapId);
 static void KeySystemTags_Clear(KeySystemTag *tags);
-static void KeySystem_CreateDefaultTitleWindow(KeySystemWork *wk, HeapID heapId);
+static void KeySystem_CreateDefaultTitleWindow(KeySystemWork *work, HeapID heapId);
 static void KeySystem_SequenceSaveCorrupted(KeySystemSequence *seq, int *state, void *work);
 static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *work);
 static void KeySystem_SequenceStartTopScene(KeySystemSequence *seq, int *state, void *work);
@@ -162,131 +162,131 @@ static const KeySystemSceneFuncs sMessageSceneFuncs = {
     NULL,
 };
 
-static BOOL KeySystem_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
-    KeySystemWork *wk;
+static BOOL KeySystem_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
+    KeySystemWork *work;
     GameData *gameData;
     KeySystemSequenceFunction first;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_KEY_SYSTEM, 0x30000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(KeySystemWork), HEAPID_KEY_SYSTEM);
-    MI_CpuFill8(wk, 0, sizeof(KeySystemWork));
-    wk->param = param;
+    work = GFL_ProcInitSubsystem(proc, sizeof(KeySystemWork), HEAPID_KEY_SYSTEM);
+    MI_CpuFill8(work, 0, sizeof(KeySystemWork));
+    work->param = param;
     if (param == NULL) {
-        wk->param = GFL_HeapAllocate(HEAPID_KEY_SYSTEM, sizeof(UnovaLinkParam), TRUE, "key_system_main.c", 152);
-        wk->param->mode = UNOVA_LINK_MODE_START_MENU;
-        wk->param->gameData = GameData_Create(HEAPID_KEY_SYSTEM);
+        work->param = GFL_HeapAllocate(HEAPID_KEY_SYSTEM, sizeof(UnovaLinkParam), TRUE, "key_system_main.c", 152);
+        work->param->mode = UNOVA_LINK_MODE_START_MENU;
+        work->param->gameData = GameData_Create(HEAPID_KEY_SYSTEM);
         InitZoneDataSystem(HEAPID_KEY_SYSTEM);
     }
-    gameData = wk->param->gameData;
-    wk->net = KeySystemNet_Create(&gameData, HEAPID_KEY_SYSTEM);
-    KeySystemTags_Init(wk->tags, HEAPID_KEY_SYSTEM);
-    wk->seq = KeySystemSequence_Create(12, wk, NULL, HEAPID_KEY_SYSTEM);
-    first = sStartSeqs[wk->param->mode];
-    if (SaveControl_GetErrors(GameData_GetSaveControl(wk->param->gameData)) & 2) {
+    gameData = work->param->gameData;
+    work->net = KeySystemNet_Create(&gameData, HEAPID_KEY_SYSTEM);
+    KeySystemTags_Init(work->tags, HEAPID_KEY_SYSTEM);
+    work->seq = KeySystemSequence_Create(12, work, NULL, HEAPID_KEY_SYSTEM);
+    first = sStartSeqs[work->param->mode];
+    if (SaveControl_GetErrors(GameData_GetSaveControl(work->param->gameData)) & 2) {
         first = KeySystem_SequenceSaveCorrupted;
     }
-    KeySystemSequence_Set(wk->seq, first);
-    KeySystem_Setup(wk, HEAPID_KEY_SYSTEM);
+    KeySystemSequence_Set(work->seq, first);
+    KeySystem_Setup(work, HEAPID_KEY_SYSTEM);
     return TRUE;
 }
 
-static BOOL KeySystem_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
-    KeySystemWork *wk = work;
+static BOOL KeySystem_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
+    KeySystemWork *work = data;
 
-    if (wk->enteredCode != NULL) {
-        GFL_StringBufFree(wk->enteredCode);
+    if (work->enteredCode != NULL) {
+        GFL_StringBufFree(work->enteredCode);
     }
-    KeySystem_Teardown(wk, FALSE);
-    KeySystemSequence_Free(wk->seq);
-    KeySystemNet_Free(wk->net);
+    KeySystem_Teardown(work, FALSE);
+    KeySystemSequence_Free(work->seq);
+    KeySystemNet_Free(work->net);
     if (param == NULL) {
         FreeZoneDataSystem();
-        GameData_Free(wk->param->gameData);
-        GFL_HeapFree(wk->param);
+        GameData_Free(work->param->gameData);
+        GFL_HeapFree(work->param);
         OS_ResetSystem(0);
     }
-    if (wk->wbSave != NULL) {
-        GFL_HeapFree(wk->wbSave);
+    if (work->wbSave != NULL) {
+        GFL_HeapFree(work->wbSave);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_KEY_SYSTEM);
     return TRUE;
 }
 
-static BOOL KeySystem_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    KeySystemWork *wk = work;
+static BOOL KeySystem_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    KeySystemWork *work = data;
 
-    if (wk->net != NULL) {
-        switch (KeySystemNet_CheckError(wk->net)) {
+    if (work->net != NULL) {
+        switch (KeySystemNet_CheckError(work->net)) {
         case KEY_SYSTEM_NET_ERROR_NONE:
             break;
         case 1:
         case KEY_SYSTEM_NET_ERROR:
         default:
-            KeySystemNet_Reset(wk->net);
+            KeySystemNet_Reset(work->net);
             GFL_SoundStop();
-            if (wk->wbSave != NULL) {
-                GFL_HeapFree(wk->wbSave);
-                wk->wbSave = NULL;
+            if (work->wbSave != NULL) {
+                GFL_HeapFree(work->wbSave);
+                work->wbSave = NULL;
             }
-            KeySystemNet_SetMode(wk->net, KEY_SYSTEM_NET_MODE_NONE);
-            KeySystemSequence_PopTo(wk->seq, KeySystem_SequenceTop);
-            if (wk->menu != NULL) {
-                KeySystem_FreeMenu(wk);
+            KeySystemNet_SetMode(work->net, KEY_SYSTEM_NET_MODE_NONE);
+            KeySystemSequence_PopTo(work->seq, KeySystem_SequenceTop);
+            if (work->menu != NULL) {
+                KeySystem_FreeMenu(work);
             }
-            KeySystemScene_Abort(wk->scene);
-            KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_0, 1);
-            if (wk->msgWin != NULL) {
-                KeySystem_FreeMessageWindow(wk);
+            KeySystemScene_Abort(work->scene);
+            KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_0, 1);
+            if (work->msgWin != NULL) {
+                KeySystem_FreeMessageWindow(work);
             }
-            KeySystemTags_Clear(wk->tags);
-            KeySystemSequence_Push(wk->seq, KeySystem_SequenceTopMenu);
+            KeySystemTags_Clear(work->tags);
+            KeySystemSequence_Push(work->seq, KeySystem_SequenceTopMenu);
             return FALSE;
         }
     }
-    KeySystemSequence_Run(wk->seq);
-    if (wk->graphic != NULL) {
-        KeySystemGraphic_Update(wk->graphic);
-        KeySystemGraphic_Begin3D(wk->graphic);
-        KeySystemGraphic_End3D(wk->graphic);
+    KeySystemSequence_Run(work->seq);
+    if (work->graphic != NULL) {
+        KeySystemGraphic_Update(work->graphic);
+        KeySystemGraphic_Begin3D(work->graphic);
+        KeySystemGraphic_End3D(work->graphic);
     }
-    if (wk->scene != NULL) {
-        KeySystemScene_Update(wk->scene);
+    if (work->scene != NULL) {
+        KeySystemScene_Update(work->scene);
     }
-    if (wk->bg != NULL) {
-        KeySystemBG_Update(wk->bg);
+    if (work->bg != NULL) {
+        KeySystemBG_Update(work->bg);
     }
-    if (wk->printQueue != NULL) {
-        PrintQueue_Main(wk->printQueue);
+    if (work->printQueue != NULL) {
+        PrintQueue_Main(work->printQueue);
     }
-    if (wk->titleWindow != NULL) {
-        KeySystemMessageWindow_Update(wk->titleWindow);
+    if (work->titleWindow != NULL) {
+        KeySystemMessageWindow_Update(work->titleWindow);
     }
-    if (wk->msgWin != NULL) {
-        KeySystemMessageWindow_Update(wk->msgWin);
+    if (work->msgWin != NULL) {
+        KeySystemMessageWindow_Update(work->msgWin);
     }
-    if (wk->infoWindow != NULL) {
-        KeySystemMessageWindow_Update(wk->infoWindow);
+    if (work->infoWindow != NULL) {
+        KeySystemMessageWindow_Update(work->infoWindow);
     }
-    if (wk->messageWindowGroup != NULL) {
-        KeySystemMessageWindowGroup_Update(wk->messageWindowGroup);
+    if (work->messageWindowGroup != NULL) {
+        KeySystemMessageWindowGroup_Update(work->messageWindowGroup);
     }
-    if (wk->list != NULL) {
-        KeySystemList_Draw(wk->list);
+    if (work->list != NULL) {
+        KeySystemList_Draw(work->list);
     }
-    if (wk->menu != NULL) {
-        KeySystemMenu_UpdatePrint(wk->menu);
+    if (work->menu != NULL) {
+        KeySystemMenu_UpdatePrint(work->menu);
     }
-    if (wk->net != NULL) {
-        KeySystemNet_Update(wk->net);
+    if (work->net != NULL) {
+        KeySystemNet_Update(work->net);
     }
-    if (KeySystemSequence_IsEmpty(wk->seq)) {
+    if (KeySystemSequence_IsEmpty(work->seq)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void KeySystem_SequenceFadeIn(KeySystemSequence *seq, int *state, void *work) {
+void KeySystem_SequenceFadeIn(KeySystemSequence *seq, int *state, void *data) {
     switch (*state) {
     case UNOVA_FADE_STEP_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
@@ -303,7 +303,7 @@ void KeySystem_SequenceFadeIn(KeySystemSequence *seq, int *state, void *work) {
     }
 }
 
-void KeySystem_SequenceFadeOut(KeySystemSequence *seq, int *state, void *work) {
+void KeySystem_SequenceFadeOut(KeySystemSequence *seq, int *state, void *data) {
     switch (*state) {
     case UNOVA_FADE_STEP_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 0);
@@ -320,7 +320,7 @@ void KeySystem_SequenceFadeOut(KeySystemSequence *seq, int *state, void *work) {
     }
 }
 
-void KeySystem_SequenceFadeInUnused(KeySystemSequence *seq, int *state, void *work) {
+void KeySystem_SequenceFadeInUnused(KeySystemSequence *seq, int *state, void *data) {
     switch (*state) {
     case UNOVA_FADE_STEP_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
@@ -337,7 +337,7 @@ void KeySystem_SequenceFadeInUnused(KeySystemSequence *seq, int *state, void *wo
     }
 }
 
-void KeySystem_SequenceFadeOutWhite(KeySystemSequence *seq, int *state, void *work) {
+void KeySystem_SequenceFadeOutWhite(KeySystemSequence *seq, int *state, void *data) {
     switch (*state) {
     case UNOVA_FADE_STEP_START:
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 0, 16, 0);
@@ -354,16 +354,16 @@ void KeySystem_SequenceFadeOutWhite(KeySystemSequence *seq, int *state, void *wo
     }
 }
 
-void KeySystem_SequenceEndScene(KeySystemSequence *seq, int *state, void *work) {
-    KeySystemWork *wk = work;
+void KeySystem_SequenceEndScene(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
 
     switch (*state) {
     case UNOVA_END_SCENE_STEP_REQUEST:
-        KeySystemScene_RequestEnd(wk->scene);
+        KeySystemScene_RequestEnd(work->scene);
         (*state)++;
         break;
     case UNOVA_END_SCENE_STEP_WAIT:
-        if (KeySystemScene_IsIdle(wk->scene)) {
+        if (KeySystemScene_IsIdle(work->scene)) {
             (*state)++;
         }
         break;
@@ -373,25 +373,25 @@ void KeySystem_SequenceEndScene(KeySystemSequence *seq, int *state, void *work) 
     }
 }
 
-void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *work) {
-    KeySystemWork *wk = work;
+void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
     MsgData *msgData;
     StrBuf *str;
 
     switch (*state) {
     case UNOVA_WIRELESS_OFF_STEP_PRINT:
-        KeySystem_CreateMessageWindow(wk, HEAPID_KEY_SYSTEM);
+        KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
         msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_KEY_SYSTEM);
         str = GFL_MessageDataLoadStringBufferNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
-        KeySystemMessageWindow_PrintString(wk->msgWin, str, KEY_SYSTEM_MESSAGE_STREAM);
+        KeySystemMessageWindow_PrintString(work->msgWin, str, KEY_SYSTEM_MESSAGE_STREAM);
         GFL_StringBufFree(str);
         GFL_MessageDataFree(msgData);
         GFL_BGSystemQueueScriptLoad(0);
         *state = UNOVA_WIRELESS_OFF_STEP_WAIT_MESSAGE;
         break;
     case UNOVA_WIRELESS_OFF_STEP_WAIT_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
-            KeySystem_FreeMessageWindow(wk);
+        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+            KeySystem_FreeMessageWindow(work);
             GFL_BGSystemQueueScriptLoad(0);
             *state = UNOVA_WIRELESS_OFF_STEP_END;
         }
@@ -786,142 +786,142 @@ static void KeySystemTags_Clear(KeySystemTag *tags) {
     }
 }
 
-void KeySystem_Setup(KeySystemWork *wk, HeapID heapId) {
+void KeySystem_Setup(KeySystemWork *work, HeapID heapId) {
     KeySystemData *data;
     SaveControl *save;
 
     GFL_OvlLoad(OVERLAY_ID(331));
     GFL_OvlLoad(OVERLAY_ID(139));
-    wk->ov331Work = SaveOutside_Load(heapId);
-    data = SaveOutside_GetKeyData(wk->ov331Work);
-    save = GameData_GetSaveControl(wk->param->gameData);
-    wk->memoryLink = KeySystemData_GetMemoryLink(data);
+    work->ov331Work = SaveOutside_Load(heapId);
+    data = SaveOutside_GetKeyData(work->ov331Work);
+    save = GameData_GetSaveControl(work->param->gameData);
+    work->memoryLink = KeySystemData_GetMemoryLink(data);
     if (SaveControl_IsDataAlreadyPresent(save)) {
-        wk->keyInfo = getKeyInfoSaveBlk(save);
+        work->keyInfo = getKeyInfoSaveBlk(save);
     } else {
-        wk->keyInfo = KeySystemData_GetKeyInfo(data);
+        work->keyInfo = KeySystemData_GetKeyInfo(data);
     }
-    wk->graphic = KeySystemGraphic_Create(1, heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    wk->printQueue = PrintQueue_CreateDefault(heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_KEY_SYSTEM, heapId);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    wk->stringBuf = GFL_StringBufCreate(128, heapId);
-    wk->bg = KeySystemBG_Create(heapId);
-    KeySystemBG_Load(wk->bg, heapId);
-    KeySystemCellActor_Init(&wk->cellActor, wk->graphic, heapId);
-    KeySystemCellActor_LoadResources(&wk->cellActor, heapId);
-    wk->scene = KeySystemScene_Create(wk, heapId);
-    KeySystemFlow_Init(wk, HEAPID_KEY_SYSTEM);
-    DataConvert_Init(wk, HEAPID_KEY_SYSTEM);
-    CygnusFlow_Init(wk, HEAPID_KEY_SYSTEM);
-    KeySystem_CreateDefaultTitleWindow(wk, heapId);
-    if (wk->preloadedSeqs == 0) {
-        wk->preloadedSeqs = GFL_SoundBGMStack_Preload(sPreloadedSeqs, NELEMS(sPreloadedSeqs));
+    work->graphic = KeySystemGraphic_Create(1, heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
+    work->printQueue = PrintQueue_CreateDefault(heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_KEY_SYSTEM, heapId);
+    work->wordSet = GFL_WordSetSystemCreateDefault(heapId);
+    work->stringBuf = GFL_StringBufCreate(128, heapId);
+    work->bg = KeySystemBG_Create(heapId);
+    KeySystemBG_Load(work->bg, heapId);
+    KeySystemCellActor_Init(&work->cellActor, work->graphic, heapId);
+    KeySystemCellActor_LoadResources(&work->cellActor, heapId);
+    work->scene = KeySystemScene_Create(work, heapId);
+    KeySystemFlow_Init(work, HEAPID_KEY_SYSTEM);
+    DataConvert_Init(work, HEAPID_KEY_SYSTEM);
+    CygnusFlow_Init(work, HEAPID_KEY_SYSTEM);
+    KeySystem_CreateDefaultTitleWindow(work, heapId);
+    if (work->preloadedSeqs == 0) {
+        work->preloadedSeqs = GFL_SoundBGMStack_Preload(sPreloadedSeqs, NELEMS(sPreloadedSeqs));
         GFL_SoundBGMPlay(SEQ_BGM_DATA_CONV, 0xffff);
     }
 }
 
-void KeySystem_Teardown(KeySystemWork *wk, BOOL keepSounds) {
+void KeySystem_Teardown(KeySystemWork *work, BOOL keepSounds) {
     if (!keepSounds) {
         GFL_SoundBGMStopImmediate();
-        GFL_SoundBGMStack_Unload(wk->preloadedSeqs);
-        wk->preloadedSeqs = 0;
+        GFL_SoundBGMStack_Unload(work->preloadedSeqs);
+        work->preloadedSeqs = 0;
     }
-    CygnusFlow_Exit(wk);
-    KeySystemFlow_Exit(wk);
-    KeySystemScene_Abort(wk->scene);
-    if (wk->titleWindow != NULL) {
-        KeySystem_FreeTitleWindow(wk);
+    CygnusFlow_Exit(work);
+    KeySystemFlow_Exit(work);
+    KeySystemScene_Abort(work->scene);
+    if (work->titleWindow != NULL) {
+        KeySystem_FreeTitleWindow(work);
     }
-    if (wk->infoWindow != NULL) {
-        KeySystemMessageWindow_Free(wk->infoWindow);
-        wk->infoWindow = NULL;
+    if (work->infoWindow != NULL) {
+        KeySystemMessageWindow_Free(work->infoWindow);
+        work->infoWindow = NULL;
     }
-    if (wk->msgWin != NULL) {
-        KeySystemMessageWindow_Free(wk->msgWin);
-        wk->msgWin = NULL;
+    if (work->msgWin != NULL) {
+        KeySystemMessageWindow_Free(work->msgWin);
+        work->msgWin = NULL;
     }
-    KeySystemScene_Free(wk->scene);
-    wk->scene = NULL;
-    KeySystemBG_Free(wk->bg);
-    wk->bg = NULL;
-    KeySystemCellActor_FreeResources(&wk->cellActor);
-    KeySystemGraphic_Free(wk->graphic);
-    wk->graphic = NULL;
-    SaveOutside_Free(wk->ov331Work);
-    wk->ov331Work = NULL;
-    GFL_StringBufFree(wk->stringBuf);
-    wk->stringBuf = NULL;
-    GFL_WordSetSystemFree(wk->wordSet);
-    wk->wordSet = NULL;
-    GFL_MessageDataFree(wk->msgData);
-    wk->msgData = NULL;
-    PrintQueue_Free(wk->printQueue);
-    wk->printQueue = NULL;
-    GFL_FontFree(wk->font);
-    wk->font = NULL;
+    KeySystemScene_Free(work->scene);
+    work->scene = NULL;
+    KeySystemBG_Free(work->bg);
+    work->bg = NULL;
+    KeySystemCellActor_FreeResources(&work->cellActor);
+    KeySystemGraphic_Free(work->graphic);
+    work->graphic = NULL;
+    SaveOutside_Free(work->ov331Work);
+    work->ov331Work = NULL;
+    GFL_StringBufFree(work->stringBuf);
+    work->stringBuf = NULL;
+    GFL_WordSetSystemFree(work->wordSet);
+    work->wordSet = NULL;
+    GFL_MessageDataFree(work->msgData);
+    work->msgData = NULL;
+    PrintQueue_Free(work->printQueue);
+    work->printQueue = NULL;
+    GFL_FontFree(work->font);
+    work->font = NULL;
     GFL_OvlUnload(OVERLAY_ID(139));
     GFL_OvlUnload(OVERLAY_ID(331));
 }
 
-void KeySystem_CreateMessageWindow(KeySystemWork *wk, HeapID heapId) {
-    KeySystem_CreateMessageWindowOn(wk, 0, heapId);
+void KeySystem_CreateMessageWindow(KeySystemWork *work, HeapID heapId) {
+    KeySystem_CreateMessageWindowOn(work, 0, heapId);
 }
 
-void KeySystem_FreeMessageWindow(KeySystemWork *wk) {
-    KeySystem_FreeMessageWindowOn(wk, 0);
+void KeySystem_FreeMessageWindow(KeySystemWork *work) {
+    KeySystem_FreeMessageWindowOn(work, 0);
 }
 
-void KeySystem_CreateMessageWindowOn(KeySystemWork *wk, u8 bg, HeapID heapId) {
-    wk->msgWin = KeySystemMessageWindow_Create(bg, 1, 19, 30, 4, 14, wk->font, heapId);
-    KeySystemMessageWindow_SetColor(wk->msgWin, PRINT_COLOR(1, 2, 15));
-    KeySystemMessageWindow_Clear(wk->msgWin);
-    KeySystemMessageWindow_DrawFrame(wk->msgWin, 1, 15);
+void KeySystem_CreateMessageWindowOn(KeySystemWork *work, u8 bg, HeapID heapId) {
+    work->msgWin = KeySystemMessageWindow_Create(bg, 1, 19, 30, 4, 14, work->font, heapId);
+    KeySystemMessageWindow_SetColor(work->msgWin, PRINT_COLOR(1, 2, 15));
+    KeySystemMessageWindow_Clear(work->msgWin);
+    KeySystemMessageWindow_DrawFrame(work->msgWin, 1, 15);
 }
 
-void KeySystem_FreeMessageWindowOn(KeySystemWork *wk, u32 bg) {
-    KeySystemMessageWindow_Free(wk->msgWin);
-    wk->msgWin = NULL;
+void KeySystem_FreeMessageWindowOn(KeySystemWork *work, u32 bg) {
+    KeySystemMessageWindow_Free(work->msgWin);
+    work->msgWin = NULL;
     GFL_BGSystemQueueScriptLoad(bg);
 }
 
-static void KeySystem_CreateDefaultTitleWindow(KeySystemWork *wk, HeapID heapId) {
-    KeySystem_CreateTitleWindow(wk, 14, heapId);
+static void KeySystem_CreateDefaultTitleWindow(KeySystemWork *work, HeapID heapId) {
+    KeySystem_CreateTitleWindow(work, 14, heapId);
 }
 
-void KeySystem_FreeTitleWindow(KeySystemWork *wk) {
-    KeySystemMessageWindow_Clear(wk->titleWindow);
-    KeySystemMessageWindow_Free(wk->titleWindow);
-    wk->titleWindow = NULL;
+void KeySystem_FreeTitleWindow(KeySystemWork *work) {
+    KeySystemMessageWindow_Clear(work->titleWindow);
+    KeySystemMessageWindow_Free(work->titleWindow);
+    work->titleWindow = NULL;
     GFL_BGSystemQueueScriptLoad(0);
 }
 
-void KeySystem_CreateTitleWindow(KeySystemWork *wk, u8 width, HeapID heapId) {
-    wk->titleWindow = KeySystemMessageWindow_Create(0, 0, 1, width, 2, 14, wk->font, heapId);
-    KeySystemMessageWindow_SetColor(wk->titleWindow, PRINT_COLOR(1, 2, 0));
-    KeySystemMessageWindow_SetPosition(wk->titleWindow, 0, 0, KEY_SYSTEM_ALIGN_CENTER);
+void KeySystem_CreateTitleWindow(KeySystemWork *work, u8 width, HeapID heapId) {
+    work->titleWindow = KeySystemMessageWindow_Create(0, 0, 1, width, 2, 14, work->font, heapId);
+    KeySystemMessageWindow_SetColor(work->titleWindow, PRINT_COLOR(1, 2, 0));
+    KeySystemMessageWindow_SetPosition(work->titleWindow, 0, 0, KEY_SYSTEM_ALIGN_CENTER);
 }
 
-void KeySystem_CreateInfoWindow(KeySystemWork *wk, HeapID heapId) {
-    wk->infoWindow = KeySystemMessageWindow_Create(4, 2, 2, 28, 20, 14, wk->font, heapId);
-    KeySystemMessageWindow_SetColor(wk->infoWindow, PRINT_COLOR(1, 2, 15));
-    KeySystemMessageWindow_DrawFrame(wk->infoWindow, 1, 15);
+void KeySystem_CreateInfoWindow(KeySystemWork *work, HeapID heapId) {
+    work->infoWindow = KeySystemMessageWindow_Create(4, 2, 2, 28, 20, 14, work->font, heapId);
+    KeySystemMessageWindow_SetColor(work->infoWindow, PRINT_COLOR(1, 2, 15));
+    KeySystemMessageWindow_DrawFrame(work->infoWindow, 1, 15);
 }
 
-void KeySystem_FreeInfoWindow(KeySystemWork *wk) {
-    KeySystemMessageWindow_Free(wk->infoWindow);
-    wk->infoWindow = NULL;
+void KeySystem_FreeInfoWindow(KeySystemWork *work) {
+    KeySystemMessageWindow_Free(work->infoWindow);
+    work->infoWindow = NULL;
     GFL_BGSystemQueueScriptLoad(4);
 }
 
-void KeySystem_CreateYesNoMenu(KeySystemWork *wk, HeapID heapId) {
+void KeySystem_CreateYesNoMenu(KeySystemWork *work, HeapID heapId) {
     KeySystemMenuSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(KeySystemMenuSetup));
-    setup.msgData = wk->msgData;
-    setup.font = wk->font;
-    setup.printQueue = wk->printQueue;
+    setup.msgData = work->msgData;
+    setup.font = work->font;
+    setup.printQueue = work->printQueue;
     setup.bg = 0;
     setup.palette = 14;
     setup.framePalette = 15;
@@ -932,15 +932,15 @@ void KeySystem_CreateYesNoMenu(KeySystemWork *wk, HeapID heapId) {
     setup.cancelable = TRUE;
     setup.cancelValue = KEY_SYSTEM_YES_NO_NUMBER;
     setup.cursor = KEY_SYSTEM_YES_NO_YES;
-    wk->menu = KeySystemMenu_Create(&setup, heapId);
+    work->menu = KeySystemMenu_Create(&setup, heapId);
 }
 
-void KeySystem_FreeMenu(KeySystemWork *wk) {
-    KeySystemMenu_Free(wk->menu);
-    wk->menu = NULL;
+void KeySystem_FreeMenu(KeySystemWork *work) {
+    KeySystemMenu_Free(work->menu);
+    work->menu = NULL;
 }
 
-void KeySystem_SequenceTop(KeySystemSequence *seq, int *state, void *work) {
+void KeySystem_SequenceTop(KeySystemSequence *seq, int *state, void *data) {
     switch (*state) {
     case UNOVA_TOP_STEP_START_SCENE:
         KeySystemSequence_Push(seq, KeySystem_SequenceStartTopScene);
@@ -968,8 +968,8 @@ void KeySystem_SequenceTop(KeySystemSequence *seq, int *state, void *work) {
     }
 }
 
-static void KeySystem_SequenceSaveCorrupted(KeySystemSequence *seq, int *state, void *work) {
-    KeySystemWork *wk = work;
+static void KeySystem_SequenceSaveCorrupted(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
 
     switch (*state) {
     case UNOVA_CORRUPT_SAVE_STEP_START_SCENE:
@@ -981,12 +981,12 @@ static void KeySystem_SequenceSaveCorrupted(KeySystemSequence *seq, int *state, 
         (*state)++;
         break;
     case UNOVA_CORRUPT_SAVE_STEP_PRINT:
-        KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_SavedGameDataCorrupted,
+        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_SavedGameDataCorrupted,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case UNOVA_CORRUPT_SAVE_STEP_WAIT_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(wk->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
             (*state)++;
         }
         break;
@@ -1004,8 +1004,8 @@ static void KeySystem_SequenceSaveCorrupted(KeySystemSequence *seq, int *state, 
     }
 }
 
-static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *work) {
-    KeySystemWork *wk = work;
+static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
 
     switch (*state) {
     case UNOVA_TOP_MENU_STEP_START_SCENE:
@@ -1013,20 +1013,20 @@ static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *
         (*state)++;
         break;
     case UNOVA_TOP_MENU_STEP_INPUT:
-        KeySystemList_Update(wk->list);
-        if (KeySystemList_IsChanged(wk->list) && KeySystemMessageWindow_IsDone(wk->infoWindow)) {
-            KeySystemMessageWindow_PrintMessage(wk->infoWindow, wk->msgData,
-                                                KeySystemList_GetCursor(wk->list) +
+        KeySystemList_Update(work->list);
+        if (KeySystemList_IsChanged(work->list) && KeySystemMessageWindow_IsDone(work->infoWindow)) {
+            KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+                                                KeySystemList_GetCursor(work->list) +
                                                     KeySystem_Text_CommunicatePokemonBlackVersion,
                                                 KEY_SYSTEM_MESSAGE_PRINT);
         }
-        if (KeySystemList_IsDecided(wk->list)) {
-            wk->choice = KeySystemList_GetCursor(wk->list);
-            if (wk->choice == TOP_MENU_BACK) {
+        if (KeySystemList_IsDecided(work->list)) {
+            work->choice = KeySystemList_GetCursor(work->list);
+            if (work->choice == TOP_MENU_BACK) {
                 *state = UNOVA_TOP_MENU_STEP_END;
                 return;
             }
-            KeySystemTags_Set(wk->tags, "MAN", KeySystemList_GetCursor(wk->list));
+            KeySystemTags_Set(work->tags, "MAN", KeySystemList_GetCursor(work->list));
             (*state)++;
         }
         break;
@@ -1035,17 +1035,17 @@ static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *
         (*state)++;
         break;
     case UNOVA_TOP_MENU_STEP_DISPATCH:
-        switch (wk->choice) {
+        switch (work->choice) {
         case TOP_MENU_KEY_SYSTEM:
-            KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_1_TO_0, 30);
+            KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_1_TO_0, 30);
             KeySystemSequence_Push(seq, KeySystemFlow_SequenceMenu);
             break;
         case TOP_MENU_MEMORY_LINK:
-            KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_2_TO_0, 30);
+            KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_2_TO_0, 30);
             KeySystemSequence_Push(seq, DataConvert_SequenceMenu);
             break;
         case TOP_MENU_DREAM_RADAR:
-            KeySystemBG_StartFade(wk->bg, KEY_SYSTEM_BG_FADE_3_TO_0, 30);
+            KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_3_TO_0, 30);
             KeySystemSequence_Push(seq, CygnusFlow_SequenceMenu);
             break;
         }
@@ -1057,16 +1057,16 @@ static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *
     }
 }
 
-static void KeySystem_SequenceStartTopScene(KeySystemSequence *seq, int *state, void *work) {
-    KeySystemWork *wk = work;
+static void KeySystem_SequenceStartTopScene(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
 
     switch (*state) {
     case UNOVA_SCENE_START_STEP_START:
-        KeySystemScene_Start(wk->scene, &sTopSceneFuncs, HEAPID_KEY_SYSTEM);
+        KeySystemScene_Start(work->scene, &sTopSceneFuncs, HEAPID_KEY_SYSTEM);
         (*state)++;
         break;
     case UNOVA_SCENE_START_STEP_WAIT:
-        if (KeySystemScene_IsIdle(wk->scene)) {
+        if (KeySystemScene_IsIdle(work->scene)) {
             (*state)++;
         }
         break;
@@ -1076,16 +1076,16 @@ static void KeySystem_SequenceStartTopScene(KeySystemSequence *seq, int *state, 
     }
 }
 
-static void KeySystem_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *work) {
-    KeySystemWork *wk = work;
+static void KeySystem_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
 
     switch (*state) {
     case UNOVA_SCENE_START_STEP_START:
-        KeySystemScene_Start(wk->scene, &sMessageSceneFuncs, HEAPID_KEY_SYSTEM);
+        KeySystemScene_Start(work->scene, &sMessageSceneFuncs, HEAPID_KEY_SYSTEM);
         (*state)++;
         break;
     case UNOVA_SCENE_START_STEP_WAIT:
-        if (KeySystemScene_IsIdle(wk->scene)) {
+        if (KeySystemScene_IsIdle(work->scene)) {
             (*state)++;
         }
         break;
@@ -1095,25 +1095,25 @@ static void KeySystem_SequenceStartMessageScene(KeySystemSequence *seq, int *sta
     }
 }
 
-static void KeySystemTopScene_Init(void *work, HeapID heapId) {
-    KeySystemWork *wk = work;
+static void KeySystemTopScene_Init(void *data, HeapID heapId) {
+    KeySystemWork *work = data;
     KeySystemListSetup setup;
     u32 i;
 
-    if (wk->titleWindow == NULL) {
-        KeySystem_CreateDefaultTitleWindow(wk, heapId);
+    if (work->titleWindow == NULL) {
+        KeySystem_CreateDefaultTitleWindow(work, heapId);
     }
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
     setup.unk04 = 14;
     setup.frameChar = 10;
     setup.palette = 1;
-    setup.msgData = wk->msgData;
-    setup.font = wk->font;
+    setup.msgData = work->msgData;
+    setup.font = work->font;
     setup.count = 4;
-    if (KeySystemTags_Has(wk->tags, "MAN")) {
-        setup.cursor = KeySystemTags_Get(wk->tags, "MAN");
-        KeySystemTags_Remove(wk->tags, "MAN");
+    if (KeySystemTags_Has(work->tags, "MAN")) {
+        setup.cursor = KeySystemTags_Get(work->tags, "MAN");
+        KeySystemTags_Remove(work->tags, "MAN");
     } else {
         setup.cursor = 0;
     }
@@ -1127,21 +1127,21 @@ static void KeySystemTopScene_Init(void *work, HeapID heapId) {
     setup.items[1].msgId = KeySystem_Text_MemoryLink;
     setup.items[2].msgId = KeySystem_Text_Nintendo3dsLink;
     setup.items[3].msgId = KeySystem_Text_Back_2;
-    wk->list = KeySystemList_Create(&setup, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MainMenu,
+    work->list = KeySystemList_Create(&setup, heapId);
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->msgData, KeySystem_Text_MainMenu,
                                         KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystem_CreateInfoWindow(wk, heapId);
+    KeySystem_CreateInfoWindow(work, heapId);
     KeySystemMessageWindow_PrintMessage(
-        wk->infoWindow, wk->msgData, KeySystemList_GetCursor(wk->list) + KeySystem_Text_CommunicatePokemonBlackVersion,
-        KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
+        work->infoWindow, work->msgData,
+        KeySystemList_GetCursor(work->list) + KeySystem_Text_CommunicatePokemonBlackVersion, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
 }
 
-static BOOL KeySystemTopScene_Main(void *work) {
-    KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
-    BOOL infoDone = KeySystemMessageWindow_IsDone(wk->infoWindow);
-    BOOL listDone = KeySystemList_IsPrinted(wk->list);
+static BOOL KeySystemTopScene_Main(void *data) {
+    KeySystemWork *work = data;
+    BOOL titleDone = KeySystemMessageWindow_IsDone(work->titleWindow);
+    BOOL infoDone = KeySystemMessageWindow_IsDone(work->infoWindow);
+    BOOL listDone = KeySystemList_IsPrinted(work->list);
 
     if (infoDone && listDone && titleDone) {
         GFL_BGSystemQueueScriptLoad(0);
@@ -1153,31 +1153,31 @@ static BOOL KeySystemTopScene_Main(void *work) {
     return FALSE;
 }
 
-static void KeySystemTopScene_Exit(void *work) {
-    KeySystemWork *wk = work;
+static void KeySystemTopScene_Exit(void *data) {
+    KeySystemWork *work = data;
 
-    KeySystem_FreeInfoWindow(wk);
-    KeySystemList_Free(wk->list);
-    wk->list = NULL;
+    KeySystem_FreeInfoWindow(work);
+    KeySystemList_Free(work->list);
+    work->list = NULL;
     GFL_BGSystemQueueScriptLoad(1);
     GFL_BGSystemQueueScriptLoad(4);
 }
 
-static void KeySystemMessageScene_Init(void *work, HeapID heapId) {
-    KeySystemWork *wk = work;
+static void KeySystemMessageScene_Init(void *data, HeapID heapId) {
+    KeySystemWork *work = data;
 
-    KeySystem_CreateMessageWindow(wk, heapId);
-    KeySystemMessageWindow_PrintMessage(wk->msgWin, wk->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemMessageWindow_PrintMessage(wk->titleWindow, wk->msgData, KeySystem_Text_MainMenu,
+    KeySystem_CreateMessageWindow(work, heapId);
+    KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->msgData, KeySystem_Text_MainMenu,
                                         KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemBG_LoadScreen(wk->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
+    KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
 }
 
-static BOOL KeySystemMessageScene_Main(void *work) {
-    KeySystemWork *wk = work;
-    BOOL titleDone = KeySystemMessageWindow_IsDone(wk->titleWindow);
+static BOOL KeySystemMessageScene_Main(void *data) {
+    KeySystemWork *work = data;
+    BOOL titleDone = KeySystemMessageWindow_IsDone(work->titleWindow);
 
-    if (KeySystemMessageWindow_IsDone(wk->msgWin) && titleDone) {
+    if (KeySystemMessageWindow_IsDone(work->msgWin) && titleDone) {
         GFL_BGSystemQueueScriptLoad(2);
         GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
@@ -1185,6 +1185,6 @@ static BOOL KeySystemMessageScene_Main(void *work) {
     return FALSE;
 }
 
-static void KeySystemMessageScene_Exit(void *work) {
-    KeySystem_FreeMessageWindow(work);
+static void KeySystemMessageScene_Exit(void *data) {
+    KeySystem_FreeMessageWindow(data);
 }

@@ -6,12 +6,12 @@
 
 // The battle party list's OBJ resources and cell actors (b_plist_obj.c, our name)
 
-void BattlePartyListObj_Init(BPlistWork *wk);
-void BattlePartyListObj_Exit(BPlistWork *wk);
-void BattlePartyListObj_SetPage(BPlistWork *wk, u8 page);
-void BattlePartyListObj_ShowMoveTypes(BPlistWork *wk);
-void BattlePartyListObj_UpdatePokemonIconAnims(BPlistWork *wk);
-void BattlePartyListObj_MovePlate(BPlistWork *wk, int pos, s16 dx);
-void BattlePartyListObj_SwapPlates(BPlistWork *wk, int positionA, int positionB);
+void BattlePartyListObj_Init(BPlistWork *work);
+void BattlePartyListObj_Exit(BPlistWork *work);
+void BattlePartyListObj_SetPage(BPlistWork *work, u8 page);
+void BattlePartyListObj_ShowMoveTypes(BPlistWork *work);
+void BattlePartyListObj_UpdatePokemonIconAnims(BPlistWork *work);
+void BattlePartyListObj_MovePlate(BPlistWork *work, int pos, s16 dx);
+void BattlePartyListObj_SwapPlates(BPlistWork *work, int positionA, int positionB);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_PARTY_LIST_OBJ_H

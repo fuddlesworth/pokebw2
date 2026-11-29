@@ -120,32 +120,32 @@ typedef struct {
     BOOL blinkStopped;
 } PokedexListWork;
 
-void PokedexListMain_InitVBlank(PokedexListWork *wk);
-void PokedexListMain_ExitVBlank(PokedexListWork *wk);
-void PokedexListMain_InitHBlank(PokedexListWork *wk);
-void PokedexListMain_ExitHBlank(PokedexListWork *wk);
+void PokedexListMain_InitVBlank(PokedexListWork *work);
+void PokedexListMain_ExitVBlank(PokedexListWork *work);
+void PokedexListMain_InitHBlank(PokedexListWork *work);
+void PokedexListMain_ExitHBlank(PokedexListWork *work);
 void PokedexListMain_InitVRAM(void);
 const BGSystemVRAMConfig *PokedexListMain_GetVRAMConfig(void);
 void PokedexListMain_InitBG(void);
 void PokedexListMain_ExitBG(void);
 void PokedexListMain_LoadGraphics(void);
-void PokedexListMain_InitPaletteFade(PokedexListWork *wk);
-void PokedexListMain_ExitPaletteFade(PokedexListWork *wk);
+void PokedexListMain_InitPaletteFade(PokedexListWork *work);
+void PokedexListMain_ExitPaletteFade(PokedexListWork *work);
 // Fades everything but the touch bar and its buttons, which slide instead
-void PokedexListMain_StartFade(PokedexListWork *wk, u8 start, u8 end);
+void PokedexListMain_StartFade(PokedexListWork *work, u8 start, u8 end);
 void PokedexListMain_SetBlend(void);
 void PokedexListMain_InitWindow(void);
 void PokedexListMain_ExitWindow(void);
-void PokedexListMain_InitMessage(PokedexListWork *wk);
-void PokedexListMain_ExitMessage(PokedexListWork *wk);
-void PokedexListMain_LoadRegionalNumbers(PokedexListWork *wk);
-void PokedexListMain_FreeRegionalNumbers(PokedexListWork *wk);
+void PokedexListMain_InitMessage(PokedexListWork *work);
+void PokedexListMain_ExitMessage(PokedexListWork *work);
+void PokedexListMain_LoadRegionalNumbers(PokedexListWork *work);
+void PokedexListMain_FreeRegionalNumbers(PokedexListWork *work);
 // The touch bars of both screens and the buttons, off the screens at first, slide by speed pixels a frame
-void PokedexListMain_InitFramePosition(PokedexListWork *wk);
-void PokedexListMain_StartFrameMove(PokedexListWork *wk, s16 speed);
-BOOL PokedexListMain_UpdateFrameMove(PokedexListWork *wk);
+void PokedexListMain_InitFramePosition(PokedexListWork *work);
+void PokedexListMain_StartFrameMove(PokedexListWork *work, s16 speed);
+BOOL PokedexListMain_UpdateFrameMove(PokedexListWork *work);
 // The list of the species, with the cursor on the species that the Pokédex was last on
-void PokedexListMain_InitList(PokedexListWork *wk);
-void PokedexListMain_ExitList(PokedexListWork *wk);
+void PokedexListMain_InitList(PokedexListWork *work);
+void PokedexListMain_ExitList(PokedexListWork *work);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_LIST_MAIN_H

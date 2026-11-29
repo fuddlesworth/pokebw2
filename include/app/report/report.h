@@ -14,21 +14,21 @@
 typedef struct ReportScreen ReportScreen;
 
 ReportScreen *Report_Create(GameSystem *gsys, HeapID heapId);
-void Report_Free(ReportScreen *wk);
+void Report_Free(ReportScreen *work);
 // Shows the party's icons once the text is printed
-void Report_Update(ReportScreen *wk);
+void Report_Update(ReportScreen *work);
 // Prints the text and shows the windows once it is printed
-void Report_UpdateAltFrame(ReportScreen *wk);
+void Report_UpdateAltFrame(ReportScreen *work);
 // Whether the windows and the party's icons are shown
-BOOL Report_IsReady(ReportScreen *wk);
+BOOL Report_IsReady(ReportScreen *work);
 // Reads how much the save will write, for the bar
-void Report_InitSave(ReportScreen *wk);
+void Report_InitSave(ReportScreen *work);
 // Whether at least a third of the save's blocks changed, so that the bar is worth showing
-BOOL Report_IsLargeSave(ReportScreen *wk);
+BOOL Report_IsLargeSave(ReportScreen *work);
 // Replaces the last save's window with the bar, which fills as the save is written
-void Report_StartBar(ReportScreen *wk);
+void Report_StartBar(ReportScreen *work);
 // Whether the bar is full, which stops it
-BOOL Report_IsBarFull(ReportScreen *wk);
-void Report_StopBar(ReportScreen *wk);
+BOOL Report_IsBarFull(ReportScreen *work);
+void Report_StopBar(ReportScreen *work);
 
 #endif // POKEBW2_FIELD_REPORT_H

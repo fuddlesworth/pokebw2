@@ -38,11 +38,11 @@ GameEvent *EventWifiBSubway_CreateFromArgs(GameSystem *gsys, void *data) {
 GameEvent *EventWifiBSubway_Create(GameSystem *gsys, u32 mode, u16 *result) {
     GSYS_GetGameData(gsys);
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWifiBSubway_Callback, sizeof(EventWifiBSubway));
-    EventWifiBSubway *wk = GameEvent_GetData(event);
+    EventWifiBSubway *work = GameEvent_GetData(event);
 
-    wk->mode = mode;
-    wk->gsys = gsys;
-    wk->result = result;
+    work->mode = mode;
+    work->gsys = gsys;
+    work->result = result;
     if (GameCommSystem_BootCheck(GSYS_GetGameCommSystem(gsys))) {
         GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(gsys));
     }
@@ -50,8 +50,8 @@ GameEvent *EventWifiBSubway_Create(GameSystem *gsys, u32 mode, u16 *result) {
 }
 
 GameEventReturnCode EventWifiBSubway_Callback(GameEvent *event, u32 *state, void *data) {
-    EventWifiBSubway *wk = data;
-    GameSystem *gsys = wk->gsys;
+    EventWifiBSubway *work = data;
+    GameSystem *gsys = work->gsys;
     Field *field = GSYS_GetField(gsys);
 
     switch (*state) {
@@ -71,15 +71,15 @@ GameEventReturnCode EventWifiBSubway_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case STEP_START_PROC:
-        GSYS_QueueProc(gsys, OVERLAY_WIFI_BATTLE_SUBWAY, &WIFI_BATTLE_SUBWAY_PROC_FUNCTIONS, wk);
+        GSYS_QueueProc(gsys, OVERLAY_WIFI_BATTLE_SUBWAY, &WIFI_BATTLE_SUBWAY_PROC_FUNCTIONS, work);
         (*state)++;
         break;
     case STEP_WAIT_PROC:
         if (!GSYS_GetProcManagerState(gsys)) {
-            if (wk->procResult == 0) {
-                *wk->result = TRUE;
+            if (work->procResult == 0) {
+                *work->result = TRUE;
             } else {
-                *wk->result = FALSE;
+                *work->result = FALSE;
             }
             (*state)++;
         }

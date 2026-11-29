@@ -17,36 +17,36 @@ enum {
     POKEDEX_LIST_PAGE_DOWN_ANIM_UNAVAILABLE,
 };
 
-void PokedexListObj_Init(PokedexListWork *wk);
-void PokedexListObj_Exit(PokedexListWork *wk);
-void PokedexListObj_Update(PokedexListWork *wk);
-void PokedexListObj_SetAnimSequence(PokedexListWork *wk, u32 id, u32 anm);
-void PokedexListObj_EndAnim(PokedexListWork *wk, u32 id);
+void PokedexListObj_Init(PokedexListWork *work);
+void PokedexListObj_Exit(PokedexListWork *work);
+void PokedexListObj_Update(PokedexListWork *work);
+void PokedexListObj_SetAnimSequence(PokedexListWork *work, u32 id, u32 anm);
+void PokedexListObj_EndAnim(PokedexListWork *work, u32 id);
 // Sets an actor's animation and plays it
-void PokedexListObj_SetAnim(PokedexListWork *wk, u32 id, u32 anm);
-u32 PokedexListObj_GetAnim(PokedexListWork *wk, u32 id);
-BOOL PokedexListObj_IsAnimPlaying(PokedexListWork *wk, u32 id);
-void PokedexListObj_SetVisible(PokedexListWork *wk, u32 id, BOOL visible);
-BOOL PokedexListObj_IsVisible(PokedexListWork *wk, u32 id);
-void PokedexListObj_SetBlend(PokedexListWork *wk, u32 id, BOOL blend);
-void PokedexListObj_SetPosition(PokedexListWork *wk, u32 id, s16 x, s16 y, u16 surface);
-void PokedexListObj_GetPosition(PokedexListWork *wk, u32 id, s16 *x, s16 *y, u16 surface);
+void PokedexListObj_SetAnim(PokedexListWork *work, u32 id, u32 anm);
+u32 PokedexListObj_GetAnim(PokedexListWork *work, u32 id);
+BOOL PokedexListObj_IsAnimPlaying(PokedexListWork *work, u32 id);
+void PokedexListObj_SetVisible(PokedexListWork *work, u32 id, BOOL visible);
+BOOL PokedexListObj_IsVisible(PokedexListWork *work, u32 id);
+void PokedexListObj_SetBlend(PokedexListWork *work, u32 id, BOOL blend);
+void PokedexListObj_SetPosition(PokedexListWork *work, u32 id, s16 x, s16 y, u16 surface);
+void PokedexListObj_GetPosition(PokedexListWork *work, u32 id, s16 *x, s16 *y, u16 surface);
 // Stops the blinking of the cursor's palette
-void PokedexListObj_StopBlink(PokedexListWork *wk, BOOL stopped);
+void PokedexListObj_StopBlink(PokedexListWork *work, BOOL stopped);
 // The picture of a species, or the picture of an unknown one for 0
-void PokedexListObj_PutMon(PokedexListWork *wk, u16 species);
+void PokedexListObj_PutMon(PokedexListWork *work, u16 species);
 // The icon of a species in a row at y of the touch screen's rows, or of the top screen's
-void PokedexListObj_PutIcon(PokedexListWork *wk, u16 species, s16 y, BOOL touchScreen);
+void PokedexListObj_PutIcon(PokedexListWork *work, u16 species, s16 y, BOOL touchScreen);
 // Moves the icons with the list's rows
-void PokedexListObj_ScrollIcons(PokedexListWork *wk, s8 delta);
+void PokedexListObj_ScrollIcons(PokedexListWork *work, s8 delta);
 // Remembers the icons that are shown, and hides those when the list jumps
-void PokedexListObj_SaveIcons(PokedexListWork *wk);
-void PokedexListObj_HideSavedIcons(PokedexListWork *wk);
+void PokedexListObj_SaveIcons(PokedexListWork *work);
+void PokedexListObj_HideSavedIcons(PokedexListWork *work);
 // Animates the icon of a row of the touch screen, and stops the others
-void PokedexListObj_SelectIcon(PokedexListWork *wk, u32 row);
+void PokedexListObj_SelectIcon(PokedexListWork *work, u32 row);
 // Puts the scroll bar where the list's scroll is
-void PokedexListObj_UpdateScrollBar(PokedexListWork *wk);
+void PokedexListObj_UpdateScrollBar(PokedexListWork *work);
 // Dims the page buttons at the list's ends; keep leaves one that is playing its press alone
-void PokedexListObj_SetPageButtons(PokedexListWork *wk, BOOL keep);
+void PokedexListObj_SetPageButtons(PokedexListWork *work, BOOL keep);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_LIST_OBJ_H

@@ -123,15 +123,15 @@ static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *
 static BOOL TrialHouseAward_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL TrialHouseAward_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void TrialHouseAward_VBlank(TCB *tcb, void *data);
-static void TrialHouseAward_LoadGraphics(TrialHouseAwardWork *wk);
-static void TrialHouseAward_Unused(TrialHouseAwardWork *wk);
-static void TrialHouseAward_InitIcons(TrialHouseAwardWork *wk);
-static void TrialHouseAward_FreeIcons(TrialHouseAwardWork *wk);
-static void TrialHouseAward_InitRankIcons(TrialHouseAwardWork *wk);
-static void TrialHouseAward_FreeRankIcons(TrialHouseAwardWork *wk);
-static void TrialHouseAward_InitText(TrialHouseAwardWork *wk);
-static void TrialHouseAward_FreeText(TrialHouseAwardWork *wk);
-static void TrialHouseAward_TransferPrinted(TrialHouseAwardWork *wk);
+static void TrialHouseAward_LoadGraphics(TrialHouseAwardWork *work);
+static void TrialHouseAward_Unused(TrialHouseAwardWork *work);
+static void TrialHouseAward_InitIcons(TrialHouseAwardWork *work);
+static void TrialHouseAward_FreeIcons(TrialHouseAwardWork *work);
+static void TrialHouseAward_InitRankIcons(TrialHouseAwardWork *work);
+static void TrialHouseAward_FreeRankIcons(TrialHouseAwardWork *work);
+static void TrialHouseAward_InitText(TrialHouseAwardWork *work);
+static void TrialHouseAward_FreeText(TrialHouseAwardWork *work);
+static void TrialHouseAward_TransferPrinted(TrialHouseAwardWork *work);
 static u32 TrialHouseAward_GetRankIdx(u16 points);
 
 static inline TrialHouseRecord *TrialHouseAward_GetRecord(TrialHouseAwardParam *param) {
@@ -188,8 +188,8 @@ static const TrialHouseAwardRankInfo sTrialHouseAwardRankInfos[RANK_COUNT] = {
     { Global10440_Text_BeginnerRank, 1, 0, 0, SEQ_ME_HYOUKA1 },
 };
 
-static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    TrialHouseAwardWork *wk;
+static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    TrialHouseAwardWork *work;
     TrialHouseRecord *record;
     ArcTool *arc;
     HeapID heapId;
@@ -197,27 +197,27 @@ static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *
     int i;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_AWARD, 0x50000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(TrialHouseAwardWork), HEAPID_AWARD);
-    MI_CpuFill8(wk, 0, sizeof(TrialHouseAwardWork));
-    wk->heapId = HEAPID_AWARD;
-    wk->param = param;
-    wk->graphic = TrialHouseAwardGraphic_Create(1, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
+    work = GFL_ProcInitSubsystem(proc, sizeof(TrialHouseAwardWork), HEAPID_AWARD);
+    MI_CpuFill8(work, 0, sizeof(TrialHouseAwardWork));
+    work->heapId = HEAPID_AWARD;
+    work->param = param;
+    work->graphic = TrialHouseAwardGraphic_Create(1, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
     GFL_BGSystemSetBGPriority(BG_FRAME, 2);
     GFL_BGSystemSetBGPriority(BG_BACKDROP, 1);
     GFL_BGSystemSetBGPriority(BG_TEXT, 0);
-    wk->vblankTask = GFL_VBlankTCBAdd(TrialHouseAward_VBlank, wk, 1);
-    record = TrialHouseAward_GetRecord(wk->param);
+    work->vblankTask = GFL_VBlankTCBAdd(TrialHouseAward_VBlank, work, 1);
+    record = TrialHouseAward_GetRecord(work->param);
     if (record->valid == 0) {
-        wk->rankIdx = RANK_NONE;
+        work->rankIdx = RANK_NONE;
     } else {
-        wk->rankIdx = TrialHouseAward_GetRankIdx(record->points);
+        work->rankIdx = TrialHouseAward_GetRankIdx(record->points);
     }
-    TrialHouseAward_LoadGraphics(wk);
-    TrialHouseAward_InitIcons(wk);
-    TrialHouseAward_InitRankIcons(wk);
-    TrialHouseAward_InitText(wk);
+    TrialHouseAward_LoadGraphics(work);
+    TrialHouseAward_InitIcons(work);
+    TrialHouseAward_InitRankIcons(work);
+    TrialHouseAward_InitText(work);
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_DispOn();
@@ -231,9 +231,9 @@ static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *
         GFL_BGSystemSetBGEnabled(sTrialHouseAwardSubBGSetups[i].bg, sTrialHouseAwardSubBGSetups[i].enabled);
     }
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
-    heapId = wk->heapId;
+    heapId = work->heapId;
     palette = TRUE;
-    if (wk->param->gender != GENDER_FEMALE) {
+    if (work->param->gender != GENDER_FEMALE) {
         palette = FALSE;
     }
     arc = GFL_ArcSystemCreateFileHandle(ARCID_C_GEAR, heapId);
@@ -243,15 +243,15 @@ static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_SUB_C_GEAR);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, 0);
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
-    if (wk->param->playJingle && wk->rankIdx != RANK_NONE) {
+    GFL_NetSetIconScreen(FALSE, work->heapId);
+    if (work->param->playJingle && work->rankIdx != RANK_NONE) {
         GFL_SoundBGMFadeOut(6);
     }
     return TRUE;
 }
 
-static BOOL TrialHouseAward_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    TrialHouseAwardWork *wk = work;
+static BOOL TrialHouseAward_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    TrialHouseAwardWork *work = data;
     int i;
 
     for (i = 0; i < NELEMS(sTrialHouseAwardSubBGSetups); i++) {
@@ -259,22 +259,22 @@ static BOOL TrialHouseAward_Exit(GameProc *proc, u32 *state, void *param, void *
     }
     G2S_BlendNone();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    TrialHouseAward_FreeText(wk);
-    TrialHouseAward_FreeRankIcons(wk);
-    TrialHouseAward_FreeIcons(wk);
-    TrialHouseAward_Unused(wk);
-    GFL_TCBRemove(wk->vblankTask);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    GFL_FontFree(wk->font);
-    TrialHouseAwardGraphic_Free(wk->graphic);
+    TrialHouseAward_FreeText(work);
+    TrialHouseAward_FreeRankIcons(work);
+    TrialHouseAward_FreeIcons(work);
+    TrialHouseAward_Unused(work);
+    GFL_TCBRemove(work->vblankTask);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    GFL_FontFree(work->font);
+    TrialHouseAwardGraphic_Free(work->graphic);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_AWARD);
     return TRUE;
 }
 
-static BOOL TrialHouseAward_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    TrialHouseAwardWork *wk = work;
+static BOOL TrialHouseAward_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    TrialHouseAwardWork *work = data;
     BOOL done;
     u32 x;
     u32 y;
@@ -283,13 +283,13 @@ static BOOL TrialHouseAward_Main(GameProc *proc, u32 *state, void *param, void *
     switch (*state) {
     case STEP_START:
         done = TRUE;
-        if (wk->param->playJingle && wk->rankIdx != RANK_NONE) {
+        if (work->param->playJingle && work->rankIdx != RANK_NONE) {
             if (GFL_SoundBGMIsFading()) {
                 done = FALSE;
             } else {
                 GFL_SoundBGMSetPaused(TRUE);
                 GFL_SoundBGMPush();
-                GFL_SoundBGMPlay(sTrialHouseAwardRankInfos[wk->rankIdx].bgm, SND_CHANNEL_MASK_ALL);
+                GFL_SoundBGMPlay(sTrialHouseAwardRankInfos[work->rankIdx].bgm, SND_CHANNEL_MASK_ALL);
             }
         }
         if (done) {
@@ -299,7 +299,7 @@ static BOOL TrialHouseAward_Main(GameProc *proc, u32 *state, void *param, void *
         break;
     case STEP_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            if (wk->param->playJingle && wk->rankIdx != RANK_NONE) {
+            if (work->param->playJingle && work->rankIdx != RANK_NONE) {
                 *state = STEP_WAIT_JINGLE;
             } else {
                 *state = STEP_WAIT_INPUT;
@@ -336,37 +336,37 @@ static BOOL TrialHouseAward_Main(GameProc *proc, u32 *state, void *param, void *
     case STEP_END:
         return TRUE;
     }
-    if (PrintQueue_Main(wk->printQueue) && !wk->transferred) {
+    if (PrintQueue_Main(work->printQueue) && !work->transferred) {
         for (i = 1; i < WINDOW_COUNT; i++) {
-            BmpWindow_Transfer(wk->windows[i]);
+            BmpWindow_Transfer(work->windows[i]);
         }
-        wk->transferred = TRUE;
+        work->transferred = TRUE;
     }
-    TrialHouseAward_TransferPrinted(wk);
-    TrialHouseAwardGraphic_Update(wk->graphic);
+    TrialHouseAward_TransferPrinted(work);
+    TrialHouseAwardGraphic_Update(work->graphic);
     return FALSE;
 }
 
 static void TrialHouseAward_VBlank(TCB *tcb, void *data) {
 }
 
-static void TrialHouseAward_LoadGraphics(TrialHouseAwardWork *wk) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TH_AWARD, wk->heapId);
+static void TrialHouseAward_LoadGraphics(TrialHouseAwardWork *work) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TH_AWARD, work->heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0x40, wk->heapId);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 2, BG_BACKDROP, 0, 0, FALSE, wk->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, BG_BACKDROP, 0, 0, FALSE, wk->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, BG_FRAME, 0, 0, FALSE, wk->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0x40, work->heapId);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 2, BG_BACKDROP, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 4, BG_BACKDROP, 0, 0, FALSE, work->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 5, BG_FRAME, 0, 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_BACKDROP);
     GFL_BGSystemLoadScript(BG_FRAME);
 }
 
-static void TrialHouseAward_Unused(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_Unused(TrialHouseAwardWork *work) {
 }
 
 // The icons of the team's Pokémon
-static void TrialHouseAward_InitIcons(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_InitIcons(TrialHouseAwardWork *work) {
     TrialHouseRecord *record;
     const CellActorPosition *positions;
     ArcTool *arc;
@@ -376,99 +376,101 @@ static void TrialHouseAward_InitIcons(TrialHouseAwardWork *wk) {
     u32 sex;
     u8 i;
 
-    wk->iconCount = 0;
-    record = TrialHouseAward_GetRecord(wk->param);
+    work->iconCount = 0;
+    record = TrialHouseAward_GetRecord(work->param);
     if (record->valid == 0) {
         return;
     }
     if (record->isDouble == 0) {
-        wk->iconCount = 3;
+        work->iconCount = 3;
         positions = sTrialHouseAwardIconPositionsSingle;
     } else {
-        wk->iconCount = 4;
+        work->iconCount = 4;
         positions = sTrialHouseAwardIconPositionsDouble;
     }
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, wk->heapId);
-    for (i = 0; i < wk->iconCount; i++) {
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, work->heapId);
+    for (i = 0; i < work->iconCount; i++) {
         species = record->pokemon[i].species;
         form = record->pokemon[i].form;
         sex = record->pokemon[i].sex;
         if (i == 0) {
-            wk->icons[i].palette = CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 0, 0x20, wk->heapId);
+            work->icons[i].palette =
+                CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 0, 0x20, work->heapId);
         }
-        wk->icons[i].chars =
-            CellActorSystem_LoadChars(arc, PokemonParty_GetIconIndex(species, form, sex, FALSE), FALSE, 0, wk->heapId);
-        wk->icons[i].cellAnims =
-            CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), wk->heapId);
+        work->icons[i].chars = CellActorSystem_LoadChars(arc, PokemonParty_GetIconIndex(species, form, sex, FALSE),
+                                                         FALSE, 0, work->heapId);
+        work->icons[i].cellAnims = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Main(),
+                                                                 getOBJTileMapping_MainEng(), work->heapId);
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.x = positions[i].x;
         setup.y = positions[i].y;
-        wk->iconActors[i] = CellActor_Create(TrialHouseAwardGraphic_GetCellActorUnit(wk->graphic), wk->icons[i].chars,
-                                             wk->icons[0].palette, wk->icons[i].cellAnims, &setup, 0, wk->heapId);
-        CellActor_SetSequence(wk->iconActors[i], 1);
-        CellActor_SetAutoAnim(wk->iconActors[i], FALSE);
-        CellActor_SetPalette(wk->iconActors[i], PokemonIcon_GetPalette(species, form, sex, FALSE), 0);
+        work->iconActors[i] =
+            CellActor_Create(TrialHouseAwardGraphic_GetCellActorUnit(work->graphic), work->icons[i].chars,
+                             work->icons[0].palette, work->icons[i].cellAnims, &setup, 0, work->heapId);
+        CellActor_SetSequence(work->iconActors[i], 1);
+        CellActor_SetAutoAnim(work->iconActors[i], FALSE);
+        CellActor_SetPalette(work->iconActors[i], PokemonIcon_GetPalette(species, form, sex, FALSE), 0);
     }
     GFL_ArcToolFree(arc);
 }
 
-static void TrialHouseAward_FreeIcons(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_FreeIcons(TrialHouseAwardWork *work) {
     u8 i;
 
-    for (i = 0; i < wk->iconCount; i++) {
-        CellActor_Delete(wk->iconActors[i]);
-        CellActorSystem_FreeCellAnims(wk->icons[i].cellAnims);
-        CellActorSystem_FreeChars(wk->icons[i].chars);
+    for (i = 0; i < work->iconCount; i++) {
+        CellActor_Delete(work->iconActors[i]);
+        CellActorSystem_FreeCellAnims(work->icons[i].cellAnims);
+        CellActorSystem_FreeChars(work->icons[i].chars);
         if (i == 0) {
-            CellActorSystem_FreePltt(wk->icons[i].palette);
+            CellActorSystem_FreePltt(work->icons[i].palette);
         }
     }
 }
 
 // The row of icons that stand for the rank
-static void TrialHouseAward_InitRankIcons(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_InitRankIcons(TrialHouseAwardWork *work) {
     ArcTool *arc;
     CellActorSetup setup;
     u8 i;
 
-    wk->rankIconCount = 0;
-    if (wk->rankIdx == RANK_NONE) {
+    work->rankIconCount = 0;
+    if (work->rankIdx == RANK_NONE) {
         return;
     }
-    wk->rankIconCount = sTrialHouseAwardRankInfos[wk->rankIdx].iconCount;
-    if (wk->rankIconCount == 0) {
+    work->rankIconCount = sTrialHouseAwardRankInfos[work->rankIdx].iconCount;
+    if (work->rankIconCount == 0) {
         return;
     }
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_TH_AWARD, wk->heapId);
-    wk->rankPalette = CellActorSystem_LoadPlttRange(arc, 1, 0, 0, 0, 1, wk->heapId);
-    wk->rankChars = CellActorSystem_LoadChars(arc, 3, FALSE, 0, wk->heapId);
-    wk->rankCellAnims = CellActorSystem_LoadCellAnims(arc, 6, 7, wk->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_TH_AWARD, work->heapId);
+    work->rankPalette = CellActorSystem_LoadPlttRange(arc, 1, 0, 0, 0, 1, work->heapId);
+    work->rankChars = CellActorSystem_LoadChars(arc, 3, FALSE, 0, work->heapId);
+    work->rankCellAnims = CellActorSystem_LoadCellAnims(arc, 6, 7, work->heapId);
     GFL_ArcToolFree(arc);
     MI_CpuFill8(&setup, 0, sizeof(setup));
-    for (i = 0; i < wk->rankIconCount; i++) {
+    for (i = 0; i < work->rankIconCount; i++) {
         setup.x = sTrialHouseAwardRankIconPositions[i].x;
         setup.y = sTrialHouseAwardRankIconPositions[i].y;
-        wk->rankActors[i] = CellActor_Create(TrialHouseAwardGraphic_GetCellActorUnit(wk->graphic), wk->rankChars,
-                                             wk->rankPalette, wk->rankCellAnims, &setup, 0, wk->heapId);
-        CellActor_SetSequence(wk->rankActors[i], 0);
-        CellActor_SetAutoAnim(wk->rankActors[i], TRUE);
+        work->rankActors[i] = CellActor_Create(TrialHouseAwardGraphic_GetCellActorUnit(work->graphic), work->rankChars,
+                                               work->rankPalette, work->rankCellAnims, &setup, 0, work->heapId);
+        CellActor_SetSequence(work->rankActors[i], 0);
+        CellActor_SetAutoAnim(work->rankActors[i], TRUE);
     }
 }
 
-static void TrialHouseAward_FreeRankIcons(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_FreeRankIcons(TrialHouseAwardWork *work) {
     u8 i;
 
-    if (wk->rankIconCount != 0) {
-        for (i = 0; i < wk->rankIconCount; i++) {
-            CellActor_Delete(wk->rankActors[i]);
+    if (work->rankIconCount != 0) {
+        for (i = 0; i < work->rankIconCount; i++) {
+            CellActor_Delete(work->rankActors[i]);
         }
-        CellActorSystem_FreeCellAnims(wk->rankCellAnims);
-        CellActorSystem_FreeChars(wk->rankChars);
-        CellActorSystem_FreePltt(wk->rankPalette);
+        CellActorSystem_FreeCellAnims(work->rankCellAnims);
+        CellActorSystem_FreeChars(work->rankChars);
+        CellActorSystem_FreePltt(work->rankPalette);
     }
 }
 
-static void TrialHouseAward_InitText(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
     TrialHouseRecord *record;
     const u16 *name;
     StrBuf *kind;
@@ -488,36 +490,36 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *wk) {
     u16 labelX;
     u8 i;
 
-    wk->msgData = NULL;
+    work->msgData = NULL;
     for (i = 0; i < WINDOW_COUNT; i++) {
-        wk->windows[i] = NULL;
-        wk->printed[i] = FALSE;
+        work->windows[i] = NULL;
+        work->printed[i] = FALSE;
     }
-    wk->printed[0] = TRUE;
-    wk->transferred = FALSE;
-    if (wk->param->downloaded) {
-        record = &wk->param->save->records[1];
-        name = (const u16 *)wk->param->save->examinationName;
+    work->printed[0] = TRUE;
+    work->transferred = FALSE;
+    if (work->param->downloaded) {
+        record = &work->param->save->records[1];
+        name = (const u16 *)work->param->save->examinationName;
     } else {
-        record = &wk->param->save->records[0];
+        record = &work->param->save->records[0];
     }
     if (record->valid == 0) {
         return;
     }
-    GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x40, 0x20, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, wk->heapId);
+    GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x40, 0x20, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
-        wk->windows[i] = BmpWindow_CreateDynamic(
+        work->windows[i] = BmpWindow_CreateDynamic(
             sTrialHouseAwardWindowSetups[i].bg, sTrialHouseAwardWindowSetups[i].x, sTrialHouseAwardWindowSetups[i].y,
             sTrialHouseAwardWindowSetups[i].width, sTrialHouseAwardWindowSetups[i].height,
             sTrialHouseAwardWindowSetups[i].palette, sTrialHouseAwardWindowSetups[i].fromEnd);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->windows[i]), 0);
-        BmpWindow_FlushChar(wk->windows[i]);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[i]), 0);
+        BmpWindow_FlushChar(work->windows[i]);
     }
 
     // The kind of battle, or the name of the downloaded challenge, and "Test Result", centered together
-    if (wk->param->downloaded) {
-        kind = GFL_StringBufCreate(17, wk->heapId);
+    if (work->param->downloaded) {
+        kind = GFL_StringBufCreate(17, work->heapId);
         GFL_StringBufLoadFixedString(kind, name, 17);
     } else {
         u32 messageId = Global10440_Text_SingleBattle;
@@ -525,22 +527,22 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *wk) {
         if (record->isDouble != 0) {
             messageId = Global10440_Text_DoubleBattle;
         }
-        kind = GFL_MessageDataLoadStringBufferNew(wk->msgData, messageId);
+        kind = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
     }
-    label = GFL_MessageDataLoadStringBufferNew(wk->msgData, Global10440_Text_TestResult);
+    label = GFL_MessageDataLoadStringBufferNew(work->msgData, Global10440_Text_TestResult);
     x = 0;
-    kindWidth = GFL_FontGetBlockWidth(kind, wk->font, 0);
-    labelWidth = GFL_FontGetBlockWidth(label, wk->font, 0);
+    kindWidth = GFL_FontGetBlockWidth(kind, work->font, 0);
+    labelWidth = GFL_FontGetBlockWidth(label, work->font, 0);
     totalWidth = kindWidth + 8 + labelWidth;
-    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[WINDOW_BATTLE_KIND]));
+    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_BATTLE_KIND]));
     if (windowWidth >= totalWidth) {
         x = (windowWidth - totalWidth) / 2;
     }
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_BATTLE_KIND]), x,
-                          sTrialHouseAwardTextY[WINDOW_BATTLE_KIND], kind, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_BATTLE_KIND]), x,
+                          sTrialHouseAwardTextY[WINDOW_BATTLE_KIND], kind, work->font, PRINT_COLOR(1, 2, 0));
     labelX = x + kindWidth + 8;
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_BATTLE_KIND]), labelX,
-                          sTrialHouseAwardTextY[WINDOW_BATTLE_KIND], label, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_BATTLE_KIND]), labelX,
+                          sTrialHouseAwardTextY[WINDOW_BATTLE_KIND], label, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(label);
     GFL_StringBufFree(kind);
 
@@ -549,25 +551,25 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *wk) {
     if (points > 9999) {
         points = 9999;
     }
-    wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(wk->msgData, Global10440_Text_Empty);
-    pointsText = GFL_StringBufCreate(5, wk->heapId);
+    wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(work->msgData, Global10440_Text_Empty);
+    pointsText = GFL_StringBufCreate(5, work->heapId);
     x = 0;
     WordSetNumber(wordSet, 0, (u16)points, 4, 0, 1);
     GFL_WordSetFormatStringBuffer(wordSet, pointsText, format);
-    pointsLabel = GFL_MessageDataLoadStringBufferNew(wk->msgData, Global10440_Text_Points);
-    pointsWidth = GFL_FontGetBlockWidth(pointsText, wk->font, 0);
-    labelWidth = GFL_FontGetBlockWidth(pointsLabel, wk->font, 0);
+    pointsLabel = GFL_MessageDataLoadStringBufferNew(work->msgData, Global10440_Text_Points);
+    pointsWidth = GFL_FontGetBlockWidth(pointsText, work->font, 0);
+    labelWidth = GFL_FontGetBlockWidth(pointsLabel, work->font, 0);
     totalWidth = pointsWidth + 8 + labelWidth;
-    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[WINDOW_POINTS]));
+    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_POINTS]));
     if (windowWidth >= totalWidth) {
         x = (windowWidth - totalWidth) / 2;
     }
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_POINTS]), x,
-                          sTrialHouseAwardTextY[WINDOW_POINTS], pointsText, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_POINTS]), x,
+                          sTrialHouseAwardTextY[WINDOW_POINTS], pointsText, work->font, PRINT_COLOR(1, 2, 0));
     labelX = x + pointsWidth + 8;
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_POINTS]), labelX,
-                          sTrialHouseAwardTextY[WINDOW_POINTS], pointsLabel, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_POINTS]), labelX,
+                          sTrialHouseAwardTextY[WINDOW_POINTS], pointsLabel, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(pointsLabel);
     GFL_StringBufFree(pointsText);
     GFL_StringBufFree(format);
@@ -575,41 +577,41 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *wk) {
 
     // The rank, centered
     rank = GFL_MessageDataLoadStringBufferNew(
-        wk->msgData, sTrialHouseAwardRankInfos[TrialHouseAward_GetRankIdx(record->points)].msgId);
-    totalWidth = GFL_FontGetBlockWidth(rank, wk->font, 0);
-    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(wk->windows[WINDOW_RANK]));
+        work->msgData, sTrialHouseAwardRankInfos[TrialHouseAward_GetRankIdx(record->points)].msgId);
+    totalWidth = GFL_FontGetBlockWidth(rank, work->font, 0);
+    windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_RANK]));
     x = (windowWidth - totalWidth) / 2;
-    PrintQueue_PrintColor(wk->printQueue, BmpWindow_GetBitmap(wk->windows[WINDOW_RANK]), x,
-                          sTrialHouseAwardTextY[WINDOW_RANK], rank, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_RANK]), x,
+                          sTrialHouseAwardTextY[WINDOW_RANK], rank, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(rank);
 
     for (i = 1; i < WINDOW_COUNT; i++) {
-        BmpWindow_Transfer(wk->windows[i]);
+        BmpWindow_Transfer(work->windows[i]);
     }
-    TrialHouseAward_TransferPrinted(wk);
+    TrialHouseAward_TransferPrinted(work);
 }
 
-static void TrialHouseAward_FreeText(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_FreeText(TrialHouseAwardWork *work) {
     u8 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (wk->windows[i] != NULL) {
-            BmpWindow_Free(wk->windows[i]);
+        if (work->windows[i] != NULL) {
+            BmpWindow_Free(work->windows[i]);
         }
     }
-    if (wk->msgData != NULL) {
-        GFL_MessageDataFree(wk->msgData);
+    if (work->msgData != NULL) {
+        GFL_MessageDataFree(work->msgData);
     }
 }
 
 // Sends the windows that have finished printing to the screen
-static void TrialHouseAward_TransferPrinted(TrialHouseAwardWork *wk) {
+static void TrialHouseAward_TransferPrinted(TrialHouseAwardWork *work) {
     u8 i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
-        if (!wk->printed[i] && !PrintQueue_IsBitmapPending(wk->printQueue, BmpWindow_GetBitmap(wk->windows[i]))) {
-            BmpWindow_Transfer(wk->windows[i]);
-            wk->printed[i] = TRUE;
+        if (!work->printed[i] && !PrintQueue_IsBitmapPending(work->printQueue, BmpWindow_GetBitmap(work->windows[i]))) {
+            BmpWindow_Transfer(work->windows[i]);
+            work->printed[i] = TRUE;
         }
     }
 }

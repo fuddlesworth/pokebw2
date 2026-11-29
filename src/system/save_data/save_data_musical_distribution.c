@@ -25,58 +25,58 @@ void MusicalDistribution_InitBlock(void *block) {
 
 MusicalDistWork *MusicalDistribution_Load(GameData *gameData, HeapID heapId) {
     SaveControl *save = GameData_GetSaveControl(gameData);
-    MusicalDistWork *wk = GFL_HeapAllocate(heapId, sizeof(MusicalDistWork), TRUE, "musical_dist_save.c", 82);
+    MusicalDistWork *work = GFL_HeapAllocate(heapId, sizeof(MusicalDistWork), TRUE, "musical_dist_save.c", 82);
     u32 result;
 
-    wk->block = GFL_HeapAllocate(heapId, MUSICAL_DISTRIBUTION_BUFFER_SIZE, TRUE, "musical_dist_save.c", 84);
-    result = SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, heapId, wk->block,
+    work->block = GFL_HeapAllocate(heapId, MUSICAL_DISTRIBUTION_BUFFER_SIZE, TRUE, "musical_dist_save.c", 84);
+    result = SaveControl_LoadExtraBlock(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, heapId, work->block,
                                         MUSICAL_DISTRIBUTION_BUFFER_SIZE);
-    wk->heapId = heapId;
-    wk->gameData = gameData;
-    wk->seq = 0;
+    work->heapId = heapId;
+    work->gameData = gameData;
+    work->seq = 0;
     if (result == 1) {
-        wk->loaded = TRUE;
-        wk->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, 0);
-        wk->blockHeader = wk->block;
-        wk->data = (u8 *)wk->block + sizeof(MusicalDistributionHeader);
+        work->loaded = TRUE;
+        work->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, 0);
+        work->blockHeader = work->block;
+        work->data = (u8 *)work->block + sizeof(MusicalDistributionHeader);
     } else {
-        wk->loaded = FALSE;
-        wk->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, 0);
-        wk->blockHeader = wk->block;
-        wk->data = (u8 *)wk->block + sizeof(MusicalDistributionHeader);
+        work->loaded = FALSE;
+        work->block = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION, 0);
+        work->blockHeader = work->block;
+        work->data = (u8 *)work->block + sizeof(MusicalDistributionHeader);
     }
-    return wk;
+    return work;
 }
 
-void MusicalDistribution_Free(MusicalDistWork *wk) {
-    freeIntermediateSaveExtraBlksAfterLoad(GameData_GetSaveControl(wk->gameData),
+void MusicalDistribution_Free(MusicalDistWork *work) {
+    freeIntermediateSaveExtraBlksAfterLoad(GameData_GetSaveControl(work->gameData),
                                            SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
-    if (wk->block != NULL) {
-        GFL_HeapFree(wk->block);
+    if (work->block != NULL) {
+        GFL_HeapFree(work->block);
     }
-    GFL_HeapFree(wk);
+    GFL_HeapFree(work);
 }
 
 MusicalDistWork *MusicalDistribution_StartWrite(GameData *gameData, void *data, u32 size, HeapID heapId) {
-    MusicalDistWork *wk = MusicalDistribution_Load(gameData, heapId);
+    MusicalDistWork *work = MusicalDistribution_Load(gameData, heapId);
 
-    if (wk->block != NULL) {
-        wk->header.size = size;
-        MI_CpuCopy8(&wk->header, wk->block, sizeof(MusicalDistributionHeader));
-        MI_CpuCopy8(data, wk->data, size);
+    if (work->block != NULL) {
+        work->header.size = size;
+        MI_CpuCopy8(&work->header, work->block, sizeof(MusicalDistributionHeader));
+        MI_CpuCopy8(data, work->data, size);
     }
-    return wk;
+    return work;
 }
 
-BOOL MusicalDistribution_WriteStep(MusicalDistWork *wk) {
-    switch (wk->seq) {
+BOOL MusicalDistribution_WriteStep(MusicalDistWork *work) {
+    switch (work->seq) {
     case 0:
-        if (wk->block == NULL) {
-            MusicalDistribution_Free(wk);
+        if (work->block == NULL) {
+            MusicalDistribution_Free(work);
             return TRUE;
         }
         {
-            MusicalSave *musical = getAddressOfMusicalDataInfo(GameData_GetSaveControl(wk->gameData));
+            MusicalSave *musical = getAddressOfMusicalDataInfo(GameData_GetSaveControl(work->gameData));
             ArcTool *arc;
             void *file;
             MsgData *msgData;
@@ -84,22 +84,22 @@ BOOL MusicalDistribution_WriteStep(MusicalDistWork *wk) {
             u32 size;
 
             MusicalSave_SetHasDistanceProgram(musical, 1);
-            arc = GFL_ArcSystemCreateMemoryHandle(wk->data, wk->header.size, HEAPID_TAIL(wk->heapId));
-            file = GFL_ArcToolReadHeapNewLZGetLen(arc, 1, FALSE, HEAPID_TAIL(wk->heapId), &size);
-            msgData = GFL_MessageDataCreateFromHandle(file, HEAPID_TAIL(wk->heapId));
+            arc = GFL_ArcSystemCreateMemoryHandle(work->data, work->header.size, HEAPID_TAIL(work->heapId));
+            file = GFL_ArcToolReadHeapNewLZGetLen(arc, 1, FALSE, HEAPID_TAIL(work->heapId), &size);
+            msgData = GFL_MessageDataCreateFromHandle(file, HEAPID_TAIL(work->heapId));
             title = GFL_MessageDataLoadStringBufferNew(msgData, 0);
             GFL_StringBufStoreString(title, (u16 *)MusicalSave_GetName(musical), 0x25);
             GFL_StringBufFree(title);
             GFL_MessageDataFree(msgData);
             GFL_HeapFree(file);
             GFL_ArcToolFree(arc);
-            GameData_StartSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
-            wk->seq++;
+            GameData_StartSaveBlock(work->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);
+            work->seq++;
         }
         break;
     case 1:
-        if (GameData_UpdateSaveBlock(wk->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION) == 2) {
-            MusicalDistribution_Free(wk);
+        if (GameData_UpdateSaveBlock(work->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION) == 2) {
+            MusicalDistribution_Free(work);
             return TRUE;
         }
         break;
@@ -107,10 +107,10 @@ BOOL MusicalDistribution_WriteStep(MusicalDistWork *wk) {
     return FALSE;
 }
 
-void *MusicalDistribution_GetData(MusicalDistWork *wk) {
-    return wk->data;
+void *MusicalDistribution_GetData(MusicalDistWork *work) {
+    return work->data;
 }
 
-u32 MusicalDistribution_GetDataSize(MusicalDistWork *wk) {
-    return wk->blockHeader->size;
+u32 MusicalDistribution_GetDataSize(MusicalDistWork *work) {
+    return work->blockHeader->size;
 }

@@ -222,7 +222,7 @@ typedef struct {
 } IrcCompatibilityMenuHearts;
 
 typedef struct IrcCompatibilityMenuWork IrcCompatibilityMenuWork;
-typedef void (*IrcCompatibilityMenuStepFunction)(IrcCompatibilityMenuWork *wk, u16 *state);
+typedef void (*IrcCompatibilityMenuStepFunction)(IrcCompatibilityMenuWork *work, u16 *state);
 
 struct IrcCompatibilityMenuWork {
     IrcCompatibilityMenuGraphic graphic;
@@ -285,15 +285,15 @@ static void IrcCompatibilityMenuWindow_PrintMessage(IrcCompatibilityMenuWindow *
                                                     u32 msgId, int x, s16 y);
 static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibilityMenuWindow *win,
                                                             IrcCompatibilityMenuText *text, u32 msgId);
-static void IrcCompatibilityMenu_SetStep(IrcCompatibilityMenuWork *wk, IrcCompatibilityMenuStepFunction step);
-static void IrcCompatibilityMenu_SetStepDone(IrcCompatibilityMenuWork *wk);
-static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *wk, u16 *state);
-static void IrcCompatibilityMenu_StepMenu(IrcCompatibilityMenuWork *wk, u16 *state);
-static void IrcCompatibilityMenu_StepFinish(IrcCompatibilityMenuWork *wk, u16 *state);
-static void IrcCompatibilityMenu_StepReturn(IrcCompatibilityMenuWork *wk, u16 *state);
-static void IrcCompatibilityMenu_StepCancel(IrcCompatibilityMenuWork *wk, u16 *state);
-static void IrcCompatibilityMenu_StepPeerStarted(IrcCompatibilityMenuWork *wk, u16 *state);
-static void IrcCompatibilityMenu_UpdateAll(IrcCompatibilityMenuWork *wk);
+static void IrcCompatibilityMenu_SetStep(IrcCompatibilityMenuWork *work, IrcCompatibilityMenuStepFunction step);
+static void IrcCompatibilityMenu_SetStepDone(IrcCompatibilityMenuWork *work);
+static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *work, u16 *state);
+static void IrcCompatibilityMenu_StepMenu(IrcCompatibilityMenuWork *work, u16 *state);
+static void IrcCompatibilityMenu_StepFinish(IrcCompatibilityMenuWork *work, u16 *state);
+static void IrcCompatibilityMenu_StepReturn(IrcCompatibilityMenuWork *work, u16 *state);
+static void IrcCompatibilityMenu_StepCancel(IrcCompatibilityMenuWork *work, u16 *state);
+static void IrcCompatibilityMenu_StepPeerStarted(IrcCompatibilityMenuWork *work, u16 *state);
+static void IrcCompatibilityMenu_UpdateAll(IrcCompatibilityMenuWork *work);
 static void IrcCompatibilityMenuButtons_Init(IrcCompatibilityMenuButtons *buttons, u8 bg,
                                              const IrcCompatibilityMenuButtonDef *defs, u16 count,
                                              IrcCompatibilityMenuText *text, HeapID heapId);
@@ -364,8 +364,8 @@ static const BGSetup sIrcCompatibilityMenuBGSetups[BG_COUNT] = {
       GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
 };
 
-static BOOL IrcCompatibilityMenu_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibilityMenuWork *wk;
+static BOOL IrcCompatibilityMenu_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibilityMenuWork *work;
     IrcCompatibleParam0 *menuParam = param;
     SaveControl *save;
     TrainerLogSave *log;
@@ -374,72 +374,73 @@ static BOOL IrcCompatibilityMenu_Init(GameProc *proc, u32 *state, void *param, v
     PrintQueue *queue;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAP_ID, 0x40000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityMenuWork), HEAP_ID);
-    MI_CpuFill8(wk, 0, sizeof(IrcCompatibilityMenuWork));
-    wk->param = menuParam;
-    IrcCompatibilityMenuText_Init(&wk->text, HEAP_ID);
-    IrcCompatibilityMenuGraphic_Create(&wk->graphic, HEAP_ID);
-    IrcCompatibilityMenuBG_Init(&wk->bg, HEAP_ID);
-    if (wk->param->gsys != NULL) {
-        GSYS_GetGameCommSystem(wk->param->gsys);
+    work = GFL_ProcInitSubsystem(proc, sizeof(IrcCompatibilityMenuWork), HEAP_ID);
+    MI_CpuFill8(work, 0, sizeof(IrcCompatibilityMenuWork));
+    work->param = menuParam;
+    IrcCompatibilityMenuText_Init(&work->text, HEAP_ID);
+    IrcCompatibilityMenuGraphic_Create(&work->graphic, HEAP_ID);
+    IrcCompatibilityMenuBG_Init(&work->bg, HEAP_ID);
+    if (work->param->gsys != NULL) {
+        GSYS_GetGameCommSystem(work->param->gsys);
     }
-    IrcCompatibilityMenuButtons_Init(&wk->buttons, 2, sIrcCompatibilityMenuButtonDefs, 2, &wk->text, HEAP_ID);
-    IrcCompatibilityMenuWindow_Init(&wk->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
-    BmpWindow_DrawFrame(wk->messageWindow.window, 0, (u16)wk->bg.frameChars, 6);
-    IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text, IrCompatMenu_Text_TapMenuTouchScreen, 0, 0);
-    IrcCompatibilityMenuWindow_InitWithColor(&wk->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
-    IrcCompatibilityMenuWindow_PrintMessageCentered(&wk->titleWindow, &wk->text, IrCompatMenu_Text_FeelingCheck);
+    IrcCompatibilityMenuButtons_Init(&work->buttons, 2, sIrcCompatibilityMenuButtonDefs, 2, &work->text, HEAP_ID);
+    IrcCompatibilityMenuWindow_Init(&work->messageWindow, 5, 1, 18, 30, 5, 8, HEAP_ID);
+    BmpWindow_DrawFrame(work->messageWindow.window, 0, (u16)work->bg.frameChars, 6);
+    IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text, IrCompatMenu_Text_TapMenuTouchScreen, 0,
+                                            0);
+    IrcCompatibilityMenuWindow_InitWithColor(&work->titleWindow, 7, 6, 3, 20, 5, 8, 1, TRUE, HEAP_ID);
+    IrcCompatibilityMenuWindow_PrintMessageCentered(&work->titleWindow, &work->text, IrCompatMenu_Text_FeelingCheck);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_X, 0x1000);
     GFL_BGSystemScaleBGRequest(7, BG_SCALE_SET_Y, 0x1000);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_X, 0x80);
     GFL_BGSystemAdjustBGOriginRequest(7, BG_CENTER_SET_Y, 0x28);
-    IrcCompatibilityMenuScroll_Init(&wk->scroll, HEAP_ID);
-    if (wk->param->gsys != NULL) {
-        save = GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys));
+    IrcCompatibilityMenuScroll_Init(&work->scroll, HEAP_ID);
+    if (work->param->gsys != NULL) {
+        save = GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys));
     } else {
         save = SaveControl_GetInstance();
     }
     log = TrainerLogSave_Get(save);
-    IrcCompatibilityMenuHearts_Init(&wk->hearts, &wk->graphic, log, HEAP_ID);
-    unit = IrcCompatibilityMenuGraphic_GetUnit(&wk->graphic);
-    font = IrcCompatibilityMenuText_GetFont(&wk->text);
-    queue = IrcCompatibilityMenuText_GetQueue(&wk->text);
-    wk->button = IrcAppBar_Create(2, unit, 0, 14, 0, 2, font, queue, HEAP_ID);
-    switch (wk->param->visit) {
+    IrcCompatibilityMenuHearts_Init(&work->hearts, &work->graphic, log, HEAP_ID);
+    unit = IrcCompatibilityMenuGraphic_GetUnit(&work->graphic);
+    font = IrcCompatibilityMenuText_GetFont(&work->text);
+    queue = IrcCompatibilityMenuText_GetQueue(&work->text);
+    work->button = IrcAppBar_Create(2, unit, 0, 14, 0, 2, font, queue, HEAP_ID);
+    switch (work->param->visit) {
     case IRC_COMPATIBILITY_VISIT_FIRST:
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepMenu);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepMenu);
         break;
     case IRC_COMPATIBILITY_VISIT_AGAIN:
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepReturn);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepReturn);
         break;
     case IRC_COMPATIBILITY_VISIT_AFTER_RESULT:
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepMenu);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepMenu);
         break;
     }
     GFL_SoundBGMStopImmediate();
-    CompatibleIrcSystem_SetCount(wk->param->sys, 0);
+    CompatibleIrcSystem_SetCount(work->param->sys, 0);
     return TRUE;
 }
 
-static BOOL IrcCompatibilityMenu_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibilityMenuWork *wk = work;
+static BOOL IrcCompatibilityMenu_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibilityMenuWork *work = data;
 
-    IrcAppBar_Free(wk->button);
-    IrcCompatibilityMenuHearts_Free(&wk->hearts);
-    IrcCompatibilityMenuScroll_Free(&wk->scroll);
-    IrcCompatibilityMenuButtons_Free(&wk->buttons);
-    IrcCompatibilityMenuWindow_Free(&wk->titleWindow);
-    IrcCompatibilityMenuWindow_Free(&wk->messageWindow);
-    IrcCompatibilityMenuBG_Free(&wk->bg);
-    IrcCompatibilityMenuGraphic_Free(&wk->graphic);
-    IrcCompatibilityMenuText_Free(&wk->text);
+    IrcAppBar_Free(work->button);
+    IrcCompatibilityMenuHearts_Free(&work->hearts);
+    IrcCompatibilityMenuScroll_Free(&work->scroll);
+    IrcCompatibilityMenuButtons_Free(&work->buttons);
+    IrcCompatibilityMenuWindow_Free(&work->titleWindow);
+    IrcCompatibilityMenuWindow_Free(&work->messageWindow);
+    IrcCompatibilityMenuBG_Free(&work->bg);
+    IrcCompatibilityMenuGraphic_Free(&work->graphic);
+    IrcCompatibilityMenuText_Free(&work->text);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAP_ID);
     return TRUE;
 }
 
-static BOOL IrcCompatibilityMenu_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    IrcCompatibilityMenuWork *wk = work;
+static BOOL IrcCompatibilityMenu_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    IrcCompatibilityMenuWork *work = data;
 
     switch (*state) {
     case MAIN_START:
@@ -453,16 +454,16 @@ static BOOL IrcCompatibilityMenu_Main(GameProc *proc, u32 *state, void *param, v
         if (GFL_FadeIsRunning()) {
             break;
         }
-        CellActor_SetAutoAnim(IrcCompatibilityMenuGraphic_GetActor(&wk->graphic, ACTOR_BACKGROUND), TRUE);
-        IrcCompatibilityMenuScroll_Start(&wk->scroll);
+        CellActor_SetAutoAnim(IrcCompatibilityMenuGraphic_GetActor(&work->graphic, ACTOR_BACKGROUND), TRUE);
+        IrcCompatibilityMenuScroll_Start(&work->scroll);
         GFL_SoundBGMPlay(SEQ_ME_AISHOU_KIDOU, SND_CHANNEL_MASK_ALL);
         *state = MAIN_RUN;
         break;
     case MAIN_RUN:
-        IrcCompatibilityMenuHearts_Update(&wk->hearts);
-        IrcCompatibilityMenuScroll_Update(&wk->scroll);
-        wk->step(wk, &wk->stepState);
-        if (wk->stepDone) {
+        IrcCompatibilityMenuHearts_Update(&work->hearts);
+        IrcCompatibilityMenuScroll_Update(&work->scroll);
+        work->step(work, &work->stepState);
+        if (work->stepDone) {
             *state = MAIN_FADE_OUT;
         }
         break;
@@ -479,7 +480,7 @@ static BOOL IrcCompatibilityMenu_Main(GameProc *proc, u32 *state, void *param, v
     case MAIN_END:
         return TRUE;
     }
-    IrcCompatibilityMenu_UpdateAll(wk);
+    IrcCompatibilityMenu_UpdateAll(work);
     return FALSE;
 }
 
@@ -732,73 +733,73 @@ static void IrcCompatibilityMenuWindow_PrintMessageCentered(IrcCompatibilityMenu
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 1));
 }
 
-static void IrcCompatibilityMenu_SetStep(IrcCompatibilityMenuWork *wk, IrcCompatibilityMenuStepFunction step) {
-    wk->step = step;
-    wk->stepState = 0;
+static void IrcCompatibilityMenu_SetStep(IrcCompatibilityMenuWork *work, IrcCompatibilityMenuStepFunction step) {
+    work->step = step;
+    work->stepState = 0;
 }
 
-static void IrcCompatibilityMenu_SetStepDone(IrcCompatibilityMenuWork *wk) {
-    wk->stepDone = TRUE;
+static void IrcCompatibilityMenu_SetStepDone(IrcCompatibilityMenuWork *work) {
+    work->stepDone = TRUE;
 }
 
 // Makes the link with the other player, exchanges the trainers and the choice and shows that it is made
-static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *wk, u16 *state) {
+static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *work, u16 *state) {
     RivalDataSave *rivalData;
 
-    if (*state < CONNECT_WAIT_CONNECTED && IrcAppBar_GetResult(wk->button) == 1) {
-        CompatibleIrcSystem_ResetState(wk->param->sys);
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepReturn);
-        IrcAppBar_Reset(wk->button);
-        IrcAppBar_SetLabel(wk->button, IRC_APPBAR_LABEL_CANCEL);
+    if (*state < CONNECT_WAIT_CONNECTED && IrcAppBar_GetResult(work->button) == 1) {
+        CompatibleIrcSystem_ResetState(work->param->sys);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepReturn);
+        IrcAppBar_Reset(work->button);
+        IrcAppBar_SetLabel(work->button, IRC_APPBAR_LABEL_CANCEL);
         GFL_BGSystemLoadScript(0);
-        IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text, IrCompatMenu_Text_TapMenuTouchScreen, 0,
-                                                0);
-        IrcCompatibilityMenuButtons_Reset(&wk->buttons);
+        IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text, IrCompatMenu_Text_TapMenuTouchScreen,
+                                                0, 0);
+        IrcCompatibilityMenuButtons_Reset(&work->buttons);
         return;
     }
     switch (*state) {
     case CONNECT_RESET:
-        CompatibleIrcSystem_ResetState(wk->param->sys);
+        CompatibleIrcSystem_ResetState(work->param->sys);
         *state = CONNECT_START_NET;
         break;
     case CONNECT_START_NET:
-        if (!CompatibleIrcSystem_StartNet(wk->param->sys)) {
+        if (!CompatibleIrcSystem_StartNet(work->param->sys)) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_21);
-        IrcAppBar_SetActive(wk->button, TRUE);
+        IrcAppBar_SetActive(work->button, TRUE);
         *state = CONNECT_START_NEGOTIATION;
         break;
     case CONNECT_START_NEGOTIATION:
-        if (!CompatibleIrcSystem_StartNegotiation(wk->param->sys)) {
+        if (!CompatibleIrcSystem_StartNegotiation(work->param->sys)) {
             break;
         }
         *state = CONNECT_PRINT_CHECKING;
         break;
     case CONNECT_PRINT_CHECKING:
-        IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text,
+        IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text,
                                                 IrCompatMenu_Text_CheckingPleaseMaintainInfrared, 0, 0);
         *state = CONNECT_SYNC;
         break;
     case CONNECT_SYNC:
-        if (!CompatibleIrcSystem_Sync(wk->param->sys)) {
+        if (!CompatibleIrcSystem_Sync(work->param->sys)) {
             break;
         }
         *state = CONNECT_EXCHANGE_PROFILES;
         break;
     case CONNECT_EXCHANGE_PROFILES:
-        if (!CompatibleIrcSystem_ExchangeProfiles(wk->param->sys, wk->param->gsys)) {
+        if (!CompatibleIrcSystem_ExchangeProfiles(work->param->sys, work->param->gsys)) {
             break;
         }
-        CompatibleIrcSystem_GetPeerProfile(wk->param->sys, wk->param->profile);
-        if (wk->param->gsys != NULL) {
-            rivalData = getHollow_RivalData(GameData_GetSaveControl(GSYS_GetGameData(wk->param->gsys)));
-            Misc_AddMetTrainer(rivalData, getIDAsUInt(&wk->param->profile->trainer));
+        CompatibleIrcSystem_GetPeerProfile(work->param->sys, work->param->profile);
+        if (work->param->gsys != NULL) {
+            rivalData = getHollow_RivalData(GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys)));
+            Misc_AddMetTrainer(rivalData, getIDAsUInt(&work->param->profile->trainer));
         }
         *state = CONNECT_EXCHANGE_IDS;
         break;
     case CONNECT_EXCHANGE_IDS:
-        if (!CompatibleIrcSystem_ExchangeIds(wk->param->sys, 0)) {
+        if (!CompatibleIrcSystem_ExchangeIds(work->param->sys, 0)) {
             break;
         }
         *state = CONNECT_SEND_SELECTION;
@@ -806,121 +807,121 @@ static void IrcCompatibilityMenu_StepConnect(IrcCompatibilityMenuWork *wk, u16 *
     case CONNECT_UNUSED:
         break;
     case CONNECT_SEND_SELECTION:
-        wk->choiceSent = TRUE;
-        if (!CompatibleIrcSystem_SendSelection(wk->param->sys, wk->choiceTime, wk->choice)) {
+        work->choiceSent = TRUE;
+        if (!CompatibleIrcSystem_SendSelection(work->param->sys, work->choiceTime, work->choice)) {
             break;
         }
         *state = CONNECT_POLL_SELECTION;
         break;
     case CONNECT_POLL_SELECTION:
-        if (!CompatibleIrcSystem_PollSelection(wk->param->sys)) {
+        if (!CompatibleIrcSystem_PollSelection(work->param->sys)) {
             break;
         }
         *state = CONNECT_SEND_PING;
         break;
     case CONNECT_SEND_PING:
-        if (!CompatibleIrcSystem_SendPing(wk->param->sys)) {
+        if (!CompatibleIrcSystem_SendPing(work->param->sys)) {
             break;
         }
         *state = CONNECT_POLL_PING;
         break;
     case CONNECT_POLL_PING:
-        if (!CompatibleIrcSystem_PollPing(wk->param->sys)) {
+        if (!CompatibleIrcSystem_PollPing(work->param->sys)) {
             break;
         }
         *state = CONNECT_SEND_COUNT;
         break;
     case CONNECT_SEND_COUNT:
-        CompatibleIrcSystem_SetCount(wk->param->sys, 1);
-        if (!CompatibleIrcSystem_SendCount(wk->param->sys)) {
+        CompatibleIrcSystem_SetCount(work->param->sys, 1);
+        if (!CompatibleIrcSystem_SendCount(work->param->sys)) {
             break;
         }
         *state = CONNECT_EXCHANGE_IDS_LAST;
         break;
     case CONNECT_EXCHANGE_IDS_LAST:
-        if (!CompatibleIrcSystem_ExchangeIds(wk->param->sys, 1)) {
+        if (!CompatibleIrcSystem_ExchangeIds(work->param->sys, 1)) {
             break;
         }
-        IrcAppBar_SetActive(wk->button, FALSE);
+        IrcAppBar_SetActive(work->button, FALSE);
         *state = CONNECT_WAIT_CONNECTED;
         break;
     case CONNECT_WAIT_CONNECTED:
-        if (wk->timer < CONNECTED_FRAMES) {
+        if (work->timer < CONNECTED_FRAMES) {
             break;
         }
         GFL_SoundSEPlay(SEQ_SE_SYS_12);
-        IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text,
+        IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text,
                                                 IrCompatMenu_Text_YouveCreatedInfraredConnection, 0, 0);
         *state = CONNECT_WAIT_FINISH;
         break;
     case CONNECT_WAIT_FINISH:
-        if (wk->counter++ < FINISH_FRAMES) {
+        if (work->counter++ < FINISH_FRAMES) {
             return;
         }
-        wk->param->result = IRC_COMPATIBILITY_MENU_RESULT_CHECK;
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepFinish);
+        work->param->result = IRC_COMPATIBILITY_MENU_RESULT_CHECK;
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepFinish);
         return;
     }
-    if (*state >= CONNECT_PRINT_CHECKING && *state <= CONNECT_WAIT_CONNECTED && wk->timer <= CONNECTED_FRAMES) {
-        wk->timer++;
+    if (*state >= CONNECT_PRINT_CHECKING && *state <= CONNECT_WAIT_CONNECTED && work->timer <= CONNECTED_FRAMES) {
+        work->timer++;
     }
-    if (*state < CONNECT_SEND_COUNT && CompatibleIrcSystem_GetPendingCount(wk->param->sys) != 0) {
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepPeerStarted);
+    if (*state < CONNECT_SEND_COUNT && CompatibleIrcSystem_GetPendingCount(work->param->sys) != 0) {
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepPeerStarted);
     }
 }
 
 // Lets the player choose a button, and waits for the other player's choice
-static void IrcCompatibilityMenu_StepMenu(IrcCompatibilityMenuWork *wk, u16 *state) {
+static void IrcCompatibilityMenu_StepMenu(IrcCompatibilityMenuWork *work, u16 *state) {
     switch (*state) {
     case MENU_INIT:
-        wk->choice = MENU_BUTTON_NONE;
-        wk->choiceSent = FALSE;
-        wk->startTime = OS_TicksToMilliSeconds((u32)OS_GetTick());
+        work->choice = MENU_BUTTON_NONE;
+        work->choiceSent = FALSE;
+        work->startTime = OS_TicksToMilliSeconds((u32)OS_GetTick());
         *state = MENU_WAIT_CHOICE;
         break;
     case MENU_WAIT_CHOICE:
-        IrcCompatibilityMenuButtons_Update(&wk->buttons);
-        if (IrcCompatibilityMenuButtons_IsTouched(&wk->buttons)) {
-            IrcAppBar_SetActive(wk->button, FALSE);
+        IrcCompatibilityMenuButtons_Update(&work->buttons);
+        if (IrcCompatibilityMenuButtons_IsTouched(&work->buttons)) {
+            IrcAppBar_SetActive(work->button, FALSE);
         }
-        if (IrcCompatibilityMenuButtons_GetResult(&wk->buttons, &wk->choice)) {
-            switch (wk->choice) {
+        if (IrcCompatibilityMenuButtons_GetResult(&work->buttons, &work->choice)) {
+            switch (work->choice) {
             case MENU_BUTTON_CHECK:
                 *state = MENU_START_CONNECT;
                 break;
             case MENU_BUTTON_RANKING:
-                wk->param->result = IRC_COMPATIBILITY_MENU_RESULT_RANKING;
-                IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepFinish);
+                work->param->result = IRC_COMPATIBILITY_MENU_RESULT_RANKING;
+                IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepFinish);
                 break;
             }
         }
-        wk->choiceTime = OS_TicksToMilliSeconds((u32)OS_GetTick()) - wk->startTime;
-        if (IrcAppBar_IsPressed(wk->button)) {
-            IrcCompatibilityMenuButtons_SetEnabled(&wk->buttons, FALSE);
+        work->choiceTime = OS_TicksToMilliSeconds((u32)OS_GetTick()) - work->startTime;
+        if (IrcAppBar_IsPressed(work->button)) {
+            IrcCompatibilityMenuButtons_SetEnabled(&work->buttons, FALSE);
         }
-        if (IrcAppBar_GetResult(wk->button) == 1) {
-            CompatibleIrcSystem_ResetState(wk->param->sys);
-            IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepCancel);
+        if (IrcAppBar_GetResult(work->button) == 1) {
+            CompatibleIrcSystem_ResetState(work->param->sys);
+            IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepCancel);
             return;
         }
         break;
     case MENU_START_CONNECT:
-        IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text,
+        IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text,
                                                 IrCompatMenu_Text_CreateInfraredConnectionStart, 0, 0);
-        IrcAppBar_SetLabel(wk->button, IRC_APPBAR_LABEL_BACK);
-        IrcAppBar_SetActive(wk->button, FALSE);
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepConnect);
+        IrcAppBar_SetLabel(work->button, IRC_APPBAR_LABEL_BACK);
+        IrcAppBar_SetActive(work->button, FALSE);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepConnect);
         break;
     }
 }
 
 // Waits a moment, and then ends the screen
-static void IrcCompatibilityMenu_StepFinish(IrcCompatibilityMenuWork *wk, u16 *state) {
+static void IrcCompatibilityMenu_StepFinish(IrcCompatibilityMenuWork *work, u16 *state) {
     switch (*state) {
     case FINISH_WAIT:
-        if (wk->param->result == IRC_COMPATIBILITY_MENU_RESULT_RANKING) {
-            if (wk->timer++ > 10) {
-                wk->timer = 0;
+        if (work->param->result == IRC_COMPATIBILITY_MENU_RESULT_RANKING) {
+            if (work->timer++ > 10) {
+                work->timer = 0;
                 *state = FINISH_DONE;
             }
         } else {
@@ -928,70 +929,70 @@ static void IrcCompatibilityMenu_StepFinish(IrcCompatibilityMenuWork *wk, u16 *s
         }
         break;
     case FINISH_DONE:
-        IrcCompatibilityMenu_SetStepDone(wk);
+        IrcCompatibilityMenu_SetStepDone(work);
         break;
     }
 }
 
 // Closes the link that the screen found open, and goes to the menu
-static void IrcCompatibilityMenu_StepReturn(IrcCompatibilityMenuWork *wk, u16 *state) {
+static void IrcCompatibilityMenu_StepReturn(IrcCompatibilityMenuWork *work, u16 *state) {
     switch (*state) {
     case RETURN_PRINT:
-        IrcCompatibilityMenuWindow_PrintMessage(&wk->messageWindow, &wk->text, IrCompatMenu_Text_TapMenuTouchScreen, 0,
-                                                0);
-        CompatibleIrcSystem_ResetCounts(wk->param->sys);
-        CompatibleIrcSystem_ResetState(wk->param->sys);
+        IrcCompatibilityMenuWindow_PrintMessage(&work->messageWindow, &work->text, IrCompatMenu_Text_TapMenuTouchScreen,
+                                                0, 0);
+        CompatibleIrcSystem_ResetCounts(work->param->sys);
+        CompatibleIrcSystem_ResetState(work->param->sys);
         *state = RETURN_END_NET;
         break;
     case RETURN_END_NET:
-        if (CompatibleIrcSystem_EndNet(wk->param->sys)) {
+        if (CompatibleIrcSystem_EndNet(work->param->sys)) {
             *state = RETURN_BACK_TO_MENU;
         }
         break;
     case RETURN_BACK_TO_MENU:
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepMenu);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepMenu);
         break;
     }
 }
 
 // Closes the link when the player cancelled, and ends the screen
-static void IrcCompatibilityMenu_StepCancel(IrcCompatibilityMenuWork *wk, u16 *state) {
+static void IrcCompatibilityMenu_StepCancel(IrcCompatibilityMenuWork *work, u16 *state) {
     switch (*state) {
     case CANCEL_INIT:
         *state = CANCEL_END_NET;
-        CompatibleIrcSystem_ResetCounts(wk->param->sys);
-        CompatibleIrcSystem_ResetState(wk->param->sys);
+        CompatibleIrcSystem_ResetCounts(work->param->sys);
+        CompatibleIrcSystem_ResetState(work->param->sys);
         break;
     case CANCEL_END_NET:
-        if (CompatibleIrcSystem_EndNet(wk->param->sys)) {
+        if (CompatibleIrcSystem_EndNet(work->param->sys)) {
             *state = CANCEL_FINISH;
         }
         break;
     case CANCEL_FINISH:
-        wk->param->result = IRC_COMPATIBILITY_MENU_RESULT_QUIT;
-        IrcCompatibilityMenu_SetStepDone(wk);
+        work->param->result = IRC_COMPATIBILITY_MENU_RESULT_QUIT;
+        IrcCompatibilityMenu_SetStepDone(work);
         break;
     }
 }
 
 // The other player started first: ends the screen if the link is made, and goes back to the menu if not
-static void IrcCompatibilityMenu_StepPeerStarted(IrcCompatibilityMenuWork *wk, u16 *state) {
-    CompatibleIrcSystem_GetPendingCount(wk->param->sys);
-    if (CompatibleIrcSystem_IsConnected(wk->param->sys)) {
-        CompatibleIrcSystem_SetCount(wk->param->sys, 1);
-        wk->param->result = IRC_COMPATIBILITY_MENU_RESULT_CHECK;
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepFinish);
+static void IrcCompatibilityMenu_StepPeerStarted(IrcCompatibilityMenuWork *work, u16 *state) {
+    CompatibleIrcSystem_GetPendingCount(work->param->sys);
+    if (CompatibleIrcSystem_IsConnected(work->param->sys)) {
+        CompatibleIrcSystem_SetCount(work->param->sys, 1);
+        work->param->result = IRC_COMPATIBILITY_MENU_RESULT_CHECK;
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepFinish);
     } else {
-        IrcCompatibilityMenu_SetStep(wk, IrcCompatibilityMenu_StepMenu);
+        IrcCompatibilityMenu_SetStep(work, IrcCompatibilityMenu_StepMenu);
     }
 }
 
-static void IrcCompatibilityMenu_UpdateAll(IrcCompatibilityMenuWork *wk) {
-    IrcCompatibilityMenuText_Update(&wk->text);
-    IrcCompatibilityMenuWindow_Flush(&wk->messageWindow, &wk->text);
-    IrcCompatibilityMenuWindow_Flush(&wk->titleWindow, &wk->text);
-    IrcAppBar_Update(wk->button);
-    IrcCompatibilityMenuGraphic_Update(&wk->graphic);
+static void IrcCompatibilityMenu_UpdateAll(IrcCompatibilityMenuWork *work) {
+    IrcCompatibilityMenuText_Update(&work->text);
+    IrcCompatibilityMenuWindow_Flush(&work->messageWindow, &work->text);
+    IrcCompatibilityMenuWindow_Flush(&work->titleWindow, &work->text);
+    IrcAppBar_Update(work->button);
+    IrcCompatibilityMenuGraphic_Update(&work->graphic);
 }
 
 static void IrcCompatibilityMenuButtons_Init(IrcCompatibilityMenuButtons *buttons, u8 bg,
@@ -1148,8 +1149,8 @@ static void IrcCompatibilityMenuButtons_Reset(IrcCompatibilityMenuButtons *butto
     }
 }
 
-static void IrcCompatibilityMenuButtons_Callback(u32 button, u32 event, void *work) {
-    IrcCompatibilityMenuButtons *buttons = work;
+static void IrcCompatibilityMenuButtons_Callback(u32 button, u32 event, void *data) {
+    IrcCompatibilityMenuButtons *buttons = data;
 
     if (event == BMN_EVENT_TOUCH) {
         buttons->touched = button;

@@ -72,8 +72,8 @@ enum {
 };
 
 typedef struct GameSyncMenuWork GameSyncMenuWork;
-typedef void (*GameSyncMenuStateFunction)(GameSyncMenuWork *wk);
-typedef BOOL (*GameSyncMenuTouchFunction)(u32 button, GameSyncMenuWork *wk);
+typedef void (*GameSyncMenuStateFunction)(GameSyncMenuWork *work);
+typedef BOOL (*GameSyncMenuTouchFunction)(u32 button, GameSyncMenuWork *work);
 
 // A window's rectangle, in tiles
 typedef struct {
@@ -142,44 +142,44 @@ struct GameSyncMenuWork {
     TCB *vblankTask;
 };
 
-static void GameSyncMenu_SetState(GameSyncMenuWork *wk, GameSyncMenuStateFunction state);
-static void GameSyncMenu_ChangeState(GameSyncMenuWork *wk, GameSyncMenuStateFunction state, int line);
-static void GameSyncMenu_CreateBGs(GameSyncMenuWork *wk);
-static void GameSyncMenu_StartWaitIcon(GameSyncMenuWork *wk);
+static void GameSyncMenu_SetState(GameSyncMenuWork *work, GameSyncMenuStateFunction state);
+static void GameSyncMenu_ChangeState(GameSyncMenuWork *work, GameSyncMenuStateFunction state, int line);
+static void GameSyncMenu_CreateBGs(GameSyncMenuWork *work);
+static void GameSyncMenu_StartWaitIcon(GameSyncMenuWork *work);
 static void GameSyncMenu_BrightenPalettes(u16 (*palettes)[16], const u16 *add, int count);
-static void GameSyncMenu_StateFadeOut(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateWifiSettingsAnswer(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateWifiSettingsYesNumber(GameSyncMenuWork *wk);
+static void GameSyncMenu_StateFadeOut(GameSyncMenuWork *work);
+static void GameSyncMenu_StateWifiSettingsAnswer(GameSyncMenuWork *work);
+static void GameSyncMenu_StateWifiSettingsYesNumber(GameSyncMenuWork *work);
 static void GameSyncMenu_OnButtonAnimEnd(u32 param, fx32 frame);
-static void GameSyncMenu_StateWaitButtonAnim(GameSyncMenuWork *wk);
-static void GameSyncMenu_CreateButtons(int count, const u32 *messageIds, GameSyncMenuWork *wk,
+static void GameSyncMenu_StateWaitButtonAnim(GameSyncMenuWork *work);
+static void GameSyncMenu_CreateButtons(int count, const u32 *messageIds, GameSyncMenuWork *work,
                                        GameSyncMenuWindowRect *rects, const s32 *centerX, const s32 *centerY);
-static void GameSyncMenu_FreeButtons(GameSyncMenuWork *wk);
+static void GameSyncMenu_FreeButtons(GameSyncMenuWork *work);
 static void GameSyncMenu_ButtonCallback(u32 button, u32 event, void *work);
-static void GameSyncMenu_CreateActors(GameSyncMenuWork *wk);
-static void GameSyncMenu_LoadGraphics(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateShowButtons(GameSyncMenuWork *wk);
-static void GameSyncMenu_FreeGraphics(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateWaitFadeOut(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateWaitMessageTouch(GameSyncMenuWork *wk);
-static void GameSyncMenu_StatePressButton(GameSyncMenuWork *wk);
-static BOOL GameSyncMenu_OnTouch(u32 button, GameSyncMenuWork *wk);
-static void GameSyncMenu_SetAccessPointSequence(GameSyncMenuWork *wk, int sequence);
-static void GameSyncMenu_UpdateAccessPointIndicator(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateSelect(GameSyncMenuWork *wk);
-static void GameSyncMenu_DimPalettes(GameSyncMenuWork *wk, u16 buffer, int count);
-static void GameSyncMenu_DimSubScreen(GameSyncMenuWork *wk, BOOL dim);
-static void GameSyncMenu_CreateYesNumber(GameSyncMenuWork *wk);
-static void GameSyncMenu_ClearMessage(GameSyncMenuWork *wk);
-static void GameSyncMenu_FreeMessage(GameSyncMenuWork *wk);
-static BOOL GameSyncMenu_IsMessageFinished(GameSyncMenuWork *wk);
-static void GameSyncMenu_PrintMessage(GameSyncMenuWork *wk, int height, BOOL stream);
-static void GameSyncMenu_PrintMessageStream(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateSaveAsk(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateWaitSave(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateStartSave(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateSaveAnswer(GameSyncMenuWork *wk);
-static void GameSyncMenu_StateSaveYesNumber(GameSyncMenuWork *wk);
+static void GameSyncMenu_CreateActors(GameSyncMenuWork *work);
+static void GameSyncMenu_LoadGraphics(GameSyncMenuWork *work);
+static void GameSyncMenu_StateShowButtons(GameSyncMenuWork *work);
+static void GameSyncMenu_FreeGraphics(GameSyncMenuWork *work);
+static void GameSyncMenu_StateWaitFadeOut(GameSyncMenuWork *work);
+static void GameSyncMenu_StateWaitMessageTouch(GameSyncMenuWork *work);
+static void GameSyncMenu_StatePressButton(GameSyncMenuWork *work);
+static BOOL GameSyncMenu_OnTouch(u32 button, GameSyncMenuWork *work);
+static void GameSyncMenu_SetAccessPointSequence(GameSyncMenuWork *work, int sequence);
+static void GameSyncMenu_UpdateAccessPointIndicator(GameSyncMenuWork *work);
+static void GameSyncMenu_StateSelect(GameSyncMenuWork *work);
+static void GameSyncMenu_DimPalettes(GameSyncMenuWork *work, u16 buffer, int count);
+static void GameSyncMenu_DimSubScreen(GameSyncMenuWork *work, BOOL dim);
+static void GameSyncMenu_CreateYesNumber(GameSyncMenuWork *work);
+static void GameSyncMenu_ClearMessage(GameSyncMenuWork *work);
+static void GameSyncMenu_FreeMessage(GameSyncMenuWork *work);
+static BOOL GameSyncMenu_IsMessageFinished(GameSyncMenuWork *work);
+static void GameSyncMenu_PrintMessage(GameSyncMenuWork *work, int height, BOOL stream);
+static void GameSyncMenu_PrintMessageStream(GameSyncMenuWork *work);
+static void GameSyncMenu_StateSaveAsk(GameSyncMenuWork *work);
+static void GameSyncMenu_StateWaitSave(GameSyncMenuWork *work);
+static void GameSyncMenu_StateStartSave(GameSyncMenuWork *work);
+static void GameSyncMenu_StateSaveAnswer(GameSyncMenuWork *work);
+static void GameSyncMenu_StateSaveYesNumber(GameSyncMenuWork *work);
 static void GameSyncMenu_VBlank(TCB *task, void *work);
 static BOOL GameSyncMenu_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL GameSyncMenu_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
@@ -197,16 +197,16 @@ static BGSystemVRAMConfig sGameSyncMenuVRAMConfig = {
 static const CellActorSystemSetup sGameSyncMenuCellActorSetup = { 0, 0,   0,   512, 4,   124, 4, 124,
                                                                   0, 100, 100, 100, 100, 16,  16 };
 
-static void GameSyncMenu_SetState(GameSyncMenuWork *wk, GameSyncMenuStateFunction state) {
-    wk->state = state;
+static void GameSyncMenu_SetState(GameSyncMenuWork *work, GameSyncMenuStateFunction state) {
+    work->state = state;
 }
 
 // Changes the state, from a line that the debug build reported
-static void GameSyncMenu_ChangeState(GameSyncMenuWork *wk, GameSyncMenuStateFunction state, int line) {
-    GameSyncMenu_SetState(wk, state);
+static void GameSyncMenu_ChangeState(GameSyncMenuWork *work, GameSyncMenuStateFunction state, int line) {
+    GameSyncMenu_SetState(work, state);
 }
 
-static void GameSyncMenu_CreateBGs(GameSyncMenuWork *wk) {
+static void GameSyncMenu_CreateBGs(GameSyncMenuWork *work) {
     {
         BGSetup setup = {
             0,
@@ -313,12 +313,12 @@ static void GameSyncMenu_CreateBGs(GameSyncMenuWork *wk) {
     }
 }
 
-static void GameSyncMenu_StartWaitIcon(GameSyncMenuWork *wk) {
-    if (wk->waitIcon != NULL) {
-        WaitIcon_Free(wk->waitIcon);
-        wk->waitIcon = NULL;
+static void GameSyncMenu_StartWaitIcon(GameSyncMenuWork *work) {
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
     }
-    wk->waitIcon = WaitIcon_CreateTCBEx(wk->tcbMgr, wk->msgWin, 15, 16, wk->heapId);
+    work->waitIcon = WaitIcon_CreateTCBEx(work->tcbMgr, work->msgWin, 15, 16, work->heapId);
 }
 
 // Adds add's amount to each color's components, up to 31
@@ -350,148 +350,148 @@ static void GameSyncMenu_BrightenPalettes(u16 (*palettes)[16], const u16 *add, i
     }
 }
 
-static void GameSyncMenu_StateFadeOut(GameSyncMenuWork *wk) {
-    wk->ending = TRUE;
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, wk->heapId);
-    switch (wk->result) {
+static void GameSyncMenu_StateFadeOut(GameSyncMenuWork *work) {
+    work->ending = TRUE;
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 6, 1, work->heapId);
+    switch (work->result) {
     case GAME_SYNC_RESULT_CONNECT:
     case GAME_SYNC_RESULT_WIFI_SETTINGS:
         if (GFL_NetIsInitialized()) {
-            GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(wk->gsys));
+            GameCommSystem_ExitRequest(GSYS_GetGameCommSystem(work->gsys));
         }
         break;
     }
-    GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWaitFadeOut, 426);
+    GameSyncMenu_ChangeState(work, GameSyncMenu_StateWaitFadeOut, 426);
 }
 
-static void GameSyncMenu_StateWifiSettingsAnswer(GameSyncMenuWork *wk) {
-    if (AppTaskMenu_IsFlashFinished(wk->yesNoMenu)) {
-        if (AppTaskMenu_GetCursorPosition(wk->yesNoMenu) == 0) {
-            GameSyncMenu_ChangeState(wk, GameSyncMenu_StateSaveAsk, 438);
+static void GameSyncMenu_StateWifiSettingsAnswer(GameSyncMenuWork *work) {
+    if (AppTaskMenu_IsFlashFinished(work->yesNoMenu)) {
+        if (AppTaskMenu_GetCursorPosition(work->yesNoMenu) == 0) {
+            GameSyncMenu_ChangeState(work, GameSyncMenu_StateSaveAsk, 438);
         } else {
             GFL_BGSystemClearScript(5);
-            wk->result = GAME_SYNC_RESULT_NONE;
-            GameSyncMenu_ChangeState(wk, GameSyncMenu_StateShowButtons, 443);
+            work->result = GAME_SYNC_RESULT_NONE;
+            GameSyncMenu_ChangeState(work, GameSyncMenu_StateShowButtons, 443);
         }
-        AppTaskMenu_Free(wk->yesNoMenu);
-        wk->yesNoMenu = NULL;
-        GameSyncMenu_DimSubScreen(wk, FALSE);
+        AppTaskMenu_Free(work->yesNoMenu);
+        work->yesNoMenu = NULL;
+        GameSyncMenu_DimSubScreen(work, FALSE);
     }
 }
 
-static void GameSyncMenu_StateWifiSettingsYesNumber(GameSyncMenuWork *wk) {
-    if (GameSyncMenu_IsMessageFinished(wk)) {
-        GameSyncMenu_CreateYesNumber(wk);
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWifiSettingsAnswer, 457);
+static void GameSyncMenu_StateWifiSettingsYesNumber(GameSyncMenuWork *work) {
+    if (GameSyncMenu_IsMessageFinished(work)) {
+        GameSyncMenu_CreateYesNumber(work);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateWifiSettingsAnswer, 457);
     }
 }
 
 // Called by the touched button's actor once its animation ends
 static void GameSyncMenu_OnButtonAnimEnd(u32 param, fx32 frame) {
-    GameSyncMenuWork *wk = (GameSyncMenuWork *)param;
+    GameSyncMenuWork *work = (GameSyncMenuWork *)param;
 
-    CellActor_ClearAnimCallback(wk->actors[wk->selected]);
-    CellActor_SetAutoAnim(wk->actors[wk->selected], FALSE);
-    if (wk->result == GAME_SYNC_RESULT_WIFI_SETTINGS) {
-        if (wk->msgWin != NULL) {
-            BmpWindow_Free(wk->msgWin);
-            wk->msgWin = NULL;
+    CellActor_ClearAnimCallback(work->actors[work->selected]);
+    CellActor_SetAutoAnim(work->actors[work->selected], FALSE);
+    if (work->result == GAME_SYNC_RESULT_WIFI_SETTINGS) {
+        if (work->msgWin != NULL) {
+            BmpWindow_Free(work->msgWin);
+            work->msgWin = NULL;
         }
         if (OS_IsRunOnTwl()) {
             // A DSi's own settings can't be opened from here
-            GFL_MessageDataLoadStringBuffer(wk->dsiMessageData, WifiError_Text_PleaseConfigureConnectionSettings,
-                                            wk->stringBuf);
-            GameSyncMenu_PrintMessage(wk, 10, FALSE);
-            GameSyncMenu_DimSubScreen(wk, TRUE);
-            GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWaitMessageTouch, 479);
+            GFL_MessageDataLoadStringBuffer(work->dsiMessageData, WifiError_Text_PleaseConfigureConnectionSettings,
+                                            work->stringBuf);
+            GameSyncMenu_PrintMessage(work, 10, FALSE);
+            GameSyncMenu_DimSubScreen(work, TRUE);
+            GameSyncMenu_ChangeState(work, GameSyncMenu_StateWaitMessageTouch, 479);
         } else {
-            GFL_MessageDataLoadStringBuffer(wk->msgData, GameSyncMenu_Text_WantChooseNintendoWi, wk->stringBuf);
-            GameSyncMenu_PrintMessageStream(wk);
-            GameSyncMenu_DimSubScreen(wk, TRUE);
-            GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWifiSettingsYesNumber, 486);
+            GFL_MessageDataLoadStringBuffer(work->msgData, GameSyncMenu_Text_WantChooseNintendoWi, work->stringBuf);
+            GameSyncMenu_PrintMessageStream(work);
+            GameSyncMenu_DimSubScreen(work, TRUE);
+            GameSyncMenu_ChangeState(work, GameSyncMenu_StateWifiSettingsYesNumber, 486);
         }
-    } else if (wk->result == GAME_SYNC_RESULT_CONNECT || wk->result == GAME_SYNC_RESULT_WIFI_SETTINGS) {
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateSaveAsk, 498);
+    } else if (work->result == GAME_SYNC_RESULT_CONNECT || work->result == GAME_SYNC_RESULT_WIFI_SETTINGS) {
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateSaveAsk, 498);
     } else {
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateFadeOut, 501);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateFadeOut, 501);
     }
 }
 
-static void GameSyncMenu_StateWaitButtonAnim(GameSyncMenuWork *wk) {
+static void GameSyncMenu_StateWaitButtonAnim(GameSyncMenuWork *work) {
 }
 
 // Creates the buttons' windows, with their messages centered on centerX and centerY where they are given
-static void GameSyncMenu_CreateButtons(int count, const u32 *messageIds, GameSyncMenuWork *wk,
+static void GameSyncMenu_CreateButtons(int count, const u32 *messageIds, GameSyncMenuWork *work,
                                        GameSyncMenuWindowRect *rects, const s32 *centerX, const s32 *centerY) {
     int i;
 
-    wk->buttonCount = count;
+    work->buttonCount = count;
     GFL_TextRndResetColorIndexLUT();
     for (i = 0; i < GAME_SYNC_MENU_BUTTON_WIN_MAX; i++) {
-        if (wk->buttonWins[i] != NULL) {
-            BmpWindow_ClearScreen(wk->buttonWins[i]);
-            BmpWindow_ClearFrame(wk->buttonWins[i], 2);
-            BmpWindow_Free(wk->buttonWins[i]);
+        if (work->buttonWins[i] != NULL) {
+            BmpWindow_ClearScreen(work->buttonWins[i]);
+            BmpWindow_ClearFrame(work->buttonWins[i], 2);
+            BmpWindow_Free(work->buttonWins[i]);
         }
-        wk->buttonWins[i] = NULL;
+        work->buttonWins[i] = NULL;
     }
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 8 * 0x20, 0x20, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 8 * 0x20, 0x20, work->heapId);
     for (i = 0; i < count; i++) {
         s32 x;
         s32 y;
 
-        wk->buttonWins[i] =
+        work->buttonWins[i] =
             BmpWindow_CreateDynamic(7, rects[i].x, rects[i].y, rects[i].width, rects[i].height, 8, FALSE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->buttonWins[i]), 0);
-        GFL_MessageDataLoadStringBuffer(wk->msgData, messageIds[i], wk->stringBuf);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->buttonWins[i]), 0);
+        GFL_MessageDataLoadStringBuffer(work->msgData, messageIds[i], work->stringBuf);
         GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
         if (centerX != NULL) {
-            x = centerX[i] - GFL_FontGetBlockWidth(wk->stringBuf, wk->font, 0) / 2;
+            x = centerX[i] - GFL_FontGetBlockWidth(work->stringBuf, work->font, 0) / 2;
         } else {
             x = 0;
         }
         if (centerY != NULL) {
-            y = centerY[i] - GFL_FontGetBlockHeight(wk->stringBuf, wk->font) / 2;
+            y = centerY[i] - GFL_FontGetBlockHeight(work->stringBuf, work->font) / 2;
         } else {
             y = 0;
         }
-        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(wk->buttonWins[i]), x, y, wk->stringBuf, wk->font);
-        BmpWindow_FlushChar(wk->buttonWins[i]);
-        BmpWindow_FlushMap(wk->buttonWins[i]);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->buttonWins[i]), x, y, work->stringBuf, work->font);
+        BmpWindow_FlushChar(work->buttonWins[i]);
+        BmpWindow_FlushMap(work->buttonWins[i]);
     }
-    if (wk->buttonManager != NULL) {
-        GFL_BMN_Delete(wk->buttonManager);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
-    wk->buttonManager = NULL;
+    work->buttonManager = NULL;
     GFL_BGSystemLoadScript(7);
 }
 
-static void GameSyncMenu_FreeButtons(GameSyncMenuWork *wk) {
+static void GameSyncMenu_FreeButtons(GameSyncMenuWork *work) {
     int i;
 
-    if (wk->buttonManager != NULL) {
-        GFL_BMN_Delete(wk->buttonManager);
+    if (work->buttonManager != NULL) {
+        GFL_BMN_Delete(work->buttonManager);
     }
-    wk->buttonManager = NULL;
+    work->buttonManager = NULL;
     for (i = 0; i < GAME_SYNC_MENU_BUTTON_WIN_MAX; i++) {
-        if (wk->buttonWins[i] != NULL) {
-            BmpWindow_ClearScreen(wk->buttonWins[i]);
+        if (work->buttonWins[i] != NULL) {
+            BmpWindow_ClearScreen(work->buttonWins[i]);
             GFL_BGSystemQueueScriptLoad(5);
-            BmpWindow_ClearFrame(wk->buttonWins[i], 2);
-            BmpWindow_Free(wk->buttonWins[i]);
+            BmpWindow_ClearFrame(work->buttonWins[i], 2);
+            BmpWindow_Free(work->buttonWins[i]);
         }
-        wk->buttonWins[i] = NULL;
+        work->buttonWins[i] = NULL;
     }
-    wk->buttonCount = 0;
+    work->buttonCount = 0;
 }
 
-static void GameSyncMenu_ButtonCallback(u32 button, u32 event, void *work) {
-    GameSyncMenuWork *wk = work;
+static void GameSyncMenu_ButtonCallback(u32 button, u32 event, void *data) {
+    GameSyncMenuWork *work = data;
 
     switch (event) {
     case BMN_EVENT_TOUCH:
-        if (wk->touchFunction != NULL) {
-            if (wk->touchFunction(button, wk)) {
+        if (work->touchFunction != NULL) {
+            if (work->touchFunction(button, work)) {
                 return;
             }
         }
@@ -499,7 +499,7 @@ static void GameSyncMenu_ButtonCallback(u32 button, u32 event, void *work) {
     }
 }
 
-static void GameSyncMenu_CreateActors(GameSyncMenuWork *wk) {
+static void GameSyncMenu_CreateActors(GameSyncMenuWork *work) {
     u8 x[] = { 128, 128, 224 };
     u8 y[] = { 96, 96, 177 };
     u8 sequences[] = { GAME_SYNC_MENU_SEQUENCE_GAME_SYNC, GAME_SYNC_MENU_SEQUENCE_WIFI_SETTINGS, 0 };
@@ -512,49 +512,49 @@ static void GameSyncMenu_CreateActors(GameSyncMenuWork *wk) {
         setup.sequence = sequences[i];
         setup.priority = 0;
         setup.bgPriority = 2;
-        wk->actors[i] = CellActor_Create(wk->cellUnit, wk->chars, wk->palette, wk->cellAnims, &setup,
-                                         CELL_ACTOR_SURFACE_SUB, wk->heapId);
-        CellActor_SetAutoAnim(wk->actors[i], FALSE);
-        CellActor_SetVisible(wk->actors[i], TRUE);
-        CellActor_SetObjMode(wk->actors[i], 1);
+        work->actors[i] = CellActor_Create(work->cellUnit, work->chars, work->palette, work->cellAnims, &setup,
+                                           CELL_ACTOR_SURFACE_SUB, work->heapId);
+        CellActor_SetAutoAnim(work->actors[i], FALSE);
+        CellActor_SetVisible(work->actors[i], TRUE);
+        CellActor_SetObjMode(work->actors[i], 1);
     }
 }
 
-static void GameSyncMenu_LoadGraphics(GameSyncMenuWork *wk) {
+static void GameSyncMenu_LoadGraphics(GameSyncMenuWork *work) {
     ArcTool *arc;
     void *file;
     NNSG2dPaletteData *palette;
 
-    wk->stringBuf = GFL_StringBufCreate(300, wk->heapId);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
-    wk->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_SYNC_MENU, wk->heapId);
-    wk->dsiMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, wk->heapId);
+    work->stringBuf = GFL_StringBufCreate(300, work->heapId);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
+    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_SYNC_MENU, work->heapId);
+    work->dsiMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, work->heapId);
 
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, wk->heapId);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, wk->heapId);
-    file = GFL_G2DIOReadNCLRArc(arc, 1, &palette, wk->heapId);
-    MI_CpuCopy8(palette->pRawData, wk->palettes[0], sizeof(wk->palettes[0]));
-    MI_CpuCopy8(palette->pRawData, wk->palettes[1], sizeof(wk->palettes[1]));
-    GameSyncMenu_BrightenPalettes(wk->palettes[1], sBrightenAmounts, 7);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, work->heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, work->heapId);
+    file = GFL_G2DIOReadNCLRArc(arc, 1, &palette, work->heapId);
+    MI_CpuCopy8(palette->pRawData, work->palettes[0], sizeof(work->palettes[0]));
+    MI_CpuCopy8(palette->pRawData, work->palettes[1], sizeof(work->palettes[1]));
+    GameSyncMenu_BrightenPalettes(work->palettes[1], sBrightenAmounts, 7);
     GFL_HeapFree(file);
-    wk->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, wk->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 9, 4, 0, CHAR_POSITION(wk->bgChars), 0, FALSE, wk->heapId);
-    GFL_G2DIOLoadNSCRSync(arc, 14, 6, 0, CHAR_POSITION(wk->bgChars), 0, FALSE, wk->heapId);
+    work->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 4, 4, 0, FALSE, work->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 9, 4, 0, CHAR_POSITION(work->bgChars), 0, FALSE, work->heapId);
+    GFL_G2DIOLoadNSCRSync(arc, 14, 6, 0, CHAR_POSITION(work->bgChars), 0, FALSE, work->heapId);
     GFL_ArcToolFree(arc);
 
-    wk->frameChars = LoadCursorImageEndOfHeap(5, 12, 0, wk->heapId);
-    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 13 * 0x20, 0x20, wk->heapId);
+    work->frameChars = LoadCursorImageEndOfHeap(5, 12, 0, work->heapId);
+    GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 13 * 0x20, 0x20, work->heapId);
 
-    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, wk->heapId);
-    wk->chars = CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_SUB, wk->heapId);
-    wk->palette = CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_SUB, 0, 0, 10, wk->heapId);
-    wk->cellAnims = CellActorSystem_LoadCellAnims(arc, 7, 16, wk->heapId);
+    arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, work->heapId);
+    work->chars = CellActorSystem_LoadChars(arc, 5, FALSE, CELL_ACTOR_VRAM_SUB, work->heapId);
+    work->palette = CellActorSystem_LoadPlttRange(arc, 3, CELL_ACTOR_VRAM_SUB, 0, 0, 10, work->heapId);
+    work->cellAnims = CellActorSystem_LoadCellAnims(arc, 7, 16, work->heapId);
     GFL_ArcToolFree(arc);
-    GameSyncMenu_CreateActors(wk);
+    GameSyncMenu_CreateActors(work);
 }
 
-static void GameSyncMenu_StateShowButtons(GameSyncMenuWork *wk) {
+static void GameSyncMenu_StateShowButtons(GameSyncMenuWork *work) {
     static const s32 sButtonTextX[] = { 72 };
     static const s32 sButtonTextY[] = { 8 };
     static const TouchRect sTouchRects[] = {
@@ -568,125 +568,125 @@ static void GameSyncMenu_StateShowButtons(GameSyncMenuWork *wk) {
     };
     u32 messageIds[] = { 0 };
 
-    GameSyncMenu_CreateButtons(1, messageIds, wk, sButtonWindowRects, sButtonTextX, sButtonTextY);
-    wk->buttonManager = GFL_BMN_Create(sTouchRects, GameSyncMenu_ButtonCallback, wk, wk->heapId);
-    wk->touchFunction = GameSyncMenu_OnTouch;
-    GameSyncMenu_ChangeState(wk, GameSyncMenu_StateSelect, 801);
+    GameSyncMenu_CreateButtons(1, messageIds, work, sButtonWindowRects, sButtonTextX, sButtonTextY);
+    work->buttonManager = GFL_BMN_Create(sTouchRects, GameSyncMenu_ButtonCallback, work, work->heapId);
+    work->touchFunction = GameSyncMenu_OnTouch;
+    GameSyncMenu_ChangeState(work, GameSyncMenu_StateSelect, 801);
 }
 
-static void GameSyncMenu_FreeGraphics(GameSyncMenuWork *wk) {
+static void GameSyncMenu_FreeGraphics(GameSyncMenuWork *work) {
     GFL_TextRndResetColorIndexLUT();
-    GameSyncMenu_FreeButtons(wk);
+    GameSyncMenu_FreeButtons(work);
     GFL_BGSystemFreeFilledChar(5, 1, 0);
-    GFL_BGSystemFreeCharMemory(5, CHAR_POSITION(wk->frameChars), CHAR_SIZE(wk->frameChars));
+    GFL_BGSystemFreeCharMemory(5, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
     GFL_BGSystemReleaseBG(5);
     GFL_BGSystemReleaseBG(4);
-    GFL_MessageDataFree(wk->msgData);
-    GFL_MessageDataFree(wk->dsiMessageData);
-    GFL_FontFree(wk->font);
-    GFL_StringBufFree(wk->stringBuf);
+    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->dsiMessageData);
+    GFL_FontFree(work->font);
+    GFL_StringBufFree(work->stringBuf);
 }
 
-static void GameSyncMenu_StateWaitFadeOut(GameSyncMenuWork *wk) {
+static void GameSyncMenu_StateWaitFadeOut(GameSyncMenuWork *work) {
     if (GFL_WipeIsFinished()) {
-        switch (wk->result) {
+        switch (work->result) {
         case GAME_SYNC_RESULT_CONNECT:
         case GAME_SYNC_RESULT_WIFI_SETTINGS:
-            if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(wk->gsys))) {
-                GameSyncMenu_ChangeState(wk, NULL, 837);
+            if (!GameCommSystem_BootCheck(GSYS_GetGameCommSystem(work->gsys))) {
+                GameSyncMenu_ChangeState(work, NULL, 837);
             }
             break;
         default:
-            GameSyncMenu_ChangeState(wk, NULL, 841);
+            GameSyncMenu_ChangeState(work, NULL, 841);
             break;
         }
     }
 }
 
-static void GameSyncMenu_StateWaitMessageTouch(GameSyncMenuWork *wk) {
-    if (GameSyncMenu_IsMessageFinished(wk) && GFL_HIDIsTouchPressed()) {
-        GameSyncMenu_FreeMessage(wk);
-        wk->previousWifiStatus = 0;
+static void GameSyncMenu_StateWaitMessageTouch(GameSyncMenuWork *work) {
+    if (GameSyncMenu_IsMessageFinished(work) && GFL_HIDIsTouchPressed()) {
+        GameSyncMenu_FreeMessage(work);
+        work->previousWifiStatus = 0;
         GFL_SoundSEPlay(SEQ_SE_SYS_69);
-        GameSyncMenu_DimSubScreen(wk, FALSE);
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateShowButtons, 864);
+        GameSyncMenu_DimSubScreen(work, FALSE);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateShowButtons, 864);
     }
 }
 
-static void GameSyncMenu_StatePressButton(GameSyncMenuWork *wk) {
+static void GameSyncMenu_StatePressButton(GameSyncMenuWork *work) {
     CellActorCallback callback;
 
     callback.type = CELL_ACTOR_CALLBACK_LAST_FRAME;
-    callback.param = (u32)wk;
+    callback.param = (u32)work;
     callback.func = GameSyncMenu_OnButtonAnimEnd;
-    CellActor_SetAutoAnim(wk->actors[wk->selected], TRUE);
-    CellActor_SetAnimCallback(wk->actors[wk->selected], &callback);
-    CellActor_RestartAnim(wk->actors[wk->selected]);
-    GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWaitButtonAnim, 886);
+    CellActor_SetAutoAnim(work->actors[work->selected], TRUE);
+    CellActor_SetAnimCallback(work->actors[work->selected], &callback);
+    CellActor_RestartAnim(work->actors[work->selected]);
+    GameSyncMenu_ChangeState(work, GameSyncMenu_StateWaitButtonAnim, 886);
 }
 
-static BOOL GameSyncMenu_OnTouch(u32 button, GameSyncMenuWork *wk) {
-    wk->selected = button;
+static BOOL GameSyncMenu_OnTouch(u32 button, GameSyncMenuWork *work) {
+    work->selected = button;
     switch (button) {
     case GAME_SYNC_MENU_BUTTON_GAME_SYNC:
         GFL_SoundSEPlay(SEQ_SE_SYS_69);
-        CellActor_SetSequence(wk->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC], GAME_SYNC_MENU_SEQUENCE_GAME_SYNC);
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StatePressButton, 905);
-        wk->result = GAME_SYNC_RESULT_CONNECT;
+        CellActor_SetSequence(work->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC], GAME_SYNC_MENU_SEQUENCE_GAME_SYNC);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StatePressButton, 905);
+        work->result = GAME_SYNC_RESULT_CONNECT;
         break;
     case GAME_SYNC_MENU_BUTTON_WIFI_SETTINGS:
         GFL_SoundSEPlay(SEQ_SE_SYS_69);
-        wk->result = GAME_SYNC_RESULT_WIFI_SETTINGS;
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StatePressButton, 915);
+        work->result = GAME_SYNC_RESULT_WIFI_SETTINGS;
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StatePressButton, 915);
         break;
     case GAME_SYNC_MENU_BUTTON_RETURN:
         GFL_SoundSEPlay(SEQ_SE_SYS_70);
-        wk->result = GAME_SYNC_RESULT_NONE;
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StatePressButton, 921);
+        work->result = GAME_SYNC_RESULT_NONE;
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StatePressButton, 921);
         break;
     }
     return TRUE;
 }
 
-static void GameSyncMenu_SetAccessPointSequence(GameSyncMenuWork *wk, int sequence) {
-    if (sequence != CellActor_GetSequence(wk->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC])) {
-        CellActor_SetAutoAnim(wk->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC], TRUE);
-        CellActor_SetSequence(wk->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC], sequence);
+static void GameSyncMenu_SetAccessPointSequence(GameSyncMenuWork *work, int sequence) {
+    if (sequence != CellActor_GetSequence(work->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC])) {
+        CellActor_SetAutoAnim(work->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC], TRUE);
+        CellActor_SetSequence(work->actors[GAME_SYNC_MENU_BUTTON_GAME_SYNC], sequence);
     }
 }
 
 // Shows WirelessScanDwc_GetStatus's detected AP category on the Game Sync button: known, hotspot, then other APs.
 // The provider tracks link level separately.
-static void GameSyncMenu_UpdateAccessPointIndicator(GameSyncMenuWork *wk) {
-    if (wk->wifiStatus != wk->previousWifiStatus) {
-        if (wk->wifiStatus & 0x40) {
-            GameSyncMenu_SetAccessPointSequence(wk, GAME_SYNC_MENU_SEQUENCE_KNOWN_ACCESS_POINT);
-        } else if (wk->wifiStatus & 0x80) {
-            GameSyncMenu_SetAccessPointSequence(wk, GAME_SYNC_MENU_SEQUENCE_HOTSPOT);
-        } else if (wk->wifiStatus & 0x100) {
-            GameSyncMenu_SetAccessPointSequence(wk, GAME_SYNC_MENU_SEQUENCE_OTHER_ACCESS_POINT);
-        } else if (wk->wifiStatus & 0x200) {
-            GameSyncMenu_SetAccessPointSequence(wk, GAME_SYNC_MENU_SEQUENCE_OTHER_ACCESS_POINT);
+static void GameSyncMenu_UpdateAccessPointIndicator(GameSyncMenuWork *work) {
+    if (work->wifiStatus != work->previousWifiStatus) {
+        if (work->wifiStatus & 0x40) {
+            GameSyncMenu_SetAccessPointSequence(work, GAME_SYNC_MENU_SEQUENCE_KNOWN_ACCESS_POINT);
+        } else if (work->wifiStatus & 0x80) {
+            GameSyncMenu_SetAccessPointSequence(work, GAME_SYNC_MENU_SEQUENCE_HOTSPOT);
+        } else if (work->wifiStatus & 0x100) {
+            GameSyncMenu_SetAccessPointSequence(work, GAME_SYNC_MENU_SEQUENCE_OTHER_ACCESS_POINT);
+        } else if (work->wifiStatus & 0x200) {
+            GameSyncMenu_SetAccessPointSequence(work, GAME_SYNC_MENU_SEQUENCE_OTHER_ACCESS_POINT);
         } else {
-            GameSyncMenu_SetAccessPointSequence(wk, GAME_SYNC_MENU_SEQUENCE_GAME_SYNC);
+            GameSyncMenu_SetAccessPointSequence(work, GAME_SYNC_MENU_SEQUENCE_GAME_SYNC);
         }
     }
 }
 
-static void GameSyncMenu_StateSelect(GameSyncMenuWork *wk) {
+static void GameSyncMenu_StateSelect(GameSyncMenuWork *work) {
     if (GFL_WipeIsFinished()) {
-        GFL_BMN_Main(wk->buttonManager);
+        GFL_BMN_Main(work->buttonManager);
     }
-    GameSyncMenu_UpdateAccessPointIndicator(wk);
+    GameSyncMenu_UpdateAccessPointIndicator(work);
 }
 
 // Dims the first count palettes of the sub screen's BG or OBJ palettes. buffer is both the PaletteFade buffer and the
 // VRAM it loads from, whose IDs are the same for the sub screen
-static void GameSyncMenu_DimPalettes(GameSyncMenuWork *wk, u16 buffer, int count) {
-    PaletteFade *fade = PaletteFade_Create(wk->heapId);
+static void GameSyncMenu_DimPalettes(GameSyncMenuWork *work, u16 buffer, int count) {
+    PaletteFade *fade = PaletteFade_Create(work->heapId);
     u16 *faded;
 
-    PaletteFade_AllocBuffer(fade, buffer, 0x200, wk->heapId);
+    PaletteFade_AllocBuffer(fade, buffer, 0x200, work->heapId);
     PaletteFade_LoadFromVRAM(fade, buffer, 0, count * 32);
     PaletteFade_BlendBuffer(fade, buffer, 0, count * 16, 6, 0);
     faded = PaletteFade_GetFadedBuffer(fade, buffer);
@@ -704,76 +704,76 @@ static void GameSyncMenu_DimPalettes(GameSyncMenuWork *wk, u16 buffer, int count
 }
 
 // Dims the sub screen behind a message, or restores it
-static void GameSyncMenu_DimSubScreen(GameSyncMenuWork *wk, BOOL dim) {
+static void GameSyncMenu_DimSubScreen(GameSyncMenuWork *work, BOOL dim) {
     if (dim) {
-        MI_CpuCopy8((void *)HW_DB_OBJ_PLTT, wk->objPalettes, 0x200);
-        MI_CpuCopy8((void *)HW_DB_BG_PLTT, wk->bgPalettes, 0x200);
-        GameSyncMenu_DimPalettes(wk, PALFADE_BUFFER_SUB_OBJ, 14);
-        GameSyncMenu_DimPalettes(wk, PALFADE_BUFFER_SUB_BG, 9);
+        MI_CpuCopy8((void *)HW_DB_OBJ_PLTT, work->objPalettes, 0x200);
+        MI_CpuCopy8((void *)HW_DB_BG_PLTT, work->bgPalettes, 0x200);
+        GameSyncMenu_DimPalettes(work, PALFADE_BUFFER_SUB_OBJ, 14);
+        GameSyncMenu_DimPalettes(work, PALFADE_BUFFER_SUB_BG, 9);
     } else {
-        GXS_LoadOBJPltt(wk->objPalettes, 0, 14 * 32);
-        GXS_LoadBGPltt(wk->bgPalettes, 0, 9 * 32);
+        GXS_LoadOBJPltt(work->objPalettes, 0, 14 * 32);
+        GXS_LoadBGPltt(work->bgPalettes, 0, 9 * 32);
     }
 }
 
-static void GameSyncMenu_CreateYesNumber(GameSyncMenuWork *wk) {
+static void GameSyncMenu_CreateYesNumber(GameSyncMenuWork *work) {
     AppTaskMenuInit init;
 
-    init.heapId = wk->heapId;
+    init.heapId = work->heapId;
     init.itemCount = 2;
-    init.items = wk->yesNoItems;
+    init.items = work->yesNoItems;
     init.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
     init.x = 32;
     init.y = 14;
     init.width = 13;
     init.height = 3;
-    wk->yesNoItems[0].str = GFL_StringBufCreate(100, wk->heapId);
-    GFL_MessageDataLoadStringBuffer(wk->msgData, GameSyncMenu_Text_Yes, wk->yesNoItems[0].str);
-    wk->yesNoItems[0].color = PRINT_COLOR(14, 15, 0);
-    wk->yesNoItems[1].str = GFL_StringBufCreate(100, wk->heapId);
-    GFL_MessageDataLoadStringBuffer(wk->msgData, GameSyncMenu_Text_No, wk->yesNoItems[1].str);
-    wk->yesNoItems[1].color = PRINT_COLOR(14, 15, 0);
-    wk->yesNoMenu = AppTaskMenu_Create(&init, wk->menuResource);
-    AppTaskMenu_SetLocked(wk->yesNoMenu, TRUE);
-    GFL_StringBufFree(wk->yesNoItems[0].str);
-    GFL_StringBufFree(wk->yesNoItems[1].str);
+    work->yesNoItems[0].str = GFL_StringBufCreate(100, work->heapId);
+    GFL_MessageDataLoadStringBuffer(work->msgData, GameSyncMenu_Text_Yes, work->yesNoItems[0].str);
+    work->yesNoItems[0].color = PRINT_COLOR(14, 15, 0);
+    work->yesNoItems[1].str = GFL_StringBufCreate(100, work->heapId);
+    GFL_MessageDataLoadStringBuffer(work->msgData, GameSyncMenu_Text_No, work->yesNoItems[1].str);
+    work->yesNoItems[1].color = PRINT_COLOR(14, 15, 0);
+    work->yesNoMenu = AppTaskMenu_Create(&init, work->menuResource);
+    AppTaskMenu_SetLocked(work->yesNoMenu, TRUE);
+    GFL_StringBufFree(work->yesNoItems[0].str);
+    GFL_StringBufFree(work->yesNoItems[1].str);
 }
 
-static void GameSyncMenu_ClearMessage(GameSyncMenuWork *wk) {
-    if (wk->waitIcon != NULL) {
-        WaitIcon_Free(wk->waitIcon);
-        wk->waitIcon = NULL;
+static void GameSyncMenu_ClearMessage(GameSyncMenuWork *work) {
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
     }
-    BmpWindow_ClearFrame(wk->msgWin, 2);
-    BmpWindow_ClearScreen(wk->msgWin);
+    BmpWindow_ClearFrame(work->msgWin, 2);
+    BmpWindow_ClearScreen(work->msgWin);
     GFL_BGSystemQueueScriptLoad(5);
 }
 
-static void GameSyncMenu_FreeMessage(GameSyncMenuWork *wk) {
-    GameSyncMenu_ClearMessage(wk);
-    BmpWindow_Free(wk->msgWin);
-    wk->msgWin = NULL;
+static void GameSyncMenu_FreeMessage(GameSyncMenuWork *work) {
+    GameSyncMenu_ClearMessage(work);
+    BmpWindow_Free(work->msgWin);
+    work->msgWin = NULL;
 }
 
-static BOOL GameSyncMenu_IsMessageFinished(GameSyncMenuWork *wk) {
-    if (wk->printStream != NULL) {
-        if (wk->msgWin != NULL) {
-            KeyCursor_Update(wk->keyCursor, wk->printStream, wk->msgWin);
+static BOOL GameSyncMenu_IsMessageFinished(GameSyncMenuWork *work) {
+    if (work->printStream != NULL) {
+        if (work->msgWin != NULL) {
+            KeyCursor_Update(work->keyCursor, work->printStream, work->msgWin);
         }
-        switch (PrintStream_GetState(wk->printStream)) {
+        switch (PrintStream_GetState(work->printStream)) {
         case PRINT_STREAM_DONE:
-            PrintStream_Delete(wk->printStream);
-            wk->printStream = NULL;
+            PrintStream_Delete(work->printStream);
+            work->printStream = NULL;
             break;
         case PRINT_STREAM_PAUSED:
             if (GFL_HIDIsTouchPressed()) {
                 GFL_SoundSEPlay(SEQ_SE_MESSAGE);
-                PrintStream_Continue(wk->printStream);
+                PrintStream_Continue(work->printStream);
             }
             break;
         case PRINT_STREAM_RUNNING:
             if (GFL_HIDIsTouchHeld()) {
-                PrintStream_SkipWait(wk->printStream, 0);
+                PrintStream_SkipWait(work->printStream, 0);
             }
             break;
         }
@@ -783,101 +783,102 @@ static BOOL GameSyncMenu_IsMessageFinished(GameSyncMenuWork *wk) {
 }
 
 // Prints stringBuf in the message window, at once or a character at a time
-static void GameSyncMenu_PrintMessage(GameSyncMenuWork *wk, int height, BOOL stream) {
+static void GameSyncMenu_PrintMessage(GameSyncMenuWork *work, int height, BOOL stream) {
     BmpWin *win;
 
-    if (wk->msgWin == NULL) {
-        wk->msgWin = BmpWindow_CreateDynamic(5, 1, 3, 30, height, 13, TRUE);
+    if (work->msgWin == NULL) {
+        work->msgWin = BmpWindow_CreateDynamic(5, 1, 3, 30, height, 13, TRUE);
     }
-    win = wk->msgWin;
+    win = work->msgWin;
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     if (stream) {
-        wk->printStream = PrintStream_Create(win, 0, 0, wk->stringBuf, wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr,
-                                             2, wk->heapId, 15);
+        work->printStream = PrintStream_Create(win, 0, 0, work->stringBuf, work->font, TextSpeed_GetCurrentWait(),
+                                               work->tcbMgr, 2, work->heapId, 15);
     } else {
-        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), 0, 0, wk->stringBuf, wk->font);
+        GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), 0, 0, work->stringBuf, work->font);
     }
-    BmpWindow_DrawFrame(win, TRUE, wk->frameChars, 12);
+    BmpWindow_DrawFrame(win, TRUE, work->frameChars, 12);
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemQueueScriptLoad(5);
 }
 
-static void GameSyncMenu_PrintMessageStream(GameSyncMenuWork *wk) {
-    GameSyncMenu_PrintMessage(wk, 4, TRUE);
+static void GameSyncMenu_PrintMessageStream(GameSyncMenuWork *work) {
+    GameSyncMenu_PrintMessage(work, 4, TRUE);
 }
 
-static void GameSyncMenu_StateSaveAsk(GameSyncMenuWork *wk) {
-    GameSyncMenu_DimSubScreen(wk, TRUE);
+static void GameSyncMenu_StateSaveAsk(GameSyncMenuWork *work) {
+    GameSyncMenu_DimSubScreen(work, TRUE);
     GFL_BGSystemFillScriptAsync(5, 0);
-    GFL_MessageDataLoadStringBuffer(wk->msgData, GameSyncMenu_Text_WouldLikeSaveGame, wk->stringBuf);
-    GameSyncMenu_PrintMessageStream(wk);
-    GameSyncMenu_ChangeState(wk, GameSyncMenu_StateSaveYesNumber, 1232);
+    GFL_MessageDataLoadStringBuffer(work->msgData, GameSyncMenu_Text_WouldLikeSaveGame, work->stringBuf);
+    GameSyncMenu_PrintMessageStream(work);
+    GameSyncMenu_ChangeState(work, GameSyncMenu_StateSaveYesNumber, 1232);
 }
 
-static void GameSyncMenu_StateWaitSave(GameSyncMenuWork *wk) {
-    if (GameData_UpdateSave(wk->gameData) == SAVE_RESULT_OK) {
-        GameSyncMenu_FreeMessage(wk);
-        GameSyncMenu_DimSubScreen(wk, FALSE);
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateFadeOut, 1258);
+static void GameSyncMenu_StateWaitSave(GameSyncMenuWork *work) {
+    if (GameData_UpdateSave(work->gameData) == SAVE_RESULT_OK) {
+        GameSyncMenu_FreeMessage(work);
+        GameSyncMenu_DimSubScreen(work, FALSE);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateFadeOut, 1258);
     }
 }
 
-static void GameSyncMenu_StateStartSave(GameSyncMenuWork *wk) {
-    if (GameSyncMenu_IsMessageFinished(wk)) {
-        GameData_StartSave(wk->gameData);
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWaitSave, 1274);
+static void GameSyncMenu_StateStartSave(GameSyncMenuWork *work) {
+    if (GameSyncMenu_IsMessageFinished(work)) {
+        GameData_StartSave(work->gameData);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateWaitSave, 1274);
     }
 }
 
-static void GameSyncMenu_StateSaveAnswer(GameSyncMenuWork *wk) {
-    if (AppTaskMenu_IsFlashFinished(wk->yesNoMenu)) {
-        if (AppTaskMenu_GetCursorPosition(wk->yesNoMenu) == 0) {
-            if (SaveControl_IsNewGameOverSave(GameData_GetSaveControl(wk->gameData))) {
-                GFL_MessageDataLoadStringBuffer(wk->msgData, GameSyncMenu_Text_ThereAlreadySavedGame, wk->stringBuf);
-                GameSyncMenu_PrintMessageStream(wk);
-                GameSyncMenu_ChangeState(wk, GameSyncMenu_StateWaitMessageTouch, 1293);
+static void GameSyncMenu_StateSaveAnswer(GameSyncMenuWork *work) {
+    if (AppTaskMenu_IsFlashFinished(work->yesNoMenu)) {
+        if (AppTaskMenu_GetCursorPosition(work->yesNoMenu) == 0) {
+            if (SaveControl_IsNewGameOverSave(GameData_GetSaveControl(work->gameData))) {
+                GFL_MessageDataLoadStringBuffer(work->msgData, GameSyncMenu_Text_ThereAlreadySavedGame,
+                                                work->stringBuf);
+                GameSyncMenu_PrintMessageStream(work);
+                GameSyncMenu_ChangeState(work, GameSyncMenu_StateWaitMessageTouch, 1293);
             } else {
-                GFL_MessageDataLoadStringBuffer(wk->msgData, GameSyncMenu_Text_SavingDontTurnOff, wk->stringBuf);
-                GameSyncMenu_PrintMessage(wk, 4, FALSE);
-                GameSyncMenu_StartWaitIcon(wk);
-                GameSyncMenu_ChangeState(wk, GameSyncMenu_StateStartSave, 1305);
+                GFL_MessageDataLoadStringBuffer(work->msgData, GameSyncMenu_Text_SavingDontTurnOff, work->stringBuf);
+                GameSyncMenu_PrintMessage(work, 4, FALSE);
+                GameSyncMenu_StartWaitIcon(work);
+                GameSyncMenu_ChangeState(work, GameSyncMenu_StateStartSave, 1305);
             }
         } else {
             GFL_BGSystemClearScript(5);
-            wk->result = GAME_SYNC_RESULT_NONE;
-            GameSyncMenu_ChangeState(wk, GameSyncMenu_StateShowButtons, 1311);
-            GameSyncMenu_DimSubScreen(wk, FALSE);
+            work->result = GAME_SYNC_RESULT_NONE;
+            GameSyncMenu_ChangeState(work, GameSyncMenu_StateShowButtons, 1311);
+            GameSyncMenu_DimSubScreen(work, FALSE);
         }
-        AppTaskMenu_Free(wk->yesNoMenu);
-        wk->yesNoMenu = NULL;
+        AppTaskMenu_Free(work->yesNoMenu);
+        work->yesNoMenu = NULL;
     }
 }
 
-static void GameSyncMenu_StateSaveYesNumber(GameSyncMenuWork *wk) {
-    if (GameSyncMenu_IsMessageFinished(wk)) {
-        GameSyncMenu_CreateYesNumber(wk);
-        GameSyncMenu_ChangeState(wk, GameSyncMenu_StateSaveAnswer, 1334);
+static void GameSyncMenu_StateSaveYesNumber(GameSyncMenuWork *work) {
+    if (GameSyncMenu_IsMessageFinished(work)) {
+        GameSyncMenu_CreateYesNumber(work);
+        GameSyncMenu_ChangeState(work, GameSyncMenu_StateSaveAnswer, 1334);
     }
 }
 
-static void GameSyncMenu_VBlank(TCB *task, void *work) {
+static void GameSyncMenu_VBlank(TCB *task, void *data) {
     CellActorSystem_VBlank();
 }
 
-static BOOL GameSyncMenu_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL GameSyncMenu_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     EventGameSync *event = param;
-    GameSyncMenuWork *wk;
+    GameSyncMenuWork *work;
     s32 brightness;
     u32 color;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_GAME_SYNC_MENU, 0x18000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(GameSyncMenuWork), HEAPID_GAME_SYNC_MENU);
-    MI_CpuFill8(wk, 0, sizeof(GameSyncMenuWork));
-    wk->heapId = HEAPID_GAME_SYNC_MENU;
-    wk->gameData = event->gameData;
-    wk->gsys = event->gsys;
+    work = GFL_ProcInitSubsystem(proc, sizeof(GameSyncMenuWork), HEAPID_GAME_SYNC_MENU);
+    MI_CpuFill8(work, 0, sizeof(GameSyncMenuWork));
+    work->heapId = HEAPID_GAME_SYNC_MENU;
+    work->gameData = event->gameData;
+    work->gsys = event->gsys;
     GFL_BGSystemSetDisplayLayout(1);
     if (event->fromWifiSettings) {
         brightness = 16;
@@ -888,8 +889,8 @@ static BOOL GameSyncMenu_ProcInit(GameProc *proc, u32 *state, void *param, void 
     GXS_SetMasterBrightness(brightness);
     GXS_DispOn();
     GX_DispOn();
-    GFL_BGSystemCreate(wk->heapId);
-    BmpWindow_InitAllocator(wk->heapId);
+    GFL_BGSystemCreate(work->heapId);
+    BmpWindow_InitAllocator(work->heapId);
     GFL_TextRndInitColorIndexLUT();
     GFL_BGSystemSetVRAMBanks(&sGameSyncMenuVRAMConfig);
     {
@@ -898,58 +899,58 @@ static BOOL GameSyncMenu_ProcInit(GameProc *proc, u32 *state, void *param, void 
     }
     GFL_BGSystemSetEnabledBGsA(0);
     GFL_BGSystemSetEnabledBGsB(0);
-    CellActorSystem_Create(&sGameSyncMenuCellActorSetup, &sGameSyncMenuVRAMConfig, wk->heapId);
-    wk->cellUnit = CellActorUnit_Create(40, 0, wk->heapId);
-    wk->vblankTask = GFL_VBlankTCBAdd(GameSyncMenu_VBlank, wk, 0);
-    GameSyncMenu_CreateBGs(wk);
-    GameSyncMenu_LoadGraphics(wk);
-    wk->objPalettes = GFL_HeapAllocate(wk->heapId, 0x200, FALSE, "gsync_menu.c", 1446);
-    wk->bgPalettes = GFL_HeapAllocate(wk->heapId, 0x200, FALSE, "gsync_menu.c", 1447);
-    wk->tcbMgr = GFL_TCBExManagerCreate(wk->heapId, wk->heapId, 3, 0);
-    wk->keyCursor = KeyCursor_Create(15, FALSE, TRUE, wk->heapId);
-    wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->menuResource = AppTaskMenuResource_Create(5, 9, wk->font, wk->printQueue, wk->heapId);
+    CellActorSystem_Create(&sGameSyncMenuCellActorSetup, &sGameSyncMenuVRAMConfig, work->heapId);
+    work->cellUnit = CellActorUnit_Create(40, 0, work->heapId);
+    work->vblankTask = GFL_VBlankTCBAdd(GameSyncMenu_VBlank, work, 0);
+    GameSyncMenu_CreateBGs(work);
+    GameSyncMenu_LoadGraphics(work);
+    work->objPalettes = GFL_HeapAllocate(work->heapId, 0x200, FALSE, "gsync_menu.c", 1446);
+    work->bgPalettes = GFL_HeapAllocate(work->heapId, 0x200, FALSE, "gsync_menu.c", 1447);
+    work->tcbMgr = GFL_TCBExManagerCreate(work->heapId, work->heapId, 3, 0);
+    work->keyCursor = KeyCursor_Create(15, FALSE, TRUE, work->heapId);
+    work->printQueue = PrintQueue_CreateDefault(work->heapId);
+    work->menuResource = AppTaskMenuResource_Create(5, 9, work->font, work->printQueue, work->heapId);
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0, 15, 4);
     color = WIPE_COLOR_BLACK;
     if (event->fromWifiSettings) {
         color = WIPE_COLOR_WHITE;
     }
-    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, color, 6, 1, wk->heapId);
+    GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, color, 6, 1, work->heapId);
     event->fromWifiSettings = FALSE;
     GFL_BGSystemSetEnabledBGsB(GX_PLANEMASK_ALL);
-    GameSyncMenu_ChangeState(wk, GameSyncMenu_StateShowButtons, 1471);
-    wk->param = event;
-    GFL_NetSetIconScreen(FALSE, wk->heapId);
+    GameSyncMenu_ChangeState(work, GameSyncMenu_StateShowButtons, 1471);
+    work->param = event;
+    GFL_NetSetIconScreen(FALSE, work->heapId);
     GCTX_HIDSetUsingTouch(TRUE);
     return TRUE;
 }
 
-static BOOL GameSyncMenu_ProcMain(GameProc *proc, u32 *state, void *param, void *work) {
-    GameSyncMenuWork *wk = work;
-    GameSyncMenuStateFunction func = wk->state;
+static BOOL GameSyncMenu_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
+    GameSyncMenuWork *work = data;
+    GameSyncMenuStateFunction func = work->state;
     BOOL done = TRUE;
 
     if (func != NULL) {
-        func(wk);
+        func(work);
         done = FALSE;
     }
-    if (wk->yesNoMenu != NULL) {
-        AppTaskMenu_Update(wk->yesNoMenu);
+    if (work->yesNoMenu != NULL) {
+        AppTaskMenu_Update(work->yesNoMenu);
     }
     if (GFL_NetIsInitialized()) {
-        wk->previousWifiStatus = wk->wifiStatus;
-        wk->wifiStatus = WirelessScanDwc_GetStatus(NULL);
+        work->previousWifiStatus = work->wifiStatus;
+        work->wifiStatus = WirelessScanDwc_GetStatus(NULL);
     }
-    GFL_TCBExManagerUpdate(wk->tcbMgr);
-    PrintQueue_Main(wk->printQueue);
-    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, wk->bgScroll);
-    wk->bgScroll--;
+    GFL_TCBExManagerUpdate(work->tcbMgr);
+    PrintQueue_Main(work->printQueue);
+    GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, work->bgScroll);
+    work->bgScroll--;
     CellActorSystem_Draw();
-    if (!wk->ending) {
-        GSYS_TryBootGameComm(wk->gsys);
+    if (!work->ending) {
+        GSYS_TryBootGameComm(work->gsys);
     }
-    if (GFL_WipeIsFinished() && GSYS_IsLowBatteryCGearOff(wk->gsys)) {
-        wk->result = GAME_SYNC_RESULT_NONE;
+    if (GFL_WipeIsFinished() && GSYS_IsLowBatteryCGearOff(work->gsys)) {
+        work->result = GAME_SYNC_RESULT_NONE;
         done = TRUE;
         Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
         Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
@@ -957,47 +958,47 @@ static BOOL GameSyncMenu_ProcMain(GameProc *proc, u32 *state, void *param, void 
     return done;
 }
 
-static BOOL GameSyncMenu_ProcExit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL GameSyncMenu_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     EventGameSync *event = param;
-    GameSyncMenuWork *wk = work;
+    GameSyncMenuWork *work = data;
     int i;
 
     if (!GFL_WipeIsFinished()) {
         return FALSE;
     }
     for (i = 0; i < GAME_SYNC_MENU_ACTOR_COUNT; i++) {
-        CellActor_Delete(wk->actors[i]);
+        CellActor_Delete(work->actors[i]);
     }
-    CellActorSystem_FreePltt(wk->palette);
-    CellActorSystem_FreeChars(wk->chars);
-    CellActorSystem_FreeCellAnims(wk->cellAnims);
-    GFL_TCBRemove(wk->vblankTask);
-    CellActorUnit_Delete(wk->cellUnit);
+    CellActorSystem_FreePltt(work->palette);
+    CellActorSystem_FreeChars(work->chars);
+    CellActorSystem_FreeCellAnims(work->cellAnims);
+    GFL_TCBRemove(work->vblankTask);
+    CellActorUnit_Delete(work->cellUnit);
     CellActorSystem_Delete();
-    if (wk->waitIcon != NULL) {
-        WaitIcon_Free(wk->waitIcon);
-        wk->waitIcon = NULL;
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
     }
-    if (wk->printStream != NULL) {
-        PrintStream_Delete(wk->printStream);
+    if (work->printStream != NULL) {
+        PrintStream_Delete(work->printStream);
     }
-    if (wk->yesNoMenu != NULL) {
-        AppTaskMenu_Free(wk->yesNoMenu);
-        wk->yesNoMenu = NULL;
+    if (work->yesNoMenu != NULL) {
+        AppTaskMenu_Free(work->yesNoMenu);
+        work->yesNoMenu = NULL;
     }
-    GameSyncMenu_FreeGraphics(wk);
-    event->gameSyncResult = wk->result;
-    GFL_HeapFree(wk->objPalettes);
-    GFL_HeapFree(wk->bgPalettes);
-    KeyCursor_Free(wk->keyCursor);
+    GameSyncMenu_FreeGraphics(work);
+    event->gameSyncResult = work->result;
+    GFL_HeapFree(work->objPalettes);
+    GFL_HeapFree(work->bgPalettes);
+    KeyCursor_Free(work->keyCursor);
     GFL_BGSystemReleaseBG(5);
-    PrintQueue_Clear(wk->printQueue);
-    PrintQueue_Free(wk->printQueue);
-    if (wk->msgWin != NULL) {
-        BmpWindow_Free(wk->msgWin);
+    PrintQueue_Clear(work->printQueue);
+    PrintQueue_Free(work->printQueue);
+    if (work->msgWin != NULL) {
+        BmpWindow_Free(work->msgWin);
     }
-    GFL_TCBExManagerFree(wk->tcbMgr);
-    AppTaskMenuResource_Free(wk->menuResource);
+    GFL_TCBExManagerFree(work->tcbMgr);
+    AppTaskMenuResource_Free(work->menuResource);
     BmpWindow_FreeAllocator();
     GFL_BGSystemFree();
     GFL_ProcReleaseSubsystem(proc);

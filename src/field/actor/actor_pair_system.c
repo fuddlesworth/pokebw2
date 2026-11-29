@@ -18,19 +18,19 @@
 // The follower's actor ID
 #define FOLLOWER_ACTOR_ID 0xfe
 
-static void ClearFollowNpcData(FieldFollowWk *wk);
+static void ClearFollowNpcData(FieldFollowWk *work);
 
 FieldFollowWk *InitFieldFollowWork(HeapID heapId) {
-    FieldFollowWk *wk = GFL_HeapAllocate(heapId, sizeof(FieldFollowWk), TRUE, "pair_sys.c", 39);
+    FieldFollowWk *work = GFL_HeapAllocate(heapId, sizeof(FieldFollowWk), TRUE, "pair_sys.c", 39);
 
-    wk->heapId = heapId;
-    ClearFollowNpcData(wk);
-    return wk;
+    work->heapId = heapId;
+    ClearFollowNpcData(work);
+    return work;
 }
 
-void FreeFieldFollowWork(FieldFollowWk *wk) {
-    MI_CpuFill8(wk, 0, sizeof(FieldFollowWk));
-    GFL_HeapFree(wk);
+void FreeFieldFollowWork(FieldFollowWk *work) {
+    MI_CpuFill8(work, 0, sizeof(FieldFollowWk));
+    GFL_HeapFree(work);
 }
 
 BOOL GameData_CheckPairFlag(GameData *gameData) {
@@ -39,7 +39,7 @@ BOOL GameData_CheckPairFlag(GameData *gameData) {
 
 static BOOL setupNpcFollower(GameData *gameData, u8 index, u8 isPersistent, u32 originActorId, u16 objCode, u16 scrId,
                              u16 trainerId) {
-    FieldFollowWk *wk = GetFieldFollowerCfg(gameData);
+    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     if (GameData_CheckPairFlag(gameData)) {
@@ -48,31 +48,31 @@ static BOOL setupNpcFollower(GameData *gameData, u8 index, u8 isPersistent, u32 
     if (index >= 8) {
         return FALSE;
     }
-    ClearFollowNpcData(wk);
-    wk->index = index;
-    wk->isPersistent = isPersistent;
-    wk->originActorId = originActorId;
-    wk->objCode = objCode;
-    wk->scrId = scrId;
-    wk->trainerId = trainerId;
+    ClearFollowNpcData(work);
+    work->index = index;
+    work->isPersistent = isPersistent;
+    work->originActorId = originActorId;
+    work->objCode = objCode;
+    work->scrId = scrId;
+    work->trainerId = trainerId;
     EventWork_FlagSet(eventWork, FLAG_FOLLOWER);
     *EventWork_GetWorkPtr(eventWork, WORK_FOLLOWER) = index;
     return TRUE;
 }
 
 void ShutdownFollowWork(GameData *gameData) {
-    FieldFollowWk *wk = GetFieldFollowerCfg(gameData);
+    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
 
     if (GameData_CheckPairFlag(gameData)) {
         EventWork_FlagReset(eventWork, FLAG_FOLLOWER);
         *EventWork_GetWorkPtr(eventWork, WORK_FOLLOWER) = FOLLOWER_INDEX_NONE;
-        ClearFollowNpcData(wk);
+        ClearFollowNpcData(work);
     }
 }
 
 void TryRespawnFollowActor(GameData *gameData, u32 behind) {
-    FieldFollowWk *wk = GetFieldFollowerCfg(gameData);
+    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
     EventWork *eventWork = GameData_GetEventWork(gameData);
     MMSys *mmSystem = GameData_GetMMSystem(gameData);
     FieldActor *player;
@@ -85,7 +85,7 @@ void TryRespawnFollowActor(GameData *gameData, u32 behind) {
     if (!EventWork_FlagGet(eventWork, FLAG_FOLLOWER)) {
         return;
     }
-    if (wk->isPersistent != TRUE) {
+    if (work->isPersistent != TRUE) {
         ShutdownFollowWork(gameData);
         return;
     }
@@ -99,8 +99,9 @@ void TryRespawnFollowActor(GameData *gameData, u32 behind) {
         hidden = FALSE;
         AdjusGridXZByDirection(GetInverseDirection((u16)dir), &x, &z, 1);
     }
-    actor = CreateNewActorByParam(mmSystem, x, z, dir, FOLLOWER_ACTOR_ID, wk->objCode, MOVE_CODE_FOLLOW_PLAYER, zoneId);
-    SetActorSCRID(actor, wk->scrId);
+    actor =
+        CreateNewActorByParam(mmSystem, x, z, dir, FOLLOWER_ACTOR_ID, work->objCode, MOVE_CODE_FOLLOW_PLAYER, zoneId);
+    SetActorSCRID(actor, work->scrId);
     SetActorFlag32(actor, TRUE);
     SetActorHidden(actor, hidden);
     SetActorFlag256(actor, hidden);
@@ -144,12 +145,12 @@ static u16 getFollowFlagStatus(GameData *gameData) {
 
 u16 GetNowFollowerAllyTrainerID(GameData *gameData) {
     u16 status = getFollowFlagStatus(gameData);
-    FieldFollowWk *wk = GetFieldFollowerCfg(gameData);
+    FieldFollowWk *work = GetFieldFollowerCfg(gameData);
 
     if (status == FOLLOWER_INDEX_NONE) {
         return 0;
     }
-    return wk->trainerId;
+    return work->trainerId;
 }
 
 static u8 GetFollowActorOriginActorID(GameData *gameData) {
@@ -160,13 +161,13 @@ static BOOL GetFollowWorkIsPersistent(GameData *gameData) {
     return GetFieldFollowerCfg(gameData)->isPersistent;
 }
 
-static void ClearFollowNpcData(FieldFollowWk *wk) {
-    wk->index = FOLLOWER_INDEX_NONE;
-    wk->isPersistent = FALSE;
-    wk->originActorId = 0;
-    wk->objCode = 0;
-    wk->scrId = 0;
-    wk->trainerId = 0;
+static void ClearFollowNpcData(FieldFollowWk *work) {
+    work->index = FOLLOWER_INDEX_NONE;
+    work->isPersistent = FALSE;
+    work->originActorId = 0;
+    work->objCode = 0;
+    work->scrId = 0;
+    work->trainerId = 0;
 }
 
 BOOL ScriptCommand_PairSystem_ActorPairSet(VM *vm, FieldScriptEnv *env) {

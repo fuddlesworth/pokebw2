@@ -136,10 +136,10 @@ typedef struct {
     BOOL searchDone;
 } PokedexSearchWork;
 
-void PokedexSearchMain_InitVBlank(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitVBlank(PokedexSearchWork *wk);
-void PokedexSearchMain_InitHBlank(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitHBlank(PokedexSearchWork *wk);
+void PokedexSearchMain_InitVBlank(PokedexSearchWork *work);
+void PokedexSearchMain_ExitVBlank(PokedexSearchWork *work);
+void PokedexSearchMain_InitHBlank(PokedexSearchWork *work);
+void PokedexSearchMain_ExitHBlank(PokedexSearchWork *work);
 void PokedexSearchMain_InitVRAM(void);
 const BGSystemVRAMConfig *PokedexSearchMain_GetVRAMConfig(void);
 void PokedexSearchMain_InitBG(void);
@@ -148,43 +148,43 @@ void PokedexSearchMain_ExitBG(void);
 void PokedexSearchMain_SetMainBGPriority(void);
 void PokedexSearchMain_SetListBGPriority(void);
 void PokedexSearchMain_LoadGraphics(void);
-void PokedexSearchMain_InitPaletteFade(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitPaletteFade(PokedexSearchWork *wk);
-void PokedexSearchMain_StartFade(PokedexSearchWork *wk, u8 start, u8 end);
+void PokedexSearchMain_InitPaletteFade(PokedexSearchWork *work);
+void PokedexSearchMain_ExitPaletteFade(PokedexSearchWork *work);
+void PokedexSearchMain_StartFade(PokedexSearchWork *work, u8 start, u8 end);
 void PokedexSearchMain_SetBlend(BOOL enabled);
 void PokedexSearchMain_InitWindow(void);
 void PokedexSearchMain_ExitWindow(void);
-void PokedexSearchMain_InitMessage(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitMessage(PokedexSearchWork *wk);
-void PokedexSearchMain_InitBlinkAnim(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitBlinkAnim(PokedexSearchWork *wk);
-void PokedexSearchMain_InitBGWindowFrame(PokedexSearchWork *wk);
-void PokedexSearchMain_ExitBGWindowFrame(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadMainScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadOrderScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadInitialScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadTypeScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadColorScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadShapeScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_LoadLoadingScreen(PokedexSearchWork *wk);
-void PokedexSearchMain_FreeLoadingScreen(PokedexSearchWork *wk);
+void PokedexSearchMain_InitMessage(PokedexSearchWork *work);
+void PokedexSearchMain_ExitMessage(PokedexSearchWork *work);
+void PokedexSearchMain_InitBlinkAnim(PokedexSearchWork *work);
+void PokedexSearchMain_ExitBlinkAnim(PokedexSearchWork *work);
+void PokedexSearchMain_InitBGWindowFrame(PokedexSearchWork *work);
+void PokedexSearchMain_ExitBGWindowFrame(PokedexSearchWork *work);
+void PokedexSearchMain_LoadMainScreen(PokedexSearchWork *work);
+void PokedexSearchMain_LoadOrderScreen(PokedexSearchWork *work);
+void PokedexSearchMain_LoadInitialScreen(PokedexSearchWork *work);
+void PokedexSearchMain_LoadTypeScreen(PokedexSearchWork *work);
+void PokedexSearchMain_LoadColorScreen(PokedexSearchWork *work);
+void PokedexSearchMain_LoadShapeScreen(PokedexSearchWork *work);
+void PokedexSearchMain_LoadLoadingScreen(PokedexSearchWork *work);
+void PokedexSearchMain_FreeLoadingScreen(PokedexSearchWork *work);
 // Show and hide the search's progress bar and its message
-void PokedexSearchMain_ShowLoading(PokedexSearchWork *wk);
-void PokedexSearchMain_HideLoading(PokedexSearchWork *wk);
-void PokedexSearchMain_RequestBGOn(PokedexSearchWork *wk);
+void PokedexSearchMain_ShowLoading(PokedexSearchWork *work);
+void PokedexSearchMain_HideLoading(PokedexSearchWork *work);
+void PokedexSearchMain_RequestBGOn(PokedexSearchWork *work);
 // Hides the page's BGs and clears their screens
-void PokedexSearchMain_ClearPage(PokedexSearchWork *wk);
+void PokedexSearchMain_ClearPage(PokedexSearchWork *work);
 // The touch bar and its buttons, below the screen at first, slide by speed pixels a frame
-void PokedexSearchMain_InitFramePosition(PokedexSearchWork *wk);
-void PokedexSearchMain_StartFrameMove(PokedexSearchWork *wk, s16 speed);
-BOOL PokedexSearchMain_UpdateFrameMove(PokedexSearchWork *wk);
+void PokedexSearchMain_InitFramePosition(PokedexSearchWork *work);
+void PokedexSearchMain_StartFrameMove(PokedexSearchWork *work, s16 speed);
+BOOL PokedexSearchMain_UpdateFrameMove(PokedexSearchWork *work);
 // A type from its position in the list, its position, and the message of the type at a position or of a type
-u32 PokedexSearchMain_ListPositionToType(PokedexSearchWork *wk, u32 pos);
-u32 PokedexSearchMain_TypeToListPosition(PokedexSearchWork *wk, u32 type);
-u32 PokedexSearchMain_GetListPositionTypeMessage(PokedexSearchWork *wk, u32 pos);
-u32 PokedexSearchMain_GetTypeMessage(PokedexSearchWork *wk, u32 type);
+u32 PokedexSearchMain_ListPositionToType(PokedexSearchWork *work, u32 pos);
+u32 PokedexSearchMain_TypeToListPosition(PokedexSearchWork *work, u32 type);
+u32 PokedexSearchMain_GetListPositionTypeMessage(PokedexSearchWork *work, u32 pos);
+u32 PokedexSearchMain_GetTypeMessage(PokedexSearchWork *work, u32 type);
 // The criteria's shape is its position in the list while the screen runs
-void PokedexSearchMain_ShapeToListPosition(PokedexSearchWork *wk);
-void PokedexSearchMain_ListPositionToShape(PokedexSearchWork *wk);
+void PokedexSearchMain_ShapeToListPosition(PokedexSearchWork *work);
+void PokedexSearchMain_ListPositionToShape(PokedexSearchWork *work);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_SEARCH_MAIN_H

@@ -33,20 +33,20 @@ static const BGSystemVRAMConfig sHallOfFamePCMainVramBanks = {
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K,
 };
 
-void HallOfFamePCMain_InitVBlank(HallOfFamePCWork *wk) {
-    wk->vblankTask = GFL_VBlankTCBAdd(HallOfFamePCMain_VBlank, wk, 0);
+void HallOfFamePCMain_InitVBlank(HallOfFamePCWork *work) {
+    work->vblankTask = GFL_VBlankTCBAdd(HallOfFamePCMain_VBlank, work, 0);
 }
 
-void HallOfFamePCMain_ExitVBlank(HallOfFamePCWork *wk) {
-    GFL_TCBRemove(wk->vblankTask);
+void HallOfFamePCMain_ExitVBlank(HallOfFamePCWork *work) {
+    GFL_TCBRemove(work->vblankTask);
 }
 
 static void HallOfFamePCMain_VBlank(TCB *tcb, void *data) {
-    HallOfFamePCWork *wk = data;
+    HallOfFamePCWork *work = data;
 
     GFL_BGSystemUpdate();
     CellActorSystem_VBlank();
-    PaletteFade_Transfer(wk->paletteFade);
+    PaletteFade_Transfer(work->paletteFade);
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }
 
@@ -215,32 +215,32 @@ void HallOfFamePCMain_LoadBgGraphic(void) {
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 15 * 0x20, 0x20, HEAPID_HALL_OF_FAME_PC);
 }
 
-void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *wk) {
-    wk->paletteFade = PaletteFade_Create(HEAPID_HALL_OF_FAME_PC);
-    PaletteFade_AllocBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_HALL_OF_FAME_PC);
+void HallOfFamePCMain_InitPaletteFade(HallOfFamePCWork *work) {
+    work->paletteFade = PaletteFade_Create(HEAPID_HALL_OF_FAME_PC);
+    PaletteFade_AllocBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ, 0x200, HEAPID_HALL_OF_FAME_PC);
 }
 
-void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *wk) {
-    PaletteFade_FreeBuffer(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
-    PaletteFade_Free(wk->paletteFade);
+void HallOfFamePCMain_ExitPaletteFade(HallOfFamePCWork *work) {
+    PaletteFade_FreeBuffer(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ);
+    PaletteFade_Free(work->paletteFade);
 }
 
-void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *wk) {
+void HallOfFamePCMain_BlendPokemonPalettes(HallOfFamePCWork *work) {
     u32 i;
 
     // Both sets of actors, of which one is shown
     for (i = 0; i < HALL_OF_FAME_TEAM_SIZE; i++) {
-        PaletteFade_BlendPalettes(wk->paletteFade, PALFADE_BUFFER_MAIN_OBJ,
-                                  (1 << i) | (1 << (i + HALL_OF_FAME_TEAM_SIZE)), wk->fadeNow[i], 0);
+        PaletteFade_BlendPalettes(work->paletteFade, PALFADE_BUFFER_MAIN_OBJ,
+                                  (1 << i) | (1 << (i + HALL_OF_FAME_TEAM_SIZE)), work->fadeNow[i], 0);
     }
-    PaletteFade_SetTransferAll(wk->paletteFade, TRUE);
+    PaletteFade_SetTransferAll(work->paletteFade, TRUE);
 }
 
-BOOL HallOfFamePCMain_IsPaletteFading(HallOfFamePCWork *wk) {
-    if (PaletteFade_GetActiveMask(wk->paletteFade) != 0) {
+BOOL HallOfFamePCMain_IsPaletteFading(HallOfFamePCWork *work) {
+    if (PaletteFade_GetActiveMask(work->paletteFade) != 0) {
         return TRUE;
     }
-    PaletteFade_SetTransferAll(wk->paletteFade, FALSE);
+    PaletteFade_SetTransferAll(work->paletteFade, FALSE);
     return FALSE;
 }
 
@@ -249,67 +249,67 @@ void HallOfFamePCMain_SetBlend(void) {
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ, 16, 8);
 }
 
-void HallOfFamePCMain_InitMessage(HallOfFamePCWork *wk) {
-    wk->msgData =
+void HallOfFamePCMain_InitMessage(HallOfFamePCWork *work) {
+    work->msgData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_PC, HEAPID_HALL_OF_FAME_PC);
-    wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
-    wk->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
-    wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_HALL_OF_FAME_PC);
-    wk->printQueue = PrintQueue_CreateDefault(HEAPID_HALL_OF_FAME_PC);
-    wk->expandBuf = GFL_StringBufCreate(0x400, HEAPID_HALL_OF_FAME_PC);
+    work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
+    work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
+    work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_HALL_OF_FAME_PC);
+    work->printQueue = PrintQueue_CreateDefault(HEAPID_HALL_OF_FAME_PC);
+    work->expandBuf = GFL_StringBufCreate(0x400, HEAPID_HALL_OF_FAME_PC);
 }
 
-void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *wk) {
-    GFL_StringBufFree(wk->expandBuf);
-    PrintQueue_Free(wk->printQueue);
-    GFL_WordSetSystemFree(wk->wordSet);
-    GFL_FontFree(wk->smallFont);
-    GFL_FontFree(wk->font);
-    GFL_MessageDataFree(wk->msgData);
+void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *work) {
+    GFL_StringBufFree(work->expandBuf);
+    PrintQueue_Free(work->printQueue);
+    GFL_WordSetSystemFree(work->wordSet);
+    GFL_FontFree(work->smallFont);
+    GFL_FontFree(work->font);
+    GFL_MessageDataFree(work->msgData);
 }
 
 // The buffers that the save's functions copy the Pokémon's names into
-static inline void HallOfFamePCMain_CreateTeamStrings(HallOfFamePCWork *wk) {
+static inline void HallOfFamePCMain_CreateTeamStrings(HallOfFamePCWork *work) {
     u16 i, j;
 
     for (i = 0; i < HALL_OF_FAME_TEAMS; i++) {
         for (j = 0; j < HALL_OF_FAME_TEAM_SIZE; j++) {
-            wk->teams[i].pokemon[j].nickname = GFL_StringBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
-            wk->teams[i].pokemon[j].trainerName = GFL_StringBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
+            work->teams[i].pokemon[j].nickname = GFL_StringBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
+            work->teams[i].pokemon[j].trainerName = GFL_StringBufCreate(0x20, HEAPID_HALL_OF_FAME_PC);
         }
     }
 }
 
-void HallOfFamePCMain_LoadTeams(HallOfFamePCWork *wk) {
+void HallOfFamePCMain_LoadTeams(HallOfFamePCWork *work) {
     u16 i, j;
 
-    HallOfFamePCMain_CreateTeamStrings(wk);
+    HallOfFamePCMain_CreateTeamStrings(work);
 
-    if (wk->param->mode == HALL_OF_FAME_PC_MODE_FIRST_CLEAR) {
-        HallOfFameTeam *team = GameData_GetHallOfFameTeam(wk->param->gameData);
+    if (work->param->mode == HALL_OF_FAME_PC_MODE_FIRST_CLEAR) {
+        HallOfFameTeam *team = GameData_GetHallOfFameTeam(work->param->gameData);
 
-        wk->teams[0].count = HallOfFameTeam_GetPokemonCount(team);
-        HallOfFameTeam_GetDate(team, &wk->teams[0].date);
-        for (i = 0; i < wk->teams[0].count; i++) {
-            HallOfFameTeam_GetPokemon(team, i, &wk->teams[0].pokemon[i]);
+        work->teams[0].count = HallOfFameTeam_GetPokemonCount(team);
+        HallOfFameTeam_GetDate(team, &work->teams[0].date);
+        for (i = 0; i < work->teams[0].count; i++) {
+            HallOfFameTeam_GetPokemon(team, i, &work->teams[0].pokemon[i]);
         }
-        wk->pageMax = 1;
+        work->pageMax = 1;
     } else {
-        SaveControl *save = GameData_GetSaveControl(wk->param->gameData);
+        SaveControl *save = GameData_GetSaveControl(work->param->gameData);
 
         if (SaveControl_OpenExtraBlock(save, SAVE_EXTRA_ID_HALL_OF_FAME, HEAPID_HALL_OF_FAME_PC) == 1) {
             HallOfFameSave *hallOfFame = getAddressOfExtraSaveBlk(save, SAVE_EXTRA_ID_HALL_OF_FAME, 0);
 
             if (hallOfFame != NULL) {
                 for (i = 0; i < HALL_OF_FAME_TEAMS; i++) {
-                    wk->teams[i].count = HallOfFameSave_GetPokemonCount(hallOfFame, i);
-                    wk->teams[i].number = HallOfFameSave_GetEntryNumber(hallOfFame, i);
-                    HallOfFameSave_GetDate(hallOfFame, i, &wk->teams[i].date);
-                    if (wk->teams[i].count != 0) {
-                        for (j = 0; j < wk->teams[i].count; j++) {
-                            HallOfFameSave_GetPokemon(hallOfFame, i, j, &wk->teams[i].pokemon[j]);
+                    work->teams[i].count = HallOfFameSave_GetPokemonCount(hallOfFame, i);
+                    work->teams[i].number = HallOfFameSave_GetEntryNumber(hallOfFame, i);
+                    HallOfFameSave_GetDate(hallOfFame, i, &work->teams[i].date);
+                    if (work->teams[i].count != 0) {
+                        for (j = 0; j < work->teams[i].count; j++) {
+                            HallOfFameSave_GetPokemon(hallOfFame, i, j, &work->teams[i].pokemon[j]);
                         }
-                        wk->pageMax++;
+                        work->pageMax++;
                     }
                 }
             }
@@ -318,13 +318,13 @@ void HallOfFamePCMain_LoadTeams(HallOfFamePCWork *wk) {
     }
 }
 
-void HallOfFamePCMain_FreeTeams(HallOfFamePCWork *wk) {
+void HallOfFamePCMain_FreeTeams(HallOfFamePCWork *work) {
     u16 i, j;
 
     for (i = 0; i < HALL_OF_FAME_TEAMS; i++) {
         for (j = 0; j < HALL_OF_FAME_TEAM_SIZE; j++) {
-            GFL_StringBufFree(wk->teams[i].pokemon[j].nickname);
-            GFL_StringBufFree(wk->teams[i].pokemon[j].trainerName);
+            GFL_StringBufFree(work->teams[i].pokemon[j].nickname);
+            GFL_StringBufFree(work->teams[i].pokemon[j].trainerName);
         }
     }
 }

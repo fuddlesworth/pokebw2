@@ -154,27 +154,27 @@ struct BattleRecorderCodeInputWork {
 };
 
 // br_codein_pv.c
-void BattleRecorderCodeInput_InitParam(BattleRecorderCodeInputWork *wk);
-BOOL BattleRecorderCodeInput_MainPrivate(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInput_InitButtons(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInput_InitParam(BattleRecorderCodeInputWork *work);
+BOOL BattleRecorderCodeInput_MainPrivate(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInput_InitButtons(BattleRecorderCodeInputWork *work);
 
 // br_codein_disp.c
-void BattleRecorderCodeInputDisplay_GetResources(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_Free(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_AddCodeActors(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_AddCursorActors(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_AddButtonActors(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_SetCursorVisible(BattleRecorderCodeInputWork *wk, int cursor, BOOL visible);
-void BattleRecorderCodeInputDisplay_SetCodeCursor(BattleRecorderCodeInputWork *wk, int digit);
-void BattleRecorderCodeInputDisplay_SetKeyCursor(BattleRecorderCodeInputWork *wk, int key);
-void BattleRecorderCodeInputDisplay_UpdateCursors(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_GetResources(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_Free(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_AddCodeActors(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_AddCursorActors(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_AddButtonActors(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_SetCursorVisible(BattleRecorderCodeInputWork *work, int cursor, BOOL visible);
+void BattleRecorderCodeInputDisplay_SetCodeCursor(BattleRecorderCodeInputWork *work, int digit);
+void BattleRecorderCodeInputDisplay_SetKeyCursor(BattleRecorderCodeInputWork *work, int key);
+void BattleRecorderCodeInputDisplay_UpdateCursors(BattleRecorderCodeInputWork *work);
 // The animation of a digit's actor
 int BattleRecorderCodeInputDisplay_GetCodeSequence(int state, int size);
-void BattleRecorderCodeInputDisplay_SetCodeSizes(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_SetCodeSizes(BattleRecorderCodeInputWork *work);
 // Puts the digits and bars where the focus has them, at once or by starting their movement
-void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork *wk, BOOL move);
-void BattleRecorderCodeInputDisplay_UpdateCodeRects(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_InitBmpOam(BattleRecorderCodeInputWork *wk);
-void BattleRecorderCodeInputDisplay_AddButtonTexts(BattleRecorderCodeInputWork *wk);
+void BattleRecorderCodeInputDisplay_SetCodePositions(BattleRecorderCodeInputWork *work, BOOL move);
+void BattleRecorderCodeInputDisplay_UpdateCodeRects(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_InitBmpOam(BattleRecorderCodeInputWork *work);
+void BattleRecorderCodeInputDisplay_AddButtonTexts(BattleRecorderCodeInputWork *work);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_CODE_INPUT_PRIVATE_H

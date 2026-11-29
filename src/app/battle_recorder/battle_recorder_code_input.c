@@ -20,39 +20,39 @@
 static void BattleRecorderCodeInput_VBlank(TCB *tcb, void *data);
 
 BattleRecorderCodeInputWork *BattleRecorderCodeInput_Init(const BattleRecorderCodeInputParam *param, HeapID heapId) {
-    BattleRecorderCodeInputWork *wk =
+    BattleRecorderCodeInputWork *work =
         GFL_HeapAllocate(heapId, sizeof(BattleRecorderCodeInputWork), FALSE, "br_codein.c", 56);
 
-    MI_CpuFill8(wk, 0, sizeof(BattleRecorderCodeInputWork));
-    wk->param = *param;
-    wk->heapId = heapId;
-    wk->unit = param->unit;
-    wk->font = BattleRecorderResource_GetFont(param->res);
-    wk->arc = GFL_ArcSystemCreateFileHandle(ARCID_CODEIN, wk->heapId);
-    BattleRecorderCodeInput_InitParam(wk);
-    BattleRecorderCodeInput_InitButtons(wk);
-    wk->vblankTask = GFL_VBlankTCBAdd(BattleRecorderCodeInput_VBlank, wk, 16);
-    return wk;
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderCodeInputWork));
+    work->param = *param;
+    work->heapId = heapId;
+    work->unit = param->unit;
+    work->font = BattleRecorderResource_GetFont(param->res);
+    work->arc = GFL_ArcSystemCreateFileHandle(ARCID_CODEIN, work->heapId);
+    BattleRecorderCodeInput_InitParam(work);
+    BattleRecorderCodeInput_InitButtons(work);
+    work->vblankTask = GFL_VBlankTCBAdd(BattleRecorderCodeInput_VBlank, work, 16);
+    return work;
 }
 
-void BattleRecorderCodeInput_Main(BattleRecorderCodeInputWork *wk) {
-    BattleRecorderCodeInput_MainPrivate(wk);
+void BattleRecorderCodeInput_Main(BattleRecorderCodeInputWork *work) {
+    BattleRecorderCodeInput_MainPrivate(work);
 }
 
-int BattleRecorderCodeInput_GetResult(const BattleRecorderCodeInputWork *wk) {
-    return wk->result;
+int BattleRecorderCodeInput_GetResult(const BattleRecorderCodeInputWork *work) {
+    return work->result;
 }
 
-u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *wk) {
-    return wk->number;
+u64 BattleRecorderCodeInput_GetNumber(const BattleRecorderCodeInputWork *work) {
+    return work->number;
 }
 
-void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *wk) {
-    GFL_TCBRemove(wk->vblankTask);
-    BattleRecorderCodeInputDisplay_Free(wk);
-    GFL_ArcToolFree(wk->arc);
-    GFL_BMN_Delete(wk->buttons);
-    GFL_HeapFree(wk);
+void BattleRecorderCodeInput_Exit(BattleRecorderCodeInputWork *work) {
+    GFL_TCBRemove(work->vblankTask);
+    BattleRecorderCodeInputDisplay_Free(work);
+    GFL_ArcToolFree(work->arc);
+    GFL_BMN_Delete(work->buttons);
+    GFL_HeapFree(work);
 }
 
 BattleRecorderCodeInputParam *BattleRecorderCodeInputParam_Create(u32 heapId, u32 length, CellActorUnit *unit,

@@ -173,24 +173,24 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL MonolithPower_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static void MonolithPower_CreateBGs(void);
 static void MonolithPower_ReleaseBGs(void);
-static void MonolithPower_LoadGraphics(MonolithPowerWork *mpw, MonolithWork *wk);
+static void MonolithPower_LoadGraphics(MonolithPowerWork *mpw, MonolithWork *work);
 static void MonolithPower_FreeBarChar(MonolithPowerWork *mpw);
-static void MonolithPower_CreateWindows(MonolithPowerWork *mpw, MonolithWork *wk);
+static void MonolithPower_CreateWindows(MonolithPowerWork *mpw, MonolithWork *work);
 static void MonolithPower_FreeWindows(MonolithPowerWork *mpw);
 static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWork *mpw);
-static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId);
-static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId);
-static BOOL MonolithPower_UpdateMessage(MonolithWork *wk, MonolithPowerWork *mpw);
+static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId);
+static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId);
+static BOOL MonolithPower_UpdateMessage(MonolithWork *work, MonolithPowerWork *mpw);
 static void MonolithPower_ClearMessage(MonolithPowerWork *mpw);
 static void MonolithPower_ClearUnusedRows(MonolithPowerWork *mpw);
-static void MonolithPower_CreateList(MonolithScreenParam *screen, MonolithPowerWork *mpw, MonolithWork *wk);
+static void MonolithPower_CreateList(MonolithScreenParam *screen, MonolithPowerWork *mpw, MonolithWork *work);
 static void MonolithPower_FreeList(MonolithPowerWork *mpw);
-static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk);
-static void MonolithPower_CreateRowActors(MonolithPowerWork *mpw, MonolithWork *wk);
+static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *work);
+static void MonolithPower_CreateRowActors(MonolithPowerWork *mpw, MonolithWork *work);
 static void MonolithPower_DeleteRowActors(MonolithPowerWork *mpw);
 static void MonolithPower_CreateReceiveButton(MonolithScreenParam *screen, MonolithPowerWork *mpw);
 static void MonolithPower_DeleteReceiveButton(MonolithPowerWork *mpw);
-static void MonolithPower_UpdateReceiveButton(MonolithWork *wk, MonolithPowerWork *mpw);
+static void MonolithPower_UpdateReceiveButton(MonolithWork *work, MonolithPowerWork *mpw);
 static void MonolithPower_CreateReturnButton(MonolithScreenParam *screen, MonolithPowerWork *mpw);
 static void MonolithPower_DeleteReturnButton(MonolithPowerWork *mpw);
 static void MonolithPower_UpdateReturnButton(MonolithPowerWork *mpw);
@@ -247,9 +247,9 @@ static const BGSetup sMonolithPowerBGSetups[3] = {
       GX_BG_EXTPLTT_01, 3, GX_BG_AREAOVER_XLU, FALSE },
 };
 
-static BOOL MonolithPower_Init(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithPower_Init(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithPowerWork *mpw = work;
+    MonolithPowerWork *mpw = data;
     BOOL printing;
 
     switch (*state) {
@@ -310,9 +310,9 @@ static BOOL MonolithPower_Init(GameProc *proc, u32 *state, void *param, void *wo
     return FALSE;
 }
 
-static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithPowerWork *mpw = work;
+    MonolithPowerWork *mpw = data;
     u32 pressed;
     int hit;
     BOOL yes;
@@ -562,9 +562,9 @@ static BOOL MonolithPower_Main(GameProc *proc, u32 *state, void *param, void *wo
     return FALSE;
 }
 
-static BOOL MonolithPower_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+static BOOL MonolithPower_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     MonolithScreenParam *screen = param;
-    MonolithPowerWork *mpw = work;
+    MonolithPowerWork *mpw = data;
 
     if (PrintQueue_IsEmpty(screen->work->printQueue) == FALSE) {
         return FALSE;
@@ -613,12 +613,12 @@ static void MonolithPower_ReleaseBGs(void) {
     GFL_BGSystemReleaseBG(MONOLITH_POWER_BG_LIST);
 }
 
-static void MonolithPower_LoadGraphics(MonolithPowerWork *mpw, MonolithWork *wk) {
+static void MonolithPower_LoadGraphics(MonolithPowerWork *mpw, MonolithWork *work) {
     ArcTool *menuArc;
 
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 7, MONOLITH_POWER_BG_LIST, 0, 0, TRUE, HEAPID_MONOLITH);
-    GFL_BGSystemLoadArcNCGRStatic(wk->arc, 16, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
-    loadBGScreenToVramByFileNoReserveNegAlign(wk->arc, 9, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 7, MONOLITH_POWER_BG_LIST, 0, 0, TRUE, HEAPID_MONOLITH);
+    GFL_BGSystemLoadArcNCGRStatic(work->arc, 16, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
+    loadBGScreenToVramByFileNoReserveNegAlign(work->arc, 9, MONOLITH_POWER_BG_FRAME, 0, 0, TRUE, HEAPID_MONOLITH);
     menuArc = GFL_ArcSystemCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_MONOLITH);
     mpw->barChar = GFL_BGSystemAllocChar(MONOLITH_POWER_BG_FRAME, 0x80, TRUE);
     GFL_BGSystemLoadArcNCGRStatic(menuArc, 28, MONOLITH_POWER_BG_FRAME, mpw->barChar, 0x80, FALSE, HEAPID_MONOLITH);
@@ -632,9 +632,9 @@ static void MonolithPower_FreeBarChar(MonolithPowerWork *mpw) {
     GFL_BGSystemFreeCharMemory(MONOLITH_POWER_BG_FRAME, mpw->barChar, 0x80);
 }
 
-static void MonolithPower_CreateWindows(MonolithPowerWork *mpw, MonolithWork *wk) {
+static void MonolithPower_CreateWindows(MonolithPowerWork *mpw, MonolithWork *work) {
     LoadSystemMessageBoxBGChar(MONOLITH_POWER_BG_TEXT, 1, 0, HEAPID_MONOLITH);
-    PaletteFade_LoadNCLREx(wk->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
+    PaletteFade_LoadNCLREx(work->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
                            PALFADE_BUFFER_SUB_BG, 0x20, 11 * 0x10, 0);
     mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE] =
         BmpWindow_CreateDynamic(MONOLITH_POWER_BG_TEXT, 1, 19, 30, 4, 13, TRUE);
@@ -655,39 +655,41 @@ static void MonolithPower_FreeWindows(MonolithPowerWork *mpw) {
 
 static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWork *mpw) {
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, 35);
-    MonolithWork *wk = screen->work;
+    MonolithWork *work = screen->work;
 
-    PrintWindow_PrintNoColor(&mpw->titlePrint, wk->printQueue, 24, 4, str, wk->font);
+    PrintWindow_PrintNoColor(&mpw->titlePrint, work->printQueue, 24, 4, str, work->font);
     GFL_StringBufFree(str);
 }
 
-static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId) {
+static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId) {
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mpw->messageString = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
-    mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString,
-                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mpw->messageString = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    mpw->print_stream =
+        PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString, work->font,
+                           TextSpeed_GetCurrentWait(), work->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
-static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *wk, u32 msgId) {
+static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId) {
     StrBuf *str;
 
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    str = GFL_MessageDataLoadStringBufferNew(wk->messageMonolith, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
     mpw->messageString = GFL_StringBufCreate(256, HEAPID_MONOLITH);
-    GFL_WordSetFormatStringBuffer(wk->wordSet, mpw->messageString, str);
+    GFL_WordSetFormatStringBuffer(work->wordSet, mpw->messageString, str);
     GFL_StringBufFree(str);
-    mpw->print_stream = PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString,
-                                           wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 10, HEAPID_MONOLITH, 15);
+    mpw->print_stream =
+        PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString, work->font,
+                           TextSpeed_GetCurrentWait(), work->tcbMgr, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
-static BOOL MonolithPower_UpdateMessage(MonolithWork *wk, MonolithPowerWork *mpw) {
-    BOOL done = AppPrintSystemCommon_Update(&wk->printSystem, mpw->print_stream);
+static BOOL MonolithPower_UpdateMessage(MonolithWork *work, MonolithPowerWork *mpw) {
+    BOOL done = AppPrintSystemCommon_Update(&work->printSystem, mpw->print_stream);
 
     MonolithPower_UpdateKeyCursor(mpw, TRUE);
     return done;
@@ -718,7 +720,7 @@ static void MonolithPower_ClearUnusedRows(MonolithPowerWork *mpw) {
     }
 }
 
-static void MonolithPower_CreateList(MonolithScreenParam *screen, MonolithPowerWork *mpw, MonolithWork *wk) {
+static void MonolithPower_CreateList(MonolithScreenParam *screen, MonolithPowerWork *mpw, MonolithWork *work) {
     MonolithPowerId power;
     int count = 0;
     PassPowerLevel *levels;
@@ -735,7 +737,7 @@ static void MonolithPower_CreateList(MonolithScreenParam *screen, MonolithPowerW
     mpw->listBitmaps[count] = GFL_BitmapCreate(23, 2, 0x20, HEAPID_MONOLITH);
     count++;
     for (power = 0; power < PASS_POWER_COUNT; power++) {
-        unlocked = CheckPassPowerUnlocked(wk->passPowerData, power, levels, screen->param->powerFlags);
+        unlocked = CheckPassPowerUnlocked(work->passPowerData, power, levels, screen->param->powerFlags);
         if (unlocked != PASS_POWER_LOCKED) {
             mpw->ids[count] = power;
             mpw->availability[count] = unlocked;
@@ -758,7 +760,7 @@ static void MonolithPower_FreeList(MonolithPowerWork *mpw) {
 }
 
 // Draws the names of the list into their bitmaps, at most 100 rows a frame; returns whether all are drawn
-static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk) {
+static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *work) {
     int drawn = 0;
     StrBuf *str = GFL_StringBufCreate(32, HEAPID_MONOLITH);
     int i;
@@ -766,7 +768,7 @@ static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk) {
     for (i = mpw->drawnCount; i < mpw->count; i++) {
         if (i >= 1 && i < mpw->count - 1) {
             GFL_MessageDataLoadStringBuffer(mpw->messagePowerNames, mpw->ids[i], str);
-            GFL_TextRendererDrawToBitmapEx(mpw->listBitmaps[i], 0, 0, str, wk->font,
+            GFL_TextRendererDrawToBitmapEx(mpw->listBitmaps[i], 0, 0, str, work->font,
                                            sMonolithPowerListColors[mpw->availability[i]]);
         }
         if (++drawn >= 100) {
@@ -781,14 +783,14 @@ static BOOL MonolithPower_DrawList(MonolithPowerWork *mpw, MonolithWork *wk) {
     return FALSE;
 }
 
-static void MonolithPower_CreateRowActors(MonolithPowerWork *mpw, MonolithWork *wk) {
-    BmpOamActorSetup setup = { NULL, 32, 0, wk->actorResource[1].fontPalette, 0, 10, 3, 1, CELL_ACTOR_VRAM_SUB };
+static void MonolithPower_CreateRowActors(MonolithPowerWork *mpw, MonolithWork *work) {
+    BmpOamActorSetup setup = { NULL, 32, 0, work->actorResource[1].fontPalette, 0, 10, 3, 1, CELL_ACTOR_VRAM_SUB };
     int i;
 
     for (i = 0; i < MONOLITH_POWER_ROW_COUNT; i++) {
         mpw->rowBitmaps[i] = GFL_BitmapCreate(23, 2, 0x20, HEAPID_MONOLITH);
         setup.bitmap = mpw->rowBitmaps[i];
-        mpw->rowActors[i] = BmpOam_ActorAdd(wk->bmpOam, &setup);
+        mpw->rowActors[i] = BmpOam_ActorAdd(work->bmpOam, &setup);
     }
 }
 
@@ -812,8 +814,8 @@ static void MonolithPower_DeleteReceiveButton(MonolithPowerWork *mpw) {
     MonolithTool_DeleteText(&mpw->receiveButton);
 }
 
-static void MonolithPower_UpdateReceiveButton(MonolithWork *wk, MonolithPowerWork *mpw) {
-    MonolithTool_UpdateText(wk, &mpw->receiveButton);
+static void MonolithPower_UpdateReceiveButton(MonolithWork *work, MonolithPowerWork *mpw) {
+    MonolithTool_UpdateText(work, &mpw->receiveButton);
 }
 
 static void MonolithPower_CreateReturnButton(MonolithScreenParam *screen, MonolithPowerWork *mpw) {

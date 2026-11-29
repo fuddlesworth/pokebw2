@@ -30,8 +30,8 @@ struct PokeListMenu {
     void *charsFile;
 };
 
-static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const u32 *items);
-static StrBuf *PokemonListMenu_GetItemName(PokeListWork *wk, PokeListMenu *menu, int item);
+static void PokemonListMenu_SetItems(PokeListWork *work, PokeListMenu *menu, const u32 *items);
+static StrBuf *PokemonListMenu_GetItemName(PokeListWork *work, PokeListMenu *menu, int item);
 
 // The message of each item
 static const u32 sItemNames[] = {
@@ -61,25 +61,25 @@ static const u32 sItemNames[] = {
     PartyList_Text_MoveMail,
 };
 
-PokeListMenu *PokemonListMenu_Create(PokeListWork *wk) {
-    PokeListMenu *menu = GFL_HeapAllocate(wk->heapId, sizeof(PokeListMenu), FALSE, "plist_menu.c", 99);
+PokeListMenu *PokemonListMenu_Create(PokeListWork *work) {
+    PokeListMenu *menu = GFL_HeapAllocate(work->heapId, sizeof(PokeListMenu), FALSE, "plist_menu.c", 99);
 
-    GFL_BGSystemLoadNCLRDefault(getUINarcIdx(), 31, 0, 0x20, 0x40, wk->heapId);
-    menu->charsFile = GFL_G2DIOReadBGNCGR(getUINarcIdx(), 32, FALSE, &menu->chars, wk->heapId);
+    GFL_BGSystemLoadNCLRDefault(getUINarcIdx(), 31, 0, 0x20, 0x40, work->heapId);
+    menu->charsFile = GFL_G2DIOReadBGNCGR(getUINarcIdx(), 32, FALSE, &menu->chars, work->heapId);
     return menu;
 }
 
-void PokemonListMenu_Free(PokeListWork *wk, PokeListMenu *menu) {
+void PokemonListMenu_Free(PokeListWork *work, PokeListMenu *menu) {
     GFL_HeapFree(menu->charsFile);
     GFL_HeapFree(menu);
 }
 
 // Opens the menu of the items listed, which end with PARTY_LIST_MENU_END
-void PokemonListMenu_Open(PokeListWork *wk, PokeListMenu *menu, const u32 *items) {
+void PokemonListMenu_Open(PokeListWork *work, PokeListMenu *menu, const u32 *items) {
     AppTaskMenuInit setup;
 
-    PokemonListMenu_SetItems(wk, menu, items);
-    setup.heapId = wk->heapId;
+    PokemonListMenu_SetItems(work, menu, items);
+    setup.heapId = work->heapId;
     setup.itemCount = menu->count;
     setup.items = menu->entries;
     setup.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
@@ -87,16 +87,16 @@ void PokemonListMenu_Open(PokeListWork *wk, PokeListMenu *menu, const u32 *items
     setup.y = 24;
     setup.width = 13;
     setup.height = 3;
-    GCTX_HIDSetUsingTouch(wk->touch);
-    menu->taskMenu = AppTaskMenu_Create(&setup, wk->taskMenuResource);
+    GCTX_HIDSetUsingTouch(work->touch);
+    menu->taskMenu = AppTaskMenu_Create(&setup, work->taskMenuResource);
 }
 
-void PokemonListMenu_OpenYesNumber(PokeListWork *wk, PokeListMenu *menu) {
+void PokemonListMenu_OpenYesNumber(PokeListWork *work, PokeListMenu *menu) {
     AppTaskMenuInit setup;
     u32 items[3] = { PARTY_LIST_MENU_YES, PARTY_LIST_MENU_NUMBER, PARTY_LIST_MENU_END };
 
-    PokemonListMenu_SetItems(wk, menu, items);
-    setup.heapId = wk->heapId;
+    PokemonListMenu_SetItems(work, menu, items);
+    setup.heapId = work->heapId;
     setup.itemCount = menu->count;
     setup.items = menu->entries;
     setup.positionType = APP_TASKMENU_POSITION_BOTTOM_RIGHT;
@@ -104,33 +104,33 @@ void PokemonListMenu_OpenYesNumber(PokeListWork *wk, PokeListMenu *menu) {
     setup.y = 18;
     setup.width = 8;
     setup.height = 3;
-    GCTX_HIDSetUsingTouch(wk->touch);
-    menu->taskMenu = AppTaskMenu_Create(&setup, wk->taskMenuResource);
+    GCTX_HIDSetUsingTouch(work->touch);
+    menu->taskMenu = AppTaskMenu_Create(&setup, work->taskMenuResource);
 }
 
-void PokemonListMenu_Close(PokeListWork *wk, PokeListMenu *menu) {
+void PokemonListMenu_Close(PokeListWork *work, PokeListMenu *menu) {
     u8 i;
 
     AppTaskMenu_Free(menu->taskMenu);
     for (i = 0; i < menu->count; i++) {
         GFL_StringBufFree(menu->entries[i].str);
     }
-    wk->touch = GCTX_HIDIsUsingTouch();
+    work->touch = GCTX_HIDIsUsingTouch();
 }
 
-void PokemonListMenu_Update(PokeListWork *wk, PokeListMenu *menu) {
+void PokemonListMenu_Update(PokeListWork *work, PokeListMenu *menu) {
     AppTaskMenu_Update(menu->taskMenu);
 }
 
 // The item picked, or 0x19 while the menu waits
-u32 PokemonListMenu_GetPicked(PokeListWork *wk, PokeListMenu *menu) {
+u32 PokemonListMenu_GetPicked(PokeListWork *work, PokeListMenu *menu) {
     if (AppTaskMenu_IsFlashFinished(menu->taskMenu) == FALSE) {
         return PARTY_LIST_MENU_NONE;
     }
     return menu->items[AppTaskMenu_GetCursorPosition(menu->taskMenu)];
 }
 
-static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const u32 *items) {
+static void PokemonListMenu_SetItems(PokeListWork *work, PokeListMenu *menu, const u32 *items) {
     int count;
     int i;
 
@@ -152,7 +152,7 @@ static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const
             u8 slot;
 
             for (slot = 0; slot < 4; slot++) {
-                if (PokemonList_GetHMResult(wk->pkm, slot) != 0) {
+                if (PokemonList_GetHMResult(work->pkm, slot) != 0) {
                     menu->items[menu->count] = PARTY_LIST_MENU_MOVE1 + slot;
                     menu->count++;
                 }
@@ -163,7 +163,7 @@ static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const
             u8 slot;
 
             for (slot = 0; slot < 4; slot++) {
-                if (PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + slot, NULL) != 0) {
+                if (PokemonParty_GetParam(work->pkm, PKM_PARAM_MOVE1 + slot, NULL) != 0) {
                     menu->items[menu->count] = PARTY_LIST_MENU_MOVE1 + slot;
                     menu->count++;
                 }
@@ -191,7 +191,7 @@ static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const
             menu->count++;
             break;
         case PARTY_LIST_MENU_BATTLE_ENTRY: {
-            int entry = PokemonListPlate_GetEntry(wk->plates[wk->cursorPos]);
+            int entry = PokemonListPlate_GetEntry(work->plates[work->cursorPos]);
 
             if (entry == PARTY_LIST_ENTRY_ABLE) {
                 menu->items[menu->count] = PARTY_LIST_MENU_ENTER;
@@ -241,9 +241,9 @@ static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const
         }
     }
     for (i = 0; i < menu->count; i++) {
-        menu->entries[i].str = PokemonListMenu_GetItemName(wk, menu, menu->items[i]);
+        menu->entries[i].str = PokemonListMenu_GetItemName(work, menu, menu->items[i]);
         if (menu->items[i] >= PARTY_LIST_MENU_MOVE1 && menu->items[i] <= PARTY_LIST_MENU_MOVE1 + 3 &&
-            wk->param->mode != PARTY_LIST_MODE_USE_ITEM) {
+            work->param->mode != PARTY_LIST_MODE_USE_ITEM) {
             menu->entries[i].color = 0x35e0;
         } else {
             menu->entries[i].color = 0x39e0;
@@ -252,34 +252,35 @@ static void PokemonListMenu_SetItems(PokeListWork *wk, PokeListMenu *menu, const
     }
 }
 
-static StrBuf *PokemonListMenu_GetItemName(PokeListWork *wk, PokeListMenu *menu, int item) {
+static StrBuf *PokemonListMenu_GetItemName(PokeListWork *work, PokeListMenu *menu, int item) {
     StrBuf *str;
 
     if (item >= PARTY_LIST_MENU_MOVE1 && item <= PARTY_LIST_MENU_MOVE1 + 3) {
-        u32 move = PokemonParty_GetParam(wk->pkm, PKM_PARAM_MOVE1 + item - PARTY_LIST_MENU_MOVE1, NULL);
-        MsgData *moveNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, wk->heapId);
+        u32 move = PokemonParty_GetParam(work->pkm, PKM_PARAM_MOVE1 + item - PARTY_LIST_MENU_MOVE1, NULL);
+        MsgData *moveNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, work->heapId);
 
         str = GFL_MessageDataLoadStringBufferNew(moveNames, move);
         GFL_MessageDataFree(moveNames);
     } else {
-        str = GFL_MessageDataLoadStringBufferNew(wk->msgData, sItemNames[item]);
+        str = GFL_MessageDataLoadStringBufferNew(work->msgData, sItemNames[item]);
     }
     return str;
 }
 
 // A button of a battle's selection, at a tile of the bottom bar
-AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *wk, PokeListMenu *menu, u32 msgId, u8 x, u8 y, BOOL isBack) {
+AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *work, PokeListMenu *menu, u32 msgId, u8 x, u8 y,
+                                             BOOL isBack) {
     AppTaskMenuItem item;
     AppTaskMenuWin *button;
 
-    item.str = GFL_MessageDataLoadStringBufferNew(wk->msgData, msgId);
+    item.str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
     item.color = 0x39e3;
     if (isBack == FALSE) {
         item.type = 0;
     } else {
         item.type = APP_TASKMENU_ITEM_RETURN;
     }
-    button = AppTaskMenuWindow_Create(wk->taskMenuResource, &item, x, y, 10, wk->heapId);
+    button = AppTaskMenuWindow_Create(work->taskMenuResource, &item, x, y, 10, work->heapId);
     GFL_StringBufFree(item.str);
     return button;
 }

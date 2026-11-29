@@ -81,41 +81,41 @@ typedef struct {
     s32 value;
 } WorldTradeSelectItem;
 
-static void Deposit_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat);
+static void Deposit_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
 static void Deposit_BgInit(void);
 static void Deposit_BgExit(void);
-static void Deposit_BgGraphicSet(WorldTradeWork *wk);
-static void Deposit_BmpWindowInit(WorldTradeWork *wk);
-static void Deposit_BmpWindowDelete(WorldTradeWork *wk);
-static void Deposit_SetCellActor(WorldTradeWork *wk);
-static void Deposit_DelCellActor(WorldTradeWork *wk);
-static void Deposit_InitWork(WorldTradeWork *wk);
-static void Deposit_FreeWork(WorldTradeWork *wk);
-static int Deposit_SubSequenceStart(WorldTradeWork *wk);
-static int Deposit_SubSequenceMain(WorldTradeWork *wk);
-static int Deposit_SubSequenceHeadwordSelectList(WorldTradeWork *wk);
-static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *wk);
-static int Deposit_SubSequencePokemonNameSelectList(WorldTradeWork *wk);
-static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *wk);
-static int Deposit_SubSequenceSexSelectMessage(WorldTradeWork *wk);
-static int Deposit_SubSequenceSexSelectList(WorldTradeWork *wk);
-static int Deposit_SubSequenceSexSelectWait(WorldTradeWork *wk);
-static int Deposit_SubSequenceLevelSelectMessage(WorldTradeWork *wk);
-static int Deposit_SubSequenceLevelSelectList(WorldTradeWork *wk);
-static int Deposit_SubSequenceLevelSelectWait(WorldTradeWork *wk);
-static int Deposit_SubSequenceDepositOkMessage(WorldTradeWork *wk);
-static int Deposit_SubSequenceDepositOkYesNumber(WorldTradeWork *wk);
-static int Deposit_SubSequenceDepositOkYesNoWait(WorldTradeWork *wk);
-static int Deposit_SubSequenceEnd(WorldTradeWork *wk);
-static int Deposit_SubSequenceMessageWait(WorldTradeWork *wk);
+static void Deposit_BgGraphicSet(WorldTradeWork *work);
+static void Deposit_BmpWindowInit(WorldTradeWork *work);
+static void Deposit_BmpWindowDelete(WorldTradeWork *work);
+static void Deposit_SetCellActor(WorldTradeWork *work);
+static void Deposit_DelCellActor(WorldTradeWork *work);
+static void Deposit_InitWork(WorldTradeWork *work);
+static void Deposit_FreeWork(WorldTradeWork *work);
+static int Deposit_SubSequenceStart(WorldTradeWork *work);
+static int Deposit_SubSequenceMain(WorldTradeWork *work);
+static int Deposit_SubSequenceHeadwordSelectList(WorldTradeWork *work);
+static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *work);
+static int Deposit_SubSequencePokemonNameSelectList(WorldTradeWork *work);
+static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *work);
+static int Deposit_SubSequenceSexSelectMessage(WorldTradeWork *work);
+static int Deposit_SubSequenceSexSelectList(WorldTradeWork *work);
+static int Deposit_SubSequenceSexSelectWait(WorldTradeWork *work);
+static int Deposit_SubSequenceLevelSelectMessage(WorldTradeWork *work);
+static int Deposit_SubSequenceLevelSelectList(WorldTradeWork *work);
+static int Deposit_SubSequenceLevelSelectWait(WorldTradeWork *work);
+static int Deposit_SubSequenceDepositOkMessage(WorldTradeWork *work);
+static int Deposit_SubSequenceDepositOkYesNumber(WorldTradeWork *work);
+static int Deposit_SubSequenceDepositOkYesNoWait(WorldTradeWork *work);
+static int Deposit_SubSequenceEnd(WorldTradeWork *work);
+static int Deposit_SubSequenceMessageWait(WorldTradeWork *work);
 static u16 Deposit_GetSexBaseColor(int sex);
 static u16 Deposit_GetSexColor(int sex, u16 color);
-static void Deposit_DepositPokemonDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *wk);
+static void Deposit_DepositPokemonDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *work);
 static int Deposit_PokemonNameSortListMake(ListMenuOption **menulist, MsgData *monsNameManager, MsgData *messageManager,
                                            u16 *table, u8 *sinnoh, int num, int select, PokeDexSave *dex);
 static u32 Deposit_BmpListMain(BmpMenuList *list, u16 *positionBackup);
 
-static int (*sDepositSubSequenceTable[])(WorldTradeWork *wk) = {
+static int (*sDepositSubSequenceTable[])(WorldTradeWork *work) = {
     Deposit_SubSequenceStart,
     Deposit_SubSequenceMain,
     Deposit_SubSequenceEnd,
@@ -173,70 +173,70 @@ static const WorldTradeNationHead sNationHeadTable[28] = {
     { 127, 21 }, { 130, 22 }, { 130, 23 }, { 130, 24 }, { 130, 25 }, { 130, 26 }, { 130, 0xff },
 };
 
-int WorldTrade_Deposit_Init(WorldTradeWork *wk, int seq) {
+int WorldTrade_Deposit_Init(WorldTradeWork *work, int seq) {
     WorldTradeInputHeader header;
 
-    Deposit_InitWork(wk);
+    Deposit_InitWork(work);
     Deposit_BgInit();
-    WorldTrade_SubLcdBgInit(wk, 0, 0);
-    Deposit_BgGraphicSet(wk);
-    Deposit_BmpWindowInit(wk);
-    Deposit_SetCellActor(wk);
+    WorldTrade_SubLcdBgInit(work, 0, 0);
+    Deposit_BgGraphicSet(work);
+    Deposit_BmpWindowInit(work);
+    Deposit_SetCellActor(work);
     GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, HEAPID_WORLDTRADE);
-    WorldTrade_WifiIconAdd(wk);
+    WorldTrade_WifiIconAdd(work);
 
-    WorldTrade_PokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0], 0,
-                                SEARCH_GENDER_ANY, -1, &wk->print);
-    WorldTrade_PokemonInfoPrint(wk->messageManager, wk->wordSet, &wk->infoWindow[3], wk->depositPkm, &wk->post,
-                                &wk->print);
+    WorldTrade_PokemonWantPrint(work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[0], 0,
+                                SEARCH_GENDER_ANY, -1, &work->print);
+    WorldTrade_PokemonInfoPrint(work->messageManager, work->wordSet, &work->infoWindow[3], work->depositPkm,
+                                &work->post, &work->print);
 
-    header.menuWin = wk->menuWin;
-    header.backWindow = &wk->backWindow;
-    header.cursorActor = wk->subCursorActor;
-    header.arrowActor[0] = wk->boxArrowActor[0];
-    header.arrowActor[1] = wk->boxArrowActor[1];
+    header.menuWin = work->menuWin;
+    header.backWindow = &work->backWindow;
+    header.cursorActor = work->subCursorActor;
+    header.arrowActor[0] = work->boxArrowActor[0];
+    header.arrowActor[1] = work->boxArrowActor[1];
     header.searchCursorActor = NULL;
-    header.messageManager = wk->messageManager;
-    header.monsNameManager = wk->monsNameManager;
-    header.countryNameManager = wk->countryNameManager;
-    header.dex = wk->param->pokedex;
-    header.sinnohTable = wk->dw->sinnohTable;
-    header.config = wk->param->config;
-    wk->inputWork = WorldTrade_Input_Init(&header, 2, 0);
+    header.messageManager = work->messageManager;
+    header.monsNameManager = work->monsNameManager;
+    header.countryNameManager = work->countryNameManager;
+    header.dex = work->param->pokedex;
+    header.sinnohTable = work->dw->sinnohTable;
+    header.config = work->param->config;
+    work->inputWork = WorldTrade_Input_Init(&header, 2, 0);
 
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_START;
-    wk->subLcdBgKeep = 0;
+    work->subprocessSequence = DEPOSIT_SEQUENCE_START;
+    work->subLcdBgKeep = 0;
     return WT_SEQUENCE_FADEIN;
 }
 
-int WorldTrade_Deposit_Main(WorldTradeWork *wk, int seq) {
-    return sDepositSubSequenceTable[wk->subprocessSequence](wk);
+int WorldTrade_Deposit_Main(WorldTradeWork *work, int seq) {
+    return sDepositSubSequenceTable[work->subprocessSequence](work);
 }
 
-int WorldTrade_Deposit_End(WorldTradeWork *wk, int seq) {
-    Deposit_DelCellActor(wk);
-    WorldTrade_Input_Exit(wk->inputWork);
-    Deposit_FreeWork(wk);
-    Deposit_BmpWindowDelete(wk);
+int WorldTrade_Deposit_End(WorldTradeWork *work, int seq) {
+    Deposit_DelCellActor(work);
+    WorldTrade_Input_Exit(work->inputWork);
+    Deposit_FreeWork(work);
+    Deposit_BmpWindowDelete(work);
     Deposit_BgExit();
-    WorldTrade_SubLcdBgExit(wk);
-    CellActor_SetVisible(wk->promptDsActor, FALSE);
-    WorldTrade_SubProcessUpdate(wk);
+    WorldTrade_SubLcdBgExit(work);
+    CellActor_SetVisible(work->promptDsActor, FALSE);
+    WorldTrade_SubProcessUpdate(work);
     return WT_SEQUENCE_INIT;
 }
 
-static void Deposit_SubSequenceMessagePrint(WorldTradeWork *wk, int messageNumber, int wait, int flag, u16 dat) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(wk->messageManager, messageNumber);
+static void Deposit_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
     BmpWin *win;
 
-    GFL_WordSetFormatStringBuffer(wk->wordSet, wk->talkString, str);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 15);
-    win = wk->msgWin;
+    GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
+    win = work->msgWin;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-    BmpWindow_DrawFrame(wk->msgWin, 0, 1, 14);
-    WorldTrade_Print(wk->msgWin, 0, wk->talkString, 0, 0, &wk->print);
+    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
+    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
     GFL_StringBufFree(str);
 }
 
@@ -332,7 +332,7 @@ static void Deposit_BgExit(void) {
     GFL_BGSystemReleaseBG(3);
 }
 
-static void Deposit_BgGraphicSet(WorldTradeWork *wk) {
+static void Deposit_BgGraphicSet(WorldTradeWork *work) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_WORLDTRADE, HEAPID_WORLDTRADE);
 
     GFL_BGSystemLoadNCLRDefault(ARCID_WORLDTRADE, 0, 0, 0, 0x40, HEAPID_WORLDTRADE);
@@ -342,124 +342,127 @@ static void Deposit_BgGraphicSet(WorldTradeWork *wk) {
     GFL_BGSystemLoadNCGRStatic(ARCID_WORLDTRADE, 9, 1, 0, 0, TRUE, HEAPID_WORLDTRADE);
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_WORLDTRADE, 20, 1, 0, 0x600, TRUE, HEAPID_WORLDTRADE);
     GFL_BGSystemLoadArcNCGRStatic(arc, 12, 2, 0, 0, TRUE, HEAPID_WORLDTRADE);
-    WorldTrade_SubLcdWindowGraphicSet(wk);
+    WorldTrade_SubLcdWindowGraphicSet(work);
     GFL_ArcToolFree(arc);
 }
 
-static void Deposit_BmpWindowInit(WorldTradeWork *wk) {
+static void Deposit_BmpWindowInit(WorldTradeWork *work) {
     BmpWin *win;
     int i;
 
-    wk->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(wk->msgWin), 0);
-    win = wk->msgWin;
+    work->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 0);
+    win = work->msgWin;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
     for (i = 0; i < 6; i++) {
-        wk->infoWindow[i] = BmpWindow_CreateDynamic(3, sInfoBmpTable[i][0], sInfoBmpTable[i][1], 12, 2, 13, TRUE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(wk->infoWindow[i]), 0);
-        win = wk->infoWindow[i];
+        work->infoWindow[i] = BmpWindow_CreateDynamic(3, sInfoBmpTable[i][0], sInfoBmpTable[i][1], 12, 2, 13, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->infoWindow[i]), 0);
+        win = work->infoWindow[i];
         BmpWindow_FlushChar(win);
         BmpWindow_FlushMap(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
     }
-    WorldTrade_SubLcdExplainPut(wk, 3);
+    WorldTrade_SubLcdExplainPut(work, 3);
 }
 
-static void Deposit_BmpWindowDelete(WorldTradeWork *wk) {
+static void Deposit_BmpWindowDelete(WorldTradeWork *work) {
     int i;
 
-    WorldTrade_PrintClear(&wk->print);
-    BmpWindow_Free(wk->explainWindow);
+    WorldTrade_PrintClear(&work->print);
+    BmpWindow_Free(work->explainWindow);
     for (i = 0; i < 6; i++) {
-        BmpWindow_Free(wk->infoWindow[i]);
+        BmpWindow_Free(work->infoWindow[i]);
     }
-    BmpWindow_Free(wk->msgWin);
+    BmpWindow_Free(work->msgWin);
 }
 
-static void Deposit_SetCellActor(WorldTradeWork *wk) {
+static void Deposit_SetCellActor(WorldTradeWork *work) {
     CellActorSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     setup.x = 160;
     setup.y = 32;
-    wk->subCursorActor = CellActor_Create(
-        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    CellActor_SetSequence(wk->subCursorActor, 12);
-    CellActor_SetAutoAnim(wk->subCursorActor, TRUE);
-    CellActor_StopAnim(wk->subCursorActor);
-    CellActor_SetVisible(wk->subCursorActor, FALSE);
+    work->subCursorActor = CellActor_Create(
+        work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CHAR],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN2][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
+        HEAPID_WORLDTRADE);
+    CellActor_SetSequence(work->subCursorActor, 12);
+    CellActor_SetAutoAnim(work->subCursorActor, TRUE);
+    CellActor_StopAnim(work->subCursorActor);
+    CellActor_SetVisible(work->subCursorActor, FALSE);
 
     setup.x = 228;
     setup.y = 117;
-    wk->boxArrowActor[0] = CellActor_Create(
-        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    CellActor_SetSequence(wk->boxArrowActor[0], 38);
-    CellActor_SetVisible(wk->boxArrowActor[0], FALSE);
+    work->boxArrowActor[0] = CellActor_Create(
+        work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
+        HEAPID_WORLDTRADE);
+    CellActor_SetSequence(work->boxArrowActor[0], 38);
+    CellActor_SetVisible(work->boxArrowActor[0], FALSE);
 
     setup.x = 140;
-    wk->boxArrowActor[1] = CellActor_Create(
-        wk->cellActorUnit, wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
-        wk->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0, HEAPID_WORLDTRADE);
-    CellActor_SetSequence(wk->boxArrowActor[1], 39);
-    CellActor_SetVisible(wk->boxArrowActor[1], FALSE);
+    work->boxArrowActor[1] = CellActor_Create(
+        work->cellActorUnit, work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CHAR],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_PLTT],
+        work->cellActorResource[WT_CELL_ACTOR_RESOURCE_MAIN][WT_CELL_ACTOR_RESOURCE_CELL], &setup, 0,
+        HEAPID_WORLDTRADE);
+    CellActor_SetSequence(work->boxArrowActor[1], 39);
+    CellActor_SetVisible(work->boxArrowActor[1], FALSE);
 }
 
-static void Deposit_DelCellActor(WorldTradeWork *wk) {
-    CellActor_Delete(wk->subCursorActor);
-    CellActor_Delete(wk->boxArrowActor[0]);
-    CellActor_Delete(wk->boxArrowActor[1]);
+static void Deposit_DelCellActor(WorldTradeWork *work) {
+    CellActor_Delete(work->subCursorActor);
+    CellActor_Delete(work->boxArrowActor[0]);
+    CellActor_Delete(work->boxArrowActor[1]);
 }
 
-static void Deposit_InitWork(WorldTradeWork *wk) {
-    wk->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
-    wk->dw = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WorldTradeDepositWork), FALSE, "worldtrade_deposit.c", 692);
-    MIi_CpuClearFast(0, wk->dw, sizeof(WorldTradeDepositWork));
-    wk->dw->nameSortTable = WorldTrade_PokedexSortDataGet(HEAPID_WORLDTRADE, 0, &wk->dw->nameSortNumber);
-    wk->dw->sinnohTable = WorldTrade_SinnohPokedexDataGet(HEAPID_WORLDTRADE);
-    WorldTrade_SelectListPositionInit(&wk->selectListPosition);
+static void Deposit_InitWork(WorldTradeWork *work) {
+    work->talkString = GFL_StringBufCreate(180, HEAPID_WORLDTRADE);
+    work->dw = GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WorldTradeDepositWork), FALSE, "worldtrade_deposit.c", 692);
+    MIi_CpuClearFast(0, work->dw, sizeof(WorldTradeDepositWork));
+    work->dw->nameSortTable = WorldTrade_PokedexSortDataGet(HEAPID_WORLDTRADE, 0, &work->dw->nameSortNumber);
+    work->dw->sinnohTable = WorldTrade_SinnohPokedexDataGet(HEAPID_WORLDTRADE);
+    WorldTrade_SelectListPositionInit(&work->selectListPosition);
 }
 
-static void Deposit_FreeWork(WorldTradeWork *wk) {
-    GFL_HeapFree(wk->dw->sinnohTable);
-    GFL_HeapFree(wk->dw->nameSortTable);
-    GFL_HeapFree(wk->dw);
-    GFL_StringBufFree(wk->talkString);
+static void Deposit_FreeWork(WorldTradeWork *work) {
+    GFL_HeapFree(work->dw->sinnohTable);
+    GFL_HeapFree(work->dw->nameSortTable);
+    GFL_HeapFree(work->dw);
+    GFL_StringBufFree(work->talkString);
 }
 
-static int Deposit_SubSequenceStart(WorldTradeWork *wk) {
+static int Deposit_SubSequenceStart(WorldTradeWork *work) {
     if (GFL_WipeIsFinished()) {
-        Deposit_SubSequenceMessagePrint(wk, 9, 1, 0, 0xf0f);
-        WorldTrade_SetNextSequence(wk, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_MAIN);
+        Deposit_SubSequenceMessagePrint(work, 9, 1, 0, 0xf0f);
+        WorldTrade_SetNextSequence(work, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_MAIN);
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceMain(WorldTradeWork *wk) {
+static int Deposit_SubSequenceMain(WorldTradeWork *work) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_END;
+        WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_END;
     }
     // Overrides the end, so B only changes the screen that comes after the input
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_HEADWORD_SELECT_LIST;
+    work->subprocessSequence = DEPOSIT_SEQUENCE_HEADWORD_SELECT_LIST;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceHeadwordSelectList(WorldTradeWork *wk) {
-    WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_POKEMON_NAME);
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_WAIT;
+static int Deposit_SubSequenceHeadwordSelectList(WorldTradeWork *work) {
+    WorldTrade_Input_Start(work->inputWork, INPUT_MODE_POKEMON_NAME);
+    work->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *wk) {
-    switch (Deposit_BmpListMain(wk->bmpListWork, &wk->listpos)) {
+static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *work) {
+    switch (Deposit_BmpListMain(work->bmpListWork, &work->listpos)) {
     case 0:
         break;
     case 1:
@@ -472,31 +475,31 @@ static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *wk) {
     case 8:
     case 9:
     case 10:
-        BmpMenuList_Free(wk->bmpListWork, &wk->dw->headwordListPosition, &wk->dw->headwordPosition);
-        ListMenuCore_FreeOptionList(wk->menuList);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_LIST;
+        BmpMenuList_Free(work->bmpListWork, &work->dw->headwordListPosition, &work->dw->headwordPosition);
+        ListMenuCore_FreeOptionList(work->menuList);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_LIST;
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         break;
     case BMPMENULIST_CANCEL:
-        BmpMenuList_Free(wk->bmpListWork, &wk->dw->headwordListPosition, &wk->dw->headwordPosition);
-        ListMenuCore_FreeOptionList(wk->menuList);
-        WorldTrade_ClearWindow(wk->menuWin[0], WT_WINDOW_TRANSFER_NOW);
-        BmpWindow_ClearFrame(wk->msgWin, 0);
-        BmpWindow_Free(wk->menuWin[0]);
-        BmpWindow_Free(wk->menuWin[1]);
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_END;
+        BmpMenuList_Free(work->bmpListWork, &work->dw->headwordListPosition, &work->dw->headwordPosition);
+        ListMenuCore_FreeOptionList(work->menuList);
+        WorldTrade_ClearWindow(work->menuWin[0], WT_WINDOW_TRANSFER_NOW);
+        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_Free(work->menuWin[0]);
+        BmpWindow_Free(work->menuWin[1]);
+        WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_END;
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         break;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequencePokemonNameSelectList(WorldTradeWork *wk) {
-    wk->bmpListWork = WorldTrade_PokemonNameListMake(wk, &wk->menuList, wk->menuWin[1], wk->messageManager,
-                                                     wk->monsNameManager, wk->dw, wk->param->pokedex);
-    wk->listpos = WT_LISTPOS_NONE;
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_WAIT;
+static int Deposit_SubSequencePokemonNameSelectList(WorldTradeWork *work) {
+    work->bmpListWork = WorldTrade_PokemonNameListMake(work, &work->menuList, work->menuWin[1], work->messageManager,
+                                                       work->monsNameManager, work->dw, work->param->pokedex);
+    work->listpos = WT_LISTPOS_NONE;
+    work->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
@@ -515,162 +518,163 @@ BOOL WorldTrade_SexSelectionCheck(Dpw_Tr_PokemonSearchData *dtps, int sexSelecti
     return FALSE;
 }
 
-static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *wk) {
-    u32 ret = WorldTrade_Input_Main(wk->inputWork);
+static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *work) {
+    u32 ret = WorldTrade_Input_Main(work->inputWork);
     int gender;
     PersonalData *personal;
     int sexSelection;
 
     switch (ret) {
     case BMPMENULIST_CANCEL:
-        BmpWindow_ClearFrame(wk->msgWin, 0);
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_END;
-        WorldTrade_SelectNameListBackup(&wk->selectListPosition,
-                                        wk->dw->headwordListPosition + wk->dw->headwordPosition,
-                                        wk->dw->nameListPosition, wk->dw->namePosition);
+        BmpWindow_ClearFrame(work->msgWin, 0);
+        WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_END;
+        WorldTrade_SelectNameListBackup(&work->selectListPosition,
+                                        work->dw->headwordListPosition + work->dw->headwordPosition,
+                                        work->dw->nameListPosition, work->dw->namePosition);
         break;
     case BMPMENULIST_NULL:
         break;
     default:
-        wk->want.characterNo = ret;
+        work->want.characterNo = ret;
         personal = PML_PersonalLoad(ret, 0, HEAPID_WORLDTRADE);
         sexSelection = PML_PersonalGetParam(personal, PERSONAL_SEX_RATIO);
         PML_PersonalFree(personal);
-        wk->dw->sexSelection = sexSelection;
-        if (WorldTrade_SexSelectionCheck(&wk->want, wk->dw->sexSelection)) {
-            wk->subprocessSequence = DEPOSIT_SEQUENCE_LEVEL_SELECT_MES;
-            gender = wk->want.gender;
+        work->dw->sexSelection = sexSelection;
+        if (WorldTrade_SexSelectionCheck(&work->want, work->dw->sexSelection)) {
+            work->subprocessSequence = DEPOSIT_SEQUENCE_LEVEL_SELECT_MES;
+            gender = work->want.gender;
         } else {
-            wk->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_MES;
+            work->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_MES;
             gender = SEARCH_GENDER_ANY;
         }
-        WorldTrade_PokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0],
-                                    wk->want.characterNo, gender, -1, &wk->print);
-        WorldTrade_SelectNameListBackup(&wk->selectListPosition,
-                                        wk->dw->headwordListPosition + wk->dw->headwordPosition,
-                                        wk->dw->nameListPosition, wk->dw->namePosition);
+        WorldTrade_PokemonWantPrint(work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[0],
+                                    work->want.characterNo, gender, -1, &work->print);
+        WorldTrade_SelectNameListBackup(&work->selectListPosition,
+                                        work->dw->headwordListPosition + work->dw->headwordPosition,
+                                        work->dw->nameListPosition, work->dw->namePosition);
         break;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceSexSelectMessage(WorldTradeWork *wk) {
-    Deposit_SubSequenceMessagePrint(wk, 10, 1, 0, 0xf0f);
-    WorldTrade_SetNextSequence(wk, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_SEX_SELECT_LIST);
+static int Deposit_SubSequenceSexSelectMessage(WorldTradeWork *work) {
+    Deposit_SubSequenceMessagePrint(work, 10, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(work, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_SEX_SELECT_LIST);
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceSexSelectList(WorldTradeWork *wk) {
-    wk->listpos = WT_LISTPOS_NONE;
-    WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_SEX);
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_WAIT;
+static int Deposit_SubSequenceSexSelectList(WorldTradeWork *work) {
+    work->listpos = WT_LISTPOS_NONE;
+    WorldTrade_Input_Start(work->inputWork, INPUT_MODE_SEX);
+    work->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceSexSelectWait(WorldTradeWork *wk) {
-    u32 ret = WorldTrade_Input_Main(wk->inputWork);
+static int Deposit_SubSequenceSexSelectWait(WorldTradeWork *work) {
+    u32 ret = WorldTrade_Input_Main(work->inputWork);
 
     switch (ret) {
     case BMPMENULIST_CANCEL:
-        BmpWindow_ClearFrame(wk->msgWin, 0);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_START;
+        BmpWindow_ClearFrame(work->msgWin, 0);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_START;
         break;
     case WT_INPUT_SEX_MALE:
     case WT_INPUT_SEX_FEMALE:
     case WT_INPUT_SEX_ANY:
-        wk->want.gender = ret + 1;
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_LEVEL_SELECT_MES;
-        WorldTrade_PokemonWantPrint(wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0],
-                                    wk->want.characterNo, wk->want.gender, -1, &wk->print);
+        work->want.gender = ret + 1;
+        work->subprocessSequence = DEPOSIT_SEQUENCE_LEVEL_SELECT_MES;
+        WorldTrade_PokemonWantPrint(work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[0],
+                                    work->want.characterNo, work->want.gender, -1, &work->print);
         break;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceLevelSelectMessage(WorldTradeWork *wk) {
-    Deposit_SubSequenceMessagePrint(wk, 11, 1, 0, 0xf0f);
-    WorldTrade_SetNextSequence(wk, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_LEVEL_SELECT_LIST);
+static int Deposit_SubSequenceLevelSelectMessage(WorldTradeWork *work) {
+    Deposit_SubSequenceMessagePrint(work, 11, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(work, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_LEVEL_SELECT_LIST);
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceLevelSelectList(WorldTradeWork *wk) {
-    WorldTrade_Input_Start(wk->inputWork, INPUT_MODE_LEVEL);
-    wk->listpos = WT_LISTPOS_NONE;
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_LEVEL_SELECT_WAIT;
+static int Deposit_SubSequenceLevelSelectList(WorldTradeWork *work) {
+    WorldTrade_Input_Start(work->inputWork, INPUT_MODE_LEVEL);
+    work->listpos = WT_LISTPOS_NONE;
+    work->subprocessSequence = DEPOSIT_SEQUENCE_LEVEL_SELECT_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceLevelSelectWait(WorldTradeWork *wk) {
-    u32 ret = WorldTrade_Input_Main(wk->inputWork);
+static int Deposit_SubSequenceLevelSelectWait(WorldTradeWork *work) {
+    u32 ret = WorldTrade_Input_Main(work->inputWork);
 
     switch (ret) {
     case LEVEL_SELECT_NUMBER:
     case BMPMENULIST_CANCEL:
-        BmpWindow_ClearFrame(wk->msgWin, 0);
-        if (WorldTrade_SexSelectionCheck(&wk->want, wk->dw->sexSelection)) {
-            wk->subprocessSequence = DEPOSIT_SEQUENCE_START;
+        BmpWindow_ClearFrame(work->msgWin, 0);
+        if (WorldTrade_SexSelectionCheck(&work->want, work->dw->sexSelection)) {
+            work->subprocessSequence = DEPOSIT_SEQUENCE_START;
         } else {
-            wk->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_MES;
+            work->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_MES;
         }
         break;
     case BMPMENULIST_NULL:
         break;
     default:
-        WorldTrade_LevelMinMaxSet(&wk->want, ret, LEVEL_PRINT_TABLE_DEPOSIT);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_DEPOSITOK_MESSAGE;
+        WorldTrade_LevelMinMaxSet(&work->want, ret, LEVEL_PRINT_TABLE_DEPOSIT);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_DEPOSITOK_MESSAGE;
         WorldTrade_PokemonWantPrint(
-            wk->messageManager, wk->monsNameManager, wk->wordSet, &wk->infoWindow[0], wk->want.characterNo,
-            wk->want.gender, WorldTrade_LevelTermGet(wk->want.level_min, wk->want.level_max, LEVEL_PRINT_TABLE_DEPOSIT),
-            &wk->print);
+            work->messageManager, work->monsNameManager, work->wordSet, &work->infoWindow[0], work->want.characterNo,
+            work->want.gender,
+            WorldTrade_LevelTermGet(work->want.level_min, work->want.level_max, LEVEL_PRINT_TABLE_DEPOSIT),
+            &work->print);
         break;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceDepositOkMessage(WorldTradeWork *wk) {
-    Deposit_SubSequenceMessagePrint(wk, 23, 1, 0, 0xf0f);
-    WorldTrade_SetNextSequence(wk, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_DEPOSIT_YESNO);
+static int Deposit_SubSequenceDepositOkMessage(WorldTradeWork *work) {
+    Deposit_SubSequenceMessagePrint(work, 23, 1, 0, 0xf0f);
+    WorldTrade_SetNextSequence(work, DEPOSIT_SEQUENCE_MES_WAIT, DEPOSIT_SEQUENCE_DEPOSIT_YESNO);
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceDepositOkYesNumber(WorldTradeWork *wk) {
-    WorldTrade_TouchWindowYesNoMake(wk, 20, 0x126, 3, FALSE);
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_DEPOSIT_YESNO_WAIT;
+static int Deposit_SubSequenceDepositOkYesNumber(WorldTradeWork *work) {
+    WorldTrade_TouchWindowYesNoMake(work, 20, 0x126, 3, FALSE);
+    work->subprocessSequence = DEPOSIT_SEQUENCE_DEPOSIT_YESNO_WAIT;
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceDepositOkYesNoWait(WorldTradeWork *wk) {
-    u32 ret = WorldTrade_TouchSwMain(wk);
+static int Deposit_SubSequenceDepositOkYesNoWait(WorldTradeWork *work) {
+    u32 ret = WorldTrade_TouchSwMain(work);
 
     if (ret == WT_YESNO_YES) {
-        WorldTrade_TouchWindowYesNoDel(wk);
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_UPLOAD, WT_MODE_UPLOAD);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_END;
-        wk->subOutFlag = 1;
-        Deposit_DepositPokemonDataMake(&wk->uploadPokemonData, wk);
+        WorldTrade_TouchWindowYesNoDel(work);
+        WorldTrade_SubProcessChange(work, WORLDTRADE_UPLOAD, WT_MODE_UPLOAD);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_END;
+        work->subOutFlag = 1;
+        Deposit_DepositPokemonDataMake(&work->uploadPokemonData, work);
     } else if (ret == WT_YESNO_NUMBER) {
-        WorldTrade_TouchWindowYesNoDel(wk);
-        WorldTrade_SubProcessChange(wk, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
-        wk->subprocessSequence = DEPOSIT_SEQUENCE_END;
+        WorldTrade_TouchWindowYesNoDel(work);
+        WorldTrade_SubProcessChange(work, WORLDTRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        work->subprocessSequence = DEPOSIT_SEQUENCE_END;
     }
     return WT_SEQUENCE_MAIN;
 }
 
-static int Deposit_SubSequenceEnd(WorldTradeWork *wk) {
-    if (wk->subNextProcess == WORLDTRADE_ENTER) {
+static int Deposit_SubSequenceEnd(WorldTradeWork *work) {
+    if (work->subNextProcess == WORLDTRADE_ENTER) {
         GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
-        wk->subOutFlag = 1;
+        work->subOutFlag = 1;
     } else {
         GFL_WipeSet(WIPE_MODE_MAIN, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, HEAPID_WORLDTRADE);
     }
-    wk->subprocessSequence = DEPOSIT_SEQUENCE_START;
+    work->subprocessSequence = DEPOSIT_SEQUENCE_START;
     return WT_SEQUENCE_FADEOUT;
 }
 
-static int Deposit_SubSequenceMessageWait(WorldTradeWork *wk) {
-    if (!WorldTrade_PrintIsBusy(&wk->print)) {
-        wk->subprocessSequence = wk->subprocessNextSequence;
+static int Deposit_SubSequenceMessageWait(WorldTradeWork *work) {
+    if (!WorldTrade_PrintIsBusy(&work->print)) {
+        work->subprocessSequence = work->subprocessNextSequence;
     }
     return WT_SEQUENCE_MAIN;
 }
@@ -935,45 +939,45 @@ u8 *WorldTrade_SinnohPokedexDataGet(int heapId) {
     return table;
 }
 
-void WorldTrade_PostPokemonBaseDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *wk) {
+void WorldTrade_PostPokemonBaseDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *work) {
     // Shaymin and Kyurem go to the server in their base forms
-    if (WorldTrade_GetPPorPPP(wk->boxTrayNumber)) {
-        u32 species = PML_PkmGetParam(wk->depositPkm, PKM_PARAM_SPECIES, NULL);
+    if (WorldTrade_GetPPorPPP(work->boxTrayNumber)) {
+        u32 species = PML_PkmGetParam(work->depositPkm, PKM_PARAM_SPECIES, NULL);
 
         if (species == SPECIES_SHAYMIN || species == SPECIES_KYUREM) {
-            PokemonParty_ChangeForme((PartyPkm *)wk->depositPkm, 0);
+            PokemonParty_ChangeForme((PartyPkm *)work->depositPkm, 0);
         }
-        MIi_CpuCopyFast(wk->depositPkm, dtd, PokemonParty_GetPkmRawSize());
+        MIi_CpuCopyFast(work->depositPkm, dtd, PokemonParty_GetPkmRawSize());
     } else {
-        u32 species = PML_PkmGetParam(wk->depositPkm, PKM_PARAM_SPECIES, NULL);
+        u32 species = PML_PkmGetParam(work->depositPkm, PKM_PARAM_SPECIES, NULL);
 
         if (species == SPECIES_SHAYMIN || species == SPECIES_KYUREM) {
-            PML_PkmChangeForme(wk->depositPkm, 0);
+            PML_PkmChangeForme(work->depositPkm, 0);
         }
-        WorldTrade_BoxPkmToPartyPkm(wk->depositPkm, (PartyPkm *)dtd);
+        WorldTrade_BoxPkmToPartyPkm(work->depositPkm, (PartyPkm *)dtd);
     }
 
-    wcharsncpy(GetPlayerName(wk->param->mystatus), dtd->name, 8);
-    dtd->trainerID = getIDAsUInt(wk->param->mystatus);
-    dtd->countryCode = UnityTowerVisitor_GetCountry(wk->param->mystatus);
-    dtd->localCode = UnityTowerVisitor_GetProvince(wk->param->mystatus);
-    dtd->trainerType = PlayerInfo_GetUnionView(wk->param->mystatus);
-    dtd->gender = getTrainerGender(wk->param->mystatus);
+    wcharsncpy(GetPlayerName(work->param->mystatus), dtd->name, 8);
+    dtd->trainerID = getIDAsUInt(work->param->mystatus);
+    dtd->countryCode = UnityTowerVisitor_GetCountry(work->param->mystatus);
+    dtd->localCode = UnityTowerVisitor_GetProvince(work->param->mystatus);
+    dtd->trainerType = PlayerInfo_GetUnionView(work->param->mystatus);
+    dtd->gender = getTrainerGender(work->param->mystatus);
 #ifdef BLACK2
     dtd->versionCode = VERSION_BLACK2;
 #else
     dtd->versionCode = VERSION_WHITE2;
 #endif
     dtd->langCode = 2;
-    dtd->hobby = getPlayerSurveys(wk->param->wifihistory);
-    dtd->countryCount = UnityTower_GetCountryCount(wk->param->wifihistory);
-    dtd->ratingLevel = UnityTower_GetRatingLevel(wk->param->wifihistory);
+    dtd->hobby = getPlayerSurveys(work->param->wifihistory);
+    dtd->countryCount = UnityTower_GetCountryCount(work->param->wifihistory);
+    dtd->ratingLevel = UnityTower_GetRatingLevel(work->param->wifihistory);
 }
 
-static void Deposit_DepositPokemonDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *wk) {
-    WorldTrade_PostPokemonBaseDataMake(dtd, wk);
-    dtd->postSimple = wk->post;
-    dtd->wantSimple = wk->want;
+static void Deposit_DepositPokemonDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *work) {
+    WorldTrade_PostPokemonBaseDataMake(dtd, work);
+    dtd->postSimple = work->post;
+    dtd->wantSimple = work->want;
 }
 
 static int Deposit_PokemonNameSortListMake(ListMenuOption **menulist, MsgData *monsNameManager, MsgData *messageManager,
@@ -999,7 +1003,7 @@ static int Deposit_PokemonNameSortListMake(ListMenuOption **menulist, MsgData *m
     return count + 1;
 }
 
-BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *wk, ListMenuOption **menulist, BmpWin *win,
+BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption **menulist, BmpWin *win,
                                             MsgData *messageManager, MsgData *monsNameManager,
                                             WorldTradeDepositWork *dw, PokeDexSave *dex) {
     BmpMenuListHeader header;
@@ -1014,8 +1018,8 @@ BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *wk, ListMenuOption *
     header.count = num;
     header.options = *menulist;
     BmpWindow_DrawFrame(win, 0, 31, 11);
-    return BmpMenuList_Create(&header, wk->selectListPosition.nameList[head], wk->selectListPosition.namePosition[head],
-                              HEAPID_WORLDTRADE);
+    return BmpMenuList_Create(&header, work->selectListPosition.nameList[head],
+                              work->selectListPosition.namePosition[head], HEAPID_WORLDTRADE);
 }
 
 int WorldTrade_LevelListAdd(ListMenuOption **menulist, MsgData *messageManager, int tableSelect) {
@@ -1079,11 +1083,11 @@ int WorldTrade_LevelTermGet(int min, int max, int tableSelect) {
     return 0;
 }
 
-void WorldTrade_CountryCodeSet(WorldTradeWork *wk, int countryCode) {
+void WorldTrade_CountryCodeSet(WorldTradeWork *work, int countryCode) {
     if (countryCode == 0) {
-        wk->countryCode = 0;
+        work->countryCode = 0;
     } else if (countryCode - 1 < WorldTrade_CountryListNumber) {
-        wk->countryCode = sCountryListTable[countryCode - 1];
+        work->countryCode = sCountryListTable[countryCode - 1];
     }
 }
 

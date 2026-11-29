@@ -8,7 +8,7 @@
 // The Hall of Fame PC's input: the buttons, the keys and the Pokémon touched on the ring. The ROM doesn't name this
 // file; the name is a guess, after box2_ui.c
 
-static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *wk);
+static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *work);
 
 // The buttons, in the order of HALL_OF_FAME_PC_UI_*
 static const TouchRect sHallOfFamePCUiTouchRects[] = {
@@ -16,11 +16,11 @@ static const TouchRect sHallOfFamePCUiTouchRects[] = {
     { 168, 191, 232, 255 }, { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *wk) {
+u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *work) {
     u32 ret = GFL_HIDGetTouchPressedRect(sHallOfFamePCUiTouchRects);
 
     if (ret == TOUCH_RECT_NONE) {
-        ret = HallOfFamePCUi_HitPokemon(wk);
+        ret = HallOfFamePCUi_HitPokemon(work);
         if (ret == HALL_OF_FAME_PC_UI_NONE) {
             if (GCTX_HIDGetTypedKeys() & (PAD_KEY_LEFT | PAD_BUTTON_L)) {
                 return HALL_OF_FAME_PC_UI_LEFT;
@@ -43,11 +43,11 @@ u32 HallOfFamePCUi_PageMain(HallOfFamePCWork *wk) {
     return ret;
 }
 
-u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *wk) {
+u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *work) {
     u32 ret = GFL_HIDGetTouchPressedRect(sHallOfFamePCUiTouchRects);
 
     if (ret != HALL_OF_FAME_PC_UI_RETURN) {
-        ret = HallOfFamePCUi_HitPokemon(wk);
+        ret = HallOfFamePCUi_HitPokemon(work);
         if (ret == HALL_OF_FAME_PC_UI_NONE) {
             if (GCTX_HIDGetTypedKeys() & (PAD_KEY_LEFT | PAD_BUTTON_L)) {
                 return HALL_OF_FAME_PC_UI_LEFT;
@@ -65,7 +65,7 @@ u32 HallOfFamePCUi_PokemonMain(HallOfFamePCWork *wk) {
 }
 
 // The Pokémon touched this frame as a HALL_OF_FAME_PC_UI_POKEMON, the one in front where several overlap
-static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *wk) {
+static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *work) {
     u32 tpX, tpY;
     u32 i;
     s16 base;
@@ -78,13 +78,13 @@ static u32 HallOfFamePCUi_HitPokemon(HallOfFamePCWork *wk) {
         return HALL_OF_FAME_PC_UI_NONE;
     }
 
-    base = HallOfFamePCObj_GetPokemonBase(wk);
+    base = HallOfFamePCObj_GetPokemonBase(work);
     hit = -1;
     for (i = base; i < base + HALL_OF_FAME_TEAM_SIZE; i++) {
-        if (wk->actors[i] == NULL) {
+        if (work->actors[i] == NULL) {
             continue;
         }
-        HallOfFamePCObj_GetPosition(wk, i, &x, &y);
+        HallOfFamePCObj_GetPosition(work, i, &x, &y);
         left = x - 48;
         right = x + 48;
         top = y - 48;
