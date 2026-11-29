@@ -4,13 +4,12 @@
 #include "types.h"
 #include "communication/world_trade/world_trade.h"
 #include "dpw/dpw_tr.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_nhttp_wrapper.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_tcb_list.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/text/text_message_data.h"
 #include "struct_decls.h"
 #include "system/ui/ui_app_key_cursor.h"
 #include "system/ui/ui_app_task_menu.h"
@@ -19,6 +18,7 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_time_icon.h"
 #include "system/ui/ui_word_set.h"
+#include "wifi/device/device_nhttp_wrapper.h"
 
 // WorldTrade_TouchSwMain results, after its selection animation ends.
 enum {

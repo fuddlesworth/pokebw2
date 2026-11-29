@@ -1,6 +1,6 @@
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
-#include "field/field.h"
+#include "field/effect/effect_encounter_effect.h"
+#include "field/map/map.h"
 
 GameEvent *EncEffColumns_Create(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(264) };

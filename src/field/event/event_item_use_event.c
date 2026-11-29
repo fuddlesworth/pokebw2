@@ -6,17 +6,17 @@
 #include "field/event/event_item_use_event.h"
 #include "field/event/event_map_change.h"
 #include "field/event/event_sweet_scent.h"
-#include "field/field.h"
 #include "field/map/map.h"
-#include "field/map/map_zone.h"
+#include "field/map/map_attribute.h"
 #include "field/menu/menu_subscreen.h"
 #include "field/player/player.h"
-#include "field/player/player_action.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_player_action_perms.h"
+#include "system/system_zone_data.h"
 
 typedef FieldActionResult (*FieldActionBlockCheck)(GameData *gameData, Field *field, PlayerState *state);
 

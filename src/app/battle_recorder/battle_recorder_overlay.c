@@ -4,10 +4,10 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_overlay.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/save/save_backup_system.h"
-#include "save/save_battle_record.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_battle_record.h"
 #include "system/system_game_data.h"
 
 // What the video saves in: each step, then the save

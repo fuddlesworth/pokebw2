@@ -1,7 +1,7 @@
 // The ROM names this file bmp_oam.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"

@@ -1,7 +1,7 @@
 // The ROM names this file mbp.c.
 #include "types.h"
 #include "app/multiboot_parent/multiboot_parent.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/fs.h"

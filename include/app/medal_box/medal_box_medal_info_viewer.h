@@ -2,8 +2,8 @@
 #define POKEBW2_APP_MEDAL_BOX_MEDAL_BOX_MEDAL_INFO_VIEWER_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 
 // The viewer of overlay 187's medal screens (medal_info_viewer.c): one medal, or a list of the medals of the visitors
 // that a beacon log holds, which the arrow buttons step through

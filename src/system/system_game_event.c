@@ -1,7 +1,7 @@
 // The ROM names this file game_event.c.
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"

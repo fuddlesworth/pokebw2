@@ -4,8 +4,8 @@
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_resource.h"
 #include "app/battle_recorder/battle_recorder_util.h"
-#include "gfl/gfl_string.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // The Battle Recorder's code input (br_codein.c, the ROM's name; overlay 268): the code input screen of overlay 205

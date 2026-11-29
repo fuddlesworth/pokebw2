@@ -7,7 +7,7 @@
 #include "field/actor/actor_action_command.h"
 #include "field/actor/actor_field_g3d_obj.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/player/player.h"
 #include "field/player/player_state.h"
 #include "field/script/script.h"

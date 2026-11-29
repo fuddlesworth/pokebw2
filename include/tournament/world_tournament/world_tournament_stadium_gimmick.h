@@ -2,7 +2,7 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_STADIUM_GIMMICK_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // wbt_stadium_gimmick.c, overlay 134, named after what it does (the ROM names only the overlay's other file,

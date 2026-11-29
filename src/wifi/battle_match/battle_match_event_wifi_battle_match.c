@@ -1,14 +1,14 @@
 // The ROM names this file event_wifibattlematch.c.
 #include "types.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
-#include "save/save_records.h"
 #include "system/net/net_game_comm.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/sound/sound_system.h"
 #include "system/system_field_event.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_record.h"
 #include "wifi/battle_match/battle_match.h"
 #include "wifi/battle_match/battle_match_event_wifi_battle_match.h"
 

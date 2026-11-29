@@ -2,10 +2,10 @@
 // field_menu_event.c is descriptive. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/menu/menu.h"
 #include "field/menu/menu_subscreen.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"

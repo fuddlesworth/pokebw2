@@ -1,9 +1,9 @@
 // The ROM names this file bgm_info.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
+#include "system/sound/sound_system.h"
 
 // The BGM info archive: which interactive sound subsystem each BGM uses. The name is the ROM's string.
 

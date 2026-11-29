@@ -1,19 +1,19 @@
 // Overlay 71: the Funfest missions of type 4, where the player looks for sparkles hidden around the zones. Overlay
 // 36's festival gimmick calls into it while such a mission runs. The file name is a guess
 #include "types.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
 #include "entralink/funfest_mission/funfest_mission_sparkle.h"
 #include "field/actor/actor.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/rail/rail_field_rail.h"
 #include "field/script/script.h"
 #include "field/script/script_event.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/mi.h"
+#include "system/system_link_festival.h"
+#include "system/system_zone_data.h"
 
 #define POS_TO_GRID(pos) (((pos) >> 4) / FX32_ONE)
 // How far above or below a sparkle the player still finds it

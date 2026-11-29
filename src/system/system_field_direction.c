@@ -1,7 +1,7 @@
 #include "types.h"
 #include "constants/directions.h"
-#include "field/map/map_zone.h"
 #include "field/rail/rail_field_rail.h"
+#include "system/system_zone_data.h"
 
 // The rail's direction keys for the directions of the actors.
 // The file's name is a guess, from what it does: the ROM has no string for it. The function's name is swan's

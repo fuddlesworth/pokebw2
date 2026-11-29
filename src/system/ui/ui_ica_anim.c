@@ -1,8 +1,8 @@
 // The ROM names this file ica_anime.c.
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_calculation_tool.h"
-#include "gfl/gfl_g3d.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 

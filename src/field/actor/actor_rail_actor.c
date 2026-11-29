@@ -9,8 +9,8 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_rail_actor.h"
 #include "field/rail/rail_field_rail.h"
-#include "gfl/gfl_sound.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 
 // How high an actor is above the rail at each stage of its jump, by the kind of jump
 static const fx32 RAIL_JUMP_HEIGHTS_HIGH[16] = { 0x4000, 0x6000, 0x8000, 0xa000, 0xb000, 0xc000, 0xc000, 0xc000,

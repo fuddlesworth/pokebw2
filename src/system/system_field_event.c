@@ -2,7 +2,7 @@
 #include "app/party_list/party_list.h"
 #include "app/pokemon_status/pokemon_status.h"
 #include "field/event/event_game_clear.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/system_field_event.h"

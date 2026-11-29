@@ -3,11 +3,11 @@
 #include "types.h"
 #include "constants/zones.h"
 #include "entralink/entralink_hidden_hollow.h"
-#include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/script/script.h"
-#include "save/save_medal_box.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_medal_box.h"
 #include "system/system_vm.h"
 
 #define GIMMICK_HIDDEN_HOLLOW 0x32

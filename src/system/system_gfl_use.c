@@ -1,13 +1,12 @@
 // The ROM names this file gfl_use.c.
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/gfl_random.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_bg_system.h"
@@ -20,9 +19,10 @@
 #include "nitro/os.h"
 #include "nnsys/snd.h"
 #include "system/net/net_define.h"
+#include "system/save_data/save_data_save_error.h"
+#include "system/sound/sound_system.h"
 #include "system/system_dsi.h"
 #include "system/system_gfl_use.h"
-#include "system/system_save_error.h"
 
 // The game's setup of the GFL library, which the ROM names: the heaps, the archive paths, the tasks that run in the
 // HBlank and after the VBlank, the VBlank callback and the linear congruential random numbers. Names from swan

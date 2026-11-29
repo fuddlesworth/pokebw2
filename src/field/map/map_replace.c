@@ -2,14 +2,14 @@
 #include "constants/arc.h"
 #include "constants/version.h"
 #include "entralink/entralink_intrude_work.h"
-#include "field/map/map.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_arc.h"
+#include "field/map/map_attribute.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
 #include "system/system_season.h"
+#include "system/system_zone_data.h"
 
 // The events that change the map, which a MapReplaceEntry's condition picks: an event happened when its work has the
 // value

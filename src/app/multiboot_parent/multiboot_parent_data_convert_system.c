@@ -1,21 +1,21 @@
 // The ROM names this file mb_parent_dataconv_sys.c.
 #include "types.h"
 #include "app/multiboot_parent/multiboot_parent.h"
+#include "app/multiboot_parent/multiboot_parent_data_convert_system.h"
 #include "app/multiboot_parent/multiboot_parent_multiboot_comm_system.h"
-#include "app/multiboot_parent/multiboot_parent_system.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_ui.h"
-#include "gfl/gfl_wireless_scan.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_wm_icon.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/mb.h"
 #include "nitro/os.h"
 #include "nitro/wm.h"
 #include "system/ui/ui_text_speed.h"
+#include "wifi/device/device_wireless_scan.h"
 
 // The DS Download Play parent of Unova Link's Memory Link (mb_parent_dataconv_sys.c): it sends a program to a system
 // with Black or White in it and receives that game's save data. It has no screens of its own: Unova Link's network

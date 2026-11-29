@@ -1,11 +1,11 @@
 #include "types.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/text/text_message_data.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_species_names.h"
-#include "save/save_traded_pokemon.h"
+#include "system/save_data/save_data_traded_pokemon.h"
 #include "system/ui/ui_string_tool.h"
 
 // The Pokémon that the player gave away in the in-game trades, which their new Trainers battle with later. The ROM

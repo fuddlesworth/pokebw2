@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/gimmick/gimmick_face_up.h"
 #include "field/script/script.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
 #include "system/system_vm.h"

@@ -4,11 +4,11 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "nitro/math.h"
-#include "pml/pml_regulation.h"
-#include "save/save_bag.h"
-#include "save/save_config.h"
+#include "pml/pml_pokemon_regulation.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
+#include "system/save_data/save_data_bag.h"
+#include "system/system_config.h"
 
 // The background, place and time of a battle, which the battle view copies as one struct
 typedef struct {

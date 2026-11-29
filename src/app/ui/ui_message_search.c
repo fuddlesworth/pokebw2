@@ -2,10 +2,10 @@
 
 #include "app/ui/ui_message_search.h"
 #include "types.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/mi.h"
 
 struct MsgSearch {

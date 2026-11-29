@@ -3,11 +3,10 @@
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "constants/species.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "musical/musical_item_draw.h"
 #include "musical/musical_pokemon_draw.h"
 #include "musical/musical_stage_acting.h"
@@ -15,7 +14,8 @@
 #include "musical/musical_stage_pokemon.h"
 #include "musical/musical_system.h"
 #include "nitro/fx.h"
-#include "pml/pml_personal.h"
+#include "pml/pml_pokemon_personal.h"
+#include "system/sound/sound_system.h"
 
 // Overlay 209's sta_act_poke.c: the Pokémon on the stage. Positions are in fixed point pixels, y down, which the
 // sprites and the props get scaled down by 16 and y up

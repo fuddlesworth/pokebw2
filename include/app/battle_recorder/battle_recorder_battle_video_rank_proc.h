@@ -2,7 +2,7 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_BATTLE_VIDEO_RANK_PROC_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // The Battle Recorder's battle video list screen (br_bvrank_proc.c, overlay 268), which br_core.c runs as
 // BR_PROCID_BV_RANK with a BrBvRankProcParam. The name is a guess: the ROM gives none

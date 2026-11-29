@@ -12,18 +12,18 @@
 #include "field/actor/actor_field_g3d_obj.h"
 #include "field/actor/actor_internal.h"
 #include "field/camera/camera.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/player/player.h"
 #include "field/rail/rail_field_rail.h"
 #include "field/rail/rail_loader.h"
 #include "field/script/script_event.h"
+#include "gfl/g3d/g3d_billboard.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_billboard_actor.h"
-#include "gfl/gfl_g3d.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/mi.h"
+#include "system/system_zone_data.h"
 
 // The header of a rail file: the offsets of its tile width and of its points, lines, cameras and curves, each running
 // up to the next

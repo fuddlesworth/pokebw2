@@ -1,7 +1,7 @@
 // The ROM names this file symbol_save.c.
 #include "types.h"
 #include "entralink/entralink_entree_forest.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
 #include "system/save_data/save_data_save_control.h"

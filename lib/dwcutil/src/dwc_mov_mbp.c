@@ -1,6 +1,6 @@
 #include "types.h"
 #include "dwcutil/dwc_mov_mbp.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/fs.h"
 #include "nitro/mb.h"
 #include "nitro/os.h"

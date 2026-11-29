@@ -5,16 +5,16 @@
 #include "types.h"
 #include "dwc/dwc.h"
 #include "dwc/vct.h"
-#include "gfl/gfl_dwc_voice_chat.h"
-#include "gfl/gfl_dwc_wrapper.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/mic.h"
 #include "nitro/os.h"
 #include "nitro/pm.h"
 #include "nnsys/snd.h"
 #include "system/system_dsi.h"
+#include "wifi/device/device_dwc_wrapper.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
+#include "wifi/device/device_dwc_wrapper_voice_chat.h"
 
 #define VCT_SAMPLE_BYTES 0x880
 

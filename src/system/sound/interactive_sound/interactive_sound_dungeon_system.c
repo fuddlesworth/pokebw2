@@ -2,11 +2,11 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nnsys/snd.h"
 #include "system/sound/interactive_sound/interactive_sound_dungeon_system.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_data.h"
 #include "system/system_season.h"
 

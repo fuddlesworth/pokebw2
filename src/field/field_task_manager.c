@@ -6,14 +6,14 @@
 #include "field/actor/actor_action_command.h"
 #include "field/camera/camera.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
 #include "field/field_animation_curve.h"
 #include "field/field_task.h"
+#include "field/map/map.h"
 #include "gfl/gfl_calculation_tool.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 
 #define CAMERA_ANGLE_YAW 0
 #define CAMERA_ANGLE_PITCH 1

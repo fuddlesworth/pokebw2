@@ -4,13 +4,12 @@
 #include "constants/species.h"
 #include "demo/evolution/evolution_demo.h"
 #include "demo/evolution/evolution_view.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_bmp.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
@@ -18,6 +17,7 @@
 #include "pml/pml_multi_cell_sprite.h"
 #include "pml/pml_pokemon_graphic.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/sound/sound_system.h"
 
 // The evolving Pokémon. Its sprite turns white, then breaks into pieces that fly up into a spinning helix. While they
 // spin, the pieces of the old form give way to those of the new one, which fly back into a sprite that fades in from

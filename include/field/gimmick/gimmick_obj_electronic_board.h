@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_GIMMICK_GIMMICK_OBJ_ELECTRONIC_BOARD_H
 
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"

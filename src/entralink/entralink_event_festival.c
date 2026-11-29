@@ -1,11 +1,9 @@
 #include "types.h"
 #include "entralink/entralink_event_festival.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/entralink_festival_app.h"
-#include "entralink/funfest_mission/funfest_mission_app.h"
-#include "field/field.h"
-#include "gfl/gfl_net_wh_pipe.h"
-#include "gfl/gfl_std.h"
+#include "entralink/funfest_mission/funfest_mission_app_draw.h"
+#include "field/map/map.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
 #include "system/net/net_game_comm.h"
 #include "system/save_data/save_data_save_control.h"
@@ -15,6 +13,8 @@
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
+#include "wifi/device/device_net_wh_pipe.h"
 
 // The steps of the event
 enum {

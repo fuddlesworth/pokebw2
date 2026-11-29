@@ -5,8 +5,8 @@
 #include "battle/select/select_app_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "save/save_bag.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_bag.h"
 #include "system/ui/ui_print_system.h"
 
 // The battle bag in overlay 286 (b_bag_main.c, the ROM's embedded string, and the other b_bag_*.c files, named

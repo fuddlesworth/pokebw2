@@ -1,18 +1,18 @@
 #include "types.h"
 #include "entralink/entralink_event_funfest.h"
 #include "entralink/entralink_event_funfest_mission.h"
-#include "entralink/entralink_festival.h"
 #include "field/actor/actor.h"
 #include "field/event/event_map_change.h"
-#include "field/field.h"
 #include "field/gimmick/gimmick_funfest_levels.h"
+#include "field/map/map.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "struct_decls.h"
 #include "system/net/net_game_comm.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
 
 GameEvent *EventFunfestMission_Create(GameSystem *gsys) {
     return GameEvent_Create(gsys, NULL, EventFunfestMission_Callback, 4);

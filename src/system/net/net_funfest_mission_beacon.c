@@ -2,16 +2,16 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
-#include "entralink/entralink_festival.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/mi.h"
 #include "pml/pml_item.h"
-#include "save/save_high_link.h"
-#include "save/save_player_info.h"
 #include "system/net/net_funfest_mission_beacon.h"
 #include "system/net/net_game_beacon.h"
+#include "system/save_data/save_data_high_link.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
+#include "system/system_my_status.h"
 
 // The lists the festival keeps of a Funfest mission, most of them filled from the beacons of its players: the log of
 // what the players did, the Pass Powers they gave and the missions that other players offer, with the check of a

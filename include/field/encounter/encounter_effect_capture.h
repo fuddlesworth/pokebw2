@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EFFECT_CAPTURE_H
 
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
+#include "field/effect/effect_encounter_effect.h"
 #include "nitro/fx.h"
 #include "nnsys/gfd.h"
 #include "struct_decls.h"

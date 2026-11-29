@@ -5,7 +5,6 @@
 #include "battle/battle_pokemon_param.h"
 #include "battle/battle_result.h"
 #include "battle/battle_tables.h"
-#include "battle/battle_trainer_data.h"
 #include "battle/select/select_position_pokemon.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
@@ -14,9 +13,10 @@
 #include "constants/types.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_item.h"
-#include "pml/pml_move.h"
-#include "pml/pml_personal.h"
+#include "pml/pml_move_tool.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
+#include "pml/pml_trainer_tool.h"
 #include "system/system_battle_setup.h"
 
 // A numerator and a denominator

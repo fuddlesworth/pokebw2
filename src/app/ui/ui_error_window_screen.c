@@ -2,7 +2,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_fade.h"

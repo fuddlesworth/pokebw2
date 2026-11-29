@@ -1,10 +1,10 @@
 // The ROM names this file land_data_patch.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "field/map/map.h"
-#include "field/map/map_prop.h"
+#include "field/map/map_attribute.h"
+#include "field/map/map_build_model.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 
 // Patches of map land data (land_data_patch.c, after the file name that its allocation passes): a file of

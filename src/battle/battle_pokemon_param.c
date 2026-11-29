@@ -14,12 +14,12 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "constants/types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_item.h"
-#include "pml/pml_move.h"
-#include "pml/pml_personal.h"
+#include "pml/pml_move_tool.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 
 BattleMon *BattleMon_Create(PartyPkm *src, u8 monId, HeapID heapId) {
     BattleMon *mon;

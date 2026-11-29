@@ -7,11 +7,9 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/sound.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
-#include "field/field.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "field/map/map.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_tcb_list.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
@@ -19,8 +17,10 @@
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nitro/mi.h"
+#include "system/sound/sound_system.h"
 #include "system/system_funfest_mission.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
 
 // The archive's files
 enum {

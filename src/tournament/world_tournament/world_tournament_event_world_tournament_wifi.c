@@ -1,6 +1,6 @@
 // The ROM names this file event_wbt_wifi.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "system/net/net_game_comm.h"
 #include "system/system_field_event.h"

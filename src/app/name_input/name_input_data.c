@@ -3,8 +3,8 @@
 #include "app/name_input/name_input_data.h"
 #include "constants/arc.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_string_tool.h"
 
 // The name-entry screen's tables, named after the ROM's "namein_data.c". The name-entry screen is overlay 280

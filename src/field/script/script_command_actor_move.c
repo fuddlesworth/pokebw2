@@ -2,7 +2,7 @@
 // and one holds it in place for a few frames. The name is descriptive
 #include "types.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_actor_move.h"
 #include "nitro/fx.h"

@@ -6,7 +6,7 @@
 #include "demo/demo_3d/demo_3d_engine.h"
 #include "demo/demo_3d/demo_3d_graphic.h"
 #include "gfl/g3d/g3d_double_3d_display.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"

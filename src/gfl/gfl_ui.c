@@ -1,8 +1,8 @@
 // The ROM names this file ui.c.
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_std.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_fade.h"

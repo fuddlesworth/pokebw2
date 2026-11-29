@@ -2,7 +2,7 @@
 #define POKEBW2_APP_TRAINER_CARD_TRAINER_CARD_BADGE_VIEW_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // Overlay 186's badge_view.c: the Gym Badge case that the trainer card opens. Touching a badge shows when it was
 // obtained and spins its model, and touching a Gym Leader shows what is known of the leader. Its param is the trainer

@@ -1,8 +1,8 @@
 // The ROM names this file bmp_win.c.
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "gfl/heap/heap_area_manager.h"
 

@@ -1,9 +1,9 @@
 #include "types.h"
-#include "field/map/map.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "field/map/map_attribute.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "system/system_zone_data.h"
 
 MapMatrix *InitMapMatrix(HeapID heapId) {
     MapMatrix *matrix = GFL_HeapAllocate(heapId, sizeof(MapMatrix), TRUE, "map_matrix.c", 0x4c);

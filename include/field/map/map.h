@@ -2,362 +2,271 @@
 #define POKEBW2_FIELD_MAP_MAP_H
 
 #include "types.h"
+// For the files that call field_msgbg.c through this header: comm_entry_menu.c, field_subscreen.c and fieldmap.c
+#include "field/map/map_height_extra.h"
+#include "field/menu/menu_message_bg.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_tcb.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/save_data/save_data_gimmick.h"
+#include "system/ui/ui_bmp_menu_list.h"
 
-struct MapMatrix {
-    u16 heapId;
-    u16 zoneId;
-    u32 matrixId;
-    u16 width;
-    u16 height;
-    u16 format;
-    u16 pad0E;
-    u32 chunkIdCount;
-    u16 zoneIds[900];
-    u32 chunkIds[900];
+void BeginContinuePlaceNameDisp(PlaceName *placeName, s32 zoneId);
+void BeginForcePlaceNameDisp(PlaceName *placeName, s32 zoneId);
+void EncEff_StartEvent(EncEff *encEff, GameEvent *event, s32 effect);
+void FieldG2D_Prepare3DSurface(Field *field);
+void FieldG2D_SetLCDConfig(void);
+FieldActor *FieldPlayer_GetActor(FieldPlayer *player);
+// GENDER_MALE or GENDER_FEMALE
+u32 FieldPlayer_GetSex(FieldPlayer *player);
+void FieldPlayer_GetWPos(FieldPlayer *player, VecFx32 *pos);
+u16 FieldPlayer_GetFaceDir(FieldPlayer *player);
+// The unit vector of the direction on the grid, and the rail position a step in the direction on rails
+void FieldPlayer_GetMoveOffsetInDir(FieldPlayer *player, u16 dir, VecFx32 *vec);
+// Whether the player is on a catwalk, and takes them off it
+BOOL FieldPlayer_IsGridHopping(FieldPlayer *player);
+void FieldPlayer_FinishGridHop(FieldPlayer *player);
+void FieldPlayer_GetNogridLocationByDir(FieldPlayer *player, u16 dir, RailPosition *pos);
+// The player's object code for a sex, in a form or an extra state
+u16 FieldPlayer_GetObjCodeByForme(u32 sex, u32 forme);
+u16 FieldPlayer_GetObjCodeByExState(u32 sex, u32 exState);
+FieldMsgBG *Field_GetMsgBGSys(Field *field);
+BOOL Field_IsEventRunning(Field *field);
+u32 Field_GetRenderMode(Field *field);
+void Field_SetRenderMode(Field *field, u32 mode);
+FieldSceneArea *Field_GetSceneArea(Field *field);
+void Field_SetFadeFlag(Field *field, BOOL flag);
+u16 Field_GetDayPeriod(Field *field);
+BOOL Field_GetSeasonBannerOverdrawFlag(Field *field);
+void Field_SetEffectRunningFlag(Field *field, BOOL flag);
+FaceUpWork **Field_GetNDemoDataHandle(Field *field);
+void Field_SetCasteliaRush(Field *field, CasteliaRush *rush);
+CasteliaRush *Field_GetCasteliaRush(Field *field);
+FieldColorPostFX *Field_GetColorPostFX(Field *field);
+void Field_SetPlayerPosPtr(Field *field, VecFx32 *position);
+// The money window that the scripts show on the field's message BG
+MoneyWin *Field_GetMoneyWin(Field *field);
+void Field_SetMoneyWin(Field *field, MoneyWin *moneyWin);
+// The field's color post-FX (field_light.c), which recolors textures as they load: by a luminance table, or to the
+// colors of a flashback
+struct FieldColorPostFX {
+    const u8 *lut;
+    BOOL vintage;
 };
 
-// The terrain of a layer at a position. Layout from swan, which names the normal's components SlopeX, HeightDiv and
-// SlopeZ
-struct MapTerrainBuf {
-    VecFx16 normal;
-    u16 pad06;
-    u32 tileType;
-    fx32 height;
-};
-
-// The terrain at a position in a chunk, a layer for each height. Layout from swan
-struct MapTerrainSamplerOutput {
-    MapTerrainBuf layers[16];
-    u32 layerCount;
-};
-
-struct MapMatrixFileHeader {
-    u16 format;
-    u16 unk02;
-    u16 width;
-    u16 height;
-    // The chunks, then the zones if the format is 1
-    u32 chunkIds[];
-};
-
-// What a map replacement replaces: chunks of the matrix, or the matrix
+// Recolors a texture resource with the field's color post-FX
+void FieldColorPostFX_Apply(FieldColorPostFX *postFx, G3DResource *texture);
+fx32 Field_GetActorYOffset(Field *field);
+void FieldPlayer_GetGPos(FieldPlayer *player, s16 *x, s16 *y, s16 *z);
+// A number below 6 that overlay 137 reads from the game data
+u32 TrainerCard_CountStars(GameData *gameData);
+// The grid position in front of the player, facing dir
+void GetPlayerGPosPlusDir(FieldPlayer *player, u16 dir, s16 *x, s16 *y, s16 *z);
+// What a Join Avenue name entry names: the avenue, its title, and the player's favorite phrase and phrase when
+// impressed, which the passerbys say
 enum {
-    MAP_REPLACE_KIND_CHUNK,
-    MAP_REPLACE_KIND_MATRIX,
+    JOIN_AVENUE_ENTRY_NAME,
+    JOIN_AVENUE_ENTRY_TITLE,
+    JOIN_AVENUE_ENTRY_PHRASE,
+    JOIN_AVENUE_ENTRY_IMPRESSED,
 };
-
-// What picks a map replacement's value; the conditions after these are the events of EVENT_MAP_REPLACE_TABLE
+GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result, u16 useCurrent);
+// Check the party and the Battle Box against a regulation. Regulation_CreatePartyCheckTask returns the event that lets
+// the player choose between them, or NULL when neither can enter
+GameEvent *Regulation_CreatePartyCheckTask(GameSystem *gsys, u32 pickFromParty, Regulation *regulation, u16 *result,
+                                           HeapID heapId);
+u32 Regulation_CheckTeams(GameSystem *gsys, u32 pickFromParty, Regulation *regulation, HeapID heapId);
+// The team that enters: the party, the Battle Box, cancel, or neither when neither can enter or the team picked fails
+// the regulation. The event Regulation_CreatePartyCheckTask returns writes the player's choice to its result in its
+// callback; when it returns NULL there is no choice to make and it has written the result itself
 enum {
-    MAP_REPLACE_COND_SEASON,
-    MAP_REPLACE_COND_VERSION,
-    MAP_REPLACE_COND_VERSION_SEASON,
+    TEAM_SELECT_PARTY,
+    TEAM_SELECT_BATTLE_BOX,
+    TEAM_SELECT_CANCEL,
+    TEAM_SELECT_NONE,
+};
+// PartySelectList_Delete's result, the row the player picked
+enum {
+    PARTY_SELECT_PARTY,
+    PARTY_SELECT_BATTLE_BOX,
+    PARTY_SELECT_CANCEL,
 };
 
-// An entry of the map replacements, file 0 of archive 10
+// The screen that picks the party or the Battle Box for a battle, whether it is done, and the choice. partyIneligible
+// and battleBoxIneligible are set for a team that fails the regulation, and PartySelectList_Delete sets *ineligible
+// when the team picked is one
+PartySelectList *PartySelectList_Create(Field *field, PokeParty *party, PokeParty *battleBoxParty, u8 partyIneligible,
+                                        u32 battleBoxIneligible, HeapID heapId);
+BOOL PartySelectList_Main(PartySelectList *select);
+int PartySelectList_Delete(PartySelectList *select, u32 *ineligible);
+FieldEffectTask *FldeffBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos);
+void FldeffBtrain_SetAnime(FieldEffectTask *task, u16 anmIdx);
+void FldeffBtrain_SetHidden(FieldEffectTask *task, u16 hidden);
+void FieldPlayer_SetWPos(FieldPlayer *player, const VecFx32 *pos);
+void FieldPlayer_SetDirection(FieldPlayer *player, u16 dir);
+// field_fade.c's fade of the field's screens, by type: in or out, quickly or at the slower speed. white fades from or
+// to white rather than black, and skipWait lets the field go on without waiting for the fade
+enum {
+    FIELD_FADE_TYPE_IN_QUICK,
+    FIELD_FADE_TYPE_OUT_QUICK,
+    FIELD_FADE_TYPE_IN,
+    FIELD_FADE_TYPE_OUT,
+};
+void FieldFadeTCB_Start(GameSystem *gsys, Field *field, u32 type, u32 white, u32 skipWait);
+
+// The work of the zone's gimmick, such as a gym's puzzle, which the gimmick's overlay allocates at the zone's start
+void *Field_AllocGimmickWorkBlock(Field *field, u32 id, HeapID heapId, u32 size);
+void *Field_GetGimmickWorkBlock(Field *field, u32 id);
+// Whether the gimmick work was allocated with the password
+BOOL Field_CheckGimmickWorkPassword(Field *field, u32 password);
+void Field_DeleteGimmickWorkBlock(Field *field, u32 id);
+
+// A list of areas of the map, which the list's entry index sets: a grid rectangle, a value and flags
+HeightExList *HeightEx_CreateTable(u32 count, u8 heapId);
+void HeightEx_SetArea(u8 index, u32 x, u32 z, u32 width, u32 depth, u32 value, u32 flags, HeightExList *list);
+void HeightEx_FreeTable(HeightExList *list);
+u32 HeightEx_GetAreaCount(HeightExList *list);
+BOOL HeightEx_IsPointInAreaAt(s32 x, s32 z, HeightExList *list, u8 index);
+u32 HeightEx_GetAreaHeight(u8 index, HeightExList *list);
+u32 HeightEx_GetAreaAttr(u8 index, HeightExList *list);
+// Sets whether the entry at index is in use, which HeightEx_SetArea checks before it fills one in
+void HeightEx_SetAreaInUse(u8 index, BOOL inUse, HeightExList *list);
+// Overlay 36's field_fade.c: whether a grid position is in the rectangle of an entry of the list
+BOOL HeightEx_IsPointInArea(s32 x, s32 z, const HeightExEntry *entry);
+// The mapper's WFBC work
+FieldWFBC *FieldWFBC_Create(HeapID heapId);
+void FieldWFBC_Free(FieldWFBC *wfbc);
+void FieldWFBC_Setup(FieldWFBC *wfbc, CityState *city, BOOL isOther, HeapID heapId);
+void FieldSubscreen_ChangeImm(FieldSubscreen *subscreen, u32 mode);
+BOOL FieldTaskManager_IsIdle(FieldTaskManager *taskManager);
+u32 FieldTaskManager_GetActiveTaskCount(FieldTaskManager *taskManager);
+MMSys *Field_GetActorSystem(Field *field);
+FieldCamera *Field_GetCameraSystem(Field *field);
+NoGridMapper *Field_GetNoGridMapper(Field *field);
+FieldExpObjSystem *Field_GetExpObjSystem(Field *field);
+// Whether a fade that FieldFadeTCB_Start started is still running
+BOOL Field_GetFadeFlag(Field *field);
+FieldFog *Field_GetFog(Field *field);
+FieldG3DMapper *Field_GetG3DMapper(Field *field);
+GameSystem *Field_GetGameSystem(Field *field);
+AreaData *Field_GetAreaData(Field *field);
+TCBManager *Field_GetTCBMgr(Field *field);
+EncEff *Field_GetEncEff(Field *field);
+EncountSystem *Field_GetEncountSystem(Field *field);
+u16 Field_GetHeapID(Field *field);
+FieldLensFlare *Field_GetLensFlare(Field *field);
+PlaceName *Field_GetPlaceName(Field *field);
+FieldPlayer *Field_GetPlayer(Field *field);
+u16 Field_GetPlayerStateZoneID(Field *field);
+u32 Field_GetResolvedControllerTypeID(Field *field);
+FieldSubscreen *Field_GetSubscreen(Field *field);
+FieldTaskManager *Field_GetTaskManager(Field *field);
+void Field_SetSeasonBannerOverdrawFlag(Field *field, BOOL flag);
+u32 GetZoneFogIndexAll(Field *field, u16 zoneId);
+void ShutdownFollowWork(GameData *gameData);
+void EvTime_Update(GameData *gameData);
+void FestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId);
+void FieldPlayer_GetNogridNextRailLocation(FieldPlayer *player, RailPosition *pos);
+void EffectEncount_SetEffectPaused(EncountSystem *encount, u32 paused);
+
+// One of N's Pokémon, which createNPkm makes
 typedef struct {
-    u16 id;
-    // MAP_REPLACE_KIND_*
-    u8 kind;
-    // What picks the value: the season, the version, both, or an event of EVENT_MAP_REPLACE_TABLE
-    u8 condition;
-    // The original value, then the replacements
-    u16 values[6];
-} MapReplaceEntry;
+    // The zones it appears in, from firstZone on
+    u16 firstZone : 14;
+    u16 zoneCount : 2;
+    u16 species;
+    u8 level;
+    u8 nature;
+    u8 sex;
+    // 0 or 1 for the species' abilities, 2 for its hidden ability
+    u8 ability;
+} NPokeSpec;
 
-// The values that MapReplaceEntry.condition picks from
-typedef struct {
-    u8 season;
-    // 0 in Black and Black 2, 1 in White and White 2
-    u8 version;
-    // 0 in Black and Black 2, the season plus 1 in White and White 2
-    u8 versionSeason;
-    // Whether each event of EVENT_MAP_REPLACE_TABLE happened
-    u8 events[10];
-} MapReplaceVariables;
+void createNPkm(PartyPkm *pkm, const NPokeSpec *spec);
 
-struct MapReplace {
-    u16 heapId;
-    ArcTool *arc;
-    u32 entryCount;
-    MapReplaceVariables variables;
-    MapReplaceEntry entry;
-};
+void Field_RequestClose(Field *field);
+BOOL Field_CheckMapLoadFinished(Field *field);
+void FieldRenderPhase2_FieldEffect(Field *field);
+void FieldRenderPhase2_EncountEffect(Field *field);
+FieldDispControl *FieldG2D_GetDispControl(Field *field);
+FieldEffects *Field_GetFieldEffects(Field *field);
+FieldG3DObjSystem *Field_GetG3DObjSys(Field *field);
+// No fog, which GetZoneFogIndex and GetZoneFogIndexAll return for a zone without one
+#define ZONE_FOG_NONE 0x0fffffff
 
-struct MapReplaceEvent {
-    u8 condition;
-    u8 uid;
-    u16 workId;
-    u16 expectedValue;
-};
+u32 GetZoneFogIndex(u16 zoneId);
+u32 ZoneData_GetObjectProjectionMatrixType(u16 zoneId);
+u32 GetObjectProjectionMatrixOffset(u16 zoneId);
+BOOL IsZoneShadowsEnabled(u16 zoneId);
+BOOL IsZoneTwoPassLoad(u16 zoneId);
+BOOL IsZoneFirstBlackTowerOrWhiteTreehollow(u16 zoneId);
+u32 GetZoneMapType(u16 zoneId);
+u32 GetZoneMapType2(u16 zoneId);
+void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *config, MapMatrix *matrix);
+const FieldmapCtrlVTable *GetZoneFieldmapCtrlVTable(u16 zoneId);
+u32 GetFieldmapZoneHeapSize(u16 zoneId);
+PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *msgBGSys);
+void FieldPlaceName_Free(PlaceName *placeName);
+void PlaceName_Main(PlaceName *placeName);
+void PlaceName_Draw(PlaceName *placeName);
+void Field_InitGimmick(Field *field);
+void Field_TerminateGimmick(Field *field);
+void Field_UpdateGimmick(Field *field);
+BOOL Field_CheckGimmickID(Field *field, u32 id);
+// Gimmick IDs that Field_CheckGimmickID checks for
+#define GIMMICK_MISTRALTON_GYM 5
+#define GIMMICK_CASTELIA_GYM 6
+#define GIMMICK_DRIFTVEIL_GYM 7
+#define GIMMICK_CHARGESTONE_CAVE 13
+#define GIMMICK_HUMILAU_GYM 38
+#define GIMMICK_ROLLER_COASTER 48
+void PlaceName_RestoreWindow(PlaceName *placeName);
+BOOL FieldmapProc_Init(GameProc *proc, u32 *seq, void *param, void *work);
+BOOL FieldmapProc_Update(GameProc *proc, u32 *seq, void *param, void *work);
+BOOL FieldmapProc_End(GameProc *proc, u32 *seq, void *param, void *work);
+Field *Field_Create(GameSystem *gsys, HeapID heapId);
+void Field_Free(Field *field);
+void Field_RenderStart(Field *field);
+BOOL Field_CallRoutines(GameSystem *gsys, Field *field);
+void FieldG2D_Init(Field *field);
+void FieldG2D_Prepare3DSurfaceDelayed(Field *field);
+void Field_FreeGraphicsSystems(Field *field);
+void FieldG3D_InitCallback(void);
+void FieldG3D_Init(Field *field);
+void FieldG3D_Update(Field *field);
+void FieldG3D_RenderPhase1(Field *field);
+void FieldG3D_RenderPhase2(Field *field);
+void FieldG3D_Free(Field *field);
+void FldActSys_AsyncMatLoadTCBFunc(TCB *tcb, void *data);
+void FldActSys_VRAMUploadFunc(BOOL type, u32 dest, void *src, u32 size);
+void Field_LoadEdgeColorTable(AreaData *area, u16 zoneId);
+void Field_LoadActorMatColorPreset(Field *field);
+void Field_InitActorSystem(Field *field);
+void Field_SuspendActorSystem(Field *field);
+BOOL Field_CheckDoRealTimeLoad(Field *field);
+BOOL Field_UpdateZoneStatePos(Field *field);
+BOOL Field_ShouldSwapZone(Field *field);
+void Field_SwapZoneByMatrix(Field *field);
+void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSys *actorSystem, EventData *eventData, u32 zoneId);
+void Field_SwapZoneBGM(Field *field, u32 zoneId);
+void Field_SwapWeather(Field *field, u32 zoneId);
+void Field_CheckGiveDiamondDustMedal(Field *field);
+void Field_SwapFog(Field *field, u32 zoneId);
+void Field_UpdatePlayerStateZoneID(GameData *gameData, u32 zoneId);
+void Field_SwapCameraBoundaries(Field *field, u32 zoneId);
+void Field_ResetController(Field *field);
+void FieldCameraBoundary_ChangeZone(Field *field, u32 zoneId, HeapID heapId);
+void Field_LoadWFBC(GameData *gameData, Field *field, u32 zoneId);
+void Field_LoadJoinAvenue(GameData *gameData, Field *field, u32 zoneId);
+void Field_LoadSceneArea(Field *field, u32 zoneId);
+u32 Field_GetCommKind(GameCommSys *comm);
+BOOL Field_CheckCommExit(GameCommSys *comm);
 
-extern const MapReplaceEvent EVENT_MAP_REPLACE_TABLE[];
-
-extern const char data_ov012_0216e1c4[];
-extern const char data_ov012_0216e1d4[];
-
-MapMatrix *InitMapMatrix(HeapID heapId);
-void MapMatrix_Load(MapMatrix *matrix, u16 matrixId, u16 zoneId, HeapID heapId);
-void ProcessMapMatrix(MapMatrix *matrix, const MapMatrixFileHeader *data, u32 matrixId, u16 zoneId);
-void FreeMapMatrix(MapMatrix *matrix);
-u16 GetZoneIDAtMatrixXZ(MapMatrix *matrix, s32 x, s32 z);
-u16 GetZoneIDAtMatrixXZWorld(MapMatrix *matrix, s32 x, s32 z);
-// What a matrix's chunk without a zone has
-#define MATRIX_ZONE_NONE 0xffff
-u16 GetMapMatrixWidth(MapMatrix *matrix);
-u16 GetMapMatrixHeight(MapMatrix *matrix);
-u32 GetMapMatrixChunkIDCount(MapMatrix *matrix);
-u32 *GetMapMatrixChunkIDs(MapMatrix *matrix);
-BOOL RangeCheckChunkCoordinate(MapMatrix *matrix, s32 x, s32 z);
-BOOL RangeCheckChunkCoordinateWorld(MapMatrix *matrix, s32 x, s32 z);
-u32 GetChunkCoordOfWorld(s32 coordinate);
-MapReplace *MapReplace_Create(HeapID heapId, GameSystem *gsys);
-s32 MapReplace_GetEntryCount(MapReplace *replace);
-s32 MapReplace_LoadEntry(MapReplace *replace, u32 index);
-void MapReplace_Free(MapReplace *replace);
-void MapReplace_Patch(MapMatrix *matrix, MapReplace *replace, HeapID heapId);
-// What MapReplace_ResolvePatch finds to do: nothing, replace chunks of the matrix by others, or load another matrix
-enum {
-    MAP_REPLACE_RESULT_NONE,
-    MAP_REPLACE_RESULT_CHUNK,
-    MAP_REPLACE_RESULT_MATRIX,
-};
-
-u32 MapReplace_ResolvePatch(MapReplace *replace, u32 *oldValue, u32 *newValue);
-int MapReplace_GetEventByCond(u8 condition);
-const MapReplaceEvent *MapReplace_GetEventByUID(GameData *gameData, u16 uid);
-void GameData_SetEventMapReplace(GameData *gameData, u16 uid, BOOL set);
-BOOL GameData_IsMapReplaceEventSet(GameData *gameData, u16 uid);
-void MapReplace_LoadVariables(MapReplaceVariables *variables, GameSystem *gsys);
-void MapMatrix_Patch(MapMatrix *matrix, GameSystem *gsys, HeapID heapId);
-// What GetTileTypeAtPos returns where there is no terrain
-#define TILE_TYPE_NONE 0xffffffff
-
-u32 GetTileTypeAtPos(FieldG3DMapper *mapper, const VecFx32 *position);
-// The tile flags that GetTileFlags returns: the one that MapTile_BlocksCollision tests, the one of water, which the
-// player can't jump onto from the water and which gives battles their water music, the one of the tiles where wild
-// Pokémon appear, and the one of the tiles that show an actor's reflection, on them or on the tile below
-#define TILE_FLAG_COLLISION 0x1
-#define TILE_FLAG_WATER 0x2
-#define TILE_FLAG_ENCOUNT 0x4
-#define TILE_FLAG_REFLECT 0x40
-
-// The tile classes that GetTileClass returns, as map_attr.c's and rail_attr.c's predicates, the slope and water
-// current tables, the encounter phenomena and the battle terrain table test them. A class that the code tells apart
-// from the others only by its number keeps it: those of the battle terrain table alone, and the second of two classes
-// that every check treats alike (the first being the one the maps use most)
-enum {
-    TILE_CLASS_NORMAL = 0x00,
-    TILE_CLASS_PUDDLE = 0x02,
-    TILE_CLASS_03 = 0x03,
-    // Grass, a single and a double battle's, each in three kinds (swan's A, B and C, the first unlettered); B's
-    // effect changes in winter
-    TILE_CLASS_GRASS = 0x04,
-    TILE_CLASS_GRASS_B = 0x05,
-    TILE_CLASS_GRASS_DOUBLE = 0x06,
-    TILE_CLASS_GRASS_DOUBLE_B = 0x07,
-    TILE_CLASS_REALLY_TALL_GRASS = 0x08,
-    TILE_CLASS_REALLY_TALL_GRASS_DOUBLE = 0x09,
-    // The caves' floor, where dust clouds rise
-    TILE_CLASS_CAVE = 0x0a,
-    TILE_CLASS_SAND = 0x0b,
-    TILE_CLASS_DEEP_SAND = 0x0c,
-    TILE_CLASS_SNOW = 0x0e,
-    TILE_CLASS_SNOW_NO_CYCLING = 0x0f,
-    // Ice that the player slides on and that reflects like a mirror floor
-    TILE_CLASS_MIRROR_ICE = 0x10,
-    TILE_CLASS_11 = 0x11,
-    TILE_CLASS_13 = 0x13,
-    TILE_CLASS_RIPPLE_WATER = 0x14,
-    TILE_CLASS_RIPPLE_WATER_15 = 0x15,
-    TILE_CLASS_16 = 0x16,
-    TILE_CLASS_SPLASH_WATER = 0x17,
-    TILE_CLASS_ICE = 0x18,
-    TILE_CLASS_SAND_19 = 0x19,
-    TILE_CLASS_MIRROR_FLOOR = 0x1b,
-    TILE_CLASS_SWAMP = 0x1c,
-    // A hole that Strength's boulders fill
-    TILE_CLASS_STRENGTH_HOLE = 0x1d,
-    TILE_CLASS_MUD = 0x1e,
-    TILE_CLASS_1F = 0x1f,
-    // The bridges, where flying Pokémon's shadows appear
-    TILE_CLASS_BRIDGE = 0x20,
-    TILE_CLASS_GRASS_C = 0x21,
-    TILE_CLASS_GRASS_DOUBLE_C = 0x22,
-    TILE_CLASS_SAND_23 = 0x23,
-    TILE_CLASS_HIDDEN_GROTTO_GRASS = 0x24,
-    TILE_CLASS_FALLEN_LEAVES = 0x25,
-    TILE_CLASS_26 = 0x26,
-    // Where the player steps between the grid and a rail by walking into a wall, as on TILE_CLASS_GRID_RAIL_SWITCH
-    TILE_CLASS_GRID_RAIL_SWITCH_28 = 0x28,
-    TILE_CLASS_ELECTRIC_FIELD = 0x30,
-    TILE_CLASS_ELECTRIC_ROCK = 0x32,
-    // Water to surf on: the sea's and the rivers' (TILE_CLASS_WATER), the caves' and ponds' (0x3d) and others
-    TILE_CLASS_WATER_3D = 0x3d,
-    TILE_CLASS_WATER_3E = 0x3e,
-    TILE_CLASS_WATER = 0x3f,
-    TILE_CLASS_WATERFALL = 0x40,
-    // A shore that the player can start surfing or fishing from
-    TILE_CLASS_SURF_EDGE = 0x41,
-    TILE_CLASS_WATER_42 = 0x42,
-    TILE_CLASS_WATER_43 = 0x43,
-    TILE_CLASS_SURF_EDGE_44 = 0x44,
-    // A tile with a wall on a side or two, which actors can't cross in either direction
-    TILE_CLASS_BLOCK_RIGHT = 0x51,
-    TILE_CLASS_BLOCK_LEFT = 0x52,
-    TILE_CLASS_BLOCK_UP = 0x53,
-    TILE_CLASS_BLOCK_DOWN = 0x54,
-    TILE_CLASS_BLOCK_UP_RIGHT = 0x55,
-    TILE_CLASS_BLOCK_UP_LEFT = 0x56,
-    TILE_CLASS_BLOCK_DOWN_RIGHT = 0x57,
-    TILE_CLASS_BLOCK_DOWN_LEFT = 0x58,
-    // A ledge that the player jumps off in its direction
-    TILE_CLASS_LEDGE_RIGHT = 0x72,
-    TILE_CLASS_LEDGE_LEFT = 0x73,
-    TILE_CLASS_LEDGE_UP = 0x74,
-    TILE_CLASS_LEDGE_DOWN = 0x75,
-    // A slope that the player slides down in its direction
-    TILE_CLASS_SLOPE_SLIP_RIGHT = 0x76,
-    TILE_CLASS_SLOPE_SLIP_LEFT = 0x77,
-    TILE_CLASS_SLOPE_SLIP_UP = 0x78,
-    TILE_CLASS_SLOPE_SLIP_DOWN = 0x79,
-    TILE_CLASS_QUICKSAND = 0x7c,
-    // A current that carries the surfing player in its direction
-    TILE_CLASS_WATER_CURRENT_RIGHT = 0x94,
-    TILE_CLASS_WATER_CURRENT_LEFT = 0x95,
-    TILE_CLASS_WATER_CURRENT_UP = 0x96,
-    TILE_CLASS_WATER_CURRENT_DOWN = 0x97,
-    // A rail's edge that the player slips down off by walking down into it
-    TILE_CLASS_SLIP_DOWN_EDGE = 0xa0,
-    TILE_CLASS_SLIP_DOWN_EDGE_A1 = 0xa1,
-    TILE_CLASS_GRID_RAIL_SWITCH = 0xa3,
-    // A rail's tile that moves the player on, in its direction, until one that stops it
-    TILE_CLASS_FORCE_MOVE_DOWN = 0xa4,
-    TILE_CLASS_FORCE_MOVE_UP = 0xa5,
-    TILE_CLASS_FORCE_MOVE_RIGHT = 0xa6,
-    TILE_CLASS_FORCE_MOVE_LEFT = 0xa7,
-    TILE_CLASS_FORCE_MOVE_STOP = 0xa8,
-    TILE_CLASS_SLIP_DOWN = 0xb0,
-    TILE_CLASS_CATWALK = 0xbe,
-    TILE_CLASS_CATWALK_ENTRY = 0xbf,
-    // The furniture that runs a script when the player faces it and presses A
-    TILE_CLASS_RECEPTION_COUNTER = 0xd4,
-    TILE_CLASS_PC = 0xd6,
-    TILE_CLASS_UNUSED_D7 = 0xd7,
-    TILE_CLASS_TV = 0xd8,
-    TILE_CLASS_BOOKCASE_A = 0xd9,
-    TILE_CLASS_BOOKCASE_B = 0xda,
-    TILE_CLASS_BOOKCASE_C = 0xdb,
-    TILE_CLASS_BOOKCASE_D = 0xdc,
-    TILE_CLASS_TRASH_CAN_A = 0xdd,
-    TILE_CLASS_TRASH_CAN_B = 0xde,
-    TILE_CLASS_ASSORTMENT_A = 0xdf,
-    TILE_CLASS_ASSORTMENT_B = 0xe0,
-    TILE_CLASS_ASSORTMENT_C = 0xe1,
-    TILE_CLASS_VENDING_MACHINE = 0xe2,
-    // The class of a tile that isn't one
-    TILE_CLASS_NONE = 0xff,
-};
-
-u32 GetTileFlags(u32 tileType);
-u16 GetAbyssalRuinsDiveZoneID(Field *field, u16 *zoneId);
-u16 GetTileClass(u32 tileType);
-BOOL MapTile_IsValid(u32 tileType);
-BOOL MapTile_BlocksCollision(u32 tileType);
-BOOL MapTile_IsBlocksCycling(u16 tileClass);
-BOOL MapTile_IsReallyTallGrass(u16 tileClass);
-BOOL MapTile_IsNormalTallGrassDoubleBtl(u32 tileClass);
-BOOL MapTile_IsTallGrassDoubleBtl(u32 tileClass);
-BOOL MapTile_IsTallGrass(u32 tileClass);
-// The battle terrain of the tile class
-u32 GetTileEncountType(u32 tileClass);
-BOOL MapTile_IsReallyTallGrassSingleBtl(u32 tileClass);
-BOOL MapTile_IsReallyTallGrassDoubleBtl(u32 tileClass);
-BOOL MapTile_IsRippleWater(u32 tileClass);
-BOOL MapTile_IsSplashWater(u32 tileClass);
-BOOL MapTile_IsSnowNoCycling(u32 tileClass);
-BOOL MapTile_IsSnow(u32 tileClass);
-BOOL MapTile_IsIce(u32 tileClass);
-BOOL MapTile_IsSwamp(u32 tileClass);
-BOOL MapTile_IsFallenLeaves(u32 tileClass);
-BOOL MapTile_IsPuddle(u32 tileClass);
-BOOL MapTile_IsMud(u32 tileClass);
-BOOL MapTile_IsElectricField(u32 tileClass);
-BOOL MapTile_IsDeepSand(u32 tileClass);
-BOOL MapTile_IsGrassSingleB(u32 tileClass);
-BOOL MapTile_IsGrassDoubleB(u32 tileClass);
-BOOL MapTile_IsMirrorFloor(u32 tileClass);
-// Whether a tile class keeps an actor from leaving it in a direction
-BOOL TileExitBlockCheck_Up(u16 tileClass);
-BOOL TileExitBlockCheck_Down(u16 tileClass);
-BOOL TileExitBlockCheck_Left(u16 tileClass);
-BOOL TileExitBlockCheck_Right(u16 tileClass);
-BOOL MapTile_IsGrassSingleC(u32 tileClass);
-BOOL MapTile_IsGrassDoubleC(u32 tileClass);
-BOOL FieldRailTilemap_IsJumpStart(u32 tileClass);
-BOOL MapTile_IsSurfEdge(u32 tileClass);
-BOOL IsTileSurfWater(u16 tileClass);
-// The rest of map_attr.c
-BOOL MapTile_IsLedgeU(u32 tileClass);
-BOOL MapTile_IsLedgeD(u32 tileClass);
-BOOL MapTile_IsLedgeL(u32 tileClass);
-BOOL MapTile_IsLedgeR(u32 tileClass);
-BOOL MapTile_IsQuicksand(u32 tileClass);
-BOOL MapTile_IsReceptionCounter(u32 tileClass);
-BOOL MapTile_IsPC(u32 tileClass);
-BOOL MapTile_IsUnused0xD7(u32 tileClass);
-BOOL MapTile_IsTV(u32 tileClass);
-BOOL MapTile_IsVendingMachine(u32 tileClass);
-BOOL MapTile_IsBookcaseA(u32 tileClass);
-BOOL MapTile_IsBookcaseB(u32 tileClass);
-BOOL MapTile_IsBookcaseC(u32 tileClass);
-BOOL MapTile_IsBookcaseD(u32 tileClass);
-BOOL MapTile_IsTrashCanA(u32 tileClass);
-BOOL MapTile_IsTrashCanB(u32 tileClass);
-BOOL MapTile_IsAssortmentA(u32 tileClass);
-BOOL MapTile_IsAssortmentB(u32 tileClass);
-BOOL MapTile_IsAssortmentC(u32 tileClass);
-BOOL MapTile_IsStrengthHole(u32 tileClass);
-BOOL IsTileWaterfall(u32 tileClass);
-BOOL MapTile_IsSnow_(u32 tileClass);
-BOOL IsTileSlidingIce(u32 tileClass);
-BOOL IsTileSand(u32 tileClass);
-BOOL MapTile_IsAnySand(u32 tileClass);
-BOOL MapTile_IsElectricRock(u32 tileClass);
-BOOL MapTile_IsCatwalkBody_(u32 tileClass);
-BOOL MapTile_IsCatwalkEntryPoint(u32 tileClass);
-BOOL MapTile_IsHiddenGrottoEntranceGrass(u32 tileClass);
-// The phenomena that MapTile_GetEncounterEffectKind finds on a tile, by the effects that fldeff_encount.c makes for
-// them: three kinds of grass, which share one effect, really tall grass, a dust cloud, two kinds of water and a flying
-// Pokémon's shadow, or none
-enum {
-    ENCOUNT_EFFECT_GRASS,
-    ENCOUNT_EFFECT_GRASS_B,
-    ENCOUNT_EFFECT_GRASS_C,
-    ENCOUNT_EFFECT_REALLY_TALL_GRASS,
-    ENCOUNT_EFFECT_DUST_CLOUD,
-    ENCOUNT_EFFECT_WATER_0,
-    ENCOUNT_EFFECT_WATER_1,
-    ENCOUNT_EFFECT_FLYING_SHADOW,
-    ENCOUNT_EFFECT_NONE,
-};
-
-u32 MapTile_GetEncounterEffectKind(u32 tileType);
-BOOL CheckSurfBeginTiles(u32 tileType, u32 frontTileType);
-
-// Overlay 36: patches of map land data from archive 0x9a, of which Join Avenue's shops are built
-typedef struct LandDataPatch LandDataPatch;
-
-LandDataPatch *ReadLandDataPatchA154Data(u16 fileId, HeapID heapId);
-void FreeLandDataPatch(LandDataPatch *patch);
-// Copies height rows of width cells, from srcX and srcY in the patch to destX and destY in the map
-void LandDataPatch_OverwriteAttr(LandDataPatch *patch, LandPatchGrid *map, u32 srcX, u32 srcY, u32 destX, u32 destY,
-                                 u32 width, u32 height);
-// Adds the patch's buildings at x and y, after the count already added, and returns the new count
-u32 LoadLandDataPatchBuildings(LandDataPatch *patch, FieldPropSystem *propSystem, FieldChunk *chunk, u32 count, u32 x,
-                               u32 y);
+void FieldRenderPhase1_Fieldmap(Field *field);
+void FieldRenderPhase2_Fieldmap(Field *field);
+fx32 Field_CalcActorYOffset(Field *field);
+void FieldColorPostFX_Set(FieldColorPostFX *postFx, const u8 *luminanceTable, BOOL flashback);
 
 #endif // POKEBW2_FIELD_MAP_MAP_H

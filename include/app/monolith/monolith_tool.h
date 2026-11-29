@@ -5,9 +5,9 @@
 #include "app/monolith/monolith_main.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_cell_actor.h"
-#include "save/save_high_link.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_high_link.h"
+#include "system/system_my_status.h"
 #include "system/ui/ui_app_task_menu.h"
 #include "system/ui/ui_word_set.h"
 

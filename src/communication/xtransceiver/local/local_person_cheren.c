@@ -10,9 +10,9 @@
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/system_game_data.h"
 

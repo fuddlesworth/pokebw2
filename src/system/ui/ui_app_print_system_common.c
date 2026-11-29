@@ -1,10 +1,10 @@
 #include "types.h"
 #include "constants/sound.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/gfl_ui.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_app_print_system_common.h"
 #include "system/ui/ui_print_system.h"
 

@@ -4,7 +4,7 @@
 // Overlay 12's musical_dressup_sys.c: the proc that runs overlay 208's dressing room
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_musical.h"

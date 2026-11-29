@@ -6,7 +6,7 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
-#include "save/save_chatter.h"
+#include "pml/pml_chatot_voice.h"
 #include "struct_decls.h"
 #include "system/system_battle_setup.h"
 

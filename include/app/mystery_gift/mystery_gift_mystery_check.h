@@ -6,8 +6,8 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_mystery_gift.h"
 #include "struct_decls.h"
+#include "system/system_mystery_data.h"
 
 // The number of things wrong with the gift: unterminated texts, an ID or kind out of range, or a Pokémon that can't be
 // made

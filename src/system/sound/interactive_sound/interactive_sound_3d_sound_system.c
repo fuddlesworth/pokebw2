@@ -1,11 +1,11 @@
 // The ROM names this file iss_3ds_sys.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"
+#include "system/sound/sound_system.h"
 
 // The interactive sound system's 3D sound. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 

@@ -5,7 +5,7 @@
 #include "battle/battle_server_flow.h"
 #include "battle/select/select_position_pokemon.h"
 #include "constants/battle.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
 
 // The registered items, in priority order; depth counts the nested calls of the handlers

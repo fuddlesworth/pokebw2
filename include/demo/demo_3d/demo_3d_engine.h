@@ -8,7 +8,7 @@
 #include "demo/demo_3d/demo_3d_3d.h"
 #include "demo/demo_3d/demo_3d_data.h"
 #include "demo/demo_3d/demo_3d_graphic.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 

@@ -3,7 +3,7 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_controller.h"
 #include "field/player/player.h"
 #include "gfl/gfl_key.h"

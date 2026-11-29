@@ -1,9 +1,9 @@
 // The ROM names this file screentex.c.
 #include "system/ui/ui_screen_texture.h"
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"

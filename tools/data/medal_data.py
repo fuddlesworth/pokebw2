@@ -6,7 +6,7 @@ the two archives from them, which the build does.
     medal_data.py pack res/medals MEDALS TYPE_SPECIES
 
 - medals.json (ARCID_MEDAL_DEF, a/2/3/5): the MEDAL_COUNT medals, a file each (MedalDef in scrcmd_pokemon_center.c,
-  MedalData in field/field_medal.h), in the order of their names in res/text/system/medal_names.txt, whose message each entry
+  MedalData in field/script/script_command_medal.h), in the order of their names in res/text/system/medal_names.txt, whose message each entry
   names: what earns it, a record that reaches a threshold or one of the special checks, and its type, kind and rank.
 - type_species.json (ARCID_MEDAL_TYPE_SPECIES, a/2/3/9, one file of MedalTypeSpecies): the Pokémon whose types the
   type medals count, which PokemonCenter_CheckTypes reads, species and types by their constants.

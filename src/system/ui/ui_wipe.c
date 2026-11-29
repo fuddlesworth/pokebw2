@@ -1,7 +1,7 @@
 // The ROM names this file wipe.c.
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "gfl/heap/heap.h"

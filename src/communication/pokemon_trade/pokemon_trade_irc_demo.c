@@ -2,7 +2,7 @@
 #include "types.h"
 #include "communication/pokemon_trade/pokemon_trade_irc_demo.h"
 #include "gfl/g3d/g3d_particle.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"

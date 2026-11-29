@@ -12,16 +12,15 @@
 #include "field/event/event_c_gear_power_on.h"
 #include "field/event/event_game_clear.h"
 #include "field/event/event_game_manual.h"
-#include "field/event/event_pc_sound.h"
+#include "field/event/event_pc.h"
 #include "field/event/event_phrase_input.h"
-#include "field/field.h"
-#include "field/field_app_call.h"
-#include "field/map/map_zone.h"
+#include "field/event/event_proc_link.h"
+#include "field/map/map.h"
 #include "field/player/player_state.h"
 #include "field/script/script.h"
 #include "field/script/script_command_proc_field.h"
 #include "gfl/heap/heap.h"
-#include "save/save_box.h"
+#include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_c_gear.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
@@ -30,6 +29,7 @@
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
 #include "system/system_vm.h"
+#include "system/system_zone_data.h"
 
 // What the PC Box's callback stores its result from
 typedef struct {

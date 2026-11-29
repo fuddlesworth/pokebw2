@@ -1,11 +1,11 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_std.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
 #include "nitro/rtc.h"
-#include "save/save_records.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_record.h"
 #include "wifi/battle_match/battle_match_live_battle_match_flow.h"
 
 // The save block of the battle competitions: the results of the live competition (livematch_savedata.c) and of the

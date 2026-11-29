@@ -2,12 +2,12 @@
 #include "types.h"
 #include "field/actor/actor.h"
 #include "field/effect/effect.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_std.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/system_zone_data.h"
 
 #define BUBBLE_RES_COUNT 3
 #define BUBBLE_ANM_COUNT 2

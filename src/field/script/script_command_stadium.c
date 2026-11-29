@@ -2,17 +2,17 @@
 #include "constants/arc.h"
 #include "field/actor/actor.h"
 #include "field/event/event_data.h"
-#include "field/map/map_zone.h"
 #include "field/script/script.h"
+#include "field/script/script_command_stadium.h"
 #include "field/script/script_trainer_script.h"
-#include "field/script_facility/script_facility_stadium_script.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
 #include "system/system_vm.h"
+#include "system/system_zone_data.h"
 
 BOOL Scrcmd_Stadium_StadiumLoadTrainerTable(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);

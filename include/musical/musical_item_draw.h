@@ -5,9 +5,9 @@
 // scene. The dressing room (overlay 208) and the stage share it
 
 #include "types.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

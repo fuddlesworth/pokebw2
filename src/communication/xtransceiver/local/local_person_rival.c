@@ -6,7 +6,7 @@
 #include "communication/xtransceiver/local/local_common.h"
 #include "communication/xtransceiver/local/local_message.h"
 #include "communication/xtransceiver/local/local_person.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 
 // A message starts, waits for its face, then finishes

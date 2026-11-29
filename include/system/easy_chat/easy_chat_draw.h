@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_EASY_CHAT_EASY_CHAT_DRAW_H
 
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"

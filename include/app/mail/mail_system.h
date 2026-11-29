@@ -2,13 +2,13 @@
 #define POKEBW2_APP_MAIL_MAIL_SYSTEM_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
 #include "system/ui/ui_app_task_menu.h"

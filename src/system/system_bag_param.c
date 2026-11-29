@@ -1,12 +1,12 @@
 // The ROM names this file bag_param.c.
 #include "types.h"
 #include "app/bag/bag.h"
-#include "field/player/player_action.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
+#include "system/system_player_action_perms.h"
 
 // The bag's parameters. Our names
 

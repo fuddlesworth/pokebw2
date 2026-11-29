@@ -1,8 +1,8 @@
 // The ROM names this file codein_param.c.
 #include "system/system_code_input_param.h"
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 
 // The parameters of the code input screen. Our names
 

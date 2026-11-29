@@ -4,8 +4,8 @@
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_record_select.h"
 #include "battle/select/select_vs_multi_list.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 10 starts a battle, overlay 167 is the battle system and overlay 213 selects the party for a Wi-Fi battle

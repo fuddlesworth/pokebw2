@@ -2,7 +2,7 @@
 #define POKEBW2_APP_UI_UI_SCENE_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 

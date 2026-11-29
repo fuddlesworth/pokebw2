@@ -1,17 +1,17 @@
 #include "types.h"
 #include "constants/items.h"
 #include "constants/pokemon.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "field/actor/actor.h"
-#include "field/map/map_zone.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "nitro/fx.h"
 #include "nitro/mi.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
+#include "system/system_link_festival.h"
+#include "system/system_zone_data.h"
 
 // What the Pokémon quiz's answerChoice holds while the answer isn't among the choices
 #define QUIZ_NO_ANSWER_CHOICE 0xff

@@ -1,8 +1,8 @@
 #include "types.h"
 #include "constants/directions.h"
 #include "constants/zones.h"
-#include "field/map/map_zone.h"
 #include "nitro/fx.h"
+#include "system/system_zone_data.h"
 
 // The spawn info of a zone change: where the player arrives, by warp or by position, on the grid or on a rail.
 // The file's name is a guess, from what it does: the ROM has no string for it. The functions' names are swan's

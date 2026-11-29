@@ -4,16 +4,16 @@
 // Additional helper and table names are our descriptive guesses.
 #include "types.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/menu/menu_subscreen.h"
 #include "field/script/script.h"
 #include "field/script/script_command_save.h"
 #include "gfl/save/save_backup_system.h"
 #include "pokestar/pokestar_system.h"
-#include "save/save_records.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_record.h"
 #include "system/system_vm.h"
 
 // The save's steps: start it with the saving icon, wait for it, stop the report screen's bar if it failed, wait for the

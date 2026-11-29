@@ -1,7 +1,7 @@
 // The event that opens the field again and restores its screens. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the file's name is descriptive
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "system/system_field_event.h"
 #include "system/system_game_event.h"

@@ -7,16 +7,16 @@
 #include "field/beacon/beacon_game_beacon_set.h"
 #include "field/effect/effect.h"
 #include "field/event/event_league_lift.h"
-#include "field/map/map_zone.h"
 #include "field/pass_power/pass_power.h"
-#include "field/player/player_move_tcb.h"
+#include "field/player/player_grid_event.h"
 #include "field/script/script.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "save/save_high_link.h"
+#include "system/save_data/save_data_high_link.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 #define CUT_ANM_COUNT 3
 

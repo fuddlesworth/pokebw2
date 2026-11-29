@@ -1,8 +1,8 @@
 // The ROM names this file bg_sys.c.
 #include "types.h"
 #include "gfl/gfl_calculation_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"

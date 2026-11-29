@@ -1,8 +1,8 @@
 #include "types.h"
 #include "app/mystery_gift/mystery_gift_data.h"
 #include "app/mystery_gift/mystery_gift_mystery_check.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 
 // Mystery Gift's check of a received gift before it is offered: its texts are terminated, its ID and kind are in
 // range and what it gives is valid. The name is ours (mystery_check.c); the ROM gives none for this file

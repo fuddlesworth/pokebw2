@@ -4,12 +4,12 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "constants/zones.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_evolution.h"
 #include "pml/pml_item.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 #include "system/system_rtc.h"
 
 // Whether a Pokémon evolves, by its species' evolution table. The ROM's string names the file shinka_check.c. The

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
 #include "wifi/battle_match/battle_match_status.h"

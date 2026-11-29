@@ -2,7 +2,7 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_SAVE_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "tournament/world_tournament/world_tournament_download_local.h"
 

@@ -13,11 +13,11 @@
 #include "field/actor/actor_internal.h"
 #include "field/actor/actor_move_code_pair.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
-#include "gfl/gfl_sound.h"
+#include "field/map/map.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 
 // The state of an action command task, which is also the index of its function in ACMD_TCB_FUNCS
 enum {

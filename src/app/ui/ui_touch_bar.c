@@ -2,14 +2,14 @@
 
 #include "app/ui/ui_touch_bar.h"
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_app_menu_common.h"
 #include "system/ui/ui_bmp_window_frame.h"
 

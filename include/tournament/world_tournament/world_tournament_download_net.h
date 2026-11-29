@@ -2,8 +2,8 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_NET_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // Downloads battle tournaments over Wi-Fi

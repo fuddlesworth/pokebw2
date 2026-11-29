@@ -1,7 +1,7 @@
 // The ROM names this file gf_standard.c.
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "nitro/math.h"
 #include "nitro/os.h"

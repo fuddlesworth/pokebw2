@@ -14,7 +14,7 @@ void main(void);
 void SetMainMemoryPriorityBlocked(BOOL blocked);
 
 // Declarations that belong to headers main.c does not own, to be moved there:
-// gfl/gfl_sound.h. The sound thread of snd_sys.c
+// system/sound/sound_system.h. The sound thread of snd_sys.c
 extern OSThread g_GFLSndThread;
 
 #endif // POKEBW2_SYSTEM_SYSTEM_MAIN_H

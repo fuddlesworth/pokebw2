@@ -5,8 +5,8 @@
 
 // The game's setup of the GFL library (gfl_use.c): the heaps, the archive paths, the HBlank and VBlank tasks and the
 // linear congruential random numbers. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). The
-// tasks are declared in gfl/gfl_tcb.h, the random numbers in gfl/gfl_random.h, the archive paths in gfl/gfl_arc.h and
-// the lid's volume callbacks in gfl/gfl_sound.h
+// tasks are declared in gfl/gfl_tcb.h, the random numbers in gfl/gfl_random.h, the archive paths in gfl/gfl_arc_tool.h
+// and the lid's volume callbacks in system/sound/sound_system.h
 
 void GFLAppInit(void);
 void GFLAppUpdate(void);

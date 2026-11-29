@@ -5,17 +5,17 @@
 #include "field/camera/camera.h"
 #include "field/weather/weather.h"
 #include "field/weather/weather_3d_bg.h"
-#include "field/weather/weather_environment.h"
 #include "field/weather/weather_fog.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "field/weather/weather_light.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"
 #include "system/sound/sound_field_sound.h"
+#include "system/sound/sound_system.h"
 
 // The weather's graphics, which the particles use
 typedef struct {

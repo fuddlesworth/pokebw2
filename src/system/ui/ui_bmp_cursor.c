@@ -1,9 +1,9 @@
 // The ROM names this file bmp_cursor.c.
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_string.h"
 #include "gfl/graphics/graphics_bmp.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_bmp_cursor.h"
 #include "system/ui/ui_print_system.h"
 

@@ -1,9 +1,9 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
-#include "save/save_key_info.h"
 #include "system/save_data/save_data_key_data.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/ui/ui_key_info.h"
 
 // The Key System's key information: the keys unlocked and enabled, and the difficulty, the city and the chamber that
 // they set. Each is kept as a constant exclusive-ored with a seed. It lies in save block 0x45 and at the start of the

@@ -2,9 +2,9 @@
 #define POKEBW2_SYSTEM_UI_UI_TIME_ICON_H
 
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_tcb_list.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 
 typedef struct WaitIcon WaitIcon;

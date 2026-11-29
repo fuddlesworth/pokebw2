@@ -1,6 +1,6 @@
 #include "types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 
 #define G3D_MGR_SCENE_MAX 64

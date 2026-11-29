@@ -2,189 +2,107 @@
 #define POKEBW2_PML_PML_REGULATION_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
-#include "gfl/heap/heap.h"
+#include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_regulation.h"
 #include "struct_decls.h"
 
-// The parameters of a regulation, for Regulation_GetParam, Regulation_SetParam and Regulation_CheckParamBit
+// The save block that swan calls the tournament block: two entries of 0x160 bytes, each a regulation with the
+// competition's data after it, whose fields a number picks, and two records of the teams entered
+
+#define TOURNAMENT_ENTRY_MAX 2
+#define TOURNAMENT_TEAM_MAX 6
+
+// The fields of an entry, for TournamentEntry_GetField and TournamentEntry_SetField
 enum {
-    // The message of the regulation's name in the regulations' text bank
-    REGULATION_PARAM_NAME,
-    REGULATION_PARAM_1,
-    REGULATION_PARAM_MIN_COUNT,
-    REGULATION_PARAM_MAX_COUNT,
-    REGULATION_PARAM_LEVEL,
-    REGULATION_PARAM_LEVEL_MODE,
-    REGULATION_PARAM_MAX_LEVEL_TOTAL,
-    REGULATION_PARAM_ALLOW_SAME_SPECIES,
-    REGULATION_PARAM_ALLOW_SAME_ITEM,
-    // Bit arrays, which only Regulation_CheckParamBit reads
-    REGULATION_PARAM_BANNED_SPECIES,
-    REGULATION_PARAM_BANNED_ITEMS,
-    REGULATION_PARAM_REQUIRED_SPECIES,
-    REGULATION_PARAM_REQUIRED_FORM,
-    REGULATION_PARAM_LAUNCHER,
-    // A bit array as well
-    REGULATION_PARAM_SHOOTER_DISABLED_ITEMS,
-    REGULATION_PARAM_GAME_TIME_LIMIT,
-    REGULATION_PARAM_COMMAND_TIME_LIMIT,
-    REGULATION_PARAM_ALLOW_NICKNAMES,
-    // The battle view's idle effects (idleEffects)
-    REGULATION_PARAM_IDLE_EFFECTS,
-    REGULATION_PARAM_SHOW_PARTNERS,
-    REGULATION_PARAM_TIME_LIMIT,
-    REGULATION_PARAM_BATTLE_TYPE,
-    REGULATION_PARAM_MAX_BATTLES
+    TOURNAMENT_FIELD_VERSION_MASK = 1,
+    TOURNAMENT_FIELD_CUP_ID,
+    TOURNAMENT_FIELD_UNK154,
+    TOURNAMENT_FIELD_START_YEAR,
+    TOURNAMENT_FIELD_START_MONTH,
+    TOURNAMENT_FIELD_START_DAY,
+    TOURNAMENT_FIELD_END_YEAR,
+    TOURNAMENT_FIELD_END_MONTH,
+    TOURNAMENT_FIELD_END_DAY,
+    TOURNAMENT_FIELD_REGISTRATION_STATE,
+    TOURNAMENT_FIELD_VARIANT,
+    TOURNAMENT_FIELD_ALLOW_REMATCH
 };
 
-// The battle a regulation is for (battleType), in the order of the regulation data's battle_type
+// The fields of a team's record, for TournamentTeam_GetField
 enum {
-    REGULATION_BATTLE_SINGLE,
-    REGULATION_BATTLE_DOUBLE,
-    REGULATION_BATTLE_TRIPLE,
-    REGULATION_BATTLE_ROTATION,
-    REGULATION_BATTLE_MULTI,
+    TOURNAMENT_TEAM_SPECIES,
+    TOURNAMENT_TEAM_FORM,
+    TOURNAMENT_TEAM_HAS_ITEM,
+    TOURNAMENT_TEAM_GENDER,
 };
 
-struct Regulation {
-    u8 name;
-    u8 ruleNo;
-    // How many Pokémon may be entered
-    u8 minCount;
-    u8 maxCount;
-    // The level, and how it applies: 0 not, 1 a minimum, 2 a maximum, 3 a cap, 4 the level of all, 5 a raise to it
-    u8 level;
-    u8 levelMode;
-    // The most that the levels of the team may add up to
-    u16 maxLevelTotal;
-    // Whether two Pokémon of a species, and two of a held item, may be entered
-    u8 allowSameSpecies;
-    u8 allowSameItem;
-    // A bit for each species and each item that is banned
-    u8 bannedSpecies[0x52];
-    u8 bannedItems[0x4c];
-    // The Pokémon that the team must have
-    u16 requiredSpecies;
-    u8 requiredForm;
-    // The Wonder Launcher: 2 leaves it to the players
-    u8 launcher;
-    // A bit for each Shooter item that can't be used (ShooterItem_IsEnabled)
-    u8 shooterDisabledItems[0x7];
-    // The battle's time limit and each turn's command time limit, which the battle setup multiplies by 60
-    u8 gameTimeLimit;
-    u8 commandTimeLimit;
-    // Whether nicknames are kept
-    u8 allowNicknames;
-    // The battle view's idle effects, which only downloaded tournaments set: bit 0 starts them sooner and bit 1 plays
-    // them while a message waits (BTL_SETUP_FLAG_SHORT_IDLE_WAIT, BTL_SETUP_FLAG_MSG_IDLE_EFFECTS), and moves a
-    // Wi-Fi tournament to the stage that the World Championships use (wifibattlematch_sys.c)
-    u8 idleEffects;
-    u8 unused;
-    // Whether the partners' teams are shown in the selection, and its time limit
-    u8 showPartners;
-    u8 timeLimit;
-    u8 battleType;
-    // How many battles may be played
-    u8 maxBattles;
-}; // size: 0xbc
+struct TournamentEntry {
+    Regulation regulation;
+    // The game versions that may enter, a bit for each
+    u32 versionMask;
+    // The start of the competition's card, which the card info copies
+    u8 cardData[0x92];
+    s16 cupId;
+    s8 unk154;
+    // When the competition starts and ends
+    s8 startYear;
+    s8 startMonth;
+    s8 startDay;
+    s8 endYear;
+    s8 endMonth;
+    s8 endDay;
+    // The registration state: WBM_REGISTRATION_* for 0 to 4, and 5 for an entry that was reset
+    s8 registrationState;
+    // What picks the card's colors, and whether an opponent already battled may be battled again
+    u8 variant;
+    u8 allowRematch;
+    // getCRC16 of everything before it
+    u16 crc;
+}; // size: 0x160
 
-// What Regulation_GetShooterSettings fills in from a regulation
+// The Pokémon of a team entered
 typedef struct {
-    u8 disabledItems[0x7];
-    u8 launcher;
-} RegulationShooterSettings;
+    u16 species[TOURNAMENT_TEAM_MAX];
+    u8 form[TOURNAMENT_TEAM_MAX];
+    // A bit for each Pokémon: whether it holds an item, and its gender
+    u8 hasItem;
+    u8 gender;
+    // Never accessed: a team is cleared and copied whole
+    u8 padding14[0xa];
+} TournamentTeam; // size: 0x1e
 
-// The rules of a battle, such as the level cap
-Regulation *Regulation_Create(HeapID heapId);
-void Regulation_Copy(const Regulation *src, Regulation *dest);
-// The regulation's name
-StrBuf *makeStrbufLoadBattleTypeText(Regulation *regulation, HeapID heapId);
-// A parameter of the regulation, which is 0 for the bit arrays
-u32 Regulation_GetParam(Regulation *regulation, u32 param);
-// Whether a bit of one of the regulation's bit arrays is set
-BOOL Regulation_CheckParamBit(Regulation *regulation, u32 param, int index);
-void Regulation_GetShooterSettings(Regulation *regulation, RegulationShooterSettings *out);
-// poke_regulation.c, which the ROM names: checks of Pokémon and parties against a regulation. Names are not swan's
+struct TournamentBlock {
+    TournamentEntry entries[TOURNAMENT_ENTRY_MAX];
+    TournamentTeam teams[TOURNAMENT_ENTRY_MAX];
+}; // size: 0x2fc
 
-// What a party fails a regulation by, which PokeRegulation_CheckPicked, PokeRegulation_CheckPartyCanEnter and
-// PokeRegulation_CheckParty return
-enum {
-    REGULATION_RESULT_OK,
-    // The levels of the Pokémon add up to more than the regulation allows
-    REGULATION_RESULT_LEVEL_TOTAL,
-    REGULATION_RESULT_SAME_SPECIES,
-    REGULATION_RESULT_SAME_ITEM,
-    // Too few Pokémon
-    REGULATION_RESULT_COUNT,
-    // A Pokémon the regulation doesn't allow
-    REGULATION_RESULT_POKEMON,
-    REGULATION_RESULT_6,
-    // The Pokémon the regulation asks for is missing
-    REGULATION_RESULT_REQUIRED
-};
-
-// Every reason a Pokémon or a party fails a regulation, as bits
-enum {
-    REGULATION_FAIL_COUNT = 1 << 0,
-    REGULATION_FAIL_LEVEL = 1 << 1,
-    REGULATION_FAIL_SPECIES = 1 << 2,
-    REGULATION_FAIL_SAME_SPECIES = 1 << 3,
-    REGULATION_FAIL_SAME_ITEM = 1 << 4,
-    REGULATION_FAIL_EGG = 1 << 5,
-    REGULATION_FAIL_ITEM = 1 << 6,
-    REGULATION_FAIL_REQUIRED = 1 << 7,
-    REGULATION_FAIL_LEVEL_TOTAL = 1 << 8,
-    REGULATION_FAIL_MOVE = 1 << 9,
-    REGULATION_FAIL_TYPE = 1 << 10
-};
-
-// A rule on top of a regulation, for PokeRegulation_CheckPokemonExtraRule
-typedef struct {
-    // The type a Pokémon must have, or TYPE_NULL
-    u8 type;
-    // Whether Metronome, Torment and Transform are banned
-    u8 banMoves;
-    // A banned move, or MOVE_NONE
-    u16 move;
-} RegulationExtraRule;
-
-// The rules of a regulation as text (PokeRegulation_CreatePrintMsg): the message data and, for each of the six rules,
-// its name and its value. The Union Room's system keeps one in alloc.rpm
-struct RegulationPrintMsg {
-    MsgData *msgData;
-    StrBuf *rule[6];
-    StrBuf *value[6];
-    // Whether the Wonder Launcher is on
-    u8 launcher;
-};
-
-// Checks a Pokémon against the regulation and the extra rule, returning the REGULATION_FAIL_* bits, 0 if it may join
-u32 PokeRegulation_CheckPokemonExtraRule(Regulation *regulation, RegulationExtraRule *rule, PartyPkm *pkm);
-// Checks the Pokémon picked from a party, by their slots from 1, against the regulation
-u32 PokeRegulation_CheckPicked(Regulation *regulation, PokeParty *party, const u8 *picked);
-// Whether a team that the regulation allows can be picked from the party: REGULATION_RESULT_OK,
-// REGULATION_RESULT_COUNT or REGULATION_RESULT_LEVEL_TOTAL
-u32 PokeRegulation_CheckPartyCanEnter(Regulation *regulation, PokeParty *party);
-// Checks a whole party against the regulation, setting the REGULATION_FAIL_* bits of every reason it fails by
-u32 PokeRegulation_CheckParty(Regulation *regulation, PokeParty *party, u32 *flags);
-// Sets the level of the party's Pokémon that the regulation changes the level of
-void PokeRegulation_ApplyLevelToParty(Regulation *regulation, PokeParty *party);
-// Gives the party's Pokémon their species' names unless the regulation allows nicknames
-void PokeRegulation_ApplyNicknamesToParty(Regulation *regulation, PokeParty *party, HeapID heapId);
-// Whether the party has an egg
-BOOL PokeRegulation_PartyHasEgg(Regulation *regulation, PokeParty *party);
-// Allocates a regulation read from arc 106
-Regulation *PokeRegulation_LoadNew(u32 fileId, HeapID heapId);
-// Reads a regulation from arc 106
-void PokeRegulation_Load(u32 fileId, Regulation *regulation);
-// The regulation's rules as text (a RegulationPrintMsg). launcher is used when the regulation leaves the Wonder
-// Launcher to the players
-RegulationPrintMsg *PokeRegulation_CreatePrintMsg(Regulation *regulation, WordSet *wordset, HeapID heapId,
-                                                  BOOL launcher);
-void PokeRegulation_FreePrintMsg(RegulationPrintMsg *printMsg);
-// Picks Pokémon of a party that the regulation allows, by their slots from 1, and returns whether it found a team
-BOOL PokeRegulation_PickTeam(Regulation *regulation, PokeParty *party, u8 *picked);
-// Values out of the parameter's range are ignored
-void Regulation_SetParam(Regulation *regulation, u32 param, int value);
+u32 getSizeofTourneyBlock(void);
+// An entry's regulation, which is the entry itself, and a parameter of the regulation. The battle type is 0x15
+Regulation *TournamentEntry_GetRegulation(TournamentEntry *entry);
+// The entry's data of 0x92 bytes
+void *TournamentEntry_GetCardData(TournamentEntry *entry);
+// An entry's field (a TOURNAMENT_FIELD_*), and setting it
+u32 TournamentEntry_GetField(TournamentEntry *entry, u32 field);
+void TournamentEntry_SetField(TournamentEntry *entry, u32 field, u32 value);
+// Checks the CRC of an entry
+BOOL TournamentEntry_CheckCRC(TournamentEntry *entry);
+// The CRC16 of the first 0x15e bytes of an entry
+u16 CRC16_350bytes(const TournamentEntry *entry);
+// An entry of the block
+TournamentEntry *TournamentBlock_GetEntry(TournamentBlock *block, u32 index);
+// Copies an entry into the block
+void TournamentBlock_SetEntry(TournamentBlock *block, u32 index, const TournamentEntry *entry);
+// Clears a team's record
+void TournamentTeam_Clear(TournamentTeam *team);
+// The record of the team entered with an entry
+TournamentTeam *TournamentBlock_GetTeam(TournamentBlock *block, u32 index);
+// A field (a TOURNAMENT_TEAM_*) of the team's Pokémon number index
+u32 TournamentTeam_GetField(TournamentTeam *team, u32 field, u8 index);
+// Fills a team's record from a party
+void TournamentTeam_SetFromParty(TournamentTeam *team, PokeParty *party);
+void clearTournamentBlock(void *block);
+TournamentBlock *getTournamentBlockAddress(SaveControl *save);
+// Clears the player's VS data
+void clearVSPlayer(void);
 
 #endif // POKEBW2_PML_PML_REGULATION_H

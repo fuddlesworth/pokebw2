@@ -10,8 +10,8 @@
 #include "battle/battle_calculation.h"
 #include "battle/battle_record.h"
 #include "battle/battle_server_command.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/math.h"
 #include "struct_decls.h"
 

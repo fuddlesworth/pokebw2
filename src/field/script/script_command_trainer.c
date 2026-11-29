@@ -3,21 +3,21 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 // Additional helper and table names are our descriptive guesses.
 #include "types.h"
-#include "battle/battle_trainer_data.h"
 #include "field/actor/actor.h"
 #include "field/event/event_battle.h"
 #include "field/event/event_trainer_eye.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_trainer.h"
 #include "field/script/script_trainer_script.h"
-#include "save/save_records.h"
+#include "pml/pml_trainer_tool.h"
 #include "system/sound/sound_event_sound.h"
 #include "system/system_field_event.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_record.h"
 #include "system/system_vm.h"
+#include "system/system_zone_data.h"
 
 static void RecordNimbasaStadiumBattle(FieldScriptEnv *env);
 

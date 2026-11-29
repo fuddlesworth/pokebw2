@@ -1,7 +1,7 @@
 // The ROM names this file palette_anime.c.
 #include "types.h"
 #include "app/research_radar/research_radar_palette_anim.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "system/ui/ui_palette_anim.h"

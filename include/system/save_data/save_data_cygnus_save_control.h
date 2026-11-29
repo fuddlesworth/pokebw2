@@ -6,7 +6,8 @@
 #include "struct_decls.h"
 
 // Pokémon Dream Radar ("Cygnus"): the game's own save block, and the data that Dream Radar writes to the card outside
-// the save. The accessors that overlay 332 uses are declared in save/save_dream_world.h and save/save_control.h
+// the save. The accessors that overlay 332 uses are declared in system/save_data/save_data_dream_world.h and
+// save/save_control.h
 
 // GetDreamRadarFlag's and SetDreamRadarFlag's values
 enum {

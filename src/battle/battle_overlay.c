@@ -1,6 +1,6 @@
 #include "types.h"
 #include "battle/battle_overlay.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "nitro/os.h"
 
 // Whether overlay 219 was loaded

@@ -7,13 +7,13 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_field_g3d_obj.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/map/map_no_grid_mapper.h"
 #include "field/rail/rail_field_rail.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 
 // The 3D models of the field actors (the ROM's fldmmdl_g3dobj.c, by the file name that its allocation passes): which
 // resource group holds the model of each object code, and the actors' per-frame tile checks and animation commands

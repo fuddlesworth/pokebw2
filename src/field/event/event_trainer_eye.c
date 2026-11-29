@@ -10,8 +10,7 @@
 #include "field/effect/effect.h"
 #include "field/encounter/encounter.h"
 #include "field/event/event_trainer_eye.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/script/script_event.h"
 #include "field/script/script_trainer_script.h"
 #include "gfl/heap/heap.h"
@@ -20,6 +19,7 @@
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 // The script of a Trainer's battle, and of the Trainer whose actor uses SCRID_SPECIAL_TRAINER
 #define SCRID_TRAINER_CLASH 0xee8

@@ -1,12 +1,12 @@
 // The ROM names this file ringtone_sys.c.
 #include "types.h"
 #include "constants/sound.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
 #include "nnsys/snd.h"
 #include "system/sound/sound_player_volume_fader.h"
 #include "system/sound/sound_ringtone_system.h"
+#include "system/sound/sound_system.h"
 
 // The field sound system's ringtone. RingtoneSys_Create is swan's (https://github.com/ds-pokemon-hacking/swan,
 // GPL-3.0); the other names are ours

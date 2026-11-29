@@ -2,7 +2,7 @@
 #define POKEBW2_POKESTAR_POKESTAR_EVENT_POKESTAR_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "pokestar/pokestar_book.h"
 #include "pokestar/pokestar_briefing.h"

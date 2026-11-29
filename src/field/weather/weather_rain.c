@@ -3,10 +3,10 @@
 #include "constants/sound.h"
 #include "field/weather/weather.h"
 #include "field/weather/weather_rain.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "system/sound/sound_system.h"
 
 // The rain weathers. The ROM doesn't name the file; the name is a guess. Weather 2 is plain rain: drops that fall
 // at a slant and splash. Weather 6 is a thunderstorm: faster drops over a scrolling background, with lightning

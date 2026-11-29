@@ -1,7 +1,7 @@
 // The script commands of menus: the yes/no window and the list menus. The ROM has no name for the file; scrcmd_menu.c
 // is descriptive. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/menu/menu_message_bg.h"
 #include "field/script/script.h"
 #include "field/script/script_command_menu.h"

@@ -2,13 +2,13 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_GDS_WRAPPER_H
 
 #include "types.h"
-#include "gfl/gfl_nhttp_wrapper.h"
 #include "gfl/heap/heap.h"
 #include "poke_net/poke_net_gds.h"
-#include "save/save_battle_record.h"
-#include "save/save_gds_profile.h"
 #include "struct_decls.h"
+#include "system/net/net_gds_profile.h"
 #include "system/save_data/save_data_musical.h"
+#include "system/system_battle_record.h"
+#include "wifi/device/device_nhttp_wrapper.h"
 
 // The game's side of the Global Data Server (GDS) client, in overlay 201: gds_rap.c, which the ROM's string names, and
 // gds_rap_response.c after it (a guess, after the Generation 4 games' file of the same functions). The Battle

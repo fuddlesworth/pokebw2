@@ -2,9 +2,9 @@
 #define POKEBW2_ENTRALINK_ENTRALINK_EVENT_FUNFEST_H
 
 #include "types.h"
-#include "entralink/entralink_festival.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "struct_decls.h"
+#include "system/system_link_festival.h"
 
 // Overlay 157: the field's events for a Funfest mission starting, ending and being shown. The file's name is a guess;
 // the ROM has no string for it.

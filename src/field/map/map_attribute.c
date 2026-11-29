@@ -2,7 +2,7 @@
 // the rest. The name is descriptive; the ROM has no string for this file. Function names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/map/map_g3d_mapper.h"
 
 static BOOL MapTile_IsNormalTallGrassSingleBtl(u32 tileClass);

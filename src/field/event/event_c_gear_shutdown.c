@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/c_gear/c_gear_power_on_off.h"
 #include "field/event/event_c_gear_shutdown.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/menu/menu_subscreen.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"

@@ -9,7 +9,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
-#include "pml/pml_move.h"
+#include "pml/pml_move_tool.h"
 #include "struct_decls.h"
 
 // Up to four client IDs without repeats, the unused ones 4

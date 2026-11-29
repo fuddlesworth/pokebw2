@@ -2,7 +2,7 @@
 #include "types.h"
 #include "app/mail/mail_tool.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/system_game_data.h"

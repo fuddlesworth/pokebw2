@@ -5,7 +5,7 @@
 // a guess; the ROM has no string for it
 
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
+#include "field/effect/effect_encounter_effect.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
 

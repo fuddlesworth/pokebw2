@@ -3,8 +3,8 @@
 // is a guess; the ROM has no string for it
 
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
-#include "field/field.h"
+#include "field/effect/effect_encounter_effect.h"
+#include "field/map/map.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"

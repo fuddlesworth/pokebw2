@@ -1,6 +1,6 @@
 #include "types.h"
 #include "field/event/event_abyssal_ruins.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script_event.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_save_control.h"

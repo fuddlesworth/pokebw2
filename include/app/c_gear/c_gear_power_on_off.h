@@ -2,7 +2,7 @@
 #define POKEBW2_APP_C_GEAR_C_GEAR_POWER_ON_OFF_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

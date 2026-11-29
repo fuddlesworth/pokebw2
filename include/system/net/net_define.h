@@ -6,7 +6,7 @@
 #include "struct_decls.h"
 
 // The game's side of the network library, in main; the functions that the library and the Wi-Fi icon call are
-// declared in gfl/net/net_gfl_net.h and gfl/net/net_wm_icon.h, and WifiList_AddFriend in save/save_wifi_list.h
+// declared in gfl/net/net_gfl_net.h and gfl/net/net_wm_icon.h, and WifiList_AddFriend in system/net/net_wifi_list.h
 
 // Steps the network each frame, every other frame while the game command base is 0x35
 void NetDefine_Update(void);

@@ -1,10 +1,10 @@
 // The ROM names this file iss_road_sys.c.
 #include "types.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "system/sound/interactive_sound/interactive_sound_road_system.h"
+#include "system/sound/sound_system.h"
 
 // The interactive sound system's routes. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
 // ISSRoadSys_Free, ISSRoadSys_Disable and ISSRoadSys_DisableCore

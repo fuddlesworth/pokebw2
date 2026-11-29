@@ -1,7 +1,7 @@
 #include "system/ui/ui_shortcut_util.h"
 #include "types.h"
 #include "constants/items.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 
 // The Y button's shortcuts: the shortcut menu's position, which GameData keeps, and the shortcuts of the key items. A
 // guessed name, our names

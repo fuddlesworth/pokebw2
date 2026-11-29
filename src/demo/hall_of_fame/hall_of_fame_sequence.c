@@ -7,13 +7,13 @@
 #include "gfl/gfl_graphics.h"
 #include "gfl/gfl_key.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "nitro/gx.h"
 #include "nitro/hw.h"
 #include "pml/pml_multi_cell_sprite.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_wipe.h"
 
 // The Hall of Fame entry demo's sequences: the set-up, the first scene, which shows the team's Pokémon one by one,

@@ -1,8 +1,8 @@
 // The ROM names this file fld_vreq.c.
 #include "types.h"
-#include "field/effect/effect_display_control.h"
+#include "field/effect/effect_vblank_request.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/hw.h"

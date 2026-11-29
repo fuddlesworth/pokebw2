@@ -2,11 +2,11 @@
 #include "types.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/mi.h"
+#include "pml/pml_chatot_voice.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_chatter.h"
 #include "system/save_data/save_data_save_control.h"
 
 // The Chatot's recorded cry (Perap is Chatot's Japanese name). The name is the ROM's string. Block 0x24.

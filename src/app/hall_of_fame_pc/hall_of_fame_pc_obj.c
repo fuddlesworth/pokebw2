@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc_main.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc_obj.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_math_util.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/graphics/graphics_cell_actor.h"

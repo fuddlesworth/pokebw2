@@ -1,9 +1,9 @@
 // The ROM names this file comm_player_support.c.
 #include "system/net/net_comm_player_support.h"
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_player_info.h"
+#include "system/system_my_status.h"
 
 // The support that another player gives over communication, used once by the next battle. Our names
 

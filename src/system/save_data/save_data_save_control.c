@@ -1,18 +1,18 @@
 // The ROM names this file save_control.c.
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/save/save_backup_system.h"
-#include "save/save_download_data.h"
-#include "save/save_key_info.h"
-#include "save/save_outside.h"
 #include "system/save_data/save_data_cygnus_save_control.h"
+#include "system/save_data/save_data_download_data.h"
 #include "system/save_data/save_data_memory_link.h"
 #include "system/save_data/save_data_musical.h"
+#include "system/save_data/save_data_outside.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_save_table.h"
 #include "system/save_data/save_data_trainer_data.h"
+#include "system/ui/ui_key_info.h"
 
 // The game's save: loading it when the game starts, saving it a step at a time, and the extra saves. The name is the
 // ROM's string, and SaveControlWork, ctrl, sv_extra and extra_id are the names its assertions keep. The tables of the

@@ -2,8 +2,8 @@
 #define POKEBW2_SYSTEM_SYSTEM_PASS_POWER_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // The Pass Power screen (overlay 328, gpower_app.c, a guessed name): the running Pass Powers, and the ones the player

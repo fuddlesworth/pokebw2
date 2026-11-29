@@ -3,12 +3,11 @@
 #include "constants/obj_codes.h"
 #include "field/actor/actor.h"
 #include "field/camera/camera.h"
-#include "field/field.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/map/map_control_hybrid.h"
 #include "field/map/map_controller.h"
 #include "field/map/map_no_grid_mapper.h"
-#include "field/map/map_zone.h"
 #include "field/player/player.h"
 #include "field/player/player_state.h"
 #include "field/rail/rail_field_rail.h"
@@ -19,6 +18,7 @@
 #include "nitro/fx.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 // What FieldPlayer_GetMoveDirByKey returns when no direction is held
 #define MOVE_DIR_NONE 9

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "struct_decls.h"
 
 // Overlay 25: the Funfest missions of type 5, on entering a zone. It picks which of the zone's places get a person,

@@ -12,8 +12,8 @@
 #include "field/actor/actor_move_code_pair.h"
 #include "field/effect/effect.h"
 #include "field/event/event_trainer_eye.h"
-#include "field/field.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "nitro/fx.h"
 
 // A position in fx32 and the grid square that holds it

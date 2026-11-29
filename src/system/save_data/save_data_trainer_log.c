@@ -1,10 +1,10 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_std.h"
 #include "nitro/fx.h"
-#include "save/save_trainer_log.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/save_data/save_data_trainer_log.h"
 #include "system/ui/ui_string_tool.h"
 
 // The log of thirty trainers met, in the order of the value the scripts match against a fortune drawn from the

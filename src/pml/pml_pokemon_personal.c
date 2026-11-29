@@ -2,11 +2,11 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 
 // The species' data of the personal archives: this game's, and Black and White's. The file's name is the ROM's
 // string; the functions' names are swan's

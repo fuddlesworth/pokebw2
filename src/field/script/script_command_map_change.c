@@ -6,9 +6,8 @@
 #include "field/effect/effect.h"
 #include "field/event/event_data.h"
 #include "field/event/event_map_change.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_no_grid_mapper.h"
-#include "field/map/map_zone.h"
 #include "field/script/script.h"
 #include "field/script/script_command_map_change.h"
 #include "gfl/heap/heap.h"
@@ -17,6 +16,7 @@
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
 #include "system/system_vm.h"
+#include "system/system_zone_data.h"
 
 // The world position of a tile
 #define GRID_TO_FX32(n) ((n) * FX32_CONST(16))

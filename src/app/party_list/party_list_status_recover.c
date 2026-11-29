@@ -4,9 +4,9 @@
 #include "constants/species.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_item.h"
-#include "pml/pml_move.h"
-#include "pml/pml_personal.h"
+#include "pml/pml_move_tool.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 
 // What an item from the bag does to a Pokémon: whether it can be used, and using it. The ROM doesn't name this file;
 // the name is a guess, after the file that does this in HeartGold and SoulSilver

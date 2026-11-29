@@ -4,12 +4,12 @@
 // argument. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 // Additional helper and table names are our descriptive guesses.
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_field_battle.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_regulation.h"
-#include "save/save_box.h"
+#include "pml/pml_pokemon_regulation.h"
+#include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"

@@ -1,8 +1,8 @@
 #include "types.h"
 #include "constants/flags.h"
-#include "field/map/map_zone.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
+#include "system/system_zone_data.h"
 
 const RespawnZoneInfo RESPAWN_ZONE_INFO[82] = {
     { EVENT_FLAG_ARRIVED_NUVEMA_TOWN, 0, 1, 0, 390, 6, 8, 389, 782, 748, 389, 782, 748 },

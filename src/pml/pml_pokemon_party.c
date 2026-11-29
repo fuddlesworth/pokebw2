@@ -1,7 +1,7 @@
 // The ROM names this file pokeparty.c.
 #include "types.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/save_data/save_data_save_control.h"

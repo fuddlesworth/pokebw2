@@ -2,10 +2,10 @@
 #define POKEBW2_FIELD_EVENT_EVENT_MAP_CHANGE_H
 
 #include "types.h"
-#include "field/map/map_zone.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
+#include "system/system_zone_data.h"
 
 GameEvent *CreateGameEntryPointEvent(GameSystem *gsys, GameSystemProcData *procData);
 GameEvent *EventGameOpening_Create(GameSystem *gsys, GameSystemProcData *procData);

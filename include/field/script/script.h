@@ -2,11 +2,11 @@
 #define POKEBW2_FIELD_SCRIPT_SCRIPT_H
 
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
+#include "field/script/script_command_stadium.h"
 #include "field/script/script_trainer_script.h"
-#include "field/script_facility/script_facility_stadium_script.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
 #include "system/ui/ui_time_icon.h"

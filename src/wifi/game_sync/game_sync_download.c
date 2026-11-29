@@ -5,11 +5,11 @@
 
 #include "types.h"
 #include "dwc/nd.h"
-#include "gfl/gfl_dwc_wrapper.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
+#include "wifi/device/device_dwc_wrapper.h"
 #include "wifi/game_sync/game_sync_download.h"
 
 // How long a call may take, in frames

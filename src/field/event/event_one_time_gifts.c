@@ -1,8 +1,8 @@
 // The gifts given only once, which the trainer card's table keeps as keys made from the player's ID. Function names
 // from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "save/save_player_info.h"
-#include "save/save_trainer_card.h"
+#include "field/event/event_one_time_gifts.h"
+#include "system/system_my_status.h"
 
 #define ONESHOT_DR_COUNT 8
 

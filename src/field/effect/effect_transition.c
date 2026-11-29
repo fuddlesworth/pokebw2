@@ -3,12 +3,11 @@
 #include "types.h"
 #include "constants/directions.h"
 #include "field/effect/effect_building_enter_effect.h"
+#include "field/effect/effect_go_out_effect.h"
 #include "field/event/event_season_banner.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
-#include "field/map/map_zone.h"
 #include "field/menu/menu_message_bg.h"
-#include "field/weather/weather_lens_flare.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_fade.h"
@@ -18,6 +17,7 @@
 #include "nitro/os.h"
 #include "system/system_field_event.h"
 #include "system/system_game_event.h"
+#include "system/system_zone_data.h"
 #include "system/ui/ui_wipe.h"
 
 typedef struct {

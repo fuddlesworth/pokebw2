@@ -1,9 +1,9 @@
 #include "types.h"
-#include "field/map/map.h"
-#include "field/map/map_chunk.h"
+#include "field/map/map_attribute.h"
+#include "field/map/map_build_model.h"
+#include "field/map/map_g3d_map.h"
 #include "field/map/map_g3d_mapper.h"
-#include "field/map/map_prop.h"
-#include "field/map/map_terrain_animator.h"
+#include "field/map/map_ground_anim.h"
 
 // A 'WB' chunk file, the usual kind: a model, one layer of terrain and props. The ROM doesn't name the file; the name
 // is a guess. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); WBChunkFile is ours

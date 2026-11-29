@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "app/pokedex/pokedex_search_main.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_print_system.h"
 
 // pokedex_search_bmp.c: the windows and text of the Pokédex's search screen. The ROM doesn't name this file;

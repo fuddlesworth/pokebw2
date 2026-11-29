@@ -6,8 +6,8 @@
 
 #include "types.h"
 #include "field/encounter/encounter.h"
-#include "save/save_encounter.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_encounter.h"
 
 // The kinds of encounter, which pick the zone's slots
 enum {

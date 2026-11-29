@@ -1,12 +1,12 @@
 // Script commands 0x2b2 to 0x2b7, which read the data the save keeps at 0x68 of SaveControl
-// (save/save_download_data.h): its flags, values and names, and the musical program and props in it. The name is
-// descriptive; the data looks like what the game downloads
+// (system/save_data/save_data_download_data.h): its flags, values and names, and the musical program and props in it.
+// The name is descriptive; the data looks like what the game downloads
 #include "types.h"
 #include "field/script/script.h"
 #include "field/script/script_command_download_data.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
-#include "save/save_download_data.h"
+#include "gfl/text/text_string_buffer.h"
+#include "system/save_data/save_data_download_data.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"

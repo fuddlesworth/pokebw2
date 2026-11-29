@@ -2,8 +2,8 @@
 #define POKEBW2_FIELD_GIMMICK_GIMMICK_CASTELIA_RUSH_H
 
 #include "types.h"
-#include "field/field_async_proc.h"
-#include "gfl/gfl_overlay.h"
+#include "field/map/map_function.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "struct_decls.h"
 
 // Overlay 121: the crowds of Castelia City's streets, a field process. Its function and data names are our own;

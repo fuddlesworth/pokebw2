@@ -3,9 +3,9 @@
 
 #include "field/encounter/encounter_effect_ripple.h"
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
+#include "field/effect/effect_encounter_effect.h"
 #include "field/encounter/encounter_effect_capture.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"

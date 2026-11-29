@@ -6,7 +6,7 @@
 #include "field/script/script.h"
 #include "field/script/script_command_pep_quiz.h"
 #include "gfl/gfl_random.h"
-#include "save/save_adventure.h"
+#include "system/save_data/save_data_adventure.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 

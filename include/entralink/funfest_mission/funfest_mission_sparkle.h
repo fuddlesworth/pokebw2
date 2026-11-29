@@ -6,9 +6,9 @@
 
 #include "types.h"
 #include "field/effect/effect.h"
-#include "field/map/map_zone.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
+#include "system/system_zone_data.h"
 
 #define FEST_SPARKLE_MAX 8
 

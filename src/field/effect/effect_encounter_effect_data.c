@@ -4,7 +4,7 @@
 // is no end of comm_entry_menu.c, which nothing of this table uses, so it is a file of its own. Table name from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
+#include "field/effect/effect_encounter_effect.h"
 #include "field/encounter/encounter_effect_model.h"
 #include "field/encounter/encounter_effect_ripple.h"
 #include "field/encounter/encounter_effect_spread.h"

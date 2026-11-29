@@ -8,9 +8,8 @@
 #include "app/ui/ui_frame_list.h"
 #include "app/ui/ui_scene.h"
 #include "constants/sound.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
@@ -19,6 +18,7 @@
 #include "nitro/gx.h"
 #include "nitro/hw.h"
 #include "system/save_data/save_data_pokedex.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_data.h"
 #include "system/ui/ui_palette_anim.h"
 

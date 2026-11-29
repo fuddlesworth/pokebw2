@@ -4,13 +4,13 @@
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_record_select.h"
 #include "communication/irc/irc_battle_match.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
-#include "save/save_battle_subway_save.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_battle_subway.h"
 #include "system/system_battle_setup.h"
 #include "system/system_easy_chat.h"
+#include "system/system_my_status.h"
 
 // The Battle Subway's work while the player is on the subway, which GameData_GetBSubwayScrWork returns. Overlay 33's
 // bsubway_scr.c and overlay 12 keep it, and script plugin 1 (overlay 50) drives it

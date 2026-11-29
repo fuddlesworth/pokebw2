@@ -2,7 +2,7 @@
 #include "battle/select/select_bag_main.h"
 #include "constants/arc.h"
 #include "constants/items.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "system/system_shooter_item.h"
 

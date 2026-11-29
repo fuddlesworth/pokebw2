@@ -1,10 +1,10 @@
 #include "types.h"
-#include "field/map/map.h"
-#include "field/map/map_chunk.h"
+#include "field/map/map_attribute.h"
+#include "field/map/map_build_model.h"
+#include "field/map/map_g3d_map.h"
 #include "field/map/map_g3d_mapper.h"
-#include "field/map/map_prop.h"
-#include "field/map/map_terrain_animator.h"
-#include "gfl/gfl_std.h"
+#include "field/map/map_ground_anim.h"
+#include "gfl/gfl_gf_standard.h"
 
 // A 'GC' chunk file, with two layers of terrain: a model, the terrain of each layer and props. The ROM doesn't name the
 // file; the name is a guess. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0);

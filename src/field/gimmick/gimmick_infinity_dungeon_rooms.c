@@ -7,7 +7,7 @@
 #include "constants/version.h"
 #include "constants/zones.h"
 #include "field/gimmick/gimmick_infinity_dungeon.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/math.h"
 
 // The grid a floor's rooms are in is 4 rooms wide, and a walk can go back at most this many rooms

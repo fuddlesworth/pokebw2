@@ -2,7 +2,7 @@
 #include "communication/xtransceiver/xtransceiver_camera_system.h"
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"

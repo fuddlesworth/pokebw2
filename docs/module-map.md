@@ -4,7 +4,7 @@ Where each overlay's source files go. The overlay a file belongs to stays in its
 map is only the source layout. Overlays with a `/` split their files across more than one directory.
 
 `src/` mirrors `include/`: every `src/<module>/<subdir>/` has a matching `include/<module>/<subdir>/`. The library and
-header modules — `gfl/`, `pml/`, `save/`, `constants/`, `asm/` and the root headers (`types.h`, `struct_decls.h`) — are
+header modules — `gfl/`, `pml/`, `system/save_data/`, `constants/`, `asm/` and the root headers (`types.h`, `struct_decls.h`) — are
 organized by concern rather than mirroring a `src/` directory, so their headers stay flat.
 
 ## app/ — application UI, one feature subdirectory each
@@ -109,9 +109,9 @@ scripts) and ov146–ov154 (encounter cut-ins), split across the directories abo
 ## pokestar/ — Pokéstar Studios
 - ov023, ov062, ov321, ov322, ov323, ov324, ov325
 
-## save/ — the save overlay and the save-data structures
-- `save/save_outside.c` — ov331
-- `include/save/` holds the save-data structure headers (`records.h`, `player_info.h`, `box.h`, …). The serialization
+## system/save_data/ — the save overlay and the save-data structures
+- `system/save_data/save_data_outside.c` — ov331
+- `include/system/save_data/` holds the save-data structure headers (`records.h`, `player_info.h`, `box.h`, …). The serialization
   declarations (`*_savedata.h`, `save_control.h`, `save_table.h`) live beside their implementations in `system/save_data/`.
 
 ## system/ — the ARM9 main executable

@@ -5,9 +5,9 @@
 #include "app/easy_chat/easy_chat_input_initial_data.h"
 #include "app/ui/ui_message_search.h"
 #include "constants/arc.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 
 // The phrase input's search: the letters typed are kept as initials, and the words of the first letter's initial
 // whose names start with them are listed. The names are ours, guessed

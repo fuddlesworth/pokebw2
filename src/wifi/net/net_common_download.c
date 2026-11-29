@@ -1,13 +1,13 @@
 #include "types.h"
 #include "communication/communication_delivery_beacon.h"
 #include "dwc/nd.h"
-#include "gfl/gfl_dwc_wrapper.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
 #include "system/system_game_data.h"
+#include "wifi/device/device_dwc_wrapper.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
 #include "wifi/net/net_common_download.h"
 
 // The states of a download that wait for the download library

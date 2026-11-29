@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/gimmick/gimmick_roller_coaster.h"
 #include "field/gimmick/gimmick_state.h"
-#include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
 

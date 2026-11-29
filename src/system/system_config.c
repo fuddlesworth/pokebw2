@@ -1,10 +1,10 @@
 // The ROM names this file config.c.
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
-#include "save/save_config.h"
+#include "gfl/text/text_message_data.h"
+#include "system/system_config.h"
 
 // The options (the ROM's string for the file, "config.c"). The names of the fields are guessed.
 

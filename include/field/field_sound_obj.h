@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_FIELD_SOUND_OBJ_H
 
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"

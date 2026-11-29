@@ -4,9 +4,9 @@
 #include "types.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "save/save_player_info.h"
-#include "save/save_tournament_block.h"
+#include "pml/pml_regulation.h"
 #include "struct_decls.h"
+#include "system/system_my_status.h"
 #include "system/ui/ui_print_system.h"
 
 // Overlay 262's wifibattlematch_view.c, named after the ROM's string: the backdrop of the Wi-Fi and live competition

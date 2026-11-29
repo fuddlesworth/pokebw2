@@ -6,12 +6,12 @@
 #include "field/encounter/encounter.h"
 #include "field/event/event_data.h"
 #include "field/event/event_hidden_item.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
+#include "system/system_zone_data.h"
 
 EventData *EventData_Create(HeapID heapId) {
     EventData *data;

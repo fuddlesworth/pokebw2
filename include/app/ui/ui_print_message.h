@@ -2,8 +2,8 @@
 #define POKEBW2_APP_UI_UI_PRINT_MESSAGE_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_print_system.h"
 
 // print_msg.c, a guessed name: printing a string into a window through the print queue

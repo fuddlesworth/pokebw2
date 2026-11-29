@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_BALLOON_H
 
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

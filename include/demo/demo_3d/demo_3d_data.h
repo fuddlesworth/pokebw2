@@ -5,7 +5,7 @@
 // "demo3d_data.c"
 
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"

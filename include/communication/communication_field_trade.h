@@ -2,8 +2,8 @@
 #define POKEBW2_COMMUNICATION_COMMUNICATION_FIELD_TRADE_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // Function and type names from swan; member layout reconstructed from the game code.

@@ -1,9 +1,9 @@
 // The ROM names this file sound_obj.c.
 #include "field/field_sound_obj.h"
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_calculation_tool.h"
-#include "gfl/gfl_g3d.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"

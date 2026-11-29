@@ -1,7 +1,7 @@
 // Whether the pass powers are unlocked by the Entralink levels and the special pass powers' flags. Function names
 // from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the file's name is descriptive
 #include "types.h"
-#include "save/save_high_link.h"
+#include "system/save_data/save_data_high_link.h"
 
 #define PASS_POWER_COUNT 64
 // The loop over the pass powers tests its constant bound before the first pass, which MWCC only keeps for a counter

@@ -6,8 +6,8 @@
 #include "battle/battle_proc.h"
 #include "communication/communication_comm_player.h"
 #include "field/event/event_colosseum_battle.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/system_my_status.h"
 
 // colosseum.c, overlay 28, which the ROM names: the Union Room's colosseum, where up to four players gather their
 // parties for a battle. Its work is shared with union_main.c and overlay 34

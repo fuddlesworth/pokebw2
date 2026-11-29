@@ -3,13 +3,13 @@
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_regulation.h"
 #include "pml/pml_regulation.h"
-#include "save/save_tournament_block.h"
 #include "system/save_data/save_data_save_control.h"
 #include <stddef.h>
 

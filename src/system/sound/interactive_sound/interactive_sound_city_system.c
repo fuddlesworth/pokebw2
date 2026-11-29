@@ -2,11 +2,11 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_city_system.h"
 #include "system/sound/interactive_sound/interactive_sound_city_unit.h"
+#include "system/sound/sound_system.h"
 
 // The interactive sound system's cities. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except
 // ISSCitySys_Free, ISSCitySys_Init, ISSCitySys_UnloadUnits and ISSCitySys_UnloadUnitsCore

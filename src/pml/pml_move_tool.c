@@ -2,9 +2,9 @@
 #include "constants/arc.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_move.h"
+#include "pml/pml_move_tool.h"
 
 // The moves' data, read from ARCID_MOVE_INFO one move at a time, or kept in a cache of the moves asked for last while
 // a battle runs. The functions' names are swan's

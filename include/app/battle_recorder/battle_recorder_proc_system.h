@@ -2,7 +2,7 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_PROC_SYSTEM_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

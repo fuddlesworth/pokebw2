@@ -2,7 +2,7 @@
 #define POKEBW2_APP_C_GEAR_C_GEAR_NO_C_GEAR_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "struct_decls.h"
 
 // The plain touch screen shown in place of the C-Gear (FLD_SUBSCREEN_ID_BLANK_STANDBY and

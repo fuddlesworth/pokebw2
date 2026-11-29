@@ -3,7 +3,7 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 // Additional helper and table names, and those of commands 0x2E8 and 0x2E9, are our descriptive guesses.
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_fade.h"
 #include "gfl/gfl_graphics.h"

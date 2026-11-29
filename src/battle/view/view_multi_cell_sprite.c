@@ -12,7 +12,6 @@
 #include "constants/sound.h"
 #include "constants/species.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "move_effect/move_effect_battle_view_effect.h"
@@ -21,9 +20,10 @@
 #include "nitro/gx.h"
 #include "nnsys/g2d.h"
 #include "pml/pml_multi_cell_sprite.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_graphic.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_hp_gauge.h"
 
 // The data of the Pokémon a sprite shows, copied whole when a Pokémon transforms

@@ -8,14 +8,14 @@
 #include "constants/directions.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_action_command.h"
-#include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/map/map_no_grid_mapper.h"
-#include "field/map/map_zone.h"
 #include "field/rail/rail_field_rail.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_sound.h"
 #include "nitro/fx.h"
 #include "nitro/mi.h"
+#include "system/sound/sound_system.h"
+#include "system/system_zone_data.h"
 
 // The place an actor holds on the rail, with the rail unit that follows it, at the start of the actor's work for its
 // move code

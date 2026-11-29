@@ -3,9 +3,9 @@
 // Additional helper and table names are our descriptive guesses.
 #include "types.h"
 #include "constants/sound.h"
-#include "field/encounter/encounter_3d_cutin.h"
+#include "field/effect/effect_particle.h"
 #include "gfl/g3d/g3d_particle.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 

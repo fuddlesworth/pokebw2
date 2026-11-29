@@ -4,9 +4,9 @@
 #include "types.h"
 #include "app/pokedex/pokedex_area_list_view.h"
 #include "app/pokedex/pokedex_common.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/gfl_tcb.h"
+#include "gfl/text/text_message_data.h"
 #include "struct_decls.h"
 #include "system/ui/ui_word_set.h"
 

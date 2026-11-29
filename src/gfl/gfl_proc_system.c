@@ -1,7 +1,7 @@
 // The ROM names this file procsys.c.
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
 

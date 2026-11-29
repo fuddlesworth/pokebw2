@@ -2,12 +2,12 @@
 #include "constants/hold_effects.h"
 #include "constants/items.h"
 #include "constants/pokemon.h"
-#include "field/map/map_zone.h"
 #include "gfl/gfl_random.h"
 #include "pml/pml_item.h"
 #include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_high_link.h"
+#include "system/save_data/save_data_high_link.h"
+#include "system/system_zone_data.h"
 
 // The changes of a Pokémon's friendship. The file's name is a guess, from what it does: the ROM has no string for
 // it. The functions' names are swan's (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

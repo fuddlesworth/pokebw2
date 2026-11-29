@@ -6,11 +6,11 @@
 #include "demo/demo_3d/demo_3d_command_system.h"
 #include "demo/demo_3d/demo_3d_data.h"
 #include "demo/demo_3d/demo_3d_engine.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_tcb_list.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_text_speed.h"
 

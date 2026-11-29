@@ -1,6 +1,6 @@
 // The ROM names this file areaman.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/heap/heap_area_manager.h"
 

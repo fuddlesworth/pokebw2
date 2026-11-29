@@ -2,8 +2,8 @@
 #define POKEBW2_APP_MAIL_MAIL_MAILBOX_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // Mailbox button results, also written when returning from the mail viewer.

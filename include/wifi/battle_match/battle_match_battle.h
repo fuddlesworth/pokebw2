@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "battle/battle_proc.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 #include "system/system_battle_setup.h"
 

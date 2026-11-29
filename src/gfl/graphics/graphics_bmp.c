@@ -1,9 +1,9 @@
 // The ROM names this file bmp.c.
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"

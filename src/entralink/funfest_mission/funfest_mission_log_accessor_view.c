@@ -1,13 +1,13 @@
 // The ROM names this file fmission_log_accessor_fv.c.
 #include "types.h"
 #include "entralink/funfest_mission/funfest_mission_log_accessor_view.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_high_link.h"
-#include "save/save_player_info.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/net/net_funfest_mission_beacon.h"
+#include "system/save_data/save_data_high_link.h"
+#include "system/system_my_status.h"
+#include "system/system_zone_data.h"
 #include "system/ui/ui_word_set.h"
 
 // How the Funfest mission's view reads the festival's lists, named after the ROM's "fmission_log_accessor_fv.c". The

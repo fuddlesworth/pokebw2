@@ -4,9 +4,9 @@
 #include "field/event/event_pleasure_boat.h"
 #include "field/gimmick/gimmick_pleasure_boat_rooms.h"
 #include "field/script/script_event.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
+#include "system/sound/sound_system.h"
 
 #define PLEASURE_BOAT_PERIOD 1350
 // The cruise ends once this many periods have passed

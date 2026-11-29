@@ -1,7 +1,7 @@
 #include "types.h"
 #include "communication/union/union_oneself.h"
 #include "entralink/entralink_rival_select.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_misc.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/ui/ui_string_tool.h"

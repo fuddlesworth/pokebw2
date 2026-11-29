@@ -2,13 +2,13 @@
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_giant_chasm_6.h"
+#include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_system.h"
 
 #define GIMMICK_WORK_ID 1

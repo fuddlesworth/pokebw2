@@ -10,7 +10,7 @@
 #include "app/battle_recorder/battle_recorder_proc_system.h"
 #include "app/battle_recorder/battle_recorder_resource.h"
 #include "app/battle_recorder/battle_recorder_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "system/ui/ui_print_system.h"
 #include "text/system/battle_recorder.h"

@@ -1,7 +1,7 @@
 #include "battle/record/record_move_record.h"
 #include "types.h"
 #include "constants/moves.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 
 void BtlMoveRec_Init(BtlMoveRec *rec) {
     u32 i;

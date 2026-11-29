@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/trainer_card/trainer_card.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "nitro/fx.h"

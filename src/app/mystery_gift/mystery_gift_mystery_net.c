@@ -6,16 +6,16 @@
 #include "constants/version.h"
 #include "dwc/dwc.h"
 #include "dwc/nd.h"
-#include "gfl/gfl_dwc_wrapper.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
 #include "nitro/gx.h"
-#include "save/save_mystery_gift.h"
+#include "system/system_mystery_data.h"
 #include "system/system_version.h"
+#include "wifi/device/device_dwc_wrapper.h"
 
 enum {
     WIRELESS_START_STATE_INIT = 0,

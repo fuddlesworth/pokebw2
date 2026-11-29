@@ -2,9 +2,9 @@
 #define POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_UTIL_H
 
 #include "types.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"

@@ -1,6 +1,6 @@
 // The ROM names this file touchpanel.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"

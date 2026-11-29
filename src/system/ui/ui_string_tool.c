@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_string_tool.h"
 
 // Numbers as strings, copies and comparisons of raw strings, accents and case, and compressed strings. The file's

@@ -1,10 +1,10 @@
 // The ROM names this file ctvt_game_cam_graphic.c.
 #include "communication/xtransceiver/comm/comm_game_camera_graphic.h"
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"

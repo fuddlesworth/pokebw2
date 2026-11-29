@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_join_avenue.h"
 #include "struct_decls.h"
+#include "system/join_avenue/join_avenue_data.h"
 #include "system/system_funfest_mission.h"
 
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except the GameBeaconSys_*, GameBeacon_* and

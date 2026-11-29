@@ -1,12 +1,12 @@
 // The ROM names this file mail.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
-#include "pml/pml_mail.h"
-#include "save/save_player_info.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/easy_chat/easy_chat_data.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
+#include "system/system_mail.h"
+#include "system/system_my_status.h"
 #include "system/system_version.h"
 
 // The mail: a mailbox of MAIL_COUNT mails, and the mail of one Pokémon. The ROM's string for the file is "mail.c".

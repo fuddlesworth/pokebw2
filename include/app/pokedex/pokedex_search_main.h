@@ -5,10 +5,10 @@
 #include "app/pokedex/pokedex_search.h"
 #include "app/pokedex/pokedex_search_engine.h"
 #include "app/ui/ui_frame_list.h"
-#include "gfl/gfl_string.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/ui/ui_print_system.h"
 

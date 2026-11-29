@@ -2,13 +2,13 @@
 #include "types.h"
 #include "communication/union/union_comm.h"
 #include "communication/union/union_main.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "nitro/math.h"
 #include "nitro/os.h"
-#include "save/save_player_info.h"
+#include "system/system_my_status.h"
 
 static void UnionApp_CheckJoinedLeft(UnionApp *app);
 static void UnionApp_SendStatus(UnionApp *app);

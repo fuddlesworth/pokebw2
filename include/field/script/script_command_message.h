@@ -7,8 +7,8 @@
 
 #include "types.h"
 #include "field/script/script.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_string.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 #include "system/system_vm.h"

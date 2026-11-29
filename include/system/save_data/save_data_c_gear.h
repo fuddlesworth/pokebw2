@@ -2,9 +2,9 @@
 #define POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_C_GEAR_H
 
 #include "types.h"
-#include "save/save_shortcut.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
+#include "system/save_data/save_data_shortcut.h"
 
 #define CGEAR_PHRASE_MAX 5
 #define CGEAR_PANEL_MAX 6

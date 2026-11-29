@@ -2,12 +2,12 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_high_link.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/net/net_beacon_status.h"
+#include "system/save_data/save_data_high_link.h"
 
 // The game's beacon status, kept in GameData: among others, the greeting that the player's beacons send
 

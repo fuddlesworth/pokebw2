@@ -8,14 +8,14 @@
 #include "communication/xtransceiver/local/local_script_mode.h"
 #include "communication/xtransceiver/local/local_util.h"
 #include "communication/xtransceiver/xtransceiver.h"
-#include "field/map/map_zone.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
+#include "system/system_zone_data.h"
 
 // The proc of the Xtransceiver's calls with the game's characters, named after the ROM's "local_tvt_sys.c": it makes
 // the parts every mode shares and runs the mode the parameters ask for

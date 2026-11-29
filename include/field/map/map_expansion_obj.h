@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_MAP_MAP_EXPANSION_OBJ_H
 
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

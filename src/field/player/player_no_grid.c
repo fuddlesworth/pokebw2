@@ -8,20 +8,20 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_action_command.h"
 #include "field/event/event_data.h"
-#include "field/field.h"
 #include "field/map/map.h"
-#include "field/map/map_zone.h"
+#include "field/map/map_attribute.h"
 #include "field/player/player.h"
 #include "field/player/player_core.h"
 #include "field/player/player_no_grid.h"
 #include "field/player/player_state.h"
 #include "field/rail/rail_field_rail.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
 #include "nitro/mi.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 // What the player is doing, which the next command depends on
 enum {

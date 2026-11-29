@@ -2,9 +2,9 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_BATTLE_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
-#include "tournament/tournament_world_tournament.h"
+#include "tournament/world_tournament/world_tournament.h"
 
 // wbt_battle.c, overlay 134, which the ROM names: the Pokémon World Tournament's rounds, their opponents and battles
 

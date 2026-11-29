@@ -1,7 +1,7 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_dream_world.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_cygnus_save_control.h"
+#include "system/save_data/save_data_dream_world.h"
 #include "system/save_data/save_data_save_control.h"
 #include <stddef.h>
 

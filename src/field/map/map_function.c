@@ -1,8 +1,8 @@
 // The ROM names this file fieldmap_func.c.
 #include "types.h"
-#include "field/field_async_proc.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
+#include "field/map/map_function.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 

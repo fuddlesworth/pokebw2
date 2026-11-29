@@ -1,11 +1,11 @@
 // The ROM names this file mystatus.c.
 #include "types.h"
-#include "app/unity_tower/unity_tower.h"
 #include "constants/version.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_player_info.h"
+#include "gfl/text/text_string_buffer.h"
+#include "system/save_data/save_data_unity_tower.h"
+#include "system/system_my_status.h"
 #include "system/ui/ui_string_tool.h"
 
 // The player's name, IDs, gender, country and region (the ROM's string for the file, "mystatus.c"). The names of the

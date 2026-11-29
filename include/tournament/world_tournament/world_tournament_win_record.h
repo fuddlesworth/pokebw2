@@ -2,8 +2,8 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_WIN_RECORD_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 
 // The Pokémon World Tournament's win record (win_record.c), of overlay 326, which runs with a WbtOv326Param of
 // field/wbt.h. The names are ours

@@ -482,12 +482,13 @@ src/system/net/net_game_comm.c game_comm.c
 src/system/net/net_gds_profile.c gds_profile.c
 src/system/net/net_wifi_list.c wifilist.c
 src/system/net/net_wireless_scan_dwc.c wih_dwc.c
-src/system/save_data/save_data_bag_save_data.c myitem_savedata.c
+src/system/save_data/save_data_bag.c myitem_savedata.c
 src/system/save_data/save_data_battle_subway.c bsubway_savedata.c
 src/system/save_data/save_data_box.c box_savedata.c
 src/system/save_data/save_data_cygnus_save_control.c cygnus_save_control.c
 src/system/save_data/save_data_musical_distribution.c musical_dist_save.c
 src/system/save_data/save_data_net.c net_save.c
+src/system/save_data/save_data_outside.c save_outside.c
 src/system/save_data/save_data_save_control.c save_control.c
 src/system/save_data/save_data_symbol.c symbol_save.c
 src/system/sound/interactive_sound/interactive_sound_3d_sound_system.c iss_3ds_sys.c

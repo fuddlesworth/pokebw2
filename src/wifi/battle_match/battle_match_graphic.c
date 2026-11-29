@@ -1,9 +1,9 @@
 // The ROM names this file wifibattlematch_graphic.c.
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "nitro/gx.h"

@@ -2,7 +2,7 @@
 #include "communication/xtransceiver/comm/comm_microphone.h"
 #include "types.h"
 #include "communication/xtransceiver/xtransceiver_ima_adpcm.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"

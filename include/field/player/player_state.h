@@ -2,10 +2,10 @@
 #define POKEBW2_FIELD_PLAYER_PLAYER_STATE_H
 
 #include "types.h"
-#include "field/map/map_zone.h"
 #include "nitro/fx.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/system_my_status.h"
+#include "system/system_zone_data.h"
 
 // How the player is moving, which FieldPlayerState_GetExState returns. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

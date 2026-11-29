@@ -1,8 +1,8 @@
 // Script commands 0x23B to 0x23D, which drive overlay 133's gimmick (gimmick_nuvema.c). The name is a guess
 #include "types.h"
-#include "field/field.h"
 #include "field/gimmick/gimmick_nuvema.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/script/script.h"
 #include "field/script/script_command_special_pokemon.h"
 #include "system/system_game_data.h"

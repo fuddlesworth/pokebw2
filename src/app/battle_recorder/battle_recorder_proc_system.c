@@ -4,8 +4,8 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_proc_system.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 
 // The steps of BrProcSys_Main

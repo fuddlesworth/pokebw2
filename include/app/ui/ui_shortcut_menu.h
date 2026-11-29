@@ -2,8 +2,8 @@
 #define POKEBW2_APP_UI_UI_SHORTCUT_MENU_H
 
 #include "types.h"
-#include "app/name_input/name_input_name_entry.h"
-#include "field/field_app_call.h"
+#include "app/name_input/name_input_setup.h"
+#include "field/event/event_proc_link.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
 #include "system/ui/ui_shortcut_util.h"

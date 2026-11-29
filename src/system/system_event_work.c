@@ -1,8 +1,8 @@
 #include "types.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
-#include "gfl/gfl_std.h"
-#include "save/save_event_work.h"
+#include "gfl/gfl_gf_standard.h"
+#include "system/system_event_work.h"
 
 // The event work save block: the work values and the flags of the scripts. The temporary flags, from
 // EVENT_FLAG_TEMP_0, are not saved.

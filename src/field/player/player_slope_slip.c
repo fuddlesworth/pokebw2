@@ -6,10 +6,10 @@
 #include "constants/sound.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_action_command.h"
-#include "field/field.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/player/player_slope_slip.h"
-#include "gfl/gfl_sound.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_event.h"
 
 typedef struct {

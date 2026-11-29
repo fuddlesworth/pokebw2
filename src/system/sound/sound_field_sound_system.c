@@ -2,13 +2,13 @@
 #include "types.h"
 #include "constants/sound.h"
 #include "field/field_ambience.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nnsys/snd.h"
 #include "system/sound/sound_field_sound.h"
 #include "system/sound/sound_player_volume_fader.h"
 #include "system/sound/sound_ringtone_system.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_data.h"
 
 // The field's sound system: a queue of BGM requests (fades, a push and pop of one BGM, changes) run by a state machine,

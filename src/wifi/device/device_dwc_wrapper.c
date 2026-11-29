@@ -7,16 +7,16 @@
 #include "dwc/gdb.h"
 #include "dwc/nd.h"
 #include "dwc/vct_audio.h"
-#include "gfl/gfl_dwc_voice_chat.h"
-#include "gfl/gfl_dwc_wrapper.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
 #include "nitro/os.h"
 #include "stdio.h"
 #include "text/system/wifi_error.h"
+#include "wifi/device/device_dwc_wrapper.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
+#include "wifi/device/device_dwc_wrapper_voice_chat.h"
 
 #define _MATCHSTRINGNUM 0x80
 #define MYDWC_STATUS_DATA_SIZE_MAX 0x20

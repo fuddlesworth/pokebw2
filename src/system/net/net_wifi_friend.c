@@ -1,13 +1,13 @@
 #include "types.h"
 #include "dwc/dwc.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
-#include "save/save_player_info.h"
-#include "save/save_wifi_list.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/net/net_define.h"
+#include "system/net/net_wifi_list.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
 
 // Checks of a friend's data or friend key against the friends known, and adding a friend to the Friend Roster.
 // The ROM has no string for the file, so the name is a guess; DWC's own dwc_friend.c is in overlay 11.

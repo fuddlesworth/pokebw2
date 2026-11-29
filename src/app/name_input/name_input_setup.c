@@ -2,11 +2,11 @@
 // The parameters of the name entry (overlay 280). The name is the file's own; setupNameEntry, setupPokemonNameEntry
 // and pokemonNameEntry are swan's names (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "app/name_input/name_input_name_entry.h"
+#include "app/name_input/name_input_setup.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "pml/pml_pokemon_party.h"
 
 #define NAME_ENTRY_NAME_LENGTH 11

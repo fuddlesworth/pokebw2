@@ -1,12 +1,12 @@
 // The ROM names this file iss_city_unit.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
 #include "system/sound/interactive_sound/interactive_sound_city_unit.h"
+#include "system/sound/sound_system.h"
 
 // A city sound unit of the interactive sound system. Names from swan (https://github.com/ds-pokemon-hacking/swan,
 // GPL-3.0), except ISSCityUnit_Free

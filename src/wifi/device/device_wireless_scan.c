@@ -1,13 +1,13 @@
 // The ROM names this file wih.c.
 #include "types.h"
-#include "gfl/gfl_net_wh_pipe.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_wireless_scan.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "nitro/os.h"
 #include "nitro/wm.h"
+#include "wifi/device/device_net_wh_pipe.h"
+#include "wifi/device/device_wireless_scan.h"
 
 // wih.c is named after its embedded string. It is the wireless helper of the GFL net, which grew out of NitroSDK's demo
 // wh.c: the names that follow its functions are the ones it seems to be, and the variable and its fields keep the

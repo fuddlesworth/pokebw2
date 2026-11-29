@@ -2,8 +2,8 @@
 #include "app/pokedex/pokedex_list.h"
 #include "app/pokedex/pokedex_list_main.h"
 #include "app/pokedex/pokedex_list_sequence.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 
 // The process of the Pokédex's list. The ROM doesn't name this file; pokedex_list.c is a guess after the search

@@ -10,10 +10,10 @@
 // field names describe recovered behavior; direction follows swan's Direction field.
 
 #include "types.h"
-#include "field/map/map_zone.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
+#include "system/system_zone_data.h"
 
 // The ID of no point, line, camera or curve, and of a free slot of RailDisabledLines
 #define RAIL_ID_NONE 0xffff

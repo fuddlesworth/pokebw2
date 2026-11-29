@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 
 // The in-game manual, the menu's Help (overlay 319). The ROM names its nine other files; "manual.c" is a guess for
 // the process's own. It runs with a GameManualSubwork of field/event_game_manual.h, and sets its result

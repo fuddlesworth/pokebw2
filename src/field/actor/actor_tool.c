@@ -2,14 +2,14 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_internal.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/map/map_g3d_mapper.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
 #include "system/system_season.h"
+#include "system/system_zone_data.h"
 
 // The grid height of a height on the map
 #define HEIGHT_TO_GRID(height) ((s16)(((height) >> 4) / FX32_ONE))

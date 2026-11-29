@@ -1,12 +1,12 @@
 // The ROM names this file iss_switch_sys.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_set.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_system.h"
+#include "system/sound/sound_system.h"
 
 // The interactive sound system's BGM switches. Each BGM with switches has a switch set, loaded from ARCID_ISS_SWITCH;
 // the system updates the set of the BGM that is playing, and keeps requests to mute switches or fade the master volume

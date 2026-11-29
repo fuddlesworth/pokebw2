@@ -2,10 +2,10 @@
 #include "demo/hall_of_fame/hall_of_fame_demo.h"
 #include "demo/hall_of_fame/hall_of_fame_main.h"
 #include "demo/hall_of_fame/hall_of_fame_sequence.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
-#include "save/save_join_avenue.h"
+#include "system/join_avenue/join_avenue_data.h"
 
 // The Hall of Fame entry demo's process (overlay 265). The file's name is a guess, after hall_of_fame_pc.c
 

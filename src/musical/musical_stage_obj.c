@@ -1,6 +1,6 @@
 // The ROM names this file sta_act_obj.c.
 #include "types.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 #include "gfl/heap/heap.h"
 #include "musical/musical_stage_obj.h"
 #include "nitro/fx.h"

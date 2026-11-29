@@ -1,11 +1,11 @@
 // The ROM names this file net_devwireless.c.
 #include "types.h"
-#include "gfl/gfl_net_device_wireless.h"
-#include "gfl/gfl_net_wh_pipe.h"
-#include "gfl/gfl_wireless_scan.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/wm.h"
+#include "wifi/device/device_net_device_wireless.h"
+#include "wifi/device/device_net_wh_pipe.h"
+#include "wifi/device/device_wireless_scan.h"
 
 // The 8-byte work that the device keeps while it runs
 typedef struct {

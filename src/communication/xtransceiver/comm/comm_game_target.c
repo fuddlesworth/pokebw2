@@ -1,7 +1,7 @@
 #include "communication/xtransceiver/comm/comm_game_target.h"
 #include "types.h"
 #include "communication/xtransceiver/comm/comm_game.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_tcb.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"

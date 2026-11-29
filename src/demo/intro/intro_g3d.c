@@ -2,10 +2,10 @@
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "demo/intro/intro.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_sound.h"
 #include "nitro/hw.h"
+#include "system/sound/sound_system.h"
 
 // The intro's 3D model, which is only loaded in the parts of the intro that show it
 

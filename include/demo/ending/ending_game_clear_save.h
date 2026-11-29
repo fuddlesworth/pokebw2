@@ -2,7 +2,7 @@
 #define POKEBW2_DEMO_ENDING_ENDING_GAME_CLEAR_SAVE_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // The screen after the Champion's defeat (overlay 295): it registers the team in the Hall of Fame, saves the game and

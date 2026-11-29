@@ -3,11 +3,11 @@
 // doesPkmHaveLevelMoveToLearn are swan's names (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_move_reminder.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 
 MoveReminderProcessData *MoveReminderProcessData_Create(HeapID heapId) {
     MoveReminderProcessData *data =

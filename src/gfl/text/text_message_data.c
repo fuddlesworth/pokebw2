@@ -1,10 +1,10 @@
 // The ROM names this file msgdata.c.
 #include "types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 
 // A message file starts with this header, followed by the offset of each language's block. A block is its size,
 // followed by an entry for each message and then the messages

@@ -7,11 +7,11 @@
 #include "app/battle_recorder/battle_recorder_util.h"
 #include "constants/sound.h"
 #include "gfl/gfl_button_manager.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_string.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_string_tool.h"
 
 #define KEY_COLUMNS 5

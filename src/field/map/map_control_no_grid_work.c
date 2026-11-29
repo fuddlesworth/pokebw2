@@ -4,7 +4,7 @@
 #include "types.h"
 #include "field/actor/actor.h"
 #include "field/camera/camera.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_control_hybrid.h"
 #include "field/map/map_controller.h"
 #include "field/map/map_no_grid_mapper.h"

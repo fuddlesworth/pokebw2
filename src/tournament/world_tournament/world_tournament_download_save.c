@@ -1,9 +1,9 @@
 // The ROM names this file t_download_save.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/save/save_backup_system.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"

@@ -1,7 +1,7 @@
 #include "types.h"
-#include "gfl/gfl_net_sync.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
+#include "wifi/net/net_sync.h"
 
 // The steps of NetSync_Update
 enum {

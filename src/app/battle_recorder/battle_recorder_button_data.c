@@ -6,10 +6,10 @@
 #include "app/battle_recorder/battle_recorder_battle_video_rank_proc.h"
 #include "app/battle_recorder/battle_recorder_button_data.h"
 #include "app/battle_recorder/battle_recorder_core.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_word_set.h"
 
 // The menus that lead to a menu, as the menu and the button pressed in each, ending in BR_BTN_LINK_END

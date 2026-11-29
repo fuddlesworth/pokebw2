@@ -1,6 +1,6 @@
 // The ROM names this file wipe_sub.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

@@ -3,21 +3,21 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 // Additional helper and table names, and those of commands 0x207, 0x208, 0x275 and 0x298, are our descriptive guesses.
 #include "types.h"
-#include "field/event/event_daycare.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/event/event_day_care.h"
+#include "field/event/event_one_time_gifts.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_word.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "pml/pml_item.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_bag.h"
-#include "save/save_join_avenue.h"
-#include "save/save_trainer_card.h"
+#include "system/join_avenue/join_avenue_data.h"
+#include "system/save_data/save_data_bag.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
 #include "system/system_vm.h"
+#include "system/system_zone_data.h"
 #include "system/ui/ui_word_set.h"
 
 typedef void (*WordSetLoadFunc)(WordSet *wordSet, u32 index, u32 value);

@@ -2,18 +2,18 @@
 #include "constants/arc.h"
 #include "entralink/entralink_entree_forest.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_symbol_map.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_walking_pokemon_data.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
+#include "system/system_zone_data.h"
 
 typedef struct {
     u16 moveCode;

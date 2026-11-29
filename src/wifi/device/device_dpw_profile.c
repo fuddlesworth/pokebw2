@@ -1,11 +1,11 @@
 #include "types.h"
-#include "app/unity_tower/unity_tower.h"
 #include "constants/language.h"
 #include "constants/version.h"
-#include "gfl/gfl_dpw_profile.h"
-#include "gfl/gfl_std.h"
-#include "save/save_player_info.h"
+#include "gfl/gfl_gf_standard.h"
+#include "system/save_data/save_data_unity_tower.h"
+#include "system/system_my_status.h"
 #include "system/ui/ui_string_tool.h"
+#include "wifi/device/device_dpw_profile.h"
 
 void DpwProfile_Fill(Dpw_Common_Profile *profile, PlayerInfo *playerInfo) {
     MI_CpuFill8(profile, 0, sizeof(Dpw_Common_Profile));

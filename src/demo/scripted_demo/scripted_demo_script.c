@@ -1,9 +1,9 @@
 #include "demo/scripted_demo/scripted_demo.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"
+#include "system/sound/sound_system.h"
 
 // Descriptive file name: the command table separates this interpreter from the demo controller.
 typedef u32 (*CDemoCommandFunc)(CDemoWork *work, const u32 *command);

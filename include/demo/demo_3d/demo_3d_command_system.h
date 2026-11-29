@@ -7,7 +7,7 @@
 #include "demo/demo_3d/demo_3d_capture.h"
 #include "demo/demo_3d/demo_3d_data.h"
 #include "demo/demo_3d/demo_3d_engine.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_tcb_list.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

@@ -1,12 +1,12 @@
 // The ROM names this file pokewood_rec.c.
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_tool.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "pokestar/pokestar_system.h"
-#include "save/save_pokestar.h"
+#include "system/save_data/save_data_pokestar.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 

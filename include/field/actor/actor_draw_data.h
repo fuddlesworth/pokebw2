@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_ACTOR_ACTOR_DRAW_DATA_H
 
 #include "types.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 
 // Overlay 36's field_actor_drawdata.c: the scale of a billboard actor, and the size of its faces in pixels, by its
 // billboard size, which field_actor_billboard.c reads. The file also holds billboard animation sets and the functions

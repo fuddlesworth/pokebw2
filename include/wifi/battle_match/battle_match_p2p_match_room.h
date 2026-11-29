@@ -6,7 +6,7 @@
 // wifi_p2pmatchroom.c (ours, not swan's)
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "nnsys/g2d.h"
 #include "wifi/2d_map/2d_map_command_queue.h"

@@ -4,7 +4,7 @@
 
 #include "battle/view/view_camera.h"
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "move_effect/move_effect_battle_view_effect.h"
 #include "nitro/fx.h"

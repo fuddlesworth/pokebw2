@@ -1,9 +1,9 @@
 #include "types.h"
 #include "constants/arc.h"
-#include "field/field.h"
 #include "field/gimmick/gimmick_underground_ruins.h"
+#include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "nitro/fx.h"
 #include "system/system_game_system.h"
 

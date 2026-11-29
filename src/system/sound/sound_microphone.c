@@ -1,13 +1,13 @@
 // The ROM names this file snd_mic.c.
 #include "types.h"
-#include "gfl/gfl_dwc_voice_chat.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/mic.h"
 #include "nitro/os.h"
-#include "save/save_chatter.h"
+#include "pml/pml_chatot_voice.h"
+#include "system/sound/sound_system.h"
 #include "twl/sndex.h"
+#include "wifi/device/device_dwc_wrapper_voice_chat.h"
 
 // The microphone, which records a Chatot's cry. The name is the ROM's string.
 

@@ -2,9 +2,9 @@
 #include "types.h"
 #include "app/pokemon_status/pokemon_status.h"
 #include "communication/world_trade/world_trade_local.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "system/system_game_system.h"
 

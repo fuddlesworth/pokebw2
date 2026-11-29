@@ -6,9 +6,9 @@
 #include "types.h"
 #include "battle/entree_forest_capture/entree_forest_capture_capture.h"
 #include "battle/entree_forest_capture/entree_forest_capture_main.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 
 struct PdcWork {

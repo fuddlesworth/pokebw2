@@ -1,8 +1,8 @@
 // The ROM names this file iss_switch.c.
 #include "types.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_switch.h"
+#include "system/sound/sound_system.h"
 
 // One switch of the interactive sound system's BGM switch sets: a group of the BGM's tracks that is on or muted, or
 // fades between the two. Names and layout from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

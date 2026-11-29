@@ -3,18 +3,18 @@
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "constants/text_banks.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/gx.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/sound/sound_system.h"
 
 // The summary screen's ribbon page: a scrolling list of the Pokémon's ribbons, each a row drawn into a bitmap shown
 // by sprites, and the name, description and icon of the ribbon picked. The names of the fields and functions are

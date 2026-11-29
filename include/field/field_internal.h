@@ -2,12 +2,12 @@
 #define POKEBW2_FIELD_FIELD_INTERNAL_H
 
 #include "field/camera/camera_scene_area.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_controller.h"
 #include "field/map/map_g3d_mapper.h"
-#include "field/map/map_palace.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "field/map/map_palace_system.h"
+#include "gfl/g3d/g3d_billboard.h"
+#include "system/system_zone_data.h"
 
 // The gimmick work of Field_AllocGimmickWorkBlock, password FIELD_GIMMICK_PASSWORD_NONE for none
 #define FIELD_GIMMICK_PASSWORD_NONE 0xffffffff

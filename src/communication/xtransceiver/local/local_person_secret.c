@@ -11,13 +11,13 @@
 #include "constants/types.h"
 #include "constants/vars.h"
 #include "field/event/event_survey.h"
-#include "gfl/gfl_message.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
-#include "save/save_event_work.h"
+#include "gfl/text/text_message_data.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_survey.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 
 // The steps of LocalTvtSecret_WholeCall

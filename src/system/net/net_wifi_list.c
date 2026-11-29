@@ -1,15 +1,15 @@
 // The ROM names this file wifilist.c.
 #include "types.h"
 #include "dwc/dwc.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/rtc.h"
-#include "save/save_player_info.h"
-#include "save/save_wifi_list.h"
+#include "system/net/net_wifi_list.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_my_status.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
 
 // The Pal Pad: the player's DWC account with the friends' data and records, block 0x1e, and the list of the
 // players traded with, block 0x1f. The file's name is the ROM's; the function names from swan are marked in

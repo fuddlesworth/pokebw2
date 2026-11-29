@@ -1,10 +1,10 @@
 // The ROM names this file musical_stage_sys.c.
 #include "types.h"
 #include "constants/species.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "musical/musical_program.h"
 #include "musical/musical_stage_system.h"
 

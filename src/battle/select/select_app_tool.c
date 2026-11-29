@@ -1,8 +1,8 @@
 // The ROM names this file b_app_tool.c.
 #include "types.h"
 #include "battle/select/select_app_tool.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "system/ui/ui_cursor_move.h"

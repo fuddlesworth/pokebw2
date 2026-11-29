@@ -7,10 +7,10 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_field_g3d_obj.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
-#include "gfl/gfl_sound.h"
+#include "field/map/map.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 
 #define HIDE_KIND_COUNT 3
 

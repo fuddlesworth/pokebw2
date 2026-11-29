@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_code_input.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_button_manager.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_touch_panel.h"

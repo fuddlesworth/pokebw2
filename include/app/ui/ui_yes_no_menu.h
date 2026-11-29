@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "app/ui/ui_scene.h"
-#include "gfl/gfl_string.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/ui/ui_print_system.h"
 

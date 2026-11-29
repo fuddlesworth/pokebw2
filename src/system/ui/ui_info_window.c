@@ -1,9 +1,9 @@
 // The ROM names this file infowin.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/graphics/graphics_bg_system.h"

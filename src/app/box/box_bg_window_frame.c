@@ -5,8 +5,8 @@
 #include "app/box/box_main.h"
 #include "app/box/box_obj.h"
 #include "constants/arc.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "system/ui/ui_bg_window_frame.h"
 

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "battle/battle_adapter.h"
 #include "battle/battle_net.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 
 // A command and its data, as the server sends it to a client

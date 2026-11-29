@@ -2,7 +2,7 @@
 #include "communication/xtransceiver/comm/comm_game_balloon.h"
 #include "types.h"
 #include "communication/xtransceiver/comm/comm_game.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"

@@ -1,14 +1,14 @@
 #include "constants/arc.h"
 #include "demo/scripted_demo/scripted_demo.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"
 #include "nitro/os.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_wipe.h"
 
 // Descriptive name: these callbacks control the demo process and movie playback.

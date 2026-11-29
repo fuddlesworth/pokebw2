@@ -1,7 +1,7 @@
 #include "system/ui/ui_text_speed.h"
 #include "types.h"
-#include "save/save_config.h"
 #include "system/save_data/save_data_trainer_data.h"
+#include "system/system_config.h"
 
 // The waits between characters that the text speeds give. The file has no name in the ROM: text_speed.c is a guess
 // from what its functions do. It follows game_data.c and keeps its own pointer to the save control

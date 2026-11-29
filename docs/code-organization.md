@@ -109,7 +109,7 @@ every section.
   code only uses pointers to it. A struct that only one file uses, such as an event's work, is defined in that file.
   A layout is defined once: two files that need the same struct share it through the owner's header, and a partial
   layout with padding is still the one definition.
-- Headers are grouped like the game's code: `system/` (game system, game data, events), `field/`, `save/`, `gfl/`
+- Headers are grouped like the game's code: `system/` (game system, game data, events), `field/`, `system/save_data/`, `gfl/`
   (Game Freak's library), `pml/` (Pokémon data), `battle/`, `demo/` and `constants/`, whose ID lists, such as species
   and items, are generated from `generated/` (see [Constant lists](data.md#constant-lists)). The libraries'
   headers are in `lib/`, as `lib/nitro/include/nitro/`, `lib/nnsys/include/nnsys/`, `lib/spl/include/spl/`,
@@ -120,7 +120,7 @@ every section.
   DS Download Play parent, wireless helper and flow, which its screens call) and `lib/irc/include/irc/` (the
   infrared link).
   A header is named after the original file that owns its declarations, or after swan's header for it, such as
-  `field/encounter/encounter_3d_cutin.h`.
+  `field/effect/effect_particle.h`.
 - Put functions, data and callback tables used across source files or overlays in the owning file's header. Declare
   external data with `extern` there, and include the header at each use. Do not add `extern` declarations or
   prototypes of other files' functions in a `.c` file. A file includes its own header, so its definitions are checked

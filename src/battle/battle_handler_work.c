@@ -1,7 +1,7 @@
 #include "types.h"
 #include "battle/battle_handler.h"
 #include "battle/battle_handler_work.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 
 void InitState(BtlActionState *state) {
     state->raw = 0;

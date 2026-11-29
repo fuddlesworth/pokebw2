@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/event/event_hidden_item.h"
 #include "gfl/gfl_random.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 
 // The script IDs of the hidden items, and the event flags that hide them once they are found
 #define HIDDEN_ITEM_SCRIPT_START 8000

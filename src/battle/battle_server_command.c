@@ -1,6 +1,6 @@
 #include "types.h"
 #include "battle/battle_server_command.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "stdarg.h"
 
 static void PutU8(BtlServerCmdQueue *que, u8 value);

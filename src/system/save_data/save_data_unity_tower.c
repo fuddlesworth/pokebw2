@@ -1,9 +1,9 @@
 #include "types.h"
-#include "app/unity_tower/unity_tower.h"
 #include "nitro/mi.h"
 #include "pml/pml_country_region.h"
-#include "save/save_player_info.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/save_data/save_data_unity_tower.h"
+#include "system/system_my_status.h"
 
 // The Unity Tower's survey: the trainers met through trades and the GTS, and the countries and regions they came
 // from, which open the tower's floors. The ROM has no string for the file, so the name is a guess (swan's

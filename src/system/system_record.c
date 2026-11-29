@@ -1,6 +1,6 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_records.h"
+#include "gfl/gfl_gf_standard.h"
+#include "system/system_record.h"
 
 // The counters of the records the game keeps (the ROM has no string for the file, so the name is a guess). Their
 // maximums are 0, or one of the values of nines, as the byte of the record in sRecordMaxKind says.

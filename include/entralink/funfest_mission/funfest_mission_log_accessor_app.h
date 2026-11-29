@@ -5,8 +5,8 @@
 // mission's result, named after the ROM's "fmission_log_accessor_fapp.c"
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/net/net_funfest_mission_beacon.h"
 

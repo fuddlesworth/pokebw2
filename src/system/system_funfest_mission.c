@@ -1,8 +1,8 @@
 // The ROM names this file fest_mission.c.
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_std.h"
 #include "system/net/net_funfest_mission_beacon.h"
 #include "system/net/net_game_beacon.h"
 #include "system/system_funfest_mission.h"

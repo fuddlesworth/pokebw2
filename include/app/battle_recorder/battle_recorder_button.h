@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_resource.h"
-#include "gfl/gfl_message.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "struct_decls.h"
 #include "system/ui/ui_bmp_oam.h"
 #include "system/ui/ui_print_system.h"

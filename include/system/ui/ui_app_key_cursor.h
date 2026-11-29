@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_UI_UI_APP_KEY_CURSOR_H
 
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "system/ui/ui_print_system.h"
 

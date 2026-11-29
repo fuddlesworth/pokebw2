@@ -4,7 +4,7 @@
 #include "demo/demo_particle.h"
 #include "demo/evolution/evolution_demo.h"
 #include "gfl/g3d/g3d_particle.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 

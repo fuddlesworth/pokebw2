@@ -5,13 +5,13 @@
 #include "field/actor/actor.h"
 #include "field/camera/camera.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_sound.h"
+#include "field/map/map.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/mi.h"
 #include "nnsys/g3d.h"
+#include "system/sound/sound_system.h"
 
 // A bubble hops up and comes back down, then stays for its wait, and is done
 enum {

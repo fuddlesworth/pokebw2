@@ -7,7 +7,7 @@
 #include "battle/battle_pokemon_param.h"
 #include "battle/view/view_gauge.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"

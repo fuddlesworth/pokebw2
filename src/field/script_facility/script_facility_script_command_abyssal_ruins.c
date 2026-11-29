@@ -1,6 +1,6 @@
 #include "types.h"
-#include "field/field_async_proc.h"
 #include "field/gimmick/gimmick_underwater_effect.h"
+#include "field/map/map_function.h"
 #include "field/script/script.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"

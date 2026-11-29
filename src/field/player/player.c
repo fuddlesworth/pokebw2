@@ -3,11 +3,10 @@
 #include "constants/flags.h"
 #include "constants/obj_codes.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/map/map_g3d_mapper.h"
 #include "field/map/map_no_grid_mapper.h"
-#include "field/map/map_zone.h"
 #include "field/player/player.h"
 #include "field/player/player_core.h"
 #include "field/player/player_grid.h"
@@ -16,9 +15,10 @@
 #include "field/rail/rail_field_rail.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 // The field's player: the core, and the grid and rail movement that the map's controller sets up
 

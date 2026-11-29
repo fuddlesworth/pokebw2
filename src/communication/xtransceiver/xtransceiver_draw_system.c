@@ -1,7 +1,7 @@
 // The ROM names this file draw_system.c.
 #include "communication/xtransceiver/xtransceiver_draw_system.h"
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/fx.h"

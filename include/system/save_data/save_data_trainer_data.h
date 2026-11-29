@@ -2,10 +2,10 @@
 #define POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_TRAINER_DATA_H
 
 #include "types.h"
-#include "save/save_config.h"
-#include "save/save_player_info.h"
-#include "save/save_playtime.h"
 #include "struct_decls.h"
+#include "system/system_config.h"
+#include "system/system_my_status.h"
+#include "system/system_playtime.h"
 
 #define TRAINER_DATA_MARKER_COUNT 22
 #define TRAINER_DATA_MARKER_SET 0xc21e

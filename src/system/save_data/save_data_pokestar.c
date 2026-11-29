@@ -1,6 +1,6 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_pokestar.h"
+#include "gfl/gfl_gf_standard.h"
+#include "system/save_data/save_data_pokestar.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 

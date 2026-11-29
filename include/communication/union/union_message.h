@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "communication/union/union_comm.h"
-#include "field/field.h"
-#include "pml/pml_regulation.h"
+#include "field/map/map.h"
+#include "pml/pml_pokemon_regulation.h"
 #include "struct_decls.h"
 
 // union_msg.c, overlay 34, which the ROM names: the Union Room's messages, menus and their tables. Names are not

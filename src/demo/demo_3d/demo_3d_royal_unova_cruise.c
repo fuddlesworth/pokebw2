@@ -5,7 +5,7 @@
 #include "demo/demo_3d/demo_3d_engine.h"
 #include "demo/demo_3d/demo_3d_exp.h"
 #include "demo/demo_3d/demo_3d_graphic.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"

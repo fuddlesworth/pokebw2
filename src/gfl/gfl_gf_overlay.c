@@ -1,7 +1,7 @@
 // The ROM names this file gf_overlay.c.
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fs.h"
 #include "nitro/os.h"

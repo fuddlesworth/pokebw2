@@ -1,5 +1,5 @@
 #include "types.h"
-#include "field/encounter/encounter_battle_cutin.h"
+#include "field/encounter/encounter_battle_cutin_database.h"
 
 // clang-format off
 const BattleCutinParam BATTLE_CUTIN_DB[] = {

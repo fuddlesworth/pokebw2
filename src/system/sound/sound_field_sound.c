@@ -5,13 +5,13 @@
 
 #include "types.h"
 #include "constants/sound.h"
-#include "field/map/map_zone.h"
 #include "field/player/player_state.h"
-#include "save/save_event_work.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
 #include "system/sound/sound_field_sound.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
+#include "system/system_zone_data.h"
 
 // What GetZoneBGMOverrideID returns when nothing overrides the zone's BGM
 #define NO_BGM_OVERRIDE 0xFFFFFFFF

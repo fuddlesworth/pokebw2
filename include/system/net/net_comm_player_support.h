@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/system_my_status.h"
 
 // The support that another player gives over communication, which the game data keeps: the next battle heals one of
 // the player's Pokémon once, and names the player who gave it. Our names

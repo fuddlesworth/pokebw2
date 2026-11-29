@@ -2,8 +2,8 @@
 #include "app/pokedex/pokedex_search.h"
 #include "app/pokedex/pokedex_search_main.h"
 #include "app/pokedex/pokedex_search_sequence.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 
 // The process of the Pokédex's search screen. The ROM doesn't name this file; pokedex_search.c is a guess after

@@ -2,11 +2,11 @@
 #define POKEBW2_PML_PML_POKEMON_PARTY_H
 
 #include "types.h"
-#include "gfl/gfl_message.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "nitro/rtc.h"
-#include "pml/pml_mail.h"
 #include "struct_decls.h"
+#include "system/system_mail.h"
 
 // Logical Pokemon data blocks, before the PID chooses their physical buffer offsets
 enum {

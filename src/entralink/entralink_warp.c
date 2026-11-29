@@ -2,8 +2,7 @@
 #include "constants/zones.h"
 #include "field/actor/actor.h"
 #include "field/event/event_map_change.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/player/player.h"
 #include "gfl/net/net_gfl_net.h"
 #include "struct_decls.h"
@@ -12,6 +11,7 @@
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 struct EntralinkWarpReturnWork {
     GameSystem *gsys;

@@ -1,10 +1,10 @@
 // The ROM names this file iss_zone_sys.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "system/sound/interactive_sound/interactive_sound_zone_system.h"
+#include "system/sound/sound_system.h"
 
 // The interactive sound system's zone fades. Names and layouts from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except ISSZoneSys_Free, ISSZoneSys_Disable and

@@ -10,17 +10,17 @@
 #include "battle/battle_server.h"
 #include "battle/battle_server_flow.h"
 #include "constants/pokemon.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/gfl_ui.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_join_avenue.h"
+#include "system/join_avenue/join_avenue_data.h"
 #include "system/net/net_game_beacon.h"
 #include "system/net/net_game_comm.h"
+#include "system/sound/sound_system.h"
 
 // The steps of BattleServer_ProcStart: send the setup, run the battle's start, then send its first commands and wait
 // for the clients to take them

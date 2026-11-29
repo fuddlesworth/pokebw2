@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_UNION_UNION_SUB_DISPLAY_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "struct_decls.h"
 
 // The Union Room's touch screen (FLD_SUBSCREEN_ID_UNION_ROOM_STANDBY), overlay 82, named after the ROM's

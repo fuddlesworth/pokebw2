@@ -13,7 +13,7 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_draw_data.h"
 #include "field/actor/actor_internal.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 
 const FieldActorSceneNodeVTable *const FIELD_ACTOR_MAIN_VTABLES[] = {
     &FIELD_ACTOR_VTABLE_VANISH,          &FIELD_ACTOR_VTABLE_DIR_ANIME_1,      &FIELD_ACTOR_VTABLE_DIR_ANIME_B,

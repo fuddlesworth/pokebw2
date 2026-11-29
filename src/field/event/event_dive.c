@@ -3,15 +3,15 @@
 #include "field/actor/actor.h"
 #include "field/event/event_dive.h"
 #include "field/event/event_map_change.h"
-#include "field/field.h"
 #include "field/field_task.h"
 #include "field/gimmick/gimmick_rail_slip_down.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "field/player/player.h"
 #include "field/weather/weather_fog.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "struct_decls.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_event.h"
 
 // The steps of diving: sink the player, play the dive's sound once it is under, change the map when the sound ends,

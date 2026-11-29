@@ -280,7 +280,7 @@ decomps; fixed values, sizes and magic numbers are `#define`s. The SDK's own enu
 under `-enum int` an enum is a signed `int` (section 14), so a `u8` field keeps `u8` and takes the enum's constants.
 
 ```c
-/* Wrong, in field_player_grid.c and gfl/gfl_g3d.h */
+/* Wrong, in field_player_grid.c and gfl/g3d/g3d_system.h */
 #define GRID_COMMAND_NONE 0
 #define GRID_COMMAND_IDLE 1
 void GFL_G3DResFree(void *resource); /* whose first line is G3DResource *res = resource; */

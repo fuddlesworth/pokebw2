@@ -1,7 +1,7 @@
 #include "types.h"
-#include "field/field.h"
 #include "field/gimmick/gimmick_gym_striaton.h"
 #include "field/map/map.h"
+#include "field/map/map_attribute.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
 

@@ -4,7 +4,7 @@
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

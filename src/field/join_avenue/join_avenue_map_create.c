@@ -2,12 +2,12 @@
 #include "types.h"
 #include "field/event/event_data.h"
 #include "field/join_avenue/join_avenue_map_create.h"
-#include "field/map/map.h"
-#include "field/map/map_zone.h"
+#include "field/map/map_attribute.h"
 #include "gfl/heap/heap.h"
-#include "save/save_join_avenue.h"
 #include "system/join_avenue/join_avenue_binary.h"
+#include "system/join_avenue/join_avenue_data.h"
 #include "system/join_avenue/join_avenue_layout.h"
+#include "system/system_zone_data.h"
 
 ResortMapCreateWork *ResortMapCreate_Create(HeapID heapId) {
     ResortMapCreateWork *work;

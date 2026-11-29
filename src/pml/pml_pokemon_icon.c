@@ -2,11 +2,11 @@
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "nitro/gx.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_icon.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 
 // The Pokémon icons of ARCID_POKEICON: the file and the palette of a Pokémon's icon, the files of the icons' palette,
 // cells and animations, and a species packed with its form and sex. The ROM has no string for this file, so its name

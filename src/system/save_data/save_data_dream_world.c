@@ -1,7 +1,7 @@
 #include "types.h"
 #include "constants/items.h"
-#include "gfl/gfl_std.h"
-#include "save/save_dream_world.h"
+#include "gfl/gfl_gf_standard.h"
+#include "system/save_data/save_data_dream_world.h"
 #include "system/save_data/save_data_save_control.h"
 
 // The save block of the Dream World: the Pokémon sent there to sleep, the items and the result it sent back,

@@ -2,8 +2,8 @@
 #define POKEBW2_APP_POKEDEX_POKEDEX_OPEN_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // The Pokédex's opening, overlay 301 (pokedex_open.c): the Pokédex's cover, with the downloaded skin if there is one,

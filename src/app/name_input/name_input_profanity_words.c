@@ -1,11 +1,11 @@
 // The ROM names this file prof_word.c.
 #include "types.h"
+#include "app/name_input/name_input_profanity_words.h"
 #include "constants/arc.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "system/system_profanity_word.h"
+#include "gfl/text/text_string_buffer.h"
 
 // The lists of profane words, each one an encrypted run of PROF_WORD_LEN-character words
 #define PROF_WORD_SEED 0x72012891

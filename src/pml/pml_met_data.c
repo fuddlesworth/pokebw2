@@ -4,13 +4,13 @@
 #include "constants/species.h"
 #include "constants/text_banks.h"
 #include "constants/version.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/rtc.h"
 #include "pml/pml_met_data.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_player_info.h"
+#include "system/system_my_status.h"
+#include "system/system_zone_data.h"
 
 // Where, when and by whom a Pokémon was met. The file's name is a guess, from swan's PML_PkmSetMetParams and
 // PokeParty_SetupMetData: the ROM has no string for it

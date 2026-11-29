@@ -1,22 +1,22 @@
 // The ROM names this file key_system_net.c.
 #include "types.h"
-#include "app/multiboot_parent/multiboot_parent_system.h"
+#include "app/multiboot_parent/multiboot_parent_data_convert_system.h"
 #include "app/unova_link/unova_link.h"
 #include "dwc/dwc.h"
 #include "dwc/error.h"
-#include "gfl/gfl_dwc_wrapper.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_key.h"
-#include "gfl/gfl_nhttp_wrapper.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "gfl/net/net_state.h"
 #include "gfl/net/net_system.h"
-#include "save/save_player_info.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
+#include "wifi/device/device_dwc_wrapper.h"
+#include "wifi/device/device_nhttp_wrapper.h"
 
 // Phases of KeySystemNet_SeqConnect.
 enum {

@@ -5,10 +5,10 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/event/event_pokemon_form.h"
-#include "field/field.h"
 #include "field/field_internal.h"
+#include "field/map/map.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "system/net/net_game_comm.h"
 #include "system/system_game_system.h"

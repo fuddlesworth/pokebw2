@@ -2,7 +2,7 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_CATEGORY_H
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "struct_decls.h"
 
 // The phrase input's categories, of overlay 185's pmsiv_category.c: the buttons of the word groups or of the

@@ -1,11 +1,11 @@
 // The ROM names this file bg_font.c.
 #include "types.h"
 #include "app/research_radar/research_radar_bg_font.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_message.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "system/ui/ui_print_system.h"
 
 struct BGFont {

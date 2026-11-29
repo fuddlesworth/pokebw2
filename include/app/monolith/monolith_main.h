@@ -4,8 +4,8 @@
 #include "types.h"
 #include "app/monolith/monolith.h"
 #include "gfl/graphics/graphics_cell_actor.h"
-#include "save/save_high_link.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_high_link.h"
 #include "system/ui/ui_app_print_system_common.h"
 #include "system/ui/ui_print_system.h"
 

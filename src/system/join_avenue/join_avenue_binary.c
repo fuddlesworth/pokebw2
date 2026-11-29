@@ -4,7 +4,7 @@
 #include "constants/arc.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
-#include "save/save_join_avenue.h"
+#include "system/join_avenue/join_avenue_data.h"
 
 // The Join Avenue's tables of u16 rows. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0):
 // join_ave_raffle_shop. The rest are ours

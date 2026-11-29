@@ -1,7 +1,7 @@
 // The ROM names this file sta_act_bg.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "musical/musical_stage_bg.h"
 #include "nitro/fx.h"

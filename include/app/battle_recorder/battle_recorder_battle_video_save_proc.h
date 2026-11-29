@@ -2,7 +2,7 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PROC_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // The Battle Recorder's battle video saving screen (br_bvsave_proc.c, overlay 268), which br_core.c runs as
 // BR_PROCID_BV_SAVE with a BrBvSaveProcParam. The name is a guess: the ROM gives none

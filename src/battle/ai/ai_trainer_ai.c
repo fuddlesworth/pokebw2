@@ -9,15 +9,15 @@
 #include "constants/arc.h"
 #include "constants/moves.h"
 #include "constants/tr_ai.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
 #include "move_effect/move_effect_battle_view_effect.h"
 #include "nitro/fx.h"
 #include "nitro/os.h"
 #include "pml/pml_item.h"
-#include "pml/pml_move.h"
-#include "pml/pml_personal.h"
+#include "pml/pml_move_tool.h"
+#include "pml/pml_pokemon_personal.h"
 #include "system/system_vm.h"
 
 // The AI stops thinking for the frame once it has run for this many ticks

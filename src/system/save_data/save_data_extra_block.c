@@ -1,7 +1,7 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_world_tournament_save.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_extra_block.h"
+#include "system/save_data/save_data_world_tournament.h"
 #include <stddef.h>
 
 // Two extra save blocks that are only cleared here: one of 0xc8 bytes, and the three of a downloaded tournament of

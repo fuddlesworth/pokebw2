@@ -1,6 +1,6 @@
 #include "types.h"
-#include "gfl/gfl_sound.h"
 #include "nnsys/snd.h"
+#include "system/sound/sound_system.h"
 
 // The BGM stack: each level holds a BGM's handle and sequence, and the sound heap's levels before and after its files
 // were loaded, so that pushing a BGM frees the waves of the one below and popping it loads them again. The file's

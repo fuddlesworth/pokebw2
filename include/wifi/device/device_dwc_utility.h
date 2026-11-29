@@ -2,8 +2,8 @@
 #define POKEBW2_WIFI_DEVICE_DEVICE_DWC_UTILITY_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 
 // The Nintendo Wi-Fi Connection settings
 #define OVERLAY_DWC_UTILITY OVERLAY_ID(182)

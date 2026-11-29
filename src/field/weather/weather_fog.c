@@ -1,8 +1,8 @@
 // The ROM names this file field_fog.c.
 #include "types.h"
 #include "field/weather/weather_fog.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"
 #include "system/system_aeabi.h"

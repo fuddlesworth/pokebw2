@@ -2,9 +2,9 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // The phrase input, overlay 185's pms_input.c: the work that the view and the screens' parts read. The names are

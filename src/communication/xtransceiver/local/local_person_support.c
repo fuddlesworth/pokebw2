@@ -9,10 +9,10 @@
 #include "communication/xtransceiver/local/local_util.h"
 #include "constants/flags.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 
 // The party selection and explanation of a selected Pokemon

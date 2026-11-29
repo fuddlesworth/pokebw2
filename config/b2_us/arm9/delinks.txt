@@ -1210,7 +1210,7 @@ src/system/save_data/save_data_musical.c:
     complete
     .text       start:0x0200ac58 end:0x0200af74
 
-src/system/save_data/save_data_reshiram_zekrom_save_data.c:
+src/system/save_data/save_data_reshiram_zekrom.c:
     complete
     .text       start:0x0200af74 end:0x0200afbc
 
@@ -1698,7 +1698,7 @@ src/pml/pml_chatot_voice.c:
     .text       start:0x02007e20 end:0x02007fd0
     .data       start:0x0209a074 end:0x0209a084
 
-src/system/save_data/save_data_bag_save_data.c:
+src/system/save_data/save_data_bag.c:
     complete
     .text       start:0x02007fd0 end:0x0200897c
     .rodata     start:0x0208f4cc end:0x0208f750

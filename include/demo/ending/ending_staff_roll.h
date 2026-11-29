@@ -4,8 +4,8 @@
 // The staff roll, the credits after the Hall of Fame, overlay 266. The ROM names staff_roll_main.c
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 #define OVERLAY_STAFF_ROLL OVERLAY_ID(266)

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_c_gear_picture.h"
 #include "system/save_data/save_data_save_control.h"
 

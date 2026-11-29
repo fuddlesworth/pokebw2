@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_UI_UI_BG_WINDOW_FRAME_H
 
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

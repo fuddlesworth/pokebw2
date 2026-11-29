@@ -3,7 +3,7 @@
 #include "battle/battle_action.h"
 #include "battle/battle_record.h"
 #include "constants/battle.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 
 // A recorded chunk's type, in bits 4 to 6 of its header byte

@@ -1,6 +1,6 @@
 // The ROM names this file wf2dmap_obj.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "wifi/2d_map/2d_map_common.h"
 #include "wifi/2d_map/2d_map_obj.h"

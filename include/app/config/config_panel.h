@@ -2,7 +2,7 @@
 #define POKEBW2_APP_CONFIG_CONFIG_PANEL_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // config_panel.c: The options screen of the menu. The ROM has no name for the file; "config_panel.c" is a guess

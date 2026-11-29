@@ -1,6 +1,6 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_std.h"
 #include "nitro/rtc.h"
 
 // The date and time, read from the clock every few frames so the game need not wait for it. The file's name is a guess

@@ -7,10 +7,10 @@
 #include "constants/sound.h"
 #include "field/effect/effect_wipe_3d_obj.h"
 #include "field/weather/weather_flash.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 #include "system/system_aeabi.h"
 
 typedef struct FieldFlashAnimation {

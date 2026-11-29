@@ -2,9 +2,9 @@
 #include "system/ui/ui_bg_window_frame.h"
 #include "types.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 
 // Frames of BG screen data that are put on a BG, cleared and slid across it. The file name is the ROM's (its heap

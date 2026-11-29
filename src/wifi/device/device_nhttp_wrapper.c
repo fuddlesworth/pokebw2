@@ -5,13 +5,13 @@
 #include "constants/language.h"
 #include "constants/version.h"
 #include "dwc/nhttp.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_nhttp_wrapper.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
 #include "nitro/os.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
+#include "wifi/device/device_nhttp_wrapper.h"
 
 #define NHTTP_RAP_URL_SIZE 0x190
 #define NHTTP_RAP_BODY_SIZE 0x400

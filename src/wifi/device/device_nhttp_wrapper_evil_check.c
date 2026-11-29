@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "dwc/crypt.h"
-#include "gfl/gfl_nhttp_wrapper_evil_check.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "wifi/device/device_nhttp_wrapper_evil_check.h"
 
 #define HEAPID_NONE 0xffff
 

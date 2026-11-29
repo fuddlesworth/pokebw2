@@ -3,15 +3,15 @@
 #include "communication/xtransceiver/comm/comm_field.h"
 #include "dwc/apinfo.h"
 #include "dwc/bm.h"
-#include "gfl/gfl_net_wh_pipe.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_wireless_scan.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
 #include "nitro/wm.h"
 #include "system/net/net_wireless_scan_dwc.h"
 #include "system/net/net_xtransceiver_comm_beacon.h"
+#include "wifi/device/device_net_wh_pipe.h"
+#include "wifi/device/device_wireless_scan.h"
 
 // What the wireless scan sees around the player, for the icons of the C-Gear and the other screens that show the
 // state of the wireless: the access points the console is set up for, the hotspots, the other access points with and

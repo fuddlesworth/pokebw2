@@ -1,15 +1,15 @@
 #include "types.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "entralink/funfest_mission/funfest_mission_sparkle.h"
 #include "entralink/funfest_mission/funfest_mission_sparkle_place.h"
 #include "field/event/event_data.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/math.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
+#include "system/system_zone_data.h"
 
 // A Pokémon a sparkle can give and the weight it has, out of 100
 typedef struct {

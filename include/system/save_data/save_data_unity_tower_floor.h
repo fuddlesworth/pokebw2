@@ -2,8 +2,8 @@
 #define POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_UNITY_TOWER_FLOOR_H
 
 #include "types.h"
-#include "app/unity_tower/unity_tower.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_unity_tower.h"
 
 // Block 0x3e, the visitors on the Unity Tower's floor (unity_tower_floor_savedata.c, a descriptive name).
 // UnityTowerSave_Init is declared in field/unity_tower.h

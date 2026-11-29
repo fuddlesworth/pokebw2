@@ -5,9 +5,9 @@
 // mus_item_draw.c and a shadow, and the props' effects when they are used
 
 #include "types.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "musical/musical_item_draw.h"
 #include "musical/musical_pokemon_draw.h"
 #include "musical/musical_stage_effect.h"

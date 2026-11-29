@@ -2,8 +2,8 @@
 #define POKEBW2_APP_XTRANSCEIVER_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 259: the Xtransceiver's calls with the game's characters ("local_tvt" in the ROM's file names), which a

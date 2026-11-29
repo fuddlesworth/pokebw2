@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/actor/actor_pair_system.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_player.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_field_status.h"

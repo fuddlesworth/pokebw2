@@ -1,6 +1,6 @@
 #include "types.h"
 #include "constants/pokemon.h"
-#include "pml/pml_move.h"
+#include "pml/pml_move_tool.h"
 #include "pml/pml_pokemon_party.h"
 
 // Restoring a Pokémon's PP, and healing a Pokémon and a party. The file's name is a guess, from what it does: the

@@ -2,19 +2,19 @@
 // swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "field/actor/actor.h"
-#include "field/event/event_hidden_event.h"
+#include "field/event/event_hm_event.h"
 #include "field/event/event_item_use_event.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/menu/menu.h"
 #include "field/menu/menu_subscreen.h"
-#include "field/player/player_action.h"
 #include "field/script/script_event.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_ui.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_player_action_perms.h"
+#include "system/system_zone_data.h"
 
 // The field menu event's states: the touch screen's menu opens and is chosen from, then the app, the hidden move, the
 // common event or the script it asks for runs, or the menu closes

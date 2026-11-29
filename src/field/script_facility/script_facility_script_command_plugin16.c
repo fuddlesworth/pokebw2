@@ -1,7 +1,7 @@
 #include "types.h"
-#include "field/field.h"
 #include "field/gimmick/gimmick_special_pokemon_gimmick.h"
 #include "field/gimmick/gimmick_underground_ruins.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"

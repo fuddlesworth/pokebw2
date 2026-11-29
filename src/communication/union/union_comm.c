@@ -1,6 +1,5 @@
 #include "communication/union/union_comm.h"
 #include "types.h"
-#include "app/unity_tower/unity_tower.h"
 #include "communication/communication_comm_player.h"
 #include "communication/union/union_app.h"
 #include "communication/union/union_colosseum.h"
@@ -9,16 +8,17 @@
 #include "communication/union/union_oneself.h"
 #include "constants/language.h"
 #include "constants/version.h"
-#include "gfl/gfl_net_wh_pipe.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
-#include "save/save_wifi_list.h"
+#include "system/net/net_wifi_list.h"
+#include "system/save_data/save_data_unity_tower.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "wifi/device/device_net_wh_pipe.h"
 
 // The Union Room's communication: the system work that GameCommSys boots for GAME_COMM_NO_UNION, which restarts the
 // network on request, receives the beacons of the machines around, keeps the group this machine is in and builds

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "musical/musical_multi_cell_sprite.h"
 #include "musical/musical_pokemon_draw.h"
 #include "pml/pml_multi_cell_sprite.h"

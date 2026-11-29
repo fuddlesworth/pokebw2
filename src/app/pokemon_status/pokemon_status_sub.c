@@ -3,13 +3,13 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_string.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
 #include "system/ui/ui_app_menu_common.h"
 
 // The bottom screen of the summary screen: the Pokémon's sprite, which turns around when touched and bounces, hops or

@@ -1,11 +1,11 @@
 // The ROM names this file delivery_beacon.c.
 #include "types.h"
 #include "communication/communication_delivery_beacon.h"
-#include "gfl/gfl_net_wh_pipe.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
+#include "wifi/device/device_net_wh_pipe.h"
 
 // A beacon of the data
 typedef struct {

@@ -1,6 +1,6 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_join_avenue.h"
+#include "gfl/gfl_gf_standard.h"
+#include "system/join_avenue/join_avenue_data.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 #include <stddef.h>

@@ -11,17 +11,17 @@
 #include "communication/xtransceiver/xtransceiver_draw_system.h"
 #include "communication/xtransceiver/xtransceiver_ima_adpcm.h"
 #include "constants/version.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_wireless_scan.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "gfl/net/net_lower_data.h"
-#include "save/save_player_info.h"
 #include "system/system_dsi.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
 #include "twl/ssp.h"
+#include "wifi/device/device_wireless_scan.h"
 
 // The Xtransceiver's communication over the wireless connection: the connection itself, the members of the call,
 // their pictures, sent as JPEG, the voice of whoever talks, the strokes of the drawing mode and the minigames' data

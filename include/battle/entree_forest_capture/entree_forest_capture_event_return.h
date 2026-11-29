@@ -6,9 +6,9 @@
 // nickname (overlay 280) and puts it in the party, or in a box when the party is full
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // How the capture ended

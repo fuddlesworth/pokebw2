@@ -7,8 +7,8 @@
 #include "types.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "save/save_mystery_gift.h"
 #include "struct_decls.h"
+#include "system/system_mystery_data.h"
 #include "system/ui/ui_print_system.h"
 
 enum {

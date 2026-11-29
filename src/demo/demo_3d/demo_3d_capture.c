@@ -1,7 +1,7 @@
 #include "types.h"
 #include "demo/demo_3d/demo_3d_capture.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_tcb_list.h"
 #include "gfl/heap/heap.h"

@@ -6,14 +6,14 @@
 #include "app/unova_link/unova_link.h"
 #include "field/script/script.h"
 #include "field/script/script_command_key_system.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
-#include "save/save_key_info.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
 #include "system/system_vm.h"
+#include "system/ui/ui_key_info.h"
 
 static void FreeUnovaLinkKeyParam(void *param);
 

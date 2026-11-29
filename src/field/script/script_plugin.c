@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/script/script.h"
 #include "field/script/script_plugin.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "system/system_game_data.h"
 
 // The zones of each plugin, by the overlay that holds it (swan's names, https://github.com/ds-pokemon-hacking/swan,

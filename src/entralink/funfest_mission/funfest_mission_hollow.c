@@ -1,12 +1,12 @@
 #include "types.h"
 #include "constants/species.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/entralink_rival_select.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
 #include "entralink/funfest_mission/funfest_mission_hollow.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/math.h"
+#include "system/system_link_festival.h"
 
 // The Pokémon of a hollow mission, by the mission's targetVariant
 typedef struct {

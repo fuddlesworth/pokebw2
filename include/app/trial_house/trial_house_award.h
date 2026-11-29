@@ -6,8 +6,8 @@
 // before it, is a guess. Overlay 12's event_trial_house.c runs it
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 #define OVERLAY_TH_AWARD OVERLAY_ID(313)

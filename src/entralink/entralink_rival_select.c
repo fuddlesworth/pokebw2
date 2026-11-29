@@ -1,15 +1,15 @@
 #include "types.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/entralink_rival_select.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
 #include "entralink/funfest_mission/funfest_mission_hollow.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "gfl/gfl_random.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_area_data.h"
 #include "system/system_game_data.h"
+#include "system/system_link_festival.h"
+#include "system/system_zone_data.h"
 
 RivalEntry *RivalSelect_GetEntry(FesGimmick *gimmick, u32 id) {
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;

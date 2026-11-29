@@ -5,8 +5,8 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_sidebar.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_math_util.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"

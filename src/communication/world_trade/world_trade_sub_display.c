@@ -4,13 +4,13 @@
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "nitro/gx.h"
 #include "nitro/os.h"
+#include "system/sound/sound_system.h"
 
 // Steps of WorldTrade_HeroDemo.
 enum {

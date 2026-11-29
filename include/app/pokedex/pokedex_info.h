@@ -2,10 +2,10 @@
 #define POKEBW2_APP_POKEDEX_POKEDEX_INFO_H
 
 #include "types.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "struct_decls.h"
 #include "system/ui/ui_print_system.h"
 

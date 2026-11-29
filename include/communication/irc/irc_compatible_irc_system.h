@@ -4,8 +4,8 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/system_my_status.h"
 
 // Overlay 175's compatible_irc_sys.c: the infrared link of the compatibility checker (the Link Compatibility check
 // that two players run over the infrared port), which overlays 176 to 180's screens drive through it. The names are

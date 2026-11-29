@@ -1,10 +1,10 @@
 #include "types.h"
 #include "field/join_avenue/join_avenue_map_create.h"
-#include "field/map/map.h"
-#include "field/map/map_chunk.h"
+#include "field/map/map_attribute.h"
+#include "field/map/map_build_model.h"
+#include "field/map/map_g3d_map.h"
 #include "field/map/map_g3d_mapper.h"
-#include "field/map/map_prop.h"
-#include "field/map/map_terrain_animator.h"
+#include "field/map/map_ground_anim.h"
 #include "nitro/fx.h"
 
 // An 'RD' chunk file, whose terrain holds its planes itself and which the Join Avenue's shops are added to: a model,

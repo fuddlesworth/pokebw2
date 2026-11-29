@@ -4,7 +4,7 @@
 #include "battle/battle_main.h"
 #include "battle/battle_pokemon_param.h"
 #include "battle/battle_server_flow.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 
 void BtlMonSet_Clear(BtlMonSet *set) {
     MI_CpuFill8(set, 0, sizeof(BtlMonSet));

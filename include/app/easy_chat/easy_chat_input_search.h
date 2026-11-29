@@ -2,8 +2,8 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_SEARCH_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // The phrase input's search, of overlay 185's pmsi_search.c: the player types the first letters of a word, and the

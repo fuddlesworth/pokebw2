@@ -1,15 +1,15 @@
 // The ROM names this file net_whpipe.c.
 #include "types.h"
-#include "gfl/gfl_net_device_wireless.h"
-#include "gfl/gfl_net_wh_pipe.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_wireless_scan.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
 #include "nitro/wm.h"
 #include "system/net/net_game_beacon.h"
+#include "wifi/device/device_net_device_wireless.h"
+#include "wifi/device/device_net_wh_pipe.h"
+#include "wifi/device/device_wireless_scan.h"
 
 // net_whpipe.c is named after its embedded string. It is the GFL net's wireless pipe over wih.c: it keeps the beacons
 // that the scan found, sends the game's own, and runs the steps of starting as a parent or a child and of ending.

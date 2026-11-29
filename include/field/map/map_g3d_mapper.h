@@ -5,9 +5,9 @@
 // from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "types.h"
-#include "field/map/map.h"
-#include "field/map/map_chunk.h"
-#include "field/map/map_terrain_animator.h"
+#include "field/map/map_attribute.h"
+#include "field/map/map_g3d_map.h"
+#include "field/map/map_ground_anim.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"

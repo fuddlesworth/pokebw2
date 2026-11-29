@@ -7,7 +7,7 @@
 #include "types.h"
 #include "entralink/entralink_hidden_hollow_generate.h"
 #include "gfl/gfl_random.h"
-#include "save/save_high_link.h"
+#include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_misc.h"
 
 #define SLOT_CHANCE_COUNT 10

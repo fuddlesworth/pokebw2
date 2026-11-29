@@ -8,12 +8,12 @@
 #include "communication/xtransceiver/local/local_person.h"
 #include "constants/arc.h"
 #include "constants/text_banks.h"
-#include "field/map/map_zone.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "system/system_game_data.h"
+#include "system/system_zone_data.h"
 
 // A message starts, waits for its face, then finishes
 enum {

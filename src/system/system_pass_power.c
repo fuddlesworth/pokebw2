@@ -1,12 +1,12 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_move.h"
+#include "pml/pml_move_tool.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_high_link.h"
+#include "system/save_data/save_data_high_link.h"
 
 // The pass powers in effect: one for each effect, with the time it has left, and what each does to the game's
 // numbers. The file's name is a guess, from what it does: the ROM has no string for it. The functions' names are

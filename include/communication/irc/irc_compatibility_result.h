@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_COMPATIBILITY_RESULT_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // irc_compat_result.c, overlay 179: the compatibility checker's result screen (the SEQ_ME_AISHOU_* jingles, "aishou",
 // are compatibility). It counts a score from 0 to 100 up in three digits, flashes the background tier by tier, plays a

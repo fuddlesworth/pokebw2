@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_battle_record.h"
 #include "struct_decls.h"
+#include "system/system_battle_record.h"
 
 // battle_rec_ov.c in overlay 201: what the Global Data Server client and the Battle Recorder do with the loaded battle
 // video (battle_rec.c in main) on its way to the server and into the save. The ROM does not name the file: the name

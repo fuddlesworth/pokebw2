@@ -2,7 +2,7 @@
 #include "types.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
@@ -14,8 +14,8 @@
 #include "nnsys/g2d.h"
 #include "nnsys/g3d.h"
 #include "pml/pml_multi_cell_sprite.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_graphic.h"
+#include "pml/pml_pokemon_personal.h"
 
 // The terminator of a cell's marker list, not a prop ID
 #define MUSICAL_MCSS_MARK_END 0xff

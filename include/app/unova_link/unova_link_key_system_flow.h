@@ -4,8 +4,8 @@
 #include "types.h"
 #include "app/unova_link/unova_link.h"
 #include "gfl/graphics/graphics_cell_actor.h"
-#include "save/save_key_info.h"
 #include "system/system_game_data.h"
+#include "system/ui/ui_key_info.h"
 
 // City choices: this version's original city first, then the other city, then Back.
 enum {

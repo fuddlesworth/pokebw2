@@ -8,7 +8,7 @@
 // The check of whether a Pokémon evolves (evolution_check.c, shinka_check.c by the ROM's string). CheckEvolveSpecies,
 // loadEvolutionFile, getEvolutionInfoFile and CheckPokeMoveLearned are swan's names
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). loadEvolutionFile and getEvolutionInfoParam are declared in
-// pml/pml_personal.h
+// pml/pml_pokemon_personal.h
 
 // What the check is made for, and so which of the evolution methods it looks at
 enum {

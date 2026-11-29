@@ -4,14 +4,14 @@
 #include "entralink/entralink_intrude_work.h"
 #include "field/encounter/encounter.h"
 #include "field/event/event_calendar.h"
-#include "field/map/map_zone.h"
 #include "nitro/rtc.h"
-#include "save/save_event_work.h"
 #include "system/system_dsi.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
 #include "system/system_season.h"
 #include "system/system_version.h"
+#include "system/system_zone_data.h"
 
 // Which weather a zone has. The ROM doesn't name the file; the name is a guess. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except EntralinkWeatherFlag and its fields

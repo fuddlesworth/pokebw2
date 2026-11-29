@@ -2,9 +2,9 @@
 #define POKEBW2_POKE_NET_POKE_NET_GDS_H
 
 #include "types.h"
-#include "save/save_battle_record.h"
-#include "save/save_gds_profile.h"
+#include "system/net/net_gds_profile.h"
 #include "system/save_data/save_data_musical.h"
+#include "system/system_battle_record.h"
 
 // The client of the Global Data Server (GDS), which keeps the battle videos and the musical photos of the Global Link.
 // It is ARM code at the end of overlay 201, after the game's gds_rap.c that drives it. The ROM names none of it: the

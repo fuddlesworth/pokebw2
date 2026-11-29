@@ -1,9 +1,9 @@
 // The ROM names this file snd_strm.c.
 #include "types.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nnsys/snd.h"
+#include "system/sound/sound_system.h"
 
 // A stream of music, which the title screen plays. The name is the ROM's string.
 

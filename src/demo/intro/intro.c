@@ -3,8 +3,8 @@
 #include "constants/sound.h"
 #include "constants/text_banks.h"
 #include "demo/intro/intro.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/text/text_message_data.h"
 #include "nitro/gx.h"
 #include "system/ui/ui_gf_font.h"
 

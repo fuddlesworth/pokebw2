@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "communication/irc/irc_compatible_irc_system.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 175's irc_compatible.c: the compatibility checker (the Link Compatibility check between two players over the

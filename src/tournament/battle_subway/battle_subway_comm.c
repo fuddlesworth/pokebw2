@@ -2,7 +2,7 @@
 // the trainers of the train and the partner's choices. The name is descriptive; the file has no assert to give it
 #include "types.h"
 #include "constants/pokemon.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"
@@ -10,8 +10,8 @@
 #include "gfl/net/net_system.h"
 #include "nitro/os.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_player_info.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
 static void *BSubwayComm_GetBeacon(void *work);

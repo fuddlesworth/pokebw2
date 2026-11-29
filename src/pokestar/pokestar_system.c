@@ -3,18 +3,18 @@
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "constants/types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
 #include "pokestar/pokestar_system.h"
-#include "save/save_medal_box.h"
-#include "save/save_pokestar.h"
-#include "save/save_records.h"
 #include "system/save_data/save_data_pokedex.h"
+#include "system/save_data/save_data_pokestar.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_battle_setup.h"
 #include "system/system_game_data.h"
+#include "system/system_medal_box.h"
+#include "system/system_record.h"
 
 // The regulation of the movies' battles, in arc 106
 #define POKEWOOD_REGULATION 5

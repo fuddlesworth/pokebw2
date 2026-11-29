@@ -2,8 +2,8 @@
 // device and takes turns with the other machine, over the link of frames in irc_link.c. It also holds the timeout and
 // peer filter that the games set through net_devirc.h.
 #include "wifi/device/device_net_irc.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "gfl/net/net_handle.h"
 #include "irc/irc_link.h"
 #include "nitro/wm.h"

@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_EVENT_EVENT_BATTLE_LOSE_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
 

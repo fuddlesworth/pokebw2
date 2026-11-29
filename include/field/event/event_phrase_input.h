@@ -3,8 +3,8 @@
 
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-#include "app/name_input/name_input_name_entry.h"
-#include "gfl/gfl_string.h"
+#include "app/name_input/name_input_setup.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/system_game_event.h"
 
 struct EventPhraseInputData {

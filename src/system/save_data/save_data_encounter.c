@@ -1,7 +1,7 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
-#include "save/save_encounter.h"
+#include "system/save_data/save_data_encounter.h"
 #include "system/save_data/save_data_save_control.h"
 
 // The wild encounters' save: the roaming Pokémon, the swarm's location, the repel and the special Pokémon that were

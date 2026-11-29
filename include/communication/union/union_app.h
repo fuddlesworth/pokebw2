@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_player_info.h"
 #include "struct_decls.h"
+#include "system/system_my_status.h"
 
 // union_app.c, overlay 69: who has joined an activity in the Union Room, such as a trade or a battle. The parent
 // accepts the children that ask to enter, up to a maximum and while entry is open, collects each member's profile,

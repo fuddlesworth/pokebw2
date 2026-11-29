@@ -1,6 +1,5 @@
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-#include "field/field.h"
 #include "field/gimmick/gimmick_aspertia_city.h"
 #include "field/gimmick/gimmick_badge_gate.h"
 #include "field/gimmick/gimmick_battle_subway.h"
@@ -42,7 +41,8 @@
 #include "field/gimmick/gimmick_tubeline_bridge.h"
 #include "field/gimmick/gimmick_underground_ruins.h"
 #include "field/join_avenue/join_avenue.h"
-#include "gfl/gfl_overlay.h"
+#include "field/map/map.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "system/save_data/save_data_gimmick.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"

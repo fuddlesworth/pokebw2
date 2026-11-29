@@ -2,8 +2,8 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_RESOURCE_H
 
 #include "types.h"
-#include "gfl/gfl_message.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "struct_decls.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"

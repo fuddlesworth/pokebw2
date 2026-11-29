@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "musical/musical_multi_cell_sprite.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"

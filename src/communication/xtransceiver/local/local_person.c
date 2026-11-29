@@ -4,7 +4,7 @@
 #include "communication/xtransceiver/local/local_character.h"
 #include "communication/xtransceiver/local/local_common.h"
 #include "communication/xtransceiver/local/local_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 
 // The steps of LocalTvtPerson_SeqTopic

@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_PASS_POWER_PASS_POWER_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "struct_decls.h"
 
 // Overlay 156: the field's pass power events. The file's name is a guess; the ROM has no string for it.

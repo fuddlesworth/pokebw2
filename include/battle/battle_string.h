@@ -2,8 +2,8 @@
 #define POKEBW2_BATTLE_BATTLE_STRING_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // Overlay 167's btl_string.c, a guessed name: the battle's message strings, which it loads and fills with the

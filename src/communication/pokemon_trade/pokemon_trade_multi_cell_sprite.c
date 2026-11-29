@@ -3,11 +3,11 @@
 #include "communication/pokemon_trade/pokemon_trade_local.h"
 #include "communication/pokemon_trade/pokemon_trade_multi_cell_sprite.h"
 #include "constants/sound.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "pml/pml_multi_cell_sprite.h"
+#include "system/sound/sound_system.h"
 
 // The sounds of the trade's animation and the moves of the Pokémon's sprites across the screen
 

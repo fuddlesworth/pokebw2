@@ -5,7 +5,7 @@
 #include "battle/view/view_finger_cursor.h"
 #include "constants/arc.h"
 #include "constants/items.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"

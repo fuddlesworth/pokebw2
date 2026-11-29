@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "app/ui/ui_frame_list.h"
-#include "gfl/gfl_message.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_extra_block.h"
 #include "system/ui/ui_app_print_system_common.h"
@@ -13,7 +13,7 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_time_icon.h"
 #include "system/ui/ui_word_set.h"
-#include "tournament/tournament_world_tournament.h"
+#include "tournament/world_tournament/world_tournament.h"
 #include "tournament/world_tournament/world_tournament_download_graphic.h"
 
 // The two details-page-arrow pending animations.

@@ -1,15 +1,15 @@
 // The ROM names this file pm_voice.c.
 #include "types.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_sound.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
 #include "nitro/snd.h"
 #include "nnsys/snd.h"
-#include "save/save_chatter.h"
+#include "pml/pml_chatot_voice.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/sound/sound_system.h"
 
 // The cries of the Pokémon, each a wave archive of one 8-bit wave that is read whole and played through NitroSystem's
 // wave output, with a second channel for the chorus. Handle 0 has a buffer of its own; PokeVoice_AllocMulti gives

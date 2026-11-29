@@ -1,9 +1,9 @@
 // The ROM names this file playtime.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/rtc.h"
-#include "save/save_playtime.h"
+#include "system/system_playtime.h"
 #include "system/system_rtc.h"
 
 // The time played, and the date and time of the last save (the ROM's string for the file, "playtime.c"). The names of

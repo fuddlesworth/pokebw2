@@ -1,12 +1,12 @@
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_net_device_wifi.h"
-#include "gfl/gfl_net_device_wireless.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_wm_icon.h"
 #include "system/net/net_define.h"
 #include "wifi/device/device_net_device_irc.h"
+#include "wifi/device/device_net_device_wifi.h"
+#include "wifi/device/device_net_device_wireless.h"
 
 // What the game gives the network library: the Wi-Fi icon's files, the device of each kind of connection with the
 // overlays it needs, the network's step of each frame and the kind of the game commands. The ROM has no string for

@@ -1,8 +1,8 @@
 // The ROM names this file field_goout_effect_data.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "field/weather/weather_lens_flare.h"
-#include "gfl/gfl_arc.h"
+#include "field/effect/effect_go_out_effect.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "system/system_aeabi.h"

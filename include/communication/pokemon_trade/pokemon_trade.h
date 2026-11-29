@@ -4,8 +4,8 @@
 #include "types.h"
 #include "communication/gts/gts_negotiation.h"
 #include "demo/evolution/evolution_demo.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 #define OVERLAY_POKEMONTRADE OVERLAY_ID(194)

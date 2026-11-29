@@ -3,7 +3,6 @@
 // the mission its calls. The name is the ROM's own, from GFL_HeapAllocate's file argument. Names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/entralink_rival_select.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
@@ -11,16 +10,17 @@
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "entralink/funfest_mission/funfest_mission_sparkle.h"
 #include "field/effect/effect.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/map/map_no_grid_mapper.h"
 #include "field/player/player.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 #include "system/system_funfest_mission.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
 
 // The event flags that the first kind of mission clears when it ends
 #define FIRST_MISSION_FLAG 0x3a1

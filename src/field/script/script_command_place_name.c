@@ -2,7 +2,7 @@
 // descriptive, and the command could also end the build model commands before it. Function name from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_place_name.h"
 #include "system/system_game_system.h"

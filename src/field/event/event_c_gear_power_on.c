@@ -2,9 +2,9 @@
 // subscreen to the C-Gear. Function names from swan; the file's name is descriptive, after event_cgear_shutdown.c
 #include "types.h"
 #include "field/event/event_c_gear_power_on.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/menu/menu_subscreen.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/net/net_game_comm.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"

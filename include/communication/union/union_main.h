@@ -7,7 +7,7 @@
 #include "communication/union/union_app.h"
 #include "communication/union/union_comm.h"
 #include "field/event/event_colosseum_battle.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/net/net_handle.h"
 #include "struct_decls.h"
 

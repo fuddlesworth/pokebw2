@@ -4,8 +4,8 @@
 #include "types.h"
 #include "constants/items.h"
 #include "gfl/heap/heap.h"
-#include "save/save_bag.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_bag.h"
 
 // The bag's list of the items in the Free Space, in overlay 142 (bag_item.c)
 

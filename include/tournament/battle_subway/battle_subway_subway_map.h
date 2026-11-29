@@ -4,8 +4,8 @@
 // The subway map. The ROM names subway_map_graphic.c; subway_map.c, the proc file before it, is a guess
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

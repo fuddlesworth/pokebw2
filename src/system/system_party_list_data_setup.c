@@ -1,12 +1,12 @@
 // The ROM names this file plist_data_setup.c.
 #include "types.h"
 #include "app/party_list/party_list.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_mail.h"
-#include "save/save_shortcut.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/save_data/save_data_shortcut.h"
 #include "system/system_game_data.h"
+#include "system/system_mail.h"
 
 // Sets up the Pokémon list's parameters. Our names
 

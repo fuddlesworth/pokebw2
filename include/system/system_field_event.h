@@ -2,10 +2,10 @@
 #define POKEBW2_SYSTEM_SYSTEM_FIELD_EVENT_H
 
 #include "types.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
+#include "system/system_zone_data.h"
 
 // What a battle started from the field takes from it, which SaveBtlFieldStatus of overlay 36 fills in
 struct BtlFieldStatus {

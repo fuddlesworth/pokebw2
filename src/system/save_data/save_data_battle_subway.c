@@ -1,8 +1,8 @@
 // The ROM names this file bsubway_savedata.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_battle_subway_save.h"
+#include "system/save_data/save_data_battle_subway.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
 // The Battle Subway's three save blocks: the play saved in the middle of (0x38), the scores with the Battle Points

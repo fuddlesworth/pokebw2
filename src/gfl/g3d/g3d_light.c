@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 
 #define G3D_LIGHT_MAX 4

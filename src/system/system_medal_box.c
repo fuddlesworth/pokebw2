@@ -1,7 +1,7 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_medal_box.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_medal_box.h"
 
 // The save block of the Medal Rally: what the player knows of each medal and the day it was obtained, the medal
 // obtained last and the rank. The Pokédex's habitat list is kept at its end. The ROM has no string for the file, so

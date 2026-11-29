@@ -2,8 +2,8 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_BATTLE_MATCH_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/net/net_gfl_net.h"
 #include "struct_decls.h"
 

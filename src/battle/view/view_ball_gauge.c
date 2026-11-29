@@ -8,12 +8,12 @@
 #include "constants/arc.h"
 #include "constants/battle.h"
 #include "constants/sound.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "move_effect/move_effect_battle_view_effect.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_palette_anim.h"
 
 // A ball, or the gauge's frame as the last, 0x1c bytes

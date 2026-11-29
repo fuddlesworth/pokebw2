@@ -5,10 +5,10 @@
 #include "constants/sound.h"
 #include "field/actor/actor.h"
 #include "field/effect/effect.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 
 #define D06ELECTRIC_MDL_COUNT 4
 #define D06ELECTRIC_ANM_COUNT 5

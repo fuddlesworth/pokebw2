@@ -1,10 +1,10 @@
 #ifndef POKEBW2_FIELD_EVENT_EVENT_CHATOT_H
 #define POKEBW2_FIELD_EVENT_EVENT_CHATOT_H
 
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/system_game_event.h"
 #include "system/ui/ui_app_key_cursor.h"
 #include "system/ui/ui_gf_font.h"

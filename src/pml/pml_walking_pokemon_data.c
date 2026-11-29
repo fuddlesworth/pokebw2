@@ -2,7 +2,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "field/actor/actor.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_walking_pokemon_data.h"

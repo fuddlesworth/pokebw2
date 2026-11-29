@@ -7,7 +7,7 @@
 #include "types.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "struct_decls.h"
 
 // What StaActButton.selected holds when no button was touched

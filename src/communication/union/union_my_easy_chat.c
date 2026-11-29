@@ -4,13 +4,13 @@
 #include "communication/union/union_comm.h"
 #include "communication/union/union_effect.h"
 #include "communication/union/union_oneself.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
-#include "save/save_player_info.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_my_status.h"
 #include "system/ui/ui_string_tool.h"
 
 // The chat line of a player who said nothing

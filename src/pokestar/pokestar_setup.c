@@ -5,12 +5,12 @@
 #include "pokestar/pokestar_record_monitor.h"
 #include "pokestar/pokestar_select_screen.h"
 #include "pokestar/pokestar_system.h"
-#include "save/save_pokestar.h"
-#include "save/save_records.h"
+#include "system/save_data/save_data_pokestar.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_record.h"
 
 // The event that keeps a movie's results and writes the Pokewood block to its slot
 typedef struct {

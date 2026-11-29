@@ -1,8 +1,8 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "save/save_key_info.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_key_data.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/ui/ui_key_info.h"
 
 // The save block that swan calls the key data: the run through the Black Tower or the White Treehollow (the seed of
 // its floors, the Trainers defeated, the floor and room reached) and the key information of the Key System. The ROM

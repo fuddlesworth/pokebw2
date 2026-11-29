@@ -1,10 +1,10 @@
 #include "types.h"
 #include "app/mail/mail_mailbox.h"
 #include "app/mail/mail_mailbox_local.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_mail.h"
+#include "system/system_mail.h"
 
 // The mailbox screen's proc. The ROM doesn't name this file; the name is a guess, after the screen's subject
 

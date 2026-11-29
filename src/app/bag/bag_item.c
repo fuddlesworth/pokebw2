@@ -1,12 +1,12 @@
 #include "types.h"
 #include "app/bag/bag_item.h"
 #include "constants/items.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/math.h"
 #include "pml/pml_item.h"
-#include "save/save_bag.h"
+#include "system/save_data/save_data_bag.h"
 
 // The bag's list of the items the player moved to the Free Space, kept in the order the player arranged them
 

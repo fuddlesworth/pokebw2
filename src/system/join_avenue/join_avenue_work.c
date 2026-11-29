@@ -1,10 +1,10 @@
 // The ROM names this file resort_work.c.
 #include "system/join_avenue/join_avenue_work.h"
 #include "types.h"
+#include "field/event/event_one_time_gifts.h"
 #include "gfl/heap/heap.h"
-#include "save/save_records.h"
-#include "save/save_trainer_card.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_record.h"
 
 // The Join Avenue's values that GameData keeps. Our names
 

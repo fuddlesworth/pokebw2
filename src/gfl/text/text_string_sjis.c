@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "gfl/text/text_string_sjis.h"
 
 static BOOL CharUnicodeToSjis(const u16 *src, char *dest, BOOL *end);

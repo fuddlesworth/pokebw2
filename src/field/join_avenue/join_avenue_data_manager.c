@@ -1,10 +1,10 @@
 // The ROM names this file resort_data_manager.c.
 #include "types.h"
 #include "field/join_avenue/join_avenue.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_join_avenue.h"
 #include "system/join_avenue/join_avenue_binary.h"
+#include "system/join_avenue/join_avenue_data.h"
 
 // The raffle result with no winning prize
 #define RESORT_RAFFLE_NO_PRIZE 10

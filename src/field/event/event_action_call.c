@@ -6,9 +6,9 @@
 #include "field/effect/effect.h"
 #include "field/event/event_action_call.h"
 #include "field/event/event_actor_move.h"
-#include "field/field.h"
-#include "gfl/gfl_sound.h"
+#include "field/map/map.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
 

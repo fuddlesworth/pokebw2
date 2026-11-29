@@ -1,12 +1,12 @@
 // The ROM names this file iss_switch_set.c.
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/math.h"
 #include "system/sound/interactive_sound/interactive_sound_switch.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_set.h"
+#include "system/sound/sound_system.h"
 
 // A BGM's switch set in the interactive sound system: the switches of the BGM's tracks, the zones the set plays in and
 // the master volume, which fades. Names and layout from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0),

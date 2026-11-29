@@ -3,12 +3,12 @@
 #include "field/encounter/encounter.h"
 #include "field/event/event_data.h"
 #include "field/event/event_hidden_item.h"
-#include "field/map/map_zone.h"
 #include "field/map/map_zone_change.h"
-#include "save/save_event_work.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_event_work.h"
 #include "system/system_field_status.h"
 #include "system/system_game_data.h"
+#include "system/system_zone_data.h"
 
 void ZoneChange_OnSeamless(GameData *gameData, Field *field) {
     SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));

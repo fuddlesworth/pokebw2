@@ -2,8 +2,8 @@
 #define POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 
 // The Pokémon World Tournament's downloaded tournaments (t_download.c), of overlay 326: the tournaments received over
 // Wi-Fi, the ones kept in the save, and their details. It runs with a WbtOv326Param2 of field/wbt.h. The names are ours

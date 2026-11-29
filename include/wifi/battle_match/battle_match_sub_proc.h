@@ -2,7 +2,7 @@
 #define POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_SUB_PROC_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // Overlay 263 (wifibattlematch_subproc.c, a guessed name; the overlay has no string): two procs that overlay 290's

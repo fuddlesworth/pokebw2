@@ -2,7 +2,7 @@
 #define POKEBW2_DEMO_TITLE_TITLE_GAME_START_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // Starting the game from the start menu and the screens around it (ov162): a new game, which runs the intro and the
 // name entries, or a continue, which loads the save. The two continues start the game system with the C-Gear on or off

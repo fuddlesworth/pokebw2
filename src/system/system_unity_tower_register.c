@@ -1,6 +1,6 @@
 #include "types.h"
-#include "app/unity_tower/unity_tower.h"
-#include "save/save_player_info.h"
+#include "system/save_data/save_data_unity_tower.h"
+#include "system/system_my_status.h"
 
 // Records the partners of trades in the Unity Tower's survey, a list of the latest 20 with at most 5 from one country.
 // The file's name and the functions' are ours

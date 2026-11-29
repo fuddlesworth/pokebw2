@@ -1,8 +1,8 @@
 // The ROM names this file scrcmd_palpark.c.
 #include "types.h"
-#include "app/multiboot_parent/multiboot_parent_system.h"
+#include "app/multiboot_parent/multiboot_parent_data_convert_system.h"
 #include "field/script/script.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_field_event.h"

@@ -1,9 +1,9 @@
 // The ROM names this file textprint.c.
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/graphics/graphics_bmp.h"
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_print.h"
+#include "gfl/text/text_string_buffer.h"
 #include "gfl/text/text_system_font.h"
 
 // The glyph being drawn, as a 16 color tile followed by its width, and the position to draw the next one at

@@ -5,14 +5,14 @@
 #include "communication/xtransceiver/local/local_person_secret.h"
 #include "constants/arc.h"
 #include "constants/zones.h"
-#include "field/map/map_zone.h"
 #include "field/player/player_state.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
-#include "save/save_player_info.h"
 #include "system/save_data/save_data_hollow_rival.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
+#include "system/system_zone_data.h"
 #include "system/system_zone_weather.h"
 
 // The table of the calls the player can make on the Xtransceiver and the save data of the calls made, named after

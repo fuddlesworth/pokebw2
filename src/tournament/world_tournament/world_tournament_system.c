@@ -2,13 +2,13 @@
 #include "types.h"
 #include "constants/moves.h"
 #include "constants/types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/math.h"
 #include "pml/pml_pokemon_party.h"
-#include "tournament/tournament_world_tournament.h"
+#include "tournament/world_tournament/world_tournament.h"
 #include "tournament/world_tournament/world_tournament_make_match.h"
 
 enum {

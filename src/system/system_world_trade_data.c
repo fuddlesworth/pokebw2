@@ -1,8 +1,8 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_world_trade_data.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_world_trade_data.h"
 
 // The Global Trade Station's save block, which keeps the Pokémon the player deposited. The ROM has no string for
 // the file, so the name is a guess (swan's SaveControl_GetWorldTradeData). Block 0x2e.

@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_MENU_MENU_H
 
 #include "types.h"
-#include "field/field_app_call.h"
+#include "field/event/event_proc_link.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"

@@ -2,8 +2,8 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_RECORD_SELECT_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // The screen that asks whether to save the battle that just ended as the Battle Video, overlay 306, named after the

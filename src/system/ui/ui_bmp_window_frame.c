@@ -1,8 +1,8 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "system/ui/ui_bmp_window_frame.h"
 
 // The system's window frames: loading them from the window frame archive and drawing them around windows. The file's

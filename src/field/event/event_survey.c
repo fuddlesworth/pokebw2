@@ -1,12 +1,12 @@
 // The questions of the surveys, and whether the one asked is done: answered enough times, or run for its days. The
 // name is descriptive
 #include "types.h"
+#include "field/event/event_one_time_gifts.h"
 #include "field/event/event_survey.h"
 #include "gfl/gfl_rtc_cache.h"
 #include "nitro/rtc.h"
-#include "save/save_event_work.h"
-#include "save/save_trainer_card.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 
 // The most an answer counts

@@ -4,11 +4,11 @@
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
 #include "constants/arc.h"
-#include "field/map/map.h"
-#include "field/map/map_zone.h"
+#include "field/map/map_attribute.h"
 #include "field/rail/rail_field_rail.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
+#include "system/system_zone_data.h"
 
 #define RAIL_ATTR_NONE 0xffffffff
 

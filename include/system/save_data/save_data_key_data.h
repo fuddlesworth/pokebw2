@@ -2,8 +2,8 @@
 #define POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_KEY_DATA_H
 
 #include "types.h"
-#include "save/save_key_info.h"
 #include "struct_decls.h"
+#include "system/ui/ui_key_info.h"
 
 // Block 0x45, which swan calls the key data: the run through the Black Tower or the White Treehollow, and the key
 // information (key_data_savedata.c, a descriptive name). The accessors are in save/save_control.h.

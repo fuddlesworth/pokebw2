@@ -3,7 +3,7 @@
 #include "constants/battle.h"
 #include "constants/pokemon.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "nnsys/g2d.h"

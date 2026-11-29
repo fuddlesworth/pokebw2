@@ -4,9 +4,9 @@
 #include "types.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_battle_record.h"
-#include "save/save_pokestar.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_pokestar.h"
+#include "system/system_battle_record.h"
 
 // The stored data to load; independent of the battle's studio mode
 enum {

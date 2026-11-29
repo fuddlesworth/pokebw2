@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_NET_NET_FUNFEST_MISSION_BEACON_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/system_funfest_mission.h"
 

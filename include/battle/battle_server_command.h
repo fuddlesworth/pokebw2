@@ -6,7 +6,7 @@
 // names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them
 
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "struct_decls.h"
 
 #define BTL_SERVER_CMD_QUE_SIZE 3000

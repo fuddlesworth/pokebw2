@@ -939,7 +939,7 @@ Species and items are their `SPECIES_*` and `ITEM_*` constants, and each directo
 A battle facility's trainers and the Pokémon sets they pick from are in `res/trainers/facilities/<facility>/`, as
 pokeplatinum's `res/trainers/frontier/`: `trainers/<trainer>.json` has a trainer's class, its sets by name, and its
 name and messages, which the text takes (see [Text](#text)); `pokemon/<set>.json` is a set (`BSubwayPokemonData` in
-`battle/battle_facility.h`), named after its species and numbered from 1, as `gengar_4.json`; and `order.json`
+`battle/battle_facility_tool.h`), named after its species and numbered from 1, as `gengar_4.json`; and `order.json`
 lists both in archive order. `tools/data/facility_data.py pack` builds the facility's trainers and Pokémon
 archives, and `res/trainers/facilities/facility.schema.json` and `set.schema.json` document the fields.
 
@@ -961,7 +961,7 @@ its sets at random, and the facility sets the level and IVs. The sets are a pool
 they are files of their own that trainers name.
 
 The tournament's own table of its Trainers is `res/trainers/facilities/pwt_trainers.json` (`a/2/4/7`,
-`ARCID_WBT_TOOL`, `WbtTrainer` in `tournament/tournament_world_tournament.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
+`ARCID_WBT_TOOL`, `WbtTrainer` in `tournament/world_tournament/world_tournament.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
 part in, the type the Type Expert Tournament picks it for, its trainer class and the music of its battle and its win,
 by their constants, and the values that `tournament/world_tournament/world_tournament_make_match.c` gives its entrant. `tools/data/pwt_trainer_data.py` packs
 it, the same in both versions, and `pwt_trainers.schema.json` describes the fields.
@@ -1312,7 +1312,7 @@ sound. `tools/data/local_tvt_data.py` packs both, the same in both versions, and
 the fields.
 
 The Pass Powers are `res/pass_powers/pass_powers.json` (`a/0/3/7`, `ARCID_PASS_POWER`, `PassPowerData` in
-`save/save_high_link.h`), by their numbers: the levels that unlock each in each version, its price in Pass Orbs, its name
+`system/save_data/save_data_high_link.h`), by their numbers: the levels that unlock each in each version, its price in Pass Orbs, its name
 and description, messages of `res/text/system/pass_powers.txt` and `monolith_power_info.txt` by ID, its effect by
 its `PASS_POWER_EFFECT_*` name, the effect's strength and how many minutes it lasts. `tools/data/pass_power_data.py`
 packs it, the same in both versions, and `pass_powers.schema.json` describes the fields.

@@ -2,8 +2,8 @@
 #define POKEBW2_WIFI_LOGIN_LOGIN_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 // The login's messages, for the callbacks of WifiLoginParam: WifiLoginMessage_PrintFrom prints one and
 // WifiLoginMessage_IsDone waits for it

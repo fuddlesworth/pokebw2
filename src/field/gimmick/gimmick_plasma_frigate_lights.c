@@ -1,13 +1,13 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/sound.h"
-#include "field/field.h"
 #include "field/gimmick/gimmick_plasma_frigate_lights.h"
+#include "field/map/map.h"
 #include "field/map/map_expansion_obj.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/g3d/g3d_system.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/fx.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_system.h"
 
 #define GIMMICK_WORK_ID 1

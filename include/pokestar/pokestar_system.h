@@ -6,12 +6,12 @@
 #include "app/pokemon_status/pokemon_status.h"
 #include "constants/arc.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_regulation.h"
+#include "pml/pml_pokemon_regulation.h"
 #include "pokestar/pokestar_book.h"
 #include "pokestar/pokestar_record_monitor.h"
 #include "pokestar/pokestar_select_screen.h"
-#include "save/save_pokestar.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_pokestar.h"
 
 // Pokéstar Studios' state while the player makes a movie, in overlay 62 with its script plugin (plugin 10). Overlay
 // 23's event_pokewood.c runs the movie

@@ -1,7 +1,7 @@
 // The ROM names this file gf_font.c.
 #include "types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "system/ui/ui_gf_font.h"
 

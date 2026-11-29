@@ -2,9 +2,9 @@
 #define POKEBW2_SYSTEM_SAVE_DATA_SAVE_DATA_PLAYER_H
 
 #include "types.h"
-#include "field/map/map_zone.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
+#include "system/system_zone_data.h"
 
 // Where the player saved
 typedef struct {

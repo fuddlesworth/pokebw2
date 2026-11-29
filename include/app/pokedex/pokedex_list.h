@@ -2,7 +2,7 @@
 #define POKEBW2_APP_POKEDEX_POKEDEX_LIST_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 
 // pokedex_list.c: the process of the Pokédex's list (overlay 299). The ROM doesn't name the overlay's files;

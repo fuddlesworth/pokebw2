@@ -2,14 +2,14 @@
 // the ISS switches. The ROM has no name for the file; scrcmd_sound.c is descriptive. Function names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_sound.h"
-#include "gfl/gfl_sound.h"
 #include "system/sound/interactive_sound/interactive_sound_switch_system.h"
 #include "system/sound/interactive_sound/interactive_sound_system.h"
 #include "system/sound/sound_event_sound.h"
 #include "system/sound/sound_field_sound.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"

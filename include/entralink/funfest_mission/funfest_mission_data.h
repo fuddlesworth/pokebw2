@@ -2,10 +2,10 @@
 #define POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_DATA_H
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // The availability codes stored in FestMissionHeader.version; download codes name their receipt flag

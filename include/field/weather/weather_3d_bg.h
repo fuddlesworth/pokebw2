@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_WEATHER_WEATHER_3D_BG_H
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

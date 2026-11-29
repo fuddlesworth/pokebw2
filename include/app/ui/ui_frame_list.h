@@ -2,7 +2,7 @@
 #define POKEBW2_APP_UI_UI_FRAME_LIST_H
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"

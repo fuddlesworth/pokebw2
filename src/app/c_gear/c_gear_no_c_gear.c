@@ -2,16 +2,16 @@
 #include "types.h"
 #include "app/c_gear/c_gear_no_c_gear.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/gx.h"
-#include "save/save_player_info.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_my_status.h"
 
 typedef void (*NoGearFunc)(NoGearWork *work);
 

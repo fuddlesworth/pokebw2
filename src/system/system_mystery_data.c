@@ -1,13 +1,13 @@
 // The ROM names this file mystery_data.c.
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
-#include "save/save_mystery_gift.h"
-#include "save/save_outside.h"
+#include "system/save_data/save_data_outside.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
+#include "system/system_mystery_data.h"
 
 // The mystery gift album: the cards received and the flag of each gift ID, encrypted in the save's block 0x22, or
 // in the data outside the save before there is one. The file's name is the ROM's; the function names from swan

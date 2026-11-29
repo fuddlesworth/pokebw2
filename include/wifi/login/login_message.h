@@ -2,8 +2,8 @@
 #define POKEBW2_WIFI_LOGIN_LOGIN_MESSAGE_H
 
 #include "types.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/gfl_tcb_list.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/ui/ui_app_print_system_common.h"

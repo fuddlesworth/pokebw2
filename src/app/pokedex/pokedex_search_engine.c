@@ -2,11 +2,11 @@
 #include "types.h"
 #include "app/pokedex/pokedex_search_engine.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_personal.h"
+#include "pml/pml_pokemon_personal.h"
 #include "system/save_data/save_data_pokedex.h"
 
 // The Pokédex's search: the species of the list that match the search screen's criteria, found a few at a time

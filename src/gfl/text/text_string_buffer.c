@@ -1,8 +1,8 @@
 // The ROM names this file strbuf.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 
 // Marks a valid buffer, and is cleared when it is freed
 #define STRBUF_MAGIC 0xb6f8d2ec

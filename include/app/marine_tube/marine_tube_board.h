@@ -5,8 +5,8 @@
 // marine_tube_board_message.c (its message window and printer) are guesses
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/ui/ui_app_print_system_common.h"

@@ -1,7 +1,7 @@
 // The ROM names this file field_wfbc.c.
 #include "types.h"
 #include "field/event/event_map_change.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "gfl/heap/heap.h"
 #include "system/system_game_data.h"
 

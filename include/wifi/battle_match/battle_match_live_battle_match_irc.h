@@ -2,7 +2,7 @@
 #define POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_LIVE_BATTLE_MATCH_IRC_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

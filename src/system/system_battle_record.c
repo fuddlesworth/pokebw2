@@ -1,13 +1,13 @@
 // The ROM names this file battle_rec.c.
 #include "types.h"
 #include "constants/species.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/save/save_backup_system.h"
-#include "save/save_battle_record.h"
-#include "save/save_tournament_block.h"
+#include "pml/pml_regulation.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_battle_record.h"
 #include "system/system_game_data.h"
 
 // battle_rec.c (the name its allocation passes): the battle video that is loaded, and loading it from and saving it

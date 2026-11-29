@@ -7,15 +7,15 @@
 #include "app/battle_recorder/battle_recorder_gds_wrapper.h"
 #include "app/battle_recorder/battle_recorder_net.h"
 #include "dwc/error.h"
-#include "gfl/gfl_dwc_wrapper.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
-#include "save/save_gds_profile.h"
-#include "save/save_player_info.h"
+#include "system/net/net_gds_profile.h"
+#include "system/sound/sound_system.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
+#include "wifi/device/device_dwc_wrapper.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
 
 typedef struct BrNetSeq BrNetSeq;
 

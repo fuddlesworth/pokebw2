@@ -2,7 +2,7 @@
 #define POKEBW2_APP_EASY_CHAT_EASY_CHAT_INPUT_VIEW_EDIT_H
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_touch_panel.h"
 #include "struct_decls.h"
 

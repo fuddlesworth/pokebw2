@@ -2,11 +2,11 @@
 #define POKEBW2_APP_POKEDEX_POKEDEX_REGISTRATION_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // The Pokédex registration of a caught Pokémon, overlay 297 (pokedex_registration.c, named after its own file and its

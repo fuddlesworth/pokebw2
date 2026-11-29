@@ -1,8 +1,8 @@
 // The ROM names this file delivery_irc.c.
 #include "types.h"
 #include "communication/communication_delivery_irc.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_command.h"
 #include "gfl/net/net_gfl_net.h"

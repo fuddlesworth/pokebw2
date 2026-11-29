@@ -1,13 +1,11 @@
 #include "types.h"
 #include "dsprot/dsprot.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/entralink_intrude_work.h"
 #include "field/event/event_game_clear.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/player/player_state.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/gfl_random.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_ui.h"
@@ -26,7 +24,9 @@
 #include "system/system_game_data.h"
 #include "system/system_game_event.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
 #include "system/system_playtime_control.h"
+#include "system/system_zone_data.h"
 
 // The game system: the process that runs the game from the title screen's choice on, and the accessors of what it
 // owns. The file's name is a guess, from the GameSystem and GSYS names: the ROM has no string for it. The functions'

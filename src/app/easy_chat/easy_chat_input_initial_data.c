@@ -1,7 +1,7 @@
 #include "app/easy_chat/easy_chat_input_initial_data.h"
 #include "types.h"
 #include "app/easy_chat/easy_chat_input_data.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 
 // The initials that the phrase input sorts words by, and where their buttons are on the lower screen. The ROM doesn't
 // name this file; pmsi_initial_data.c is a guess after its neighbors. The names are ours, guessed

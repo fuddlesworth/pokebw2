@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_UI_UI_SCREEN_TEXTURE_H
 
 #include "types.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 
 // A texture of the screen: the display capture writes the main engine's output to one of VRAM banks A to D, and a

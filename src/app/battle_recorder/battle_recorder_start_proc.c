@@ -11,11 +11,11 @@
 #include "app/battle_recorder/battle_recorder_start_proc.h"
 #include "app/battle_recorder/battle_recorder_util.h"
 #include "constants/sound.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_touch_panel.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_cell_actor.h"
+#include "system/sound/sound_system.h"
 #include "system/ui/ui_print_system.h"
 
 typedef struct {

@@ -2,7 +2,7 @@
 #define POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_START_PROC_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // The Battle Recorder's opening and closing screen (br_start_proc.c, overlay 268), which br_core.c runs as
 // BR_PROCID_START with a BrStartProcParam. The name is a guess: the ROM gives none

@@ -7,13 +7,13 @@
 #include "demo/demo_particle.h"
 #include "demo/egg/egg_demo.h"
 #include "gfl/g3d/g3d_particle.h"
-#include "gfl/gfl_g3d.h"
-#include "gfl/gfl_sound.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "pml/pml_multi_cell_sprite.h"
 #include "pml/pml_pokemon_party.h"
+#include "system/sound/sound_system.h"
 
 // The egg and the Pokémon that hatches from it: the egg's sprite shakes with sounds until it turns white and a 3D egg
 // cracks open around it with particles, then the Pokémon fades in from white and cries. Manaphy's egg has its own

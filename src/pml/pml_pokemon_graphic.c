@@ -1,17 +1,17 @@
 // The ROM names this file pokegra.c.
 #include "types.h"
-#include "battle/battle_trainer_data.h"
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_personal.h"
 #include "pml/pml_pokemon_graphic.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
+#include "pml/pml_trainer_tool.h"
 #include "system/ui/ui_app_menu_common.h"
 
 // The files of Pokémon and trainer sprites, and loading them as cell actor resources. Named after the file name its

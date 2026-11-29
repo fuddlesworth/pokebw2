@@ -4,13 +4,13 @@
 #include "types.h"
 #include "field/actor/actor.h"
 #include "field/actor/actor_pair_system.h"
-#include "field/map/map_zone.h"
 #include "field/script/script.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_event_work.h"
+#include "system/system_event_work.h"
 #include "system/system_game_data.h"
 #include "system/system_vm.h"
+#include "system/system_zone_data.h"
 
 // The flag set while the follower follows, and the work that holds its index
 #define FLAG_FOLLOWER 0x966

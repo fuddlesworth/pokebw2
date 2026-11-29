@@ -1,8 +1,8 @@
 #include "types.h"
+#include "communication/irc/irc_infrared_check.h"
 #include "nitro/card.h"
 #include "nitro/hw.h"
 #include "nitro/os.h"
-#include "system/system_infrared_check.h"
 
 // The infrared chip's command for its ID, and the ID a genuine chip answers with
 #define IR_COMMAND_ID 0x08

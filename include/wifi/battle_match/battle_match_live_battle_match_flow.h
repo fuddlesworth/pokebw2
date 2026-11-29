@@ -3,9 +3,9 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_battle_record.h"
-#include "save/save_tournament_block.h"
+#include "pml/pml_regulation.h"
 #include "struct_decls.h"
+#include "system/system_battle_record.h"
 #include "wifi/battle_match/battle_match.h"
 #include "wifi/battle_match/battle_match_graphic.h"
 #include "wifi/battle_match/battle_match_util.h"
@@ -57,7 +57,7 @@ void LiveBattleMatchFlow_Main(LiveBattleMatchFlow *flow);
 u32 LiveBattleMatchFlow_GetResult(LiveBattleMatchFlow *flow);
 
 // Functions of the save and battle video code that have no header yet (the tournament block's are
-// save/save_tournament_block.h's)
+// pml/pml_regulation.h's)
 // The live competition's record: clears it and gives it this console's address, adds an amount to a count (a
 // LIVEMATCH_COUNT_*), sets the address of an opponent by its place and a byte kept of it (a
 // LIVEMATCH_OPPONENT_PARAM_*), and whether an address is among the opponents

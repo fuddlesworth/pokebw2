@@ -1,7 +1,7 @@
 // The ROM names this file b_plist_anm.c.
 #include "battle/select/select_party_list_anim.h"
 #include "battle/select/select_party_list_main.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
 #include "system/ui/ui_palette_anim.h"

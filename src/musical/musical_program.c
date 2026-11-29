@@ -1,7 +1,7 @@
 #include "types.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
+#include "musical/musical_event.h"
 #include "musical/musical_program.h"
 #include "musical/musical_stage_system.h"
 

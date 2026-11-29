@@ -2,12 +2,12 @@
 #include "types.h"
 #include "app/medal_box/medal_box_data_system.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_medal_box.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
+#include "system/system_medal_box.h"
 
 // The medals of the Medal Box screen and their order, named by the ROM's string; the function names are ours
 

@@ -2,7 +2,7 @@
 #define POKEBW2_APP_REPORT_REPORT_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 

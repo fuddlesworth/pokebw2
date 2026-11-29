@@ -5,8 +5,8 @@
 #include "app/battle_recorder/battle_recorder_resource.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
-#include "save/save_gds_profile.h"
 #include "struct_decls.h"
+#include "system/net/net_gds_profile.h"
 #include "system/ui/ui_print_system.h"
 
 // The Battle Recorder's utilities (br_util.c): message windows, lists, the profile of a video's player, sequences

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
-#include "gfl/gfl_std.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_box.h"
+#include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_save_control.h"
 
 // The day care's save block: its two Pokémon with the steps each has walked, the flag of a waiting egg and the

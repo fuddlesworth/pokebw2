@@ -4,10 +4,10 @@
 #include "field/event/event_trial_house_work.h"
 #include "field/script/script.h"
 #include "field/script/script_command_trial_house.h"
-#include "save/save_records.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_game_data.h"
 #include "system/system_game_system.h"
+#include "system/system_record.h"
 #include "system/system_vm.h"
 
 BOOL Scrcmd_TrialHouse_TrialHouseWorkInit(VM *vm, FieldScriptEnv *env) {

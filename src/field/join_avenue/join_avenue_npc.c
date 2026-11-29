@@ -1,12 +1,12 @@
 // The ROM names this file resort_npc.c.
 #include "types.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
 #include "field/join_avenue/join_avenue.h"
-#include "gfl/gfl_std.h"
+#include "field/map/map.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "save/save_join_avenue.h"
 #include "system/join_avenue/join_avenue_binary.h"
+#include "system/join_avenue/join_avenue_data.h"
 #include "system/join_avenue/join_avenue_layout.h"
 
 // The avenue's NPCs, one per row of a table, whose actors have the UIDs from RESORT_NPC_UID_FIRST

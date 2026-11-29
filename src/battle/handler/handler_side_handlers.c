@@ -8,8 +8,8 @@
 #include "battle/battle_server_flow.h"
 #include "constants/battle.h"
 #include "constants/types.h"
-#include "gfl/gfl_std.h"
-#include "pml/pml_move.h"
+#include "gfl/gfl_gf_standard.h"
+#include "pml/pml_move_tool.h"
 
 #define NUM_SIDES 2
 #define NUM_SIDE_EFFECTS 14

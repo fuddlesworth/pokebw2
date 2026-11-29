@@ -2,12 +2,12 @@
 #include "system/ui/ui_time_icon.h"
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/gfl_bmp_window.h"
 #include "gfl/gfl_random.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_tcb_list.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
 
 // The hourglass that turns in the corner of a window while the game is busy. Our names

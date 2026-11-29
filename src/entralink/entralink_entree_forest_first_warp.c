@@ -1,12 +1,12 @@
 #include "types.h"
 #include "entralink/entralink_entree_forest.h"
 #include "entralink/entralink_intrude_work.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
+#include "field/map/map.h"
 #include "field/player/player_state.h"
 #include "field/script/script_event.h"
 #include "struct_decls.h"
 #include "system/system_game_system.h"
+#include "system/system_zone_data.h"
 
 // Where the warp leads
 static const VecFx32 sWarpPos = { FX32_CONST(248), 0, FX32_CONST(376) };

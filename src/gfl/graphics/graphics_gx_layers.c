@@ -1,6 +1,6 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "nitro/gx.h"
 #include "nitro/hw.h"

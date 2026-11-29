@@ -6,12 +6,12 @@
 #include "types.h"
 #include "dwc/connectinet.h"
 #include "dwc/error.h"
-#include "gfl/gfl_dwc_wrapper.h"
-#include "gfl/gfl_dwc_wrapper_common.h"
-#include "gfl/gfl_net_device_wifi.h"
 #include "gfl/heap/heap.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_state.h"
+#include "wifi/device/device_dwc_wrapper.h"
+#include "wifi/device/device_dwc_wrapper_common.h"
+#include "wifi/device/device_net_device_wifi.h"
 
 typedef struct {
     GFLNetInitData *pNetInit;

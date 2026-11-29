@@ -1,7 +1,7 @@
 #include "types.h"
 #include "entralink/entralink_entree_forest.h"
 #include "field/map/map_symbol_save_field.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "system/save_data/save_data_save_control.h"
 
 static u8 SymbolSaveField_CopyPokemon(AreaNPCSave *npcData, EntreeForestPokemon *dest, int max, int start, int count);

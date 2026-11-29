@@ -1,6 +1,6 @@
 // The ROM names this file el_scoreboard.c.
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/menu/menu_electronic_scoreboard.h"
 #include "gfl/gfl_graphics.h"
 #include "gfl/heap/heap.h"

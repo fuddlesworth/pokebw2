@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_IRC_IRC_SYNC_CHECK_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // irc_sync_check.c, overlay 177: a screen of the compatibility checker (the Feeling Check of the infrared link) that
 // the ROM calls "Sync Check": both players put a thumb on an outline on the touch screen and keep it there, a pair of

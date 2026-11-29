@@ -2,11 +2,11 @@
 #define POKEBW2_APP_CODE_INPUT_CODE_INPUT_PRIVATE_H
 
 #include "types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_bmp_window.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_button_manager.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/gfl_touch_panel.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/graphics/graphics_gx_layers.h"
 #include "system/system_code_input_param.h"

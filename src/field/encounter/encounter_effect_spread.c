@@ -1,6 +1,6 @@
 #include "types.h"
 #include "field/encounter/encounter_effect_spread.h"
-#include "field/field.h"
+#include "field/map/map.h"
 
 GameEvent *EncEffSpread_Create(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(264) };

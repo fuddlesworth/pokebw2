@@ -2647,7 +2647,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
       MemClear(sys->player, sizeof(WifiBattleMatchPlayer) + PokeParty_GetSaveDataSize());
 
   written directly as `MI_CpuFill8(sys->player, 0, sizeof(...) + PokeParty_GetSaveDataSize())` the zero comes first.
-  (Scheduling section; a candidate for a shared inline in `gfl/gfl_std.h`.)
+  (Scheduling section; a candidate for a shared inline in `gfl/gfl_gf_standard.h`.)
 - In `if ((u8)f() != engine->criteria->color)` MWCC loads `engine->criteria` before the call and keeps it in a saved
   register. Where the original loads the pointer after the call, the call's result was in a local first: the Pokédex
   search's `PokedexSearchEngine_Step` has `u8 color = PML_PersonalGetParam(...);` and `u8 shape = ...GetShape(...);`
@@ -3649,7 +3649,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `_fflt` when it is signed and `_ffltu` when it is unsigned, and a `u8` or `u16` converted
   to `f32`, by a cast or as a float operand, calls `_ffltu`, although it promotes to signed `int` in integer
   arithmetic: `communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_FindTouchedTarget` scales by `(f32)width / height` with the hit size in `int`
-  locals. Two header inlines that differ only in the function they call hide the same way: `gfl/gfl_bmp_window.h`'s
+  locals. Two header inlines that differ only in the function they call hide the same way: `gfl/graphics/graphics_bmp_window.h`'s
   `BmpWin_Transfer` and `BmpWin_TransferNow` compile alike except for `GFL_BGSysQueueScrLoad` against
   `GFL_BGSysLoadScr`, and `communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_DrawTimeBar` ends with `BmpWin_TransferNow`. Compare the built
   overlay in
@@ -4284,7 +4284,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   read as a backslash. An escape such as `\x94` can't stand in for it in an assert, whose expression is stringized as
   written: `wm_icon.c`'s `WmIcon_GetCharNo` has `GFL_ASSERT(0 && "非対応のOBJマッピングモード")`. A character that Shift JIS can't encode is fine in a comment; anywhere else sjiswrap names it, and its
   bytes would be wrong.
-- Overlay IDs are linker symbols, written `OVERLAY_ID(279)` from `gfl/gfl_overlay.h`, which gives the literal pool entry
+- Overlay IDs are linker symbols, written `OVERLAY_ID(279)` from `gfl/gfl_gf_overlay.h`, which gives the literal pool entry
   a relocation. Mark the literal in the config with `tools/decomp/config_fixes.py overlay-id`.
 - A table one element longer in the ROM than the code needs has a terminator: pml_item.c's `TM_MOVE_LIST` is 101 moves
   and a `MOVE_NONE`. Without it the next object starts 2 bytes early.

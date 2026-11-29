@@ -3,10 +3,10 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_battle_record.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_musical.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_battle_record.h"
 
 // The Battle Recorder's connection to the Global Link (br_net.c), used by its online modes
 

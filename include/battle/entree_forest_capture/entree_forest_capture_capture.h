@@ -6,7 +6,7 @@
 // scrcmd_entree_forest.c; its other files, pdc_main.c and pdc_msg.c, read the work through the getters
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/system_field_event.h"

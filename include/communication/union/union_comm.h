@@ -4,13 +4,13 @@
 #include "types.h"
 #include "app/trainer_card/trainer_card_system.h"
 #include "dwc/dwc.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "gfl/heap/heap.h"
-#include "pml/pml_regulation.h"
-#include "save/save_join_avenue.h"
-#include "save/save_player_info.h"
+#include "pml/pml_pokemon_regulation.h"
 #include "struct_decls.h"
 #include "system/easy_chat/easy_chat_data.h"
+#include "system/join_avenue/join_avenue_data.h"
+#include "system/system_my_status.h"
 
 // union_comm.c, overlay 28, which the ROM names: the Union Room's system work, its GameCommSys callbacks for
 // GAME_COMM_NO_UNION (see game_comm.c), its beacon and the players it has met. The field side is union_main.c, and

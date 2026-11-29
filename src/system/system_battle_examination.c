@@ -1,11 +1,10 @@
 // The ROM names this file battle_examination.c.
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
-#include "save/save_battle_examination.h"
-#include "save/save_trial_house.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/system_battle_examination.h"
 #include "system/system_game_data.h"
 #include <stddef.h>
 

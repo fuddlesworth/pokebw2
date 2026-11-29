@@ -1,8 +1,8 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
-#include "save/save_records.h"
+#include "system/system_record.h"
 #include "wifi/battle_match/battle_match_live_battle_match_flow.h"
 
 // The results of the live competition, which the record block (records.h) starts with: the console's MAC address,

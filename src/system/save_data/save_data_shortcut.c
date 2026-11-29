@@ -1,9 +1,9 @@
 #include "types.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "nitro/math.h"
-#include "save/save_shortcut.h"
 #include "system/save_data/save_data_c_gear.h"
 #include "system/save_data/save_data_save_control.h"
+#include "system/save_data/save_data_shortcut.h"
 #include "system/ui/ui_shortcut_util.h"
 
 // The shortcuts registered to the Y button, a list without gaps inside the C-Gear's save block. The ROM has no

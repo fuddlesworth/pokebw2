@@ -7,14 +7,14 @@
 #include "constants/species.h"
 #include "field/script/script.h"
 #include "field/script/script_command_pokemon_field.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "pml/pml_item.h"
-#include "pml/pml_mail.h"
 #include "pml/pml_pokemon_party.h"
-#include "save/save_box.h"
-#include "save/save_player_info.h"
+#include "system/save_data/save_data_box.h"
 #include "system/system_game_data.h"
+#include "system/system_mail.h"
+#include "system/system_my_status.h"
 
 // The dragon of the version, which the player catches
 #ifdef BLACK2

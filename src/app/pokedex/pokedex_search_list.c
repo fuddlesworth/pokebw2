@@ -5,10 +5,10 @@
 #include "app/pokedex/pokedex_search_obj.h"
 #include "app/ui/ui_frame_list.h"
 #include "constants/arc.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_touch_panel.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_print_system.h"
 #include "text/system/pokedex_search_main.h"
 

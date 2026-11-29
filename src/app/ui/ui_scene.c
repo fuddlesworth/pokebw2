@@ -3,8 +3,8 @@
 
 #include "app/ui/ui_scene.h"
 #include "types.h"
-#include "gfl/gfl_arc.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_arc_tool.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 
 enum {

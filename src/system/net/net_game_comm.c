@@ -3,14 +3,14 @@
 #include "communication/union/union_comm.h"
 #include "communication/union/union_main.h"
 #include "field/beacon/beacon_game_beacon_search.h"
-#include "field/field.h"
-#include "gfl/gfl_std.h"
-#include "gfl/gfl_string.h"
+#include "field/map/map.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
-#include "musical/musical.h"
-#include "save/save_player_info.h"
+#include "gfl/text/text_string_buffer.h"
+#include "musical/musical_event.h"
 #include "system/net/net_game_comm.h"
 #include "system/system_game_data.h"
+#include "system/system_my_status.h"
 
 // The game's communication system: one at a time, it boots a communication (a GameCommNo), runs its callbacks through
 // a sequence of states, and ends it on request. It also logs the last players met over a communication

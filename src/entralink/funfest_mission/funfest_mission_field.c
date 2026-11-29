@@ -2,15 +2,15 @@
 // their targets, and what a mission does when the player enters a zone. The name is descriptive
 #include "types.h"
 #include "constants/zones.h"
-#include "entralink/entralink_festival.h"
 #include "entralink/entralink_rival_select.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "entralink/funfest_mission/funfest_mission_sparkle_place.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "nitro/math.h"
 #include "nitro/os.h"
 #include "system/system_game_system.h"
+#include "system/system_link_festival.h"
 
 typedef struct {
     u16 zoneId;

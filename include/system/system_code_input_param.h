@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_SYSTEM_CODE_INPUT_PARAM_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 
 // The parameters of the code input screen (codein_param.c), where the player types a number such as a Friend Code.

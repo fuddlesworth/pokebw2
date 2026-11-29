@@ -7,13 +7,13 @@
 #include "constants/zones.h"
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
-#include "field/map/map_zone.h"
-#include "gfl/gfl_arc.h"
+#include "field/map/map.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/gfl_arc_util.h"
 #include "gfl/heap/heap.h"
 #include "system/system_game_data.h"
 #include "system/system_season.h"
+#include "system/system_zone_data.h"
 
 // The zone headers and the tables of the zones that the code treats specially. One header is loaded at a time, from
 // the zone data archive, and kept until another zone's is asked for. Black City and White Forest, their gates and

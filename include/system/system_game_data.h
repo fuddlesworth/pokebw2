@@ -3,13 +3,13 @@
 
 #include "types.h"
 #include "gfl/heap/heap.h"
-#include "save/save_bag.h"
-#include "save/save_battle_subway_save.h"
-#include "save/save_chatter.h"
-#include "save/save_hall_of_fame.h"
-#include "save/save_high_link.h"
-#include "save/save_traded_pokemon.h"
+#include "pml/pml_chatot_voice.h"
 #include "struct_decls.h"
+#include "system/save_data/save_data_bag.h"
+#include "system/save_data/save_data_battle_subway.h"
+#include "system/save_data/save_data_hall_of_fame.h"
+#include "system/save_data/save_data_high_link.h"
+#include "system/save_data/save_data_traded_pokemon.h"
 #include "system/ui/ui_shortcut_util.h"
 
 // The city of the player's version, which a key from Unova Link can switch
@@ -106,7 +106,7 @@ SaveControl *GameData_GetSaveControl(GameData *gameData);
 ShortcutMenuPos *GameData_GetShortcutMenuPos(GameData *gameData);
 // The support another player gave over communication (system/net/net_comm_player_support.h)
 CommPlayerSupport *GameData_GetCommPlayerSupport(GameData *gameData);
-// Save block 0x41, the Pokémon traded in game, which save/save_traded_pokemon.h reads
+// Save block 0x41, the Pokémon traded in game, which system/save_data/save_data_traded_pokemon.h reads
 TradedPokemonSave *GetTradedPokemonBlock(GameData *gameData);
 SaveControl *GameData_GetSaveControl_(GameData *gameData);
 BeaconStatus *GameData_GetBeaconStatus(GameData *gameData);

@@ -5,12 +5,12 @@
 // mystery gifts. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them
 
 #include "types.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
-#include "save/save_mystery_gift.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"
+#include "system/system_mystery_data.h"
 
 // An item sent from the Dream World and the number of it
 typedef struct {

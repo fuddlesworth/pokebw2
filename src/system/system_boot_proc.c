@@ -3,8 +3,8 @@
 #include "demo/scripted_demo/scripted_demo.h"
 #include "demo/title/title.h"
 #include "demo/title/title_boot_screens.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_proc_system.h"
 
 // The first process of the game: the boot screens, the Game Freak logo, the opening and the title screen, over and
 // over. The file's name is a guess, from what it does: the ROM has no string for it

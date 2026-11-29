@@ -1,13 +1,13 @@
 #include "types.h"
 #include "constants/arc.h"
-#include "field/map/map_zone.h"
 #include "field/weather/weather.h"
-#include "gfl/gfl_arc.h"
+#include "gfl/gfl_arc_tool.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "system/system_area_data.h"
 #include "system/system_field_light_status.h"
 #include "system/system_rtc.h"
+#include "system/system_zone_data.h"
 
 // The field's light colors at a time of day, read from the light files without a field, which the battle uses to
 // light its stage. The name is a guess, since the ROM has no string of this file.

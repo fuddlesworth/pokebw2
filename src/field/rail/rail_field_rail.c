@@ -9,7 +9,7 @@
 // RailUnit_GetRailPos/IsRailPosInBounds/PredictNextPos/GetPreviousCalcPos describe the stored-position API.
 #include "types.h"
 #include "field/rail/rail_field_rail.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"

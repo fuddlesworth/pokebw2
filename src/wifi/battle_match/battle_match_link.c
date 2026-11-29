@@ -4,10 +4,10 @@
 // one of the Wi-Fi competition, which the title screen's menu starts
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_sound.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_overlay.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_proc_system.h"
+#include "system/sound/sound_system.h"
 #include "wifi/battle_match/battle_match_link.h"
 
 static BOOL WifiBattleMatchLink_Init(GameProc *proc, u32 *state, void *param, void *work);

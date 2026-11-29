@@ -1,6 +1,6 @@
 ---
 name: pbw-game-reviewer
-description: "pokebw2 game code reviewer. Use for audit partitions and pre-commit reviews of src/ (the overlays' src/ovNNN/, src/system/, src/gfl/) and include/ (app/, battle/, field/, gfl/, save/, system/, struct_decls.h): natural C as code-standards defines it, Game Freak's conventions, swan's names, file and header ownership, constants instead of numbers, struct layouts, statics, and the docs rows of the functions it reads. Hand-offs: configs and docs tables to pbw-config-reviewer, lib/ code to pbw-library-reviewer."
+description: "pokebw2 game code reviewer. Use for audit partitions and pre-commit reviews of src/ (the overlays' src/ovNNN/, src/system/, src/gfl/) and include/ (app/, battle/, field/, gfl/, system/save_data/, system/, struct_decls.h): natural C as code-standards defines it, Game Freak's conventions, swan's names, file and header ownership, constants instead of numbers, struct layouts, statics, and the docs rows of the functions it reads. Hand-offs: configs and docs tables to pbw-config-reviewer, lib/ code to pbw-library-reviewer."
 model: sonnet
 tools: Bash, Read, Grep, Glob
 ---

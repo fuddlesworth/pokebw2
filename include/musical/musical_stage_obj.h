@@ -4,7 +4,7 @@
 // Overlay 209's sta_act_obj.c: the stage's objects, billboard actors that scroll with the stage
 
 #include "types.h"
-#include "gfl/gfl_billboard_actor.h"
+#include "gfl/g3d/g3d_billboard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"

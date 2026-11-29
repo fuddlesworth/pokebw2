@@ -2,8 +2,8 @@
 #define POKEBW2_SYSTEM_EASY_CHAT_EASY_CHAT_WORD_H
 
 #include "types.h"
-#include "gfl/gfl_string.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "struct_decls.h"
 #include "system/save_data/save_data_save_control.h"
 

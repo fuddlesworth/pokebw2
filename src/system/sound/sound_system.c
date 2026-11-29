@@ -1,8 +1,8 @@
 #include "types.h"
 #include "constants/sound.h"
-#include "gfl/gfl_sound.h"
 #include "nitro/os.h"
 #include "nnsys/snd.h"
+#include "system/sound/sound_system.h"
 #include "twl/sndex.h"
 
 // The game's sound system: it opens the sound archive and sets up the players, plays the BGM (with the BGM stack of

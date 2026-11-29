@@ -5,7 +5,7 @@
 #include "field/actor/actor.h"
 #include "field/actor/actor_field_g3d_obj.h"
 #include "field/effect/effect.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 

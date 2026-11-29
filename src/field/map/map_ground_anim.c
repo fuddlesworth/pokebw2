@@ -3,11 +3,11 @@
 // animations that upload frames over the map's textures in VRAM. The name is the ROM's own, from GFL_HeapAllocate's
 // file argument. Function names and layouts from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 #include "types.h"
-#include "field/map/map_terrain_animator.h"
+#include "field/map/map_ground_anim.h"
+#include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_g3d.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
-#include "gfl/gfl_std.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"

@@ -7,11 +7,11 @@
 #include "communication/union/union_colosseum.h"
 #include "constants/zones.h"
 #include "field/actor/actor.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_handle.h"
 #include "nitro/fx.h"
-#include "save/save_player_info.h"
+#include "system/system_my_status.h"
 
 static u16 UnionEff_GetMemberLook(PlayerInfo *info);
 

@@ -1,10 +1,10 @@
 #include "types.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_rtc_cache.h"
-#include "gfl/gfl_std.h"
 #include "gfl/net/net_gfl_net.h"
 #include "nitro/os.h"
 #include "nitro/rtc.h"
-#include "save/save_adventure.h"
+#include "system/save_data/save_data_adventure.h"
 #include "system/save_data/save_data_save_control.h"
 
 // The save block with the game's clock: what the RTC was at, the DS owner's birthday, the day's countdown and when

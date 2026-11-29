@@ -2,9 +2,9 @@
 #define POKEBW2_SYSTEM_SYSTEM_GAME_SYSTEM_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
-#include "gfl/gfl_string.h"
+#include "gfl/gfl_proc_system.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_string_buffer.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 #include "system/system_game_event.h"

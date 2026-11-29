@@ -2,11 +2,11 @@
 #include "types.h"
 #include "field/actor/actor.h"
 #include "field/join_avenue/join_avenue.h"
-#include "gfl/gfl_std.h"
+#include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
-#include "save/save_join_avenue.h"
 #include "system/join_avenue/join_avenue_binary.h"
+#include "system/join_avenue/join_avenue_data.h"
 #include "system/join_avenue/join_avenue_layout.h"
 
 // The people's actors have the UIDs from RESORT_PERSON_UID_FIRST, by their index

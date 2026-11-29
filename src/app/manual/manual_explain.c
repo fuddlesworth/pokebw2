@@ -5,13 +5,13 @@
 #include "app/manual/manual_explain.h"
 #include "app/manual/manual_touch_bar.h"
 #include "gfl/gfl_arc_util.h"
-#include "gfl/gfl_bmp_window.h"
-#include "gfl/gfl_message.h"
-#include "gfl/gfl_string.h"
 #include "gfl/gfl_tcb.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
+#include "gfl/graphics/graphics_bmp_window.h"
 #include "gfl/heap/heap.h"
+#include "gfl/text/text_message_data.h"
+#include "gfl/text/text_string_buffer.h"
 #include "system/ui/ui_print_system.h"
 
 // The pages of a title of the manual, named after the ROM's "manual_explain.c": the title's name and a page's text

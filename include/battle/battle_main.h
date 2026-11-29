@@ -5,7 +5,7 @@
 #include "battle/battle_calculation.h"
 #include "battle/battle_record.h"
 #include "constants/battle.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 #include "struct_decls.h"
 #include "system/system_battle_setup.h"
 

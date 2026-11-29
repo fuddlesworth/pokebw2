@@ -1,6 +1,6 @@
 // The ROM names this file scrcmd_network.c.
 #include "types.h"
-#include "field/field.h"
+#include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_network.h"
 #include "gfl/heap/heap.h"

@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_SYSTEM_BOOT_PROC_H
 
 #include "types.h"
-#include "gfl/gfl_proc.h"
+#include "gfl/gfl_proc_system.h"
 
 // The first process of the game, which runs the boot screens, the demos and the title screen in turn, and again
 // when the title screen times out. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

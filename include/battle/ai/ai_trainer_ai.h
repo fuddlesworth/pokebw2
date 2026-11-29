@@ -2,7 +2,7 @@
 #define POKEBW2_BATTLE_AI_AI_TRAINER_AI_H
 
 #include "types.h"
-#include "gfl/gfl_overlay.h"
+#include "gfl/gfl_gf_overlay.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
